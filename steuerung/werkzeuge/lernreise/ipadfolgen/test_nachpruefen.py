@@ -152,7 +152,9 @@ class Nachpruefung(unittest.TestCase):
         folgen = deepcopy(self.folgen)
         eins = folgen[0][art]["definitions"]
         zehn = folgen[9][art]["definitions"]
-        eins[0], zehn[0] = zehn[0], eins[0]
+        alt = {r["id"] for r in self.daten["zuordnung"]["alle"]}
+        j = next(i for i, r in enumerate(eins) if r["id"] in alt)
+        eins[j], zehn[0] = zehn[0], eins[j]
         with self.assertRaisesRegex(ValueError, "Andere Gruppe der Praxisproben"):
             zuordnen(folgen, self.daten)
 
