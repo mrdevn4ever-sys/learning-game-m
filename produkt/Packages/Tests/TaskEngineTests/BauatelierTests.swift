@@ -2,6 +2,19 @@ import Testing
 import TaskEngine
 
 struct BauatelierTests {
+    @Test func huelleErstAufrechtDannKopfueber() throws {
+        for zweite in [false, true] {
+            for deckel in [0, 2] {
+                var r = try atelier(2, zweite: zweite)
+                #expect(r.hilfetexte[0].contains("umdrehst") == zweite)
+                #expect(r.hilfetexte[1].contains("beide Lagen") == zweite)
+                #expect(r.hilfetexte[1].contains("aufrecht") != zweite)
+                setzen([1, deckel], in: &r)
+                #expect(r.aktuell?.passt == (zweite ? deckel == 2 : deckel == 0))
+            }
+        }
+    }
+
     private func atelier(_ k: Int, zweite: Bool = false) throws -> Bauatelier {
         var r = try #require(Bauatelier(klasse: k))
         if zweite {

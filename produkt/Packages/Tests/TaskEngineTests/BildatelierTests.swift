@@ -2,6 +2,25 @@ import TaskEngine
 import Testing
 
 struct BildatelierTests {
+    @Test func vergleichZumVorlesenMitBeidenHilfenUndVorlage() throws {
+        for klasse in 1...6 {
+            var b = try #require(Bildatelier(klasse: klasse))
+            b.prüfen()
+            let leer = try #require(b.vergleich)
+            #expect(leer.rückmeldung(b.gespräch) == [leer.text])
+            b.helfen()
+            b.helfen()
+            b.vorlageLaden()
+            b.prüfen()
+            let v = try #require(b.vergleich)
+            let teile = v.rückmeldung(b.gespräch)
+            #expect(teile.first == v.text && teile.last == b.gespräch)
+            #expect(teile.contains(v.herkunft.rawValue))
+            #expect(teile.contains("Vor dem Vergleich waren zwei Hilfen offen."))
+            #expect(teile.contains("Vor dem Vergleich war die Vorlage offen.") == v.vorlageGeöffnet)
+        }
+    }
+
     @Test func jedeKlasseHatZweiVerschiedeneAuftraege() throws {
         #expect(Bildatelier(klasse: 0) == nil)
         #expect(Bildatelier(klasse: 7) == nil)

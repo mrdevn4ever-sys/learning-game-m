@@ -455,7 +455,7 @@ extension Sprachmittlung {
        "fünfzehn Beutel",
        "fünfzehn Säcke"
       ],
-      "hilfe": "Achte auf die neue Zahl nach «No».",
+      "hilfe": "Achte auf die neue Zahl nach «Sorry, I mean».",
       "name": "Taschen",
       "verwechselt": [
        "50 Taschen",

@@ -15,6 +15,11 @@ struct SprachmittlungView: View {
     @State private var offen = false
     @State private var entwurf = ""
     @State private var vergleich: Sprachmittlung.Vergleich?
+    private struct Übung: Identifiable {
+        let id = UUID()
+        let spur: Hörspur
+    }
+    @State private var übung: Übung?
     @State private var ende = false
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Feld?
@@ -76,6 +81,11 @@ struct SprachmittlungView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        .writingToolsBehavior(.disabled)
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .sheet(item: $übung) { wert in HörspurView(spur: wert.spur) }
         .navigationTitle("Hören und weitergeben")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: runde.serie.id) {
@@ -182,10 +192,15 @@ struct SprachmittlungView: View {
                 .font(.headline).accessibilityIdentifier("post-antwort")
                 .accessibilityFocused($fokus, equals: .antwort).id(Feld.antwort)
             if vergleich != .leer && vergleich != .zuLang, let gezeigt = runde.letzte {
-                Text(gezeigt.zugang.rawValue).font(.subheadline)
-                if gezeigt.nachBeispiel { Text("Du hast das Beispiel vorher geöffnet.") }
-                else if gezeigt.hilfen > 0 { Text("Du hast vorher eine Hilfe geöffnet.") }
-                if gezeigt.nachRückmeldung { Text("Das war ein weiterer Versuch.") }
+                Text(gezeigt.hilfetext).font(.subheadline).accessibilityIdentifier("post-hilfen")
+                Button {
+                    guard phase == .active, übung == nil, let spur = runde.nachhören(folge: .random(in: 0..<8)) else { return }
+                    stoppen()
+                    schreibt = false
+                    übung = Übung(spur: spur)
+                } label: {
+                    Label("Angaben einzeln prüfen", systemImage: "ear").frame(minHeight: 44)
+                }.accessibilityIdentifier("post-einzeln")
             }
         }
     }
@@ -229,9 +244,7 @@ struct SprachmittlungView: View {
     @ViewBuilder private func ersterVergleich(_ titel: String, _ versuch: Nachrichtenrunde.Versuch?) -> some View {
         Text(titel).font(.headline)
         if let versuch {
-            Text(versuch.zugang.rawValue)
-            if versuch.nachBeispiel { Text("Beispiel vorher geöffnet") }
-            else if versuch.hilfen > 0 { Text("Hilfe vorher geöffnet") }
+            Text(versuch.hilfetext)
             Text(versuch.stand == .passend ? "Die erkannten Angaben passen." : "Der Vergleich ist noch offen.")
         } else {
             Text("Kein Text verglichen.")
@@ -251,6 +264,103 @@ struct SprachmittlungView: View {
             guard phase == .active else { return }
             scroll.scrollTo(feld, anchor: .top)
             fokus = feld
+        }
+    }
+}
+
+@MainActor
+private struct HörspurView: View {
+    @State var spur: Hörspur
+    @Environment(\.dismiss) private var zurück
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        if let name = spur.name {
+                            Text("Angabe \(spur.platz + 1) von \(spur.anzahl) · " + name)
+                                .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                                .id("anfang").accessibilityFocused($fokus, equals: "anfang")
+                                .accessibilityIdentifier("hoerspur-angabe")
+                            Text(spur.start)
+                            original(spur.nachricht, "Nachricht", "nachricht")
+                            auswahl(spur.platz).id(spur.platz)
+                        } else {
+                            Text("Alle Angaben verglichen").font(.title2.bold())
+                                .id("anfang").accessibilityFocused($fokus, equals: "anfang")
+                                .accessibilityIdentifier("hoerspur-ende")
+                            Text("Gib die Nachricht nun in eigenen Worten weiter. Vergleiche danach mit einer Möglichkeit.")
+                            DisclosureGroup("Ein möglicher Wortlaut") {
+                                Text(spur.muster).padding(.top, 8)
+                                Zielton(text: spur.muster, fach: .deutsch, freigegeben: true,
+                                        kennung: "hoerspur-muster", bezeichnung: "Beispiel") {}
+                            }
+                            Button("Zurück zu deinem Text") { zurück() }.accessibilityIdentifier("hoerspur-text")
+                        }
+                        Text("Diese Übung ändert deinen ersten Vergleich im Heft nicht.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }.buttonStyle(.bordered).controlSize(.large)
+                        .frame(maxWidth: 620, alignment: .leading)
+                        .padding().frame(maxWidth: .infinity)
+                }.onChange(of: spur) { alt, neu in
+                    guard alt.geprüft != neu.geprüft || alt.platz != neu.platz || alt.hilfe != neu.hilfe else { return }
+                    let ort = neu.geprüft ? "grund" : (neu.tipp != nil && !alt.hilfe ? "tipp" : "anfang")
+                    scroll.scrollTo(ort, anchor: .top)
+                    fokus = ort
+                }
+            }.navigationTitle("Genau hinhören").navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Schliessen") { zurück() }.accessibilityIdentifier("hoerspur-zu")
+                    }
+                }
+        }
+    }
+
+    @ViewBuilder private func original(_ text: String, _ titel: String, _ id: String) -> some View {
+        Text(text).font(.title3).environment(\.locale, spur.sprachfach.sprachort)
+            .accessibilityIdentifier("hoerspur-" + id)
+        Zielton(text: text, fach: spur.sprachfach, freigegeben: true,
+                kennung: "hoerspur-ton-" + id, originalsprache: true, bezeichnung: titel) {}
+    }
+
+    @ViewBuilder private func auswahl(_ nr: Int) -> some View {
+        if let grund = spur.begründung, let beleg = spur.beleg {
+            Text(grund).font(.headline).id("grund").accessibilityFocused($fokus, equals: "grund")
+                .accessibilityIdentifier("hoerspur-grund")
+            original(beleg, "Die Stelle in der Nachricht", "beleg")
+            Zielton(text: grund, fach: .deutsch, freigegeben: true,
+                    kennung: "hoerspur-ton-grund", bezeichnung: "Erklärung") {}
+            Button(spur.passt ? (nr + 1 == spur.anzahl ? "Selbst weitergeben" : "Nächste Angabe") : "Noch einmal wählen") {
+                if phase == .active { spur.weiter(bei: nr) }
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("hoerspur-weiter")
+        } else {
+            let ideen = spur.möglichkeiten
+            ForEach(ideen.indices, id: \.self) { i in
+                Button {
+                    if phase == .active { spur.wählen(i, bei: nr) }
+                } label: {
+                    Label(ideen[i], systemImage: spur.wahl == i ? "checkmark.circle.fill" : "circle")
+                        .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                }.accessibilityLabel(Text(ideen[i]))
+                    .accessibilityAddTraits(spur.wahl == i ? .isSelected : [])
+                    .accessibilityIdentifier("hoerspur-wahl-" + String(i))
+            }
+            Zielton(text: "Was passt? Eins. " + ideen.joined(separator: ". Zwei. "),
+                    fach: .deutsch, freigegeben: true, kennung: "hoerspur-ton-wahl", bezeichnung: "Beide Angaben") {}
+            if let tipp = spur.tipp {
+                Text(tipp).id("tipp").accessibilityFocused($fokus, equals: "tipp")
+                    .accessibilityIdentifier("hoerspur-tipp")
+                Zielton(text: tipp, fach: .deutsch, freigegeben: true,
+                        kennung: "hoerspur-ton-tipp", bezeichnung: "Tipp") {}
+            } else {
+                Button("Worauf achte ich?") { spur.helfen(bei: nr) }.accessibilityIdentifier("hoerspur-hilfe")
+            }
+            Button("Angabe prüfen") { if phase == .active { spur.prüfen(bei: nr) } }
+                .disabled(spur.wahl == nil).buttonStyle(.borderedProminent).accessibilityIdentifier("hoerspur-pruefen")
         }
     }
 }

@@ -64,6 +64,10 @@ public struct Sprachjournal: Equatable, Sendable {
         public let anlass: Anlass
         fileprivate let anfang, index: Int
 
+        public func ansage(jetzt: Int64) -> String {
+            jetzt >= ab ? "Die Wiederholung ist jetzt fällig." : hinweis
+        }
+
         public var hinweis: String {
             switch anlass {
             case .beibehalten:
@@ -74,6 +78,19 @@ public struct Sprachjournal: Equatable, Sendable {
                 bald ? "Versuch es morgen wieder." : "Wiederhole nach drei Tagen."
             }
         }
+    }
+
+    /// Die Textsuche findet vor der zeitlichen Einschränkung statt.
+    /// Nur die bereits ausgewählte Sprache und Richtung berücksichtigen.
+    public func leereAuswahl(_ auswahl: [Lernstation], richtung: Richtung?, jetzt: Int64) -> String {
+        guard !auswahl.isEmpty else { return "Kein Treffer. Versuche einen Teil des Wortes." }
+        let unklar = auswahl.contains { s in
+            if let richtung { return stand(s, richtung, jetzt: jetzt) == .zeitUnklar }
+            return satzstand(s, jetzt: jetzt) == .zeitUnklar
+        }
+        if unklar { return "Bei einigen Aufgaben ist die Zeit unklar. Schalte den Filter aus, um sie zu üben." }
+        return richtung == nil ? "In dieser Auswahl ist gerade kein Satz offen oder fällig."
+            : "In dieser Auswahl ist gerade keine Karte fällig."
     }
 
     private var karte = [Schlüssel: Termin]()

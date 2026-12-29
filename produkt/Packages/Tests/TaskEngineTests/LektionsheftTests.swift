@@ -3,6 +3,52 @@ import Testing
 @testable import TaskEngine
 
 struct LektionsheftTests {
+    @Test func hausblattSchuetztTitelAuchBeiWiederwahlUndAllenDreiFrageformen() throws {
+        var ids = Set<String>()
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                let index = Lernsuche(kanton: ort, stufe: klasse)
+                var blatt = Hausblatt(kanton: ort, klasse: klasse)
+                for fach in ort.fächer(stufe: klasse) {
+                    for l in Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: ort) {
+                        guard let p = Aussageprobe.für(l) else { continue }
+                        for frage in [p.kurzfrage, p.aussage, "Stimmt das? " + p.aussage] {
+                            blatt.auftrag = frage
+                            #expect(blatt.verdecken(l))
+                            #expect(blatt.themenname(l) != l.titel)
+                            #expect(blatt.themenvorschläge(in: index).isEmpty)
+                            let fund = try #require(Lernsuche.Hausfund(blatt, in: index), "\(l.id) · \(frage)")
+                            #expect(fund.öffnen(ort, klasse)?.faden?.sicht == .irrtum)
+                            blatt.thema = l.id
+                            #expect(blatt.themenname(l).contains("Aussage prüfen"))
+                            ids.insert(l.id)
+                        }
+                        blatt.auftrag = "Ein anderes Thema"
+                        #expect(blatt.themenname(l) == l.titel && blatt.thema == nil)
+                    }
+                }
+            }
+        }
+        #expect(ids.count == 50)
+    }
+
+    @Test func trennzeichenVorFragezeichenVeraendernDieAussageNicht() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 5)
+        for trenn in [" ", "  ", "\u{202F}", "\n", "\u{00a0}"] {
+            let frage = "Ist half past six am Morgen halb sieben" + trenn + "?"
+            #expect(index.auskunft(frage).faden?.sicht == .irrtum)
+            for p in Aussageprobe.katalog.values {
+                let kurz = String(p.kurzfrage.dropLast()) + trenn + "?"
+                let lang = "Stimmt das" + trenn + "? " + p.aussage
+                if kurz.count <= 160 { #expect(Lernsuche.aussageID(kurz) == p.id) }
+                if lang.count <= 160 { #expect(Lernsuche.aussageID(lang) == p.id) }
+            }
+        }
+        #expect(Lernsuche.aussageID("Ist half past six am Morgen nicht halb sieben ?") == nil)
+        #expect(Lernsuche.aussageID("Ist half past six am Morgen halb acht ?") == nil)
+        #expect(index.frage("Wie spät ist es jetzt ?") == .zeitabhängig)
+    }
+
     private let ziel = "ma-1-doppelt"
     private let tag: Int64 = 86_400
 

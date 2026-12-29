@@ -169,7 +169,11 @@ public struct Bauatelier: Sendable {
         switch klasse {
         case 1: ["Schau auf die Füsse. Welcher reicht weiter nach aussen?",
                  zweite ? "Prüfe beides. Der Fuss braucht Halt und Platz." : "Nimm einmal kurz und einmal weit. Suche das Schild, das stehen bleibt."]
-        case 2: ["Wohin rutscht die Karte, wenn du die Hülle drehst?", "Fahre vom Bild der Karte nach unten und nach oben. An welchem Rand soll die Karte anhalten?"]
+        case 2: zweite
+            ? ["Wohin rutscht die Karte, wenn du die Hülle umdrehst?",
+               "Prüfe beide Lagen. Welcher Rand ist jeweils unten und muss die Karte aufhalten?"]
+            : ["Welcher Rand stoppt die Karte, wenn du sie von oben einsteckst?",
+               "Stell die Hülle aufrecht hin. Wo hält die Karte an und wo muss eine weitere hineinpassen?"]
         case 3: ["Betrachte nur die erste Spalte.", "Sprich die obere Reihe langsam. Tausche bei jeder Kreuzung darüber und darunter."]
         case 4: ["Berühren sich die Zahnräder?", "Bei jedem Kontakt kehrt die Richtung um. Zeichne für jedes Rad einen kleinen Drehpfeil in die Luft."]
         case 5: ["Vergleiche erst die beiden Reihen.", "Lege Tasche A oben und B unten. Drehe beide Spitzen in die gewünschte Richtung."]

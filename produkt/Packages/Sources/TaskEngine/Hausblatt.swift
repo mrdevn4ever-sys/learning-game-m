@@ -64,7 +64,7 @@ public struct Hausblatt: Codable, Sendable, Equatable {
         let felder = [Lernsuche.massstabsfrage(auftrag), weg, fassung]
         let schutz = Lernsuche.schreibschutz(felder.map {
             $0.utf8.count <= 2_400 ? $0 : String(decoding: $0.utf8.prefix(2_400), as: UTF8.self)
-        })
+        }, feldgrenzen: true)
         if schutz == .hilfe { return .hilfe }
         guard auftrag.utf8.count <= 640, auftrag.count <= 160,
               weg.utf8.count <= 2_400, weg.count <= 600,
@@ -87,6 +87,14 @@ public struct Hausblatt: Codable, Sendable, Equatable {
 
     /// Die Fragehilfe kennt auch benachbarte Jahrgänge. Ein Hausblatt
     /// bietet nur Seiten an, die sich hier tatsächlich auswählen lassen.
+    public func verdecken(_ lektion: Lernlektion) -> Bool {
+        Lernsuche.aussageID(auftrag) == lektion.id
+    }
+
+    public func themenname(_ lektion: Lernlektion) -> String {
+        verdecken(lektion) ? "Aussage prüfen · " + lektion.fach.titel : lektion.titel
+    }
+
     public func themenvorschläge(in suche: Lernsuche) -> [Lernlektion] {
         guard kanton == suche.ort, klasse == suche.klasse,
               hinweis == nil, !auftrag.isEmpty else { return [] }
@@ -99,7 +107,7 @@ public struct Hausblatt: Codable, Sendable, Equatable {
         var gesehen = Set<String>()
         return funde.compactMap {
             let thema = $0.lektion
-            guard thema.stufe == klasse, gesehen.insert(thema.id).inserted,
+            guard !verdecken(thema), thema.stufe == klasse, gesehen.insert(thema.id).inserted,
                   kanton.fächer(stufe: klasse).contains(thema.fach),
                   Lernmaterial.fachthemen(fach: thema.fach, stufe: klasse, kanton: kanton).contains(thema)
             else { return nil }

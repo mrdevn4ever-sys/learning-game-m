@@ -3,6 +3,46 @@ import Testing
 @testable import TaskEngine
 
 struct KlangblickTests {
+    @Test func notenanfaengeUndSilbenSindKeinePausen() throws {
+        for (code, motiv, feld, wort) in [("MU.6.B.1.c", "E---G-DC", 1, "Note"),
+                                          ("MU.6.A.1.1f", "EFD-G-CE", 3, "Silbe")] {
+            let s = try #require(Lernstation.finden(code))
+            var h = Lernreise()
+            _ = h.anwenden(.profil(.luzern, s.klasse), zeit: 100)
+            let id = Stationsjournal.Kennung(code, .luzern, 1)
+            try #require(h.anwenden(.stationV1(id, .öffnen), zeit: 100) == true)
+            let blatt = try #require(h.stationen.blatt(.luzern, code))
+            var r = try #require(blatt.musik)
+            #expect(r.lesart == Klangraster.zählweise(code, motiv))
+            #expect(r.bezeichnung(.pause) == "Kein neuer Einsatz")
+            #expect(!Klangraster.anleitung.contains("Pause") && !Klangraster.frage.contains("Pause"))
+            try #require(r.anwenden(.zeichen, hilfen: 0) == true)
+            let spur = r.gleich
+            try #require(r.anwenden(.wählen(spur), hilfen: 0) == true)
+            for (i, ton) in folge(motiv).enumerated() {
+                try #require(r.anwenden(.legen(i, i == feld ? .e : ton), hilfen: 0) == true)
+            }
+            try #require(r.anwenden(.prüfen, hilfen: 0) == true)
+            #expect(r.hinweis?.contains(wort) == true)
+            #expect(r.klangfragen.count == 2)
+            for text in [r.bericht, r.hinweis, r.vergleichstext, r.nachbau?.text].compactMap({ $0 }) {
+                #expect(!text.contains("Pause"))
+            }
+            for f in r.klangfragen {
+                #expect(!f.bilder.contains("Pause"))
+                #expect(f.antwort(f.stelle)?.contains("Pause") == false)
+            }
+        }
+    }
+
+    @Test func gleichesMotivMitAnderemCodeBehaeltSeinePausen() throws {
+        for (code, motiv) in [("MU.6.B.1.c", "CE-DCE--"), ("MU.6.A.1.1f", "E---G-DC")] {
+            let r = try #require(Klangraster(motiv: motiv, versuch: 1, code: code))
+            #expect(r.lesart == nil && r.bezeichnung(.pause) == "Pause")
+            #expect(r.klang(.vorlage) == Klangraster(motiv: motiv, versuch: 1)?.klang(.vorlage))
+        }
+    }
+
     private func folge(_ motiv: String) -> [Klangraster.Ton] {
         motiv.compactMap { Klangraster.Ton(rawValue: String($0)) }
     }

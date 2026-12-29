@@ -4884,6 +4884,76 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("aussage-weiter", "Hut", app)
     }
 
+    @MainActor func testHoerprobeFehlendesBuchUndErstvergleich() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let dritte = app.buttons["3. Klasse"]
+        XCTAssertTrue(dritte.waitForExistence(timeout: 8))
+        dritte.tap()
+        warteAufText("lernreise-sprachen", "Englisch", app)
+        XCTAssertTrue(element("lernreise-profilwechsel", app).waitForNonExistence(timeout: 8))
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-englisch", app)
+        tippe("lernen-post-englisch-3-post-v1", app)
+        tippe("post-mitlesen", app)
+        eingeben("post-eingabe", "rote Tasche", app)
+        tippe("post-vergleichen", app)
+        warteAufText("post-antwort", "Buch", app)
+        tippe("post-einzeln", app)
+        warteAufText("hoerspur-angabe", "Buch", app)
+        XCTAssertFalse(finde("hoerspur-pruefen", app).isEnabled)
+        XCTAssertFalse(element("hoerspur-beleg", app).exists)
+        let rot = finde("hoerspur-wahl-0", app).label == "rotes Buch" ? 0 : 1
+        tippe("hoerspur-wahl-\(rot)", app)
+        tippe("hoerspur-pruefen", app)
+        warteAufText("hoerspur-beleg", "blue book", app)
+        warteAufText("hoerspur-grund", "nochmals", app)
+        tippe("hoerspur-weiter", app)
+        tippe("hoerspur-wahl-\(1 - rot)", app)
+        tippe("hoerspur-pruefen", app)
+        warteAufText("hoerspur-grund", "Jetzt passt", app)
+        tippe("hoerspur-weiter", app)
+        warteAufText("hoerspur-angabe", "Tasche", app)
+        tippe("hoerspur-zu", app)
+        warteAufText("post-antwort", "Buch", app)
+        XCTAssertEqual(finde("post-eingabe", app).value as? String, "rote Tasche")
+    }
+
+    @MainActor func testBildRadiererNachRueckgaengigWiederStempeln() {
+        let app = start()
+        praxis("gestalten", 1, app)
+        XCTAssertFalse(finde("bild-radieren", app).isEnabled)
+        tippe("bild-feld-0", app)
+        tippe("bild-radieren", app)
+        tippe("bild-rueckgaengig", app)
+        XCTAssertEqual(finde("bild-feld-0", app).value as? String, "Leer")
+        XCTAssertFalse(finde("bild-radieren", app).isEnabled)
+        XCTAssertTrue(finde("bild-feld-1", app).isEnabled)
+        tippe("bild-feld-1", app)
+        XCTAssertNotEqual(finde("bild-feld-1", app).value as? String, "Leer")
+        XCTAssertTrue(finde("bild-radieren", app).isEnabled)
+    }
+
+    @MainActor func testHausblattFarbfrageOhneAntwortImTitel() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let zweite = app.buttons["2. Klasse"]
+        XCTAssertTrue(zweite.waitForExistence(timeout: 8))
+        zweite.tap()
+        XCTAssertTrue(finde("lernreise-klasse", app).wait(for: \.label, toEqual: "2. Klasse", timeout: 8))
+        XCTAssertTrue(element("lernreise-profilwechsel", app).waitForNonExistence(timeout: 8))
+        tippe("lernreise-hausaufgaben", app)
+        eingeben("haus-auftrag", "Was passiert, wenn ich weisse Deckfarbe in Blau mische ?", app)
+        tippe("haus-tastatur", app)
+        tippe("haus-finden", app)
+        warteAufText("haus-nachlesen", "Aussage prüfen", app)
+        XCTAssertFalse(element("haus-treffer-gestalten-2-mischung-v1", app).exists)
+        XCTAssertFalse(finde("haus-nachlesen", app).label.contains("heller"))
+        tippe("haus-nachlesen", app)
+        XCTAssertTrue(finde("wissen-thema", app).label.contains("Aussage prüfen"))
+        XCTAssertFalse(element("wissen-thema", app).label.contains("heller"))
+    }
+
     @MainActor func testAussageZweiEntwuerfeUndLeererNeustart() {
         let app = start()
         reimprobe(app)

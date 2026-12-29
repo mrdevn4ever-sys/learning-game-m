@@ -221,7 +221,7 @@ struct HausaufgabenView: View {
                 }.accessibilityIdentifier("haus-wort-wieder")
             }
             if let thema = bisherigesThema, blatt.thema == nil {
-                Button("«\(thema.titel)» wieder als Thema wählen") {
+                Button("«\(blatt.themenname(thema))» wieder als Thema wählen") {
                     blatt.thema = thema.id
                     schreibt = nil
                 }.accessibilityIdentifier("haus-thema-wieder")
@@ -356,7 +356,14 @@ struct HausaufgabenView: View {
             } label: {
                 Label("Alle Fächer · " + klasse, systemImage: "books.vertical")
             }.accessibilityIdentifier("haus-themen")
-            if let l = blatt.lektion {
+            if let l = blatt.lektion, blatt.verdecken(l) {
+                NavigationLink {
+                    LernlektionView(lektion: l, einstieg: .mitmachen, aussageOffen: true)
+                } label: {
+                    Label(blatt.themenname(l), systemImage: "book").frame(minHeight: 44)
+                }.accessibilityIdentifier("haus-aussage-thema")
+                Button("Thema abwählen") { blatt.thema = nil }
+            } else if let l = blatt.lektion {
                 Text(l.fach.titel + " · " + l.titel).font(.headline)
                 Hausbeispiel(lektion: l, kanton: blatt.kanton).id("beispiel-\(blattID)-\(l.id)")
                 if let f = Freifrage.zumThema(l, ort: blatt.kanton) {
@@ -640,7 +647,7 @@ private struct Hausthemen: View {
                             blatt.thema = l.id
                             zurück()
                         } label: {
-                            Label(l.titel, systemImage: blatt.thema == l.id ? "checkmark.circle.fill" : fach.symbol)
+                            Label(blatt.themenname(l), systemImage: blatt.thema == l.id ? "checkmark.circle.fill" : fach.symbol)
                                 .frame(minHeight: 44)
                         }.accessibilityIdentifier("haus-thema-" + l.id)
                     }

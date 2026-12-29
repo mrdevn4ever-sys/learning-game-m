@@ -3,9 +3,9 @@ import Foundation
 /// Eine Wiedergabe und eine gelegte Folge sind zwei verschiedene Ereignisse.
 /// Der Vergleich kennt weder Mikrofon noch Lautstärke oder Verhalten des Kindes.
 public struct Klangraster: Equatable, Sendable {
-    public static let frage = "Höre die Vorlage und dann A und B. Wo bleiben die Pausen an den gleichen Stellen, obwohl es schneller geht?"
+    public static let frage = "Höre die Vorlage und dann A und B. Wo beginnen die Töne an den gleichen Stellen, obwohl es schneller geht?"
     public static let zeichenhilfe = "Du kannst die Folgen als Zeichen öffnen. Von tief nach hoch hörst du C, D, E, F, G. Ein Strich steht für eine Pause."
-    public static let anleitung = "Wähle A oder B. Baue dann die Vorlage mit acht Schlägen nach. Wähle einen Platz und setze einen Ton oder eine Pause. Vergleiche deine Folge und erfinde eine eigene Variante."
+    public static let anleitung = "Wähle A oder B. Baue dann die Vorlage mit acht Schlägen nach. Setze an jedem Platz einen Ton oder einen Strich. Vergleiche deine Folge und erfinde eine eigene Variante."
 
     public enum Ton: String, Codable, CaseIterable, Sendable {
         case c = "C", d = "D", e = "E", f = "F", g = "G", pause = "-"
@@ -42,7 +42,7 @@ public struct Klangraster: Equatable, Sendable {
         public let hinweis: String
 
         fileprivate var stand: String {
-            let muster = abstände ? "Einsätze und Pausen passen" : "Einsätze oder Pausen verschieden"
+            let muster = abstände ? "Einsätze passen" : "Einsätze verschieden"
             let höhe = gleich ? "Tonhöhen passen" : abstände ? "andere Tonhöhen" : "Tonhöhen offen"
             return muster + ", " + höhe + ". Hilfen · \(hilfen). " + (mitZeichen ? "Mit Zeichen." : "Ohne Zeichen.")
         }
@@ -57,6 +57,10 @@ public struct Klangraster: Equatable, Sendable {
     }
 
     private let ziel, anders: [Ton]
+    public let lesart: Zählweise?
+    public func bezeichnung(_ t: Ton) -> String {
+        t == .pause ? (lesart?.strich ?? t.name) : t.name
+    }
     let gleich: Spur
     public private(set) var starts = Set<Spur>()
     public private(set) var sichtbar = false
@@ -101,7 +105,7 @@ public struct Klangraster: Equatable, Sendable {
         return letzter.hinweis
     }
 
-    init?(motiv: String, versuch: Int) {
+    init?(motiv: String, versuch: Int, code: String? = nil) {
         guard versuch > 0, motiv.utf8.count == 8 else { return nil }
         let töne = motiv.compactMap { Ton(rawValue: String($0)) }
         guard töne.count == 8, töne[0] != .pause, Set(töne).count >= 3,
@@ -114,6 +118,7 @@ public struct Klangraster: Equatable, Sendable {
         let i = grenzen[(seed + versuch % grenzen.count) % grenzen.count]
         var andere = töne
         andere.swapAt(i, i + 1)
+        lesart = code.flatMap { Self.zählweise($0, motiv) }
         ziel = töne
         anders = andere
         gleich = seed.isMultiple(of: 2) == versuch.isMultiple(of: 2) ? .a : .b
@@ -129,6 +134,9 @@ public struct Klangraster: Equatable, Sendable {
     public var vergleichstext: String? {
         guard let wahl else { return nil }
         let korrekt = wahl.passt ? "Das passt." : "Hör oder schau nochmals hin."
+        if lesart != nil {
+            return "\(korrekt) Bei \(gleich.rawValue) beginnen die Töne auf denselben Plätzen wie in der Vorlage. Beide Folgen sind schneller."
+        }
         return "\(korrekt) Bei \(gleich.rawValue) bleiben die Pausen auf den gleichen Plätzen wie in der Vorlage. Beide Folgen sind schneller."
     }
 
@@ -180,7 +188,10 @@ public struct Klangraster: Equatable, Sendable {
     private func prüfen(_ f: [Ton], hilfen: Int) -> Vergleich {
         let stelle = ziel.indices.first { (ziel[$0] == .pause) != (f[$0] == .pause) }
         let tipp: String
-        if let i = stelle {
+        if let i = stelle, let lesart {
+            tipp = "Schlag \(i + 1) · " + (ziel[i] == .pause ? lesart.hinweis :
+                    "Hier beginnt ein neuer Ton. Wähle einen Buchstaben.")
+        } else if let i = stelle {
             tipp = "Schlag \(i + 1) · " + (ziel[i] == .pause ? "Hier ist eine Pause. Lass Platz für die Stille." :
                     "Hier klingt etwas. Setze einen Ton und zähle die Schläge weiter.")
         } else if let i = ziel.indices.first(where: { ziel[$0] != f[$0] }) {

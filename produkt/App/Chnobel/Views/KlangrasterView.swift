@@ -106,7 +106,7 @@ struct KlangrasterView: View {
         if r.wahl == nil {
             if r.wählbar {
                 ForEach([Klangraster.Spur.a, .b], id: \.rawValue) { s in
-                    Button("Die Pausen passen bei " + s.rawValue) { senden(.wählen(s)) }
+                    Button((zählweise == nil ? "Die Pausen passen bei " : "Die Einsätze passen bei ") + s.rawValue) { senden(.wählen(s)) }
                         .accessibilityIdentifier("klang-wahl-" + s.rawValue)
                 }
             } else {
@@ -140,7 +140,7 @@ struct KlangrasterView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(name + " · " + töne.enumerated().map { "\($0.offset + 1) " + $0.element.name }.joined(separator: ", ")))
+        .accessibilityLabel(Text(name + " · " + töne.enumerated().map { "\($0.offset + 1) " + r.bezeichnung($0.element) }.joined(separator: ", ")))
         .accessibilityIdentifier("klang-bild-" + name)
     }
 
@@ -149,7 +149,9 @@ struct KlangrasterView: View {
         Text(r.gestaltet ? "Deine Variante" : "Baue die Vorlage nach").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text("Von tief nach hoch · C, D, E, F, G. Beim Strich bleibt die App still. Jede Zeile im Tonbild dauert vier Schläge.")
         if r.bearbeitet {
-            Text("Wähle einen Schlag und setze darunter einen Ton oder eine Pause. Danach springt die Auswahl weiter.")
+            Text(zählweise == nil
+                 ? "Wähle einen Schlag und setze darunter einen Ton oder eine Pause. Danach springt die Auswahl weiter."
+                 : "Setze für einen neuen Ton einen Buchstaben. Sonst wähle «Kein neuer Einsatz». Danach springt die Auswahl weiter.")
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("klang-eingabe")
                 .accessibilityFocused($leseziel, equals: .eingabe)
@@ -209,7 +211,7 @@ struct KlangrasterView: View {
                     }.frame(maxWidth: .infinity, minHeight: 48)
                 }.buttonStyle(.bordered).tint(schlag == i ? .accentColor : .secondary)
                     .overlay { if schlag == i { RoundedRectangle(cornerRadius: 12).stroke(Color.accentColor, lineWidth: 3).allowsHitTesting(false) } }
-                    .accessibilityLabel("Schlag \(i + 1), " + (r.raster[i]?.name ?? "leer"))
+                    .accessibilityLabel("Schlag \(i + 1), " + (r.raster[i].map { r.bezeichnung($0) } ?? "leer"))
                     .accessibilityAddTraits(schlag == i ? .isSelected : [])
                     .accessibilityIdentifier("klang-feld-\(i)")
             }
@@ -223,9 +225,10 @@ struct KlangrasterView: View {
                     platz = ((i + 1)..<8).first { r.raster[$0] == nil } ??
                         (0..<i).first { r.raster[$0] == nil } ?? min(7, i + 1)
                 } label: {
-                    Text(t.name).frame(maxWidth: .infinity, minHeight: 44)
+                    Text(r.bezeichnung(t)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                 }.buttonStyle(.borderedProminent)
-                    .accessibilityLabel(t.name + " auf Schlag \(schlag + 1)")
+                    .accessibilityLabel(r.bezeichnung(t) + " auf Schlag \(schlag + 1)")
                     .accessibilityIdentifier("klang-ton-" + t.rawValue)
             }
         }

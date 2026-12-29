@@ -66,6 +66,16 @@ public struct Bildatelier: Sendable {
         public let text: String
         public let herkunft: Herkunft
         public let hilfen: Int
+
+        public func rückmeldung(_ gespräch: String) -> [String] {
+            guard stand != .leer else { return [text] }
+            var teile = [text, herkunft.rawValue]
+            if vorlageGeöffnet { teile.append("Vor dem Vergleich war die Vorlage offen.") }
+            if hilfen == 1 { teile.append("Vor dem Vergleich war eine Hilfe offen.") }
+            if hilfen == 2 { teile.append("Vor dem Vergleich waren zwei Hilfen offen.") }
+            if nachRückmeldung { teile.append("Dies ist ein weiterer Vergleich.") }
+            return teile + [gespräch]
+        }
         public let vorlageGeöffnet: Bool
         public let nachRückmeldung: Bool
     }

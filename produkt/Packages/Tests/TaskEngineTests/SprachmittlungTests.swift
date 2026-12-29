@@ -2,6 +2,137 @@ import Testing
 import TaskEngine
 
 struct SprachmittlungTests {
+    @Test func zeichenVerbrauchenKeinenErstvergleich() throws {
+        for s in Sprachmittlung.alle {
+            var r = try #require(Nachrichtenrunde(s))
+            for nr in 0...1 {
+                r.mitlesen()
+                for text in ["???", "…", "🙂", " — ", "!", "  ", "?", String(repeating: "B", count: 201)] {
+                    let fehlend = r.prüfen(text)
+                    #expect(fehlend == nil && r.erste == nil && r.letzte == nil)
+                    #expect(r.nachhören(folge: 0) == nil)
+                }
+                let muster = r.aktuell.beispiel
+                let erster = r.prüfen(muster)
+                #expect(erster?.nachRückmeldung == false && erster?.stand == .passend)
+                if nr == 0 { r.weiter() }
+            }
+        }
+    }
+
+    @Test func alleHilfenUndBeispielNebeneinander() throws {
+        for wort in [false, true] {
+            for tipps in 0...2 {
+                for beispiel in [false, true] {
+                    var r = try französisch()
+                    r.mitlesen()
+                    if wort { r.einsteigen() }
+                    if beispiel { r.zeigen() }
+                    for _ in 0..<tipps { r.helfen() }
+                    let meldung = r.aktuell.beispiel
+                    let a = r.prüfen(meldung)
+                    let v = try #require(a)
+                    #expect(v.hilfen == tipps + (wort ? 1 : 0))
+                    #expect(v.hilfetext.contains("Beispiel") == beispiel)
+                    #expect(v.hilfetext.contains("Hilfe") == (v.hilfen > 0))
+                    if v.hilfen > 0 { #expect(v.hilfetext.contains(["", "Eine Hilfe", "Zwei Hilfen", "Drei Hilfen"][v.hilfen])) }
+                    r.prüfen(meldung)
+                    #expect(r.letzte?.hilfetext.contains("weiterer Versuch") == true)
+                    #expect(r.erste == v)
+                }
+            }
+        }
+    }
+
+    @Test func alleSechszehnNachrichtenMitBelegUndKorrektur() throws {
+        var stellen = 0
+        for s in Sprachmittlung.alle {
+            var r = try #require(Nachrichtenrunde(s))
+            for (nr, m) in s.meldungen.enumerated() {
+                r.mitlesen()
+                r.prüfen("Ein eigener Wortlaut")
+                let alt = r.erste
+                for folge in 0..<8 {
+                    var ü = try #require(r.nachhören(folge: folge))
+                    #expect(ü.start.contains("offen"))
+                    #expect(ü.anzahl == m.teile.count && ü.nachricht == m.ton)
+                    for (i, t) in m.teile.enumerated() {
+                        stellen += 1
+                        let richtig = (folge >> i) & 1
+                        #expect(ü.name == t.name)
+                        #expect(ü.beleg == nil && ü.begründung == nil && ü.tipp == nil)
+                        #expect(t.formen.contains(ü.möglichkeiten[richtig]))
+                        #expect(t.verwechselt.contains(ü.möglichkeiten[1 - richtig]))
+                        let anfang = ü
+                        ü.weiter(bei: i)
+                        ü.helfen(bei: i - 1)
+                        ü.wählen(richtig, bei: i - 1)
+                        ü.wählen(2, bei: i)
+                        ü.prüfen(bei: i)
+                        #expect(ü == anfang)
+                        ü.helfen(bei: i)
+                        #expect(ü.tipp == t.hilfe)
+                        ü.wählen(1 - richtig, bei: i)
+                        ü.prüfen(bei: i)
+                        #expect(!ü.passt && ü.geprüft && ü.tipp == nil)
+                        let quelle = try #require(ü.beleg)
+                        #expect(m.ton.contains(quelle) && !quelle.isEmpty)
+                        let falsch = ü
+                        ü.wählen(richtig, bei: i)
+                        #expect(ü == falsch)
+                        ü.weiter(bei: i)
+                        #expect(ü.platz == i && ü.wahl == nil && ü.beleg == nil)
+                        ü.wählen(richtig, bei: i)
+                        ü.prüfen(bei: i)
+                        #expect(ü.passt && ü.begründung?.hasPrefix("Jetzt passt es.") == true)
+                        ü.weiter(bei: i)
+                    }
+                    #expect(ü.fertig && ü.möglichkeiten.isEmpty && ü.tipp == nil && ü.name == nil)
+                    let ende = ü
+                    ü.wählen(0, bei: ü.anzahl)
+                    ü.prüfen(bei: ü.anzahl)
+                    ü.weiter(bei: ü.anzahl)
+                    #expect(ü == ende && r.erste == alt && r.letzte == alt)
+                }
+                if nr == 0 { r.weiter() }
+            }
+        }
+        #expect(stellen == 288)
+    }
+
+    @Test func fehlendeOderVerwechselteAngabeZuerst() throws {
+        for s in Sprachmittlung.alle {
+            var r = try #require(Nachrichtenrunde(s))
+            for (nr, m) in s.meldungen.enumerated() {
+                r.mitlesen()
+                for (i, t) in m.teile.enumerated() {
+                    let rest = m.teile.indices.filter { $0 != i }.map { m.teile[$0].formen[0] }
+                    r.prüfen(rest.joined(separator: ", "))
+                    #expect(r.letzte?.stand == .teilweise([i]))
+                    #expect(r.nachhören(folge: 1)?.name == t.name)
+                    var teile = m.teile.map { $0.formen[0] }
+                    teile[i] = try #require(t.verwechselt.first)
+                    r.prüfen(teile.joined(separator: ", "))
+                    #expect(r.letzte?.stand == .vergleichen(i))
+                    #expect(r.nachhören(folge: 2)?.name == t.name)
+                }
+                if nr == 0 { r.weiter() }
+            }
+        }
+    }
+
+    @Test func wegUndSelbstkorrekturAusDemOriginal() throws {
+        let en = try #require(Sprachmittlung.angebot(.englisch, klasse: 5, kanton: .bern))
+        var r = try #require(Nachrichtenrunde(en))
+        r.mitlesen()
+        r.prüfen("Park, Bibliothek")
+        #expect(r.nachhören(folge: 3)?.start.contains("unterwegs") == true)
+        #expect(r.nachhören(folge: 3)?.name == "Zwischenstation")
+        let bestellung = try #require(Sprachmittlung.angebot(.englisch, klasse: 4, kanton: .luzern))
+        let m = bestellung.meldungen[1]
+        #expect(m.ton.contains("Sorry, I mean") && m.teile[1].hilfe.contains("Sorry, I mean"))
+    }
+
     private func französisch() throws -> Nachrichtenrunde {
         let serie = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 5, kanton: .luzern))
         return try #require(Nachrichtenrunde(serie))

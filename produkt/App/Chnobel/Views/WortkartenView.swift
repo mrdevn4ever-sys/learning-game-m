@@ -64,10 +64,11 @@ struct WortkartenView: View {
 
     private func liste(_ jetzt: Int64) -> some View {
         let alle = Sprachjournal.vorrat(ort, klasse, fach)
-        let gruppe = alle.filter { s in
+        let treffer = alle.filter { s in
             (suche.isEmpty || richtung.aufgabe(s).localizedStandardContains(suche)
-                || s.bereich.localizedStandardContains(suche) || s.code.localizedStandardContains(suche)) && (!nurFällige || journal.stand(s, richtung, jetzt: jetzt) == .fällig)
+                || s.bereich.localizedStandardContains(suche) || s.code.localizedStandardContains(suche))
         }
+        let gruppe = treffer.filter { !nurFällige || journal.stand($0, richtung, jetzt: jetzt) == .fällig }
         let geordnet = journal.sortieren(gruppe, richtung, jetzt: jetzt)
         let vorschlag = Wortrunde(journal: journal, ort: ort, klasse: klasse, fach: fach,
                                   richtung: richtung, auswahl: gruppe, jetzt: jetzt)
@@ -99,7 +100,7 @@ struct WortkartenView: View {
             }
             Section("\(geordnet.count) von \(alle.count) Karten") {
                 if geordnet.isEmpty {
-                    Text(nurFällige ? "In dieser Auswahl ist heute nichts fällig." : "Kein Treffer. Versuche ein kürzeres Wort.")
+                    Text(journal.leereAuswahl(treffer, richtung: richtung, jetzt: jetzt))
                 }
                 ForEach(geordnet) { s in
                     let stand = journal.stand(s, richtung, jetzt: jetzt)
@@ -805,11 +806,13 @@ struct Satzliste: View {
 
     private func liste(_ jetzt: Int64) -> some View {
         let vorrat = Sprachjournal.vorrat(ort, klasse, fach)
-        let auswahl = vorrat.filter { s in
-            let stand = journal.satzstand(s, jetzt: jetzt)
-            let passt = suche.isEmpty || [s.code, s.wort ?? "", s.sinn ?? "", s.titel]
+        let treffer = vorrat.filter { s in
+            suche.isEmpty || [s.code, s.wort ?? "", s.sinn ?? "", s.titel]
                 .contains { $0.localizedStandardContains(suche) }
-            return passt && (!wiederholen || stand == .offen || stand == .fällig)
+        }
+        let auswahl = treffer.filter { s in
+            let stand = journal.satzstand(s, jetzt: jetzt)
+            return !wiederholen || stand == .offen || stand == .fällig
         }
         return List {
             Section {
@@ -825,7 +828,7 @@ struct Satzliste: View {
             }
             Section("\(auswahl.count) von \(vorrat.count) Satzpaaren") {
                 if auswahl.isEmpty {
-                    Text(wiederholen ? "In dieser Auswahl ist kein Satz offen oder fällig." : "Kein Treffer. Versuche einen Teil des Wortes.")
+                    Text(journal.leereAuswahl(treffer, richtung: nil, jetzt: jetzt))
                 }
                 ForEach(journal.satzfolge(auswahl, jetzt: jetzt)) { s in
                     let stand = journal.satzstand(s, jetzt: jetzt)
@@ -1050,9 +1053,9 @@ struct Satzblatt: View {
             if bestätigt {
                 let jetzt = Int64(Date().timeIntervalSince1970)
                 let termin = journal.satztermin(s, jetzt: jetzt)
-                Text(termin?.hinweis ?? "Der Zeitpunkt für die Wiederholung ist offen.")
+                Text(termin?.ansage(jetzt: jetzt) ?? "Der Zeitpunkt für die Wiederholung ist offen.")
                     .accessibilityIdentifier("satz-wiederholen")
-                if let termin {
+                if let termin, termin.ab > jetzt {
                     Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(termin.ab))
                         .formatted(date: .abbreviated, time: .shortened)).font(.callout)
                 }

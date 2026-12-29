@@ -263,7 +263,7 @@ public struct Stationsjournal: Equatable, Sendable {
                 neu.werk = werk
             }
             if s.musikstation {
-                guard let motiv = s.motiv, let musik = Klangraster(motiv: motiv, versuch: id.nummer) else { return false }
+                guard let motiv = s.motiv, let musik = Klangraster(motiv: motiv, versuch: id.nummer, code: s.code) else { return false }
                 neu.musik = musik
             }
             if s.sportplanung {

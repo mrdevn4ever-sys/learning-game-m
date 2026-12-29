@@ -3,6 +3,17 @@ import Testing
 @testable import TaskEngine
 
 struct WortterminTests {
+    @Test func leereAuswahlUnterscheidetZeitSucheUndRichtung() throws {
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        var h = Lernreise()
+        try schritt(&h, .profil(.luzern, s.klasse), 100)
+        try karte(&h, s, .schreiben, .gleich, 200)
+        #expect(h.sprache.leereAuswahl([s], richtung: .schreiben, jetzt: 199).contains("unklar"))
+        #expect(h.sprache.leereAuswahl([], richtung: .schreiben, jetzt: 199).contains("Kein Treffer"))
+        #expect(h.sprache.leereAuswahl([s], richtung: .verstehen, jetzt: 199).contains("gerade"))
+        #expect(h.sprache.leereAuswahl([s], richtung: .schreiben, jetzt: 200).contains("gerade"))
+    }
+
     private let tag: Int64 = 86_400
 
     private func schritt(_ h: inout Lernreise, _ aktion: Lernreise.Aktion, _ zeit: Int64) throws {

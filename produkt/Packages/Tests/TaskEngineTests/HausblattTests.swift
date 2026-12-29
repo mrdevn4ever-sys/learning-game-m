@@ -3,6 +3,28 @@ import Testing
 import TaskEngine
 
 struct HausblattTests {
+    @Test func feldgrenzenTrennenKeineVollstaendigenHilferufe() {
+        var b = Hausblatt(kanton: .luzern, klasse: 3)
+        b.auftrag = "Hilf"
+        b.weg = "mir!"
+        #expect(b.hinweis == .hilfe)
+        b.fassung = "Meine Adresse"
+        #expect(b.hinweis == .hilfe)
+        b.auftrag = "Ich"
+        b.weg = "brauche"
+        b.fassung = "Hilfe"
+        #expect(b.hinweis == .hilfe)
+        b.auftrag = "Mein"
+        b.weg = "Name"
+        b.fassung = ""
+        #expect(b.hinweis == .privat)
+        b.auftrag = "Hilf mir bei Brüchen"
+        b.weg = "Ich zeichne zwei Teile."
+        #expect(b.hinweis == nil)
+        b.auftrag = "Was ist eine Blüte?"
+        #expect(b.hinweis == nil)
+    }
+
     @Test func verbzusatzGehoertZumSelbenSatzUndIstKeineOrtsangabe() {
         #expect(Auftragswort.ideen("Zähle die Bücher auf dem Tisch.").isEmpty)
         #expect(Auftragswort.ideen("Fasse den Ball. Arbeitet zusammen.").isEmpty)

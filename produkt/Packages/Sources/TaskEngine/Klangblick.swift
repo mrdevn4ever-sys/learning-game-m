@@ -11,16 +11,21 @@ public struct Klangblick: Equatable, Sendable {
         return (liste + [auftrag].compactMap { $0 }).joined(separator: " ")
     }
 
-    static func wechsel(_ a: Ton, _ b: Ton, _ platz: Int) -> String {
+    static func wechsel(_ a: Ton, _ b: Ton, _ platz: Int, _ art: Klangraster.Zählweise? = nil) -> String {
         let start = "Schlag \(platz) · "
+        if art != nil {
+            if a == .pause { return start + "In der ersten Folge steht ein Strich. In der zweiten beginnt hier \(b.name)." }
+            if b == .pause { return start + "In der ersten Folge beginnt \(a.name). In der zweiten steht hier ein Strich, also kein neuer Einsatz." }
+        }
         if a == .pause { return start + "Aus der Pause wird \(b.name)." }
         if b == .pause { return start + "Statt \(a.name) ist hier eine Pause." }
         let richtung = b.hertz > a.hertz ? "höher" : "tiefer"
         return start + "\(b.name) klingt \(richtung) als \(a.name)."
     }
 
-    init(_ a: [Ton], _ b: [Ton], code: String?) {
-        unterschiede = a.indices.compactMap { a[$0] == b[$0] ? nil : Self.wechsel(a[$0], b[$0], $0 + 1) }
+    init(_ a: [Ton], _ b: [Ton], code: String?, art: Klangraster.Zählweise? = nil) {
+        let lesart = art ?? code.flatMap { Klangraster.zählweise($0, a.map(\.rawValue).joined()) }
+        unterschiede = a.indices.compactMap { a[$0] == b[$0] ? nil : Self.wechsel(a[$0], b[$0], $0 + 1, lesart) }
         auftrag = code.flatMap { Self.impuls($0, a, b) }
     }
 
@@ -71,19 +76,22 @@ public struct Klangblick: Equatable, Sendable {
 /// im Lernstand. Beide Tonfolgen lassen sich auch als Zeichen lesen.
 public struct Klangfrage: Equatable, Sendable {
     public let erste, zweite: [Klangraster.Ton]
+    private let art: Klangraster.Zählweise?
     public let stelle: Int
     public let teil: Int
     public var frage: String { "Zähle hier von eins bis vier. Auf welchem Schlag unterscheiden sich die beiden Folgen zum ersten Mal?" }
     public var bilder: String {
         func zeile(_ töne: [Klangraster.Ton]) -> String {
-            töne.enumerated().map { "\($0.offset + 1) " + $0.element.name }.joined(separator: ", ")
+            töne.enumerated().map { i, t in
+                String(i + 1) + " " + (t == .pause ? (art?.strich ?? t.name) : t.name)
+            }.joined(separator: ", ")
         }
         return "Erste Folge · " + zeile(erste) + ".\nZweite Folge · " + zeile(zweite) + "."
     }
     public func klang(zweite wahl: Bool) -> Data { Klangraster.wav(wahl ? zweite : erste, schnell: false) }
     public func antwort(_ n: Int) -> String? {
         guard (1...4).contains(n) else { return nil }
-        if n == stelle { return "Genau. " + Klangblick.wechsel(erste[n - 1], zweite[n - 1], n) }
+        if n == stelle { return "Genau. " + Klangblick.wechsel(erste[n - 1], zweite[n - 1], n, art) }
         if n < stelle {
             return "Bis einschliesslich Schlag \(n) sind beide gleich. Zähle weiter und vergleiche den nächsten Platz."
         }
@@ -93,7 +101,8 @@ public struct Klangfrage: Equatable, Sendable {
         return "Auf Schlag \(n) steht zweimal dasselbe. Suche den ersten Unterschied weiter vorne."
     }
 
-    fileprivate init?(_ töne: [Klangraster.Ton], teil: Int) {
+    fileprivate init?(_ töne: [Klangraster.Ton], teil: Int, art: Klangraster.Zählweise?) {
+        self.art = art
         let start = (teil - 1) * 4
         let a = Array(töne[start..<(start + 4)])
         let klingend = a.indices.filter { a[$0] != .pause }
@@ -120,18 +129,25 @@ public struct Klangfrage: Equatable, Sendable {
 public extension Klangraster {
     var klangfragen: [Klangfrage] {
         guard letzter != nil, !bearbeitet else { return [] }
-        return [1, 2].compactMap { Klangfrage(spur(.vorlage), teil: $0) }
+        return [1, 2].compactMap { Klangfrage(spur(.vorlage), teil: $0, art: lesart) }
     }
     var nachbau: Klangblick? {
         guard let letzter, !bearbeitet else { return nil }
-        return Klangblick(spur(.vorlage), letzter.felder, code: nil)
+        return Klangblick(spur(.vorlage), letzter.felder, code: nil, art: lesart)
     }
     func gestaltung(_ code: String) -> Klangblick? {
         guard letzter != nil, let töne = gestaltet ? folge : variante else { return nil }
-        return Klangblick(spur(.vorlage), töne, code: code)
+        return Klangblick(spur(.vorlage), töne, code: code, art: lesart)
     }
-    enum Zählweise: Sendable {
+    enum Zählweise: Equatable, Sendable {
         case noten, silben
+        public var strich: String { "Kein neuer Einsatz" }
+        public var hinweis: String {
+            switch self {
+            case .noten: "Hier dauert die Note noch an. Setze einen Strich und zähle weiter."
+            case .silben: "Halte die Silbe «ta» weiter. Setze einen Strich für den zweiten Platz."
+            }
+        }
         public var text: String {
             switch self {
             case .noten: "Klatsche am Anfang jeder Note. Zähle bei einem Strich weiter. Die halbe Note dauert vier Schritte, die Viertelnote zwei, jede Achtelnote einen. Die App spielt nur die Anfänge."

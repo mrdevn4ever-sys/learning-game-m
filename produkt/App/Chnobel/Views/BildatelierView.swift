@@ -243,7 +243,7 @@ private struct Ateliertisch: View {
             Button {
                 ton.stoppe()
                 atelier.zurück()
-                if atelier.bild.isEmpty { vorne = false }
+                if atelier.bild.isEmpty { vorne = false; radieren = false }
             } label: {
                 Label("Rückgängig", systemImage: "arrow.uturn.backward").frame(minHeight: 44)
             }
@@ -252,7 +252,7 @@ private struct Ateliertisch: View {
                 Label(radieren ? "Stempeln" : "Radierer", systemImage: radieren ? "paintbrush" : "eraser")
                     .frame(minHeight: 44)
             }
-            .accessibilityIdentifier("bild-radieren")
+            .disabled(atelier.bild.isEmpty).accessibilityIdentifier("bild-radieren")
             Button { ton.stoppe(); atelier.leeren(); radieren = false; vorne = false } label: {
                 Label("Leeres Blatt", systemImage: "rectangle").frame(minHeight: 44)
             }.disabled(atelier.bild.isEmpty).accessibilityIdentifier("bild-leeren")
@@ -269,14 +269,9 @@ private struct Ateliertisch: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(wert.text).font(.title3.bold()).accessibilityIdentifier("bild-ergebnis")
                 .accessibilityFocused($fokus, equals: .vergleich).id(Ziel.vergleich)
-            if wert.stand != .leer {
-                Text(wert.herkunft.rawValue)
-                if wert.vorlageGeöffnet { Text("Vor dem Vergleich war die Vorlage offen.") }
-                if wert.hilfen > 0 { Text("Vor dem Vergleich war eine Hilfe offen.") }
-                if wert.nachRückmeldung { Text("Dies ist ein weiterer Vergleich.") }
-                Text(atelier.gespräch)
-                vorlesen("Vergleich hören", wert.text + " " + wert.herkunft.rawValue + " " + atelier.gespräch)
-            }
+            let teile = wert.rückmeldung(atelier.gespräch)
+            ForEach(teile.indices.dropFirst(), id: \.self) { i in Text(teile[i]) }
+            vorlesen("Vergleich hören", teile.joined(separator: " "))
             Button("Zur Bildfläche") { zeigen(.tafel, scroll) }.frame(minHeight: 44)
             if wert.stand != .leer {
                 Button(atelier.zweite ? "Atelier schliessen" : "Zweites Bild beginnen") {

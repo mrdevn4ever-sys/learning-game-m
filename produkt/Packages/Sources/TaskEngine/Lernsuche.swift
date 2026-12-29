@@ -487,7 +487,15 @@ public struct Lernsuche: Sendable {
     private static func aussageform(_ text: String) -> String {
         var wert = text.lowercased().filter { !"«»„“”\"".contains($0) }
             .split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        if wert.hasSuffix("?") || wert.hasSuffix(".") { wert.removeLast() }
+        if wert.hasSuffix("?") || wert.hasSuffix(".") {
+            wert.removeLast()
+            if wert.last == " " { wert.removeLast() }
+        }
+        // Nur das feste Einleitungszeichen darf vom Wort getrennt stehen.
+        // Zahlen, Vorzeichen und Satzteile der Aussage bleiben unverändert.
+        if wert.hasPrefix("stimmt das ? ") {
+            wert = "stimmt das? " + wert.dropFirst("stimmt das ? ".count)
+        }
         return wert
     }
 
@@ -792,7 +800,7 @@ public struct Lernsuche: Sendable {
 
     // Lokale Vorsichtsprüfung für kurze Texte. Sie erkennt auffällige
     // Eingaben, keine beliebigen Namen oder Inhalte einer Zeichnung.
-    static func schreibschutz(_ texte: [String]) -> Hausblatt.Hinweis? {
+    static func schreibschutz(_ texte: [String], feldgrenzen: Bool = false) -> Hausblatt.Hinweis? {
         var privatGefunden = false
         for text in texte {
             let teile = Self.teile(text)
@@ -803,6 +811,25 @@ public struct Lernsuche: Sendable {
                     "mein geburtstag", "meine schule", "my name is", "i live", "je m appelle", "j habite"]
                     .contains(where: { (" " + satz + " ").contains(" " + $0 + " ") }) {
                 privatGefunden = true
+            }
+        }
+        if feldgrenzen {
+            // Vollständige Hilferufe dürfen auf zwei oder drei Felder verteilt
+            // sein. Verschiedene Antworten nicht als einen Sachtext auslegen.
+            let felder = texte.map { Self.teile($0) }.filter { !$0.isEmpty }
+            for i in felder.indices {
+                var stück = felder[i]
+                for j in (i + 1)..<felder.count {
+                    let nächste = felder[j]
+                    if stück.count + nächste.count <= 5 &&
+                        hilferufe.contains((stück + nächste).joined(separator: " ")) { return .hilfe }
+                    let grenze = (Array(stück.suffix(2)) + Array(nächste.prefix(2))).joined(separator: " ")
+                    if ["ich heisse", "mein name", "ich wohne", "mein geburtstag", "meine schule",
+                        "my name is", "i live", "je m appelle", "j habite"].contains(where: {
+                            (" " + grenze + " ").contains(" " + $0 + " ")
+                        }) { privatGefunden = true }
+                    stück += nächste
+                }
             }
         }
         return privatGefunden ? .privat : nil

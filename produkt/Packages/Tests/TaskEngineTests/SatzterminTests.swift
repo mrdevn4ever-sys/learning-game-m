@@ -3,6 +3,21 @@ import Testing
 @testable import TaskEngine
 
 struct SatzterminTests {
+    @Test func faelligeAnsageNachDemZweitenSatzUndUnklareZeit() throws {
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        var h = try start(s)
+        try satz(&h, s, 120, vertauscht: true)
+        try satz(&h, s, 130)
+        let t = try #require(h.sprache.satztermin(s, jetzt: 130))
+        #expect(t.ansage(jetzt: t.ab - 1) == t.hinweis)
+        #expect(t.ansage(jetzt: t.ab).contains("jetzt fällig"))
+        #expect(h.sprache.leereAuswahl([s], richtung: nil, jetzt: 110).contains("unklar"))
+        try satz(&h, s, 86_529)
+        try satz(&h, s, 86_531)
+        let neu = try #require(h.sprache.satztermin(s, jetzt: 86_531))
+        #expect(neu.ansage(jetzt: 86_531).contains("jetzt fällig"))
+    }
+
     private func start(_ s: Lernstation) throws -> Lernreise {
         var h = Lernreise()
         let ort = try #require(s.kanton)
