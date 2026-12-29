@@ -42,10 +42,10 @@ public struct Lektionsheft: Equatable, Sendable {
 
         public var hilfetext: String {
             switch hilfen {
-            case 0: "Kein Tipp im Teil «Mitmachen» war bei diesem Besuch bis zu dieser Angabe geöffnet."
-            case 1: "Bei diesem Besuch war im Teil «Mitmachen» der Tipp geöffnet."
-            case 2: "Bei diesem Besuch waren im Teil «Mitmachen» der Tipp und ein Schritt geöffnet."
-            default: "Bei diesem Besuch waren im Teil «Mitmachen» Tipp, Schritt und Lösungsweg geöffnet."
+            case 0: "Kein Tipp zur Hauptaufgabe im Teil «Mitmachen» war bei diesem Besuch bis zu dieser Angabe geöffnet."
+            case 1: "Bei diesem Besuch war im Teil «Mitmachen» zur Hauptaufgabe der Tipp geöffnet."
+            case 2: "Bei diesem Besuch waren im Teil «Mitmachen» zur Hauptaufgabe der Tipp und ein Schritt geöffnet."
+            default: "Bei diesem Besuch waren im Teil «Mitmachen» zur Hauptaufgabe Tipp, Schritt und Lösungsweg geöffnet."
             }
         }
 
@@ -159,7 +159,7 @@ public struct Lektionsheft: Equatable, Sendable {
 }
 
 extension Lektionsheft {
-    public static let speicherhinweis = "Im Heft und im Bericht für Erwachsene stehen deine Angabe und die geöffneten Tipps zur Hauptaufgabe bei «Mitmachen». Dein Entwurf und die Übung «Stimmt das?» bleiben auf dieser Seite. Es gibt keine Note."
+    public static let speicherhinweis = "Im Heft und im Bericht für Erwachsene stehen deine Angabe und die geöffneten Tipps zur Hauptaufgabe bei «Mitmachen». Dein Entwurf, «Stimmt das?», «Welche Idee passt?» und die Rechenfragen bleiben auf dieser Seite. Es gibt keine Note."
 
     public static func ansage(_ wahl: Angabe?) -> String {
         if let wahl {
@@ -226,6 +226,12 @@ public struct Aussageprobe: Equatable, Sendable {
         wert.utf8.count <= 2400 && wert.count <= 600
     }
     public var hinsehen: String? { verglichen ? beispielgrund : nil }
+
+    public func beimStart(mitTipp: Bool) -> Self {
+        var start = self
+        if mitTipp { start.helfen() }
+        return start
+    }
 
     public mutating func wählen(_ wert: Bool) { if !geprüft { wahl = wert } }
     public mutating func helfen() { if !geprüft { tippOffen = true } }

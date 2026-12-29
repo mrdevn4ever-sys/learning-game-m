@@ -4,6 +4,258 @@ import Testing
 
 struct LektionsheftTests {
 
+    private func zahlEinsetzen(_ n: Int, in r: inout Heftrechnung) {
+        while r.möglich(.löschen) { r.ausführen(.löschen) }
+        for z in String(n).compactMap(\.wholeNumberValue) { r.ausführen(.ziffer(z)) }
+    }
+
+    @Test func rechenpaareInAllenAktivenMathematiklektionenUndSonstNirgends() {
+        for kanton in Reisekanton.allCases {
+            var ids = Set<String>()
+            var proKlasse = [Int]()
+            for klasse in 1...6 {
+                var anzahl = 0
+                for fach in kanton.fächer(stufe: klasse) {
+                    for e in Heftfrage.liste(kanton, stufe: klasse, fach: fach) {
+                        let r = Heftrechnung.für(e.id)
+                        if fach == .mathematik {
+                            #expect(r?.id == e.id)
+                            ids.insert(e.id)
+                            anzahl += 1
+                        } else { #expect(r == nil) }
+                    }
+                }
+                proKlasse.append(anzahl)
+            }
+            #expect(proKlasse == [7, 8, 8, 7, 12, 12])
+            #expect(ids.count == 54 && ids == Set(Heftrechnung.übungen.keys))
+        }
+        #expect(Heftrechnung.für("ma-9-test") == nil)
+    }
+
+    @Test func rechenwegeMitNachgerechnetenErgebnissenBeiderAufgaben() throws {
+        let rechnungen: [(String, [Int])] = [
+            ("ma-1-differenz", [10-4, 7-5]),
+            ("ma-1-enten", [9-4, 6-2]),
+            ("ma-1-ergänzen", [8-3, 10-6]),
+            ("mathematik-1-paare-zusatz", [6-4, 8-5]),
+            ("mathematik-1-zerlegen-zusatz", [9-7, 7-3]),
+            ("ma-1-summe", [9+6, 7+5]),
+            ("ma-1-doppelt", [2*6, 2*8]),
+            ("ma-2-differenz", [15-8, 32-7]),
+            ("ma-2-doppelt", [2*27, 2*35]),
+            ("ma-2-reihen", [5*4, 3*7]),
+            ("ma-2-summe", [37+8, 58+6]),
+            ("ma-2-teilen", [24/4, 27/3]),
+            ("mathematik-2-spiegel-zusatz", [2*4, 14/2]),
+            ("mathematik-2-zehner-zusatz", [5*10+3, 80/10]),
+            ("ma-2-ergänzen", [80-74, 100-87]),
+            ("ma-3-differenz", [431-97, 684-198]),
+            ("ma-3-ergänzen", [800-563, 603-479]),
+            ("ma-3-geld", [500-365, 1000-760]),
+            ("ma-3-reihen", [9*7, 8*6]),
+            ("ma-3-teilen", [63/7, 72/9]),
+            ("mathematik-3-balken-zusatz", [13-8, 7*2-4*2]),
+            ("mathematik-3-raster-zusatz", [10-1, 5+4+1]),
+            ("ma-3-summe", [5*100+7, 8*100+3*10]),
+            ("ma-4-differenz", [913-698, 1000-748]),
+            ("ma-4-geld", [475+285, 1000-325-490]),
+            ("ma-4-reihen", [7*26, 12*18]),
+            ("ma-4-summe", [998+57, 783+249]),
+            ("ma-4-teilen", [432/8, 525/7]),
+            ("mathematik-4-kombinieren-zusatz", [4*6, 3*2*5]),
+            ("mathematik-4-schaetzen-zusatz", [500+300, 900-400]),
+            ("ma-5-anteil", [45/5*3, 56/8*5]),
+            ("ma-5-fläche", [9*7, 84/7]),
+            ("ma-5-geld", [2000-1245, 5000-3890]),
+            ("ma-5-mittelwert", [(5+8+14)/3, (11+13+16+8)/4]),
+            ("ma-5-preise", [1250/5, 1680/8]),
+            ("ma-5-reihen", [13*24, 18*32]),
+            ("ma-5-teilen", [672/8, 864/9]),
+            ("ma-5-uhr", [60-43+16, 60-55+60+8]),
+            ("ma-5-umfang", [2*(13+6), 46/2-15]),
+            ("mathematik-5-streifen-zusatz", [16/4*3, 15/3*2]),
+            ("ma-5-ausgleich", [3*6/2, (28-8)/5]),
+            ("mathematik-5-komma-zusatz", [90-84, 125+8]),
+            ("ma-6-anteil", [960/8*3, 1500/5*3]),
+            ("ma-6-ausgleich", [46+38-59, 96-27+13]),
+            ("ma-6-fläche", [32*25, 24*18-6*5]),
+            ("ma-6-geld", [10000-6325, 5000-1640-1895]),
+            ("ma-6-mittelwert", [(12+14+19+23)/4, 5*18-15-20-14-19]),
+            ("ma-6-preise", [42/6*11, 54*8/36]),
+            ("ma-6-reihen", [39*26, 21*48]),
+            ("ma-6-teilen", [1512/18, 2304/24]),
+            ("ma-6-uhr", [2*60+60/4, 3*60/4+18]),
+            ("ma-6-umfang", [2*(14+9), 2*(16+8)-2*(12+12)]),
+            ("mathematik-6-daten-zusatz", [9, (10+16)/2]),
+            ("mathematik-6-plaene-zusatz", [9*2000/100, 750*100/2500]),
+        ]
+        #expect(Set(rechnungen.map { $0.0 }) == Set(Heftrechnung.übungen.keys))
+        for (id, zahlen) in rechnungen {
+            var r = try #require(Heftrechnung.für(id))
+            for (i, z) in zahlen.enumerated() {
+                #expect(r.nummer == i + 1 && r.eingabe.isEmpty && r.weg == nil)
+                #expect(!r.hilfe && r.ersteAbgabe == nil && r.rückmeldung == nil)
+                zahlEinsetzen(z, in: &r)
+                #expect(r.eingabe == String(z))
+                r.ausführen(.prüfen)
+                #expect(r.stand == .passend && r.weg != nil && r.ersteAbgabe == z)
+                #expect(r.möglich(.weiter) == (i == 0))
+                if i == 0 { r.ausführen(.weiter) }
+            }
+        }
+    }
+
+    @Test func rechenwegeZeigenDiePassendeGegenfrageErstNachDemPruefen() throws {
+        for (id, paar) in Heftrechnung.übungen {
+            var r = try #require(Heftrechnung.für(id))
+            for f in paar {
+                zahlEinsetzen(f.vergleich, in: &r)
+                #expect(r.rückmeldung == nil && r.schritt == nil && r.weg == nil)
+                r.ausführen(.prüfen)
+                #expect(r.stand == .nochmals && r.rückmeldung == f.hinweis)
+                #expect(r.weg == nil && r.ersteAbgabe == f.vergleich)
+                #expect(!r.möglich(.prüfen) && !r.möglich(.weiter))
+                r.ausführen(.löschen)
+                #expect(r.rückmeldung == nil && r.ersteAbgabe == f.vergleich)
+                zahlEinsetzen(f.zahl, in: &r)
+                r.ausführen(.prüfen)
+                #expect(r.rückmeldung?.contains("neue Zahl") == true && r.weg == f.weg)
+                #expect(r.ersteAbgabe == f.vergleich)
+                r.ausführen(.weiter)
+            }
+        }
+    }
+
+    @Test func andereZahlFuehrtZuKeinerZuschreibung() throws {
+        for (id, paar) in Heftrechnung.übungen {
+            var r = try #require(Heftrechnung.für(id))
+            for f in paar {
+                let anders = try #require((0...2).first { $0 != f.zahl && $0 != f.vergleich })
+                zahlEinsetzen(anders, in: &r)
+                r.ausführen(.prüfen)
+                #expect(r.rückmeldung?.contains("Menge oder Einheit") == true && r.weg == nil)
+                r.ausführen(.schritt)
+                #expect(r.schritt == f.schritt && r.weg == nil && r.stand == .nochmals)
+                r.ausführen(.vorrechnen)
+                #expect(r.stand == .gezeigt && r.weg == f.weg && r.ersteAbgabe == anders)
+                r.ausführen(.weiter)
+            }
+        }
+    }
+
+    @Test func vorrechnenOhneAntwortIstKeineRichtigeAbgabe() throws {
+        for id in Heftrechnung.übungen.keys {
+            var r = try #require(Heftrechnung.für(id))
+            for i in 1...2 {
+                #expect(r.nummer == i && r.weg == nil && !r.möglich(.vorrechnen))
+                r.ausführen(.schritt)
+                #expect(r.hilfe && !r.möglich(.schritt) && r.weg == nil)
+                r.ausführen(.vorrechnen)
+                #expect(r.stand == .gezeigt && r.ersteAbgabe == nil && !r.offen)
+                #expect(r.rückmeldung?.contains("geöffnet") == true)
+                r.ausführen(.weiter)
+            }
+        }
+    }
+
+    @Test func schrittUndEigeneZahlBleibenVonDerZweitenAufgabeGetrennt() throws {
+        for (id, paar) in Heftrechnung.übungen {
+            var r = try #require(Heftrechnung.für(id))
+            r.ausführen(.schritt)
+            zahlEinsetzen(paar[0].zahl, in: &r)
+            r.ausführen(.prüfen)
+            #expect(r.rückmeldung?.contains("Schritt") == true)
+            r.ausführen(.weiter)
+            #expect(r.frage == paar[1].frage && !r.hilfe && r.schritt == nil)
+            #expect(r.ersteAbgabe == nil && r.weg == nil && r.eingabe.isEmpty)
+            let neu = try #require(Heftrechnung.für(id))
+            #expect(neu.nummer == 1 && neu.weg == nil && neu.schritt == nil && neu.frage != r.frage)
+        }
+    }
+
+    @Test func rechenwegeWeisenVorzeitigeOderDoppelteWechselAb() throws {
+        var r = try #require(Heftrechnung.für("ma-1-differenz"))
+        let start = r
+        for a in [Heftrechnung.Aktion.weiter, .prüfen, .löschen, .vorrechnen, .ziffer(-1), .ziffer(10), .ziffer(Int.max)] {
+            r.ausführen(a)
+            #expect(r == start)
+        }
+        for z in [6, 2] {
+            zahlEinsetzen(z, in: &r)
+            r.ausführen(.prüfen)
+            let fest = r
+            for a in [Heftrechnung.Aktion.prüfen, .löschen, .ziffer(5), .vorrechnen, .schritt] {
+                r.ausführen(a)
+                #expect(r == fest)
+            }
+            r.ausführen(.weiter)
+            if z == 2 { #expect(r == fest) }
+        }
+    }
+
+    @Test func rechenwegeNullIstEineAntwortUndKeineLeereEingabe() throws {
+        var r = try #require(Heftrechnung.für("ma-6-umfang"))
+        r.ausführen(.schritt)
+        r.ausführen(.vorrechnen)
+        r.ausführen(.weiter)
+        #expect(!r.möglich(.prüfen))
+        r.ausführen(.ziffer(0))
+        #expect(!r.möglich(.ziffer(1)) && r.möglich(.prüfen))
+        r.ausführen(.prüfen)
+        #expect(r.ersteAbgabe == 0 && r.stand == .passend)
+    }
+
+    @Test func rechenwegeZiffernlimitIstUnabhaengigVonDerAntwort() throws {
+        for id in Heftrechnung.übungen.keys {
+            var r = try #require(Heftrechnung.für(id))
+            zahlEinsetzen(9876, in: &r)
+            r.ausführen(.ziffer(3))
+            #expect(r.eingabe == "9876" && !r.möglich(.ziffer(0)))
+            r.ausführen(.löschen)
+            r.ausführen(.ziffer(0))
+            #expect(r.eingabe == "9870" && r.weg == nil)
+        }
+    }
+
+    @Test func rechenpaareVerwerfenUnlesbareZeilenUndFehlendePartner() {
+        let a = "ma-1-a|2|3|Wie viel ist eins und eins?|Zähle.|Nimm Finger.|Zwei."
+        let b = "ma-1-a|3|4|Wie viel ist eins und zwei?|Zähle.|Nimm Finger.|Drei."
+        #expect(Heftrechnung.lesen(a + "\n" + b) != nil)
+        for x in ["", a, a + "\n" + b + "\n" + b, a + "\n" + a, a + "\n" + b + "|"] {
+            #expect(Heftrechnung.lesen(x) == nil)
+        }
+        for z in ["02", "3", "-1", "+2", "", "10000"] {
+            let fehler = a.replacingOccurrences(of: "|2|", with: "|" + z + "|")
+            #expect(Heftrechnung.lesen(fehler + "\n" + b) == nil)
+        }
+    }
+
+    @Test func aussageStartMitHinweisLaesstWahlUndLoesungOffen() throws {
+        var ids = Set<String>()
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                for fach in ort.fächer(stufe: stufe) {
+                    for e in Heftfrage.liste(ort, stufe: stufe, fach: fach) {
+                        guard let probe = Aussageprobe.für(e.lektion) else { continue }
+                        ids.insert(e.id)
+                        let mit = probe.beimStart(mitTipp: true)
+                        #expect(mit.tipp != nil && mit.wahl == nil && mit.rückmeldung == nil)
+                        #expect(mit.folge == nil && mit.beispiel == nil)
+                        #expect(probe.beimStart(mitTipp: false) == probe && probe.tipp == nil)
+                    }
+                }
+            }
+        }
+        #expect(ids.count == 50)
+    }
+
+    @Test func derSpeicherhinweisUnterscheidetBeideZusatzfragen() {
+        let text = Lektionsheft.speicherhinweis
+        #expect(text.contains("Hauptaufgabe") && text.contains("Stimmt das?"))
+        #expect(text.contains("Welche Idee passt?") && text.contains("Rechenfragen"))
+    }
+
     private func hefteingabe(_ nummer: Int, _ ort: Reisekanton, _ stufe: Int) -> Heftauswahl {
         var w = Heftauswahl(kanton: ort, stufe: stufe)
         w.umschalten(.nummer)

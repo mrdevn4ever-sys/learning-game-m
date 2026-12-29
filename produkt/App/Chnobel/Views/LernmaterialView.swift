@@ -263,9 +263,11 @@ struct LernlektionView: View {
 
     private let grund: String?
     @State private var aussageOffen: Bool
+    @State private var probeOffen: Bool
     init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, grund: String? = nil,
          aussageOffen: Bool = false) {
         _aussageOffen = State(initialValue: aussageOffen)
+        _probeOffen = State(initialValue: aussageOffen && Aussageprobe.für(lektion) != nil)
         self.grund = grund
         self.lektion = lektion
         var blatt = Lernseite()
@@ -310,7 +312,8 @@ struct LernlektionView: View {
                     if aussageOffen, let probe = Aussageprobe.für(lektion) {
                         Text(probe.kurzfrage).font(.title.bold()).accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("lernen-titel")
-                        AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: true)
+                        AussageprobeView(anfang: probe.beimStart(mitTipp: tippBeimEinstieg), fach: lektion.fach,
+                                          ton: lernstimmen, offen: $probeOffen, sprung: $wahlSprung)
                             .id("frage-" + lektion.id)
                         Text("Chnobel · Aussageprobe · " + lektion.id).font(.footnote)
                         Button("Zur ganzen Lernseite mit Erklärung") {
@@ -332,7 +335,7 @@ struct LernlektionView: View {
                             aussageOffen = false
                         }.frame(minHeight: 44).accessibilityIdentifier("wahl-lesen")
                     } else {
-                        if seite.teil == .mitmachen && wahlrunde != nil {
+                        if seite.teil == .mitmachen && (wahlrunde != nil || probeOffen) {
                             Text("Eine Frage ausprobieren").font(.title.bold())
                                 .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus, equals: "titel")
                                 .id("kopf")
@@ -387,6 +390,7 @@ struct LernlektionView: View {
             if phase != .active {
                 gelesen.stoppe()
                 wahlSprung = nil
+                probeOffen = false
                 wahlsitzung = UUID()
                 wahlrunde = nil
                 wahldaten = Lernnotiz()
@@ -617,16 +621,17 @@ struct LernlektionView: View {
             }
             hören
         case .mitmachen:
-            if wahlrunde == nil {
+            if wahlrunde == nil && !probeOffen {
                 block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
             }
             if let probe = Aussageprobe.für(lektion) {
-                AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: false)
+                AussageprobeView(anfang: probe.beimStart(mitTipp: tippBeimEinstieg), fach: lektion.fach,
+                                  ton: lernstimmen, offen: $probeOffen, sprung: $wahlSprung)
                     .id("probe-" + lektion.id)
             } else if Lektionswahl.für(lektion, passendZuerst: true) != nil {
                 wahlkarte(false)
             }
-            if wahlrunde == nil {
+            if wahlrunde == nil && !probeOffen {
                 werkzeug
                 Lernentwurf(notiz: $zusammen).id("begleitet")
                 if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
@@ -681,6 +686,7 @@ struct LernlektionView: View {
         wiedergabeFehlt = false
         if teil != seite.teil {
             angabe = nil
+            probeOffen = false
             // Beim Zurückblättern keine bereits aufgedeckte Lösung vorlesen.
             // Die eigene Skizze und der Text bleiben beim verdeckten Vergleich.
             if wahlrunde?.phase == .vergleichen { _ = wahlrunde?.ausführen(.verdecken) }
@@ -1524,7 +1530,9 @@ private struct AussageprobeView: View {
     let fach: Reisefach
     let ton: Lernstimmen
     @State private var probe: Aussageprobe
-    @State private var offen = false
+    @Binding var offen: Bool
+    @Binding var sprung: String?
+    @State private var schliessen = false
     @State private var spiel: Antwortvergleich?
     @State private var erste = Lernnotiz()
     @State private var zweite = Lernnotiz()
@@ -1535,8 +1543,10 @@ private struct AussageprobeView: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
-    init(anfang: Aussageprobe, fach: Reisefach, ton: Lernstimmen, offen: Bool) {
-        _offen = State(initialValue: offen)
+    init(anfang: Aussageprobe, fach: Reisefach, ton: Lernstimmen,
+         offen: Binding<Bool>, sprung: Binding<String?>) {
+        _offen = offen
+        _sprung = sprung
         self.anfang = anfang
         self.fach = fach
         self.ton = ton
@@ -1547,12 +1557,20 @@ private struct AussageprobeView: View {
         VStack(alignment: .leading, spacing: 12) {
             Button {
                 unterbrechen()
-                if offen { leeren() }
-                offen.toggle()
+                if offen {
+                    if hatEntwurf {
+                        schliessen = true
+                        zurücksetzen = true
+                    } else { zuklappen() }
+                } else {
+                    offen = true
+                    zeige("aussage-frage")
+                }
             } label: {
                 Label("Stimmt das?", systemImage: offen ? "chevron.up" : "chevron.down")
                     .font(.headline).frame(minHeight: 44)
             }.accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+                .id("aussage-start").accessibilityFocused($fokus, equals: "aussage-start")
                 .accessibilityIdentifier("aussage-start")
             if offen {
                 Text("Zum Ausprobieren. Diese Übung bleibt ausserhalb des Hefts.").font(.callout)
@@ -1567,7 +1585,7 @@ private struct AussageprobeView: View {
                         Button("Einen Hinweis holen") {
                             ton.stoppen()
                             probe.helfen()
-                            fokus = "aussage-tipp"
+                            zeige("aussage-tipp")
                         }.frame(minHeight: 44).accessibilityIdentifier("aussage-hilfe")
                     }
                     option(true)
@@ -1575,7 +1593,7 @@ private struct AussageprobeView: View {
                     Button("Meine Wahl prüfen") {
                         ton.stoppen()
                         probe.prüfen()
-                        fokus = "aussage-ergebnis"
+                        zeige("aussage-ergebnis")
                     }.buttonStyle(.borderedProminent).controlSize(.large)
                         .disabled(probe.wahl == nil).accessibilityIdentifier("aussage-pruefen")
                 }
@@ -1591,10 +1609,12 @@ private struct AussageprobeView: View {
             if phase != .active { unterbrechen(); leeren(); offen = false }
         }
         .onDisappear { unterbrechen(); leeren() }
-        .alert("Neue Runde beginnen?", isPresented: $zurücksetzen) {
-            Button("Behalten", role: .cancel) {}
-            Button("Entwürfe löschen und neu beginnen", role: .destructive) { neu() }
-                .accessibilityIdentifier("aussage-bestaetigen")
+        .alert(schliessen ? "Übung schliessen?" : "Neue Runde beginnen?", isPresented: $zurücksetzen) {
+            Button("Behalten", role: .cancel) { schliessen = false }
+            Button(schliessen ? "Entwürfe löschen und schliessen" : "Entwürfe löschen und neu beginnen",
+                   role: .destructive) {
+                if schliessen { zuklappen() } else { neu() }
+            }.accessibilityIdentifier("aussage-bestaetigen")
         } message: {
             Text("Deine beiden Entwürfe in dieser Übung verschwinden.")
         }
@@ -1612,13 +1632,30 @@ private struct AussageprobeView: View {
         zweite = Lernnotiz()
         spiel = nil
         zurücksetzen = false
+        schliessen = false
         probe = anfang
+    }
+
+    private var hatEntwurf: Bool {
+        erste.hatInhalt || zweite.hatInhalt || erste.skizze.kannVor || zweite.skizze.kannVor
+    }
+
+    private func zuklappen() {
+        leeren()
+        offen = false
+        zeige("aussage-start")
+    }
+
+    private func zeige(_ ziel: String) {
+        guard phase == .active else { return }
+        fokus = ziel
+        sprung = ziel
     }
 
     private func neu() {
         unterbrechen()
         leeren()
-        fokus = "aussage-frage"
+        zeige("aussage-frage")
     }
 
     private func option(_ wert: Bool) -> some View {
@@ -1651,9 +1688,9 @@ private struct AussageprobeView: View {
         let fremd = fach == .englisch || fach == .franzoesisch
         Text(text).fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel(Text(lesetext))
-            .accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
+            .id(id).accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
         Lesetasten(titel: titel, text: fremd ? text : lesetext, fach: fach, ton: ton)
-            .id(id).accessibilityIdentifier(id + "-ton")
+            .id(id + "-ton").accessibilityIdentifier(id + "-ton")
     }
 }
 
@@ -1681,7 +1718,7 @@ private extension AussageprobeView {
         Button {
             unterbrechen()
             probe.vergleichen()
-            fokus = probe.verglichen ? "aussage-beispiel" : "aussage-weiter"
+            zeige(probe.verglichen ? "aussage-beispiel" : "aussage-weiter")
         } label: {
             Label(probe.verglichen ? "Beispiel ausblenden" : "Mit einem Beispiel vergleichen",
                   systemImage: "book").frame(minHeight: 44)
@@ -1694,6 +1731,9 @@ private extension AussageprobeView {
             Text("Eine Idee zum Weiterdenken").font(.headline)
             zeile("In dieser Idee fehlt noch etwas. " + lücke, "aussage-offen")
             zeile(frage, "aussage-rueckfrage")
+            if let paar = Heftrechnung.für(probe.id) {
+                HeftrechnungView(start: paar, ton: ton, sprung: $sprung, vorbereiten: unterbrechen)
+            }
         }
         ideen
         Lernentwurf(notiz: entwurf(zweit: true), mitSchreibknopf: false, tastatur: $ändert,
@@ -1701,7 +1741,8 @@ private extension AussageprobeView {
             .id("neu-" + sitzung.uuidString)
         Button("Aussage neu prüfen") {
             unterbrechen()
-            if erste.hatInhalt || zweite.hatInhalt || erste.skizze.kannVor || zweite.skizze.kannVor {
+            if hatEntwurf {
+                schliessen = false
                 zurücksetzen = true
             } else { neu() }
         }.frame(minHeight: 44).accessibilityIdentifier("aussage-neu")
@@ -1722,7 +1763,7 @@ private extension AussageprobeView {
                         Button {
                             unterbrechen()
                             spiel?.weiter(von: r.nummer)
-                            fokus = "ideen-text"
+                            zeige("ideen-text")
                         } label: {
                             Label("Nächste Idee", systemImage: "arrow.right").frame(minHeight: 44)
                         }.accessibilityIdentifier("ideen-weiter")
@@ -1734,7 +1775,7 @@ private extension AussageprobeView {
                     Button("Einordnung prüfen") {
                         unterbrechen()
                         spiel?.prüfen(für: r.nummer)
-                        fokus = "ideen-grund"
+                        zeige("ideen-grund")
                     }.buttonStyle(.borderedProminent).frame(minHeight: 44)
                         .disabled(r.wahl == nil).accessibilityIdentifier("ideen-pruefen")
                 }
@@ -1746,7 +1787,7 @@ private extension AussageprobeView {
             Button {
                 unterbrechen()
                 spiel = probe.antworten(Int.random(in: 0..<6))
-                fokus = "ideen-text"
+                zeige("ideen-text")
             } label: {
                 Label("Drei andere Ideen prüfen", systemImage: "rectangle.stack").frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("ideen-start")
@@ -1953,6 +1994,9 @@ private struct LektionswahlView: View {
             if let beispiel = r.beispiel {
                 Text("Eine mögliche Lösung").font(.headline)
                 zeile(beispiel, "wahl-beispiel", "Beispiel hören")
+                if let paar = Heftrechnung.für(lektion.id) {
+                    HeftrechnungView(start: paar, ton: ton, sprung: $sprung) { schreibt = false }
+                }
                 Button("Beispiel ausblenden") { ändern(r, .verdecken, zu: "wahl-neu") }
                     .frame(minHeight: 44).accessibilityIdentifier("wahl-verdecken")
             } else {
@@ -1961,5 +2005,146 @@ private struct LektionswahlView: View {
                     .accessibilityIdentifier("wahl-vergleichen")
             }
         }
+    }
+}
+
+/// Zusatzrunde mit eigener Zahleneingabe. Kein Zugriff auf den freien Entwurf.
+@MainActor
+private struct HeftrechnungView: View {
+    let start: Heftrechnung
+    let ton: Lernstimmen
+    @Binding var sprung: String?
+    let vorbereiten: () -> Void
+    @State private var runde: Heftrechnung?
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                guard phase == .active else { return }
+                vorbereiten()
+                ton.stoppen()
+                runde = runde == nil ? start : nil
+                zeige(runde == nil ? "zahl-start" : "zahl-frage")
+            } label: {
+                Label("Mit neuen Zahlen üben", systemImage: runde == nil ? "chevron.down" : "chevron.up")
+                    .font(.headline).frame(minHeight: 48).multilineTextAlignment(.leading)
+            }
+            .accessibilityValue(runde == nil ? "Geschlossen" : "Geöffnet")
+            .id("zahl-start").accessibilityIdentifier("zahl-start")
+            .accessibilityFocused($fokus, equals: "zahl-start")
+            if let r = runde {
+                zeile("Rechenfrage \(r.nummer) von 2. " + r.frage, "zahl-frage", "Rechenfrage hören")
+                if r.offen {
+                    Text("Tippe deine Zahl ein. Nur diese Zahl wird verglichen. Beim Zuklappen wird sie gelöscht.")
+                        .font(.callout).fixedSize(horizontal: false, vertical: true)
+                    tasten(r)
+                } else if !r.eingabe.isEmpty {
+                    Text((r.stand == .gezeigt ? "Zuletzt eingetippt " : "Deine Zahl ") + r.eingabe)
+                        .font(.headline).accessibilityIdentifier("zahl-eingabe")
+                }
+                if let meldung = r.rückmeldung {
+                    zeile(meldung, "zahl-antwort", "Rückmeldung hören")
+                }
+                if let weg = r.weg {
+                    zeile(weg, "zahl-weg", "Rechenweg hören")
+                    if r.möglich(.weiter) {
+                        Button("Zweite Rechenfrage") { ändern(r, .weiter, zu: "zahl-frage") }
+                            .buttonStyle(.borderedProminent).frame(minHeight: 48)
+                            .accessibilityIdentifier("zahl-weiter")
+                    } else {
+                        Button("Beide nochmals üben") {
+                            guard phase == .active, runde == r else { return }
+                            vorbereiten()
+                            ton.stoppen()
+                            runde = start
+                            zeige("zahl-frage")
+                        }.frame(minHeight: 48).accessibilityIdentifier("zahl-neu")
+                    }
+                } else {
+                    if r.stand == .nochmals {
+                        Button("Meine Zahl ändern") { zeige("zahl-eingabe") }
+                            .frame(minHeight: 48).accessibilityIdentifier("zahl-aendern")
+                    }
+                    if let schritt = r.schritt {
+                        zeile(schritt, "zahl-schritt", "Zwischenschritt hören")
+                        Button("Rechenweg zeigen") { ändern(r, .vorrechnen, zu: "zahl-antwort") }
+                            .frame(minHeight: 48).accessibilityIdentifier("zahl-zeigen")
+                    } else {
+                        Button("Einen Schritt anschauen") { ändern(r, .schritt, zu: "zahl-schritt") }
+                            .frame(minHeight: 48).accessibilityIdentifier("zahl-hilfe")
+                    }
+                }
+            }
+        }
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 14))
+        .privacySensitive().disabled(phase != .active)
+        .onChange(of: phase) {
+            if phase != .active { ton.stoppen(); runde = nil; fokus = nil }
+        }
+        .onDisappear { ton.stoppen(); runde = nil }
+    }
+
+    private func zeige(_ id: String) {
+        sprung = id
+        fokus = id
+    }
+
+    private func ändern(_ vorher: Heftrechnung, _ aktion: Heftrechnung.Aktion, zu ziel: String? = nil) {
+        guard phase == .active, runde == vorher else { return }
+        var neu = vorher
+        guard neu.ausführen(aktion) else { return }
+        vorbereiten()
+        ton.stoppen()
+        runde = neu
+        if let ziel { zeige(ziel) }
+    }
+
+    @ViewBuilder private func zeile(_ text: String, _ id: String, _ titel: String) -> some View {
+        let hörtext = Reisekarte.sprechtext(text, fach: .mathematik)
+        Text(text).fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(Text(hörtext))
+            .id(id).accessibilityIdentifier(id).accessibilityFocused($fokus, equals: id)
+        ton.deutsch(titel, hörtext, id: id)
+    }
+
+    private func ziffer(_ n: Int, _ r: Heftrechnung) -> some View {
+        Button {
+            ändern(r, .ziffer(n))
+        } label: {
+            Text(String(n)).font(.title2.monospacedDigit())
+                .frame(maxWidth: .infinity, minHeight: 48).contentShape(Rectangle())
+        }
+        .accessibilityLabel("Ziffer \(n)").accessibilityIdentifier("zahl-ziffer-\(n)")
+        .disabled(!r.möglich(.ziffer(n)))
+    }
+
+    @ViewBuilder private func tasten(_ r: Heftrechnung) -> some View {
+        Text("Deine Zahl " + (r.eingabe.isEmpty ? "…" : r.eingabe))
+            .font(.title2.bold().monospacedDigit()).fixedSize(horizontal: false, vertical: true)
+            .id("zahl-eingabe").accessibilityIdentifier("zahl-eingabe")
+            .accessibilityFocused($fokus, equals: "zahl-eingabe")
+        Grid(horizontalSpacing: 8, verticalSpacing: 8) {
+            ForEach(0..<3, id: \.self) { reihe in
+                GridRow {
+                    ForEach(1...3, id: \.self) { stelle in ziffer(reihe * 3 + stelle, r) }
+                }
+            }
+            GridRow {
+                ziffer(0, r)
+                Button { ändern(r, .löschen) } label: {
+                    Image(systemName: "delete.left").frame(maxWidth: .infinity, minHeight: 48)
+                        .contentShape(Rectangle())
+                }
+                .gridCellColumns(2).accessibilityLabel("Letzte Ziffer löschen")
+                .accessibilityIdentifier("zahl-loeschen").disabled(!r.möglich(.löschen))
+            }
+        }
+        .frame(maxWidth: 440).buttonStyle(.bordered)
+        Button("Zahl prüfen") { ändern(r, .prüfen, zu: "zahl-antwort") }
+            .buttonStyle(.borderedProminent).frame(minHeight: 48)
+            .disabled(!r.möglich(.prüfen)).accessibilityIdentifier("zahl-pruefen")
     }
 }
