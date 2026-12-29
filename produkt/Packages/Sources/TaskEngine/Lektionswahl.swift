@@ -574,9 +574,9 @@ public struct Heftauswahl: Equatable, Sendable {
         case .leer:
             return "Tippe die Nummer aus Heft \(stufe) ein. Wähle dann die Frage."
         case .anderesProfil:
-            return "Diese Nummer gehört zum anderen Kanton. Wähle ein Fach aus deiner Klasse."
+            return "Frage \(ziffern) gehört zum anderen Kanton. Wähle ein Fach aus deiner Klasse."
         case .ausserhalb:
-            return "Die Fragen in Heft \(stufe) gehen von 1 bis \(letzteNummer). Lösche die letzte Ziffer und versuche es nochmals."
+            return "Frage \(ziffern) gibt es hier nicht. Die Fragen in Heft \(stufe) gehen von 1 bis \(letzteNummer). Lösche die letzte Ziffer und versuche es nochmals."
         case .gefunden(let e): return e.code + " · " + e.lektion.fach.titel
         }
     }

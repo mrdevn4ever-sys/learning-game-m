@@ -21,7 +21,8 @@ struct LektionsheftTests {
                         let w = hefteingabe(eintrag.nummer, ort, stufe)
                         #expect(w.befund == .gefunden(eintrag))
                         #expect(w.hinweis == eintrag.code + " · " + fach.titel)
-                        #expect(hier.insert(eintrag.id).inserted)
+                        let neu = hier.insert(eintrag.id).inserted
+                        #expect(neu)
                         ids.insert(eintrag.id)
                     }
                 }
@@ -38,7 +39,7 @@ struct LektionsheftTests {
                 for n in anfang..<(anfang + 6) {
                     let w = hefteingabe(n, ort, stufe)
                     #expect(w.befund == .anderesProfil)
-                    #expect(w.hinweis.contains("anderen Kanton"))
+                    #expect(w.hinweis.hasPrefix("Frage \(n) ") && w.hinweis.contains("anderen Kanton"))
                     let gegenteil = hefteingabe(n, ort == .luzern ? .bern : .luzern, stufe)
                     if case .gefunden(let e) = gegenteil.befund {
                         #expect(e.nummer == n && e.lektion.stufe == stufe)
@@ -55,6 +56,7 @@ struct LektionsheftTests {
             for n in (letzte + 1)...99 {
                 let versuch = hefteingabe(n, .luzern, i + 1)
                 #expect(versuch.befund == .ausserhalb)
+                #expect(versuch.hinweis.hasPrefix("Frage \(n) "))
                 #expect(versuch.hinweis.contains("1 bis " + String(letzte)))
             }
         }
@@ -155,8 +157,10 @@ struct LektionsheftTests {
         let w = hefteingabe(8, .luzern, 1)
         guard case .gefunden(let e) = w.befund else { Issue.record("Anlaut fehlt"); return }
         var r = try #require(Lektionswahl.für(e.lektion, passendZuerst: true))
-        #expect(r.ausführen(.wählen(1)))
-        #expect(r.ausführen(.prüfen))
+        let gewählt = r.ausführen(.wählen(1))
+        #expect(gewählt)
+        let geprüft = r.ausführen(.prüfen)
+        #expect(geprüft)
         #expect(r.tipp != nil)
         #expect(w == hefteingabe(8, .luzern, 1))
         let neu = try #require(Lektionswahl.für(e.lektion))

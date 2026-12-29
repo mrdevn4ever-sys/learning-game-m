@@ -58,7 +58,9 @@ struct LernsucheView: View {
                     }
                 }
                 .onChange(of: lesestart) { _, ziel in
-                    guard let ziel, phase == .active, zeigtKarte, bildseite == .wörter else { return }
+                    guard let ziel else { return }
+                    lesestart = nil
+                    guard phase == .active, zeigtKarte, bildseite == .wörter else { return }
                     scroll.scrollTo(ziel, anchor: .top)
                     textFokus = ziel
                 }
@@ -1413,7 +1415,7 @@ private struct FragenheftView: View {
     }
 
     private var anweisung: String {
-        "Wähle ein Fach und dann eine Frage. Wenn du die Nummer deiner Frage kennst, tippe auf das Bild mit den Zahlen."
+        "Wähle ein Fach und dann eine Frage. Wenn du die Nummer deiner Frage kennst, tippe auf «Fragennummer eingeben»."
     }
 
     var body: some View {
