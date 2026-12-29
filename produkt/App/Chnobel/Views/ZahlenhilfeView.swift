@@ -857,3 +857,166 @@ struct RechenschritteView: View {
         zurückZurWahl()
     }
 }
+
+/// Die Zahlen stammen aus einer syntaktisch geprüften Gleichung. Keine
+/// Nutzereingaben oder Lösungswege an das Lernjournal weiterreichen.
+@MainActor
+struct RechenwaageView: View {
+    @Environment(\.scenePhase) private var phase
+    @State private var auftrag: Rechenwaage
+    @State private var zahl = ""
+    @State private var versuch: Rechenwaage.Probe?
+    @State private var fehler = false
+    @State private var stufe = 0
+    @State private var notiz = Lernnotiz()
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var fokus: String?
+    @State private var ziel: String?
+
+    init(start: Rechenwaage) {
+        _auftrag = State(initialValue: start)
+    }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(auftrag.aufgabe).font(.largeTitle.bold()).monospacedDigit()
+                        .accessibilityLabel(Text(auftrag.ansage))
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("waage-aufgabe")
+                        .accessibilityFocused($fokus, equals: "oben").id("oben")
+                    Text("Welche Zahl passt in die Lücke? Die beiden Seiten sollen gleich viel ergeben.")
+                    Zielton(text: auftrag.ansage + ". Welche Zahl passt in die Lücke? Beide Seiten sollen gleich viel ergeben.",
+                            fach: .mathematik, freigegeben: true, kennung: "waage-auftrag-ton") {}
+                        .id(auftrag.aufgabe)
+                    TextField("Zahl für die Lücke", text: $zahl)
+                        .textFieldStyle(.roundedBorder).keyboardType(.numberPad)
+                        .autocorrectionDisabled().focused($schreibt)
+                        .onSubmit { prüfen() }
+                        .onChange(of: zahl) { versuch = nil; fehler = false }
+                        .accessibilityIdentifier("waage-zahl")
+                    WertblattTaste(art: .ganz, titel: "Zahl für die Lücke", kennung: "waage-blatt",
+                                   wert: $zahl) { schreibt = false }
+                    Button("Beide Seiten prüfen") { prüfen() }
+                        .buttonStyle(.borderedProminent).disabled(zahl.isEmpty)
+                        .accessibilityIdentifier("waage-pruefen")
+                    if fehler {
+                        Text("Schreibe nur die Zahl mit bis zu vier Ziffern. Auch null ist möglich.")
+                            .accessibilityIdentifier("waage-fehler")
+                            .accessibilityFocused($fokus, equals: "probe").id("probe")
+                    }
+                    if let versuch {
+                        vergleich(versuch)
+                        Button("Andere Zahl einsetzen") {
+                            zahl = ""
+                            self.versuch = nil
+                            schreibt = true
+                            ziel = "oben"
+                        }.accessibilityIdentifier("waage-aendern")
+                    }
+                    if stufe > 0 {
+                        let text = stufe == 1 ? auftrag.blick : (stufe == 2 ? auftrag.schritt : auftrag.beispiel)
+                        Text(text).lineSpacing(4)
+                            .accessibilityLabel(Text(Lernansage.rechnung(text)))
+                            .accessibilityIdentifier("waage-hilfe")
+                            .accessibilityFocused($fokus, equals: "hilfe").id("hilfe")
+                        Zielton(text: Lernansage.rechnung(text), fach: .mathematik,
+                                freigegeben: true, kennung: "waage-hilfe-ton") {}.id(text)
+                    }
+                    if stufe < 3 {
+                        Button(stufe == 0 ? "Worauf muss ich achten?" : (stufe == 1 ? "Einen Schritt zeigen" : "Lösung mit Probe zeigen")) {
+                            guard stufe < 3 else { return }
+                            schreibt = false
+                            stufe += 1
+                            ziel = "hilfe"
+                        }.accessibilityIdentifier("waage-tipp")
+                    }
+                    if versuch?.stimmt == true || stufe == 3 {
+                        Button("Mit anderen Zahlen üben") {
+                            auftrag = auftrag.nächste
+                            leeren()
+                            ziel = "oben"
+                        }.accessibilityIdentifier("waage-weiter")
+                    }
+                    Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
+                    Text("Eigene Aufgabe in der Fragehilfe oder im Hausaufgabenblatt")
+                        .font(.headline)
+                    Text(Rechenwaage.format)
+                        .font(.callout).foregroundStyle(.secondary)
+                    Text("Dein Versuch hier zählt nicht für den Lernstand.")
+                        .font(.callout).foregroundStyle(.secondary)
+                }
+                .font(.title3).controlSize(.large).buttonStyle(.bordered)
+                .frame(maxWidth: 650, alignment: .leading).padding(20)
+                .frame(maxWidth: .infinity)
+            }
+            .onChange(of: ziel) {
+                guard phase == .active, let ort = ziel else { return }
+                scroll.scrollTo(ort, anchor: .top)
+                fokus = ort
+                ziel = nil
+            }
+        }
+        .navigationTitle("Rechenwaage").navigationBarTitleDisplayMode(.inline)
+        .privacySensitive().writingToolsBehavior(.disabled)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .onChange(of: phase) {
+            if phase != .active { schreibt = false }
+            if phase == .background { leeren() }
+        }
+    }
+
+    private func prüfen() {
+        guard phase == .active else { return }
+        schreibt = false
+        versuch = auftrag.prüfen(zahl)
+        fehler = versuch == nil
+        ziel = "probe"
+    }
+
+    private func leeren() {
+        schreibt = false
+        zahl = ""
+        versuch = nil
+        stufe = 0
+        fehler = false
+        notiz = Lernnotiz()
+    }
+
+    @ViewBuilder private func vergleich(_ probe: Rechenwaage.Probe) -> some View {
+        let werte = "Links \(probe.links), rechts \(probe.rechts)."
+        let gesprochen = Lernansage.rechnung(probe.eingesetzt + ". " + werte + " " + probe.meldung)
+        VStack(alignment: .leading, spacing: 12) {
+            Text(probe.eingesetzt).font(.title2.bold())
+            if min(probe.links, probe.rechts) >= 0 {
+                let grenze = max(1, max(probe.links, probe.rechts))
+                balken("Links", wert: probe.links, grenze: grenze)
+                balken("Rechts", wert: probe.rechts, grenze: grenze)
+            } else {
+                Text(werte)
+            }
+            Text(probe.meldung).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding().background(.background, in: RoundedRectangle(cornerRadius: 18))
+        .accessibilityElement(children: .ignore).accessibilityLabel(Text(gesprochen))
+        .accessibilityIdentifier("waage-vergleich")
+        .accessibilityFocused($fokus, equals: "probe").id("probe")
+        Zielton(text: gesprochen, fach: .mathematik, freigegeben: true,
+                kennung: "waage-vergleich-ton") {}.id(gesprochen)
+    }
+
+    private func balken(_ name: String, wert: Int, grenze: Int) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(name + " · " + String(wert)).bold().monospacedDigit()
+            GeometryReader { raum in
+                Capsule().fill(.secondary.opacity(0.15))
+                    .overlay(alignment: .leading) {
+                        Capsule().fill(Color.accentColor)
+                            .frame(width: raum.size.width * CGFloat(wert) / CGFloat(grenze))
+                    }
+            }.frame(height: 16)
+        }
+    }
+}

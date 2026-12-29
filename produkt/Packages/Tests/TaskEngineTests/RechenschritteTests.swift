@@ -126,4 +126,109 @@ struct RechenschritteTests {
             try fortsetzen(r, ziel)
         }
     }
+
+    @Test func ganzeSeiteIstNichtImmerDieFehlendeZahl() throws {
+        let w = Rechenwaage.einstieg
+        #expect(w.aufgabe == "8 + 4 = □ + 5")
+        #expect(w.ansage.contains("Lücke") && w.ansage.contains("gleich"))
+        let versuch = try #require(w.prüfen("12"))
+        #expect(!versuch.stimmt && versuch.links == 12 && versuch.rechts == 17)
+        #expect(versuch.eingesetzt == "8 + 4 ≠ 12 + 5")
+        #expect(versuch.meldung.contains("ganzen Seite") && !versuch.meldung.contains("7"))
+        #expect(!w.blick.contains("12") && !w.schritt.contains("7"))
+        #expect(w.schritt.contains("12") && w.beispiel.contains("12 − 5 = 7"))
+        #expect(w.prüfen("7")?.eingesetzt == "8 + 4 = 7 + 5")
+        #expect(w.prüfen("7")?.stimmt == true)
+        #expect(w.prüfen("6")?.meldung.contains("zu klein") == true)
+        #expect(w.prüfen("8")?.meldung.contains("zu gross") == true)
+    }
+
+    @Test func waageUnterscheidetWegnehmenUndAnfangswert() throws {
+        let a = try #require(Rechenwaage("15-?=6+2"))
+        let b = try #require(Rechenwaage("6+2=_−7"))
+        #expect(a.prüfen("7")?.stimmt == true && b.prüfen("15")?.stimmt == true)
+        #expect(a.prüfen("9")?.meldung.contains("zu viel weg") == true)
+        #expect(a.prüfen("5")?.meldung.contains("zu wenig weg") == true)
+        #expect(a.prüfen("16")?.links == -1)
+        #expect(b.prüfen("10")?.meldung.contains("zu klein") == true)
+        #expect(b.prüfen("16")?.meldung.contains("zu gross") == true)
+        #expect(a.beispiel.contains("15 − 8 = 7"))
+        #expect(b.beispiel.contains("8 + 7 = 15"))
+        #expect(Rechenwaage("0 = 9 - ?")?.prüfen("9")?.stimmt == true)
+        #expect(Rechenwaage("11 = 11 + ?")?.prüfen("0")?.stimmt == true)
+        #expect(Rechenwaage("□ = 4 - 4")?.prüfen("0")?.stimmt == true)
+        for zahl in ["2006", "2’006", "2 006", "2'006"] {
+            #expect(Rechenwaage("998 + 999 = ? - 9")?.prüfen(zahl)?.stimmt == true)
+        }
+    }
+
+    @Test func waageAkzeptiertNurEineVollstaendigeAufgabe() {
+        for roh in ["", "?", "?=?", "8 = ?", "=2+3", "2+3=", "1=2=3", "4+ = 8", "4++?=8", "4+-?=8",
+                    "4+??=8", "4 + _ = 8 - _", "? + ? = 5", "1 2 + ? = 14", "4 * ? = 8", "3 + 2 = 5",
+                    "1−3 = □", "3 = ? + 6", "12 = 2 − ?", "1000 + ? = 123", "123+456=?+78", "4.5+?=8",
+                    "3+?=7 kg", "Hilfe! 3 + ? = 7", "3+?=7@", "３+?=７", String(repeating: " ", count: 96) + "4+?=8"] {
+            #expect(Rechenwaage(roh) == nil, "\(roh)")
+        }
+        for roh in ["", "07.0", "-7", "+7", "７", "0 7", "7?", "3+4", "00007", "7 kg", "7@"] {
+            #expect(Rechenwaage.einstieg.prüfen(roh) == nil, "\(roh)")
+        }
+        #expect(Rechenwaage.einstieg.prüfen(" 007 ")?.stimmt == true)
+    }
+
+    @Test func waageZweiRichtungenUndJedeStelleImZwanzigerfeld() throws {
+        for a in 0...20 {
+            for b in 0...(20 - a) {
+                let summe = a + b
+                for (term, ziel, fehlt) in [("? + \(a)", summe, b), ("\(b) + ?", summe, a),
+                                             ("\(summe) − ?", a, b), ("? − \(b)", a, summe)] {
+                    for form in ["\(ziel) = \(term)", "\(term) = \(ziel)"] {
+                        let w = try #require(Rechenwaage(form))
+                        let probe = try #require(w.prüfen(String(fehlt)))
+                        #expect(probe.links == ziel && probe.rechts == ziel && probe.stimmt)
+                        #expect(w.prüfen(String(fehlt + 1))?.stimmt == false)
+                        let anders = w.nächste
+                        #expect(anders.aufgabe != w.aufgabe && anders.prüfen(String(fehlt))?.stimmt == false)
+                        #expect(anders.aufgabe.filter { $0 == "□" }.count == 1)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func seitenwechselHatWiederEineEindeutigeLoesung() throws {
+        for form in ["8 + 4 = ? + 5", "□ = 8 − 7", "5 − □ = 3", "12 = □ − 8", "4 + □ = 19",
+                     "9 + 977 = □ + 978", "999+999=?-9"] {
+            var w = try #require(Rechenwaage(form))
+            for _ in 0..<4 {
+                let neu = w.nächste
+                let links = try #require(w.aufgabe.split(separator: "=").first)
+                let rechts = try #require(neu.aufgabe.split(separator: "=").last)
+                #expect(links.contains("□") == rechts.contains("□"))
+                let möglich = (0...1001).filter { neu.prüfen(String($0))?.stimmt == true }
+                #expect(möglich.count == 1)
+                if let z = möglich.first { #expect(w.prüfen(String(z))?.stimmt == false) }
+                w = neu
+            }
+        }
+    }
+
+    @Test func frageUndHausblattVerwechselnKeineAltenAntwortenMitLuecken() throws {
+        for kanton in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: kanton, stufe: 2)
+            let vorher = try #require(suche.auskunft("Dauert eine Reise zum Mars genau sieben Monate?").faden)
+            let ergebnis = suche.auskunft("8 + 4 = ? + 5", nach: vorher)
+            #expect(ergebnis.waage == .einstieg)
+            #expect(suche.auskunft("? + 7 = 7").waage?.prüfen("0")?.stimmt == true)
+            #expect(ergebnis.faden == nil && !ergebnis.fortsetzung && ergebnis.stellen.isEmpty)
+            #expect(suche.auskunft("15-?=6+2").waage?.prüfen("7")?.stimmt == true)
+            #expect(suche.auskunft("Hilfe! 8+4 = ?+5").waage == nil)
+            #expect(suche.auskunft("8+4 = ?+5 @").antwort == .persönlich)
+            #expect(suche.auskunft("123+456=?+78").antwort == .persönlich)
+            #expect(suche.auskunft("8 plus 4").waage == nil)
+            var blatt = Hausblatt(kanton: kanton, klasse: 2)
+            blatt.auftrag = "8 + 4 = □ + 5"
+            #expect(blatt.hinweis == nil && Rechenwaage(blatt.auftrag) == .einstieg)
+            #expect(Lernsuche.Hausfund(blatt, in: suche) == nil)
+        }
+    }
 }

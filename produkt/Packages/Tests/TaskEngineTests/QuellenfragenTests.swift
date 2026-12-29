@@ -102,6 +102,85 @@ struct QuellenfragenTests {
         #expect(Fragefaden(karte).nachfrage == nil)
     }
 
+    @Test func alleTextfragenBleibenInJederAnsichtBeiIhrerQuelle() throws {
+        var geprüft = 0
+        for k in Wissensbibliothek.karten {
+            for n in Quellenweg.nachfragen(k) {
+                let f = try #require(Fragefaden(k).nachlesen(n))
+                for sicht in Fragefaden.Sicht.allCases {
+                    let neu = f.wechseln(sicht)
+                    #expect(neu.karte == k && neu.nachfrage == n && neu.quelle == k.herkunft)
+                    #expect(neu.text.hasPrefix(n.frage + "\n\n"), "\(n.id) · \(sicht)")
+                    #expect(neu.wechseln(.irrtum) == f)
+                    #expect(neu.vergleich == (sicht == .zeigen ? k.probe : nil))
+                }
+                let kurz = f.wechseln(.kurz).text
+                #expect(kurz.contains(n.urteil.titel))
+                #expect(kurz.contains(n.urteil == .offen ? n.lücke : n.belegt))
+                let anders = f.wechseln(.anders).text
+                if n.urteil == .offen {
+                    #expect(anders.contains(n.lücke) && anders.contains(n.nachsehen))
+                } else {
+                    #expect(anders.contains(n.stelle) && anders.contains(n.belegt))
+                }
+                let zeigen = f.wechseln(.zeigen).text
+                #expect(zeigen.contains(k.beleg) && zeigen.hasSuffix("Eine andere Aufgabe zum Thema\n\n" + k.probiere))
+                #expect(zeigen.contains(n.nachsehen) == (n.urteil == .offen))
+                geprüft += 1
+            }
+        }
+        #expect(geprüft == 360)
+    }
+
+    @Test func reisedauerNichtDurchMarsfarbeErsetzen() throws {
+        let suche = Self.be
+        let frage = "Dauert eine Reise zum Mars genau sieben Monate?"
+        let mars = try #require(suche.auskunft(frage).faden)
+        let warum = try #require(suche.auskunft("Warum?", nach: mars).faden)
+        let anders = try #require(suche.auskunft("Ich verstehe nicht.", nach: warum).faden)
+        #expect(anders.text.contains("Reisezeit fehlt") && anders.text.contains("Missionsbericht"))
+        #expect(!anders.text.contains("Eisenkette"))
+        let kurz = try #require(suche.auskunft("Noch einfacher!", nach: anders).faden)
+        #expect(kurz.text.contains("Reisezeit fehlt") && !kurz.text.contains("Marsboden"))
+        let zeigen = try #require(suche.auskunft("Zeig es mir", nach: kurz).faden)
+        #expect(zeigen.text.hasPrefix(frage) && zeigen.text.contains("Datum des Starts"))
+        #expect(zeigen.text.contains("Eine andere Aufgabe zum Thema") && zeigen.vergleich == mars.karte?.probe)
+        #expect(suche.auskunft("Stimmt das?", nach: zeigen).faden == mars)
+        let thema = try #require(suche.auskunft("Mars", nach: zeigen).faden)
+        #expect(thema.nachfrage == nil && thema.text.contains("Marsboden"))
+    }
+
+    @Test func nachfrageZuFalscherZahlBleibtEinWiderspruch() throws {
+        let suche = Self.lu
+        for (zahl, urteil) in [("24", Quellenweg.Urteil.widerspricht), ("26", .belegt)] {
+            let frage = "Hat die Schweiz " + zahl + " Kantone?"
+            let f = try #require(suche.auskunft(frage).faden)
+            let kurz = suche.auskunft("Kurz gesagt", nach: f)
+            let k = try #require(kurz.faden)
+            #expect(kurz.fortsetzung && k.text.hasPrefix(frage) && k.text.contains(urteil.titel))
+            #expect(k.text.contains("26 Kantone") && k.nachfrage?.urteil == urteil)
+            let anders = try #require(suche.auskunft("Sag es bitte anders", nach: k).faden)
+            #expect(anders.text.contains("26 Kantone") && anders.nachfrage == f.nachfrage)
+            #expect(suche.auskunft("Stimmt das?", nach: anders).faden == f)
+        }
+    }
+
+    @Test func quellenfrageGehtBeiSchutzUndThemenwechselVerloren() throws {
+        let suche = Self.be
+        let f = try #require(suche.auskunft("Dauert eine Reise zum Mars genau sieben Monate?").faden)
+        let anders = try #require(suche.auskunft("Sag es anders", nach: f).faden)
+        for (text, art) in [("Meine Adresse", Lernsuche.Ergebnis.persönlich),
+                            ("Ich habe Angst.", .hilfe), ("Wie spät ist es?", .zeitabhängig)] {
+            let aus = suche.auskunft(text, nach: anders)
+            #expect(aus.antwort == art && aus.faden == nil && !aus.fortsetzung)
+            #expect(suche.auskunft("Sag es anders", nach: aus.faden).faden == nil)
+        }
+        let neu = try #require(suche.auskunft("Hat die Schweiz 26 Kantone?", nach: anders).faden)
+        let kurz = try #require(suche.auskunft("Noch einfacher!", nach: neu).faden)
+        #expect(kurz.text.contains("26 Kantone") && !kurz.text.contains("Reisezeit"))
+        #expect(kurz.quelle == neu.quelle && kurz.quelle != f.quelle)
+    }
+
     @Test func hausfrageBehaeltNurDieKanonischeKarte() throws {
         var b = Hausblatt(kanton: .bern, klasse: 1)
         for k in Wissensbibliothek.karten {

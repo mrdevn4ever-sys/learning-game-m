@@ -351,3 +351,162 @@ public struct Rechenschritte: Equatable, Sendable {
         }
     }
 }
+
+/// Eine Lücke auf einer von zwei Seiten. Nur für das eigene Probieren,
+/// ohne Eintrag im Lernstand. Der ursprüngliche Fragetext wird nicht behalten.
+public struct Rechenwaage: Sendable, Equatable {
+    private struct Seite: Sendable, Equatable {
+        let erste: Int?
+        let zeichen: Character?
+        let zweite: Int?
+
+        var offen: Bool { erste == nil || (zeichen != nil && zweite == nil) }
+
+        init?(_ roh: Substring) {
+            let teile = roh.split(omittingEmptySubsequences: false) { "+-−".contains($0) }
+            guard (1...2).contains(teile.count) else { return nil }
+            var zahlen: [Int?] = []
+            for teil in teile {
+                let text = teil.trimmingCharacters(in: .whitespacesAndNewlines)
+                if ["?", "_", "□"].contains(text) {
+                    zahlen.append(nil)
+                } else {
+                    guard let n = Rechenwaage.zahl(text, stellen: 3) else { return nil }
+                    zahlen.append(n)
+                }
+            }
+            guard zahlen.compactMap({ $0 }).count >= zahlen.count - 1 else { return nil }
+            erste = zahlen[0]
+            zeichen = zahlen.count == 1 ? nil : (roh.contains("+") ? "+" : "−")
+            zweite = zahlen.count == 2 ? zahlen[1] : nil
+        }
+
+        func text(_ zahl: Int? = nil) -> String {
+            let a = (erste ?? zahl).map(String.init) ?? "□"
+            guard let zeichen else { return a }
+            let b = (zweite ?? zahl).map(String.init) ?? "□"
+            return "\(a) \(zeichen) \(b)"
+        }
+
+        func wert(_ zahl: Int) -> Int {
+            let a = erste ?? zahl, b = zweite ?? zahl
+            guard let zeichen else { return a }
+            return zeichen == "+" ? a + b : a - b
+        }
+    }
+
+    public struct Probe: Sendable, Equatable {
+        public let links, rechts: Int
+        public let eingesetzt, meldung: String
+        public var stimmt: Bool { links == rechts }
+    }
+
+    private let links, rechts: Seite
+    private var fest: Seite { links.offen ? rechts : links }
+    private var offen: Seite { links.offen ? links : rechts }
+    private var ziel: Int { fest.wert(0) }
+    private var abziehen: Bool { offen.zeichen == "−" && offen.zweite == nil }
+    private var lösung: Int { abziehen ? offen.wert(0) - ziel : ziel - offen.wert(0) }
+
+    public var aufgabe: String { links.text() + " = " + rechts.text() }
+    public var ansage: String { Lernansage.rechnung(aufgabe) }
+    public static let format = "Schreibe auf jede Seite eine Zahl oder eine Rechnung mit Plus oder Minus. Setze ein Fragezeichen für genau eine Zahl, zum Beispiel 8 + 4 = ? + 5. Nimm Zahlen bis 999 und insgesamt höchstens sieben Ziffern. Für die Lücke und den Wert jeder Seite geht null oder mehr."
+
+    private static func zahl(_ s: String, stellen: Int) -> Int? {
+        guard (1...stellen).contains(s.utf8.count), s.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
+        return Int(s)
+    }
+
+    public init?(_ text: String) {
+        guard text.utf8.count <= 96, text.contains("="), Lernsuche.schreibschutz([text]) == nil else { return nil }
+        let seiten = text.split(separator: "=", omittingEmptySubsequences: false)
+        guard seiten.count == 2, let l = Seite(seiten[0]), let r = Seite(seiten[1]),
+              l.offen != r.offen, l.zeichen != nil || r.zeichen != nil else { return nil }
+        self.links = l
+        self.rechts = r
+        guard ziel >= 0, lösung >= 0 else { return nil }
+    }
+
+    public var blick: String {
+        let wort = links.offen ? "rechts" : "links"
+        if offen.zeichen == nil {
+            return "Rechne zuerst \(wort). Das Gleichheitszeichen sagt, dass auf beiden Seiten gleich viel steht."
+        }
+        if abziehen {
+            return "Beginne \(wort), auf der Seite ohne Lücke. Wie viel soll nach dem Wegnehmen auf der anderen Seite übrig sein?"
+        }
+        return "Beginne \(wort), auf der Seite ohne Lücke. Der gleiche Wert muss auch auf der anderen Seite herauskommen. Was passiert dort mit der Zahl in der Lücke?"
+    }
+
+    public var schritt: String {
+        let start = fest.zeichen == nil ? "Eine Seite zeigt \(ziel)." : "\(fest.text()) = \(ziel)."
+        if let a = offen.erste, abziehen {
+            return "\(start) Von \(a) soll \(ziel) übrig bleiben. Wie viel nimmst du weg?"
+        }
+        if let b = offen.zweite, offen.zeichen == "−" {
+            return "\(start) Nach dem Wegnehmen von \(b) bleiben \(ziel). Gehe den Schritt rückwärts."
+        }
+        if let a = offen.erste ?? offen.zweite {
+            return "\(start) Du hast schon \(a). Wie viel fehlt bis \(ziel)?"
+        }
+        return "Rechne \(fest.text()). Setze dein Ergebnis auf der anderen Seite ein und vergleiche."
+    }
+
+    public var beispiel: String {
+        let weg: String
+        if let a = offen.erste, abziehen {
+            weg = "\(a) − \(ziel) = \(lösung). So viel nehme ich weg."
+        } else if let b = offen.zweite, offen.zeichen == "−" {
+            weg = "\(ziel) + \(b) = \(lösung). So viel war es am Anfang."
+        } else if let a = offen.erste ?? offen.zweite {
+            weg = "\(ziel) − \(a) = \(lösung). So viel ergänze ich."
+        } else {
+            weg = "Ich setze \(ziel) in die Lücke."
+        }
+        return "\(weg) Meine Probe ergibt \(links.text(lösung)) = \(rechts.text(lösung)). Auf beiden Seiten erhalte ich \(ziel)."
+    }
+
+    public func prüfen(_ eingabe: String) -> Probe? {
+        guard eingabe.utf8.count <= 32, eingabe.filter(\.isNumber).count <= 4,
+              let n = Zahlenhilfe.zahl(eingabe, vorzeichen: false) else { return nil }
+        let l = links.wert(n), r = rechts.wert(n)
+        let seite = links.offen ? "links" : "rechts"
+        let meldung: String
+        if l == r {
+            meldung = "Mit \(n) passt es. Auf beiden Seiten erhältst du \(l)."
+        } else if offen.zeichen != nil && n == ziel {
+            meldung = "\(n) ist der Wert der ganzen Seite ohne Lücke. Rechne auch \(seite) mit der eingesetzten Zahl weiter. Was verändert sich?"
+        } else if abziehen {
+            meldung = n > lösung ? "Du nimmst \(seite) zu viel weg. Versuche eine kleinere Zahl." :
+                "Du nimmst \(seite) zu wenig weg. Versuche eine grössere Zahl."
+        } else {
+            meldung = n > lösung ? "Der Wert \(seite) ist zu gross. Versuche eine kleinere Zahl." :
+                "Der Wert \(seite) ist zu klein. Versuche eine grössere Zahl."
+        }
+        // Bei einer ungleichen Probe kein falsches Gleichheitszeichen anzeigen oder vorlesen.
+        let vergleich = links.text(n) + (l == r ? " = " : " ≠ ") + rechts.text(n)
+        return Probe(links: l, rechts: r, eingesetzt: vergleich, meldung: meldung)
+    }
+
+    /// Das nächste Blatt dreht die Seiten und braucht eine andere Zahl.
+    /// Auch an den Grenzen bleiben die neuen Ausdrücke von Hand eingebbar.
+    public var nächste: Self {
+        let wert = ziel >= 995 ? 993 : max(6, ziel + 1)
+        let teilen = wert > 20 ? 7 : 3
+        let bekannt = "\(wert - teilen) + \(teilen)"
+        let teil = lösung == wert - 2 ? 3 : 2
+        let lücke: String
+        if abziehen {
+            let mehr = lösung == 2 ? 3 : 2
+            lücke = "\(wert + mehr) − □"
+        } else if offen.zeichen == "−" {
+            let weg = lösung == wert + 2 ? 3 : 2
+            lücke = "□ − \(weg)"
+        } else {
+            lücke = offen.erste == nil ? "\(teil) + □" : "□ + \(teil)"
+        }
+        return Self(links.offen ? "\(bekannt) = \(lücke)" : "\(lücke) = \(bekannt)") ?? Self.einstieg
+    }
+
+    public static let einstieg = Rechenwaage("8 + 4 = □ + 5")!
+}

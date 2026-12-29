@@ -183,6 +183,9 @@ struct HausaufgabenView: View {
             NavigationLink { RechenschritteView() } label: {
                 Label("Klammern und Dezimalzahlen", systemImage: "function")
             }.accessibilityIdentifier("haus-terme")
+            NavigationLink { RechenwaageView(start: .einstieg) } label: {
+                Label("Welche Zahl fehlt?", systemImage: "equal")
+            }.accessibilityIdentifier("haus-waage")
             NavigationLink { MesshilfeView() } label: {
                 Label("Uhrzeit, Geld und Masse", systemImage: "ruler")
             }.accessibilityIdentifier("haus-messen")
@@ -351,7 +354,11 @@ struct HausaufgabenView: View {
             }
             let lesart = blatt.lesart
             let unklar = blatt.hinweis == nil && Lernsuche.Rechenweg.unklarerZähler(blatt.auftrag)
-            if unklar {
+            if blatt.hinweis == nil, let waage = Rechenwaage(blatt.auftrag) {
+                NavigationLink("Diese Lücke auf der Rechenwaage lösen") {
+                    RechenwaageView(start: waage)
+                }.accessibilityIdentifier("haus-waage-direkt")
+            } else if unklar {
                 Text(Lernsuche.Rechenweg.zählerhinweis)
                     .accessibilityIdentifier("haus-zaehler")
             } else if blatt.hinweis == nil, let fehler = Bruchwerkstatt.vergleichsfehler(blatt.auftrag) {

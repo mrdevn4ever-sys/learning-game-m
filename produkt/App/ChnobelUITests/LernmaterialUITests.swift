@@ -5025,6 +5025,50 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("term-fertig", app).label.hasSuffix("0 Komma fünf"))
     }
 
+    @MainActor func testRechenwaageImHausblattMitGegenprobe() {
+        let app = start()
+        tippe("lernreise-hausaufgaben", app)
+        eingeben("haus-auftrag", "8 + 4 = ? + 5", app)
+        tippe("haus-tastatur", app)
+        tippe("haus-waage-direkt", app)
+        warteAufText("waage-aufgabe", "Lücke", app)
+        XCTAssertFalse(element("waage-vergleich", app).exists)
+        eingeben("waage-zahl", "12", app)
+        tippe("waage-pruefen", app)
+        warteAufText("waage-vergleich", "ganzen Seite", app)
+        XCTAssertFalse(element("waage-weiter", app).exists)
+        tippe("waage-aendern", app)
+        XCTAssertFalse(element("waage-vergleich", app).exists)
+        eingeben("waage-zahl", "7", app)
+        tippe("waage-pruefen", app)
+        warteAufText("waage-vergleich", "passt", app)
+        tippe("waage-weiter", app)
+        XCTAssertFalse(element("waage-vergleich", app).exists)
+        XCTAssertFalse(finde("waage-pruefen", app).isEnabled)
+    }
+
+    @MainActor func testFragehilfeWaageUndNeuerVersuch() {
+        let app = start()
+        tippe("lernreise-material", app)
+        tippe("lernen-suche", app)
+        eingeben("lernsuche-frage", "15-?=6+2", app)
+        tippe("lernsuche-suchen", app)
+        tippe("lernsuche-waage", app)
+        warteAufText("waage-aufgabe", "minus", app)
+        XCTAssertFalse(element("waage-hilfe", app).exists)
+        tippe("waage-tipp", app)
+        warteAufText("waage-hilfe", "Beginne", app)
+        tippe("waage-tipp", app)
+        warteAufText("waage-hilfe", "übrig", app)
+        tippe("waage-tipp", app)
+        warteAufText("waage-hilfe", "Meine Probe", app)
+        XCTAssertFalse(element("waage-vergleich", app).exists)
+        tippe("waage-weiter", app)
+        XCTAssertFalse(element("waage-hilfe", app).exists)
+        XCTAssertFalse(finde("waage-pruefen", app).isEnabled)
+        warteAufText("waage-aufgabe", "Lücke", app)
+    }
+
     @MainActor func testMehrteiligeRechnungMitFreiemMalSchritt() {
         let app = start()
         tippe("lernreise-hausaufgaben", app)

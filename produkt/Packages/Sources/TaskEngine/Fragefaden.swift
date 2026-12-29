@@ -457,9 +457,16 @@ public struct Fragefaden: Sendable, Equatable {
 
     public var text: String {
         if let k = karte {
-            if let nachfrage {
-                if sicht == .irrtum { return nachfrage.antwort }
-                if sicht == .warum { return nachfrage.begründung(k) }
+            if let n = nachfrage {
+                // Alle Sichten beziehen sich zuerst auf die gewählte Textfrage.
+                // Nur die anschliessende Themenübung gehört zum Vergleich k.probe.
+                switch sicht {
+                case .irrtum: return n.antwort
+                case .warum: return n.begründung(k)
+                case .kurz: return n.kurzantwort
+                case .anders: return n.lesehilfe
+                case .zeigen: return n.auftrag(k)
+                }
             }
             switch sicht {
             case .kurz: return k.kurz
@@ -514,6 +521,40 @@ public struct Fragefaden: Sendable, Equatable {
     }
 }
 
+// Die Kurzform unterscheidet eine fehlende Angabe von einem Widerspruch.
+// Auch bei verneinten Fragen bleibt der belegte Satz in seiner ursprünglichen
+// Richtung erhalten. Ein blosses Ja oder Nein könnte das Gegenteil bedeuten.
+private extension Quellenweg.Nachfrage {
+    var kurzantwort: String {
+        let kern = urteil == .offen ? lücke : belegt
+        return frage + "\n\n" + urteil.titel + ". " + kern
+    }
+
+    var lesehilfe: String {
+        let hilfe: String
+        switch urteil {
+        case .belegt:
+            hilfe = "Suche die Stelle «" + stelle + "». Welche Wörter bedeuten hier dasselbe wie im nächsten Satz?\n\n" + belegt
+        case .widerspricht:
+            hilfe = "Vergleiche die Frage mit der Stelle «" + stelle + "». Was müsste sich in der Frage ändern, damit sie zu diesem Satz passt?\n\n" + belegt
+        case .offen:
+            hilfe = "Das wissen wir noch nicht. " + lücke + "\n\n" + nachsehen
+        }
+        return frage + "\n\n" + hilfe
+    }
+
+    func auftrag(_ karte: Wissenskarte) -> String {
+        let schritt: String
+        switch urteil {
+        case .belegt: schritt = "Welche Wörter im Lesetext bestätigen das?"
+        case .widerspricht: schritt = "Wie müsstest du die Frage ändern, damit sie zum Lesetext passt?"
+        case .offen: schritt = "Welche Angabe fehlt? " + nachsehen
+        }
+        return frage + "\n\n" + karte.beleg + "\n\n" + schritt +
+            "\n\nEine andere Aufgabe zum Thema\n\n" + karte.probiere
+    }
+}
+
 public extension Lernsuche {
     struct Auskunft: Equatable, Sendable {
         public let antwort: Ergebnis
@@ -525,10 +566,12 @@ public extension Lernsuche {
         public let fortsetzung: Bool
         public let bild: Bildfund?
         public let vergleich: Kartenvergleich?
+        public let waage: Rechenwaage?
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
                          stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
-                         fortsetzung: Bool = false, bild: Bildfund? = nil, vergleich: Kartenvergleich? = nil) {
+                         fortsetzung: Bool = false, bild: Bildfund? = nil, vergleich: Kartenvergleich? = nil,
+                         waage: Rechenwaage? = nil) {
             self.antwort = antwort
             self.sprache = sprache
             self.sachwissen = sachwissen
@@ -538,6 +581,7 @@ public extension Lernsuche {
             self.fortsetzung = fortsetzung
             self.bild = bild
             self.vergleich = vergleich
+            self.waage = waage
         }
     }
 
@@ -650,6 +694,15 @@ public extension Lernsuche {
     func auskunft(_ eingabe: String, nach vorher: Fragefaden? = nil) -> Auskunft {
         let text = Self.massstabsfrage(eingabe)
         let basis = grundauskunft(text, nach: vorher)
+        // Vollständig erkannte Lückenrechnungen erhalten eine eigene Karte.
+        // Schutzmeldungen und normale Rechnungen haben weiterhin Vorrang.
+        if (1...6).contains(klasse), text.contains("="), let waage = Rechenwaage(text) {
+            switch basis.antwort {
+            case .unbekannt, .ähnlich, .nachfragen, .gefunden, .werkstatt:
+                return Auskunft(.unbekannt, waage: waage)
+            default: return basis
+            }
+        }
         if basis.faden?.nachfrage != nil || Heftfrage.kennung(text) != nil { return basis }
         // «Was bedeutet teilen?» liegt nur einen Buchstaben neben
         // «Was bedeutet Teiler?». Die drei ausdrücklichen Lesarten des

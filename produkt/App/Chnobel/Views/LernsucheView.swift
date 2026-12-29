@@ -38,6 +38,7 @@ struct LernsucheView: View {
         frage.isEmpty && (faden?.karte != nil || fortsetzung || zeigtAussage)
     }
     @State private var ergebnis = Lernsuche.Ergebnis.leer
+    @State private var waage: Rechenwaage?
     @State private var bruchaufgabe: Bruchwerkstatt?
     @State private var zählerOffen = false
     @State private var bruchfehler: Bruchwerkstatt.Fehler?
@@ -372,6 +373,7 @@ struct LernsucheView: View {
                 beispiel("Teilen", "arrow.triangle.branch")
                 beispiel("Warum ist ein Viertel kleiner als ein Drittel?", "chart.pie")
                 beispiel("48 ÷ 6", "divide")
+                beispiel("8 + 4 = ? + 5", "equal")
                 beispiel("Ist 7 eine gerade Zahl?", "number")
                 beispiel("Was ist ein Merkmal?", "leaf.fill")
                 beispiel("Was sind Rollenbilder?", "person.2.fill")
@@ -396,7 +398,19 @@ struct LernsucheView: View {
         case .zeitabhängig:
             Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
         case .unbekannt:
-            if zählerOffen {
+            if let waage {
+                Section("Welche Zahl fehlt?") {
+                    NavigationLink {
+                        RechenwaageView(start: waage)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(waage.aufgabe).font(.title2.bold())
+                                .accessibilityLabel(Text(waage.ansage))
+                            Text("Beide Seiten auf der Rechenwaage vergleichen")
+                        }.frame(minHeight: 44)
+                    }.accessibilityIdentifier("lernsuche-waage")
+                }
+            } else if zählerOffen {
                 Text(Lernsuche.Rechenweg.zählerhinweis)
                     .accessibilityIdentifier("lernsuche-zaehler")
             } else if let bruchfehler {
@@ -511,7 +525,7 @@ struct LernsucheView: View {
         guard let index else { return }
         anzeigen(index.auskunft(text, nach: faden))
         // Rechnungen werden nur bei direkter Eingabe in der Fragehilfe übernommen.
-        if vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty {
+        if waage == nil && vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty {
             bruchfehler = Bruchwerkstatt.vergleichsfehler(text)
             zählerOffen = Lernsuche.Rechenweg.unklarerZähler(text)
             bruchaufgabe = try? Bruchwerkstatt(text)
@@ -520,7 +534,8 @@ struct LernsucheView: View {
 
     private func anzeigen(_ fund: Lernsuche.Auskunft) {
         vergleichsstart = nil
-        if !fund.fortsetzung || faden?.karte == nil || faden?.karte != fund.faden?.karte {
+        let selbeFragekarte = faden?.karte != nil && faden?.karte == fund.faden?.karte
+        if !selbeFragekarte || (!fund.fortsetzung && fund.faden?.nachfrage == nil) {
             gruppen = []
             gestartetBei = nil
             listenanker = nil
@@ -540,6 +555,7 @@ struct LernsucheView: View {
         karten = fund.sprache
         sachwissen = fund.sachwissen
         stellen = fund.stellen
+        waage = fund.waage
         bruchfehler = nil
         zählerOffen = false
         bruchaufgabe = nil
@@ -608,6 +624,7 @@ struct LernsucheView: View {
         karten = []
         sachwissen = []
         stellen = []
+        waage = nil
         bruchfehler = nil
         zählerOffen = false
         bruchaufgabe = nil
@@ -1436,7 +1453,8 @@ private struct FragekarteView: View {
                 }
             }
             if let vergleich = faden.vergleich {
-                Wissensschalter(titel: "Mit deiner Idee vergleichen", kennung: "wissen-vergleichen", offen: $vergleichOffen)
+                Wissensschalter(titel: faden.nachfrage == nil ? "Mit deiner Idee vergleichen" : "Die andere Aufgabe vergleichen",
+                                kennung: "wissen-vergleichen", offen: $vergleichOffen)
                 if vergleichOffen {
                     let sprache = faden.antwortsprache
                     Text(vergleich).lineSpacing(4).fixedSize(horizontal: false, vertical: true)

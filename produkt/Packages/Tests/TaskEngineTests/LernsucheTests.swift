@@ -230,4 +230,96 @@ struct LernsucheTests {
             }
         }
     }
+
+    @Test func rechenwoerterFuehrenZumSelbenWegWieZeichen() throws {
+        for (frage, zeichen, antwort) in [
+            ("Wie viel ist 8 plus 7?", "8+7", "15"),
+            ("Was ergibt 5 MINUS 8?", "5 − 8", "−3"),
+            ("Was ist 7 mal 6?", "7 × 6", "42"),
+            ("Wie viel ergibt 17 geteilt durch 5?", "17÷5", "3 Rest 2"),
+            ("Wieviel ist 12 geteilt   durch 30 = ?", "12 ÷ 30", "0 Rest 12"),
+            ("Was macht 3 multipliziert mit 8?", "3*8", "24"),
+            ("Wie viel gibt 1’234 minus 34?", "1234-34", "1 200"),
+            ("Wie viel sind 1 000 plus 9?", "1000+9", "1’009"),
+            ("21 dividiert durch 7", "21:7", "3"),
+            ("8 durch 4", "8÷4", "2")
+        ] {
+            let fund = Self.suche.auskunft(frage)
+            guard case .rechnung(let w) = fund.antwort else {
+                Issue.record("Kein Rechenweg für \(frage)")
+                continue
+            }
+            #expect(fund.antwort == Self.suche.frage(zeichen))
+            #expect(w.passt(antwort) && w.lesart == nil)
+            let zahl = try #require(Lernsuche.Rechenweg.direkt(frage))
+            #expect(zahl == Zahlenhilfe(zeichen))
+            #expect(w.passt(zahl.ergebnis))
+            #expect(fund.faden == nil && fund.stellen.isEmpty)
+        }
+    }
+
+    @Test func rechenwoerterVerschluckenKeineZusaetzeOderPrivatenAngaben() {
+        for text in ["8plus 7", "8 plus7", "12 geteilt durch", "8 plus 7 minus 2", "8 plus +7",
+                     "Wie viel ist 3,5 mal 2?", "Rechne 1 00 plus 1", "1 23 plus 4", "1  000 plus 7",
+                     "8 pluss 7", "8 plus 7 kg", "8 plus 7 = 16", "8 plus 7 bei mir", "8 plus ? 7"] {
+            if case .rechnung = Self.suche.frage(text) { Issue.record("Unzulässige Rechnung für \(text)") }
+            #expect(Lernsuche.Rechenweg.direkt(text) == nil)
+        }
+        for text in ["12345 plus 7", "1 000 minus 2 000", "7 mal 6 @", "Meine Nummer 7 mal 6"] {
+            #expect(Self.suche.auskunft(text).antwort == .persönlich)
+            #expect(Lernsuche.Rechenweg.direkt(text) == nil)
+        }
+        #expect(Self.suche.auskunft("Hilfe! 8 plus 7").antwort == .hilfe)
+        #expect(Lernsuche.Rechenweg.direkt("Hilfe! 8 plus 7") == nil)
+    }
+
+    @Test func rechenfrageLaesstZeitBruchUndNullGetrennt() {
+        for (text, art) in [("Was ergibt 12:30?", Lernsuche.Rechenweg.Lesart.zeit),
+                            ("Wie viel gibt 1/2?", .bruch)] {
+            #expect(Lernsuche.Rechenweg.mehrdeutig(text)?.lesart == art)
+            #expect(Lernsuche.Rechenweg.direkt(text) == nil)
+        }
+        #expect(Lernsuche.Rechenweg.unklarerZähler("Wie viel ergibt 1 123/250?"))
+        #expect(Lernsuche.Rechenweg.direkt("Wie viel ergibt 1 123/250?") == nil)
+        guard case .rechnung(let null) = Self.suche.frage("Was ergibt 8 geteilt durch 0?") else {
+            Issue.record("Hinweis bei Division durch null fehlt")
+            return
+        }
+        #expect(null.lösung == nil && null.prüfen("0") == .durchNull)
+        #expect(Lernsuche.Rechenweg.direkt("Was ergibt 8 geteilt durch 0?") == nil)
+    }
+
+    @Test func folgesubtraktionBehaeltDieSeiteDerNull() throws {
+        for a in [0, 1, 2, 5, 8, 12, 35, 999] {
+            for b in [0, 1, 2, 5, 8, 12, 35, 999] {
+                guard case .rechnung(let weg) = Self.suche.frage("\(a) minus \(b)") else {
+                    Issue.record("Fehlende Subtraktion")
+                    continue
+                }
+                let neu = try #require(weg.weitere)
+                let zahlen = try #require(Zahlenhilfe(neu.aufgabe))
+                let wert = zahlen.a - zahlen.b
+                #expect(zahlen.art == .minus && zahlen.a != a && zahlen.b != b)
+                #expect(wert.signum() == (a - b).signum())
+                #expect(neu.passt(String(wert)))
+                if a != b { #expect(!neu.passt(String(a - b))) }
+                if a < b { #expect(neu.prüfen(String(-wert)) == .vorzeichen) }
+            }
+        }
+    }
+
+    @Test func zuGrosserRestFordertKeineWeiterenGruppen() {
+        guard case .rechnung(let weg) = Self.suche.frage("7 geteilt durch 2") else {
+            Issue.record("Fehlende Division")
+            return
+        }
+        for (g, r) in [("3", "2"), ("2", "3"), ("4", "2")] {
+            let befund = weg.prüfen(gruppen: g, rest: r)
+            #expect(befund == .restZuGross && befund == weg.prüfen("\(g) Rest \(r)"))
+            let text = befund.meldung(getrennt: true)
+            #expect(text.contains("kleiner") && text.contains("ersten Zahl"))
+            #expect(!text.contains("weitere ganze Gruppen") && !text.contains("3 Rest 1"))
+        }
+        #expect(weg.prüfen(gruppen: "3", rest: "1") == .passt)
+    }
 }

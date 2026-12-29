@@ -923,9 +923,9 @@ extension Lernsuche {
         /// Vor der Suche nur dieselbe ungeschützte, eindeutige Rechnung
         /// anbieten. Die Prüfung sieht den ganzen Text, auch bei Zifferngruppen.
         public static func direkt(_ text: String) -> Zahlenhilfe? {
-            guard let z = Zahlenhilfe(text), Lernsuche.schreibschutz([text]) == nil,
+            guard text.utf8.count <= 80, Lernsuche.schreibschutz([text]) == nil,
                   let weg = Self(text), weg.lesart == nil else { return nil }
-            return z
+            return Zahlenhilfe(weg.aufgabe)
         }
 
         /// Schreibweisen wie 1/2 und 12:30 sind ohne Kontext mehrdeutig.
@@ -940,8 +940,9 @@ extension Lernsuche {
         public static func unklarerZähler(_ text: String) -> Bool {
             guard text.utf8.count <= 600, text.count <= 160,
                   Lernsuche.schreibschutz([text]) == nil else { return false }
-            return text.range(of: #"(?i)^\s*(?:(?:wie viel ist|wieviel ist|was ist)\s+)?[0-9]{1,3}\s+[0-9]+\s*[/⁄∕]\s*[0-9]+\s*=?\s*\??\s*$"#,
-                              options: .regularExpression) != nil
+            let ausdruck = ohneFrageanfang(text)
+            return ausdruck.range(of: #"^[0-9]{1,3}\s+[0-9]+\s*[/⁄∕]\s*[0-9]+\s*=?\s*\??\s*$"#,
+                                  options: .regularExpression) != nil
         }
 
         public static let zählerhinweis = "Ist die ganze Zahl Teil des Zählers? Schreibe Tausender mit einem Hochkomma, etwa 1’123/250. Bei einer gemischten Zahl gehört ein Plus dazwischen, etwa 1 + 2/3."
@@ -1041,17 +1042,44 @@ extension Lernsuche {
             return rest == 0
         }
 
-        fileprivate init?(_ text: String) {
-            var rechnung = text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
-            for anfang in ["wie viel ist ", "was ist ", "wieviel ist "] where rechnung.hasPrefix(anfang) {
-                rechnung.removeFirst(anfang.count)
-                break
+        private static func ohneFrageanfang(_ text: String) -> String {
+            let s = text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+            for anfang in ["wie viel ist", "was ist", "wieviel ist", "wie viel ergibt", "was ergibt",
+                           "wieviel ergibt", "wie viel gibt", "was gibt", "wie viel macht", "was macht",
+                           "wie viel sind", "wieviel sind"] where s.hasPrefix(anfang) {
+                let rest = s.dropFirst(anfang.count)
+                if rest.first?.isWhitespace == true {
+                    return rest.trimmingCharacters(in: .whitespacesAndNewlines)
+                }
             }
+            return s
+        }
+
+        /// Nur ein ganzes Rechenwort zwischen den Zahlen ersetzen. Die
+        /// Operanden bleiben mitsamt ihren Tausendertrennzeichen erhalten.
+        private static func mitZeichen(_ text: String) -> String {
+            guard let von = text.firstIndex(where: \.isLetter),
+                  let bis = text.lastIndex(where: \.isLetter),
+                  text[..<von].last?.isWhitespace == true,
+                  text[text.index(after: bis)...].first?.isWhitespace == true else { return text }
+            let zeichen: String
+            switch text[von...bis].split(whereSeparator: \.isWhitespace).joined(separator: " ") {
+            case "plus": zeichen = "+"
+            case "minus": zeichen = "−"
+            case "mal", "multipliziert mit": zeichen = "×"
+            case "geteilt durch", "dividiert durch", "durch": zeichen = "÷"
+            default: return text
+            }
+            return text.replacingCharacters(in: von..<text.index(after: bis), with: zeichen)
+        }
+
+        fileprivate init?(_ text: String) {
+            var rechnung = Self.ohneFrageanfang(text)
             for schluss: Character in ["?", "="] {
                 if rechnung.last == schluss { rechnung.removeLast() }
                 rechnung = rechnung.trimmingCharacters(in: .whitespacesAndNewlines)
             }
-            rechnung = Bruchwerkstatt.einzelbruch(rechnung)
+            rechnung = Bruchwerkstatt.einzelbruch(Self.mitZeichen(rechnung))
             let trennzeichen = Set("+-−×x*·÷/:")
             let stellen = rechnung.indices.filter { trennzeichen.contains(rechnung[$0]) }
             guard stellen.count == 1, let i = stellen.first else { return nil }
@@ -1123,7 +1151,7 @@ extension Lernsuche {
                 case .durchNull: "Durch null kannst du nicht teilen."
                 case .restFehlt: "Die Zahl der ganzen Gruppen passt. Es bleibt noch etwas übrig. Schreibe nach der Zahl das Wort «Rest» und dann die übrige Anzahl."
                 case .restForm: "Schreibe zuerst die Anzahl ganzer Gruppen, dann das Wort «Rest» und dann die übrige Anzahl. Lass dazwischen Platz."
-                case .restZuGross: "Der Rest ist mindestens so gross wie eine Gruppe. Wie viele weitere ganze Gruppen kannst du bilden?"
+                case .restZuGross: "Der Rest muss kleiner als eine Gruppe sein. Rechne zuerst die Anzahl der Gruppen mal die Gruppengrösse. Ziehe das Ergebnis von der ersten Zahl ab. Was bleibt übrig?"
                 case .restPrüfen: "Die ganzen Gruppen passen. Ziehe ihren Gesamtwert von der ersten Zahl ab. Wie viel bleibt übrig?"
                 case .gruppen: "Prüfe die Zahl der ganzen Gruppen. Multipliziere sie mit der Gruppengrösse. Passt noch eine Gruppe oder sind es zu viele?"
                 case .vorzeichen: "Der Betrag passt. Prüfe, auf welcher Seite der Null dein Ergebnis liegt."
@@ -1215,6 +1243,13 @@ extension Lernsuche {
 
         /// Dieselbe Rechenart mit anderen Zahlen, beim Teilen ohne Rest.
         public var weitere: Rechenweg? {
+            // Dieselbe Seite der Null nochmals üben. Beide Zahlen wechseln,
+            // und nur bei gleichen Zahlen bleibt auch das Ergebnis gleich.
+            if zeichen == "−" {
+                let klein = min(a, b) % 8 + 2
+                let gross = a == b ? klein : klein + abs(a - b) % 7 + 2
+                return a < b ? Rechenweg("\(klein) − \(gross)") : Rechenweg("\(gross) − \(klein)")
+            }
             let x = a % 8 + 2
             let y = b % 7 + 2
             let links = zeichen == "÷" ? x * y : x + y
