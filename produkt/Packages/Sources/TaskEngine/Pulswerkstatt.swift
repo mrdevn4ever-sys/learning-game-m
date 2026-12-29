@@ -142,6 +142,7 @@ public struct Pulswerkstatt: Sendable {
         public let pulsProMinute: Int?
         public let hinweis: String
         public let hilfen: Int
+        public let hilfenDanach: Int
         public let nachVergleich: Bool
         public var eigeneAusführung: Truth { .unknown }
 
@@ -172,7 +173,8 @@ public struct Pulswerkstatt: Sendable {
             } else {
                 sätze.append("Das Tempo bleibt offen.")
             }
-            if hilfen > 0 { sätze.append("Eine Hilfe war geöffnet.") }
+            if hilfen > 0 { sätze.append("Bis zur letzten Eingabe war eine Hilfe geöffnet.") }
+            if hilfenDanach > 0 { sätze.append("Nach der letzten Eingabe hast du noch Hilfe geöffnet.") }
             if nachVergleich { sätze.append("Es gab schon einen Vergleich zu dieser Aufgabe.") }
             return sätze.joined(separator: " ")
         }
@@ -184,6 +186,7 @@ public struct Pulswerkstatt: Sendable {
     public private(set) var tempo: Tempo = .mittel
     public private(set) var zeichen = [Zeichen]()
     private var zeitpunkte = [Double]()
+    private var hilfenBisEingabe = 0
     public private(set) var hilfen = 0
     public private(set) var unterbrochen = false
     public private(set) var erster: Vergleich?
@@ -230,6 +233,7 @@ public struct Pulswerkstatt: Sendable {
     public mutating func legen(_ z: Zeichen) {
         guard weg == .legen, !vollständig else { return }
         zeichen.append(z)
+        hilfenBisEingabe = hilfen
     }
 
     public mutating func zurück() {
@@ -247,6 +251,7 @@ public struct Pulswerkstatt: Sendable {
         unterbrochen = false
         zeichen.append(z)
         zeitpunkte.append(sekunden)
+        hilfenBisEingabe = hilfen
     }
 
     public mutating func unterbrechen() {
@@ -258,6 +263,7 @@ public struct Pulswerkstatt: Sendable {
     public mutating func vonVorn() {
         zeichen.removeAll()
         zeitpunkte.removeAll()
+        hilfenBisEingabe = 0
         unterbrochen = false
         letzter = nil
     }
@@ -289,7 +295,8 @@ public struct Pulswerkstatt: Sendable {
                   bpm: Int? = nil, art: Tempovergleich = .offen) -> Vergleich {
             Vergleich(herkunft: quelle, abstände: abstände, betonungen: betonungen, tempo: art,
                       zieltempo: tempo, pulsProMinute: bpm, hinweis: hinweis,
-                      hilfen: quelle == .fremdeSpur ? 0 : hilfen,
+                      hilfen: quelle == .fremdeSpur ? 0 : hilfenBisEingabe,
+                      hilfenDanach: quelle == .fremdeSpur ? 0 : hilfen - hilfenBisEingabe,
                       nachVergleich: quelle != .fremdeSpur && erster != nil)
         }
         let plätze = muster.einsätze
@@ -327,7 +334,12 @@ public struct Pulswerkstatt: Sendable {
         // langsameres Spiel verändert damit keinen einzelnen Sollabstand.
         let feld = (ende - beginn) / Double(letzterPlatz - ersterPlatz)
         let rate = 60 / (feld * Double(muster.teilung))
-        guard (40...150).contains(rate) else {
+        // Differenzen zweier Zeitstempel können bei gleicher Dauer um wenige
+        // letzte Binärstellen abweichen. Nur die geschlossenen Grenzen glätten.
+        func grenze(_ x: Double) -> Double {
+            abs(rate - x) <= 8 * x.ulp ? x : rate
+        }
+        guard grenze(40) >= 40 && grenze(150) <= 150 else {
             return wert(.unknown, betonung, "Für diese Geschwindigkeit ist der Zeitvergleich unsicher. Probiere das Beispieltempo.")
         }
         let daneben = paare.first { i in
@@ -349,7 +361,8 @@ public struct Pulswerkstatt: Sendable {
             return wert(.no, betonung, "Einsatz \(i + 1) liegt im Muster zu \(richtung). Zähle vom Anfang an im gleichen Puls.")
         }
         let ziel = Double(tempo.rawValue)
-        let art: Tempovergleich = abs(rate - ziel) <= ziel * 0.08 ? .wieBeispiel :
+        let unten = ziel * 0.92, oben = ziel * 1.08
+        let art: Tempovergleich = grenze(unten) >= unten && grenze(oben) <= oben ? .wieBeispiel :
             (rate < ziel ? .langsamer : .schneller)
         return wert(.yes, betonung, tipp, bpm: Int(rate.rounded()), art: art)
     }

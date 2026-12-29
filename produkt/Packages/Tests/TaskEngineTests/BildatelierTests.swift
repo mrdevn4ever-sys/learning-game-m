@@ -231,4 +231,29 @@ struct BildatelierTests {
         r.zurück()
         #expect(r.herkunft == .gemischt)
     }
+
+    @Test func schichtungBestaetigtDiePassendeEbeneUndBenenntDieFehlende() throws {
+        for zweite in [false, true] {
+            for vorne in [false, true] {
+                for hinten in [false, true] {
+                    var r = try #require(Bildatelier(klasse: 5))
+                    if zweite { r.vorlageLaden(); r.prüfen(); r.weiter() }
+                    r.setzen(9, form: .blatt, farbe: .see)
+                    r.setzen(9, form: .segel, farbe: .mohn, vorne: true)
+                    r.setzen(1, form: hinten ? .blatt : .fisch, farbe: .see)
+                    r.setzen(1, form: vorne ? .segel : .vogel, farbe: .mohn, vorne: true)
+                    r.prüfen()
+                    let v = try #require(r.vergleich)
+                    let fest = zweite ? hinten : vorne
+                    let wechsel = zweite ? !vorne : !hinten
+                    #expect((v.stand == .passt) == (fest && wechsel))
+                    if !fest || !wechsel {
+                        #expect(v.text.contains("Zeile 1, Spalte 2 und Zeile 3, Spalte 2"))
+                        #expect(v.text.contains("zweimal dieselbe") == !fest)
+                        #expect(v.text.contains("zwei verschiedene") == !wechsel)
+                    }
+                }
+            }
+        }
+    }
 }

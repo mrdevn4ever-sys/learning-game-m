@@ -123,4 +123,11 @@ struct SportplanTests {
         #expect(lege(spiegel, [3, 0, 2, 3]).aktuell?.text.contains("links") == true)
         #expect(lege(spiegel, [0, 0, 2, 3]).aktuell?.text.contains("Höhe") == true)
     }
+
+    @Test func ballzoneMussFreiBleiben() throws {
+        let start = try #require(Sportplan(klasse: 6))
+        #expect(start.auftrag.contains("Ziel und Deckung brauchen je eine andere Zone als der Ball"))
+        for weg in [[3, 1, 0], [1, 2, 0]] { #expect(lege(start, weg).aktuell?.passt == false) }
+        for weg in [[3, 0, 0], [0, 2, 1]] { #expect(lege(start, weg).aktuell?.passt == true) }
+    }
 }

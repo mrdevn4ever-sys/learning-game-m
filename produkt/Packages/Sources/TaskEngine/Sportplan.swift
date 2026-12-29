@@ -154,7 +154,7 @@ public struct Sportplan: Sendable {
             return karte.text + " Tippe nach dem Start \(länge) Felder an. Gehe immer ein Feld nach oben, unten, links oder rechts. Besuche jedes Feld höchstens einmal."
         }
         if let startfeld {
-            return startfeld.beschreibung + " Blick nach rechts. Verschiebe genau eine Figur, Ziel oder Deckung. Bestätige auch die unveränderte Zone. Der Ball bleibt liegen. Am Ziel und unterwegs darf keine Deckung stehen. Entscheide, ob du dich vor dem Pass drehen musst."
+            return startfeld.beschreibung + " Blick nach rechts. Verschiebe genau eine Figur, Ziel oder Deckung. Bestätige auch die unveränderte Zone. Der Ball bleibt liegen. Ziel und Deckung brauchen je eine andere Zone als der Ball. Am Ziel und unterwegs darf keine Deckung stehen. Entscheide, ob du dich vor dem Pass drehen musst."
         }
         switch klasse {
         case 1: return zweite
@@ -208,7 +208,7 @@ public struct Sportplan: Sendable {
         case 2: "Zeige auf das Tier mit der Fahne. Dein Finger bleibt beim gleichen Tier, bis das Wechselzeichen kommt."
         case 3, 5: "Wo liegen Start und Posten? Suche einen Weg um die Sperre."
         case 4: zweite ? "Schau auf das zweite Wort in jedem Bild." : "Das erste Wort nennt die Seite."
-        default: "Fahre mit dem Finger vom Ball zum Ziel. Liegt die Deckung dazwischen oder am Ziel?"
+        default: "Steht der Ball allein in seiner Zone? Fahre mit dem Finger vom Ball zum Ziel. Liegt die Deckung dazwischen oder am Ziel?"
         }
     }
 

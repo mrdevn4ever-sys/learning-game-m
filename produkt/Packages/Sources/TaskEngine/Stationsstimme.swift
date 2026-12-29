@@ -152,7 +152,7 @@ public extension Stationsjournal.Blatt {
             guard let plan, plan.angebot.indices.contains(i) else { return nil }
             return plan.angebot[i]
         case .plan where !prüft:
-            guard let plan, !plan.gelegt.isEmpty else { return nil }
+            guard let plan, !plan.gelegt.isEmpty || plan.ausgelassen else { return nil }
             return (plan.entwurf + [plan.rückmeldung].compactMap { $0 }).joined(separator: " … ")
         case .werkzeug where !prüft && werk?.falten != nil:
             return Faltprobe.anleitung.joined(separator: " … ")
@@ -164,9 +164,11 @@ public extension Stationsjournal.Blatt {
                     werk.ideen + [werk.merkmal]).joined(separator: " … ")
         case .auftrag where station.musikstation && !prüft:
             return [station.titel, station.ziel, station.wissen, station.auftrag,
-                    "Beginne leise.", Klangraster.frage, Klangraster.zeichenhilfe, Klangraster.anleitung].joined(separator: " … ")
+                    "Beginne leise.", Klangraster.frage,
+                    Klangraster.zählweise(station.code, station.motiv)?.text ?? Klangraster.zeichenhilfe,
+                    Klangraster.anleitung].joined(separator: " … ")
         case .auftrag where station.sportplanung && !prüft:
-            return [station.titel, station.planhinweis, station.ziel, station.wissen, station.auftrag].joined(separator: " … ")
+            return [station.titel, station.planhinweis, station.ziel, station.wissen, station.auftrag, Bewegungsfolge.anleitung].joined(separator: " … ")
         case .befund where station.forschen && !prüft && ersteIdee != nil:
             return [station.befund, station.auftrag].compactMap { $0 }.joined(separator: " … ")
         case .auftrag where station.forschen && !prüft:

@@ -127,7 +127,7 @@ public struct Bauatelier: Sendable {
     public var auftrag: String {
         switch klasse {
         case 1: zweite
-            ? "Jetzt steht das Schild auf einem kleinen Brett. Vergleiche zwei verschiedene Füsse. Welcher passt ganz aufs Brett und bleibt stehen?"
+            ? "Jetzt steht das Schild auf einem kleinen Brett. Vergleiche zwei verschiedene Füsse. Einer soll ganz aufs Brett passen und stehen bleiben. Wenn keiner passt, ändere eine Falte."
             : "Das Schild hat einen Stern. Vergleiche zwei verschiedene Füsse. Nimm den, der bei unserer Probe stehen bleibt."
         case 2: zweite
             ? "Die Karte soll auch kopfüber in der Hülle bleiben. Plane den Boden und den Deckel für beide Lagen."
@@ -154,7 +154,9 @@ public struct Bauatelier: Sendable {
 
     public var frage: String {
         switch klasse {
-        case 1: "Was würdest du am kippenden Fuss verändern? Sage, was bei der Probe gleich blieb."
+        case 1: zweite
+            ? "Warum reicht es auf dem kleinen Brett nicht, dass das Schild steht? Zeige, wo der Fuss endet."
+            : "Was würdest du am kippenden Fuss verändern? Sage, was bei der Probe gleich blieb."
         case 2: "Erkläre, wie du die Hülle geschlossen hast. Kann jemand von vorne sehen, wie du das gemacht hast?"
         case 3: "An welchen Stellen weicht dein Plan vom fremden Streifen ab? Wie würdest du dort weiterweben?"
         case 4: "Zeige mit einem Finger, wie sich die Zähne an der Berührung vorbeibewegen. Was passiert bei einer Lücke?"
@@ -299,6 +301,9 @@ public struct Bauatelier: Sendable {
         switch klasse {
         case 1:
             if plan[0] == plan[1] { return (false, "Beide Füsse sind gleich. Falte einen im Plan anders.") }
+            if zweite && plan[0] != 2 && plan[1] != 2 {
+                return (false, "Keiner der beiden Füsse passt. Der kurze kippt. Der weite ragt über das Brett. Ändere eine Falte und prüfe Halt und Platz.")
+            }
             let fuss = plan[plan[2]]
             if fuss == 0 { return (false, "Beim kurzen Fuss kippt das Schild in unserer Probe. Welche Falte reicht weiter?") }
             if zweite && fuss == 1 { return (false, "Der weite Fuss steht, ragt aber über das Brett. Suche eine kürzere Falte mit Halt.") }

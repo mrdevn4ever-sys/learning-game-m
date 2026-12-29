@@ -136,4 +136,18 @@ struct TaktikTests {
         f.prüfen()
         #expect(f.gelöst)
     }
+
+    @Test func abgewiesenerZugLaesstDenPasshinweisLesbar() throws {
+        var f = try #require(Taktikfeld(klasse: 2))
+        f.gehen(1)
+        f.prüfen()
+        let vorher = try #require(f.aktuell?.hinweis)
+        #expect(f.rückmeldung == vorher)
+        f.gehen(4)
+        let text = try #require(f.rückmeldung)
+        #expect(text.contains(vorher) && text != vorher)
+        #expect(f.aktuell == f.erster)
+        f.zurück()
+        #expect(f.rückmeldung == nil && f.aktuell == nil)
+    }
 }

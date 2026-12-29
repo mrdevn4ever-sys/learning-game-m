@@ -11,9 +11,9 @@ struct BewegungsfolgeView<Ton: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Mein Plan").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            Text("Ordne die drei Karten. Wähle zuerst, was am Anfang passiert.")
+            Text(Bewegungsfolge.anleitung)
             reihe
-            if !plan.gelegt.isEmpty { hören(.plan) }
+            if !plan.gelegt.isEmpty || plan.ausgelassen { hören(.plan) }
             if !plan.fertig { auswahl }
             if let text = plan.rückmeldung {
                 Text(text).font(.headline).padding(12)

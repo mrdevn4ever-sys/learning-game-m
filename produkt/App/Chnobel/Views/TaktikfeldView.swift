@@ -48,7 +48,7 @@ struct TaktikfeldView: View {
                     Text(feld.spur(feld.weg)).font(.title3.bold().monospacedDigit())
                         .accessibilityIdentifier("taktik-spur")
                     Text("Noch \(feld.rest) von \(feld.budget) Schritten").font(.headline)
-                    if let meldung = feld.meldung {
+                    if let meldung = feld.rückmeldung {
                         Text(meldung).font(.headline).padding(14)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .background(.indigo.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))

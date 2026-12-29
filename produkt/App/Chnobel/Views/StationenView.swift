@@ -581,6 +581,7 @@ private struct Stationsblatt: View {
     @State private var geprüft = false
     @State private var werkzeugOffen = false
     @State private var rasterSpur: Klangraster.Spur?
+    @State private var klanglauf: UUID?
     @State private var geplant: Int?
     @State private var meldung = ""
     @Environment(\.scenePhase) private var phase
@@ -758,6 +759,14 @@ private struct Stationsblatt: View {
             .onChange(of: nurSichern) {
                 if nurSichern { anhalten(); gehe(.start, proxy) }
             }
+            .task(id: klanglauf) {
+                guard let lauf = klanglauf else { return }
+                await ton.bisTonende()
+                guard !Task.isCancelled, lauf == klanglauf else { return }
+                klanglauf = nil
+                meldung = ""
+                rasterSpur = nil
+            }
             .onChange(of: blatt.stimme.nummer) { if !nurSichern { starteTon() } }
             .onChange(of: werkzeugOffen) {
                 if werkzeugOffen { proxy.scrollTo("werk-anfang", anchor: .top) }
@@ -845,7 +854,8 @@ private struct Stationsblatt: View {
                     .accessibilityFocused($fokus, equals: .klang).id(Ort.klang)
                     .accessibilityIdentifier("station-klang-anfang")
             }
-            KlangrasterView(r: musik, senden: { schritt in anhalten(); senden(.musik(schritt)) },
+            KlangrasterView(r: musik, code: s.code, zählweise: Klangraster.zählweise(s.code, s.motiv),
+                            probe: klangprobe, lesen: klanglesen, senden: { schritt in anhalten(); senden(.musik(schritt)) },
                             spielen: spielen, stoppen: anhalten, meldung: meldung, fortsetzen: fortsetzung,
                             gewählteSpur: rasterSpur)
         }
@@ -1042,7 +1052,8 @@ private struct Stationsblatt: View {
             Text("Getrennt davon · deine Musik").font(.headline)
             Text(musik.bericht).accessibilityIdentifier("klang-bericht")
             if musik.letzter != nil {
-                KlangrasterView(r: musik, senden: { _ in }, spielen: spielen, stoppen: anhalten,
+                KlangrasterView(r: musik, code: s.code, zählweise: Klangraster.zählweise(s.code, s.motiv),
+                                probe: klangprobe, lesen: klanglesen, senden: { _ in }, spielen: spielen, stoppen: anhalten,
                                 meldung: meldung, rückblick: true)
             }
         }
@@ -1185,6 +1196,7 @@ extension Stationsblatt {
             return (variante ? r.variantenklang(schnell: schnell) : r.eigenklang(schnell: schnell)) ?? Data()
         }, gestartet: {
             guard phase == .active else { return }
+            klanglauf = UUID()
             meldung = "Wiedergabe gestartet."
             if beleg == nil, let spur, !r.starts.contains(spur) { senden(.musik(.gestartet(spur))) }
         }, fehlt: {
@@ -1192,8 +1204,36 @@ extension Stationsblatt {
         })
     }
 
+    private var darfVergleichen: Bool {
+        phase == .active && !nurSichern && blatt.musik?.letzter != nil && (!blatt.prüft || beleg != nil)
+    }
+
+    private func klangprobe(_ frage: Klangfrage, _ zweite: Bool) {
+        guard darfVergleichen, blatt.musik?.klangfragen.contains(frage) == true else { return }
+        anhalten()
+        meldung = "Ton wird vorbereitet …"
+        ton.spielen({ frage.klang(zweite: zweite) }, gestartet: {
+            guard darfVergleichen else { return }
+            klanglauf = UUID()
+            meldung = zweite ? "Zweite Folge läuft." : "Erste Folge läuft."
+        }, fehlt: { meldung = "Der Ton fehlt. Öffne die Zeichen zum Vergleichen." })
+    }
+
+    private func klanglesen(_ text: String) {
+        guard darfVergleichen else { return }
+        anhalten()
+        guard let id = stimmenID else { meldung = "Deutsche Stimme fehlt. Lies den Text mit."; return }
+        meldung = "Bereite die Stimme vor …"
+        ton.sprich(text, stimmenID: id, gestartet: {
+            guard darfVergleichen else { return }
+            klanglauf = UUID()
+            meldung = "Die Stimme liest vor."
+        }, fehlt: { meldung = "Die Stimme fehlt. Lies den Text mit." })
+    }
+
     fileprivate func anhalten() {
         guard s.fach != .mathematik else { return }
+        klanglauf = nil
         geplant = nil
         rasterSpur = nil
         meldung = ""

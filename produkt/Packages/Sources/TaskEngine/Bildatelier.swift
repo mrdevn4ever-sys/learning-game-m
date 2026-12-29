@@ -298,20 +298,36 @@ public struct Bildatelier: Sendable {
             return (true, zweite ? "Die zweite Bildhälfte behält die Farben und wechselt die Formen."
                                  : "Die zweite Bildhälfte behält die Formen und wechselt die Farben.")
         case 5:
-            let paare = werk.values.filter { $0.vorne != nil && $0.hinten.farbe != $0.vorne?.farbe }
+            let paare = werk.keys.sorted().filter { i in
+                guard let feld = werk[i], let vorne = feld.vorne else { return false }
+                return feld.hinten.farbe != vorne.farbe
+            }
             guard paare.count >= 2 else { return (false, "Suche zwei Felder mit je zwei Schichten in verschiedenen Farben.") }
-            for a in paare {
-                for b in paare {
+            func ort(_ i: Int) -> String { "Zeile \(i / 4 + 1), Spalte \(i % 4 + 1)" }
+            var treffend = -1
+            var tipp = ""
+            for i in paare {
+                for j in paare where i < j {
+                    guard let a = werk[i], let b = werk[j] else { continue }
                     let hinten = a.hinten.form == b.hinten.form
                     let vorne = a.vorne?.form == b.vorne?.form
-                    if zweite ? (hinten && !vorne) : (vorne && !hinten) {
+                    let gleich = zweite ? hinten : vorne
+                    let wechsel = zweite ? !vorne : !hinten
+                    if gleich && wechsel {
                         return (true, zweite ? "In zwei Feldern bleibt die hintere Form gleich, die vordere wechselt."
                                              : "In zwei Feldern bleibt die vordere Form gleich, die hintere wechselt.")
                     }
+                    let anzahl = (gleich ? 1 : 0) + (wechsel ? 1 : 0)
+                    guard anzahl > treffend else { continue }
+                    treffend = anzahl
+                    let fest = zweite ? "Hinten" : "Vorne"
+                    let anders = zweite ? "Vorne" : "Hinten"
+                    tipp = "Vergleiche \(ort(i)) und \(ort(j)). "
+                    tipp += gleich ? fest + " bleibt die Form schon gleich. " : fest + " brauchst du zweimal dieselbe Form. "
+                    tipp += wechsel ? anders + " wechselt die Form schon." : anders + " brauchst du zwei verschiedene Formen."
                 }
             }
-            return (false, zweite ? "Welche Form wiederholt sich hinten? Wechsle die vordere Form."
-                                  : "Welche Form wiederholt sich vorne? Wechsle die hintere Form.")
+            return (false, tipp)
         default: return (false, "Hier ist noch kein Vergleich möglich.")
         }
     }

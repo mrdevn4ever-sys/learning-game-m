@@ -396,4 +396,33 @@ struct GestaltungsstationTests {
             }
         }
     }
+
+    @Test func dreiFaltungenNurAusKlarenPaarenVergleichen() throws {
+        let alle = Faltprobe.Beobachtung.allCases
+        for a in alle {
+            for b in alle {
+                for c in alle {
+                    var f = Faltprobe()
+                    try falte(&f, .planen(.init(.dach, .zeichnen, karten: 2, abstand: 8), nil))
+                    try falte(&f, .melden(a))
+                    try falte(&f, .planen(.init(.rinne, .zeichnen, karten: 2, abstand: 8), nil))
+                    try falte(&f, .melden(b))
+                    try falte(&f, .planen(.init(.zickzack, .zeichnen, karten: 2, abstand: 8), .knick))
+                    try falte(&f, .melden(c))
+                    let klar = [a, b, c].map { $0 != .offen && $0 != .plan }
+                    #expect(f.vergleichbar == klar.allSatisfy { $0 })
+                    let text = f.vergleich
+                    #expect(text.contains("A und B") == (klar[0] && klar[1]))
+                    #expect(text.contains("A und C") == (klar[0] && klar[2]))
+                    #expect(text.contains("B und C") == (klar[1] && klar[2]))
+                    if klar.filter({ $0 }).count < 2 {
+                        #expect(text.contains("in deinen Plänen") && !text.contains("durchgebogen"))
+                    }
+                    if a == .plan && b == .oben && c == .unten {
+                        #expect(text.contains("C nach deiner Angabe stärker"))
+                    }
+                }
+            }
+        }
+    }
 }

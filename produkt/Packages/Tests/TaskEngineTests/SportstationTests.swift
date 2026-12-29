@@ -101,6 +101,8 @@ struct SportstationTests {
                     let b = try #require(h.stationen.blatt(k, s.code))
                     let plan = try #require(b.plan)
                     #expect(b.vorlesetext(.auftrag)?.contains(s.planhinweis) == true)
+                    #expect(b.vorlesetext(.auftrag)?.contains("Ordne die drei Karten") == true)
+                    #expect(b.vorlesetext(.plan) == nil)
                     try tun(&h, id, .zurFrage, erlaubt: false)
                     try tun(&h, id, .planen(.prüfen), erlaubt: false)
                     try tun(&h, id, .anfragen(.plan), erlaubt: false)
@@ -123,8 +125,14 @@ struct SportstationTests {
                     } else {
                         try tun(&h, id, .planen(.auslassen))
                         try tun(&h, id, .planen(.legen(0)), erlaubt: false)
+                        let neu = try #require(h.stationen.blatt(k, s.code))
+                        let text = try #require(neu.vorlesetext(.plan))
+                        #expect(text == neu.plan?.rückmeldung && neu.plan?.gelegt.isEmpty == true)
+                        try tun(&h, id, .anfragen(.plan))
+                        try tun(&h, id, .rückmeldung(1, .gestartet))
                     }
                     try tun(&h, id, .zurFrage)
+                    try tun(&h, id, .anfragen(.plan), erlaubt: false)
                     try tun(&h, id, .anfragen(.karte(0)), erlaubt: false)
                     try tun(&h, id, .planen(.angeben(.vorgestellt)), erlaubt: false)
                     #expect(s.lesen("Vielleicht oder doch anders") == nil)

@@ -162,4 +162,18 @@ struct BauatelierTests {
             #expect(r.aktuell?.text.contains(zweite ? "Kreuzung 2" : "Kreuzung 3") == true)
         }
     }
+
+    @Test func zweiUnpassendeFuesseErfordernEineNeueFalte() throws {
+        for i in 0...1 {
+            for wahl in 0...1 {
+                var r = try atelier(1, zweite: true)
+                setzen([i, 1 - i, wahl], in: &r)
+                let v = try #require(r.aktuell)
+                #expect(!v.passt)
+                #expect(v.text.contains("Keiner der beiden Füsse"))
+                #expect(v.text.contains("kippt") && v.text.contains("ragt"))
+                #expect(v.text.contains("Ändere eine Falte"))
+            }
+        }
+    }
 }

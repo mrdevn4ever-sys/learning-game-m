@@ -3,6 +3,8 @@ import Foundation
 /// Nur eine Reihenfolge im Aufgabenmodell. Weder Aufnahmen noch
 /// eine Messung der sportlichen Fertigkeit werden dafür gebraucht.
 public struct Bewegungsfolge: Equatable, Sendable {
+    public static let anleitung = "Ordne die drei Karten. Wähle zuerst, was am Anfang passiert."
+
     public enum Angabe: String, Codable, CaseIterable, Sendable {
         case vorgestellt, begleitet
         public var text: String {

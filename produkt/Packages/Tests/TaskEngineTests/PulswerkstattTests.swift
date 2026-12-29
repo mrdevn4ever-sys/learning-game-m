@@ -220,4 +220,44 @@ struct PulswerkstattTests {
         }
         #expect(anzahl == 36)
     }
+
+    @Test func hilfeNachDemLetztenEinsatzIstKeineEingabehilfe() throws {
+        for weg in [Pulswerkstatt.Weg.tippen, .legen] {
+            var r = try #require(Pulswerkstatt(klasse: 1))
+            r.wechseln(weg)
+            for (i, z) in r.muster.felder.enumerated() {
+                if weg == .legen { r.legen(z) } else { r.tippen(z, sekunden: Double(i) * 0.75) }
+            }
+            r.helfen()
+            r.prüfen()
+            let erster = try #require(r.erster)
+            #expect(erster.hilfen == 0 && erster.hilfenDanach == 1)
+            #expect(erster.text.contains("Nach der letzten Eingabe"))
+            if weg == .legen {
+                r.zurück()
+                r.legen(.leicht)
+                r.prüfen()
+                #expect(r.letzter?.hilfen == 1 && r.letzter?.hilfenDanach == 0)
+                #expect(r.erster == erster)
+            }
+        }
+    }
+
+    @Test func tempogrenzenBleibenAuchMitZeitversatzGeschlossen() throws {
+        let r = try #require(Pulswerkstatt(klasse: 1))
+        for start in [0.0, 15.0] {
+            func spur(_ bpm: Double) -> Pulswerkstatt.Vergleich {
+                let zeiten = (0..<4).map { start + Double($0) * 60.0 / bpm }
+                return r.fremdvergleich([.stark, .leicht, .stark, .leicht], zeiten: zeiten)
+            }
+            #expect(spur(73.6).tempo == .wieBeispiel)
+            #expect(spur(86.4).tempo == .wieBeispiel)
+            #expect(spur(73.5999).tempo == .langsamer)
+            #expect(spur(86.4001).tempo == .schneller)
+            #expect(spur(40).pulsProMinute == 40)
+            #expect(spur(150).pulsProMinute == 150)
+            #expect(spur(39.9999).pulsProMinute == nil)
+            #expect(spur(150.0001).pulsProMinute == nil)
+        }
+    }
 }

@@ -101,21 +101,33 @@ public struct Faltprobe: Equatable, Sendable {
         return true
     }
 
-    private func paar(_ i: Int) -> String {
-        let name = i == 1 ? "B" : "C"
-        guard let a = reihe[0].beobachtung?.stufe, let b = reihe[i].beobachtung?.stufe else {
-            return "A und \(name) · Ohne zwei klare Beobachtungen bleibt der Vergleich offen."
+    private func paar(_ i: Int, _ j: Int) -> String {
+        let namen = ["A", "B", "C"]
+        let links = namen[i], rechts = namen[j]
+        let beide = links + " und " + rechts
+        guard let a = reihe[i].beobachtung?.stufe, let b = reihe[j].beobachtung?.stufe else {
+            return beide + " · Ohne zwei klare Beobachtungen bleibt der Vergleich offen."
         }
-        if a == b { return "Für A und \(name) hast du dasselbe eingetragen." }
-        return "A und \(name) · Bei gleicher angegebener Last hat sich \(a > b ? name : "A") nach deiner Angabe stärker durchgebogen."
+        if a == b { return "Für \(beide) hast du dasselbe eingetragen." }
+        let stärker = a > b ? rechts : links
+        return beide + " · Bei gleicher angegebener Last hat sich " + stärker + " nach deiner Angabe stärker durchgebogen."
     }
     public var vergleich: String {
         guard reihe.count >= 2 else { return "Vergleiche zwei Faltungen bei gleicher Last." }
         if wartet && reihe.count == 2 { return "Trage deine Beobachtung zu B ein oder wähle «Nur geplant»." }
-        let erster = paar(1)
+        let erster = paar(0, 1)
         if wartet { return erster + " Trage deine Beobachtung zu C ein oder wähle «Nur geplant»." }
         guard reihe.count == 3 else { return erster + " Ändere die Faltung von A. Begründe, warum du das probieren willst." }
-        return erster + " " + paar(2) + " Welche Kanten liegen jetzt anders? Wie könnte das deine Beobachtung erklären?"
+        let paare = [(0, 1), (0, 2), (1, 2)].filter {
+            reihe[$0.0].beobachtung?.stufe != nil && reihe[$0.1].beobachtung?.stufe != nil
+        }
+        guard !paare.isEmpty else {
+            return "Ohne zwei klare Angaben bleibt der Vergleich offen. Welche Kanten liegen in deinen Plänen anders? Welche zwei Faltungen möchtest du vergleichen?"
+        }
+        var texte = paare.map { paar($0.0, $0.1) }
+        if paare.count < 3 { texte.append("Für die übrigen Paare bleibt der Vergleich offen.") }
+        texte.append("Welche Kanten liegen anders? Wie könnte das zu deinen Angaben passen?")
+        return texte.joined(separator: " ")
     }
     public var bericht: String {
         let pläne = zip(["A", "B", "C"], reihe).map { $0 + " · " + $1.text }

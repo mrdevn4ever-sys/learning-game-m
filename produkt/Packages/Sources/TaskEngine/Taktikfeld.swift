@@ -18,6 +18,12 @@ public struct Taktikfeld: Sendable, Equatable {
     public private(set) var vorWechselErster: Vergleich?
     public private(set) var meldung: String?
 
+    /// Ein abgewiesener Zug ändert den geprüften Weg nicht.
+    public var rückmeldung: String? {
+        guard let meldung, let hinweis = aktuell?.hinweis, meldung != hinweis else { return meldung }
+        return meldung + " Zum bisherigen Pass. " + hinweis
+    }
+
     public var ort: Int { weg.last ?? start }
     public var zweite: Bool { vorWechsel != nil }
     public var gelöst: Bool { aktuell?.passt == true }
@@ -109,7 +115,7 @@ public struct Taktikfeld: Sendable, Equatable {
 
     public var tipp: String? {
         guard hilfe > 0 else { return nil }
-        if hilfe == 1 { return "Verfolge vom Ball aus jede gerade Linie bis zur ersten Abwehr. Welches Feld davor kannst du erreichen?" }
+        if hilfe == 1 { return "Folge vom Ball aus jeder Reihe und Spalte bis zur ersten Abwehr oder zum Spielfeldrand. Welches freie Feld auf dieser Linie kannst du erreichen?" }
         guard let route = fortsetzung else { return "So kommst du mit den übrigen Schritten nicht ans Ziel. Nimm einen Schritt zurück." }
         guard let erster = route.first else { return "Von hier ist die Passlinie frei. Prüfe deinen Plan." }
         if hilfe == 2 { return "Ein möglicher nächster Schritt ist \(name(erster))." }
