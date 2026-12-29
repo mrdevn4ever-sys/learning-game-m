@@ -185,6 +185,10 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
               let pflanze = alle.first(where: { $0.id == "pflanzen-bestaeubung" }) else { return false }
         let satz = kern(text)
         var formen = [pflanze.frage, pflanze.irrtum] + pflanze.begriffe
+        if pflanze.begriffe.contains("Blüte") {
+            formen += ["Was bedeutet Blüte", "Was ist die Blüte", "Was ist Blüte",
+                       "Was heisst Blüte", "Erkläre Blüte", "Erkläre mir Blüte"]
+        }
         if let neben = indirekt[pflanze.id] { formen += [neben.frage, neben.irrtum] }
         return formen.contains {
             $0.contains("Blüte") && Lernsuche.teile($0) == satz
@@ -236,7 +240,17 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         else { return ([], []) }
         let teile = kern(text)
         let satz = teile.joined(separator: " ")
-        if let wert = fragen[satz] { return (wert, []) }
+        if let wert = fragen[satz] {
+            // Die Wortfolge allein würde einen anderen Beispielsatz oder
+            // eine Zahl mit anderem Vorzeichen als dieselbe Frage lesen.
+            let minus = text.range(of: #"-\s*[0-9]"#, options: .regularExpression) != nil
+            let liste = satz.contains("hut schal und jacke")
+            if minus || (liste && text.range(of: #"(?i)\bhut\s*,\s*schal\s+und\s+jacke\b"#,
+                                               options: .regularExpression) == nil) {
+                return ([], wert)
+            }
+            return (wert, [])
+        }
         if teile.count > 1 { return ([], vertippt(teile)) }
         guard ähnlich, (4...32).contains(satz.count) else { return ([], []) }
         return ([], Wissensbibliothek.karten.filter { k in
@@ -620,6 +634,9 @@ public extension Lernsuche {
         if case .gefunden(let treffer) = fund.antwort, treffer.art == .bruchvergleich {
             return Auskunft(fund.antwort, faden: Fragefaden(treffer))
         }
+        // Nur vollständig gelesene Bruchaufgaben. «Vergleiche» allein
+        // bleibt die Kartenauswahl. Der Brotvergleich steht weiter oben.
+        if (try? Bruchwerkstatt(text)) != nil { return Auskunft(.unbekannt) }
         if let vergleich = Kartenvergleich.suchen(text),
            !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
             return Auskunft(.unbekannt, vergleich: vergleich)

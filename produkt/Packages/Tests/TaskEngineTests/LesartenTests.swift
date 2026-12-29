@@ -158,4 +158,78 @@ struct LesartenTests {
         #expect(p.prüfen("5") == true)
         #expect(p.prüfen("7") == false)
     }
+
+    @Test func trennzeichenUnabhaengigVomRandInSucheUndAuftrag() throws {
+        var blatt = Hausblatt(kanton: .luzern, klasse: 6)
+        for text in ["12:30 ?", "Was ist 12:30 = ?", " 12:30 =", "Wie viel ist   12:30 ?"] {
+            let w = try rechnung(text)
+            #expect(w.lesart == .zeit && w.original == "12:30")
+            blatt.auftrag = text
+            #expect(blatt.lesart == w && Lernsuche.Rechenweg.direkt(text) == nil)
+        }
+        let zeit = try rechnung("12:00 ?")
+        #expect(zeit.lesart == .zeit && zeit.lösung == nil)
+        let teilen = try rechnung("12 : 30 ?")
+        #expect(teilen.lesart == nil && teilen.lösung == "0 Rest 12")
+    }
+
+    @Test func gleichwertigeBruchzeichenUndGrosseNenner() throws {
+        for text in ["½", "1/2", "1⁄2", "1∕2"] {
+            let w = try rechnung(text)
+            #expect(w.lesart == .bruch && w.andereAntwort(text) == true)
+            #expect(w.andereAntwort("¾") == false && w.andereAntwort("1½") == nil)
+        }
+        for (text, lösung) in [("1/1’000", "0,001"), ("1/1000", "0,001"), ("1/8192", "0,0001220703125"),
+                               ("1/524'288", "0,0000019073486328125")] {
+            let w = try rechnung(text)
+            #expect(w.lesart == .bruch && w.andereAntwort(lösung) == true)
+            #expect(w.andereErklärung?.contains(lösung) == true)
+            #expect(Lernsuche.Rechenweg.direkt(text) == nil)
+            var b = Hausblatt(kanton: .bern, klasse: 4)
+            b.auftrag = text
+            #expect(b.lesart == w)
+        }
+        for text in ["1½", "1 1/4", "1/2/3", "12:30 Uhr", "½½", "1/0000"] {
+            #expect(!Lernsuche.Rechenweg.brauchtAuswahl(text))
+        }
+    }
+
+    @Test func derVergleichWirdNichtZurLeerenKartenauswahl() throws {
+        for text in ["Vergleiche 1/2 und 3/4", "Vergleiche 1/2 mit 3/4", "Vergleiche ½ mit ¾?"] {
+            let werk = try Bruchwerkstatt(text)
+            #expect(werk.art == .vergleichen)
+            for kanton in Reisekanton.allCases {
+                let f = Lernsuche(kanton: kanton, stufe: 4).auskunft(text)
+                #expect(f.antwort == .unbekannt && f.vergleich == nil && f.faden == nil && f.bild == nil)
+            }
+        }
+        for text in ["Vergleiche 1/0 mit 2/3", "1/2 mit 3/4", "Vergleiche 1/2 mit 1/3 + 5", "Vergleiche 1/2 mit 3/4 @"] {
+            #expect((try? Bruchwerkstatt(text)) == nil)
+        }
+        #expect(Self.suche.auskunft("Vergleiche Radius mit Durchmesser").vergleich?.eindeutig == true)
+        #expect(Self.suche.auskunft("Vergleiche 1/4 und 1/3").faden?.seite?.art == .bruchvergleich)
+    }
+
+    @Test func grosseRechnungUndKontaktschutzTeilenDieEingabegrenze() throws {
+        for text in ["1’000 + 7", "1000+7", "1 000 + 7"] {
+            let weg = try rechnung(text)
+            #expect(weg.lösung == "1007" && weg.passt("1'007"))
+            #expect(Lernsuche.Rechenweg.direkt(text)?.ergebnis == "1'007")
+        }
+        for text in ["12345+1", "1234-5678", "1234/5678", "079 000 00 00", "1/23456"] {
+            #expect(Self.suche.frage(text) == .persönlich)
+            #expect(Lernsuche.Rechenweg.direkt(text) == nil && Lernsuche.Rechenweg.mehrdeutig(text) == nil)
+        }
+    }
+
+    @Test func gruppenUndRestAlsEinzelneFelder() throws {
+        let r = try rechnung("35:6")
+        #expect(r.prüfen(gruppen: "5", rest: "5") == .passt)
+        #expect(r.prüfen(gruppen: "5", rest: "") == .restFehlt)
+        #expect(r.prüfen(gruppen: "5", rest: "6") == .restZuGross)
+        #expect(r.prüfen(gruppen: "5 Rest 5", rest: "") == .restForm)
+        #expect(r.prüfen(gruppen: "", rest: "5") == .restForm)
+        let ohne = try rechnung("42:6")
+        #expect(ohne.prüfen(gruppen: "7", rest: "") == .passt)
+    }
 }

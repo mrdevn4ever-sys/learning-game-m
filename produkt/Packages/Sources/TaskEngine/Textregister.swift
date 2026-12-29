@@ -12,9 +12,108 @@ public extension Lernsuche {
         public var quelle: String { "Chnobel · \(fach.titel) · \(klasse). Klasse · \(code)" }
     }
 
+    /// Flüchtige Leseübung ohne Antwortschlüssel der Stationskontrolle.
+    /// Sie trägt weder eine freie Ausführung noch eine Hörleistung ins Heft ein.
+    struct Nachleseblatt: Sendable, Equatable {
+        public struct Abschnitt: Sendable, Equatable, Identifiable {
+            public let id, titel, text: String
+            public let fach: Reisefach
+            public let original: Bool
+
+            public var stimmen: [Sprachstück] {
+                if original { return [Sprachstück(text: text, fach: fach)] }
+                return Sprachstück.anweisung(text, fach: fach)
+            }
+        }
+
+        public let stelle: Lesestelle
+        private let teile: [Abschnitt]
+        private var sprung: Int?
+        private let melodie: String?
+        public func klang() -> Data? {
+            guard jetzt.id == "auftrag", let melodie else { return nil }
+            return Klangraster(motiv: melodie, versuch: 1)?.klang(.vorlage)
+        }
+        public var mitMusik: Bool { jetzt.id == "auftrag" && melodie != nil }
+        public private(set) var index = 0
+        public var jetzt: Abschnitt { teile[index] }
+        public var nächsterTitel: String? { index + 1 < teile.count ? teile[index + 1].titel : nil }
+        public var anzahl: Int { teile.count }
+
+        public init?(_ fund: Lesestelle, kanton: Reisekanton, stufe: Int) {
+            guard (1...6).contains(stufe), let s = Lernstation.finden(fund.code),
+                  s.passt(in: kanton), !s.fremdsprache || s.klasse <= stufe,
+                  fund == Lesestelle(s) else { return nil }
+            stelle = fund
+            melodie = s.motiv
+            var liste = [Abschnitt]()
+            func einfügen(_ id: String, _ titel: String, _ text: String, vorlage: Bool = false) {
+                liste.append(Abschnitt(id: id, titel: titel, text: text, fach: s.fach, original: vorlage))
+            }
+            var ziel = [s.ziel]
+            if s.sportplanung { ziel.insert(s.planhinweis, at: 0) }
+            if s.werkstation { ziel.insert(s.werkhinweis, at: 0) }
+            if let vorwissen = s.vorwissen { ziel.append(vorwissen) }
+            einfügen("ziel", "Darum geht es", ziel.joined(separator: "\n\n"))
+            if let impuls = s.impuls {
+                einfügen("vorlage", s.forschen ? "Was vermutest du?" : "Zum Lesen oder Hören",
+                         impuls, vorlage: s.fremdsprache)
+            }
+            if let befund = s.befund { einfügen("beobachtung", "Was fällt dir auf?", befund) }
+            var auftrag = [s.auftrag]
+            if let ideen = s.ideen { auftrag += ideen }
+            if let merkmal = s.merkmal { auftrag.append(merkmal) }
+            if let folge = s.folge, folge.count == 3 {
+                auftrag += ["Welcher Schritt kommt zuerst? Ordne die drei Karten im Kopf.",
+                            folge[1], folge[2], folge[0]]
+            }
+            if let motiv = s.motiv {
+                let töne = motiv.map { $0 == "-" ? "Pause" : String($0) }
+                auftrag.append("Zum Mitlesen, Schlag für Schlag\n" + töne.joined(separator: " · "))
+            }
+            einfügen("auftrag", "Versuche es selbst", auftrag.joined(separator: "\n\n"))
+            einfügen("tipp", "Ein Tipp", s.tipp)
+            einfügen("schritt", "Ein erster Schritt", s.schritt)
+            einfügen("beispiel", "Ein Beispiel", s.beispiel)
+            einfügen("wechsel", "Probiere eine andere Aufgabe", s.wechsel)
+            einfügen("vergleich", "Eine Idee zum Vergleichen", s.pruefen)
+            guard liste.allSatisfy({ !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+            else { return nil }
+            teile = liste
+        }
+
+        /// Ein Doppeltipp auf eine alte Seite darf nie zwei Hilfen aufdecken.
+        @discardableResult public mutating func blättern(von id: String, vorwärts: Bool) -> Bool {
+            let ziel = index + (vorwärts ? 1 : -1)
+            guard jetzt.id == id, teile.indices.contains(ziel) else { return false }
+            if !vorwärts, id == "wechsel", let ausgelassen = sprung {
+                index = ausgelassen
+                sprung = nil
+            } else {
+                index = ziel
+            }
+            return true
+        }
+
+        @discardableResult public mutating func selbstVersuchen(von id: String) -> Bool {
+            guard jetzt.id == id, ["auftrag", "tipp", "schritt"].contains(id),
+                  let i = teile.firstIndex(where: { $0.id == "wechsel" }) else { return false }
+            sprung = index
+            index = i
+            return true
+        }
+    }
+
     /// Der erste Zugriff kann beim Aufbau der Suche ausserhalb der
     /// Oberfläche stattfinden. Der gemeinsame Index enthält keine Anfragen.
     static func lerntexteOrdnen() { _ = Textregister.gemeinsam }
+}
+
+public extension Lernsuche.Lesestelle {
+    init(_ station: Lernstation) {
+        self.init(code: station.code, fach: station.fach, klasse: station.klasse,
+                  titel: station.titel, text: station.wissen)
+    }
 }
 
 struct Textregister: Sendable {
@@ -43,7 +142,7 @@ struct Textregister: Sendable {
                 for wort in wissen.union(titel) { index[wort, default: []].insert(n) }
                 codes[s.code.lowercased()] = n
                 liste.append(Eintrag(
-                    stelle: .init(code: s.code, fach: fach, klasse: s.klasse, titel: s.titel, text: s.wissen),
+                    stelle: .init(s),
                     kanton: s.kanton, titel: titel.joined(separator: " "),
                     wörterImTitel: Set(titel), wörterImText: wissen
                 ))

@@ -101,4 +101,29 @@ struct SchutzfrageTests {
             #expect(fund.sprache.isEmpty && fund.sachwissen.isEmpty && fund.stellen.isEmpty, "\(s)")
         }
     }
+
+    @Test func dringendeBitteBleibtVonLernhilfeGetrennt() {
+        for text in ["Hilf mir!", "Ich brauche Hilfe!", "Helft mir bitte!", "Hilfe, mein Bruder tritt meine Schwester",
+                     "Hilf mir, er haut meine Schwester. Meine Adresse"] {
+            let a = Self.suche.auskunft(text)
+            #expect(a.antwort == .hilfe && a.faden == nil && a.stellen.isEmpty)
+            #expect(Lernsuche.schreibschutz(["Meine Telefonnummer", text]) == .hilfe)
+        }
+        for text in ["Hilfe beim Rechnen", "Hilf mir bei Brüchen", "Wer tritt den Ball?", "Die Haut schützt uns."] {
+            #expect(Self.suche.frage(text) != .hilfe)
+        }
+    }
+
+    @Test func aehnlicheSuchsaetzeMitVerschiedenerAussage() {
+        for text in ["Was änderte sich -1848 in der Schweiz?", "Wieso steht in «Hut, Schal, und Jacke» nur ein Komma?"] {
+            let a = Self.suche.auskunft(text)
+            #expect(a.faden == nil && !a.vorschläge.isEmpty)
+        }
+        #expect(Self.suche.auskunft("Wieso steht in «Hut, Schal und Jacke» nur ein Komma?").faden?.karte?.id == "zeichen-komma")
+        #expect(Self.suche.frage("Wie heisst auf Englisch der Morgen auf Englisch?") == .unbekannt)
+        #expect(Self.suche.auskunft("Was bedeutet Blüte?").faden?.karte?.id == "pflanzen-bestaeubung")
+        for text in ["Was bedeutet blute?", "Was bedeutet Blüte? Ich blute", "Erkläre Blüte und Angst"] {
+            #expect(Self.suche.frage(text) == .hilfe)
+        }
+    }
 }

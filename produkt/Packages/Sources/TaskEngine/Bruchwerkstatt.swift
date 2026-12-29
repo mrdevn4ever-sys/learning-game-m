@@ -140,7 +140,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
         var leser = Leser(text)
         let a = try leser.bruch()
         let slash = leser.nimm("/")
-        let operation = slash ? Rechenart.geteilt : try leser.operation()
+        let operation = slash ? Rechenart.geteilt : try leser.operation(vergleich: vergleich)
         let klammer = leser.nimm("(")
         let b = try leser.bruch()
         if klammer && !leser.nimm(")") { throw .schreibweise }
@@ -244,6 +244,15 @@ public struct Bruchwerkstatt: Sendable, Equatable {
         return zahl
     }
 
+    /// Nur ein einzelnes Bruchzeichen auflösen. Bei «1½» würde ein
+    /// Ersetzen mitten im Text aus einer gemischten Zahl 11/2 machen.
+    static func einzelbruch(_ text: String) -> String {
+        if text.count == 1, let zeichen = text.first, let (a, b) = Leser.kurz[zeichen] {
+            return String(a) + "/" + String(b)
+        }
+        return text.replacingOccurrences(of: "⁄", with: "/").replacingOccurrences(of: "∕", with: "/")
+    }
+
     private struct Leser {
         private var rest: ArraySlice<Character>
         private(set) var anzahlBrüche = 0
@@ -256,12 +265,16 @@ public struct Bruchwerkstatt: Sendable, Equatable {
             return true
         }
 
-        mutating func operation() throws(Fehler) -> Rechenart {
+        mutating func operation(vergleich: Bool) throws(Fehler) -> Rechenart {
             if nimm("+") { return .plus }
             if nimm("−") || nimm("-") { return .minus }
             if nimm("×") || nimm("*") || nimm("·") || nimm("x") { return .mal }
             if nimm("÷") || nimm(":") { return .geteilt }
             if nimm("<") || nimm("=") || nimm(">") || nimm("?") { return .vergleichen }
+            if vergleich && rest.starts(with: "mit") && rest.dropFirst(3).first?.isWhitespace == true {
+                rest = rest.dropFirst(3)
+                return .vergleichen
+            }
             if rest.starts(with: "oder") { rest = rest.dropFirst(4); return .vergleichen }
             if rest.starts(with: "und") { rest = rest.dropFirst(3); return .vergleichen }
             throw .schreibweise
@@ -292,7 +305,7 @@ public struct Bruchwerkstatt: Sendable, Equatable {
             return zahl
         }
 
-        private static let kurz: [Character: (Int, Int)] = [
+        static let kurz: [Character: (Int, Int)] = [
             "½": (1, 2), "⅓": (1, 3), "⅔": (2, 3), "¼": (1, 4), "¾": (3, 4),
             "⅕": (1, 5), "⅖": (2, 5), "⅗": (3, 5), "⅘": (4, 5), "⅙": (1, 6), "⅚": (5, 6),
             "⅛": (1, 8), "⅜": (3, 8), "⅝": (5, 8), "⅞": (7, 8)

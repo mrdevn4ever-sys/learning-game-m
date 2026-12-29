@@ -76,7 +76,7 @@ struct LernsucheView: View {
             }
             .disabled(index == nil || frage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityIdentifier("lernsuche-suchen")
-            if let zahl = Zahlenhilfe(frage), !Lernsuche.Rechenweg.brauchtAuswahl(frage) {
+            if let zahl = Lernsuche.Rechenweg.direkt(frage) {
                 NavigationLink {
                     ZahlenhilfeView(start: zahl.aufgabe)
                 } label: {
@@ -121,7 +121,10 @@ struct LernsucheView: View {
         if !sachwissen.isEmpty {
             Section("Im Sachlexikon") {
                 ForEach(sachwissen) { s in
-                    Sachbeleg(station: s)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Sachbeleg(station: s)
+                        NachlesenTaste(fund: .init(s), kanton: kanton, stufe: stufe)
+                    }
                 }
             }
         }
@@ -153,6 +156,7 @@ struct LernsucheView: View {
                             }.accessibilityIdentifier("lernsuche-satz-" + s.code)
                         }
                         Text("Chnobel · \(s.fach.titel) · \(s.klasse). Klasse · \(s.titel) · \(s.code)").font(.footnote)
+                        NachlesenTaste(fund: .init(s), kanton: kanton, stufe: stufe)
                     }.padding(.vertical, 6)
                 }
             }
@@ -232,7 +236,7 @@ struct LernsucheView: View {
     private var passendeTexte: some View {
         Section {
             ForEach(stellen) { fund in
-                Lesetreffer(fund: fund)
+                Lesetreffer(fund: fund, kanton: kanton, stufe: stufe)
                     .id("stelle-\(nummer)-\(fund.code)")
             }
         } header: {
@@ -470,6 +474,8 @@ struct LernsucheView: View {
 @MainActor
 private struct Lesetreffer: View {
     let fund: Lernsuche.Lesestelle
+    let kanton: Reisekanton
+    let stufe: Int
     @State private var offen = false
 
     var body: some View {
@@ -501,10 +507,179 @@ private struct Lesetreffer: View {
                 Text(fund.quelle).font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lernsuche-quelle-" + fund.code)
-                Zielton(text: fund.text, fach: fund.fach, freigegeben: true,
+                let sprache: Reisefach = [.englisch, .franzoesisch].contains(fund.fach) ? .deutsch : fund.fach
+                Zielton(text: fund.text, fach: sprache, freigegeben: true,
                         kennung: "stelle-ton-" + fund.code, bezeichnung: "Fundstelle " + fund.titel) {}
                     .buttonStyle(.borderless)
+                Lesefenster(text: fund.text, fach: sprache, ort: "stelle-" + fund.code)
+                    .buttonStyle(.borderless)
+                NachlesenTaste(fund: fund, kanton: kanton, stufe: stufe)
             }
+        }
+    }
+}
+
+@MainActor
+private struct NachlesenTaste: View {
+    let fund: Lernsuche.Lesestelle
+    let kanton: Reisekanton
+    let stufe: Int
+    @State private var offen = false
+
+    var body: some View {
+        if let blatt = Lernsuche.Nachleseblatt(fund, kanton: kanton, stufe: stufe) {
+            Button { offen = true } label: {
+                Label("Mit Beispiel üben", systemImage: "book.pages")
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Mit Beispiel üben · " + fund.titel)
+            .accessibilityIdentifier("nachlesen-" + fund.code)
+            .sheet(isPresented: $offen) {
+                NavigationStack { NachlesenView(start: blatt) }
+            }
+        }
+    }
+}
+
+@MainActor
+private struct NachlesenView: View {
+    @State private var blatt: Lernsuche.Nachleseblatt
+    @State private var ton = Vorleseauftrag()
+    @State private var tonmeldung: String?
+    @State private var zeichnung: PKDrawing?
+    @State private var papier = UUID()
+    @State private var zeichnen = false
+    @AccessibilityFocusState private var fokus: String?
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+
+    init(start: Lernsuche.Nachleseblatt) {
+        _blatt = State(initialValue: start)
+    }
+
+    var body: some View {
+        let seite = blatt.jetzt
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(seite.titel).font(.title2.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($fokus, equals: seite.id)
+                        .accessibilityIdentifier("nachlesen-titel")
+                        .id(seite.id)
+                    if seite.id == "ziel" {
+                        Text(blatt.stelle.text).font(.title3)
+                        Text("Lies oder höre in deinem Tempo. Wenn ein Auftrag mehrere Kinder braucht, kannst du dir ihre Rollen vorstellen. Hier gibt es keinen Eintrag im Lernheft.")
+                            .font(.callout)
+                    }
+                    Text(seite.text).font(.title3).lineSpacing(4)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("nachlesen-text-" + seite.id)
+                    stimmen(seite).id("stimme-" + seite.id)
+                    if blatt.mitMusik { musik }
+                    schalter(seite)
+                    idee
+                    Text(blatt.stelle.quelle).font(.footnote)
+                }.padding().frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .onChange(of: blatt.index) {
+                ton.stoppe()
+                tonmeldung = nil
+                scroll.scrollTo(blatt.jetzt.id, anchor: .top)
+                fokus = blatt.jetzt.id
+            }
+        }
+        .navigationTitle(blatt.stelle.titel)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Schliessen") { schliessen() }.accessibilityIdentifier("nachlesen-ende")
+            }
+        }
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .onDisappear { ton.stoppe() }
+        .onChange(of: phase) {
+            if phase != .active { ton.stoppe() }
+            if phase == .background {
+                zeichnung = nil
+                papier = UUID()
+                schliessen()
+            }
+        }
+    }
+
+    @ViewBuilder private func stimmen(_ seite: Lernsuche.Nachleseblatt.Abschnitt) -> some View {
+        let teile = seite.stimmen
+        ForEach(teile.indices, id: \.self) { i in
+            let stück = teile[i]
+            let name = teile.count == 1 ? seite.titel : "Teil \(i + 1) · \(stück.fach.titel)"
+            Zielton(text: stück.text, fach: stück.fach, freigegeben: true,
+                    kennung: "nachlesen-ton-\(seite.id)-\(i)",
+                    originalsprache: stück.fach == .englisch || stück.fach == .franzoesisch,
+                    bezeichnung: name) {}
+        }
+        Lesefenster(text: seite.text, fach: seite.fach, ort: "nachlesen-" + seite.id)
+    }
+
+    @ViewBuilder private var musik: some View {
+        Button {
+            guard phase == .active else { return }
+            let kopie = blatt
+            ton.stoppe()
+            tonmeldung = "Die Folge wird vorbereitet."
+            ton.spielen({ kopie.klang() ?? Data() }, gestartet: {
+                if phase == .active && blatt.mitMusik { tonmeldung = "Die Folge spielt." }
+            }, fehlt: {
+                if blatt.mitMusik { tonmeldung = "Der Ton fehlt. Lies die Folge Schlag für Schlag." }
+            })
+        } label: {
+            Label("Tonfolge hören", systemImage: "music.note").frame(minHeight: 44)
+        }.accessibilityIdentifier("nachlesen-musik")
+        if let tonmeldung { Text(tonmeldung) }
+    }
+
+    @ViewBuilder private func schalter(_ seite: Lernsuche.Nachleseblatt.Abschnitt) -> some View {
+        if let titel = blatt.nächsterTitel {
+            Button(titel) {
+                guard phase == .active else { return }
+                blatt.blättern(von: seite.id, vorwärts: true)
+            }
+            .frame(minHeight: 44).buttonStyle(.borderedProminent)
+            .accessibilityIdentifier("nachlesen-weiter")
+        } else {
+            Button("Zurück zur Fundstelle") { schliessen() }
+                .frame(minHeight: 44).buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("nachlesen-fertig")
+        }
+        if ["auftrag", "tipp", "schritt"].contains(seite.id) {
+            Button("Direkt zur anderen Aufgabe") {
+                guard phase == .active else { return }
+                blatt.selbstVersuchen(von: seite.id)
+            }.frame(minHeight: 44).accessibilityIdentifier("nachlesen-sprung")
+        }
+        if blatt.index > 0 {
+            Button("Einen Schritt zurück") {
+                guard phase == .active else { return }
+                blatt.blättern(von: seite.id, vorwärts: false)
+            }.frame(minHeight: 44).accessibilityIdentifier("nachlesen-zurueck")
+        }
+    }
+
+    @ViewBuilder private var idee: some View {
+        DisclosureGroup("Meine Idee zeichnen", isExpanded: $zeichnen) {
+            Text("Ohne Namen zeichnen. Wenn du die Übung schliesst, verschwindet deine Zeichnung.")
+            let id = papier
+            Ziffernfeld(original: zeichnung) { bild in
+                guard id == papier, phase == .active else { return }
+                zeichnung = bild
+            }
+            .id(id).frame(height: 230)
+            .accessibilityLabel("Platz für deine Idee")
+            .accessibilityIdentifier("nachlesen-skizze")
+            Button("Zeichnung leeren") { zeichnung = nil; papier = UUID() }.frame(minHeight: 44)
         }
     }
 }
@@ -648,6 +823,13 @@ struct Rechenlesart: View {
                     .writingToolsBehavior(.disabled).privacySensitive().focused($schreibt)
                     .onChange(of: text) { meldung = nil; offen = false }
                     .accessibilityIdentifier("lernsuche-andere-zahl")
+                if weg.lesart == .zeit {
+                    WertblattTaste(art: .ganz, titel: "Minuten", kennung: "lesart-minuten", wert: $text) { schreibt = false }
+                } else {
+                    WertblattTaste(art: .bruchwert, titel: "Bruch", kennung: "lesart-bruch", wert: $text) { schreibt = false }
+                    WertblattTaste(art: .mass, titel: "Kommazahl", kennung: "lesart-dezimal", wert: $text) { schreibt = false }
+                }
+                Zielton(text: frage, fach: .mathematik, freigegeben: true, kennung: "lesart-frage-ton") {}
                 Button("Meine Antwort prüfen") {
                     guard phase == .active else { return }
                     schreibt = false
@@ -683,6 +865,11 @@ private struct RechnungProbieren: View {
     let start: Lernsuche.Rechenweg
     @State private var neue: Lernsuche.Rechenweg?
     @State private var tipp = ""
+    @State private var getrennt = false
+    private enum Feld: Hashable { case gruppen, rest }
+    @FocusState private var feld: Feld?
+    @State private var gruppen = ""
+    @State private var rest = ""
     @State private var befund: Lernsuche.Rechenweg.Antwort?
     @State private var offen = false
     @FocusState private var schreibt: Bool
@@ -692,10 +879,57 @@ private struct RechnungProbieren: View {
     private func wechseln(_ aufgabe: Lernsuche.Rechenweg?) {
         guard phase == .active, let aufgabe else { return }
         schreibt = false
+        feld = nil
         neue = aufgabe
         tipp = ""
+        gruppen = ""
+        rest = ""
+        getrennt = false
         befund = nil
         offen = false
+    }
+
+    @ViewBuilder private var werte: some View {
+        if weg.division {
+            Button(getrennt ? "In einem Feld antworten" : "Gruppen und Rest einzeln eingeben") {
+                schreibt = false
+                feld = nil
+                getrennt.toggle()
+                tipp = ""
+                gruppen = ""
+                rest = ""
+                befund = nil
+                offen = false
+            }.frame(minHeight: 44).accessibilityIdentifier("lernsuche-getrennt")
+        }
+        if getrennt && weg.division {
+            TextField("Ganze Gruppen", text: $gruppen)
+                .textFieldStyle(.roundedBorder).focused($feld, equals: .gruppen)
+                .privacySensitive().writingToolsBehavior(.disabled)
+                .accessibilityIdentifier("lernsuche-gruppen")
+                .onChange(of: gruppen) { befund = nil; offen = false }
+            WertblattTaste(art: .ganz, titel: "Ganze Gruppen", kennung: "rechnung-gruppen", wert: $gruppen) {
+                feld = nil
+            }
+            TextField("Rest, wenn etwas übrig bleibt", text: $rest)
+                .textFieldStyle(.roundedBorder).focused($feld, equals: .rest)
+                .privacySensitive().writingToolsBehavior(.disabled)
+                .accessibilityIdentifier("lernsuche-rest")
+                .onChange(of: rest) { befund = nil; offen = false }
+            WertblattTaste(art: .ganz, titel: "Rest", kennung: "rechnung-rest", wert: $rest) { feld = nil }
+        } else {
+            TextField("Deine Zahl, bei Bedarf mit Rest", text: $tipp)
+                .textFieldStyle(.roundedBorder)
+                .autocorrectionDisabled()
+                .privacySensitive().writingToolsBehavior(.disabled)
+                .focused($schreibt).accessibilityIdentifier("lernsuche-zahlenwert")
+                .onChange(of: tipp) { befund = nil; offen = false }
+            if !weg.division {
+                WertblattTaste(art: .vorzeichen, titel: "Ergebnis", kennung: "rechnung-wert", wert: $tipp) {
+                    schreibt = false
+                }
+            }
+        }
     }
 
     var body: some View {
@@ -707,18 +941,14 @@ private struct RechnungProbieren: View {
                 if let schritt = weg.schritt {
                     Rechenschritt(schritt: schritt).id("schritt-" + weg.aufgabe)
                 }
-                TextField("Deine Zahl, bei Bedarf mit Rest", text: $tipp)
-                    .textFieldStyle(.roundedBorder)
-                    .autocorrectionDisabled()
-                    .privacySensitive().writingToolsBehavior(.disabled)
-                    .focused($schreibt).accessibilityIdentifier("lernsuche-zahlenwert")
-                    .onChange(of: tipp) { befund = nil; offen = false }
+                werte
                 Button("Ergebnis prüfen") {
                     guard phase == .active else { return }
                     schreibt = false
-                    befund = weg.prüfen(tipp)
+                    feld = nil
+                    befund = getrennt ? weg.prüfen(gruppen: gruppen, rest: rest) : weg.prüfen(tipp)
                 }
-                .disabled(tipp.isEmpty).accessibilityIdentifier("lernsuche-zahlpruefen")
+                .disabled(getrennt ? gruppen.isEmpty : tipp.isEmpty).accessibilityIdentifier("lernsuche-zahlpruefen")
                 if let befund {
                     Text(befund.text).font(.headline).accessibilityIdentifier("lernsuche-zahlhinweis")
                     Zielton(text: befund.text, fach: .mathematik, freigegeben: true, kennung: "lernsuche-hinweiston") {}
@@ -742,7 +972,7 @@ private struct RechnungProbieren: View {
         } header: {
             Text("Dein Rechenweg")
         } footer: {
-            Text("Chnobel · Grundrechenarten mit zwei ganzen Zahlen bis 999 · Bei Divisionen zeige ich den Rest.")
+            Text("Chnobel · Grundrechenarten mit zwei ganzen Zahlen · Bei Divisionen zeige ich den Rest.")
         }
         if Zahlenhilfe(weg.aufgabe) != nil {
             NavigationLink {
@@ -769,6 +999,7 @@ private struct Rechenschritt: View {
                 .autocorrectionDisabled()
                 .privacySensitive().writingToolsBehavior(.disabled)
                 .onChange(of: eingabe) { befund = nil }
+            WertblattTaste(art: .vorzeichen, titel: "Zwischenergebnis", kennung: "rechnung-zwischen", wert: $eingabe) {}
             Button("Schritt prüfen") { befund = schritt.prüfen(eingabe) }
                 .disabled(eingabe.isEmpty)
             if let befund {

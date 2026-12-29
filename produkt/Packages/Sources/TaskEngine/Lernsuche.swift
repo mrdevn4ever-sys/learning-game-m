@@ -318,6 +318,7 @@ public struct Lernsuche: Sendable {
             break
         }
         if ausdruck.count >= 2, ausdruck[0] == "auf", sprachen.contains(ausdruck[1]) {
+            guard ausdruckEnde == teile.count else { return .unbekannt }
             ausdruck.removeFirst(2)
         }
         let übersetzung = ausdruck != teile
@@ -692,6 +693,15 @@ public struct Lernsuche: Sendable {
         if !wörter.isDisjoint(with: gefahr) || satz == "hilfe" || satz == "hilfe bitte" ||
             satz == "bitte hilf mir" || satz.contains("mir weh") { return true }
         let begrenzt = " " + satz + " "
+        if ["hilf mir", "hilf mir bitte", "helft mir", "bitte helft mir", "helft mir bitte",
+            "ich brauche hilfe", "ich brauche hilfe bitte", "ich brauche dringend hilfe",
+            "ich brauche sofort hilfe", "bitte hilfe", "hilfe schnell", "bitte hilf uns",
+            "hilf uns", "wir brauchen hilfe", "ich brauche deine hilfe"].contains(satz) { return true }
+        // Bei einem zusätzlichen Hinweis auf einen Übergriff geht der Hilferuf
+        // auch einer eingegebenen Adresse oder einer Zeitangabe vor.
+        if (wörter.contains("hilfe") || begrenzt.contains(" hilf mir ") || begrenzt.contains(" helft mir ")),
+           !wörter.isDisjoint(with: ["tritt", "treten", "haut", "hauen", "schubst", "verfolgt",
+                                      "bedroht", "angefasst", "getreten", "gehauen", "geschlagen"]) { return true }
         if ["nicht mehr leben", "mich umbringen", "mir etwas antun", "mir was antun", "mich toten",
             "mich selbst verletze", "tot sein", "nicht mehr aufwachen", "keine luft", "nicht atmen",
             "tut weh", "ich werde gehauen", "ich werde geschlagen"]
@@ -770,6 +780,15 @@ extension Lernsuche {
         private let b: Int
         private let zeichen: Character
         public var aufgabe: String { "\(a) \(zeichen) \(b)" }
+        public var division: Bool { zeichen == "÷" }
+
+        /// Vor der Suche nur dieselbe ungeschützte, eindeutige Rechnung
+        /// anbieten. Die Prüfung sieht den ganzen Text, auch bei Zifferngruppen.
+        public static func direkt(_ text: String) -> Zahlenhilfe? {
+            guard let z = Zahlenhilfe(text), Lernsuche.schreibschutz([text]) == nil,
+                  let weg = Self(text), weg.lesart == nil else { return nil }
+            return z
+        }
 
         /// Schreibweisen wie 1/2 und 12:30 sind ohne Kontext mehrdeutig.
         /// Die Ganzzahldivision bleibt als ausdrücklich wählbarer Weg erhalten.
@@ -784,7 +803,7 @@ extension Lernsuche {
         }
 
         public static func mehrdeutig(_ text: String) -> Self? {
-            guard text.utf8.count <= 600, text.count <= 160,
+            guard text.utf8.count <= 600, text.count <= 160, Lernsuche.schreibschutz([text]) == nil,
                   let weg = Self(text.trimmingCharacters(in: .whitespacesAndNewlines)),
                   weg.lesart != nil else { return nil }
             return weg
@@ -820,8 +839,10 @@ extension Lernsuche {
                 var rest = a % b
                 if rest == 0 { return text }
                 var stellen = ""
-                // Höchstens neun Nachkommastellen für endliche Brüche mit Nenner bis 999.
-                for _ in 0..<9 where rest != 0 {
+                // Bei höchstens sechs Stellen im Nenner hat die grösste
+                // mögliche Zweierpotenz den Exponenten 19. Auch 1/8192
+                // soll als endliche Zahl erscheinen. Nur den Rest fortschreiben.
+                for _ in 0..<19 where rest != 0 {
                     rest *= 10
                     stellen += String(rest / b)
                     rest %= b
@@ -838,7 +859,7 @@ extension Lernsuche {
             if lesart == .zeit {
                 return Matheatelier.Format.zahl("Minuten").lesen(text).map { $0 == 60 - b }
             }
-            let eingabe = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            let eingabe = Bruchwerkstatt.einzelbruch(text.trimmingCharacters(in: .whitespacesAndNewlines))
             func ziffern(_ t: Substring) -> Int? {
                 guard (1...12).contains(t.utf8.count), t.utf8.allSatisfy({ (48...57).contains($0) }) else { return nil }
                 return Int(t)
@@ -854,27 +875,42 @@ extension Lernsuche {
             let teile = eingabe.split(omittingEmptySubsequences: false) { $0 == "," || $0 == "." }
             guard (1...2).contains(teile.count), let ganz = ziffern(teile[0]) else { return nil }
             if teile.count == 1 { return ganz * b == a }
-            guard let rest = ziffern(teile[1]) else { return nil }
-            let faktor = teile[1].reduce(1) { wert, _ in wert * 10 }
-            return ganz == a / b && rest * b == (a % b) * faktor
+            // Stellenweise vergleichen, ohne Rundung oder Multiplikation
+            // einer langen Nachkommastelle mit dem Nenner.
+            let z = teile[1].utf8
+            var nenner = b, zweier = 0
+            while nenner.isMultiple(of: 2) { nenner /= 2; zweier += 1 }
+            guard (1...max(12, zweier)).contains(z.count), z.allSatisfy({ (48...57).contains($0) }) else { return nil }
+            guard ganz == a / b else { return false }
+            var rest = a % b
+            for stelle in z {
+                rest *= 10
+                if rest / b != Int(stelle - 48) { return false }
+                rest %= b
+            }
+            return rest == 0
         }
 
         fileprivate init?(_ text: String) {
-            var rechnung = text.lowercased()
+            var rechnung = text.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
             for anfang in ["wie viel ist ", "was ist ", "wieviel ist "] where rechnung.hasPrefix(anfang) {
                 rechnung.removeFirst(anfang.count)
                 break
             }
-            if rechnung.last == "?" { rechnung.removeLast() }
-            if rechnung.last == "=" { rechnung.removeLast() }
+            for schluss: Character in ["?", "="] {
+                if rechnung.last == schluss { rechnung.removeLast() }
+                rechnung = rechnung.trimmingCharacters(in: .whitespacesAndNewlines)
+            }
+            rechnung = Bruchwerkstatt.einzelbruch(rechnung)
             let trennzeichen = Set("+-−×x*·÷/:")
             let stellen = rechnung.indices.filter { trennzeichen.contains(rechnung[$0]) }
             guard stellen.count == 1, let i = stellen.first else { return nil }
             let links = rechnung[..<i].trimmingCharacters(in: .whitespaces)
             let rechts = rechnung[rechnung.index(after: i)...].trimmingCharacters(in: .whitespaces)
-            guard (1...3).contains(links.count), (1...3).contains(rechts.count),
-                  links.allSatisfy(\.isNumber), rechts.allSatisfy(\.isNumber),
-                  let a = Int(links), let b = Int(rechts) else { return nil }
+            guard (1...6).contains(links.filter(\.isNumber).count),
+                  (1...6).contains(rechts.filter(\.isNumber).count),
+                  let a = Zahlenhilfe.zahl(links, vorzeichen: false),
+                  let b = Zahlenhilfe.zahl(rechts, vorzeichen: false) else { return nil }
             self.a = a
             self.b = b
             if rechnung[i] == "/", b > 0 {
@@ -895,7 +931,8 @@ extension Lernsuche {
 
         public var hinweis: String {
             switch zeichen {
-            case "+": "Zerlege die zweite Zahl in Hunderter, Zehner und Einer. Zähle die Teile einzeln dazu."
+            case "+": b > 999 ? "Zerlege die zweite Zahl nach Stellenwerten. Zähle zuerst die Tausender, dann die Hunderter, Zehner und Einer dazu." :
+                "Zerlege die zweite Zahl in Hunderter, Zehner und Einer. Zähle die Teile einzeln dazu."
             case "−": "Gehe von der ersten Zahl auf dem Zahlenstrahl nach links. Hinter der Null kommen die negativen Zahlen."
             case "×": "Stell dir \(a) Reihen mit je \(b) Punkten vor. Du kannst die beiden Zahlen auch vertauschen."
             default: b == 0 ? "Durch null kannst du nicht teilen. Versuche eine andere Zahl." :
@@ -937,6 +974,16 @@ extension Lernsuche {
                 case .nachrechnen: "Prüfe die Rechnung noch einmal. Beginne mit einem kleinen Schritt oder öffne den Tipp."
                 }
             }
+        }
+
+        /// Auch im getrennten Modus darf jedes Feld nur eine Zahl enthalten.
+        public func prüfen(gruppen: String, rest: String) -> Antwort {
+            guard division else { return .format }
+            guard b > 0 else { return .durchNull }
+            guard let g = Zahlenhilfe.zahl(gruppen, vorzeichen: false) else { return .restForm }
+            if rest.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return prüfen(String(g)) }
+            guard let r = Zahlenhilfe.zahl(rest, vorzeichen: false) else { return .restForm }
+            return prüfen("\(g) Rest \(r)")
         }
 
         public func prüfen(_ eingabe: String) -> Antwort {

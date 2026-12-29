@@ -104,4 +104,97 @@ struct TextregisterTests {
             #expect(suche.nachschlagen(text).stellen.isEmpty, "\(text)")
         }
     }
+
+    @Test func alleFundstellenMitAuftragHilfenUndVergleichImEigenenProfil() throws {
+        var alle = Set<String>()
+        var belege = 0
+        for k in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: k, stufe: 6)
+            let register = try #require(Werkstattregister(k))
+            for z in register.plan.zeilen {
+                for stufe in z.stufen {
+                    let code = z.verweis(stufe)
+                    let s = try #require(register.zuordnung(code))
+                    let fund = try #require(suche.nachschlagen(code).stellen.first)
+                    var b = try #require(Lernsuche.Nachleseblatt(fund, kanton: k, stufe: 6))
+                    var weg = [String]()
+                    var texte = [String: String]()
+                    while true {
+                        let a = b.jetzt
+                        weg.append(a.id)
+                        texte[a.id] = a.text
+                        #expect(!a.stimmen.isEmpty && !a.text.isEmpty, "\(code) · \(a.id)")
+                        if b.nächsterTitel == nil { break }
+                        let neu = b.blättern(von: a.id, vorwärts: true)
+                        try #require(neu)
+                    }
+                    #expect(texte["ziel"]?.contains(s.ziel) == true)
+                    #expect(texte["auftrag"]?.contains(s.auftrag) == true)
+                    #expect(texte["vorlage"] == s.impuls && texte["beobachtung"] == s.befund)
+                    #expect(texte["tipp"] == s.tipp && texte["schritt"] == s.schritt)
+                    #expect(texte["beispiel"] == s.beispiel)
+                    #expect(texte["wechsel"] == s.wechsel && texte["vergleich"] == s.pruefen)
+                    #expect(weg.count == b.anzahl && weg.count == Set(weg).count)
+                    #expect(Array(weg.suffix(6)) == ["auftrag", "tipp", "schritt", "beispiel", "wechsel", "vergleich"])
+                    if s.sportplanung { #expect(texte["ziel"]?.contains(s.planhinweis) == true) }
+                    if s.werkstation { #expect(texte["ziel"]?.contains(s.werkhinweis) == true) }
+                    alle.insert(code)
+                    belege += 1
+                }
+            }
+        }
+        #expect(alle.count == 1405 && belege == 2562)
+    }
+
+    @Test func vorUndZurueckOhneUebersprungeneLoesung() throws {
+        let s = try #require(Lernstation.finden("MA.1.A.1.b"))
+        for id in ["auftrag", "tipp", "schritt"] {
+            var b = try #require(Lernsuche.Nachleseblatt(.init(s), kanton: .luzern, stufe: 1))
+            let vor = b.blättern(von: "ziel", vorwärts: false)
+            #expect(!vor && b.index == 0)
+            while b.jetzt.id != id {
+                let alt = b.jetzt.id
+                let ok = b.blättern(von: alt, vorwärts: true)
+                try #require(ok)
+                let doppelt = b.blättern(von: alt, vorwärts: true)
+                #expect(!doppelt && b.jetzt.text != s.beispiel)
+            }
+            let sprung = b.selbstVersuchen(von: id)
+            #expect(sprung && b.jetzt.text == s.wechsel)
+            let wiederholt = b.selbstVersuchen(von: id)
+            #expect(!wiederholt && b.jetzt.text != s.pruefen)
+            b.blättern(von: "wechsel", vorwärts: true)
+            #expect(b.jetzt.text == s.pruefen && b.nächsterTitel == nil)
+            b.blättern(von: "vergleich", vorwärts: false)
+            b.blättern(von: "wechsel", vorwärts: false)
+            #expect(b.jetzt.id == id)
+        }
+    }
+
+    @Test func keineErfundeneFundstelleUndKeineFremdeSprachstufe() throws {
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        let f = Lernsuche.Lesestelle(s)
+        let falsch = Lernsuche.Lesestelle(code: s.code, fach: s.fach, klasse: s.klasse, titel: s.titel, text: "Anderer Text")
+        #expect(Lernsuche.Nachleseblatt(falsch, kanton: .luzern, stufe: 6) == nil)
+        #expect(Lernsuche.Nachleseblatt(f, kanton: .bern, stufe: 6) == nil)
+        for n in [0, 1, 2, 7] { #expect(Lernsuche.Nachleseblatt(f, kanton: .luzern, stufe: n) == nil) }
+        var b = try #require(Lernsuche.Nachleseblatt(f, kanton: .luzern, stufe: 3))
+        b.blättern(von: "ziel", vorwärts: true)
+        #expect(b.jetzt.stimmen.count == 1 && b.jetzt.stimmen.first?.fach == .englisch)
+        #expect(b.jetzt.stimmen.first?.text == s.impuls)
+    }
+
+    @Test func dieTonfolgeGehoertNurZumAuftrag() throws {
+        let s = try #require(Lernstation.finden("MU.1.A.1.a"))
+        var b = try #require(Lernsuche.Nachleseblatt(.init(s), kanton: .bern, stufe: 1))
+        #expect(!b.mitMusik && b.klang() == nil)
+        b.blättern(von: "ziel", vorwärts: true)
+        #expect(b.mitMusik && b.jetzt.text.contains("C · E · Pause"))
+        let motiv = try #require(s.motiv)
+        let raster = try #require(Klangraster(motiv: motiv, versuch: 1))
+        let gleich = b.klang() == raster.klang(.vorlage)
+        #expect(gleich)
+        b.blättern(von: "auftrag", vorwärts: true)
+        #expect(b.klang() == nil)
+    }
 }
