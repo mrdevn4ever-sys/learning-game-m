@@ -2,6 +2,10 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
+
+[Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4). Eigene kurze Bedienhinweise «Kein Ton» und «Tippe für einen neuen Versuch.». Die Systemzeichen speaker.slash.fill und arrow.clockwise werden als Image(systemName:) innerhalb der iPad-Oberfläche aufgerufen. Keine kopierten Grafikdateien, Audiodateien oder zusätzlichen Schriften.
+
 ## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
 
 [Produkt e823ddf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e823ddf291b6cd7a433598bc924f45077ec034b2) verwendet für die [Bedienbilder](lehrplan/bildanleitung-e823ddf.md) eigene Schweizer Standardtexte, die bestehenden Systemschriften und Symbolnamen aus der Plattform. Die Ansagen verwenden die verfügbare deutsche Systemstimme. Keine kopierten Symbol- oder Sprachdateien. Die abschliessende unabhängige Prüfung bleibt offen.

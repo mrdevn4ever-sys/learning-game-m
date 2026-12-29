@@ -1,5 +1,13 @@
 # Blocker
 
+## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
+
+[Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](../docs/lehrplan/tonanzeige-8a9d79b.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-8a9d79b.json)
+
+Die frühere Prüfung des Mondbeispiels meldete einen Fehler an der Testzeile zur gesperrten Taste. Ob eine Taste fehlte, eine andere Ansicht gefunden wurde oder die Taste tatsächlich aktiv war, bleibt offen. Nachweis erst mit vollständigem Xcode-Ergebnis der neuen Bedienfolge. Auch die beiden früheren Fälle zu Deutsch und Skizzen sowie Start und Wegwechsel bleiben bis zur erfolgreichen Wiederholung offen.
+
+Der Zugriff auf die Umgebung release-internal und deren Liste der Secret-Namen konnte über den vorhandenen GitHub-Zugang nicht bestätigt werden. Keine Aussage über das Vorhandensein der Schlüssel. Unabhängige Prüfung, geschützte Integration, Signierung und verarbeiteter interner TestFlight-Build bleiben ausstehend.
+
 ## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
 
 [Änderung und Grenzen](../docs/lehrplan/bildanleitung-e823ddf.md) · [Messwerte](../docs/lehrplan/bildanleitung-e823ddf.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-e823ddf.json)

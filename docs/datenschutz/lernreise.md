@@ -2,6 +2,10 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
+
+[Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4). Das geöffnete Blatt behält bei einer fehlenden Stimme oder einem Startfehler nur den betroffenen Vorleseauftrag mit festem Anleitungstext im Arbeitsspeicher. Neue Wahl, Stopp und Schliessen löschen die Markierung. Die Folgenummer wird nur beim simulierten Tonausfall im Debug-Test geführt. Kein Mikrofon, kein Zugriff auf die Antwort, keine Ablage im Profil oder Versand.
+
 ## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
 
 Die [Bildanleitung](../lehrplan/bildanleitung-e823ddf.md) erhält zwei Angaben zum Einstieg. Sie unterscheidet das Vorhandensein eines Lesezeichens und einen geschützten Profilwechsel. Sie erhält weder die Kennung der letzten Station noch die Leistung des Kindes. Nur feste Sätze gehen an die vorhandene lokale Vorlesefunktion. Auftragskennungen liegen flüchtig im Speicher. Kein eigener Datei-, Export- oder Netzwerkpfad. Die isolierte Prüfung ohne Stimme verwendet ausschliesslich einen Schalter im Debug-Build. Das Verhalten der Systemstimme und der Sitzungswechsel am Gerät bleiben zu prüfen.

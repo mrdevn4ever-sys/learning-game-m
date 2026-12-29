@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Stand 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Plan](../../../../docs/lehrplan/ipadfolgen-8a9d79b.json) · [Betrieb und fünf Bedienfälle](vorlagen/mess-8a9d79b.yml) · [Elf Gruppen](vorlagen/ipad-8a9d79b.yml)
+
+Beide Vorlagen sind für den neuen Stand vorbereitet und nicht gestartet. Die fünf Zusatzfälle verwenden nach erfolgreichem Build dasselbe Testprodukt wie die vier Betriebsproben. Der Vergleich der Zeilen prüft die unveränderten 20 Stellen der Betriebsproben separat für die Fassungen mit 61 und 84 zusätzlichen Zeilen. Keine Eingaben oder Geräteprotokolle in den Kurzbericht übernehmen.
+
 [Stand e823ddf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e823ddf291b6cd7a433598bc924f45077ec034b2) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-e823ddf.json) · [Prüfung der Zuordnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627710964/job/162857978366)
 
 Das Inventar enthält 2’101 Pakettests sowie 54 native und 246 UI-Tests. In den ersten neun Gruppen bleiben die Testnamen und Prüfsummen des Stands cb7fd96 erhalten. Die Gruppen zehn und elf enthalten jeweils eine zusätzliche Bildhilfe und damit je 15 UI-Tests und vier native Tests. Die Prüfung mit nachgebildeten Ergebnissen sichert auch die ursprünglichen 249 Zuordnungen. Aus den beiden neuen Fällen folgt keine nachträgliche Änderung früherer Messergebnisse.

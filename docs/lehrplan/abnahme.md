@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
+
+[Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](tonanzeige-8a9d79b.md) · [iPad-Prüfplan](ipadfolgen-8a9d79b.json)
+
+Pakettests und Zuordnung sind Entwicklungsnachweise. Die 54 nativen und 246 Oberflächentests sind in elf Gruppen eingeteilt. Für diesen Stand fehlen ihre Ausführung auf der Apple-Plattform, die unabhängigen Nachweise und die interne Auslieferung. Die 13 Kriterien behalten ihre bisherigen Schwellen.
+
 ## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
 
 [Änderung und Grenzen](bildanleitung-e823ddf.md) · [Messwerte](bildanleitung-e823ddf.json) · [Prüfplan](ipadfolgen-e823ddf.json)

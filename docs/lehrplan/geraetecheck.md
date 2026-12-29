@@ -2,6 +2,14 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
+
+[Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](tonanzeige-8a9d79b.md) · [iPad-Prüfplan](ipadfolgen-8a9d79b.json)
+
+- Ohne deutsche Systemstimme jedes der acht Startbilder und neun Rechenbilder wählen, einschliesslich wiederholter Wahl desselben Bildes. Das aktuelle Bild zeigt «Kein Ton» und einen neuen Versuch. Der vorige Hinweis verschwindet. Auch bei grosser Schrift und VoiceOver prüfen.
+- Mit Stimme erst die Landkarte, dann das Buch wählen. Beim Schliessen, beim Sperren und beim Profilwechsel darf kein alter Ton wieder einsetzen. Bei aktivem VoiceOver bleibt der automatische Start aus. Rechenentwurf, gewählte Plättchen und Hilfezähler dürfen sich nicht ändern.
+- Mondbeispiel in beiden Antwortreihenfolgen öffnen. Genau eine Taste «Antwort prüfen» bleibt vor der Auswahl und nach dem Irrtum gesperrt. Eine neue Wahl aktiviert sie. Nach dem richtigen Versuch verschwindet sie. Bei einer neuen Runde ist keine Option gewählt.
+
 ## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
 
 [Prüfauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225) · [Stand und Bedienbilder](bildanleitung-e823ddf.md)
