@@ -1,0 +1,45 @@
+nmg-5-versuch-v1	Am Dienstag!	passt	nein
+nmg-5-versuch-v1	Am  Di.	passt	ja
+nmg-5-versuch-v1	dienstag.	passt	ja
+nmg-5-versuch-v1	am Mittwoch.	weicht	nein
+nmg-5-versuch-v1	Montag oder Dienstag	offen	nein
+bne-3-verpackung-v1	Dienstag?	passt	nein
+bne-3-verpackung-v1	Am Dienstag.	passt	nein
+bne-3-verpackung-v1	am dienstag!	passt	ja
+bne-3-verpackung-v1	Am Mo.	weicht	nein
+bne-3-verpackung-v1	an beiden Tagen	offen	nein
+englisch-5-days-zusatz	Am  Mittwoch!	passt	nein
+englisch-5-days-zusatz	Mittwoch.	passt	nein
+englisch-5-days-zusatz	Am Mi.	passt	ja
+englisch-5-days-zusatz	Donnerstags!	weicht	nein
+englisch-5-days-zusatz	Mittwoch oder Donnerstag	offen	nein
+englisch-6-ausnahme-v1	am Freitag?	passt	nein
+englisch-6-ausnahme-v1	Freitag !	passt	nein
+englisch-6-ausnahme-v1	freitags.	passt	ja
+englisch-6-ausnahme-v1	Do.	weicht	nein
+englisch-6-ausnahme-v1	jeden Tag ausser Freitag	offen	nein
+franzoesisch-6-verneinung-v1	Am  Sonntagvormittag.	passt	nein
+franzoesisch-6-verneinung-v1	Sonntagmorgen!	passt	nein
+franzoesisch-6-verneinung-v1	Am so.	passt	ja
+franzoesisch-6-verneinung-v1	am Samstagmorgen.	weicht	nein
+franzoesisch-6-verneinung-v1	am Wochenende	offen	nein
+deutsch-6-sicht-v1	Vermutlich !	passt	nein
+deutsch-6-sicht-v1	Vermutlich?	passt	nein
+deutsch-6-sicht-v1	vermutlich.	passt	ja
+deutsch-6-sicht-v1	Erwartet.	weicht	nein
+deutsch-6-sicht-v1	Vermutlich erwartet	offen	nein
+informatik-4-daten-v1	Wald.txt!	passt	nein
+informatik-4-daten-v1	Wald.txt ?	passt	nein
+informatik-4-daten-v1	Wald.TXT.	passt	ja
+informatik-4-daten-v1	wald.wav!	weicht	nein
+informatik-4-daten-v1	Wald.txt.jpg	offen	nein
+nmg-4-vergleich-v2	Die Länge  beider Flügel.	passt	nein
+nmg-4-vergleich-v2	die Laenge der beiden Fluegel!	passt	nein
+nmg-4-vergleich-v2	Die Flugstrecke.	weicht	nein
+nmg-4-vergleich-v2	Flügellänge oder Flugweite	offen	nein
+nmg-4-vergleich-v2	die Länge	offen	nein
+sport-5-taktik-v1	Auf dem Feld Birne.	passt	nein
+sport-5-taktik-v1	bei Apfel!	weicht	nein
+sport-5-taktik-v1	Bei Kiwi?	offen	nein
+sport-5-taktik-v1	das  Feld Kiwi!	offen	nein
+sport-5-taktik-v1	Kiwi und Birne	offen	nein
