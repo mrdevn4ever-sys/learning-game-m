@@ -136,7 +136,7 @@ extension Lernreise {
         case .zahlenaufgabeV1(let id, _):
             let key = Unterbruch.zahlenaufgabe(kanton, id.code)
             if let b = zahlenheft.letztes(kanton, id.code), !b.fertig {
-                let titel = Lernstation.finden(id.code)?.titel ?? id.code
+                let titel = Zahlenauftrag.finden(id.code)?.titel ?? id.code
                 unterbrüche[key] = stelle(.zahlenaufgabe(id), "Zahlenaufgabe · " + titel, b.fortsetzung)
             } else {
                 unterbrüche[key] = nil

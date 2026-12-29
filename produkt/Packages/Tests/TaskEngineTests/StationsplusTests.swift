@@ -228,7 +228,8 @@ struct StationsplusTests {
                 for s in liste {
                     let q = try #require(Zahlenauftrag.finden(s.code))
                     let ziel = try #require(blind[s.code])
-                    #expect(q.klasse == klasse && q.titel == s.titel && q.code == s.code)
+                    #expect(q.klasse == klasse && q.stationstitel == s.titel && q.code == s.code)
+                    #expect(q.titel != q.stationstitel)
                     let neu = gelesen.insert(q.code).inserted
                     #expect(neu && q.frage != s.frage && q.frage != s.wechsel)
                     #expect(q.prüfen(String(ziel)) == .gleich)
@@ -246,9 +247,10 @@ struct StationsplusTests {
         let quelle = Zahlenauftrag.inhalt
         let erste = String(quelle.prefix { $0 != "\n" })
         let teile = erste.components(separatedBy: "|")
-        guard teile.count == 9 else { Issue.record("Unvollständiger Eintrag"); return }
+        guard teile.count == 10 else { Issue.record("Unvollständiger Eintrag"); return }
         for (i, defekt) in [(0, "MA.9.Z.9.x"), (1, "7"), (2, "Andere Aufgabe"), (3, "Keine Frage"),
-                            (4, "10000"), (4, "03"), (4, "-1"), (5, ""), (6, teile[5]), (7, ""), (8, "")] {
+                            (4, "10000"), (4, "03"), (4, "-1"), (5, ""), (6, teile[5]), (7, ""), (8, ""),
+                            (9, ""), (9, teile[2]), (9, "Clowns auf der Bühne")] {
             var verändert = teile
             verändert[i] = defekt
             let falsch = quelle.replacingOccurrences(of: erste, with: verändert.joined(separator: "|"))
@@ -260,6 +262,7 @@ struct StationsplusTests {
 
     @Test func zahlenfeldVergleichtNurDenWertUndSchreibtKeineEingabeInsEreignis() throws {
         let q = try #require(Zahlenauftrag.finden("MA.1.A.1.a"))
+        #expect(q.titel == "Rote Autos suchen blaue Partner")
         #expect(q.prüfen(" 0002\n") == .gleich)
         for text in ["", " ", "zwei", "-2", "+2", "2.0", "2,0", "2 cm", "12345", "2 2",
                      "②", "2\n4", "2x", "2?", "０２", String(repeating: " ", count: 300) + "2"] {

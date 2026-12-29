@@ -338,7 +338,7 @@ struct StationenView: View {
             Stationsblatt(blatt: b, beleg: beleg, nachbar: beleg.flatMap(journal.nachbar),
                           journal: journal, fortsetzung: startkennung == nr || (beleg == nil && b.musik?.wahl != nil),
                           nurSichern: !verfügbar, bewusstLesen: lesen == nr, angebot: heft.denkangebot(nr),
-                          übt: übung != nil || abstecher != nil || umstieg != nil,
+                          übt: übung != nil || abstecher != nil || umstieg != nil || zahlenauswahl != nil,
                           wege: heft.zusatzwege(nr), zahlen: { q in
                 guard verfügbar, !beschäftigt, phase == .active, !schreibtHeft, !ungesichert,
                       seite == nr, nr.code == q.code, abstecher == nil, übung == nil else { return }
@@ -439,6 +439,8 @@ struct StationenView: View {
         let liste = alle.filter { s in
             guard bereich.isEmpty || s.bereich == bereich else { return false }
             if s.enthält(suche) { return true }
+            if !paare, s.fach == .mathematik,
+               Zahlenauftrag.finden(s.code)?.titel.localizedStandardContains(suche) == true { return true }
             guard paare, let b = s.aufgabenpaar else { return false }
             if let d = b as? Deutschvertiefung, d.bereich.localizedStandardContains(suche) { return true }
             return [b.ziel, b.auftrag, b.wechsel].contains { $0.localizedStandardContains(suche) }
@@ -2677,7 +2679,7 @@ extension StationenView {
                         } label: {
                             VStack(alignment: .leading, spacing: 5) {
                                 Text(q.titel).font(.headline)
-                                Text(q.code).font(.caption)
+                                Text("Zur Station «" + q.stationstitel + "» · " + q.code).font(.caption)
                                 if let b = heft.zahlenheft.letztes(kanton, q.code) {
                                     if !b.fertig {
                                         Text("Fortsetzen")
@@ -2715,7 +2717,7 @@ struct Zahlenblatt: View {
     @State private var verwerfen = false
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Stelle?
-    private enum Stelle: Hashable { case oben, tipp, ergebnis, fehler, ende }
+    private enum Stelle: Hashable { case oben, tipp, schritt, ergebnis, fehler, ende }
     private var blatt: Zahlenheft.Blatt? { heft.letztes(ort, auftrag.code) }
     private var bereit: Bool { verfügbar && !beschäftigt && phase == .active }
     private var entwurf: Bool { !eingabe.isEmpty && blatt?.sichtbar == false }
@@ -2787,7 +2789,9 @@ struct Zahlenblatt: View {
             meldung = ""
             fokus = .oben
         }
-        .onChange(of: blatt?.hilfen) { fokus = .tipp }
+        .onChange(of: blatt?.hilfen) {
+            if let zahl = blatt?.hilfen, zahl > 0 { fokus = zahl == 2 ? .schritt : .tipp }
+        }
         .onChange(of: blatt?.abgaben.count) {
             eingabe = ""
             meldung = ""
@@ -2832,7 +2836,9 @@ struct Zahlenblatt: View {
         if b.hilfen > 0 {
             Text("Tipp · " + auftrag.tipp)
                 .accessibilityFocused($fokus, equals: .tipp)
-            if b.hilfen == 2 { Text("Zweiter Schritt · " + auftrag.schritt) }
+            if b.hilfen == 2 {
+                Text("Zweiter Schritt · " + auftrag.schritt).accessibilityFocused($fokus, equals: .schritt)
+            }
         }
         if let text = b.rückmeldung {
             Text(text).font(.headline).accessibilityIdentifier("zahlenaufgabe-ergebnis")
