@@ -3,6 +3,55 @@ import Testing
 @testable import TaskEngine
 
 struct SprachjournalTests {
+    @Test func wiederholungNachOeffnenOhneAbgabeBleibtImBerichtErkennbar() throws {
+        let s = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 6, kanton: .luzern))
+        var r = try #require(Nachrichtenrunde(s))
+        r.zeigen()
+        r.weiter()
+        r.mitlesen()
+        let zweite = r.aktuell.beispiel
+        _ = r.prüfen(zweite)
+        r.wiederholen()
+        var j = Sprachjournal()
+        for i in 0...1 {
+            r.mitlesen()
+            let muster = r.aktuell.beispiel
+            let ergebnis = r.prüfen(muster)
+            let v = try #require(ergebnis)
+            let a = Sprachjournal.Inhalt.nachricht(s.id, i, v)
+            let ok = j.eintragen(a, ort: .luzern, klasse: 6, nummer: i + 1, zeit: 100)
+            try #require(ok)
+            let z = try #require(j.einträge.last)
+            #expect(z.bericht.contains("Erster Vergleich dieser Runde"))
+            #expect(z.bericht.contains("Beispiel geöffnet.") == (i == 0))
+            let daten = try JSONEncoder().encode(a)
+            let kopie = try JSONDecoder().decode(Sprachjournal.Inhalt.self, from: daten)
+            #expect(kopie == a)
+            if i == 0 { r.weiter() }
+        }
+        #expect(j.einträge.count == 2)
+    }
+
+    @Test func diktatErsetztKeineNachricht() throws {
+        let s = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .luzern))
+        var r = try #require(Nachrichtenrunde(s))
+        r.mitlesen()
+        let text = r.aktuell.beispiel
+        let ergebnis = r.prüfen(text)
+        let wert = try #require(ergebnis)
+        var j = Sprachjournal()
+        let ok = j.eintragen(.nachricht(s.id, 0, wert), ort: .luzern, klasse: 6, nummer: 1, zeit: 100)
+        try #require(ok)
+        let stand = j
+        var l = Lückenrunde(try #require(Lückensatz.finden("FS1E.1.A.1.a")))
+        l.zeigen()
+        var d = try #require(Satzdiktat.nach(l))
+        d.lesen()
+        let beispiel = d.hörtext
+        d.prüfen(beispiel)
+        #expect(d.ende == .mitLesen && j == stand && r.erste == wert)
+    }
+
     @Test func zweiRichtungenInAllenKlassenMitFaelligkeitUndZeitwechsel() throws {
         try #require(!Lernstation.fremd.isEmpty)
         for s in Lernstation.fremd {

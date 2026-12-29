@@ -2788,6 +2788,18 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("post-antwort", app).label.contains("gesuchten Angaben"))
         tippe("post-weiter", app)
         XCTAssertTrue(finde("post-ende", app).exists)
+        tippe("post-wiederholen", app)
+        warteAufText("post-beispiel-bekannt", "schon geöffnet", app)
+        XCTAssertFalse(element("post-muster", app).exists)
+        XCTAssertFalse(element("post-lesefassung", app).exists)
+        tippe("post-mitlesen", app)
+        eingeben("post-eingabe", "Morgen", app)
+        tippe("post-vergleichen", app)
+        warteAufText("post-hilfen", "Beispiel", app)
+        tippe("post-weiter", app)
+        XCTAssertTrue(finde("post-mitlesen", app).exists)
+        XCTAssertFalse(element("post-beispiel-bekannt", app).exists)
+        XCTAssertFalse(element("post-muster", app).exists)
     }
 
     @MainActor func testDeutschpaarBearbeitenVergleichtErstNachFreigabe() {

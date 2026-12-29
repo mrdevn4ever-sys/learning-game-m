@@ -191,7 +191,7 @@ public struct Sprachjournal: Equatable, Sendable {
             case .passend, .offen: break
             }
             text += "\(fach.titel) · \(code) · \(serie.titel) · Nachricht \(nr + 1)\n"
-            text += "Erster Vergleich · \(v.zugang.rawValue) · Geöffnete Hilfen \(v.hilfen). "
+            text += "Erster Vergleich dieser Runde · \(v.zugang.rawValue) · Geöffnete Hilfen \(v.hilfen). "
             if v.nachBeispiel { text += "Beispiel geöffnet. " }
             text += aufgabe.erkläre(v.stand)
         }

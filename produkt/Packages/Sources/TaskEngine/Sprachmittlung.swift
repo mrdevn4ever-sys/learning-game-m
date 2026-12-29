@@ -158,6 +158,8 @@ public struct Nachrichtenrunde: Sendable {
     public private(set) var hilfen = 0
     public private(set) var wortschatz = false
     public private(set) var beispiel = false
+    private var geöffneteBeispiele = Set<Int>()
+    public var beispielVorherGeöffnet: Bool { geöffneteBeispiele.contains(nummer) }
     public private(set) var erste: Versuch?
     public private(set) var letzte: Versuch?
     public private(set) var vorher: Versuch?
@@ -191,14 +193,36 @@ public struct Nachrichtenrunde: Sendable {
     public mutating func mitlesen() { lesefassung = true }
     public mutating func einsteigen() { if nummer == 0 { wortschatz = true } }
     public mutating func helfen() { hilfen = min(2, hilfen + 1) }
-    public mutating func zeigen() { beispiel = true }
+    public mutating func zeigen() {
+        beispiel = true
+        geöffneteBeispiele.insert(nummer)
+    }
+
+    /// Derselbe Zweierblock bleibt geöffnet. Nur die zuvor angesehenen
+    /// Beispiele begleiten die Wiederholung, getrennt je Nachricht.
+    public mutating func wiederholen() {
+        nummer = 0
+        vorher = nil
+        zurücksetzen()
+    }
+
+    private mutating func zurücksetzen() {
+        erste = nil
+        letzte = nil
+        vorgang = nil
+        lesefassung = false
+        gestartet = false
+        hilfen = 0
+        wortschatz = false
+        beispiel = false
+    }
 
     @discardableResult public mutating func prüfen(_ text: String) -> Versuch? {
         guard zugang != .ohneTon else { return nil }
         let ergebnis = aktuell.vergleichen(text)
         guard ergebnis != .leer && ergebnis != .zuLang else { return nil }
         let wert = Versuch(stand: ergebnis, zugang: zugang, hilfen: hilfen + (wortschatz ? 1 : 0),
-                           nachRückmeldung: letzte != nil, nachBeispiel: beispiel)
+                           nachRückmeldung: letzte != nil, nachBeispiel: beispielVorherGeöffnet)
         if erste == nil { erste = wert }
         letzte = wert
         return wert
@@ -207,15 +231,8 @@ public struct Nachrichtenrunde: Sendable {
     @discardableResult public mutating func weiter() -> Bool {
         guard nummer == 0 && (letzte != nil || beispiel) else { return false }
         vorher = erste
-        erste = nil
-        letzte = nil
         nummer = 1
-        vorgang = nil
-        lesefassung = false
-        gestartet = false
-        hilfen = 0
-        wortschatz = false
-        beispiel = false
+        zurücksetzen()
         return true
     }
 

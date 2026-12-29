@@ -2,6 +2,94 @@ import Testing
 import TaskEngine
 
 struct SprachmittlungTests {
+    @Test func wiederholenMerktBeispieleFuerJedeNachrichtGetrennt() throws {
+        for s in Sprachmittlung.alle {
+            for a in [false, true] {
+                for b in [false, true] {
+                    var r = try #require(Nachrichtenrunde(s))
+                    for i in 0...1 {
+                        if (i == 0 ? a : b) {
+                            r.zeigen()
+                        } else {
+                            r.mitlesen()
+                            let muster = r.aktuell.beispiel
+                            _ = r.prüfen(muster)
+                        }
+                        if i == 0 { r.weiter() }
+                    }
+                    for _ in 0..<3 {
+                        r.wiederholen()
+                        #expect(r.vorher == nil && r.nummer == 0)
+                        for i in 0...1 {
+                            let bekannt = i == 0 ? a : b
+                            #expect(!r.beispiel && r.beispielVorherGeöffnet == bekannt)
+                            #expect(r.erste == nil && r.letzte == nil && r.zugang == .ohneTon)
+                            r.mitlesen()
+                            let text = r.aktuell.beispiel
+                            let eingabe = r.prüfen(text)
+                            let v = try #require(eingabe)
+                            #expect(v.nachBeispiel == bekannt && !v.nachRückmeldung)
+                            #expect(v.stand == .passend && v.hilfen == 0)
+                            if i == 0 { r.weiter() }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func beispielNachErstversuchAendertNurDieFolge() throws {
+        var r = try französisch()
+        r.mitlesen()
+        let t = r.aktuell.beispiel
+        let erste = r.prüfen(t)
+        r.zeigen()
+        #expect(r.erste == erste && r.erste?.nachBeispiel == false)
+        r.wiederholen()
+        #expect(!r.beispiel && r.beispielVorherGeöffnet)
+        r.mitlesen()
+        let zweite = r.prüfen(t)
+        #expect(zweite?.nachBeispiel == true && zweite?.nachRückmeldung == false)
+        #expect(zweite?.hilfetext.contains("Beispiel") == true)
+    }
+
+    @Test func wiederholungLoeschtAlteTonanfrageUndHilfen() throws {
+        var r = try französisch()
+        let id = r.anfordern()
+        r.einsteigen()
+        r.helfen()
+        r.helfen()
+        r.zeigen()
+        r.wiederholen()
+        r.tonstart(id)
+        #expect(r.zugang == .ohneTon && !r.wortschatz && r.hilfen == 0)
+        let t = r.aktuell.beispiel
+        let keinZugang = r.prüfen(t)
+        #expect(keinZugang == nil && r.erste == nil)
+        let jetzt = r.anfordern()
+        r.tonstart(jetzt)
+        let v = r.prüfen(t)
+        #expect(v?.zugang == .ton && v?.nachBeispiel == true && v?.hilfen == 0)
+        var neu = try französisch()
+        neu.mitlesen()
+        let unabhängig = neu.prüfen(t)
+        #expect(unabhängig?.nachBeispiel == false)
+    }
+
+    @Test func keineUebernahmeVonNachrichtAuftragOderFremdemBeispiel() {
+        var anzahl = 0
+        for s in Sprachmittlung.alle {
+            for (nr, m) in s.meldungen.enumerated() {
+                for text in [m.ton, m.auftrag, m.tipp, m.ordnung, s.meldungen[1 - nr].beispiel] {
+                    #expect(m.vergleichen(text) == .offen)
+                    anzahl += 1
+                }
+                #expect(m.vergleichen(m.beispiel) == .passend)
+            }
+        }
+        #expect(anzahl == 80)
+    }
+
     @Test func zeichenVerbrauchenKeinenErstvergleich() throws {
         for s in Sprachmittlung.alle {
             var r = try #require(Nachrichtenrunde(s))

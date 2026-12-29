@@ -46,6 +46,10 @@ struct SprachmittlungView: View {
                         Label("Nachricht \(runde.nummer + 1) von 2", systemImage: "envelope")
                             .font(.headline)
                         Text(runde.aktuell.auftrag).font(.title3)
+                        if runde.beispielVorherGeöffnet && !runde.beispiel {
+                            Text("Du hast dieses Beispiel schon geöffnet. Probiere es jetzt mit eigenen Worten.")
+                                .font(.callout).accessibilityIdentifier("post-beispiel-bekannt")
+                        }
                         if runde.nummer == 0 {
                             DisclosureGroup("Wörter zum Einstieg", isExpanded: Binding(
                                 get: { vorwissen },
@@ -174,11 +178,11 @@ struct SprachmittlungView: View {
         Text("Schreibe nur die Angaben aus der Aufgabe. Lass persönliche Daten weg. Dein Text bleibt auf dieser Seite.")
             .font(.callout)
         if eintragen != nil {
-            Text("Beim ersten Vergleich pro Nachricht merkt sich das Heft das Ergebnis, geöffnete Hilfen, Tonstart und Mitlesen.").font(.callout)
+            Text("Das Heft merkt sich pro Nachricht den ersten Vergleich dieser Runde, Hilfen, Tonstart und Mitlesen. Ein schon geöffnetes Beispiel zählt auch bei «Noch einmal üben».").font(.callout)
         }
         TextField("Deine Nachricht", text: $entwurf, axis: .vertical)
             .focused($schreibt).lineLimit(2...5)
-            .autocorrectionDisabled().privacySensitive()
+            .autocorrectionDisabled().privacySensitive().writingToolsBehavior(.disabled)
             .textFieldStyle(.roundedBorder)
             .onChange(of: entwurf) { vergleich = nil }
             .accessibilityIdentifier("post-eingabe")
@@ -235,15 +239,14 @@ struct SprachmittlungView: View {
                 .accessibilityFocused($fokus, equals: .ende).id(Feld.ende)
             ersterVergleich("Erste Nachricht", runde.vorher)
             ersterVergleich("Neue Nachricht", runde.erste)
-            Text("Hier siehst du den jeweils ersten Vergleich. Ob du alles gehört hast oder wie du sprichst, kann Chnobel daraus nicht sagen.")
+            Text("Hier siehst du den ersten Vergleich dieser Runde. Ob du alles gehört hast oder wie du sprichst, kann Chnobel daraus nicht sagen.")
             Button("Noch einmal üben") {
-                if let neu = Nachrichtenrunde(runde.serie) {
-                    runde = neu
-                    vorwissen = false
-                    ende = false
-                    bewegen(.start, scroll)
-                }
-            }.frame(minHeight: 44)
+                stoppen()
+                runde.wiederholen()
+                vorwissen = false
+                ende = false
+                bewegen(.start, scroll)
+            }.frame(minHeight: 44).accessibilityIdentifier("post-wiederholen")
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("post-ende")
