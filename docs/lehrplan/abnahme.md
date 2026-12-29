@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Antwortvergleich mit den Druckheften · 29. Dezember 2026
+
+[Antwortvergleich](antwortbelege.md) · [Prüfsummen](antwortbelege-c9b5925.json) · [Swift-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52604601904/job/162778974618)
+
+Die zwei Durchläufe des Pakets c9b5925 lieferten identische Antworten. Für 2’562 Zuordnungen wurden je 14 Antwortverläufe und drei Abweisungen mit den Heften verglichen. Das ergab 35’868 Antworten und 7’686 Abweisungen. Für die fachliche Prüfung der Texte bleiben 8’430 einzeln rekonstruierbare Feldbezüge offen. Acht Stellen sind bei der redaktionellen Gegenlesung zur Präzisierung aufgefallen. Bei den drei deutschen Zitaten in englischen und französischen Aufgaben sieht die Sprachzuordnung bereits Deutsch vor.
+
 ## Zwei Hilfen je Stationsfrage · 29. Dezember 2026
 
 [Produkt c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) · [60 Hefte](fachfragen.md) · [Messwerte](fachvergleich-c9b5925.json) · [Prüfplan](ipadfolgen-c9b5925.json)

@@ -2,6 +2,14 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Rückkehr zur Aufgabe und Abruf der Mondfrage · c9b5925
+
+Der [Lauf 106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) verwendete 02cf1e1. Beim zweiten Öffnen der Deutschaufgabe fehlte der erwartete Einstieg. Beim Zeichnen wurde die Fläche nicht gefunden. Beide Lesetests bestanden als Bedienfolge. Die gesonderte Diagnose meldete Prioritätswarnungen. Zeitliches Zusammentreffen allein erlaubt keine Zuordnung zu einer bestimmten Tonfunktion.
+
+Im [aktuellen Test](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3974) müssen «Zur Themenliste», das Verschwinden des bisherigen Stands und der neue Einstieg in dieser Reihenfolge erreichbar sein. Bei der [Skizze](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1947) werden Erreichbarkeit, Name und Kennung geprüft. Für beide Abläufe steht die Ausführung dieses Produktstands aus.
+
+Im [separaten früheren Lauf 98](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162/job/161537024865) wurde das Mondbeispiel bei 46,66 s angetippt. Nach der Existenzabfrage bei 49,69 s fand Xcode beim Lesen des Texts ab 50,95 s das Element auch nach zwei weiteren Suchen nicht. Daraus lässt sich weder ein falscher Mondtext noch ein Schliessen des Fensters ableiten. Beim ersten und zweiten Öffnen Frage, Schliessen-Knopf und Quelle zusammen beobachten. Nach erneutem Öffnen sind Tipp und Lösung zunächst verdeckt. Die [erste Textprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1664) greift direkt auf die Beschriftung zu. Der [Paketvergleich](antwortbelege.md) kann diese Darstellung nicht beurteilen.
+
 ## Fachhilfen von der ersten bis zur sechsten Klasse · c9b5925
 
 [Gesamtübersicht](fachfragen.md) · [Elf Gruppen](ipadfolgen-c9b5925.json) · [Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296)

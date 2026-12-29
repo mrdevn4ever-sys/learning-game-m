@@ -1,5 +1,11 @@
 # Blocker
 
+## Antwortvergleich mit den Druckheften · 29. Dezember 2026
+
+[Antwortvergleich](../docs/lehrplan/antwortbelege.md) · [iPad-Befunde](../docs/lehrplan/geraetecheck.md)
+
+Um 20:12 Uhr UTC gab es 18 offene Apple-Diagnosen. Vier Jobs liefen, 24 waren eingereiht und vier Aufträge hatten noch keine Jobs. Zum [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803) und zur [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825) für c9b5925 fehlten die Ergebnisse. Kein neuer Mac-Auftrag für die Heftprüfung. Die 43’554 synthetischen Fälle klären weder die beiden früheren Bedienfehler noch die Prioritätswarnungen aus [106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239). Die unabhängigen Prüfungen, erforderlichen GitHub-Rechte und Apple-Nachweise bleiben offen.
+
 ## Offene Nachweise zu c9b5925 · 29. Dezember 2026
 
 [Produkt c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) · [Prüfplan](../docs/lehrplan/ipadfolgen-c9b5925.json) · [Messwerte](../docs/lehrplan/fachvergleich-c9b5925.json)

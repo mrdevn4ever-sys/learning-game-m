@@ -1,0 +1,56 @@
+{
+  "abweisungen": 7686,
+  "antworten": {
+    "abweichend": 17934,
+    "ersterHinweis": 12810,
+    "nachAuswahl": 5124,
+    "passend": 17934,
+    "vergleich": 2562,
+    "wahl": 20496,
+    "wort": 13968,
+    "zahl": 1404,
+    "zweiterSchritt": 2562
+  },
+  "ausschluesse": [
+    "Keine fachliche oder didaktische Beurteilung der Heftinhalte",
+    "Keine Aussage über freie Umschreibungen, eigene Lösungen oder den Lernerfolg",
+    "Keine Bedienung, Darstellung, Tonwiedergabe, Praxisleistung oder Geräteprüfung",
+    "Kein Nachweis für die Ausführung in einer signierten App"
+  ],
+  "digestArtefakt": "ec88d1aa4e6f07fa460ecbed697c266c18d8128573df4071136960d46977c3ef",
+  "digestHefteingaben": "60a64265a23bbd3e4e53930ce553f7afd9aea9c234750717c47e1fb9a95266f4",
+  "digestOffen": "7f40b0272bc492edc4d166e2e5b4cb4ff060e060874182d5e115e6aca488b85d",
+  "digestRegeln": "502368476c3f7cefd72be7adf2f80e3a9c93680fe677e28d3bc05bc55fc62087",
+  "digestRegelstatus": "c0c8359019a9bc85d9bf4a96660ee73f6a741742644244e1862453e070c2f9fb",
+  "digestSpuren": "123c6fd7e88fd055b4840f7354563a7e6f6300129dfdaa619e6a40c7a2eb4389",
+  "digestTextziele": "c529e23d0404b1161911a1a1105fe7ffb1b4f697f7c322f7b4df4eca7d95cc87",
+  "kandidat": "c9b592598ed822718c3f5cb14006d948d3906296",
+  "laufId": "4e243e58-d203-5865-a7e8-6c7da8d7c1bc",
+  "offeneFelder": 8430,
+  "profilCodes": 2562,
+  "regelfaelle": 43554,
+  "ursprung": {
+    "pruefidentitaet": "Chnobel · eigene Entwicklungsprüfung · https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52604601904/attempts/1",
+    "zeitpunkt": "2026-12-29T20:15:39+00:00"
+  },
+  "verschiedeneTexte": 8250,
+  "version": [
+    "Swift version 6.2.1 (swift-6.2.1-RELEASE)",
+    "Target: x86_64-unknown-linux-gnu"
+  ],
+  "verteilung": {
+    "BE/1": 237,
+    "BE/2": 222,
+    "BE/3": 197,
+    "BE/4": 198,
+    "BE/5": 226,
+    "BE/6": 201,
+    "LU/1": 237,
+    "LU/2": 222,
+    "LU/3": 198,
+    "LU/4": 197,
+    "LU/5": 226,
+    "LU/6": 201
+  },
+  "werkzeug": "8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c"
+}
