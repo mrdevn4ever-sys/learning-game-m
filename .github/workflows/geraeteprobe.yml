@@ -1,0 +1,43 @@
+name: Chnobel · Druckfassungen und Aufgaben vergleichen
+on:
+  push:
+    branches: [ci/lernheft-druck162]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'a7d5b507e69837df5b303e8a588b4e0ecd08ce20'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '156a4c0f3dd635f0bbe436054f02584486124c99'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a7d5b507e69837df5b303e8a588b4e0ecd08ce20'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '156a4c0f3dd635f0bbe436054f02584486124c99'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          python3 -I -B quelle/steuerung/werkzeuge/lernreise/klassenrat.py quelle | tee "$RUNNER_TEMP/inhalt"
+          grep -Fx "KLASSENRAT-V1 42 84 42 798" "$RUNNER_TEMP/inhalt"
+          python3 -I -B quelle/steuerung/werkzeuge/lernreise/ratdruck.py quelle | tee "$RUNNER_TEMP/druck"
+          grep -Fx "RATDRUCK-V1 84 288 84 672" "$RUNNER_TEMP/druck"
+          test -z "$(git -C quelle status --porcelain)"
