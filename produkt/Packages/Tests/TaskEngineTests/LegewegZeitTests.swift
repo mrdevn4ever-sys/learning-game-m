@@ -103,7 +103,8 @@ struct LegewegZeitTests {
 
     @Test func unpassendeZugzahlOderMengenBekommenEinenNeuenTermin() throws {
         for zug: [Legeweg.Aktion] in [[.bestätigen(12, .tastatur)],
-                                      [.mengen(7, 5), .bestätigen(13, .tastatur)]] {
+                                      [.mengen(7, 5), .bestätigen(13, .tastatur)],
+                                      [.mengen(7, 5), .bestätigen(nil, .ohneZahl)]] {
             var h = Lernreise()
             try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100)
             try schritt([.öffnen(.zug)] + zug + [.schliessen], heft: &h, zeit: 86_500)
@@ -119,6 +120,32 @@ struct LegewegZeitTests {
         }
     }
 
+    @Test func rueckfrageVerraetDieAnzahlDanebenNicht() throws {
+        for (aufgabe, a, b) in [(Legeweg.Aufgabe.start, 8, 7), (.wechsel, 9, 6), (.zug, 8, 5)] {
+            var h = Lernreise()
+            let abtrennen = Array(repeating: Legeweg.Aktion.daneben, count: a - b)
+            try schritt([.öffnen(aufgabe), .mengen(a, b)] + abtrennen +
+                        [.bestätigen(2 * b, .tastatur)], heft: &h, zeit: 2)
+            let e = try #require(h.legeeinträge.last)
+            #expect(e.kindtext == "Schau noch einmal auf dein Bild.")
+            #expect(e.ansage.contains("Wie viele liegen noch daneben?"))
+            #expect(!e.ansage.contains("noch " + String(a - b)))
+            #expect(e.vergleich.bild == .doppelt(b, a - b))
+        }
+    }
+
+    @Test func neuerMengenfehlerNachErledigterGeschichteOeffnetDenTerminWieder() throws {
+        var h = Lernreise()
+        try schritt([.öffnen(.wechsel), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100)
+        try schritt([.öffnen(.zug), .bestätigen(13, .tastatur), .schliessen], heft: &h, zeit: 86_500)
+        #expect(Wiederblick(h, jetzt: 200_000).anwendungen.isEmpty)
+        try schritt([.öffnen(.zug), .mengen(7, 5), .bestätigen(nil, .ohneZahl), .schliessen],
+                    heft: &h, zeit: 200_100)
+        try schritt([.öffnen(.kleiner), .bestätigen(12, .tastatur), .schliessen], heft: &h, zeit: 200_101)
+        #expect(Wiederblick(h, jetzt: 286_499).anwendungen.isEmpty)
+        #expect(Wiederblick(h, jetzt: 286_500).anwendungen.map(\.weg) == [.zuggeschichte])
+    }
+
     @Test func vierzehnNachBildOderNurZahlFuehrtZuAnderenFragen() throws {
         func antwort(_ kreise: Int, _ ecken: Int, _ zahl: Int) throws -> Legeweg.Eintrag {
             var h = Lernreise()
@@ -132,6 +159,8 @@ struct LegewegZeitTests {
         #expect(bild.vergleich.zahlPasst == false && !bild.anschlussMöglich)
         let rest = try antwort(8, 6, 14)
         #expect(rest.ansage.contains("Vierecke") && !rest.ansage.contains("Kreise"))
+        let nurZahl = try antwort(7, 7, 15)
+        #expect(nurZahl.ansage.contains("Deine Zahl stimmt") && !nurZahl.anschlussMöglich)
         let richtig = try antwort(8, 7, 14)
         #expect(richtig.ansage.contains("Beide Mengen passen") && richtig.ansage.contains("Zähle weiter"))
         let ohne = try antwort(0, 0, 14)

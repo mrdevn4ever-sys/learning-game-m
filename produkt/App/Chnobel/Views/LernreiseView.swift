@@ -1070,7 +1070,8 @@ struct LernreiseView: View {
                 })
                 .id("pruefheft-\(heft.kanton.rawValue)-\(heft.stufe)")
             }
-            if !vertiefung && heft.stufe == 1 && !rechnenOben { rechenangebot }
+            if !vertiefung && heft.stufe == 1 && !rechnenOben &&
+                (rechenstart == nil || rechenwahlErledigt) { rechenangebot }
             if !heft.pausen.isEmpty {
                 Text("Letzte Pausen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 if heft.pausen.count > 3 {

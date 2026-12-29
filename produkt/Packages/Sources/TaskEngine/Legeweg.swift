@@ -179,8 +179,8 @@ public struct Legeweg: Equatable, Sendable {
                 case .doppelt(let menge, 0): return "Zähle zuerst \(menge) und dann noch einmal \(menge). Welche Zahl erreichst du?"
                 case .anders where bild.daneben > 0:
                     return "Zähle oben, unten und daneben. Zeige auf jedes Plättchen genau einmal."
-                case .doppelt(let menge, let rest): return "Du hast zweimal \(menge) und \(rest) daneben. Hast du alle gezählt?"
-                default: return "Beide Mengen passen. Zähle weiter, wenn du von der ersten zur zweiten Gruppe kommst."
+                case .doppelt(_, _): return "Hast du auch die Plättchen daneben gezählt?"
+                default: return "Zähle weiter, wenn du von der ersten zur zweiten Gruppe kommst."
                 }
             }
             switch vergleich.bild {
@@ -213,8 +213,14 @@ public struct Legeweg: Equatable, Sendable {
             case false: zahltext = "Prüfe deine Zahl noch einmal. "
             case nil: zahltext = ""
             }
+            if bild.daneben > 0, vergleich.zahlPasst == false, zahl == bild.oben + bild.unten {
+                return "Schau noch einmal auf dein Bild."
+            }
             switch vergleich.bild {
-            case .mengenPrüfen: return zahltext + "Vergleiche dein Bild mit dem Auftrag."
+            case .mengenPrüfen:
+                return vergleich.zahlPasst == true
+                    ? "Deine Zahl stimmt. Vergleiche noch dein Bild mit dem Auftrag."
+                    : "Vergleiche dein Bild mit dem Auftrag."
             case .gelegt: return zahltext + "Beide Mengen passen."
             case .zehn(let rest): return zahltext + "Eine Gruppe hat zehn, die andere \(rest)."
             case .doppelt(let gruppe, let rest) where rest > 0:
@@ -449,14 +455,14 @@ public struct Legevorschlag: Equatable, Sendable {
             let grenze: Int64 = 253_402_300_799
             let zeitKlar = anker && !uhrUnsicher && (1...grenze).contains(jetzt) && jetzt >= vorher
             // Eine vorgezogene Geschichte soll nicht kurz darauf noch
-            // einmal erscheinen. Eine Zahl oder eine sichtbare Umordnung
-            // zählt als Versuch. Die unveränderte Vorlage allein lässt
-            // den bisherigen Termin offen.
+            // einmal erscheinen. Auch eine abweichende Ausgangsmenge
+            // ohne Zahleingabe ist ein Versuch. Nur die passende, noch
+            // nicht umgeordnete Vorlage lässt den bisherigen Termin offen.
             var ab = start.zeit + tag
             var erledigt = false
             var erneut = false
             for e in alle[(startIndex + 1)...] where e.kanton == ort && e.aufgabe == .zug {
-                guard e.zahl != nil || e.bild.verschoben != 0 || e.bild.daneben != 0 else { continue }
+                if e.zahl == nil && e.vergleich.bild == .gelegt { continue }
                 if e.zeit >= ab && e.anschlussMöglich {
                     erledigt = true
                 } else if !e.anschlussMöglich || !erledigt {

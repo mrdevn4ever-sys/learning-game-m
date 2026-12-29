@@ -111,6 +111,13 @@ struct Phase0NotebookView:View {
         guard session.canEdit, let id = session.selected.first, let start = positions[id], start != zone else { return false }
         return session.selected.allSatisfy { positions[$0] == start }
     }
+    private var zweiSiebener: Bool {
+        let felder = session.positions.values
+        return felder.filter { $0 == "left" }.count == 7 &&
+            felder.filter { $0 == "right" }.count == 7 &&
+            felder.filter { $0 == "spare" }.count == 1
+    }
+
     /// Das Kurzblatt bleibt vollständig in seiner eigenen Ablage. Ausser
     /// der gewählten Aufgabe gelangt nichts in die Lernreise.
     private var anschluss: Rechenstart? {
@@ -123,7 +130,7 @@ struct Phase0NotebookView:View {
         let belege = session.report.claims.map { $0["claimId"].text }
         if belege.contains("attempt.result.deviation") { return .legen }
         if belege.contains("attempt.result.correct") { return .wechseln }
-        if lastAnswer == nil && (belege.contains("attempt.ten") || belege.contains("attempt.ten.guided")
+        if lastAnswer == nil && (zweiSiebener || belege.contains("attempt.ten") || belege.contains("attempt.ten.guided")
             || session.activeMoves.contains(where: { $0["actor"].text == "app" })) { return .wechseln }
         return .legen
     }
@@ -132,10 +139,7 @@ struct Phase0NotebookView:View {
         if let ziel = anschluss, let rechenreise {
             VStack(alignment: .leading, spacing: 10) {
                 if session.closed {
-                    let felder = session.positions.values
-                    if felder.filter({ $0 == "left" }).count == 7,
-                       felder.filter({ $0 == "right" }).count == 7,
-                       felder.filter({ $0 == "spare" }).count == 1 {
+                    if zweiSiebener {
                         Text("Zweimal sieben und ein Plättchen in der Ablage. Woher kommt das einzelne Plättchen?")
                     } else if ziel == .legen {
                         Text("Zeige die beiden Mengen noch einmal. Wie viele gehören zu jeder Gruppe?")
