@@ -330,6 +330,32 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("lernen-ton-vergleich", app).exists)
         tippe("lernen-vergleichen", app)
         XCTAssertTrue(element("lernen-ton-vergleich", app).waitForNonExistence(timeout: 8))
+        tippe("lernen-schliessen", app)
+
+        // Für die Hörwahl gilt die Klasse des offenen Katalogs.
+        tippe("lernreise-material", app)
+        tippe("lernen-klasse", app)
+        let fünfte = app.buttons["5. Klasse"]
+        XCTAssertTrue(fünfte.waitForExistence(timeout: 8))
+        fünfte.tap()
+        XCTAssertTrue(finde("lernen-fach-englisch", app).exists)
+        tippe("lernen-hoerwahl", app)
+        tippe("hoerwahl-weiter", app)
+        warteAufText("hoerwahl-name", "Deutsch", app)
+        tippe("hoerwahl-weiter", app)
+        warteAufText("hoerwahl-name", "Englisch", app)
+        tippe("hoerwahl-weiter", app)
+        warteAufText("hoerwahl-name", "Französisch", app)
+        tippe("lernen-schliessen", app)
+
+        // Im Profil gilt weiterhin Bern, Klasse 3.
+        tippe("lernreise-hoerwahl", app)
+        tippe("hoerwahl-weiter", app)
+        warteAufText("hoerwahl-name", "Deutsch", app)
+        tippe("hoerwahl-weiter", app)
+        warteAufText("hoerwahl-name", "Französisch", app)
+        tippe("hoerwahl-themen", app)
+        warteAufText("hoerwahl-name", "Ein Tier entdecken", app)
     }
 
     @MainActor func testForscherfallFrueherNeustartBehaeltFristUndAuftrag() {
@@ -1844,6 +1870,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-lernreise", app)
         tippe("lernreise-hausaufgaben", app)
         tippe("haus-zeichnen", app)
+        // Die Liste lädt die Zeichenfläche erst, wenn ihre Zeile in Reichweite ist.
+        let fläche = finde("haus-skizze", app)
+        XCTAssertEqual(fläche.label, "Platz für deine eigene Skizze")
         let skizze = elemente.matching(NSPredicate(format: "label == %@", "Platz für deine eigene Skizze")).firstMatch
         XCTAssertTrue(skizze.waitForExistence(timeout: 8))
         XCTAssertEqual(skizze.identifier, "haus-skizze")
@@ -1856,6 +1885,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(skizze.waitForNonExistence(timeout: 8))
         XCTAssertEqual(finde("haus-zeichnen", app).value as? String, "Skizze vorhanden")
         tippe("haus-zeichnen", app)
+        XCTAssertEqual(finde("haus-skizze", app).label, "Platz für deine eigene Skizze")
         XCTAssertTrue(skizze.waitForExistence(timeout: 8))
         tippe("haus-skizze-entfernen", app)
         let leeren = app.alerts.buttons["Skizze leeren"]
@@ -4837,9 +4867,13 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(probe.waitForNonExistence(timeout: 6))
     }
 
-    @MainActor private func wertZiffer(_ ziffer: Int, _ app: XCUIApplication) {
-        tippe("wert-taste-\(ziffer)", app)
-        tippe("wert-bestaetigen", app)
+    @MainActor private func wertZiffer(_ ziffer: Int, _ app: XCUIApplication,
+                                       file: StaticString = #filePath, line: UInt = #line) {
+        let id = "wert-taste-\(ziffer)"
+        tippe(id, app, file: file, line: line)
+        XCTAssertTrue(element(id, app).wait(for: \.isSelected, toEqual: true, timeout: 8),
+                      "Gewählte Ziffer fehlt · " + id, file: file, line: line)
+        tippe("wert-bestaetigen", app, file: file, line: line)
     }
 
     @MainActor func testZielblattOhneLesefunktionMitGetrennterRueckfrage() {
@@ -6356,6 +6390,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(element("lernsuche-rechnung", app).waitForExistence(timeout: 8))
         XCTAssertFalse(element("lernsuche-lösung", app).exists)
         tippe("lernsuche-neu", app)
+        XCTAssertTrue(element("lernsuche-neu", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(freilegen(finde("lernsuche-frage", app), "lernsuche-frage", app))
         XCTAssertTrue(element("lernsuche-rechnung", app).waitForNonExistence(timeout: 8))
         eingeben("lernsuche-frage", "Was ist 1/2?", app)
         tippe("lernsuche-suchen", app)
