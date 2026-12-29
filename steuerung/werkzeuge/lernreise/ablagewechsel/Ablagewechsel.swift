@@ -127,6 +127,22 @@ private struct Probe {
     func bytes() throws -> Data { try Data(contentsOf: datei) }
 
     #if HEUTE
+    // Für diesen Weg wird nur der erste Versuch fortgesetzt. Das neue
+    // Programm wählt die Fassung wie der Knopf im Aufgabenblatt.
+    mutating func pauseFortsetzen() throws {
+        heft = try ort.laden()
+        guard q.pause, let blatt = heft.stationen.blatt(k, q.code), !blatt.prüft, !blatt.auswahl,
+              blatt.frageAufruf == (q.fassung == 1 ? .zurFrage : .zurFrageV2)
+        else { throw Abbruch("Fragefassung \(q.nr)") }
+        try sende(blatt.frageAufruf)
+        try fehlwahl(speichern: true)
+        let befund = try beleg()
+        try kontrollieren(try ort.laden() == heft && befund.frage == blatt.fragestellung,
+                          "Fortsetzung des bisherigen Versuchs")
+    }
+
+    // Die schon gespeicherte Folge von 1745ed6 mit einem erneuten V3-Aufruf
+    // muss weiterhin lesbar bleiben, auch wenn die App ihn jetzt vermeidet.
     mutating func fortsetzen() throws -> Zeile {
         let anfang = try bytes()
         heft = try ort.laden()
@@ -185,6 +201,17 @@ private struct Probe {
                      vorher: früher, zusätzlich: nil, gegenprobe: nil)
     }
 
+    mutating func wiederlesen() throws -> Zeile {
+        let vorher = try bytes()
+        heft = try ort.laden()
+        try kontrollieren(q.pause && heft.kanton == k && heft.stufe == q.klasse, "Wiederlesen")
+        let alt = try beleg()
+        let nachher = try bytes()
+        try kontrollieren(vorher == nachher, "Änderung beim Wiederlesen")
+        return Zeile(nr: q.nr, eingang: summe(vorher), ausgang: summe(nachher),
+                     vorher: alt, zusätzlich: nil, gegenprobe: nil)
+    }
+
     func ältereVersion() throws {
         let vorher = try bytes()
         do {
@@ -220,6 +247,10 @@ enum Ablagewechsel {
             var fall = try Probe(q, basis)
             let z: Zeile
             #if HEUTE
+            if args[1] == "pause" {
+                if q.pause { try fall.pauseFortsetzen() }
+                continue
+            }
             guard args[1] == "weiter" else { throw Abbruch("Neue Version") }
             z = try fall.fortsetzen()
             #else
@@ -227,8 +258,13 @@ enum Ablagewechsel {
                 try fall.ältereVersion()
                 continue
             }
-            guard args[1] == "alt" else { throw Abbruch("Alte Version") }
-            z = try fall.vorbereiten()
+            if args[1] == "wieder" {
+                guard q.pause else { continue }
+                z = try fall.wiederlesen()
+            } else {
+                guard args[1] == "alt" else { throw Abbruch("Alte Version") }
+                z = try fall.vorbereiten()
+            }
             #endif
             var daten = try enc.encode(z)
             daten.append(10)
