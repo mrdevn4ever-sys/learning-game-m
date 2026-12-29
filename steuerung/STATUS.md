@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Nummernwahl im Fragenheft und iPad-Rückwege am 29. Dezember 2026
+
+[Produkt 7ed5c46](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ed5c4667486fb4c548b4e154461995b994cee6b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-7ed5c46.md)
+
+- Kinder können im [Fragenheft](../docs/lehrplan/lektionswahl.md) ein Fach oder eine Nummer auswählen, die letzte Ziffer löschen und den Hinweis anhören. Die Auswahl prüft die Klasse und den Kanton. Eine fremde Nummer öffnet keine andere Aufgabe.
+- [1’869 Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52489980172/job/162385403949) bestanden. Die zehn zusätzlichen Tests prüfen die Auswahl in beiden Kantonen und allen sechs Klassen. Der [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52490304207/job/162386484745) bestätigte 390 Übungen und verwarf 3’510 geänderte Fassungen.
+- Die [Gegenüberstellung](../docs/lehrplan/ipad-rueckwege-7ed5c46.json) verbindet zwei ältere Geräteläufe mit den heutigen Prüfgruppen. Von 42 begonnenen Bedienproben in f2d4718 bestanden 34. Sieben scheiterten und eine endete ohne Ergebnis. Die Korrekturen an Rückkehr, Fokus, Lesebeginn und Eingabe brauchen eine erneute Prüfung auf dem iPad.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Heftnummern und Hausaufgaben am 29. Dezember 2026
 
 [Produkt 7b64f24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7b64f24e3a57c582f0784ba8b86275c7e982c4fb) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-7b64f24.md)

@@ -2,9 +2,9 @@
 
 Die [36 Stellen aus 16 Nachrichten](hoerproben.md) vertiefen Sprachmittlung in den jeweils aktiven Klassen. Sie sind keine weiteren Jahresaufträge. Im [Gestalten und in der Musik](geraetecheck.md) betreffen die neuen Prüfungen leere und überarbeitete Blätter, den Umschlag und die Unterscheidung gehaltener Noten von Pausen. Die Modellprobe am Bildschirm ersetzt die Beobachtung des praktischen Auftrags nicht.
 
-## Anschluss an die Aussageproben · 7b64f24
+## Anschluss an die Aussageproben · 7ed5c46
 
-[Register der 25 Ersatzkarten und 64 Jahresaufträge](auftragsabgleich-7b64f24.json) · [Prüfung am Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484754688/job/162367831338) · [Arbeitsblatt](aussageproben.tsv)
+[Register der 25 Ersatzkarten und 64 Jahresaufträge](auftragsabgleich-7ed5c46.json) · [Prüfung am Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52490304207/job/162386484745) · [Arbeitsblatt](aussageproben.tsv)
 
 Für jede der 25 Nachfolgekarten gibt es jetzt eine eigene Aussageprobe. Die Kennungen führen von der früheren Karte über den Nachfolger zur Kurzfrage und zum Folgeauftrag. Die letzten beiden Spalten im Prüfblatt erklären, warum eine Idee passt oder der Aufgabe widerspricht. Für die unvollständige Idee steht eine eigene Rückfrage in der Spalte davor. Bei den 64 Jahresaufträgen stimmen Kennung und Titel mit dem Register überein. Der [Fachüberblick](fachuebersicht.md) führt die beiden Profile getrennt. Der fächerübergreifende Auftrag «Die Karte mit der Papiereule» hat in beiden Profilen einen thematischen Bezug zur nachhaltigen Entwicklung. Ihm ist kein eigener Stufencode zugewiesen.
 

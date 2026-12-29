@@ -1,14 +1,20 @@
 # Offline nachfragen und vergleichen
 
-## Eine Frage aus dem Heft aufrufen · 7b64f24
+## Fragennummer ohne Suchtext · 7ed5c46
+
+Im **Fragenheft** öffnet eine Taste das jeweilige Fach. Eine zweite Berührung schliesst es. Beim Wechsel zur Nummernwahl verschwindet die Fachliste der aufgeklappten Fragen. So steht dieselbe Frage nie gleichzeitig unter zwei Suchwegen. Die Heftnummer und der Aufgabentext sind gemeinsam als Beschriftung hinterlegt. Die eingeblendete Nummer kann korrigiert werden. Bei ungültigen Nummern nennt der Hinweis auch die eingegebene Zahl. Der Vergleich mit dem Katalog prüft das Fach im gewählten Profil.
+
+Beim Öffnen von **Woher weiss Chnobel das?** und **Mit deiner Idee vergleichen** erhält der neue Text ein eigenes Ziel für die Bildlaufposition und den Bedienungshilfenfokus. Der Sprung wird nur einmal angefordert. Wird dieselbe Stelle erneut aufgeklappt, kann sie wieder angesprungen werden. [Gerätebeobachtung](geraetecheck.md) und hörbare Aussprache bleiben offen.
+
+## Eine Frage aus dem Heft aufrufen · 7ed5c46
 
 Die [sechs Hefte](lektionswahl.md) lassen sich ohne Tastatur über **Fragenheft**, Fach und Frage öffnen. Bei **Heft 1 Frage 8** geht es um den Anfangslaut von Fisch. Beim Suchen mit dem ganzen Satz bleiben die Zeichen im Beispiel erhalten. «Da steht ein stuhl.» und «Da steht ein Stuhl.» sind für die Rechtschreibaufgabe verschiedene Sätze.
 
 Für die 340 Wahlfragen zeigt die erste Ansicht den Wortlaut aus dem Heft, das Fach und die Heftnummer. Bei **Heft 6 Frage 10** würde die technische Kennung schon die gesuchte Eigenschaft der Rechtecke nennen. Daher stehen weder die Kennung noch die Seitenüberschrift in der neuen Vorschau. Das Vorlesen der Frage nutzt den angezeigten Text. Der Weg zur vollständigen Erklärung bleibt eine eigene Wahl.
 
-Der [Testlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484304725/job/162366347364) vergleicht Wortlaut und Heftnummer in beiden Profilen. Die [Inhaltskontrolle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484754688/job/162367831338) prüft zusätzlich die lesbaren Dateien gegen die App. Die folgenden direkten Einstiege sind auf die hinterlegten Übungen begrenzt. Freie Fragen mit einer anderen Bedeutung sind weiterhin gesondert zu beurteilen.
+Der [Testlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52489980172/job/162385403949) vergleicht Wortlaut und Heftnummer in beiden Profilen. Die [Inhaltskontrolle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52490304207/job/162386484745) prüft zusätzlich die lesbaren Dateien gegen die App. Die folgenden direkten Einstiege sind auf die hinterlegten Übungen begrenzt. Freie Fragen mit einer anderen Bedeutung sind weiterhin gesondert zu beurteilen.
 
-## Von der Kinderfrage zur eigenen Wahl · 7b64f24
+## Von der Kinderfrage zur eigenen Wahl · 7ed5c46
 
 Auch im Hausblatt beginnt die Prüfung einer Aussage mit einer neutralen Bezeichnung. Bei «Was passiert, wenn ich weisse Deckfarbe in Blau mische ?» darf der Lektionstitel die Antwort nicht vorwegnehmen. Das gilt auch bei erneuter Wahl und nach einem Zeilenumbruch vor dem Fragezeichen. Beim Wechsel zu einem anderen Auftrag entfällt die bisherige Themenwahl. Die [Prüfung der 50 Lektionen](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verwendet Kurzfrage, Aussage und «Stimmt das?».
 
@@ -29,7 +35,7 @@ Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind 
 
 ### Kurzfragen nach Lektion
 
-Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
+Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/7ed5c4667486fb4c548b4e154461995b994cee6b/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
 
 | Lektion | Eingabe |
 |---|---|
@@ -332,11 +338,11 @@ Bei ganzen Rechnungen prüft die [Suche](../../produkt/Packages/Sources/TaskEngi
 
 Fremdsprachige Wörter und Beispielsätze aus den Stationen haben eigene Tasten für die Originalsprache. Die deutsche Bedeutung hat eine weitere Taste. Steht eine Stimme nicht zur Verfügung, bleiben der Text und ein Hinweis zugänglich. Die tatsächliche Ausgabe ist auf dem Gerät zu prüfen.
 
-## Vollständige Massstabsfrage und Anführungszeichen · 7b64f24
+## Vollständige Massstabsfrage und Anführungszeichen · 7ed5c46
 
 «Ich möchte wissen, was ein Massstab von 1:25000 bedeutet.» führt zur gleichen Karte wie die ausgeschriebene direkte Frage. Der [Abgleich](../../produkt/Packages/Tests/TaskEngineTests/IndirekteFragenTests.swift) verwendet fünf Schreibweisen der Zahl. Bei einer anderen Zahl, Verneinung oder weiteren Angaben wird der Satz nicht durch die Katalogfrage ersetzt. Bei der Blüte und bei der Aufzählung «Hut, Schal und Jacke» werden auch die Zeichen „…“, “…” und gerade doppelte Anführungszeichen akzeptiert. Die Unterscheidung zwischen «Blüte» und «Blute» bleibt bestehen. Ein verändertes Komma darf nicht ungeprüft zum gleichen Beispielsatz führen.
 
-## Hilferufe und Fragen zu einer Zahl · 7b64f24
+## Hilferufe und Fragen zu einer Zahl · 7ed5c46
 
 Bei «Ich bin in Gefahr» oder «Wir sind in Not» hat der [lokale Hinweis](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) Vorrang vor Kontaktangaben und Fundstellen. Auch die Abfolge «Ich» / «bin in» / «Gefahr» wird in den zusammengehörigen Feldern des Hausblatts geprüft. Das einzelne Wort «Gefahr», eine Verneinung wie «Ich bin nicht in Gefahr» und eine Bitte um Hilfe beim Rechnen lösen diese zusätzliche Regel nicht aus. Andere Schutzregeln bleiben in Kraft. Das Verfahren kann Fehlalarme auslösen und andere Formulierungen übersehen. Die App setzt keinen Notruf ab.
 

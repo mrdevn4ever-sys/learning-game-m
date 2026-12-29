@@ -1,10 +1,16 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
-## Aus dem Fragenheft üben · 7b64f24
+## Zur richtigen Stelle zurückkehren · 7ed5c46
+
+Wer eine Kurzaufgabe direkt aus einem gewählten Thema auf dem Hausaufgabenblatt beginnt, sieht **Zum Hausblatt**. Wer sie über die Themenliste öffnet, sieht **Zur Themenliste**. Die Bestätigung beim Verlassen eines offenen Entwurfs bleibt erhalten. Beide Wege haben eine eigene Bedienprobe.
+
+Auf dem Schreibblatt für eine Bruchaufgabe prüft der Test jetzt für jedes Zeichen die Vorschau und anschliessend den bestätigten Feldinhalt. Die Taste für die Übernahme bleibt von der Bestätigung der einzelnen Zeichen getrennt. Die [Geräteprüfung](geraetecheck.md) ist noch offen.
+
+## Aus dem Fragenheft üben · 7ed5c46
 
 Im Feld für den Auftrag **Heft 1 Frage 8** eingeben. Unter **Thema zum Auftrag suchen** führt **Ideen prüfen · Deutsch** zur Frage über den Anfangslaut. Eigene Notizen bleiben auf dem Blatt. Bei der Rückkehr kann das Kind seine Erklärung mit eigenen Worten ergänzen. Das Öffnen der Übung reicht für keinen Lernstandseintrag.
 
-Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484304725/job/162366347364) vergleicht für beide Kantone und jede Klassenstufe die Eingabe der Heftnummer mit dem Wortlaut. Bei einer Aussage funktioniert auch die bisherige Kurzfrage. Rückblicke dürfen den Titel einer verdeckten Aufgabe nicht einblenden. Die [Prüfung am Bildschirm](geraetecheck.md) steht aus.
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52489980172/job/162385403949) vergleicht für beide Kantone und jede Klassenstufe die Eingabe der Heftnummer mit dem Wortlaut. Bei einer Aussage funktioniert auch die bisherige Kurzfrage. Rückblicke dürfen den Titel einer verdeckten Aufgabe nicht einblenden. Die [Prüfung am Bildschirm](geraetecheck.md) steht aus.
 
 ## Selbst entscheiden, bevor die Lösung sichtbar wird · b745cf1
 

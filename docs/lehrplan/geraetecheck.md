@@ -940,3 +940,19 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 | [Bruchstreifen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L6311) | Die Taste für gemeinsame Unterteilungen einschalten. Erst nach dem Wert 1 die beiden Zwölftelstreifen prüfen. Zurückschalten und die ursprünglichen Einteilungen prüfen. |
 
 Auch die sieben begonnenen Fälle ohne Endmeldung brauchen ein neues Ergebnis. Das betrifft den negativen Term, die ganze Frage, den Zahlenhinweis, das Tagesziel mit eigener Antwort, die zweite Aufgabe mit Übungswunsch, das Kontrasturteil und die Vermutung im Forscherheft. Die Fehlerursache bleibt offen, wo nur ein fehlender Abschluss oder eine Rückkehr des Testprozesses protokolliert wurde.
+
+## Fragennummer und Rückkehr ins Heft · 7ed5c46
+
+Die [Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52491239904) steht noch aus. Bei grösster vorgesehener Schrift, mit VoiceOver und mit externer Tastatur auch von Hand prüfen.
+
+1. In der ersten Klasse das **Fragenheft** öffnen. **Deutsch** aufklappen und «Heft 1 Frage 8» finden. Das Fach schliessen, anschliessend **Fragennummer eingeben** öffnen. Der Anfang der Eingabe muss ohne zusätzliches Wischen im Blick sein.
+2. **89** eingeben und den Hinweis anhören. Die Zahl 89 und der Bereich 1 bis 55 müssen vorkommen. Eine Ziffer löschen. Jetzt soll die Frage mit dem Fisch sichtbar werden. Der Einstieg darf die Lösung nicht nennen. Bei einem Fachwechsel muss die Eingabe verschwinden. Die Übung bleibt bis zum Antippen geschlossen.
+3. In Klasse 3 in Luzern die **21**, in Bern die **15** aufrufen. Die Ansage soll die eingegebene Nummer und den Hinweis auf den anderen Kanton enthalten. Die Taste zum Öffnen der falschen Aufgabe darf nicht erscheinen. Prüfen, ob beim Wechsel in den Hintergrund die Stimme verstummt.
+4. Beim Mars den Beleg und beim Halbmond den Vergleich öffnen. Die ersten Worte des neu aufgeklappten Texts müssen ohne Wischen lesbar sein. Die Karte durch Tippen eines Zeichens in der Suche ausblenden, das Zeichen löschen, denselben Abschnitt erneut öffnen und den Leseanfang sowie den Fokus prüfen.
+5. Auf dem Hausblatt nach dem direkten Start einer Kurzaufgabe **Zum Hausblatt** verwenden. Bei der Auswahl aus der Liste muss **Zur Themenliste** dorthin zurückführen. In der Bruchwerkstatt nach dem Wechsel zur neuen Aufgabe die leere Eingabe ohne vorheriges Wischen antippen. Beim Schreiben mit dem Stift jedes bestätigte Zeichen mit der Vorschau vergleichen.
+
+### Fehler der beiden älteren iPad-Läufe
+
+Der [Auftrag für f2d4718](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100/job/161451752520) endete an der Zeitgrenze von 305 Minuten. Die [einzelnen Meldungen](ipad-durchlauf-f2d4718.json) zeigen 46 erfolgreiche native Methoden sowie 34 bestandene, sieben fehlgeschlagene und eine unterbrochene Bedienprobe. Beim Speichern, Öffnen und Löschen eines Hausblatts fehlt die Abschlussmeldung. Die letzte Beobachtung des Statusfelds allein reicht für kein Urteil.
+
+In elf Fällen begannen beide älteren Läufe dieselbe Bedienprobe. Drei davon scheiterten in beiden Läufen. Sie betreffen den Bildhinweis, den Halbmond und die Rückkehr zur Hausaufgabe. Die vier weiteren Fehler des zweiten Laufs betreffen die Arbeit mit Brüchen. Die [Zuordnung zu den zehn heutigen Gruppen](ipad-rueckwege-7ed5c46.json) nennt die betroffenen Testkennungen. Nur die neue Ausführung kann zeigen, ob die Korrekturen auf dem iPad greifen.

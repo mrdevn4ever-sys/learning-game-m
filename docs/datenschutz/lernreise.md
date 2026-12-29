@@ -205,3 +205,7 @@ Die [Ansicht](../../produkt/App/Chnobel/Views/LernmaterialView.swift) liest für
 ## Heftnummer in Fragehilfe und Hausaufgaben · 7b64f24
 
 Die [Zuordnung](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) enthält nur feste Katalogtexte und Nummern. Ein Suchtreffer aus einem Hausblatt übernimmt die Katalogfrage. Er wird auf die ursprüngliche Klasse und den Kanton beschränkt. Ein eigener Entwurf, eine Zeichnung oder eine nicht erkannte Eingabe wird dabei nicht zum Titel. Für das Speichern des Hausblatts gelten weiterhin dessen bestehende Regeln. Die neue Heftsuche legt keinen Suchverlauf an. [Prüffälle](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) vergleichen beide Eingabewege und die Sperre bei persönlichen Angaben oder Hilferufen.
+
+## Nummerntasten im Fragenheft · 7ed5c46
+
+Die [Fach- und Nummernauswahl](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) verarbeitet im geöffneten Heft höchstens zwei Ziffern. Beim Wechsel des Fachs, beim Schliessen der Nummernwahl und beim Verlassen der Ansicht bleibt kein neuer Eintrag im Lernjournal. Die Auswahl enthält keine Benotung. Die Vorlesetaste nutzt eine auf dem Gerät vorhandene Stimme. Wer die gewählte Übung öffnet und seine Arbeit darin speichert, verwendet die bestehenden Speicherwege der Übung. Die [Prüfungen](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) decken die Trennung von Wahl und Übung ab. Die Prüfung am Gerät steht aus.
