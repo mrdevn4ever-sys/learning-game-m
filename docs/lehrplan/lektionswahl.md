@@ -1,0 +1,33 @@
+# Welche Idee passt?
+
+Jedes Fragenheft enthält einen Weg zu allen Fächern der Klasse. Wähle eine Frage und überlege, welche Antwort du erklären kannst. Öffne bei Bedarf erst den Tipp, dann die Begründung. Bei «Jetzt du» löst du eine neue Aufgabe. Vergleiche deine Idee erst danach mit dem Beispiel.
+
+| Fragenheft | Zwei Ideen | Stimmt das? | Übungen |
+|---|---:|---:|---:|
+| [1. Klasse](fragen-klasse-1.md) | 46 | 9 | **55** |
+| [2. Klasse](fragen-klasse-2.md) | 48 | 8 | **56** |
+| [3. Klasse](fragen-klasse-3.md) | 60 | 8 | **68** |
+| [4. Klasse](fragen-klasse-4.md) | 59 | 8 | **67** |
+| [5. Klasse](fragen-klasse-5.md) | 64 | 8 | **72** |
+| [6. Klasse](fragen-klasse-6.md) | 63 | 9 | **72** |
+| **Alle Klassen** | **340** | **50** | **390** |
+
+Die Hefte enthalten die Themen beider Kantone. In der dritten und vierten Klasse gehört Englisch zum Profil Luzern und Französisch zum deutschsprachigen Berner Profil. In der fünften und sechsten Klasse sind beide Sprachen in beiden Profilen verfügbar.
+
+## In der App
+
+Öffne **Lernen mit Beispielen**, wähle die Klasse und ein Fach und klappe **Eine Frage ausprobieren** auf. Wähle eine der Fragen. Über **Zur ganzen Lernseite mit Erklärung** gelangst du zum Lernstoff. Wenn du schon in der Lektion bist, findest du die gleiche Aufgabe unter **Mitmachen**.
+
+Bei der Frage zu 28 roten und 7 blauen Steinen kannst du 35 oder 37 wählen. Wenn du 37 wählst, erscheint ein Tipp. Überlege, wie viele der 7 Steine du schon für die 30 gebraucht hast. Du kannst dich neu entscheiden oder die Erklärung ohne zweiten Versuch öffnen. Danach probierst du es mit 46 Bändern und 8 weiteren.
+
+Im Heft bleiben die Antworten A und B an ihrem Platz. In der App kann sich die Reihenfolge der beiden Ideen beim Öffnen ändern. Bei der neuen Frage kannst du erklären, schreiben oder zeichnen. Auch ein anderer Weg kann passen. Chnobel beurteilt bei dieser Übung nur die Auswahl. Eigener Text und Zeichnung gehen beim Schliessen der Übung oder beim Verlassen der aktiven App verloren.
+
+## Hinweise für Erwachsene
+
+Der [Stand 62e75d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/62e75d660da1d1d6638456ccf4618b0e1e9e79c8) verbindet die [340 Fragen mit zweitem Versuch](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) und die [50 bestehenden Aussageproben](lektionschecks.md). Die Hefte enthalten die zugehörigen 390 Fragen mit je einem Tipp, einer Begründung und einer Folgeaufgabe mit Beispiel. Weitergehende Vergleiche der Aussageproben bleiben in der App. Die Kennung unter der Aufgabe führt zum jeweiligen Eintrag im Quelltext.
+
+- In jedem Kanton stehen 329 neue Fragen und 49 Aussageproben zur Verfügung. Die 378 Einträge je Kanton überschneiden sich weitgehend. Über beide Profile sind es 390 verschiedene Lektionen.
+- Bei der eigenen Angabe «Ich brauche noch einen Schritt» oder «Ich bin unsicher» beginnt die neue Übung in der passenden Lektion und im aktiven Profil mit einem Tipp. Die erste Wahl bleibt bis zum Auflösen unterscheidbar. Das Öffnen der Begründung ohne zweite Abgabe erzeugt keine zweite Antwort.
+- Beim Wechsel zu einem anderen Abschnitt derselben Lektion bleibt der Entwurf für die Folgefrage im Speicher. Die zusätzliche Wahl, der Vergleich und der Entwurf werden weder in die Lektionsangabe noch in den Bericht übernommen. Die getrennte Angabe zur Hauptaufgabe beeinflusst weiterhin die [Wiederholung](lektionschecks.md).
+- Die [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52480786188/job/162354539408) kontrollieren beide Antwortpositionen, den zweiten Versuch, alle 680 neuen Fragetexte, die getrennte Beispielanzeige, den Sprachwechsel und die Zuordnung zu beiden Profilen. In der [Rechenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52481497463/job/162356922053) wurden 48 Aufgaben kontrolliert und 144 absichtliche Abweichungen erkannt.
+- Offen sind die [Prüfung am Gerät](geraetecheck.md), die fachliche und sprachliche Beurteilung und der vollständige Abgleich mit den Unterrichtszielen beider Kantone. Eine zusätzliche Entscheidungsfrage belegt keine Beherrschung des Themas.

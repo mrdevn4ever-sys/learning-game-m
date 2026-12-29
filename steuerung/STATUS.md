@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Zusatzfragen in allen 390 aktiven Lektionen am 29. Dezember 2026
+
+[Produkt 62e75d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/62e75d660da1d1d6638456ccf4618b0e1e9e79c8) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-62e75d6.md)
+
+- [Sechs Fragenhefte](../docs/lehrplan/lektionswahl.md) mit 340 neuen Fragen, 50 Aussageproben und je einer Folgeaufgabe. Bei abweichender Wahl gibt es einen Tipp und die Möglichkeit zu einem zweiten Versuch. Die Übungen sind über das Fach und über die Lektion erreichbar.
+- [1’849 Paketprüfungen in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52480786188/job/162354539408), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. Die [Rechenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52481497463/job/162356922053) bestätigte 48 Aufgaben und wies 144 veränderte Varianten zurück.
+- Die [nächste Prüfung](../docs/lehrplan/geraetecheck.md) betrifft unter anderem die beiden erweiterten Gerätewege. Die [Abnahme](../docs/lehrplan/abnahme.md) verlangt weiterhin die unabhängige Zuordnung von den Kompetenzen zu konkreten selbstständigen Anwendungen.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Zugänglichkeit und Quellenprüfung am 29. Dezember 2026
 
 [Produkt abc89d4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/abc89d41d746df349c1bdea489f63b9cb3f4c2c4) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-abc89d4.md)

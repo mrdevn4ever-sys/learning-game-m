@@ -313,3 +313,7 @@ Die [108 neuen Rückfragen und 21 Präzisierungen](lehrplan/forscherheft.md) und
 ## Ideenvergleich nach der Jahresbilanz · 153100b
 
 Die [64 Aufgaben mit je zwei Ideen, Hilfen und einer weiteren Frage](lehrplan/jahresideen.md) wurden eigens für Chnobel mit KI-Unterstützung verfasst. Die fremdsprachigen Dialoge sind erfunden. Es gibt keine fremden Tonaufnahmen. Die Prüfung von Sprache, Rechten und Darstellung am ausgelieferten Stand bleibt offen.
+
+## Fragenhefte für die Klassen 1 bis 6 · 62e75d6
+
+Die [sechs Fragenhefte](lehrplan/lektionswahl.md) nutzen die bisherigen 50 Aussageproben und 340 neu verfasste Aufgabenpaare mit eigenen Situationen, Antworten, Tipps und Begründungen. Die Texte wurden mit KI-Unterstützung für Chnobel erstellt. Die Hefte verwenden die Aufgabentexte des Paketstands. Sie enthalten keine eingesandten Schülerarbeiten und keine externen Aufnahmen. Eine unabhängige Prüfung von Rechten, Aussagen und Eignung der Texte ist offen.

@@ -902,3 +902,12 @@ Die [neue Bedienprüfung](../../produkt/App/ChnobelUITests/LernmaterialUITests.s
 | Bei mindestens sieben offenen Aufgaben erst den jüngsten Titel, dann ein fehlendes Wort suchen und «Alle zeigen» wählen | Die Navigation erreicht alle gefilterten Treffer unter dem Feld. Der jüngste Treffer erscheint einmal. Ohne Treffer ist eine Meldung sichtbar. Nach dem Zurücksetzen steht die jüngste Aufgabe wieder oben. | Manuell |
 
 Bei der unabhängigen Prüfung für jede Zeile Gerät, Systemversion, Ausrichtung, tatsächliche Schriftgrösse, Profil und verwendetes Hilfsmittel festhalten. Die Prüfung auch ohne Ton, mit Hardwaretastatur und mit Schaltersteuerung wiederholen. Nur synthetische Eingaben verwenden.
+
+## Fragen zu den Lektionen · 62e75d6
+
+Im [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52481886580) sind zwei der bestehenden Bedienwege erweitert. Sie haben noch kein Ergebnis für diesen Produktstand.
+
+1. Deutsch 1, «Fisch». In der Lektion zu den Anlauten **Mitmachen** öffnen. Bei der Frage zu Fisch zuerst Tisch wählen. Vor dem Prüfen fehlt die Lösung. Der erste Versuch zeigt einen Tipp. Feder wählen, die geänderte Wahl bestätigen, die Begründung lesen und bei der neuen Frage Sand schreiben. Das Beispiel öffnen und wieder verdecken. Nach dem Wechsel über **Verstehen** zu **Mitmachen** muss der Entwurf wieder erreichbar sein. Anschliessend die bisherige Schreibprobe ausführen.
+2. Musik 1, «Summton». Die Fragenliste im Fach öffnen. Die Frage zum Ausklingen ohne die Wissensseite aufrufen. Einen Tipp holen, den lauter werdenden Ton wählen und nach der Rückmeldung ohne zweite Antwort auflösen. Das Ergebnis muss die zweite Antwort offenlassen. Über die ganze Lernseite und einen erneuten direkten Einstieg die bisherige Klangprüfung durchführen.
+
+Zusätzlich mit VoiceOver, grosser Schrift, Tastatur, Stift und ohne Ton prüfen. Beim Wechsel der Abschnitte müssen die Hauptaufgabe und die neue Frage getrennte Texte und Zeichnungen behalten. Nach dem Verlassen der aktiven App muss der Entwurf der Zusatzfrage verworfen sein. Die deutsche und die fremdsprachige Stimme an den markierten Zitaten prüfen. Nach der Übung müssen Ergebnis und Termin im Bericht unverändert sein.

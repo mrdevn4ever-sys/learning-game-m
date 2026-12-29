@@ -197,3 +197,7 @@ Die [Ansicht](../../produkt/App/Chnobel/Views/ForscherView.swift) prüft kurze E
 ## Übung nach dem Jahresauftrag · 153100b
 
 Der [Ideenvergleich](../lehrplan/jahresideen.md) liest den abgeschlossenen Versuch und stellt feste Texte zur Wahl. Der Einstieg nutzt die bereits vorhandene Kontrollwahl und die eigenen Angaben. Der Vergleich erzeugt keine Ereignisse im Reiseheft. Die neuen Wahlen und Hilfen gehen weder in die Jahresbilanz noch in den Export ein. Im [Prüfheft](../../produkt/App/Chnobel/Views/PruefheftView.swift) wird die Übung beim Rückweg oder Verlassen der aktiven Szene verworfen. Die Prüfung auf dem iPad steht aus.
+
+## Zusatzfrage einer Lektion · 62e75d6
+
+Die [Ansicht](../../produkt/App/Chnobel/Views/LernmaterialView.swift) liest für den anfänglichen Tipp nur eine eigene Angabe zur aktiven Lektion, Klasse und zum entsprechenden Kanton aus dem geöffneten, verfügbaren Heft. Wahl, zweite Wahl, Hinweis, Notiz und Zeichnung der Zusatzfrage verbleiben im Arbeitsspeicher. Der Entwurf übersteht einen Abschnittswechsel innerhalb der Lektion. Beim Schliessen der Übung oder beim Verlassen der aktiven Szene wird der Entwurf verworfen. Ein Wechsel der Sitzung entwertet alte Schreibzugriffe. Der [Übungsweg](../lehrplan/lektionswahl.md) erzeugt keinen Eintrag, keinen Export und keine Benotung. Die gesonderte Lektionsangabe zur Hauptaufgabe bleibt verfügbar. Die Bedienprüfung steht aus.

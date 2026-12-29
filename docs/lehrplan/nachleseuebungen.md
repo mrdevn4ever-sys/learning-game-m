@@ -1,6 +1,6 @@
 # Übungen zum Nachlesen nach Fach und Klasse
 
-[Alle elf Lernbereiche](fachuebersicht.md) · [Abnahmestand](abnahme.md) · [Quellstand abc89d4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/abc89d41d746df349c1bdea489f63b9cb3f4c2c4)
+[Alle elf Lernbereiche](fachuebersicht.md) · [Abnahmestand](abnahme.md) · [Quellstand 62e75d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/62e75d660da1d1d6638456ccf4618b0e1e9e79c8)
 
 «Mit Beispiel üben» führt von der [Fundstelle](fragehilfe.md) zum Auftrag und zur zweiten Anwendung. Die Spalten zeigen die in der App zugeordnete Klasse. Ein Beispiel ist MA.1.A.1.b. Zuerst zählt das Kind Enten. Anschliessend probiert es den Rechenweg mit Vögeln aus und kann die eigene Idee mit einer Darstellung an den Fingern vergleichen.
 
@@ -23,7 +23,7 @@
 
 Die acht gemeinsamen Fächer zählen in jeder Kantonszeile einmal. Pro Kanton kommen zwei passende Sprachfolgen hinzu. Über beide Profile sind es 1’405 verschiedene Stationen mit insgesamt 2’562 kantonalen Zuordnungen. Das elfte Lernangebot «Zusammenleben und Umwelt» nutzt gesonderte Entscheidungsgeschichten. Es ist in den Tabellen der Lernwege aufgeführt.
 
-Die [Prüfung der Fundstellen](../../produkt/Packages/Tests/TaskEngineTests/TextregisterTests.swift) vergleicht die Abschnitte mit den zugehörigen Stationen. Die [kantonalen Markierungen](marken-abc89d4.json) führen die Klassensummen getrennt auf. Die Anzahl beschreibt den Bestand. Sie beantwortet weder die Frage nach der notwendigen Übungsdauer noch nach der Beherrschung einer Kompetenz.
+Die [Prüfung der Fundstellen](../../produkt/Packages/Tests/TaskEngineTests/TextregisterTests.swift) vergleicht die Abschnitte mit den zugehörigen Stationen. Die [kantonalen Markierungen](marken-62e75d6.json) führen die Klassensummen getrennt auf. Die Anzahl beschreibt den Bestand. Sie beantwortet weder die Frage nach der notwendigen Übungsdauer noch nach der Beherrschung einer Kompetenz.
 
 ## Direkt zu einer Übung
 
