@@ -1,6 +1,6 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle 8851142](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8851142b53675afcfc433e07442c0ff13a3075ed) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’660 Paketfälle und 249 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 203 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle 00ff49d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/00ff49d798c1f87f774d6351470902e1851c891d) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’672 Paketfälle und 249 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 203 UI-Fälle. Die Paketprüfung bleibt separat.
 
 ## Warum neun Gruppen
 
@@ -30,7 +30,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" 8851142b53675afcfc433e07442c0ff13a3075ed
+git -C "$werkzeug" worktree add --detach "$ordner/app" 00ff49d798c1f87f774d6351470902e1851c891d
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
