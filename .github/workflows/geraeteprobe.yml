@@ -1,0 +1,66 @@
+name: Chnobel · Zahlenhefte und frühere Simulatorläufe · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/lernplan-zahlenhefte-161b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'fa48d03f3cae811a1a4ef2212f46d7e6ace0c669'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '87eb19221e6e1267a23c4bd5be1bea1d267a2b8a'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'fa48d03f3cae811a1a4ef2212f46d7e6ace0c669'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '87eb19221e6e1267a23c4bd5be1bea1d267a2b8a'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          echo 'df2f4ca0911dfd356ea35d86775636a4365f7a2f34fbe0414cf00037f518df1f  quelle/steuerung/werkzeuge/lernreise/sprachzeiten/Sprachzeiten.swift' | sha256sum -c -
+          echo '8318716e1128ff09be5ca1eb43050bb2e19cde69d92fcda7dcdb071e016a63b2  quelle/steuerung/werkzeuge/lernreise/uebungszeiten/Uebungszeiten.swift' | sha256sum -c -
+          echo '3d8c2156145c3f8865290123227b685c00d82b38e6b006ff6b232ef0f78981d8  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Jahreszeiten.swift' | sha256sum -c -
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/nachpruefen.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/einzelproben.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/unterbrueche.py
+          set -euo pipefail
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/gesamt416.py | tee "$RUNNER_TEMP/lang"
+          grep -Fx 'LANGPROBE-V1 79 56 45 3 44' "$RUNNER_TEMP/lang"
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Sechs Zahlenhefte und kantonale Quellen prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C quelle rev-parse HEAD:produkt)" = "$(git -C app rev-parse HEAD:produkt)"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/zahlenaufgaben.py quelle | tee "$RUNNER_TEMP/heft"
+          grep -Fx 'ZAHLENAUFGABEN-V1 181 362 180 13 181 2172' "$RUNNER_TEMP/heft"
+          test -z "$(git -C quelle status --porcelain)"
