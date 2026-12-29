@@ -44,6 +44,7 @@ _BEISPIELE = (
     ("BE", "D.6.A.1.f", "wort"),
     ("BE", "FS1F.5.E.1.b", "wort"),
     ("LU", "MA.3.A.1.f", "zahl"),
+    ("BE", "MA.1.B.2.f", "zahl"),
 )
 _SICHTBAR = "Die Antwortmöglichkeiten waren schon sichtbar."
 _EINGABE = "Eigene Eingabe nach geöffneter Auswahl."
@@ -184,6 +185,17 @@ class VergleichTest(unittest.TestCase):
         ):
             with self.subTest(fall=fall, feld=feld):
                 self._verwerfe(code, fall, feld, falsch)
+
+    def test_schmales_leerzeichen(self):
+        q, d = self.proben["MA.1.B.2.f"]
+        self.assertEqual(q["antworten"], ["2\u2009400", "24\u2009000"])
+        auswerten(q, d)
+        with self.assertRaises(ValueError):
+            auswerten(q, _probe(q, "wort"))
+        for unvollständig in ("2\u200940", "2\u2009\u2009400", "24\u2009"):
+            x = dict(q, antworten=[unvollständig, q["antworten"][1]])
+            with self.subTest(antwort=unvollständig), self.assertRaises(ValueError):
+                auswerten(x, _probe(x, "zahl"))
 
     def test_zahlen_brüche_und_zeichen(self):
         for code, fall, feld, fehler in (

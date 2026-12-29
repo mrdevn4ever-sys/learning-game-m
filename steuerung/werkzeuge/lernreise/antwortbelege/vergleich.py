@@ -73,8 +73,9 @@ def auswerten(q, d):
         gleich(d[k], wert, ort + " " + k)
     muss(type(d["spuren"]) is list and len(d["spuren"]) == 14, ort + " Anzahl")
     a, r = q["antworten"], q["richtig"]
-    # Alle reinen Zahlpaare dieses Heftstands sind vorzeichenlos, ohne Tausendertrenner.
-    frei = "zahl" if all(re.fullmatch(r"[0-9]+(?:[.,][0-9]+)?", x) for x in a) else "wort"
+    # Gedruckte Zahlen sind vorzeichenlos. U+2009 trennt vollständige Dreiergruppen.
+    zahl = r"(?:[0-9]+|[0-9]{1,3}(?:\u2009[0-9]{3})+)(?:[.,][0-9]+)?"
+    frei = "zahl" if all(re.fullmatch(zahl, x) for x in a) else "wort"
     varianten = set()
     for (fall, nr, i, wahl, gesehen), b in zip(folgen(), d["spuren"], strict=True):
         wo = f"{ort} {fall}"
