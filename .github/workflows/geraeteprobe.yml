@@ -1,0 +1,70 @@
+name: Chnobel · Rückmeldungen mit 60 Heften prüfen · ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-antwortbelege-173b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  PRODUKT: 'c9b592598ed822718c3f5cb14006d948d3906296'
+  WERKZEUGE: '8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c'
+  WERKZEUG: '8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c9b592598ed822718c3f5cb14006d948d3906296'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = 'c9b592598ed822718c3f5cb14006d948d3906296'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          python -m pip install -q -r app/produkt/werkzeuge/ci/requirements.txt
+          echo "q=$PWD/quelle/steuerung/werkzeuge/lernreise/antwortbelege" >> "$GITHUB_ENV"
+          echo "daten=$RUNNER_TEMP/daten" >> "$GITHUB_ENV"
+      - name: Erwartungswerte aus den Heften und Gegenproben
+        run: |
+          mkdir "$daten"
+          python -B -m unittest discover -s "$q" -p 'test_*.py' -v
+          python -B "$q/vergleich.py" vorbereiten quelle "$daten/anfrage"
+          test "$(wc -l < "$daten/anfrage")" -eq 2562
+      - name: Unverändertes Swift-Paket und öffentliche Schnittstellen
+        run: |
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/app/produkt/Packages:/code:ro" -v "$q:/probe:ro" -v "$daten:/daten" -w /code --network none "$bild" bash -euo pipefail -c '
+            swift --version | tee /daten/version
+            swift build --target TaskEngine --jobs 4 --scratch-path /tmp/pakete > /daten/bau.log || { tail -80 /daten/bau.log; exit 1; }
+            tail -2 /daten/bau.log
+            bin=$(swift build --show-bin-path --scratch-path /tmp/pakete)
+            swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path /tmp/clang -I "$bin/Modules" /probe/Antwortbelege.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o /daten/antwort
+            /daten/antwort </daten/anfrage >/daten/spuren
+            /daten/antwort </daten/anfrage >/daten/wiederholt
+            cmp /daten/spuren /daten/wiederholt
+          '
+          test "$(wc -l < "$daten/spuren")" -eq 2562
+      - name: Heftlösung, gestufte Hilfe und Berichte je Kanton und Code prüfen
+        run: |
+          python -B "$q/belege.py" quelle "$daten" "$PRODUKT" "$WERKZEUG" "$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          wc -l "$daten"/belege/*.jsonl
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
