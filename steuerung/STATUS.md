@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Zwei Hilfen je Stationsfrage · 29. Dezember 2026
+
+[Produkt c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) · [60 Hefte](../docs/lehrplan/fachfragen.md) · [Messwerte](../docs/lehrplan/fachvergleich-c9b5925.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-c9b5925.json) · [13 Kriterien](../docs/lehrplan/abnahme.md)
+
+Für die 828 verbleibenden Stationsfragen sind jetzt eigene Denkfragen und zweite Wege hinterlegt. Das betrifft Natur, Mensch, Gesellschaft, Medien und Informatik, Musik, Bewegung und Sport sowie beide Gestaltungsfächer. Insgesamt haben 1’405 verschiedene Stationsfragen 2’810 unterschiedliche Hinweise. Je Kanton stehen 1’281 Fragen zur Verfügung. Beim zweiten Fehlversuch wechselt die Empfehlung zum nächsten Schritt, beim dritten zum Vergleich. Die Hilfen bleiben getrennt vom vorherigen Auftrag.
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52600751121/job/162765705175) bestand mit 2’054 Swift-Tests in 195 Gruppen. Beide Antwortreihenfolgen mit jeweils beiden Wahlmöglichkeiten ergeben für 2’562 kantonale Einträge 10’248 geprüfte Ausgänge. Für die sechs Fachgruppen wurden ausserdem 72 Folgen aus eigener Eingabe, erneutem Versuch mit Wahl, Platztausch und anschliessender richtiger Eingabe ausgeführt. Bei 4’140 gezielten Änderungen an den Zuordnungen wurde die unpassende Hilfe jeweils abgewiesen.
+
+Der [Heftabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601346824/job/162767762416) prüfte 60 Hefte mit 2’562 Lehrplanverweisen. Er erkannte unabhängig vom Zuordnungstest in Swift 7’025 Änderungen in Testkopien der Hefte, darunter 4’140 bei den 36 neuen Heften. Der [Dateivergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601346824/job/162767761604) umfasste 2’249 betroffene Pfade einschliesslich 721 im Produkt. Alle 63 gezielt veränderten Nachweise wurden abgewiesen.
+
+Die elf Gruppen des Apple-Prüfplans haben dieselben Einzelinventare wie bei [f27d4c6](../docs/lehrplan/ipadfolgen-f27d4c6.json). Die Auswertung wurde unter anderem mit nachgebildeten Xcode-Ergebnissen geprüft. Für den gemeinsamen Stand der Sprach- und Fachhilfen sind der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825) bei GitHub eingereiht. Die zugehörigen Ergebnisse stehen aus. Zu prüfen sind 244 Bedienungsfälle, 44 Speichertests und zehn Tonprüfungen. Die [sechs fehlgeschlagenen Bedienungstests](../docs/lehrplan/geraetecheck.md) im älteren [Lauf 98](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162) wurden ihren heutigen Stellen zugeordnet. Dieser Lauf gehört zu 8fd9d2b.
+
+Die [Pflichtprüfung mit historischen Abweichungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417), die unabhängige Revisionsbindung, die verdeckten Prüfungen, die Bedienbarkeit am Gerät sowie die unabhängige Prüfung von Rechten, Kinderschutz und Datenschutz bleiben offen. Weder die Zuordnung zur Lehrplanseite noch der Vergleich mit den Antwortschlüsseln belegt die Lernwirkung. Für Kriterium 12 weist die [Textauswertung](../docs/lehrplan/fachvergleich-c9b5925.json) 27'602 offene Swift-Textstellen und separat 65'224 offene Katalogeinträge aus. Die beiden Bestände werden nicht addiert. Kein verarbeiteter interner TestFlight-Build. Keine Freigabe.
+
+[Offene Nachweise](BLOCKER.md) · Die folgenden Einträge dokumentieren frühere Stände.
+
 ## Englisch und Französisch · 29. Dezember 2026
 
 [Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) · [Zwölf Hefte](../docs/lehrplan/sprachfragen.md) · [Messwerte](../docs/lehrplan/sprachvergleich-f27d4c6.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-f27d4c6.json) · [13 Kriterien](../docs/lehrplan/abnahme.md)

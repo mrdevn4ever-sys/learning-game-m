@@ -319,3 +319,7 @@ Die [gesprochenen Ergänzungen](https://github.com/mrdevn4ever-sys/learning-game
 ## Vorlesehilfen auf Englisch und Französisch · f27d4c6
 
 Die Zusätze für Buchstaben und Satzzeichen kommen aus einer festen Liste. Eine Antwort wird erst als Hörziel freigegeben, wenn die Auswahl sichtbar ist. Beim Wechsel zur eigenen Eingabe wird sie gesperrt. Zur Auflösung verwendet die App hinterlegte Antworten, nie den vom Kind eingetippten Wortlaut. Die Auswahl im Bericht enthält nur den ursprünglichen Wortlaut. Für die Sprachhilfen kommt kein neues Speicherfeld und keine Verbindung zu einem externen Dienst hinzu. Die Hefte verlinken kantonale PDF-Seiten ausserhalb der App.
+
+## Zwei Hinweise je Stationsfrage · c9b5925
+
+Die sechs weiteren Sammlungen werden aus dem App-Paket je Fach bei Bedarf eingelesen. Zur Zuordnung genügen Code, Frage, hinterlegte Antworttexte und Lösungsschlüssel. Die App schreibt dafür weder neue Eingaben noch Begründungen oder Nutzungsprofile in das Journal. Die [Hefte](../lehrplan/fachfragen.md) verlangen bei privaten Themen keine eigenen Angaben. Die Lehrplanlinks im Erwachsenenteil der Hefte öffnen externe Druckansichten.

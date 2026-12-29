@@ -1,5 +1,41 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Zwei Hilfen je Stationsfrage · 29. Dezember 2026
+
+[Produkt c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) · [60 Hefte](fachfragen.md) · [Messwerte](fachvergleich-c9b5925.json) · [Prüfplan](ipadfolgen-c9b5925.json)
+
+Für die 828 verbleibenden Stationsfragen sind jetzt eigene Denkfragen und zweite Wege hinterlegt. Das betrifft Natur, Mensch, Gesellschaft, Medien und Informatik, Musik, Bewegung und Sport sowie beide Gestaltungsfächer. Insgesamt haben 1’405 verschiedene Stationsfragen 2’810 unterschiedliche Hinweise. Je Kanton stehen 1’281 Fragen zur Verfügung. Beim zweiten Fehlversuch wechselt die Empfehlung zum nächsten Schritt, beim dritten zum Vergleich. Die Hilfen bleiben getrennt vom vorherigen Auftrag.
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52600751121/job/162765705175) bestand mit 2’054 Swift-Tests in 195 Gruppen. Beide Antwortreihenfolgen mit jeweils beiden Wahlmöglichkeiten ergeben für 2’562 kantonale Einträge 10’248 geprüfte Ausgänge. Für die sechs Fachgruppen wurden ausserdem 72 Folgen aus eigener Eingabe, erneutem Versuch mit Wahl, Platztausch und anschliessender richtiger Eingabe ausgeführt. Bei 4’140 gezielten Änderungen an den Zuordnungen wurde die unpassende Hilfe jeweils abgewiesen.
+
+Der [Heftabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601346824/job/162767762416) prüfte 60 Hefte mit 2’562 Lehrplanverweisen. Er erkannte unabhängig vom Zuordnungstest in Swift 7’025 Änderungen in Testkopien der Hefte, darunter 4’140 bei den 36 neuen Heften. Der [Dateivergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601346824/job/162767761604) umfasste 2’249 betroffene Pfade einschliesslich 721 im Produkt. Alle 63 gezielt veränderten Nachweise wurden abgewiesen.
+
+Die elf Gruppen des Apple-Prüfplans haben dieselben Einzelinventare wie bei [f27d4c6](ipadfolgen-f27d4c6.json). Die Auswertung wurde unter anderem mit nachgebildeten Xcode-Ergebnissen geprüft. Für den gemeinsamen Stand der Sprach- und Fachhilfen sind der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825) bei GitHub eingereiht. Die zugehörigen Ergebnisse stehen aus. Zu prüfen sind 244 Bedienungsfälle, 44 Speichertests und zehn Tonprüfungen. Die [sechs fehlgeschlagenen Bedienungstests](geraetecheck.md) im älteren [Lauf 98](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162) wurden ihren heutigen Stellen zugeordnet. Dieser Lauf gehört zu 8fd9d2b.
+
+Die [Pflichtprüfung mit historischen Abweichungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417), die unabhängige Revisionsbindung, die verdeckten Prüfungen, die Bedienbarkeit am Gerät sowie die unabhängige Prüfung von Rechten, Kinderschutz und Datenschutz bleiben offen. Weder die Zuordnung zur Lehrplanseite noch der Vergleich mit den Antwortschlüsseln belegt die Lernwirkung. Für Kriterium 12 weist die [Textauswertung](fachvergleich-c9b5925.json) 27'602 offene Swift-Textstellen und separat 65'224 offene Katalogeinträge aus. Die beiden Bestände werden nicht addiert. Kein verarbeiteter interner TestFlight-Build. Keine Freigabe.
+
+## Stand der 13 Kriterien · c9b5925
+
+Die Spalte «Noch zu prüfen» bezieht sich ausschliesslich auf den oben verlinkten Produktstand. Frühere Läufe zählen nicht als bestandene Prüfungen dieses Stands.
+
+| Kriterium | Vorliegender Nachweis | Noch zu prüfen |
+|---|---|---|
+| 1 · Unterricht | [64 Fach- und Klassenfälle](fachuebersicht.md), [60 Hefte](fachfragen.md) mit 1’281 Stationsverweisen pro Kanton | Eignung und Tiefe je Kompetenz, Übungsvielfalt, selbstständige Anwendung und Wiederholung |
+| 2 · Rückmeldung | Beide Antwortreihenfolgen bei allen 1’405 Stationsfragen und zusätzliche Fehlerfolgen geprüft | Alle sichtbaren und gesprochenen Begründungen am Gerät sowie offene Arbeiten |
+| 3 · Unsicherheit | Bei veränderter Zuordnung wird der konkrete Hinweis gesperrt. 4’140 Fälle in sechs Fachgruppen wurden geprüft. | Unabhängige Gegenproben für unklare, widersprüchliche und unterbrochene Eingaben |
+| 4 · Pflichtläufe | [Inventar und Herkunft](erhaltung-c9b5925.json) sowie [Dateiabgleich](spannen-c9b5925.json) | Extern bereitgestellte Revisionsbindung, alle geschützten Prüfungen und Freigabe |
+| 5 · Gegenproben | [Prüfprogramm](../../steuerung/werkzeuge/lernreise/fachhilfen.py) für Aufgaben, beide Hinweise, Vergleich und Quellen | Positive, negative und unentscheidbare Beispiele je Kernaussage sowie beide Fehlerquoten |
+| 6 · Bildschirme | [Elf Gruppen](ipadfolgen-c9b5925.json) und nachgebildete Laufprotokolle geprüft | Sichtprüfung, reale Interaktionen, unabhängiger Abgleich und manipulierte Kandidaten |
+| 7 · Handschrift | Öffentliche Prüfungen mit künstlichen Strichen im Paketlauf | Verdeckte Gruppen, native Messung, statistische Obergrenzen je Gruppe |
+| 8 · Zugang | 26 gesprochene Antwortfassungen und alle Hinweise auf Textebene geprüft | [VoiceOver, grosse Schrift, Fokus, Sprachwechsel und Unterbrechungen](geraetecheck.md) an sämtlichen Lernwegen |
+| 9 · Daten | Sprachhinweise und gesprochene Zusätze erfordern keine neuen Journalfelder | Offline-Start, Migration, Schlüsselbund, Wiederherstellung und Löschen je Profil |
+| 10 · Kinderbereich | [Ergänzung zum Datenschutz](../datenschutz/lernreise.md) und [Herkunft der Hefttexte](../rechteverzeichnis.md) | Unabhängige Prüfung von Kinderbereich, Elternzugang, Datenschutz und Rechten |
+| 11 · Unabhängige Prüfung | [Register der bisherigen Prüfbefunde](../red-team-register.md) | Bestätigung, dass für diesen Kandidaten keine hohen oder kritischen Befunde offen sind |
+| 12 · Belegstatus | [Textauszüge mit Prüfsumme](fachvergleich-c9b5925.json) | Jede sichtbare, gesprochene und ausgegebene Aussage auf ihren Beleg prüfen |
+| 13 · TestFlight | Öffentliche Werkzeugtests mit künstlichen Daten | Signierung, Export, Zuordnung des Builds und Verarbeitung durch Apple für interne Tests |
+
+Die nachfolgenden Berichte betreffen ältere Stände.
+
 ## Englisch und Französisch · 29. Dezember 2026
 
 [Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) · [Zwölf Hefte](sprachfragen.md) · [Messwerte](sprachvergleich-f27d4c6.json) · [Prüfplan](ipadfolgen-f27d4c6.json)

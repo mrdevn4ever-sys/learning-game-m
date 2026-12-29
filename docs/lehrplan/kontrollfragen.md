@@ -1,5 +1,15 @@
 # Kontrollfragen ohne den vorherigen Auftrag
 
+## Alle 1’405 Stationsfragen · c9b5925
+
+[Hefte nach Klasse und Fach](fachfragen.md) · [Ergebnisse](fachvergleich-c9b5925.json) · [Beobachtungen auf dem Gerät](geraetecheck.md)
+
+Bei der Frage nach dem Startsignal für Ivo erklingt eine Glocke, obwohl nur der Gong zählt. Nach einer falschen Antwort lenkt die erste Hilfe die Aufmerksamkeit auf den gefragten Klang. Die zweite Hilfe lässt Glocke und Gong zeichnen und das Startzeichen einkreisen. Beim erneuten Fehler wird diese zweite Hilfe direkt gezeigt. Nach einem weiteren Fehlversuch folgt der Antwortgrund. Wer die andere Antwort selbst eingegeben hat, sieht den Vergleich ohne Behauptung über eine bewusst getroffene Wahl.
+
+Alle neun Sammlungen werden mit beiden kantonalen Profilen geprüft. Bei den sechs hinzugekommenen Sammlungen werden zusätzlich je fünf Änderungen an der Bindung nachgebildet. Die Anzeige darf A und B tauschen. Bei einer geänderten Quelle gilt der konkrete Hinweis nur, wenn Code, Frage, beide Antworttexte und Lösung übereinstimmen. Andernfalls steht der allgemeine Fachhinweis bereit.
+
+Die zwei Hinweise gelten für die Kontrollfrage. Sie ergänzen die eigenen Hilfen des vorangehenden Auftrags. Ein richtiges Ergebnis genügt insbesondere bei Musik, Bewegung und Gestaltung nicht als Beleg für die praktische Ausführung.
+
 ## Englisch und Französisch · f27d4c6
 
 Bei «Départ au village, arrivée au lac» fragt Chnobel nach dem Ziel. Wer den Startort wählt, bekommt zuerst die Frage «Wo stehen die Wandernden bei der ‹arrivée›?» und kann einen zweiten Hinweis öffnen. Der führt durch eine Skizze mit Start und Ziel. Beim erneuten Fehler steht die Skizze an erster Stelle. Beim dritten Fehlversuch folgt der Vergleich mit dem Antwortgrund. Der Verlauf zeigt, was gewählt wurde. Er beweist keine bestimmte Fehlvorstellung.

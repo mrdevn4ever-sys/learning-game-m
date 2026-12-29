@@ -381,3 +381,7 @@ Die 296 Hilfetexte und acht Beschreibungen der Schreibweise in [Stand 89340b5](h
 ## Englisch und Französisch · 29. Dezember 2026
 
 [Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) verwendet 496 mit KI verfasste Hinweise, zwei präzisierte Erklärungen und 26 eigene Vorlesezusätze zu bereits enthaltenen Fragen. Die [zwölf Hefte](lehrplan/sprachfragen.md) übernehmen Fragen, Antworten und Stationsnamen aus Chnobel. Die Verweise auf kantonale Lehrplanseiten stammen aus den bestehenden Registern. Es wurden keine Aufnahmen, Lehrbuchseiten oder neuen Sprachmodelle eingebunden. Die unabhängige fachliche und rechtliche Prüfung ist offen.
+
+## Sechs weitere Fachgruppen · 29. Dezember 2026
+
+Für [Produkt c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296) wurden zu 828 bestehenden Kontrollfragen je eine Denkfrage und ein zweiter Lösungsweg mit KI erarbeitet und redaktionell gegengelesen. Die [36 Fachhefte](lehrplan/fachfragen.md) verwenden die vorhandenen Fragen, Vorschläge, Erklärungen und Titel. Die Lehrplanverweise kommen aus den beiden kantonalen Registern. Es wurden keine neuen Lehrbuchtexte, Abbildungen oder Aufnahmen übernommen. Fachliche Abnahme und Rechteprüfung bleiben offen.

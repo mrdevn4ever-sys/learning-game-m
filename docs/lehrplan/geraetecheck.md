@@ -2,6 +2,34 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Fachhilfen von der ersten bis zur sechsten Klasse · c9b5925
+
+[Gesamtübersicht](fachfragen.md) · [Elf Gruppen](ipadfolgen-c9b5925.json) · [Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c9b592598ed822718c3f5cb14006d948d3906296)
+
+Zum Einstieg die erste Klasse in beiden Kantonen wählen. Die freie Antwort und die vertauschte Anzeige getrennt prüfen. Nach dem falschen Vorschlag zuerst die Denkfrage lesen, dann «Noch eine Hilfe zur Frage» öffnen. Bei erneutem Fehler soll der zweite Schritt direkt sichtbar sein. Den Text mit grosser Schrift, VoiceOver und der Vorlesefunktion vergleichen. Nach dem Schliessen darf die zugeklappte Hilfe nicht mehr mitgelesen werden.
+
+| Station | Testeingabe oder Wahl | Worauf beim Öffnen der zweiten Hilfe achten |
+|---|---|---|
+| BG.1.A.1.a | Am See schwimmt ein Boot. | Beim Zeichnen Erlebnis und Wunsch unterscheiden. |
+| TTG.1.A.1.a | Am gemalten Punkt. | Die seitliche Öffnung der Tasse in Gedanken suchen. |
+| BS.1.A.1.1a | Er rennt beim Klingeln los. | Beide Signale auf Papier vergleichen. Keine körperliche Ausführung. |
+| NMG.1.1.a | Das Malen unterscheidet sie. | Ada und Eli anhand ihrer Köpfe vergleichen. |
+| MI.1.1.a | Am Seeufer ohne Buch. | Das Umblättern einer Seite vorstellen. |
+| MU.1.A.1.a | Ich singe erst tief und dann hoch. | Den Verlauf des Echos anhand zweier Punkte wiederholen. |
+
+## Rückblick auf die am 29. Dezember beendete Diagnose 98
+
+Der [alte Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162) betraf 8fd9d2b und endete um 20.52 Uhr Schweizer Zeit. Die [Einzelproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162/job/161537024865) und [Lernproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162/job/161537024866) enthalten zusammen 68 abgeschlossene Testausführungen mit sechs gemeldeten Fehlschlägen. Dazu kam eine gescheiterte Betriebsauswertung. Das Maximum unter fünf Startwerten lag bei 16,35 Sekunden im Simulator. Der Arbeitsspeicher war nicht auswertbar. Zwei Jobs wurden vor dem ersten Schritt abgebrochen. [Maschinenlesbarer Ausschnitt](ipad-98-8fd9d2b.json). Die folgenden Stellen sind nachzuprüfen.
+
+| Heutige Prüffunktion | Damalige Stelle | Erneut am Gerät prüfen |
+|---|---|---|
+| [Tagesziel](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3803) | [Fehler in Zeile 1681](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1681) | Vor dem Leerhinweis Auswahlzustand und Wechsel zum Filter für Wiederholungen prüfen. |
+| [Kurze Hausaufgabe](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3754) | [Fehler in Zeile 1648](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1648) | Über «Zur Themenliste» die Aufgabe verlassen und nach dem Verschwinden des alten Ergebnisses neu öffnen. |
+| [Mondbeispiel](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1657) | [Fehler in Zeile 610](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L610) | Vor der Mondsichel muss die Karte erscheinen. Die zusätzliche Quellenprüfung danach belegt noch keinen zuverlässigen Aufbau der Karte. |
+| [Kontrast](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2282) | [Fehler in Zeile 937](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L937) | Die Auswahl von Dunkelblau muss auch im Text erkennbar sein. Die Prüfung des Auswahlzustands bleibt bestehen. |
+| [Bild nach Neustart](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L891) | [Fehler in Zeile 162](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L162) | Auf das Verschwinden der Hilfetaste und den neuen Hinweis warten. Nach Neustart den Kanton prüfen. |
+| [Bild und Kanton](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c9b592598ed822718c3f5cb14006d948d3906296/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L829) | [Fehler in Zeile 111](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8fd9d2bb99f9fda0b5d5eb1dbe9c25e2784b0027/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L111) | Den Sprachwechsel, den neuen Hinweis und das Schliessen des Bildwegs getrennt kontrollieren. |
+
 ## Sprachhilfen und Aussprache · f27d4c6
 
 [Prüfplan](ipadfolgen-f27d4c6.json) · [Zwölf Hefte](sprachfragen.md) · [Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075)
