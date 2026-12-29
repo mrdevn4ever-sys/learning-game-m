@@ -240,6 +240,12 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         else { return ([], []) }
         let teile = kern(text)
         let satz = teile.joined(separator: " ")
+        if ["warum", "wieso", "weshalb"].contains(teile.first ?? ""),
+           ["ist 1 keine primzahl", "ist die 1 keine primzahl"].contains(teile.dropFirst().joined(separator: " ")),
+           !text.contains("-"), !text.contains("/"), !text.contains(where: { $0 == "," || $0 == "." }),
+           let k = Wissensbibliothek.nachID["zahlreihe-primzahl"] {
+            return ([Fragefaden(k, sicht: .warum)], [])
+        }
         if let wert = fragen[satz] {
             // Die Wortfolge allein würde einen anderen Beispielsatz oder
             // eine Zahl mit anderem Vorzeichen als dieselbe Frage lesen.
@@ -297,7 +303,21 @@ public struct Fragefaden: Sendable, Equatable {
     // Nur die direkte Suche oder eine Heftnummer führt zur Wahlfrage.
     // Eine freie Anschlussfrage «Stimmt das?» behält ihre bisherige Bedeutung.
     public private(set) var wahlfrage: Heftfrage?
-    public var überschrift: String { wahlfrage == nil ? sicht.titel : "Welche Idee passt?" }
+    public private(set) var nachfrage: Quellenweg.Nachfrage?
+    public var überschrift: String {
+        if nachfrage != nil && sicht == .irrtum { return "Was sagt der Text?" }
+        return wahlfrage == nil ? sicht.titel : "Welche Idee passt?"
+    }
+
+    // Nur Daten aus dem gebundenen Fragenbuch übernehmen. Eine andere
+    // Karte oder ein Blatt aus dem Unterricht erhält keine fremde Frage.
+    public func nachlesen(_ frage: Quellenweg.Nachfrage) -> Self? {
+        guard let karte, karte.id == frage.thema,
+              Quellenweg.nachfragen(karte).contains(frage) else { return nil }
+        var f = Self(karte, sicht: .irrtum)
+        f.nachfrage = frage
+        return f
+    }
     public var titel: String {
         if let wahlfrage { return "Ideen prüfen · " + wahlfrage.lektion.fach.titel }
         // Der Titel der Leseseite kann die Antwort schon nennen.
@@ -406,7 +426,11 @@ public struct Fragefaden: Sendable, Equatable {
 
     public func wechseln(_ sicht: Sicht) -> Self {
         if wahlfrage != nil { return self }
-        if let karte { return Self(karte, sicht: sicht) }
+        if let karte {
+            var f = Self(karte, sicht: sicht)
+            f.nachfrage = nachfrage
+            return f
+        }
         if let seite { return Self(seite, sicht: sicht) }
         return self
     }
@@ -433,12 +457,15 @@ public struct Fragefaden: Sendable, Equatable {
 
     public var text: String {
         if let k = karte {
+            if let nachfrage {
+                if sicht == .irrtum { return nachfrage.antwort }
+                if sicht == .warum { return nachfrage.begründung(k) }
+            }
             switch sicht {
             case .kurz: return k.kurz
             case .anders: return k.anders
             case .warum:
-                let kurz = Wissensbibliothek.register[k.id] == nil ? "" : k.kurz + "\n\n"
-                return k.frage + "\n\n" + kurz + k.warum
+                return k.frage + "\n\n" + k.kurz + "\n\n" + k.warum
             case .irrtum: return k.irrtum + "\n\n" + k.richtig
             case .zeigen: return k.probiere
             }
@@ -623,7 +650,7 @@ public extension Lernsuche {
     func auskunft(_ eingabe: String, nach vorher: Fragefaden? = nil) -> Auskunft {
         let text = Self.massstabsfrage(eingabe)
         let basis = grundauskunft(text, nach: vorher)
-        if Heftfrage.kennung(text) != nil { return basis }
+        if basis.faden?.nachfrage != nil || Heftfrage.kennung(text) != nil { return basis }
         // «Was bedeutet teilen?» liegt nur einen Buchstaben neben
         // «Was bedeutet Teiler?». Die drei ausdrücklichen Lesarten des
         // Verbs gehen einem Tippvorschlag und einem ähnlichen Bild vor.
@@ -678,6 +705,12 @@ public extension Lernsuche {
                   let f = Fragefaden.übung(t) else { return Auskunft(.unbekannt) }
             return Auskunft(fund.antwort, faden: f)
         }
+        // Hier sind Schutz, Tagesbezug und gültige Klasse bereits geprüft.
+        // Bei den Textfragen dürfen keine ähnlichen Antworten einspringen.
+        if let frage = Quellenweg.finden(text), let k = Wissensbibliothek.nachID[frage.thema],
+           let f = Fragefaden(k).nachlesen(frage) {
+            return Auskunft(.unbekannt, faden: f)
+        }
         // Der Brotvergleich hat beide Brüche bereits vollständig geprüft.
         // «Vergleiche» allein soll ihn nicht zur freien Kartenauswahl machen.
         if case .gefunden(let treffer) = fund.antwort, treffer.art == .bruchvergleich {
@@ -692,7 +725,10 @@ public extension Lernsuche {
            !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
             return Auskunft(.unbekannt, vergleich: vergleich)
         }
-        if let vorher, let sicht = Fragefaden.anschluss(text) {
+        // Ohne aktiven Faden bleibt «Ich verstehe nicht» im Wortschatz.
+        let anders = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let wiederholen = ["ich verstehe nicht", "ich verstehe nicht.", "ich verstehe nicht!"].contains(anders)
+        if let vorher, let sicht = wiederholen ? Fragefaden.Sicht.anders : Fragefaden.anschluss(text) {
             if let seite = vorher.seite,
                !kantonsseite(seite.lektion) { return Auskunft(.unbekannt) }
             if vorher.wahlfrage != nil { return Auskunft(.unbekannt) }

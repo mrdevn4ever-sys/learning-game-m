@@ -41,6 +41,104 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
     }
 
     private static let register = lesen(inhalt)
+
+    /// Eine vollständige Frage zu einem Satz des Lesetexts. Die Reihenfolge
+    /// im Quiz bleibt unabhängig. Kein Antwortverlauf und kein Suchtext.
+    public struct Nachfrage: Sendable, Equatable, Identifiable {
+        public let id, thema, frage: String
+        public let urteil: Urteil
+        let stelle, belegt, lücke, nachsehen: String
+
+        public var antwort: String {
+            let erklärung: String
+            switch urteil {
+            case .belegt:
+                erklärung = "Das passt zum Lesetext. " + belegt
+            case .widerspricht:
+                erklärung = "Der Lesetext sagt etwas anderes. " + belegt
+            case .offen:
+                erklärung = "Das lässt sich mit diesem Text nicht entscheiden. " + lücke + "\n\n" + nachsehen
+            }
+            return frage + "\n\n" + erklärung
+        }
+
+        func begründung(_ karte: Wissenskarte) -> String {
+            let spur = urteil == .offen
+                ? "Hier fehlt etwas. " + lücke
+                : "Achte auf diese Stelle. «" + stelle + "»"
+            return frage + "\n\n" + spur + "\n\n" + karte.beleg
+        }
+    }
+
+    private struct Fragenbuch: Sendable {
+        let themen: [String: [Nachfrage]]
+        let wortlaut: [String: Nachfrage]
+    }
+
+    // Bindestriche, Vorzeichen, Zahlen, Wortfolge und Akzente tragen
+    // Bedeutung. Ein unbekannter Zusatz darf keine Antwort auslösen.
+    private static func wortlaut(_ text: String) -> String {
+        var satz = text.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        if satz.hasSuffix("?") || satz.hasSuffix(".") {
+            satz.removeLast()
+            satz = satz.trimmingCharacters(in: .whitespaces)
+        }
+        return satz
+    }
+
+    private static func buch(_ text: String) -> Fragenbuch? {
+        guard let register else { return nil }
+        var themen = [String: [Nachfrage]](), index = [String: Nachfrage]()
+        for zeile in text.split(whereSeparator: \.isNewline) {
+            let f = zeile.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+            guard f.count == 5, let satz = register[f[0]], themen[f[0]] == nil,
+                  f[4].count >= 20, (f[4].hasSuffix(".") || f[4].hasSuffix("?")),
+                  f.dropFirst().allSatisfy({ $0 == $0.trimmingCharacters(in: .whitespaces)
+                      && $0.count <= 160 && !$0.contains("://") && !$0.contains("@") }) else { return nil }
+            let lücke: String
+            switch f[0] {
+            case "wetter-wind": lücke = "Für diesen Tag fehlt eine Windbeobachtung aus Luzern."
+            case "luzern-nadelwehr": lücke = "Die Zahl der Menschen am Wehr steht nicht im Lesetext."
+            case "seen-brienzersee": lücke = "Für die Farbe am Ufer fehlt eine Beobachtung zu diesem Zeitpunkt."
+            case "seen-genfersee": lücke = "Der Flusslauf verrät keine Wassertemperatur für den Vortag."
+            default: lücke = satz.lücke
+            }
+            for u in Urteil.allCases {
+                let frage = f[1 + u.rawValue]
+                guard frage.count >= 10, frage.last == "?", !frage.dropLast().contains("?") else { return nil }
+                let n = Nachfrage(id: f[0] + "-" + String(u.rawValue), thema: f[0], frage: frage,
+                                  urteil: u, stelle: satz.stelle, belegt: satz.aussagen[0],
+                                  lücke: lücke, nachsehen: f[4])
+                let aussage = wortlaut(satz.aussagen[u.rawValue])
+                for key in [wortlaut(frage), "stimmt das: " + aussage, "stimmt das? " + aussage,
+                            aussage + ". stimmt das"] {
+                    guard index.updateValue(n, forKey: key) == nil else { return nil }
+                }
+                themen[f[0], default: []].append(n)
+            }
+        }
+        guard themen.count == register.count, index.count == 12 * register.count else { return nil }
+        return Fragenbuch(themen: themen, wortlaut: index)
+    }
+
+    static func vollständigeFragen(_ text: String) -> Bool { buch(text) != nil }
+    private static let fragenbuch = buch(fragentext)
+
+    public static func nachfragen(_ karte: Wissenskarte) -> [Nachfrage] {
+        guard Wissensbibliothek.nachID[karte.id] == karte else { return [] }
+        return (fragenbuch?.themen[karte.id] ?? []).sorted { $0.frage < $1.frage }
+    }
+
+    static func finden(_ eingabe: String) -> Nachfrage? {
+        guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
+        let schlüssel = wortlaut(eingabe)
+        if let n = fragenbuch?.wortlaut[schlüssel] { return n }
+        if schlüssel.hasPrefix("bitte ") {
+            return fragenbuch?.wortlaut[String(schlüssel.dropFirst(6))]
+        }
+        return nil
+    }
+
     private static let folgen: [[Urteil]] = [
         [.belegt, .widerspricht, .offen], [.belegt, .offen, .widerspricht],
         [.widerspricht, .belegt, .offen], [.widerspricht, .offen, .belegt],

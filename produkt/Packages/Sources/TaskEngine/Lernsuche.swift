@@ -205,7 +205,7 @@ public struct Lernsuche: Sendable {
         if Self.hilfMir(roh) { return (.hilfe, [], [], []) }
         let e = frage(roh)
         // Im Heft führen wir direkt zur Aufgabe. Nebentreffer könnten die Lösung nennen.
-        if Heftfrage.kennung(roh) != nil { return (e, [], [], []) }
+        if Heftfrage.kennung(roh) != nil || Quellenweg.finden(roh) != nil { return (e, [], [], []) }
         // Ohne vorangehende Auswahl ist ein Anschluss kein neuer Suchbegriff.
         if e == .unbekannt, Fragefaden.anschluss(roh) != nil { return (e, [], [], []) }
         // Zu «Wie teile ich ein Foto?» sind Texte mit dem Nomen «Teile»
@@ -357,19 +357,25 @@ public struct Lernsuche: Sendable {
             return .gefunden(Treffer(lektion: eintrag.lektion, art: .thema))
         }
         if sprachvorsatz && ausdruckEnde != teile.count { return .unbekannt }
-        if ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
-            guard übersetzung, !alle.contains("deutsch"), alle.intersection(sprachen).count <= 1 else { return .unbekannt }
+        // Ohne Artikel kann «Morgen» die Tageszeit oder den nächsten Tag meinen.
+        // Nur das vollständige Wort in der ursprünglichen Schreibung zählt.
+        let morgenOffen = rest == "morgen" &&
+            text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).prefix(ausdruckEnde).last == "Morgen"
+        if morgenOffen || ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
+            guard übersetzung || morgenOffen, !alle.contains("deutsch"),
+                  alle.intersection(sprachen).count <= 1 else { return .unbekannt }
             let morgen = rest.hasSuffix("morgen")
             let basis = morgen ? "morgen" : "bitte"
-            var paare = (wörter[basis] ?? []).compactMap { fund -> Treffer? in
+            var paare = (wörter[basis] ?? []).flatMap { fund -> [Treffer] in
                 guard case .wort(let paar) = fund.art, paar.deutsch == basis,
-                      sprache == nil || sprache == fund.lektion.fach else { return nil }
+                      sprache == nil || sprache == fund.lektion.fach else { return [] }
                 let fremd = fund.lektion.fach == .englisch
                 let titel = morgen ? (fremd ? "morning — der Morgen" : "le matin — der Morgen") :
                     (fremd ? "a request — eine Bitte" : "une demande — eine Bitte")
                 let regel = morgen ? "Der Morgen ist die Tageszeit nach der Nacht. «Morgen» im Sinn von «am nächsten Tag» heisst dagegen «" + paar.original + "»." :
                     "Eine Bitte ist ein Wunsch, den du jemandem sagst. Das höfliche Wort «bitte» heisst dagegen «" + paar.original + "»."
-                return Treffer(lektion: fund.lektion, buchtitel: titel, erklärung: titel + ". " + regel)
+                let zusatz = Treffer(lektion: fund.lektion, buchtitel: titel, erklärung: titel + ". " + regel)
+                return morgenOffen ? [fund, zusatz] : [zusatz]
             }
             // Die zweite Fremdsprache beginnt im jeweiligen Kanton in
             // Klasse 5. Eine Seite aus Klasse 4 ist dort nicht im Index.
@@ -396,6 +402,16 @@ public struct Lernsuche: Sendable {
         // Nur der Index darf Akzente und Artikel verlieren. Vergleiche den
         // Ausdruck zwischen Frageanfang und Sprachangabe in seiner Schreibweise.
         let eingabe = Self.sprachform(text).prefix(ausdruckEnde).suffix(ausdruck.count)
+        // Diese englische Langform gehört nur zum verneinten Paar des aktiven Wortschatzes.
+        if sprache == nil, eingabe.elementsEqual(["i", "cannot"]),
+           text.range(of: #"(?i)\bi\h+cannot\b"#, options: .regularExpression) != nil {
+            let schlüssel = Self.teile("I can’t").joined(separator: " ")
+            return Self.antwort((wörter[schlüssel] ?? []).filter { fund in
+                guard fund.lektion.id == "englisch-4-can-zusatz", fund.lektion.fach == .englisch,
+                      case .wort(let paar) = fund.art else { return false }
+                return paar.original == "I can’t" && paar.deutsch == "ich kann nicht"
+            })
+        }
         let paare = kandidaten.filter { fund in
             guard case .wort(let paar) = fund.art else { return false }
             if let sprache, fund.lektion.fach != sprache { return false }
@@ -554,8 +570,15 @@ public struct Lernsuche: Sendable {
     }
 
     private func geradeZahl(_ text: String, teile: [String]) -> Ergebnis? {
-        guard teile.contains("gerade") || teile.contains("ungerade"),
-              text.allSatisfy({ $0.isLetter || $0.isNumber || $0.isWhitespace || $0 == "?" }) else { return nil }
+        guard teile.contains("gerade") || teile.contains("ungerade") else { return nil }
+        // Das Komma darf allein vor «oder nicht» stehen. Das vollständige
+        // Muster verlangt davor eine einzige ganze Zahl ohne Trennzeichen.
+        if text.contains(",") {
+            let muster = #"(?i)^ist\h+[0-9]+\h+(?:un)?gerade\h*,\h*oder\h+nicht\h*\??$"#
+            guard text.range(of: muster, options: .regularExpression) != nil else { return nil }
+        } else if !text.allSatisfy({ $0.isLetter || $0.isNumber || $0.isWhitespace || $0 == "?" }) {
+            return nil
+        }
         var frage = teile
         if let wort = frage.first, ["warum", "wieso", "weshalb", "was"].contains(wort) { frage.removeFirst() }
         if frage.first == "ist" || frage.first == "sind" { frage.removeFirst() }

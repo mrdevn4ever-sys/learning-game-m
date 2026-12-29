@@ -57,21 +57,66 @@ public struct Hausblatt: Codable, Sendable, Equatable {
     }
 
     public var hinweis: Hinweis? {
-        guard (1...6).contains(klasse), thema == nil || lektion != nil else { return .ungültig }
-        if let sachweg, !sachweg.gültig || sachweg.klasse != klasse { return .ungültig }
-        // Ein Hilferuf in einem kurzen Feld hat Vorrang, auch wenn im
-        // anderen Feld zu viel steht. Begrenze den Scan auch beim Einfügen.
+        // Auch auf alten Blättern mit zurückgezogener Lernseite hat ein
+        // Hilferuf Vorrang. Begrenze den Scan auch beim Einfügen.
         let felder = [Lernsuche.massstabsfrage(auftrag), weg, fassung]
         let schutz = Lernsuche.schreibschutz(felder.map {
             $0.utf8.count <= 2_400 ? $0 : String(decoding: $0.utf8.prefix(2_400), as: UTF8.self)
         }, feldgrenzen: true)
         if schutz == .hilfe { return .hilfe }
+        guard (1...6).contains(klasse), thema == nil || lektion != nil else { return .ungültig }
+        if let sachweg, !sachweg.gültig || sachweg.klasse != klasse { return .ungültig }
         guard auftrag.utf8.count <= 640, auftrag.count <= 160,
               weg.utf8.count <= 2_400, weg.count <= 600,
               fassung.utf8.count <= 2_400, fassung.count <= 600 else { return .zuLang }
         if leer { return .leer }
         if let skizze, !(1...1_048_576).contains(skizze.count) { return .zuGross }
         return schutz
+    }
+
+    /// Nur in der offenen Ansicht. Der Vorschlag ist kein Feld des
+    /// Hausblatts und enthält weder Skizze noch eigene Lösungsfassungen.
+    public struct Wegwahl: Sendable {
+        private struct Vorschlag: Sendable {
+            let profil: Bildprofil
+            let seite: UUID
+            let kanton: Reisekanton
+            let auftrag: String
+            let weg: Sachweg
+        }
+
+        private var vorschlag: Vorschlag?
+        public init() {}
+
+        public var vorgemerkt: Bool { vorschlag != nil }
+
+        public mutating func vorÄnderung(_ blatt: Hausblatt, profil: Bildprofil, seite: UUID) {
+            guard let weg = blatt.sachweg else { return }
+            verwerfen()
+            guard weg.eigene, weg.beginn != nil, blatt.hinweis == nil else { return }
+            vorschlag = Vorschlag(profil: profil, seite: seite, kanton: blatt.kanton,
+                                  auftrag: blatt.auftrag, weg: weg)
+        }
+
+        private func gehörtZumBlatt(_ blatt: Hausblatt, profil: Bildprofil, seite: UUID) -> Bool {
+            guard let v = vorschlag, v.profil == profil, v.seite == seite,
+                  v.kanton == blatt.kanton, v.weg.klasse == blatt.klasse, blatt.sachweg == nil else { return false }
+            // Beim Ersetzen des Auftrags darf das Textfeld kurz ganz leer sein.
+            let hinweis = blatt.hinweis
+            return hinweis == nil || hinweis == .leer
+        }
+
+        public mutating func prüfen(_ blatt: Hausblatt, profil: Bildprofil, seite: UUID) {
+            if vorgemerkt && !gehörtZumBlatt(blatt, profil: profil, seite: seite) { verwerfen() }
+        }
+
+        public func passend(_ blatt: Hausblatt, profil: Bildprofil, seite: UUID) -> Sachweg? {
+            guard let v = vorschlag, v.auftrag == blatt.auftrag,
+                  gehörtZumBlatt(blatt, profil: profil, seite: seite) else { return nil }
+            return v.weg
+        }
+
+        public mutating func verwerfen() { vorschlag = nil }
     }
 
     /// Die Lesart bleibt auf dem Blatt. Keine Rechenwerte im Hausfund.

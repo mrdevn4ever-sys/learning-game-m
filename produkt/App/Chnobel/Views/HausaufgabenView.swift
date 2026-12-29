@@ -29,14 +29,23 @@ struct HausaufgabenView: View {
     @Environment(\.zeitpause) private var pause
     @State private var bisherigesWort: Auftragswort?
     @State private var bisherigesThema: Lernlektion?
+    @State private var wegwahl = Hausblatt.Wegwahl()
     @State private var generation = UUID()
     @State private var zeichnung: PKDrawing?
     @State private var skizzeOffen = false
     @AccessibilityFocusState private var skizzenfokus: Bool
     @AccessibilityFocusState private var sachfokus: Bool
+    @AccessibilityFocusState private var suchfokus: Suchzeile?
+    private enum Suchzeile: String, Hashable {
+        case fund = "haus-nachlesen"
+        case themen = "haus-vorschlaege"
+        case leer = "haus-kein-treffer"
+        case frage = "haus-fragehilfe"
+    }
     private enum Sprung: Equatable {
         case rechenweg(UUID)
         case skizze(UUID, UUID)
+        case suche(UUID, UUID, Suchzeile)
     }
     @State private var sprung: Sprung?
     @State private var fokusziel: Sprung?
@@ -85,6 +94,7 @@ struct HausaufgabenView: View {
                 .onDisappear {
                     sichtbar = false
                     fokusziel = nil
+                    suchfokus = nil
                 }
                 .task(id: bereit) { [ziel = bereit] in
                     guard let ziel else { return }
@@ -100,6 +110,11 @@ struct HausaufgabenView: View {
                     case .skizze(let seite, let feld):
                         if seite == blattID, feld == generation, skizzeOffen {
                             liste.scrollTo("haus-skizzenbereich", anchor: .center)
+                            fokusziel = ziel
+                        }
+                    case .suche(let seite, let lauf, let zeile):
+                        if suchzielGültig(seite, lauf, zeile) {
+                            liste.scrollTo(zeile.rawValue, anchor: .center)
                             fokusziel = ziel
                         }
                     }
@@ -142,9 +157,15 @@ struct HausaufgabenView: View {
                 schreibt = nil
                 aktion = nil
             }
-            if phase == .background && sucht { sucheLöschen() }
+            if phase == .background {
+                wegwahl.verwerfen()
+                if sucht { sucheLöschen() }
+            }
         }
+        .onChange(of: profil) { wegwahl.verwerfen(); sucheLöschen() }
+        .onChange(of: sitzung) { wegwahl.verwerfen() }
         .onChange(of: blatt) { alt, neu in
+            wegwahl.prüfen(neu, profil: profil, seite: blattID)
             if alt.auftrag != neu.auftrag || alt.hinweis != neu.hinweis { sucheLöschen() }
             if neu.schlüssel != nil { bisherigesWort = nil }
             if neu.thema != nil { bisherigesThema = nil }
@@ -197,10 +218,13 @@ struct HausaufgabenView: View {
             if seite == blattID, blatt.sachweg != nil, blatt.hinweis == nil { sachfokus = true }
         case .skizze(let seite, let feld):
             if seite == blattID, feld == generation, skizzeOffen { skizzenfokus = true }
+        case .suche(let seite, let lauf, let zeile):
+            if suchzielGültig(seite, lauf, zeile) { suchfokus = zeile }
         }
     }
 
     private func übernehmen(_ weg: Sachweg) {
+        wegwahl.verwerfen()
         blatt.sachweg = weg
         sprung = .rechenweg(blattID)
     }
@@ -216,7 +240,7 @@ struct HausaufgabenView: View {
                     .accessibilityIdentifier("haus-sach-weiter")
                     .task(id: fokusziel) { await fokussieren(.rechenweg(blattID)) }
                 Text(weg.geschichte?.frage ?? "Die Aufgabe aus deinem Blatt")
-                Button("Rechenweg vom Entwurf nehmen") { blatt.sachweg = nil }
+                Button("Rechenweg vom Entwurf nehmen") { wegwahl.verwerfen(); blatt.sachweg = nil }
                     .accessibilityIdentifier("haus-sach-entfernen")
             }
             NavigationLink {
@@ -272,12 +296,29 @@ struct HausaufgabenView: View {
             guard id == blattID, phase == .active, !beschäftigt, aktion == nil, text != blatt.auftrag else { return }
             if let wort = blatt.schlüssel { bisherigesWort = wort }
             if let lektion = blatt.lektion { bisherigesThema = lektion }
+            wegwahl.vorÄnderung(blatt, profil: profil, seite: id)
             übungswort = nil
             blatt.auftrag = text
         })
     }
 
     @ViewBuilder private var wiederwahl: some View {
+        if wegwahl.vorgemerkt, blatt.hinweis == nil || blatt.hinweis == .leer {
+            if wegwahl.passend(blatt, profil: profil, seite: blattID) != nil {
+                Button("Meinen Rechenweg wieder aufs Blatt nehmen") {
+                    guard phase == .active, !beschäftigt, aktion == nil,
+                          let weg = wegwahl.passend(blatt, profil: profil, seite: blattID) else { return }
+                    schreibt = nil
+                    übernehmen(weg)
+                }.accessibilityIdentifier("haus-sach-wieder")
+            } else {
+                Text("Dein Rechenweg gehört zum früheren Auftrag. Schreib den Auftrag wieder genau gleich, um den Weg zurückzuholen.")
+            }
+            Text("Beim Speichern oder Schliessen des Blatts verschwindet der Vorschlag. Das gilt auch, wenn du die App verlässt.")
+                .font(.callout)
+            Button("Vorgemerkten Rechenweg verwerfen") { wegwahl.verwerfen() }
+                .accessibilityIdentifier("haus-sach-verwerfen")
+        }
         if blatt.hinweis == nil, bisherigesWort != nil || bisherigesThema != nil {
             Text("Du hast den Auftrag geändert. Was passt noch?").font(.headline)
             if let wort = bisherigesWort, blatt.schlüssel == nil {
@@ -303,7 +344,7 @@ struct HausaufgabenView: View {
         Section("1 · Was sollst du tun?") {
             feld("Zum Beispiel «Vergleiche die beiden Strecken»", auftragstext, "haus-auftrag", 160)
             if blatt.sachweg?.eigene == true {
-                Text("Wenn du den Auftrag änderst, löst sich der bisherige Rechenweg aus deinem Entwurf.")
+                Text("Wenn du den Auftrag änderst, löst sich dein Rechenweg vom Blatt. Beim gleichen Wortlaut kannst du ihn wieder wählen.")
             }
             if let hinweis = blatt.hinweis, hinweis != .leer {
                 Text(hinweis.text).accessibilityIdentifier("haus-schutz")
@@ -383,6 +424,36 @@ struct HausaufgabenView: View {
         }
     }
 
+    private var ergebniszeile: Suchzeile? {
+        guard !sucht, let themen, blatt.hinweis == nil else { return nil }
+        if nachlesen != nil { return .fund }
+        return themen.isEmpty ? .leer : .themen
+    }
+
+    private func suchzielGültig(_ seite: UUID, _ lauf: UUID, _ zeile: Suchzeile) -> Bool {
+        guard seite == blattID, lauf == suche, schreibt == nil else { return false }
+        if zeile == .frage { return blatt.hinweis == nil || blatt.hinweis == .leer }
+        return ergebniszeile == zeile
+    }
+
+    private func suchzeile<Inhalt: View>(_ zeile: Suchzeile, @ViewBuilder inhalt: () -> Inhalt) -> some View {
+        let ziel = Sprung.suche(blattID, suche, zeile)
+        return inhalt()
+            .id(zeile.rawValue)
+            .accessibilityIdentifier(zeile.rawValue)
+            .accessibilityFocused($suchfokus, equals: zeile)
+            .task(id: fokusziel) { await fokussieren(ziel) }
+    }
+
+    private func nachschlag(_ fund: Lernsuche.Hausfund?, von zeile: Suchzeile) -> some View {
+        let seite = blattID, lauf = suche
+        return Hausnachschlag(kanton: blatt.kanton, klasse: blatt.klasse, fund: fund) {
+            guard phase == .active, seite == blattID, lauf == suche else { return }
+            schreibt = nil
+            sprung = .suche(seite, lauf, zeile)
+        }
+    }
+
     private var themenwahl: some View {
         Section("2 · Wo brauchst du Hilfe?") {
             if sucht { ProgressView("Suche im Lernmaterial …") }
@@ -390,20 +461,24 @@ struct HausaufgabenView: View {
                 Button("Thema zum Auftrag suchen") { suchen() }
                     .disabled(sucht).accessibilityIdentifier("haus-finden")
                 if let nachlesen {
-                    NavigationLink {
-                        Hausnachschlag(kanton: blatt.kanton, klasse: blatt.klasse, fund: nachlesen)
-                    } label: {
-                        Label(nachlesen.titel, systemImage: "book.pages")
-                            .multilineTextAlignment(.leading).frame(minHeight: 44)
-                    }.accessibilityIdentifier("haus-nachlesen")
+                    suchzeile(.fund) {
+                        NavigationLink {
+                            nachschlag(nachlesen, von: .fund)
+                        } label: {
+                            Label(nachlesen.titel, systemImage: "book.pages")
+                                .multilineTextAlignment(.leading).frame(minHeight: 44)
+                        }
+                    }
                     Text("Prüfe, was zu deinem Auftrag passt. Dein Entwurf bleibt hier auf dem Blatt.")
                         .font(.callout)
                 }
                 if let themen {
                     if themen.isEmpty && nachlesen == nil {
-                        Text("Ich finde dazu kein sicheres Thema aus deiner Klasse. Wähle es selbst oder frag jemanden, der die Aufgabe kennt.")
+                        suchzeile(.leer) {
+                            Text("Ich finde dazu kein sicheres Thema aus deiner Klasse. Wähle es selbst oder frag jemanden, der die Aufgabe kennt.")
+                        }
                     } else if !themen.isEmpty {
-                        Text("Prüfe selbst, welche Lernseite passt.")
+                        suchzeile(.themen) { Text("Prüfe selbst, welche Lernseite passt.") }
                         ForEach(themen) { l in
                             Button(l.fach.titel + " · " + blatt.themenname(l)) { blatt.thema = l.id }
                                 .accessibilityIdentifier("haus-treffer-" + l.id)
@@ -411,12 +486,14 @@ struct HausaufgabenView: View {
                     }
                 }
             }
-            NavigationLink {
-                Hausnachschlag(kanton: blatt.kanton, klasse: blatt.klasse, fund: nil)
-            } label: {
-                Label("Eine eigene Frage stellen", systemImage: "questionmark.bubble")
-                    .frame(minHeight: 44)
-            }.accessibilityIdentifier("haus-fragehilfe")
+            suchzeile(.frage) {
+                NavigationLink {
+                    nachschlag(nil, von: .frage)
+                } label: {
+                    Label("Eine eigene Frage stellen", systemImage: "questionmark.bubble")
+                        .frame(minHeight: 44)
+                }
+            }
             NavigationLink {
                 Hausthemen(blatt: $blatt)
             } label: {
@@ -451,6 +528,7 @@ struct HausaufgabenView: View {
         let eingabe = Binding<String>(get: { text.wrappedValue }, set: { wert in
             guard seite == blattID, phase == .active, !beschäftigt, aktion == nil else { return }
             text.wrappedValue = wert
+            wegwahl.prüfen(blatt, profil: profil, seite: seite)
         })
         return TextField(titel, text: eingabe, axis: .vertical)
             .id("\(seite)-\(id)")
@@ -562,6 +640,7 @@ struct HausaufgabenView: View {
 
     private func beenden() {
         guard phase == .active, !beschäftigt else { return }
+        wegwahl.verwerfen()
         Pausenblatt.abmelden($sitzung, aus: pause, profil: profil, fach: .hausaufgaben)
         schliessen()
     }
@@ -614,6 +693,7 @@ struct HausaufgabenView: View {
         }
         schreibt = nil
         sucheLöschen()
+        wegwahl.verwerfen()
         sprung = nil
         fokusziel = nil
         sachfokus = false
@@ -649,10 +729,16 @@ struct HausaufgabenView: View {
                   blatt.kanton == ort, blatt.klasse == klasse, blatt.auftrag == text else { return }
             themen = ergebnis.0
             nachlesen = ergebnis.1
+            if sichtbar, schreibt == nil, let zeile = ergebniszeile {
+                sprung = .suche(blattID, id, zeile)
+            }
         }
     }
 
     private func sucheLöschen() {
+        if case .suche? = sprung { sprung = nil }
+        if case .suche? = fokusziel { fokusziel = nil }
+        suchfokus = nil
         suche = UUID()
         sucht = false
         themen = nil
@@ -690,6 +776,7 @@ struct HausaufgabenView: View {
     private func schreiben(löschen: Bool) {
         guard !beschäftigt, phase == .active, let ort, let vorher = stand else { return }
         guard löschen || (geändert && vorher.blatt != blatt) else { return }
+        wegwahl.verwerfen()
         let neu = blatt
         beschäftigt = true
         Task {
@@ -718,13 +805,14 @@ private struct Hausnachschlag: View {
     let kanton: Reisekanton
     let klasse: Int
     let fund: Lernsuche.Hausfund?
+    let zumBlatt: () -> Void
     @Environment(\.dismiss) private var zurück
 
     var body: some View {
         LernsucheView(kanton: kanton, stufe: klasse, einstieg: fund)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Zum Blatt") { zurück() }.accessibilityIdentifier("haus-zurueck")
+                    Button("Zum Blatt") { zumBlatt(); zurück() }.accessibilityIdentifier("haus-zurueck")
                 }
             }
     }

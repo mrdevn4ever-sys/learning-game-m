@@ -1488,6 +1488,22 @@ private struct FragekarteView: View {
         }
         if faden.wahlfrage == nil { Fragewechsel(faden: faden, wählen: wählen) }
         if let karte = faden.karte {
+            if faden.nachfrage != nil {
+                Button("Zur Erklärung des Themas") { wählen(Fragefaden(karte)) }
+                    .accessibilityIdentifier("wissen-zum-thema")
+            }
+            Section("Was sagt der Text?") {
+                ForEach(Quellenweg.nachfragen(karte)) { frage in
+                    if frage != faden.nachfrage, let neu = faden.nachlesen(frage) {
+                        Button { wählen(neu) } label: {
+                            Label(frage.frage, systemImage: "text.magnifyingglass")
+                                .multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(minHeight: 44)
+                        }.accessibilityIdentifier("wissen-nachfrage-" + frage.id)
+                    }
+                }
+            }
             Section("Was hängt damit zusammen?") {
                 ForEach(karte.verwandte) { nächste in
                     Button { wählen(Fragefaden(nächste, sicht: .warum)) } label: {
@@ -1678,7 +1694,8 @@ private struct Fragewechsel: View {
         Section("Mehr dazu") {
             ForEach(faden.auswahl.filter { $0 != faden.sicht }, id: \.rawValue) { sicht in
                 Button { wählen(faden.wechseln(sicht)) } label: {
-                    Label(sicht.titel, systemImage: sicht.symbol).frame(minHeight: 44)
+                    Label(sicht == .irrtum && faden.nachfrage != nil ? "Zur Frage im Text" : sicht.titel,
+                          systemImage: sicht.symbol).frame(minHeight: 44)
                 }.accessibilityIdentifier("wissen-sicht-" + sicht.rawValue)
             }
         }
