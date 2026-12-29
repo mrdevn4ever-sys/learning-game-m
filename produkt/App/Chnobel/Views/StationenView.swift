@@ -717,6 +717,7 @@ private struct Stationsblatt: View {
     @State private var antwort = ""
     @State private var wahl: Int?
     @State private var unklar: Lernstation.Eingabehinweis?
+    @State private var hinweisNummer = 0
     @State private var ideeOffen = false
     @State private var frageVertieft = false
     @State private var archivVergleich = false
@@ -740,7 +741,7 @@ private struct Stationsblatt: View {
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case start, klang, hilfe, unklar, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee, vertiefen, fragehilfe }
+    private enum Ort: Hashable { case start, klang, hilfe, unklar, ergebnis, material, frage, auswahl, zweitauftrag, wechsel, einstieg, idee, vertiefen, fragehilfe }
     private var s: Lernstation { blatt.station }
     private var hilfen: [String] { [s.tipp, s.schritt, s.beispiel] }
 
@@ -881,7 +882,7 @@ private struct Stationsblatt: View {
                             if !meldung.isEmpty { Text(meldung).font(.callout) }
                         } else if s.fach == .mathematik || (beleg != nil && !s.fremdsprache) {
                             if !übt {
-                                Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton) { senden(.vorlesen) }
+                                Zielton(text: gelesen, fach: s.fach, freigegeben: beleg != nil || blatt.ton, stoppSignal: hinweisNummer) { senden(.vorlesen) }
                             }
                         } else {
                             sprechleiste
@@ -978,14 +979,22 @@ private struct Stationsblatt: View {
             .onChange(of: blatt.prüft) {
                 unklar = nil
                 werkzeugOffen = false
-                gehe(blatt.prüft && beleg == nil ? .frage : .start, proxy)
+                if beleg == nil { gehe(blatt.prüft ? .frage : .start, proxy) }
             }
             .onChange(of: blatt.auswahl) {
                 wahl = nil
                 unklar = nil
-                gehe(blatt.auswahl ? .auswahl : .frage, proxy)
+                if beleg == nil { gehe(blatt.auswahl ? .auswahl : .frage, proxy) }
             }
-            .onChange(of: beleg != nil) { gehe(.start, proxy) }
+            .onChange(of: beleg != nil) {
+                guard beleg != nil else { gehe(.start, proxy); return }
+                // Erst der Beleg bestätigt die Abgabe. Bei einem Fehler
+                // vor der Bestätigung bleiben Entwurf und Wahl lesbar.
+                wahl = nil
+                antwort = ""
+                unklar = nil
+                if !nurSichern { gehe(.ergebnis, proxy) }
+            }
             .onChange(of: frageVertieft) {
                 if phase == .active && !nurSichern && !übt && beleg?.fragehilfe != nil {
                     gehe(frageVertieft ? .fragehilfe : .vertiefen, proxy)
@@ -994,7 +1003,9 @@ private struct Stationsblatt: View {
             .onChange(of: ideeOffen) {
                 if phase == .active && !nurSichern && beleg != nil { gehe(ideeOffen ? .idee : .einstieg, proxy) }
             }
-            .onChange(of: unklar) { if unklar != nil { gehe(.unklar, proxy) } }
+            .onChange(of: hinweisNummer) {
+                if unklar != nil && !nurSichern && beleg == nil { gehe(.unklar, proxy) }
+            }
             .onChange(of: zeigen) { if zeigen { gehe(.wechsel, proxy) } }
             .onChange(of: (blatt.material || beleg != nil) && materialOffen) {
                 if materialOffen { gehe(.material, proxy) }
@@ -1157,12 +1168,14 @@ private struct Stationsblatt: View {
                 .accessibilityIdentifier("station-eingabe")
             Button("Antwort prüfen") {
                 schreibt = false
+                anhalten()
                 switch s.vergleichen(antwort) {
                 case .erkannt(let e):
                     unklar = nil
-                    anhalten()
                     senden(.abgeben(e))
-                case .offen(let hinweis): unklar = hinweis
+                case .offen(let hinweis):
+                    unklar = hinweis
+                    hinweisNummer += 1
                 }
             }.disabled(antwort.isEmpty).buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("station-pruefen")
@@ -1303,6 +1316,7 @@ private struct Stationsblatt: View {
         Text(blatt.fragestellung).font(.headline)
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
+            .id(Ort.ergebnis).accessibilityFocused($fokus, equals: .ergebnis)
         Text(b.erklärung).accessibilityIdentifier("station-grund")
             .accessibilityLabel(Text(b.erklärungZumHören))
         if let anderer = b.andererVorschlag {

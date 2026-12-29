@@ -622,6 +622,7 @@ struct Zielton: View {
     var kennung: String = "ziel-ton"
     var originalsprache = false
     var bezeichnung: String?
+    var stoppSignal: Int = 0
     let anfragen: () -> Void
     @State private var ton = Vorleseauftrag()
     @State private var stimme: String?
@@ -662,6 +663,7 @@ struct Zielton: View {
             if freigegeben && wartet { wartet = false; hören() }
         }
         .onChange(of: text) { stoppen() }
+        .onChange(of: stoppSignal) { stoppen() }
         .onChange(of: phase) { if phase != .active { stoppen() } }
         .onDisappear { stoppen() }
     }

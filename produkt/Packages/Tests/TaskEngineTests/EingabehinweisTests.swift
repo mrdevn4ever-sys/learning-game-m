@@ -42,15 +42,15 @@ struct EingabehinweisTests: Stationsprobe {
     }
 
     @Test func variableUndMalzeichenBleibenGetrennt() throws {
-        try paare("MA.1.C.2.h", ["2x+12", "2*x+12", "2 × x + 12"], ["2x+6", "2·x+6"],
-                  offen: ["2*+12", "2X+12", "2×+12", "2xx+12", "2x+1 2", "2x+12=16"])
+        try paare("MA.1.C.2.h", ["2x+12", "2*x+12", "2 × x + 12", "12+2x", "12+x*2", "x+x+12"], ["2x+6", "2·x+6", "6+x+x", "6+2x"],
+                  offen: ["2*+12", "2X+12", "2×+12", "2xx+12", "2(x+6)", "12+2", "12+x", "12+2x+6", "2x+1 2", "2x+12=16"])
     }
 
     @Test func anteileUndNenner() throws {
-        try paare("MA.1.C.2.g", ["½", "1/2", "4/8"], ["5/8", "10/16", "⅝", "5⁄8"],
-                  offen: ["58", "5/", "5/0", "5/8 oder 1/2", "-5/-8", "5000000/8000000"])
-        try paare("MA.1.C.1.g", ["⅙", "2/12"], ["⅓", "2 / 6"], offen: ["1/0", "0/0", "1//6"])
-        try paare("MA.1.A.3.f", ["¼", "3/12"], ["⅜", "6/16"], offen: ["2/0", "3,8", "3/8m"])
+        try paare("MA.1.C.2.g", ["½", "1/2", "4/8", "0.5", "die Hälfte"], ["5/8", "10/16", "⅝", "5⁄8", "fünf Achtel", "0,625"],
+                  offen: ["58", "5/", "5/0", "5/8 oder 1/2", "-5/-8", "5000000/8000000", "nicht fünf Achtel", "0,625.0", "0.625 oder 0.5"])
+        try paare("MA.1.C.1.g", ["⅙", "2/12", "ein Sechstel"], ["⅓", "2 / 6", "ein Drittel"], offen: ["0,167", "0,16667", "1/0", "0/0", "1//6"])
+        try paare("MA.1.A.3.f", ["¼", "3/12", "0,25", "zwei Achtel"], ["⅜", "6/16", "0,375", "0.3750", "drei Achtel"], offen: ["0,37", "2/0", "3,8", "3/8m"])
         let s = try station("MA.1.C.2.g")
         #expect(s.vergleichen("5/000") == .offen(.nullUnten))
         #expect(s.vergleichen("5/3") == .offen(.bruch))
@@ -70,6 +70,12 @@ struct EingabehinweisTests: Stationsprobe {
         #expect(s.vergleichen("58 cm") == .offen(.ohneEinheit))
         #expect(s.vergleichen("5 8") == .offen(.trennung))
         #expect(s.vergleichen("5,8.0") == .offen(.trennung))
+        let stühle = try station("MA.1.A.3.c")
+        for rechnung in ["6x5", "6 x 5", "6X5", "6×5", "6*5"] {
+            #expect(stühle.vergleichen(rechnung) == .offen(.ergebnis))
+        }
+        #expect(stühle.vergleichen("6x5 cm") == .offen(.ohneEinheit))
+        #expect(stühle.vergleichen("30") == .erkannt(.zahl(.passend)))
         #expect(s.vergleichen("50+8") == .offen(.ergebnis))
         #expect(s.vergleichen("3/4") == .offen(.ergebnis))
         #expect(s.vergleichen("  \n") == .offen(.leer))

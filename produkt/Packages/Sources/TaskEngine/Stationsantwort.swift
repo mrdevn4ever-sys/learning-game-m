@@ -21,6 +21,29 @@ extension Lernstation {
         return (z, n)
     }
 
+    // Ausschliesslich Wertfragen zum Anteil des ganzen Bilds. Die Eingabe
+    // bleibt exakt, damit z. B. ein gerundetes 0,167 kein Sechstel wird.
+    private static func anteilsform(_ text: String) -> String {
+        let namen = [
+            "ein viertel": "1/4", "zwei achtel": "2/8", "drei achtel": "3/8",
+            "ein sechstel": "1/6", "ein drittel": "1/3", "ein halb": "1/2",
+            "die hälfte": "1/2", "hälfte": "1/2", "vier achtel": "4/8",
+            "fünf achtel": "5/8", "¼": "1/4", "⅜": "3/8", "⅙": "1/6",
+            "⅓": "1/3", "½": "1/2", "⅝": "5/8"
+        ]
+        var wort = text.lowercased()
+        if wort.last == "." { wort.removeLast() }
+        if let bruch = namen[wort] { return bruch }
+        if text.hasPrefix("0,") || text.hasPrefix("0.") {
+            let ziffern = text.dropFirst(2)
+            if (1...5).contains(ziffern.utf8.count),
+               ziffern.utf8.allSatisfy({ (48...57).contains($0) }) {
+                return String(ziffern) + "/1" + String(repeating: "0", count: ziffern.utf8.count)
+            }
+        }
+        return text.replacingOccurrences(of: "⁄", with: "/")
+    }
+
     /// Jede Kurzform braucht das zugehörige Antwortpaar. Reihenfolge und
     /// Zuordnung werden am Katalog geprüft, nie an den gemischten Tasten.
     private var kurzformen: (String, [String], String, [String])? {
@@ -170,13 +193,23 @@ extension Lernstation {
         guard let form = matheform else { return nil }
         switch form {
         case .rechnung:
-            guard let eingabe = kompakt(text),
-                  let i = antworten.firstIndex(where: { kompakt($0) == eingabe }) else { return nil }
+            guard let eingabe = kompakt(text) else { return nil }
+            if code == "MA.1.C.2.h" {
+                // Hier ist ausdrücklich ein gleichwertiger Term ohne Klammern
+                // gefragt. Keine Vertauschung bei den anderen Rechengeschichten.
+                for (i, zahl) in ["12", "6"].enumerated() {
+                    for produkt in ["2x", "2*x", "x*2", "x+x"] {
+                        if eingabe == zahl + "+" + produkt || eingabe == produkt + "+" + zahl {
+                            return .wort(i)
+                        }
+                    }
+                }
+            }
+            guard let i = antworten.firstIndex(where: { kompakt($0) == eingabe }) else { return nil }
             return .wort(i)
         case .anteil:
             let werte = code == "MA.1.C.2.g" ? ["1/2", "5/8"] : antworten
-            let zeichen = ["¼": "1/4", "⅜": "3/8", "⅙": "1/6", "⅓": "1/3", "½": "1/2", "⅝": "5/8"]
-            let bruch = zeichen[text] ?? text.replacingOccurrences(of: "⁄", with: "/")
+            let bruch = Self.anteilsform(text)
             guard let x = Self.anteil(bruch) else { return nil }
             for (i, zeile) in werte.enumerated() {
                 if let y = Self.anteil(zeile), x.z * y.n == x.n * y.z { return .wort(i) }
@@ -279,6 +312,10 @@ extension Lernstation {
         guard !text.isEmpty else { return .offen(.leer) }
         if let e = lesen(roh) { return .erkannt(e) }
         if zahlenfrage {
+            let teile = text.split(omittingEmptySubsequences: false) { $0 == "x" || $0 == "X" }
+            if teile.count > 1 && teile.allSatisfy({ Self.zahl(String($0).trimmingCharacters(in: .whitespaces)) != nil }) {
+                return .offen(.ergebnis)
+            }
             if text.contains(where: { $0.isLetter || "%‰°".contains($0) }) { return .offen(.ohneEinheit) }
             if text.dropFirst().contains(where: { "+−-×·*/=:÷".contains($0) }) { return .offen(.ergebnis) }
             if text.contains(where: { ".,'’".contains($0) || $0.isWhitespace }) { return .offen(.trennung) }
