@@ -771,4 +771,20 @@ struct LektionsheftTests {
         w.vergleichen()
         #expect(w.beispiel?.contains("zusammen genauso schwer") == true)
     }
+
+    @Test func entwurfsgrenzeVerhindertAbschneidenBestehenderZeichen() {
+        let alt = String(repeating: "ä", count: 599) + "Z"
+        #expect(Aussageprobe.entwurfZulässig(alt))
+        #expect(!Aussageprobe.entwurfZulässig("B" + alt))
+        #expect(Aussageprobe.entwurfZulässig(""))
+        #expect(!Aussageprobe.entwurfZulässig(String(repeating: "🐈", count: 601)))
+        #expect(!Aussageprobe.entwurfZulässig("e" + String(repeating: "\u{0301}", count: 1300)))
+        for var p in Aussageprobe.katalog.values {
+            p = vorbereitet(p)
+            #expect(p.offeneIdee == nil)
+            p.vergleichen()
+            let spiel = p.antworten(4)
+            #expect(spiel?.antwort == p.offeneIdee && p.offeneIdee != p.beispiel)
+        }
+    }
 }

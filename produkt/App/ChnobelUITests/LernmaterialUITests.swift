@@ -4874,6 +4874,114 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("legeweg-demo", app).exists)
     }
 
+    @MainActor private func reimprobe(_ app: XCUIApplication) {
+        tippe("lernreise-suche", app)
+        bildfrage("Reimen sich Haus und Hand?", app)
+        tippe("lernsuche-lernen", app)
+        warteAufText("aussage-frage", "Hand", app)
+        tippe("aussage-nein", app)
+        tippe("aussage-pruefen", app)
+        warteAufText("aussage-weiter", "Hut", app)
+    }
+
+    @MainActor func testAussageZweiEntwuerfeUndLeererNeustart() {
+        let app = start()
+        reimprobe(app)
+        aufklappen("aussage-entwurf-oeffnen", app)
+        eingeben("aussage-entwurf", "Hut", app)
+        tippe("aussage-entwurf-fertig", app)
+        XCTAssertFalse(element("aussage-rueckfrage", app).exists)
+        tippe("aussage-vergleich", app)
+        warteAufText("aussage-offen", "kurze Wörter", app)
+        warteAufText("aussage-rueckfrage", "Ende", app)
+        aufklappen("aussage-zweit-entwurf-oeffnen", app)
+        eingeben("aussage-zweit-entwurf", "Maus", app)
+        tippe("aussage-zweit-entwurf-fertig", app)
+        XCTAssertEqual(finde("aussage-entwurf", app).value as? String, "Hut")
+        XCTAssertEqual(finde("aussage-zweit-entwurf", app).value as? String, "Maus")
+        XCTAssertFalse(element("lernen-entwurf", app).exists)
+        tippe("aussage-neu", app)
+        let löschen = app.alerts.buttons["Entwürfe löschen und neu beginnen"]
+        XCTAssertTrue(löschen.waitForExistence(timeout: 8))
+        löschen.tap()
+        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
+        tippe("aussage-ja", app)
+        tippe("aussage-pruefen", app)
+        aufklappen("aussage-entwurf-oeffnen", app)
+        warteAufText("aussage-umfang", "0 von 600 Zeichen", app)
+        aufklappen("aussage-zweit-entwurf-oeffnen", app)
+        warteAufText("aussage-zweit-umfang", "0 von 600 Zeichen", app)
+        XCTAssertFalse(element("aussage-beispiel", app).exists)
+    }
+
+    @MainActor func testAussageDreiFremdeIdeenOhneEigeneEingabe() {
+        let app = start()
+        reimprobe(app)
+        tippe("ideen-start", app)
+        var texte = Set<String>()
+        for i in 1...3 {
+            let text = finde("ideen-text", app).label
+            XCTAssertTrue(texte.insert(text).inserted)
+            XCTAssertFalse(element("ideen-grund", app).exists)
+            XCTAssertFalse(finde("ideen-pruefen", app).isEnabled)
+            let wahl = text.hasPrefix("Maus") ? "passt" : (text.hasPrefix("Hut") ? "falsch" : "offen")
+            tippe("ideen-" + wahl, app)
+            tippe("ideen-pruefen", app)
+            warteAufText("ideen-grund", "passend eingeordnet", app)
+            if i < 3 {
+                tippe("ideen-weiter", app)
+                XCTAssertTrue(element("ideen-grund", app).waitForNonExistence(timeout: 8))
+            }
+        }
+        XCTAssertTrue(finde("ideen-ende", app).exists)
+        XCTAssertFalse(element("aussage-beispiel", app).exists)
+        tippe("lernen-schliessen", app)
+        XCTAssertFalse(element("lektionscheck-liste", app).exists)
+    }
+
+    @MainActor private func höreOderLies(_ id: String, _ app: XCUIApplication) {
+        let tasten = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier IN %@", [id + "-ton", id + "-ton-fehlt"] as NSArray)
+        )
+        XCTAssertTrue(tasten.firstMatch.waitForExistence(timeout: 12))
+        if element(id + "-ton", app).exists {
+            tippe(id + "-ton", app)
+            tippe(id + "-stopp", app)
+        } else {
+            XCTAssertTrue(finde(id + "-ton-fehlt", app).exists)
+        }
+    }
+
+    @MainActor func testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch() {
+        let app = start()
+        aufklappen("rueckblick-oeffnen", app)
+        höreOderLies("rueckblick-plan", app)
+        XCTAssertTrue(finde("rueckblick-leer", app).exists)
+        zuklappen("rueckblick-oeffnen", app)
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-deutsch", app)
+        tippe("lernen-thema-deutsch-1-reim-v1", app)
+        tippe("lernen-teil-1", app)
+        tippe("aussage-start", app)
+        höreOderLies("aussage-ablauf", app)
+        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
+        tippe("aussage-ja", app)
+        höreOderLies("aussage-ablauf", app)
+        XCTAssertFalse(element("aussage-ergebnis", app).exists)
+        tippe("lernen-teil-2", app)
+        tippe("lernen-vergleichen", app)
+        tippe("lektionscheck-schritt", app)
+        tippe("lektionscheck-speichern", app)
+        warteAufText("lektionscheck-gespeichert", "Schritt", app)
+        tippe("lernen-schliessen", app)
+        tippe("lektionscheck-liste", app)
+        höreOderLies("lektionscheck-lese-deutsch-1-reim-v1", app)
+        XCTAssertFalse(element("lernen-versuch", app).exists)
+        tippe("lektionscheck-start-deutsch-1-reim-v1", app)
+        XCTAssertTrue(finde("lernen-versuch", app).exists)
+        XCTAssertFalse(element("lernen-hilfe-1", app).exists)
+    }
+
     @MainActor func testAussageWahlHinweisUndVerdeckterVergleich() {
         let app = start()
         tippe("lernreise-material", app)
@@ -5790,110 +5898,5 @@ enum Denkbedienung {
         }
         XCTFail("Nicht erreichbar: «\(titel)»")
         return nil
-    }
-
-    @MainActor private func reimprobe(_ app: XCUIApplication) {
-        tippe("lernreise-suche", app)
-        bildfrage("Reimen sich Haus und Hand?", app)
-        tippe("lernsuche-lernen", app)
-        warteAufText("aussage-frage", "Hand", app)
-        tippe("aussage-nein", app)
-        tippe("aussage-pruefen", app)
-        warteAufText("aussage-weiter", "Hut", app)
-    }
-
-    @MainActor func testAussageZweiEntwuerfeUndLeererNeustart() {
-        let app = start()
-        reimprobe(app)
-        aufklappen("aussage-entwurf-oeffnen", app)
-        eingeben("aussage-entwurf", "Hut", app)
-        tippe("aussage-entwurf-fertig", app)
-        XCTAssertFalse(element("aussage-rueckfrage", app).exists)
-        tippe("aussage-vergleich", app)
-        warteAufText("aussage-rueckfrage", "Ende", app)
-        aufklappen("aussage-zweit-entwurf-oeffnen", app)
-        eingeben("aussage-zweit-entwurf", "Maus", app)
-        tippe("aussage-zweit-entwurf-fertig", app)
-        XCTAssertEqual(finde("aussage-entwurf", app).value as? String, "Hut")
-        XCTAssertEqual(finde("aussage-zweit-entwurf", app).value as? String, "Maus")
-        XCTAssertFalse(element("lernen-entwurf", app).exists)
-        tippe("aussage-neu", app)
-        let löschen = app.alerts.buttons["Entwürfe löschen und neu beginnen"]
-        XCTAssertTrue(löschen.waitForExistence(timeout: 8))
-        löschen.tap()
-        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
-        tippe("aussage-ja", app)
-        tippe("aussage-pruefen", app)
-        aufklappen("aussage-entwurf-oeffnen", app)
-        XCTAssertNotEqual(finde("aussage-entwurf", app).value as? String, "Hut")
-        XCTAssertFalse(element("aussage-beispiel", app).exists)
-    }
-
-    @MainActor func testAussageDreiFremdeIdeenOhneEigeneEingabe() {
-        let app = start()
-        reimprobe(app)
-        tippe("ideen-start", app)
-        var texte = Set<String>()
-        for i in 1...3 {
-            let text = finde("ideen-text", app).label
-            XCTAssertTrue(texte.insert(text).inserted)
-            XCTAssertFalse(element("ideen-grund", app).exists)
-            XCTAssertFalse(finde("ideen-pruefen", app).isEnabled)
-            let wahl = text.hasPrefix("Maus") ? "passt" : (text.hasPrefix("Hut") ? "falsch" : "offen")
-            tippe("ideen-" + wahl, app)
-            tippe("ideen-pruefen", app)
-            warteAufText("ideen-grund", "passend eingeordnet", app)
-            if i < 3 {
-                tippe("ideen-weiter", app)
-                XCTAssertTrue(element("ideen-grund", app).waitForNonExistence(timeout: 8))
-            }
-        }
-        XCTAssertTrue(finde("ideen-ende", app).exists)
-        XCTAssertFalse(element("aussage-beispiel", app).exists)
-        tippe("lernen-schliessen", app)
-        XCTAssertFalse(element("lektionscheck-liste", app).exists)
-    }
-
-    @MainActor private func höreOderLies(_ id: String, _ app: XCUIApplication) {
-        let tasten = app.descendants(matching: .any).matching(
-            NSPredicate(format: "identifier IN %@", [id + "-ton", id + "-ton-fehlt"] as NSArray)
-        )
-        XCTAssertTrue(tasten.firstMatch.waitForExistence(timeout: 12))
-        if element(id + "-ton", app).exists {
-            tippe(id + "-ton", app)
-            tippe(id + "-stopp", app)
-        } else {
-            XCTAssertTrue(finde(id + "-ton-fehlt", app).exists)
-        }
-    }
-
-    @MainActor func testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch() {
-        let app = start()
-        aufklappen("rueckblick-oeffnen", app)
-        höreOderLies("rueckblick-plan", app)
-        XCTAssertTrue(finde("rueckblick-leer", app).exists)
-        zuklappen("rueckblick-oeffnen", app)
-        tippe("lernreise-material", app)
-        tippe("lernen-fach-deutsch", app)
-        tippe("lernen-thema-deutsch-1-reim-v1", app)
-        tippe("lernen-teil-1", app)
-        tippe("aussage-start", app)
-        höreOderLies("aussage-ablauf", app)
-        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
-        tippe("aussage-ja", app)
-        höreOderLies("aussage-ablauf", app)
-        XCTAssertFalse(element("aussage-ergebnis", app).exists)
-        tippe("lernen-teil-2", app)
-        tippe("lernen-vergleichen", app)
-        tippe("lektionscheck-schritt", app)
-        tippe("lektionscheck-speichern", app)
-        warteAufText("lektionscheck-gespeichert", "Schritt", app)
-        tippe("lernen-schliessen", app)
-        tippe("lektionscheck-liste", app)
-        höreOderLies("lektionscheck-lese-deutsch-1-reim-v1", app)
-        XCTAssertFalse(element("lernen-versuch", app).exists)
-        tippe("lektionscheck-start-deutsch-1-reim-v1", app)
-        XCTAssertTrue(finde("lernen-versuch", app).exists)
-        XCTAssertFalse(element("lernen-hilfe-1", app).exists)
     }
 }

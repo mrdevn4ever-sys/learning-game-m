@@ -619,6 +619,7 @@ struct Lernentwurf: View {
     var abschnitt: Abschnitt = .einzeln
     @Environment(\.schreibrahmen) private var schreibrahmen
     var anschluss = false
+    @State private var zuLang = false
     private var folge: Bool { abschnitt == .weitereIdee }
     private func kennung(_ name: String) -> String {
         if anschluss { return (folge ? "aussage-zweit-" : "aussage-") + name }
@@ -672,6 +673,10 @@ struct Lernentwurf: View {
                     .accessibilityIdentifier(kennung("entwurf"))
                     .disabled(schreibgeschützt)
                 if anschluss {
+                    if zuLang {
+                        Text("Die Änderung war zu lang. Dein bisheriger Text bleibt hier. Versuche einen kürzeren Satz.")
+                            .font(.callout).accessibilityIdentifier(kennung("zu-lang"))
+                    }
                     Text("Dein Text · " + String(notiz.text.count) + " von 600 Zeichen")
                         .font(.caption).accessibilityIdentifier(kennung("umfang"))
                 }
@@ -703,7 +708,8 @@ struct Lernentwurf: View {
     private var kurztext: Binding<String> {
         Binding(get: { notiz.text }, set: { wert in
             guard schreibbar, löschen == nil else { return }
-            notiz.text = String(wert.prefix(600))
+            zuLang = !Aussageprobe.entwurfZulässig(wert)
+            if !zuLang { notiz.text = wert }
         })
     }
 
@@ -751,6 +757,7 @@ struct Lernentwurf: View {
                 Button("Entwurf löschen", role: .destructive) {
                     guard schreibbar, id == notiz.skizze.fassung else { return }
                     notiz = Lernnotiz()
+                    zuLang = false
                     löschen = nil
                 }
             } message: { _ in
@@ -1474,6 +1481,7 @@ private struct AussageprobeView: View {
         case "aussage-beispiel": "Beispielantwort hören"
         case "aussage-kriterium": "Erklärung zum Beispiel hören"
         case "aussage-rueckfrage": "Rückfrage hören"
+        case "aussage-offen": "Unvollständige Idee hören"
         case "ideen-text": "Andere Idee hören"
         case "ideen-grund": "Erklärung zur Einordnung hören"
         default: "Text hören"
@@ -1517,11 +1525,13 @@ private extension AussageprobeView {
             Label(probe.verglichen ? "Beispiel ausblenden" : "Mit einem Beispiel vergleichen",
                   systemImage: "book").frame(minHeight: 44)
         }.accessibilityIdentifier("aussage-vergleich")
-        if let beispiel = probe.beispiel, let grund = probe.hinsehen, let frage = probe.rückfrage {
+        if let beispiel = probe.beispiel, let grund = probe.hinsehen,
+           let lücke = probe.offeneIdee, let frage = probe.rückfrage {
             Text("Eine mögliche Antwort").font(.headline)
             zeile(beispiel, "aussage-beispiel")
             zeile(grund, "aussage-kriterium")
-            Text("Denk noch einmal nach").font(.headline)
+            Text("Eine Idee zum Weiterdenken").font(.headline)
+            zeile("In dieser Idee fehlt noch etwas. " + lücke, "aussage-offen")
             zeile(frage, "aussage-rueckfrage")
         }
         ideen

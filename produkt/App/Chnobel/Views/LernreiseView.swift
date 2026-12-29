@@ -2464,7 +2464,7 @@ private struct Wiederleiste: View {
                 .frame(minHeight: 44).accessibilityIdentifier("rueckblick-werk")
         }
         if plan.punkte.isEmpty && plan.anwendungen.isEmpty {
-            Text(plan.kartenpause || plan.werkstätten > 0
+            Text(plan.kartenpause || plan.werkstätten > 0 || plan.zeitUnklar
                  ? "Für diese Klasse gibt es gerade keine weiteren Vorschläge."
                  : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage.")
                 .accessibilityIdentifier("rueckblick-leer")
