@@ -1159,6 +1159,88 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("jahr-stand-" + id, app).label.contains("passt noch nicht"))
     }
 
+    @MainActor private func ideenBeiPost(_ wahl: Int, _ rückblick: String) -> XCUIApplication {
+        let app = start()
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-mathematik", app)
+        tippe("jahr-öffnen-mathematik-1-praxis-v1", app)
+        tippe("jahr-start", app)
+        tippe("jahr-weg-zeichnen", app)
+        tippe("jahr-wahl-\(wahl)", app)
+        tippe("jahr-bestätigen", app)
+        tippe("jahr-erster-passt", app)
+        tippe("jahr-wechsel", app)
+        tippe("jahr-vergleichen", app)
+        XCTAssertFalse(element("jahr-ideen", app).exists)
+        tippe("jahr-zweiter-" + rückblick, app)
+        warteAufText("jahr-fertig", "Prüfpunkt", app)
+        return app
+    }
+
+    @MainActor func testIdeenNachAndererWahlBleibenVomTerminGetrennt() {
+        let app = ideenBeiPost(1, "passt")
+        let termin = finde("jahr-termin", app).label
+        let bericht = finde("jahr-fertig", app).label
+        tippe("jahr-ideen", app)
+        warteAufText("ideen-weg", "Kontrollfrage", app)
+        warteAufText("ideen-tipp", "Korb", app)
+        XCTAssertFalse(element("ideen-grund", app).exists)
+        XCTAssertFalse(finde("ideen-pruefen", app).isEnabled)
+        tippe("ideen-wahl-0", app)
+        tippe("ideen-wahl-1", app)
+        XCTAssertTrue(finde("ideen-wahl-1", app).isSelected)
+        XCTAssertFalse(element("ideen-urteil", app).exists)
+        tippe("ideen-pruefen", app)
+        warteAufText("ideen-urteil", "Deine Wahl passt hier.", app)
+        warteAufText("ideen-grund", "5 übrig", app)
+        tippe("ideen-weiter", app)
+        warteAufText("ideen-neu", "Perlen", app)
+        XCTAssertFalse(element("ideen-beispiel", app).exists)
+        tippe("ideen-aufdecken", app)
+        warteAufText("ideen-beispiel", "Eine Perle", app)
+        tippe("ideen-fertig", app)
+        XCTAssertEqual(finde("jahr-termin", app).label, termin)
+        XCTAssertEqual(finde("jahr-fertig", app).label, bericht)
+    }
+
+    @MainActor func testIdeenMitZweiHilfenUndOffenerWahl() {
+        let app = ideenBeiPost(0, "passt")
+        tippe("jahr-ideen", app)
+        warteAufText("ideen-frage", "9 braune", app)
+        XCTAssertFalse(element("ideen-tipp", app).exists)
+        tippe("ideen-hilfe", app)
+        warteAufText("ideen-tipp", "Korb", app)
+        XCTAssertFalse(element("ideen-vorzeigen", app).exists)
+        tippe("ideen-hilfe", app)
+        warteAufText("ideen-schritt", "weisses Ei", app)
+        tippe("ideen-wahl-0", app)
+        tippe("ideen-vorzeigen", app)
+        warteAufText("ideen-urteil", "keine Wahl bestätigt", app)
+        warteAufText("ideen-vergleich-1", "5 Eier", app)
+        tippe("ideen-zurueck", app)
+        tippe("jahr-ideen", app)
+        XCTAssertFalse(finde("ideen-pruefen", app).isEnabled)
+        XCTAssertFalse(element("ideen-tipp", app).exists)
+        XCTAssertFalse(element("ideen-urteil", app).exists)
+    }
+
+    @MainActor func testIdeenBeiUnsicherheitUndAbweichenderAntwort() {
+        let app = ideenBeiPost(0, "unsicher")
+        tippe("jahr-ideen", app)
+        warteAufText("ideen-weg", "unsicher", app)
+        warteAufText("ideen-tipp", "Korb", app)
+        tippe("ideen-wahl-0", app)
+        tippe("ideen-pruefen", app)
+        warteAufText("ideen-urteil", "noch nicht", app)
+        warteAufText("ideen-grund", "weisses", app)
+        tippe("ideen-zurueck", app)
+        warteAufText("jahr-fertig", "Wahl passt.", app)
+        tippe("jahr-neu", app)
+        warteAufText("jahr-auftrag", "Briefe", app)
+        XCTAssertFalse(element("ideen-urteil", app).exists)
+        XCTAssertFalse(element("jahr-ideen", app).exists)
+    }
+
     @MainActor func testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil() {
         let app = start()
         tippe("pruefheft-oeffnen", app)

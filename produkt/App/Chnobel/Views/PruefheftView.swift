@@ -510,6 +510,8 @@ struct JahresblattView: View {
     @Environment(\.scenePhase) private var phase
     @State private var generation = UUID()
     @State private var entwurf = Lernnotiz()
+    @State private var ideenrunde: Jahresvergleich?
+    @AccessibilityFocusState private var ideenFokus: String?
     @State private var später = Lernnotiz()
     @State private var rückschauOffen = false
     @State private var rückfrage = false
@@ -552,7 +554,26 @@ struct JahresblattView: View {
                     .frame(maxWidth: .infinity)
                     .disabled(beschäftigt)
                 }
+                .onChange(of: ideenrunde?.phase) { _, neu in
+                    let ziel: String
+                    switch neu {
+                    case nil: ziel = "jahr-rueckblick"
+                    case .wählen: ziel = "ideen-kopf"
+                    case .erklären: ziel = "ideen-erklaerung"
+                    case .selber: ziel = "ideen-selber"
+                    case .aufgedeckt: ziel = "ideen-beispiel"
+                    }
+                    scroll.scrollTo(ziel, anchor: .top)
+                    ideenFokus = ziel
+                }
+                .onChange(of: ideenrunde?.hilfe) { alt, neu in
+                    guard let alt, let neu, neu > alt else { return }
+                    let ziel = neu == 1 ? "ideen-tipp" : "ideen-schritt"
+                    scroll.scrollTo(ziel, anchor: .top)
+                    ideenFokus = ziel
+                }
                 .onChange(of: blatt?.phase) {
+                    ideenrunde = nil
                     anhalten()
                     scroll.scrollTo("jahr-oben", anchor: .top)
                     titelFokus = true
@@ -586,7 +607,7 @@ struct JahresblattView: View {
         .task { await stimmen() }
         .onDisappear { anhalten() }
         .onChange(of: phase) {
-            if phase != .active { anhalten() }
+            if phase != .active { anhalten(); ideenrunde = nil }
             if phase == .background { generation = UUID(); entwurf = Lernnotiz(); später = Lernnotiz() }
         }
         .accessibilityHidden(phase != .active)
@@ -595,7 +616,7 @@ struct JahresblattView: View {
 
     private var einstieg: some View {
         Group {
-            Text("Du probierst etwas aus und erklärst deinen Weg. Dann beantwortest du eine andere Frage. Nur diese Wahl kann Chnobel prüfen.")
+            Text("Du probierst etwas aus und erklärst deinen Weg. Dann beantwortest du eine andere Frage. Im Jahresauftrag prüft Chnobel nur diese Wahl. Nach dem Rückblick kannst du ohne Eintrag weiterüben.")
             Text("Das Reisebuch behält deine Schritte, Hilfen und Angaben. Erwachsene können sie lesen und exportieren. Text und Zeichnung bleiben nur auf diesem Blatt und verschwinden beim Schliessen oder im Hintergrund.")
             Text("Lass Namen und persönliche Angaben weg.").font(.callout)
             Button("Auftrag beginnen") { starten() }
@@ -617,7 +638,9 @@ struct JahresblattView: View {
         case .abgleichen: vergleich(b)
         case .pause: pause(b)
         case .übertragen, .vergleichen: wechsel(b)
-        case .fertig: schluss(b)
+        case .fertig:
+            if let r = ideenrunde, r.id == b.id { ideen(r) }
+            else { schluss(b) }
         }
     }
 
@@ -938,11 +961,128 @@ struct JahresblattView: View {
     @ViewBuilder
     private func schluss(_ b: Jahresmappe.Blatt) -> some View {
         Text("Dein Rückblick").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .id("jahr-rueckblick").accessibilityFocused($ideenFokus, equals: "jahr-rueckblick")
         Text(b.bericht).lineSpacing(5).accessibilityIdentifier("jahr-fertig")
         if b.frühGeübt { pauseAnzeigen(b) }
+        if let r = Jahresvergleich(b) {
+            Button {
+                anhalten()
+                ideenrunde = r
+            } label: {
+                Label("Zwei Ideen vergleichen", systemImage: "lightbulb").frame(minHeight: 44)
+            }.buttonStyle(.borderedProminent).accessibilityIdentifier("jahr-ideen")
+        }
         Button("Zur Jahresbilanz") { schliessen() }.frame(minHeight: 44)
         Button("Gleichen Jahresauftrag erneut beginnen") { starten() }
             .frame(minHeight: 44).accessibilityIdentifier("jahr-neu")
+    }
+
+    private func reagieren(_ runde: Jahresvergleich, _ aktion: Jahresvergleich.Aktion) {
+        guard phase == .active, verfügbar, !beschäftigt, blatt?.id == runde.id,
+              blatt?.phase == .fertig, ideenrunde == runde else { return }
+        var neu = runde
+        guard neu.anwenden(aktion) else { return }
+        anhalten()
+        ideenrunde = neu
+    }
+
+    @ViewBuilder private func ideen(_ r: Jahresvergleich) -> some View {
+        Button {
+            anhalten()
+            ideenrunde = nil
+        } label: {
+            Label("Zurück zum Rückblick", systemImage: "chevron.left").frame(minHeight: 44)
+        }.accessibilityIdentifier("ideen-zurueck")
+        Text("Üben ohne Eintrag").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .id("ideen-kopf").accessibilityFocused($ideenFokus, equals: "ideen-kopf")
+        Text("Die Übung ändert nichts im Heft. Beim Verlassen der App verschwindet die Auswahl.")
+            .font(.callout)
+        switch r.phase {
+        case .wählen: ideenWahl(r)
+        case .erklären: ideenVergleich(r)
+        case .selber, .aufgedeckt: ideenWechsel(r)
+        }
+    }
+
+    @ViewBuilder private func ideenWahl(_ r: Jahresvergleich) -> some View {
+        Text(r.weg.einleitung).accessibilityIdentifier("ideen-weg")
+        hören(r.weg.einleitung)
+        Text(r.karte.frage).font(.title3.bold()).accessibilityIdentifier("ideen-frage")
+        hören(r.karte.frage)
+        if r.hilfe >= 1 { ideenHilfe("Tipp", r.karte.tipp, "ideen-tipp") }
+        if r.hilfe >= 2 { ideenHilfe("Teilschritt", r.karte.schritt, "ideen-schritt") }
+        if r.hilfe < 2 {
+            Button(r.hilfe == 0 ? "Tipp anschauen" : "Teilschritt anschauen") {
+                reagieren(r, .hilfe)
+            }.frame(minHeight: 44).accessibilityIdentifier("ideen-hilfe")
+        }
+        ForEach(r.karte.ideen.indices, id: \.self) { i in
+            Button { reagieren(r, .wählen(i)) } label: {
+                Label(r.karte.ideen[i], systemImage: r.wahl == i ? "checkmark.circle.fill" : "circle")
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityAddTraits(r.wahl == i ? .isSelected : [])
+            .accessibilityIdentifier("ideen-wahl-\(i)")
+            hören(r.karte.ideen[i])
+        }
+        Button("Wahl prüfen") { reagieren(r, .bestätigen) }
+            .buttonStyle(.borderedProminent).frame(minHeight: 44)
+            .disabled(r.wahl == nil).accessibilityIdentifier("ideen-pruefen")
+        if r.hilfe == 2 {
+            Button("Lösung ohne Wertung zeigen") { reagieren(r, .vorzeigen) }
+                .frame(minHeight: 44).accessibilityIdentifier("ideen-vorzeigen")
+        }
+    }
+
+    private func ideenHilfe(_ titel: String, _ text: String, _ ziel: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(titel).font(.headline).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($ideenFokus, equals: ziel)
+            Text(text).accessibilityIdentifier(ziel)
+            hören(text)
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
+        .id(ziel)
+    }
+
+    @ViewBuilder private func ideenVergleich(_ r: Jahresvergleich) -> some View {
+        if let meldung = r.rückmeldung {
+            Text(meldung).font(.headline).accessibilityIdentifier("ideen-urteil")
+                .id("ideen-erklaerung").accessibilityFocused($ideenFokus, equals: "ideen-erklaerung")
+            hören(meldung)
+        }
+        Text(r.karte.frage).font(.title3.bold())
+        hören(r.karte.frage)
+        ForEach(r.karte.ideen.indices, id: \.self) { i in
+            let titel = (r.wahl == i ? "Deine Wahl · " : "") + (i == r.karte.richtig ? "Passt hier" : "Passt hier nicht")
+            Text(titel).font(.headline)
+            Text(r.karte.ideen[i]).accessibilityIdentifier("ideen-vergleich-\(i)")
+            hören(titel + ". " + r.karte.ideen[i])
+        }
+        Text(r.karte.grund).font(.headline).accessibilityIdentifier("ideen-grund")
+        hören(r.karte.grund)
+        Button("Eine neue Frage probieren") { reagieren(r, .wechseln) }
+            .buttonStyle(.borderedProminent).frame(minHeight: 44)
+            .accessibilityIdentifier("ideen-weiter")
+    }
+
+    @ViewBuilder private func ideenWechsel(_ r: Jahresvergleich) -> some View {
+        Text(r.karte.weiter).font(.title3.bold()).accessibilityIdentifier("ideen-neu")
+            .id("ideen-selber").accessibilityFocused($ideenFokus, equals: "ideen-selber")
+        hören(r.karte.weiter)
+        Text("Sag oder zeig deine Idee. Du vergleichst selbst.").font(.callout)
+        if r.phase == .selber {
+            Button("Meine Idee vergleichen") { reagieren(r, .aufdecken) }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                .accessibilityIdentifier("ideen-aufdecken")
+        } else {
+            ideenHilfe("Ein mögliches Beispiel", r.karte.beispiel, "ideen-beispiel")
+            Button("Übung beenden") { anhalten(); ideenrunde = nil }
+                .frame(minHeight: 44).accessibilityIdentifier("ideen-fertig")
+        }
     }
 
     private func stimmen() async {
