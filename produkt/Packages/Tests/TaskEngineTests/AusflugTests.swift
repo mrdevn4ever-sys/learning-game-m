@@ -179,6 +179,95 @@ struct AusflugTests {
         }
     }
 
+    @Test func alleTeilmengenDerSechsWegnahmebilderMitAnsageUndRuecknahme() throws {
+        var bilder = 0, mengen = 0
+        func prüfen(_ start: Reisematerial, _ n: Int, _ name: String, _ gruppe: String,
+                    _ weg: String, _ da: String, _ auftrag: String) throws {
+            let anleitung = auftrag + " Tippe noch einmal, um das rückgängig zu machen."
+            try #require(start.wegnahme && start.anzahl == n && start.markiert.isEmpty)
+            #expect(start.gruppen.map(\.name) == [gruppe])
+            #expect(start.bildanleitung == anleitung)
+            var ungültig = start
+            for i in [Int.min, -1, n, Int.max] {
+                ungültig.markieren(i)
+                #expect(ungültig.bildname(i) == nil && ungültig == start)
+            }
+            bilder += 1
+            for maske in 0..<(1 << n) {
+                let wahl = (0..<n).filter { maske & (1 << $0) != 0 }
+                let rest = (0..<n).filter { !wahl.contains($0) }
+                var bild = start
+                for i in wahl.reversed() { bild.markieren(i) }
+                #expect(bild.markiert == Set(wahl))
+                #expect(bild.bildstand == "\(wahl.count) \(weg) · \(rest.count) \(da)")
+                let namen = (0..<n).map { "\(name) \($0 + 1), \(wahl.contains($0) ? weg : da)" }
+                let gehört = (0..<n).compactMap { bild.bildname($0) }
+                #expect(gehört == namen)
+                let fort = wahl.count == 1 ? "ist 1 \(name)" : "sind \(wahl.count) \(gruppe)"
+                let hier = rest.count == 1 ? "1 \(name) ist" : "\(rest.count) \(gruppe) sind"
+                let ton = "Am Anfang sind \(n) \(gruppe) \(da). " +
+                    "In deinem Bild \(fort) \(weg). \(hier) \(da). " + anleitung
+                #expect(bild.bildansage == ton)
+                var leer = bild
+                leer.leeren()
+                #expect(leer == start)
+                for i in wahl { bild.markieren(i) }
+                #expect(bild == start)
+                mengen += 1
+            }
+        }
+        for (klasse, f, halt, probe) in try haltepunkte() where halt == 0 && klasse <= 2 {
+            let alt = try #require(Reiseprobe.hilfe(f, klasse: klasse))
+            let neu = probe.material
+            switch (klasse, f.weg) {
+            case (1, .schiff):
+                try prüfen(alt, 4, "Möwe", "Möwen", "weggeflogen", "auf dem Steg",
+                           "Tippe auf jede Möwe, die wegfliegt.")
+                try prüfen(neu, 6, "Ente", "Enten", "weggeschwommen", "am Steg",
+                           "Tippe auf jede Ente, die wegschwimmt.")
+            case (2, .zug):
+                let auftrag = "Tippe für jede Person, die sich setzt, auf einen freien Platz."
+                try prüfen(alt, 8, "Platz", "Plätze", "besetzt", "frei", auftrag)
+                try prüfen(neu, 10, "Platz", "Plätze", "besetzt", "frei", auftrag)
+            case (2, .schiff):
+                let auftrag = "Tippe auf jedes Kind, das an Bord geht."
+                try prüfen(alt, 9, "Kind", "Kinder", "an Bord", "am Steg", auftrag)
+                try prüfen(neu, 12, "Kind", "Kinder", "an Bord", "am Ufer", auftrag)
+            default: continue
+            }
+        }
+        #expect(bilder == 6 && mengen == 5_968)
+    }
+
+    @Test func keineWegnahmeBeiDenUebrigenBildernUndUhren() throws {
+        var bilder = 0, uhren = 0
+        for (klasse, f, halt, probe) in try haltepunkte() {
+            if halt == 0 && (klasse == 2 || (klasse == 1 && f.weg == .schiff)) { continue }
+            let alt = try #require(Reiseprobe.hilfe(f, klasse: klasse))
+            for var bild in [alt, probe.material] {
+                #expect(!bild.wegnahme && bild.bildname(0) == nil)
+                if klasse >= 3 {
+                    #expect(bild.bildanleitung.isEmpty && bild.bildstand.isEmpty && bild.bildansage.isEmpty)
+                    uhren += 1
+                    continue
+                }
+                let anleitung = "Tippe auf die Bilder. Ein zweites Tippen nimmt das Häkchen weg."
+                let reihe = bild.gruppen.map { $0.zahl == 1 ? $0.name : "\($0.name). \($0.zahl)" }
+                let anfang = anleitung + " " + reihe.joined(separator: ". ")
+                #expect(bild.bildanleitung == anleitung && bild.bildstand == "Markiert · 0")
+                #expect(bild.bildansage == anfang + ". Markiert sind 0.")
+                for i in 0..<bild.anzahl {
+                    bild.markieren(i)
+                    #expect(bild.bildname(i) == nil)
+                    #expect(bild.bildstand == "Markiert · \(i + 1)")
+                    #expect(bild.bildansage == anfang + ". Markiert sind \(i + 1).")
+                }
+                bilder += 1
+            }
+        }
+        #expect(bilder == 18 && uhren == 48)
+    }
+
     @Test func zeitwerkzeugNurMitUhrenAusDerFrage() throws {
         var zähler = 0
         for (k, f, _, p) in try haltepunkte() where k >= 3 {
@@ -521,5 +610,51 @@ struct AusflugTests {
         try #require(h.anwenden(.fortsetzen(1), zeit: t) == true)
         ablehnen(&h, .tipp)
         #expect(h.album == vorher)
+    }
+
+    @Test func offeneWahlZeigtNurDieEigeneAntwortUndSchuetztDasMaterial() throws {
+        for kanton in [Reisekanton.luzern, .bern] {
+            for klasse in 1...6 {
+                for weg in Ausflug.Weg.allCases {
+                    var h = Lernreise()
+                    h.anwenden(.profil(kanton, klasse), zeit: t)
+                    try setze(&h, .fahren(weg))
+                    for i in 0..<3 {
+                        let f = try #require(h.album.offen(kanton, klasse)?.fahrt)
+                        #expect(f.halt?.offeneWahl == nil && f.nachlegen(klasse: klasse, halt: i) == nil)
+                        for j in 0..<3 {
+                            try setze(&h, .wählen(j))
+                            let halt = try #require(h.album.offen(kanton, klasse)?.fahrt?.halt)
+                            #expect(halt.offeneWahl == halt.aufgabe.antworten[j])
+                            #expect(halt.rückmeldung == nil && halt.ansage(.ergebnis) == nil)
+                        }
+                        try setze(&h, .prüfen)
+                        let danach = try #require(h.album.offen(kanton, klasse)?.fahrt)
+                        #expect(danach.halt?.offeneWahl == nil && danach.halt?.rückmeldung != nil)
+                        #expect(danach.nachlegen(klasse: klasse, halt: i) == Reiseprobe.hilfe(danach, klasse: klasse))
+                        #expect(danach.nachlegen(klasse: klasse, halt: i+1) == nil)
+                        try setze(&h, .weiter)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func alteBuchseiteGibtFrischesMaterialOhneAntwortOderBerichtZuAendern() throws {
+        var h = Lernreise()
+        h.anwenden(.profil(.luzern, 2), zeit: t)
+        try fertig(&h, .zug, tipp: false, falsch: true)
+        try setze(&h, .vormerken(.zug))
+        try setze(&h, .ort(.see))
+        try setze(&h, .eintragen)
+        let alt = h
+        let f = try #require(h.album.seiten(.luzern, 2).first?.buchfahrt)
+        for i in [Int.min, -1, 3, Int.max] { #expect(f.nachlegen(klasse: 2, halt: i) == nil) }
+        for k in [0, 1, 3, 7] { #expect(f.nachlegen(klasse: k, halt: 0) == nil) }
+        var material = try #require(f.nachlegen(klasse: 2, halt: 0))
+        for i in 0..<5 { material.markieren(i) }
+        #expect(material.bildstand == "5 besetzt · 3 frei")
+        #expect(f.nachlegen(klasse: 2, halt: 0)?.markiert.isEmpty == true)
+        #expect(h == alt && h.bericht() == alt.bericht())
     }
 }

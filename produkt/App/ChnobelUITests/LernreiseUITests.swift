@@ -43,6 +43,7 @@ final class LernreiseUITests: XCTestCase {
         }
         XCTAssertTrue(erreichbar, id)
         XCTAssertTrue(button.isEnabled || button.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
+        XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 5), id)
         button.tap()
     }
 
@@ -74,8 +75,25 @@ final class LernreiseUITests: XCTestCase {
                     XCTAssertTrue(app.buttons["ausflug-wahl-0"].isSelected)
                     XCTAssertFalse(app.staticTexts["ausflug-antwort"].exists)
                 }
+                XCTAssertTrue(app.buttons["ausflug-wahl-0"].wait(for: \.isSelected, toEqual: true, timeout: 8))
+                XCTAssertTrue(app.staticTexts["ausflug-offen"].waitForExistence(timeout: 8))
+                XCTAssertFalse(app.staticTexts["ausflug-antwort"].exists)
                 tap("ausflug-pruefen", app)
-                XCTAssertTrue(app.staticTexts["ausflug-antwort"].waitForExistence(timeout: 8))
+                let antwort = app.staticTexts["ausflug-antwort"]
+                let vorhanden = antwort.waitForExistence(timeout: 8)
+                XCTAssertFalse(app.staticTexts["ausflug-speicherfehler"].exists)
+                XCTAssertFalse(app.buttons["ausflug-pruefen"].exists)
+                XCTAssertFalse(app.staticTexts["ausflug-offen"].exists)
+                // Ein eigener Fehlerort pro Halt, auch im gekürzten Protokoll.
+                switch (weg, i) {
+                case ("zug", 0): XCTAssertTrue(vorhanden && antwort.label.contains("2 Kinder waren schon da"))
+                case ("zug", 1): XCTAssertTrue(vorhanden && antwort.label.contains("Fuchswagen ist ganz vorne"))
+                case ("zug", 2): XCTAssertTrue(vorhanden && antwort.label.contains("Deine Wahl passt"))
+                case ("schiff", 0): XCTAssertTrue(vorhanden && antwort.label.contains("5 wären es"))
+                case ("schiff", 1): XCTAssertTrue(vorhanden && antwort.label.contains("Deine Wahl passt"))
+                case ("schiff", 2): XCTAssertTrue(vorhanden && antwort.label.contains("Der letzte Ton war schon kurz"))
+                default: XCTFail("Unbekannter Halt")
+                }
                 if weg == "zug" && i == 0 {
                     tap("ausflug-neu", app)
                     XCTAssertFalse(app.staticTexts["fahrt-weg"].exists)
@@ -110,6 +128,12 @@ final class LernreiseUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["ausflug-buch"].waitForExistence(timeout: 8))
         XCTAssertEqual(app.staticTexts["ausflug-titel"].label, "Mit dem Zug nach Luzern · Seeufer")
         XCTAssertFalse(app.buttons["ausflug-eintragen"].exists)
+        tap("ausflug-buch-nachlegen-0", app)
+        XCTAssertTrue(app.staticTexts["fahrt-auftrag"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["fahrt-auftrag"].label.contains("Am Fenster sitzen"))
+        XCTAssertFalse(app.buttons["fahrt-pruefen"].exists)
+        tap("fahrt-zurueck", app)
+        XCTAssertTrue(app.staticTexts["ausflug-buch"].waitForExistence(timeout: 8))
     }
 
     @MainActor func testLernreiseRetainsUnconfirmedAnswerAcrossRestart() {

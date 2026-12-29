@@ -826,6 +826,80 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("bildweg-ergebnis", app).exists)
     }
 
+    @MainActor func testZaehlbilderVergleichenUndErneutProbieren() {
+        let app = start()
+        tippe("lernreise-bilder", app)
+        tippe("bildweg-gruppe-0", app)
+        tippe("bildweg-start-menge", app)
+        warteAufText("bildweg-wahl-1", "Anzahl 3", app)
+        tippe("bildweg-wahl-1", app)
+        XCTAssertFalse(element("bildweg-paar-0", app).exists)
+        XCTAssertFalse(element("bildweg-grund", app).exists)
+        tippe("bildweg-pruefen", app)
+        warteAufText("bildweg-paar-2", "Ein Punkt und ein Bild", app)
+        warteAufText("bildweg-paar-3", "Ein Punkt ohne Bild", app)
+        warteAufText("bildweg-grund", "Einem Punkt fehlt ein Bild", app)
+        XCTAssertFalse(element("bildweg-paar-4", app).exists)
+        tippe("bildweg-weiter", app)
+        for i in 2...6 {
+            warteAufText("bildweg-nummer", "Bild \(i) von 6", app)
+            tippe("bildweg-auslassen", app)
+        }
+        warteAufText("bildweg-nummer", "Noch einmal", app)
+        warteAufText("bildweg-wahl-1", "Anzahl 4", app)
+        XCTAssertFalse(element("bildweg-paar-3", app).exists)
+        XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+        tippe("bildweg-wahl-1", app)
+        tippe("bildweg-pruefen", app)
+        warteAufText("bildweg-ergebnis", "Das passt", app)
+        warteAufText("bildweg-paar-3", "Ein Punkt und ein Bild", app)
+        tippe("bildweg-weiter", app)
+        warteAufText("bildweg-bilanz", "Bestätigt · 2", app)
+        warteAufText("bildweg-bilanz", "Ohne Antwort · 5", app)
+    }
+
+    @MainActor func testFreiePlaetzeBleibenNachDerWahlPruefbar() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["2. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["2. Klasse"].tap()
+        tippe("lernreise-ausflug", app)
+        tippe("ausflug-fahren-zug", app)
+        tippe("ausflug-tipp", app)
+        tippe("ausflug-material", app)
+        warteAufText("fahrt-anzahl", "0 besetzt · 8 frei", app)
+        for i in 0..<5 { tippe("fahrt-bild-\(i)", app) }
+        warteAufText("fahrt-anzahl", "5 besetzt · 3 frei", app)
+        warteAufText("fahrt-bild-0", "Platz 1, besetzt", app)
+        tippe("fahrt-bild-0", app)
+        warteAufText("fahrt-bild-0", "Platz 1, frei", app)
+        warteAufText("fahrt-anzahl", "4 besetzt · 4 frei", app)
+        tippe("fahrt-zurueck", app)
+        XCTAssertFalse(finde("ausflug-pruefen", app).isEnabled)
+        XCTAssertFalse(element("ausflug-nachlegen", app).exists)
+        tippe("ausflug-wahl-1", app)
+        warteAufText("ausflug-offen", "5 Plätze", app)
+        tippe("ausflug-pruefen", app)
+        warteAufText("ausflug-antwort", "5 Plätze sind jetzt besetzt", app)
+        tippe("ausflug-nachlegen", app)
+        warteAufText("fahrt-anzahl", "0 besetzt · 8 frei", app)
+        tippe("fahrt-bild-2", app)
+        warteAufText("fahrt-anzahl", "1 besetzt · 7 frei", app)
+        tippe("fahrt-leeren", app)
+        warteAufText("fahrt-anzahl", "0 besetzt · 8 frei", app)
+        tippe("fahrt-zurueck", app)
+        XCTAssertTrue(finde("ausflug-wahl-1", app).isSelected)
+        XCTAssertFalse(element("ausflug-pruefen", app).exists)
+        tippe("ausflug-neu", app)
+        warteAufText("fahrt-anzahl", "0 besetzt · 10 frei", app)
+        XCTAssertFalse(element("fahrt-weg", app).exists)
+        tippe("fahrt-zurueck", app)
+        warteAufText("ausflug-antwort", "5 Plätze sind jetzt besetzt", app)
+        tippe("ausflug-weiter", app)
+        warteAufText("ausflug-titel", "Halt 2 von 3", app)
+        XCTAssertFalse(element("ausflug-offen", app).exists)
+    }
+
     @MainActor func testBildspracheWechseltZwischenLuzernUndBern() {
         let app = start()
         tippe("lernreise-klasse", app)
@@ -872,6 +946,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("bildweg-pruefen", app)
         XCTAssertTrue(finde("bildweg-ergebnis", app).label.contains("Das passt!"))
         XCTAssertEqual(finde("bildweg-name-franzoesisch", app).label, "le chat")
+        XCTAssertEqual(finde("bildweg-wort-auftrag", app).label, "le chat")
+        XCTAssertFalse(element("bildweg-wort-gewaehlt", app).exists)
         XCTAssertEqual(finde("bildweg-satz-franzoesisch", app).label, "Le chat dort dans le panier.")
         tippe("bildweg-schliessen", app)
         XCTAssertTrue(element("bildweg-schliessen", app).waitForNonExistence(timeout: 8))
@@ -4504,12 +4580,13 @@ final class LernmaterialUITests: XCTestCase {
         }
     }
 
-    @MainActor private func neuerBildhinweis(_ app: XCUIApplication,
-                                             file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
-        XCTAssertTrue(element("bildweg-hilfe", app).waitForNonExistence(timeout: 8), file: file, line: line)
+    @MainActor private func neuerBildhinweis(_ app: XCUIApplication) -> XCUIElement {
+        let entfernt = element("bildweg-hilfe", app).waitForNonExistence(timeout: 8)
         let hinweis = element("bildweg-hinweis", app)
-        XCTAssertTrue(hinweis.waitForExistence(timeout: 12), file: file, line: line)
-        sichtbarerAnfang("bildweg-hinweis", app, file: file, line: line)
+        XCTAssertFalse(element("bildweg-fehler", app).exists, "Speichern des Bildhinweises")
+        XCTAssertTrue(entfernt, "Hilfetaste blieb nach dem Öffnen sichtbar")
+        XCTAssertTrue(hinweis.waitForExistence(timeout: 12), "Bildhinweis fehlt")
+        sichtbarerAnfang("bildweg-hinweis", app)
         return hinweis
     }
 

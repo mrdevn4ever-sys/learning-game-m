@@ -80,6 +80,44 @@ public struct Reisematerial: Equatable, Sendable {
     public var jetzt: Int { start + schritte.reduce(0, +) }
     public var anzahl: Int { gruppen.reduce(0) { $0 + $1.zahl } }
 
+    /// Das Bild kennt die beiden Zustände, aber keine Sollmenge.
+    private struct Wegnahme: Equatable, Sendable {
+        let name, markiert, übrig, anleitung: String
+    }
+    private var wechsel: Wegnahme?
+    public var wegnahme: Bool { wechsel != nil }
+
+    public var bildanleitung: String {
+        guard !gruppen.isEmpty else { return "" }
+        guard let wechsel else { return "Tippe auf die Bilder. Ein zweites Tippen nimmt das Häkchen weg." }
+        return wechsel.anleitung + " Tippe noch einmal, um das rückgängig zu machen."
+    }
+
+    public var bildstand: String {
+        guard !gruppen.isEmpty else { return "" }
+        guard let wechsel else { return "Markiert · \(markiert.count)" }
+        return "\(markiert.count) \(wechsel.markiert) · \(anzahl - markiert.count) \(wechsel.übrig)"
+    }
+
+    public var bildansage: String {
+        guard let gruppe = gruppen.first else { return "" }
+        guard let wechsel else {
+            let reihe = gruppen.map { $0.zahl == 1 ? $0.name : "\($0.name). \($0.zahl)" }
+            return bildanleitung + " " + reihe.joined(separator: ". ") + ". Markiert sind \(markiert.count)."
+        }
+        let weg = markiert.count, rest = anzahl - weg
+        let fort = weg == 1 ? "ist 1 \(wechsel.name)" : "sind \(weg) \(gruppe.name)"
+        let da = rest == 1 ? "1 \(wechsel.name) ist" : "\(rest) \(gruppe.name) sind"
+        return "Am Anfang sind \(anzahl) \(gruppe.name) \(wechsel.übrig). " +
+            "In deinem Bild \(fort) \(wechsel.markiert). \(da) \(wechsel.übrig). " + bildanleitung
+    }
+
+    public func bildname(_ i: Int) -> String? {
+        guard let wechsel, (0..<anzahl).contains(i) else { return nil }
+        let stand = markiert.contains(i) ? wechsel.markiert : wechsel.übrig
+        return "\(wechsel.name) \(i + 1), \(stand)"
+    }
+
     public static func uhr(_ minute: Int) -> String {
         guard (0..<1440).contains(minute) else { return "" }
         let h = minute / 60, m = minute % 60
@@ -138,6 +176,11 @@ public struct Reisematerial: Equatable, Sendable {
             gruppen = neu ? [a, b, a, b, a] : [a, b, a, b]
         case (1, .schiff, 0):
             gruppen = [Gruppe(neu ? "Enten" : "Möwen", "bird", neu ? 6 : 4)]
+            wechsel = neu
+                ? Wegnahme(name: "Ente", markiert: "weggeschwommen", übrig: "am Steg",
+                           anleitung: "Tippe auf jede Ente, die wegschwimmt.")
+                : Wegnahme(name: "Möwe", markiert: "weggeflogen", übrig: "auf dem Steg",
+                           anleitung: "Tippe auf jede Möwe, die wegfliegt.")
         case (1, .schiff, 1):
             gruppen = neu ? [Gruppe("Ente", "🦆"), Gruppe("Schwan", "🦢"), Gruppe("Küken", "🐥")] :
                 [Gruppe("Stern", "star"), Gruppe("Mond", "moon"), Gruppe("Sonne", "sun.max")]
@@ -145,12 +188,18 @@ public struct Reisematerial: Equatable, Sendable {
             let a = neu ? Gruppe("Laut", "speaker.wave.3") : Gruppe("Kurz", "circle.fill")
             let b = neu ? Gruppe("Leise", "speaker.wave.1") : Gruppe("Lang", "minus")
             gruppen = neu ? [a, b, a, b] : [a, b, a]
-        case (2, .zug, 0): gruppen = [Gruppe("Freie Plätze", "chair", neu ? 10 : 8)]
+        case (2, .zug, 0):
+            gruppen = [Gruppe("Plätze", "chair", neu ? 10 : 8)]
+            wechsel = Wegnahme(name: "Platz", markiert: "besetzt", übrig: "frei",
+                               anleitung: "Tippe für jede Person, die sich setzt, auf einen freien Platz.")
         case (2, .zug, 1): gruppen = (neu ? ["3", "6", "9"] : ["2", "4", "6"]).map { Gruppe($0, "tram") }
         case (2, .zug, 2):
             gruppen = [Gruppe(neu ? "Rote Koffer" : "Erste Familie", "suitcase", neu ? 9 : 7),
                        Gruppe(neu ? "Blaue Koffer" : "Zweite Familie", "suitcase.fill", neu ? 7 : 6)]
-        case (2, .schiff, 0): gruppen = [Gruppe("Am Ufer", kind, neu ? 12 : 9)]
+        case (2, .schiff, 0):
+            gruppen = [Gruppe("Kinder", kind, neu ? 12 : 9)]
+            wechsel = Wegnahme(name: "Kind", markiert: "an Bord", übrig: neu ? "am Ufer" : "am Steg",
+                               anleitung: "Tippe auf jedes Kind, das an Bord geht.")
         case (2, .schiff, 1): gruppen = (neu ? ["14", "11", "8"] : ["9", "7", "5"]).map { Gruppe($0, "water.waves") }
         case (2, .schiff, 2):
             gruppen = [Gruppe(neu ? "Vorne" : "Oben", "hand.raised", neu ? 6 : 8),

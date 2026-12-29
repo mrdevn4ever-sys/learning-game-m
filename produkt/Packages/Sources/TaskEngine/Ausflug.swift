@@ -37,6 +37,13 @@ public struct Ausflug: Equatable, Sendable {
         public fileprivate(set) var wahl: Int?
         public fileprivate(set) var bestätigt = false
 
+        /// Nur die eigene noch offene Wahl. Keine Lösung und keine
+        /// Vermutung über den gewählten Rechenweg.
+        public var offeneWahl: String? {
+            guard !bestätigt, let wahl, aufgabe.antworten.indices.contains(wahl) else { return nil }
+            return aufgabe.antworten[wahl]
+        }
+
         public var rückmeldung: String? {
             guard bestätigt, let wahl else { return nil }
             let start = wahl == aufgabe.richtig ? "Deine Wahl passt." : aufgabe.fehler[wahl]
@@ -59,6 +66,15 @@ public struct Ausflug: Equatable, Sendable {
         public fileprivate(set) var position = 0
         public var fertig: Bool { position == halte.count }
         public var halt: Halt? { fertig ? nil : halte[position] }
+
+        /// Dieselbe Ausgangslage wieder aufbauen, auch bei einer später
+        /// aufgeschlagenen Buchseite. Nur bestätigte Halte sind zugänglich.
+        public func nachlegen(klasse: Int, halt index: Int) -> Reisematerial? {
+            guard halte.indices.contains(index), halte[index].bestätigt,
+                  halte.map(\.aufgabe) == Fahrplan.karten(weg, klasse: klasse) else { return nil }
+            return Reisematerial(klasse: klasse, weg: weg, halt: index, neu: false,
+                                 frage: halte[index].aufgabe.frage)
+        }
 
         fileprivate mutating func ändern(_ schritt: Schritt) -> Bool {
             guard var blatt = halt else { return false }

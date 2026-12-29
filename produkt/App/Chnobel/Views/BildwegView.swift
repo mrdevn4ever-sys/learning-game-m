@@ -12,6 +12,7 @@ struct BildwegView: View {
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
     @Environment(\.dynamicTypeSize) private var grösse
+    @Environment(\.horizontalSizeClass) private var breite
     @State private var gruppe: Int?
     @State private var artikel: Bildwort?
     @State private var aufhören = false
@@ -281,7 +282,7 @@ struct BildwegView: View {
     private func wörterbuch(_ bild: Bildwort) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Bildmotiv(id: bild.id, seite: 220).frame(maxWidth: .infinity)
-                .accessibilityElement(children: .ignore).accessibilityLabel(Text(bild.merkmal))
+                .accessibilityHidden(true)
             Text(bild.merkmal).font(.title3)
             ForEach(sprachen, id: \.self) { fach in
                 wortkarte(bild, fach)
@@ -411,8 +412,12 @@ struct BildwegView: View {
     }
 
     private func optionen(_ r: Bildheft.Runde, _ k: Bildheft.Karte) -> some View {
-        let breite: CGFloat = grösse.isAccessibilitySize ? 210 : 140
-        return LazyVGrid(columns: [GridItem(.adaptive(minimum: breite), spacing: 12)], spacing: 12) {
+        // Alle drei Tasten bleiben auch ausserhalb des sichtbaren
+        // Abschnitts für die Tastatur erreichbar.
+        let layout = breite == .compact || grösse >= .xxLarge
+            ? AnyLayout(VStackLayout(spacing: 12))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+        return layout {
             ForEach(k.auswahl.indices, id: \.self) { i in
                 bildwahl(k, i, gewählt: r.wahl == i, hilfe: r.hilfe)
             }
@@ -428,6 +433,8 @@ struct BildwegView: View {
         }
         return Button { senden(.wählen(i)) } label: {
             VStack(spacing: 6) {
+                Text("Taste \(i + 1)").font(.caption.bold())
+                    .fixedSize(horizontal: false, vertical: true)
                 Bildmenge(option: option, rahmen: hilfe && k.spiel == .menge)
                     .frame(maxWidth: .infinity, minHeight: 145)
                 Image(systemName: gewählt ? "checkmark.circle.fill" : "circle")
@@ -442,7 +449,9 @@ struct BildwegView: View {
             }.contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
         .accessibilityLabel(Text(label))
+        .accessibilityHint(Text("Mit Taste \(i + 1) wählen. Danach die Wahl prüfen."))
         .accessibilityAddTraits(gewählt ? .isSelected : [])
         .accessibilityIdentifier("bildweg-wahl-\(i)")
     }
@@ -458,12 +467,23 @@ struct BildwegView: View {
         if k.spiel == .reihe {
             Bildreihe(karte: k, gruppiert: true)
         } else if k.spiel == .menge {
-            Punkterahmen(anzahl: k.punkte, zählen: false)
+            mengenvergleich(eintrag, bild: gewählt.bild)
+        } else if case .wort(let fach) = k.spiel {
+            Text(k.vorlage).font(.title.bold()).fixedSize(horizontal: false, vertical: true)
+                .environment(\.locale, fach.sprachort)
+                .accessibilityIdentifier("bildweg-wort-auftrag")
+            hörbar(k.vorlage, fach: fach, id: "wort-auftrag", titel: "Gesuchtes Wort hören")
         } else if k.spiel == .rätsel {
             Text(k.vorlage).font(.headline)
         }
         if !eintrag.passt {
             vergleich(gewählt, titel: "Deine Wahl", symbol: "hand.tap.fill", rahmen: k.spiel == .menge)
+            if case .wort(let fach) = k.spiel, fach != .deutsch {
+                Text(gewählt.bild.name(fach)).font(.title3.bold())
+                    .environment(\.locale, fach.sprachort)
+                    .accessibilityIdentifier("bildweg-wort-gewaehlt")
+                hörbar(gewählt.bild.name(fach), fach: fach, id: "wort-gewaehlt", titel: "Wort zu deiner Wahl hören")
+            }
         }
         vergleich(richtig, titel: "Das passt dazu", symbol: "checkmark.circle.fill", rahmen: k.spiel == .menge)
         if streifen == nil {
@@ -584,6 +604,41 @@ struct BildwegView: View {
                 Label("Satz nachbauen", systemImage: "text.badge.plus").frame(minHeight: 44)
             }.buttonStyle(.bordered).accessibilityIdentifier("streifen-start")
         }
+    }
+
+    private func mengenvergleich(_ eintrag: Bildheft.Eintrag, bild: Bildwort) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Was gehört zusammen?").font(.headline).accessibilityAddTraits(.isHeader)
+            Text("Links siehst du die Punkte. Rechts siehst du die Bilder deiner Wahl.")
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(Array(eintrag.paare.enumerated()), id: \.offset) { i, paar in
+                HStack(spacing: 10) {
+                    ZStack {
+                        if paar == .bildAllein {
+                            Circle().strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [4, 4]))
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Circle().fill(.indigo)
+                        }
+                    }.frame(width: 23, height: 23)
+                    Image(systemName: paar == .zusammen ? "arrow.left.and.right" : "questionmark")
+                        .frame(width: 28)
+                    if paar == .punktAllein {
+                        RoundedRectangle(cornerRadius: 8)
+                            .strokeBorder(style: StrokeStyle(lineWidth: 2, dash: [4, 4]))
+                            .foregroundStyle(.secondary).frame(width: 46, height: 46)
+                    } else {
+                        Bildmotiv(id: bild.id, seite: 46).frame(width: 46, height: 46)
+                    }
+                    Text(paar.beschreibung).fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("Reihe \(i + 1). " + paar.beschreibung))
+                .accessibilityIdentifier("bildweg-paar-\(i)")
+            }
+        }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 16))
     }
 
     private func vergleich(_ option: Bildheft.Wahl, titel: String, symbol: String, rahmen: Bool) -> some View {

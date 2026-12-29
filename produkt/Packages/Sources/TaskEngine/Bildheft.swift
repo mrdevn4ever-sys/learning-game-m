@@ -157,13 +157,57 @@ public struct Bildheft: Equatable, Sendable {
         public let vorlesen: Bool
         public let zeit: Int64
         public var passt: Bool { wahl == karte.richtig }
-        public var erklärung: String {
-            if case .satz = karte.spiel, !passt {
-                let anderes = karte.auswahl[wahl].bild
-                return "Du hast dieses Bild gewählt. " + anderes.wort + ". " + anderes.merkmal
-                    + " Im Satz geht es um ein anderes Bild. " + karte.motiv.wort + ". " + karte.grund
+        /// Die Zeilen verbinden die Punkte der Vorlage mit den wirklich
+        /// gewählten Bildern. Erst nach der ausdrücklichen Prüfung verfügbar.
+        public enum Paar: Equatable, Sendable {
+            case zusammen, punktAllein, bildAllein
+            public var beschreibung: String {
+                switch self {
+                case .zusammen: "Ein Punkt und ein Bild"
+                case .punktAllein: "Ein Punkt ohne Bild"
+                case .bildAllein: "Ein Bild ohne Punkt"
+                }
             }
-            return karte.grund
+        }
+
+        public var paare: [Paar] {
+            guard karte.spiel == .menge else { return [] }
+            let bilder = karte.auswahl[wahl].anzahl
+            return (0..<max(karte.punkte, bilder)).map { i in
+                if i >= bilder { return Paar.punktAllein }
+                if i >= karte.punkte { return Paar.bildAllein }
+                return Paar.zusammen
+            }
+        }
+
+        public var erklärung: String {
+            guard !passt else { return karte.grund }
+            let andere = karte.auswahl[wahl]
+            let bild = andere.bild
+            switch karte.spiel {
+            case .menge:
+                let punkte = karte.punkte
+                let bilder = andere.anzahl
+                let start = (punkte == 1 ? "Ein Punkt" : "\(punkte) Punkte")
+                    + (bilder == 1 ? " und ein Bild. " : " und \(bilder) Bilder. ")
+                let differenz = punkte - bilder
+                if differenz > 0 {
+                    let rest = differenz == 1 ? "Einem Punkt fehlt ein Bild." :
+                        "\(differenz) Punkten fehlt noch je ein Bild."
+                    return start + rest + " Gib jedem Punkt genau ein Bild."
+                }
+                let rest = differenz == -1 ? "Ein Bild bleibt übrig." : "\(-differenz) Bilder bleiben übrig."
+                return start + rest + " Lege die Bilder ohne Punkt zur Seite."
+            case .reihe:
+                return "Du hast «" + bild.wort + "» gewählt. " + karte.grund
+                    + " Schau an dieser Stelle in der ersten Gruppe nach. Dort findest du «" + karte.motiv.wort + "»."
+            case .satz:
+                return "Du hast dieses Bild gewählt. " + bild.wort + ". " + bild.merkmal
+                    + " Im Satz geht es um ein anderes Bild. " + karte.motiv.wort + ". " + karte.grund
+            case .paar, .wort, .rätsel:
+                return "Deine Wahl war «" + bild.wort + "». " + bild.merkmal
+                    + " Vergleiche das mit «" + karte.motiv.wort + "». " + karte.motiv.merkmal
+            }
         }
         public var bericht: String {
             let k = karte
@@ -178,7 +222,7 @@ public struct Bildheft: Equatable, Sendable {
                 zeilen.append("Dieselbe Menge mit anderem Motiv. Zuerst gezeigt · " + k.motiv.wort)
             }
             if case .satz = k.spiel {
-                zeilen.append("Satz und Bild zugeordnet. Das Nachbauen von Sätzen wird nicht gespeichert. Die Wahl allein belegt kein Hörverständnis.")
+                zeilen.append("Bild zum Satz ausgewählt. Das Nachbauen von Sätzen wird nicht gespeichert. Die Wahl allein belegt kein Hörverständnis.")
             }
             if vorlesen { zeilen.append("Ton angefordert. Ob das Kind zugehört hat, bleibt offen.") }
             zeilen.append("Die Auswahl belegt weder selbstständiges Lesen noch freies Benennen.")

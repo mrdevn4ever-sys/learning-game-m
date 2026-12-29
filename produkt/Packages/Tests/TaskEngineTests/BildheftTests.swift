@@ -258,4 +258,131 @@ struct BildheftTests {
         #expect(bericht.contains("Zuerst gezeigt · " + k.motiv.wort))
         #expect(!bericht.contains("bild-v1-" + k.motiv.id))
     }
+
+    /// Alle Gruppen, alle 30 Anordnungen, beide Durchgänge und alle
+    /// drei Wahlen. Die Fehlerbilder werden aus den Zeilen nachgezählt.
+    @Test func jederPunktBekommtHoechstensEinBild() throws {
+        var fälle = 0, fehler = 0
+        var häufigkeit = [Int: Int]()
+        for gruppe in Bildwort.gruppen.indices {
+            var heft = Bildheft()
+            func spiele(_ zug: Bildheft.Zug) throws {
+                let revision = heft.revision
+                let ok = heft.anwenden(zug, revision: revision, ort: ort, zeit: 80)
+                try #require(ok)
+            }
+            for _ in 0..<30 {
+                try spiele(.starten(gruppe, .menge))
+                for nr in 0..<12 {
+                    let k = try #require(heft.runde(ort)?.karte)
+                    #expect(k.wiederholt == (nr >= 6))
+                    for i in k.auswahl.indices {
+                        let vergleich = Bildheft.Eintrag(ort: ort, karte: k, wahl: i, hilfe: false, vorlesen: false, zeit: 80)
+                        let zeilen = vergleich.paare
+                        let gewählt = k.auswahl[i].anzahl
+                        let punkte = zeilen.filter { $0 != .bildAllein }.count
+                        let bilder = zeilen.filter { $0 != .punktAllein }.count
+                        #expect(punkte == k.punkte && bilder == gewählt)
+                        #expect(zeilen.count == max(punkte, bilder))
+                        #expect(zeilen.prefix(min(punkte, bilder)).allSatisfy { $0 == .zusammen })
+                        #expect(vergleich.passt == (punkte == bilder))
+                        häufigkeit[punkte * 10 + bilder, default: 0] += 1
+                        fälle += 1
+                        let grund = vergleich.erklärung
+                        if punkte == bilder {
+                            #expect(grund == k.grund)
+                        } else {
+                            fehler += 1
+                            #expect(!grund.contains("Beide Gruppen"))
+                            #expect(grund.contains(punkte == 1 ? "Ein Punkt" : "\(punkte) Punkte"))
+                            #expect(grund.contains(bilder == 1 ? "ein Bild" : "\(bilder) Bilder"))
+                            switch punkte - bilder {
+                            case 1: #expect(grund.contains("Einem Punkt fehlt ein Bild."))
+                            case 2: #expect(grund.contains("2 Punkten fehlt noch je ein Bild."))
+                            case -1: #expect(grund.contains("Ein Bild bleibt übrig."))
+                            case -2: #expect(grund.contains("2 Bilder bleiben übrig."))
+                            default: Issue.record("Unerwarteter Zählabstand")
+                            }
+                        }
+                    }
+                    try spiele(.wählen((k.richtig + 1) % 3))
+                    try spiele(.prüfen)
+                    try spiele(.weiter)
+                }
+                try spiele(.schliessen)
+            }
+        }
+        #expect(fälle == 8_640 && fehler == 5_760)
+        #expect(häufigkeit.count == 18 && Set(häufigkeit.values) == [480])
+    }
+
+    @Test func eigeneWahlBleibtBisZumPruefenUnbewertetUndWirdDanachVerglichen() throws {
+        var h = Lernreise()
+        try ausführen(&h, .starten(0, .menge))
+        try ausführen(&h, .wählen(1))
+        #expect(h.bildheft.runde(ort)?.abgabe == nil && h.bildheft.einträge.isEmpty)
+        try ausführen(&h, .wählen(2))
+        try ausführen(&h, .prüfen)
+        let e = try #require(h.bildheft.runde(ort)?.abgabe)
+        #expect(e.erklärung.contains("4 Punkte und 5 Bilder. Ein Bild bleibt übrig."))
+        #expect(e.paare == [.zusammen, .zusammen, .zusammen, .zusammen, .bildAllein])
+        #expect(e.paare.last?.beschreibung == "Ein Bild ohne Punkt")
+        try ausführen(&h, .weiter)
+        for _ in 0..<5 { try ausführen(&h, .auslassen) }
+        let k = try #require(h.bildheft.runde(ort)?.karte)
+        #expect(k.wiederholt && k.punkte == 4 && k.richtig == 1 && k.auswahl[1].bild != e.karte.motiv)
+        try ausführen(&h, .wählen(k.richtig))
+        try ausführen(&h, .prüfen)
+        #expect(h.bildheft.einträge.first == e)
+        #expect(h.bildheft.einträge.last?.paare == Array(repeating: .zusammen, count: 4))
+    }
+
+    @Test func vergleicheZweiMerkmaleInAllenBildsprachen() throws {
+        let stelle = Bildheft.Ort(.bern, 6)
+        let spiele: [Bildheft.Spiel] = [.wort(.deutsch), .wort(.englisch), .wort(.franzoesisch), .paar, .rätsel, .reihe]
+        for spiel in spiele {
+            for gruppe in Bildwort.gruppen.indices {
+                var heft = Bildheft()
+                let gestartet = heft.anwenden(.starten(gruppe, spiel), revision: 0, ort: stelle, zeit: 80)
+                try #require(gestartet)
+                for _ in 0..<6 {
+                    let k = try #require(heft.runde(stelle)?.karte)
+                    for i in k.auswahl.indices {
+                        let e = Bildheft.Eintrag(ort: stelle, karte: k, wahl: i, hilfe: false, vorlesen: false, zeit: 80)
+                        #expect(e.paare.isEmpty)
+                        let text = e.erklärung
+                        if e.passt { #expect(text == k.grund) }
+                        else {
+                            let bild = k.auswahl[i].bild
+                            #expect(text.contains(bild.wort) && text.contains(k.motiv.wort))
+                            if spiel == .reihe {
+                                #expect(k.folge[k.folge.count % k.takt] == k.motiv)
+                                #expect(text.contains(k.grund))
+                            } else {
+                                #expect(text.contains(bild.merkmal) && text.contains(k.motiv.merkmal))
+                            }
+                            if case .wort(let sprache) = spiel {
+                                #expect(k.vorlage == k.motiv.name(sprache) && bild.name(sprache) != k.vorlage)
+                            }
+                        }
+                    }
+                    let revision = heft.revision
+                    let weiter = heft.anwenden(.auslassen, revision: revision, ort: stelle, zeit: 80)
+                    try #require(weiter)
+                }
+            }
+        }
+    }
+
+    @Test func berichtNenntBeiAbweichendemSatzbildNurDieTatsaechlicheWahl() throws {
+        var h = Lernreise()
+        try ausführen(&h, .starten(0, .satz(.deutsch)))
+        try ausführen(&h, .wählen(1))
+        try ausführen(&h, .prüfen)
+        let e = try #require(h.bildheft.einträge.first)
+        #expect(!e.passt && e.bericht.contains("Diese Wahl passte noch nicht."))
+        #expect(e.bericht.contains("Bild zum Satz ausgewählt.") && e.bericht.contains("kein Hörverständnis"))
+        #expect(!e.bericht.contains("Satz und Bild zugeordnet."))
+        #expect(e.erklärung.contains("bellt") && e.erklärung.contains("schnurrt"))
+    }
 }

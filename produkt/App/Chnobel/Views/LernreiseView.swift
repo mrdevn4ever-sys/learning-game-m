@@ -2188,7 +2188,7 @@ private struct Luzernfahrt: View {
     @Environment(\.dynamicTypeSize) private var grösse
     @State private var seite: Int?
     @AccessibilityFocusState private var fokus: Ziel?
-    private enum Ziel: Hashable { case kopf, hilfe, ergebnis, ort, eintrag }
+    private enum Ziel: Hashable { case kopf, hilfe, wahl(Int), ergebnis, ort, eintrag }
     private var blatt: Ausflug? { heft.album.offen(heft.kanton, heft.stufe) }
     private var seiten: [Ausflug] { heft.album.seiten(heft.kanton, heft.stufe) }
     private var rückblick: Ausflug? { seiten.first { $0.nummer == seite } }
@@ -2197,6 +2197,7 @@ private struct Luzernfahrt: View {
         if blatt?.ort != nil { return .eintrag }
         if blatt?.vorgemerkt != nil { return .ort }
         if blatt?.fahrt?.halt?.bestätigt == true { return .ergebnis }
+        if let i = blatt?.fahrt?.halt?.wahl { return .wahl(i) }
         if blatt?.fahrt?.halt?.hilfe == true { return .hilfe }
         return .kopf
     }
@@ -2217,6 +2218,7 @@ private struct Luzernfahrt: View {
                             .accessibilityFocused($fokus, equals: .kopf)
                         if !verfügbar {
                             Text("Der letzte Schritt konnte nicht bestätigt werden.")
+                                .accessibilityIdentifier("ausflug-speicherfehler")
                         } else if let rückblick {
                             buchseite(rückblick)
                         } else if let f = blatt?.fahrt, let h = f.halt {
@@ -2230,8 +2232,20 @@ private struct Luzernfahrt: View {
                     .frame(maxWidth: .infinity)
                 }
                 .onChange(of: ziel, initial: true) {
-                    scroll.scrollTo(ziel, anchor: ziel == .kopf ? .top : .center)
+                    scroll.scrollTo(ziel, anchor: .top)
                     fokus = ziel
+                }
+                .onChange(of: blatt?.fahrt?.halt?.hilfe) { alt, neu in
+                    // Ein neu geöffneter Tipp hat Vorrang vor der bereits
+                    // gewählten Zahl. Beim Wiedereinstieg gilt die Wahl.
+                    guard alt == false, neu == true, blatt?.fahrt?.halt?.wahl != nil else { return }
+                    scroll.scrollTo(Ziel.hilfe, anchor: .top)
+                    fokus = .hilfe
+                }
+                .onChange(of: blatt?.seitentitel) {
+                    guard ziel == .eintrag else { return }
+                    scroll.scrollTo(Ziel.eintrag, anchor: .top)
+                    fokus = .eintrag
                 }
                 .onChange(of: titel) {
                     guard ziel == .kopf else { return }
@@ -2425,7 +2439,10 @@ private struct Luzernfahrt: View {
     }
 
     private func werkzeug(_ material: Reisematerial, frage: String, probe: Reiseprobe?, id: String) -> some View {
-        let name = probe == nil ? (material.zeiten.isEmpty ? "Mit Bildern legen" : "Mit der Uhr rechnen") : "Eine neue Aufgabe lösen"
+        let name: String
+        if probe != nil { name = "Eine neue Aufgabe lösen" }
+        else if id == "ausflug-material" { name = material.zeiten.isEmpty ? "Mit Bildern legen" : "Mit der Uhr rechnen" }
+        else { name = material.zeiten.isEmpty ? "Noch einmal mit Bildern legen" : "Noch einmal mit der Uhr rechnen" }
         return NavigationLink {
             Reisewerkstatt(material: material, frage: frage, probe: probe,
                             stimme: stimme, tonfehler: tonfehler, lesen: lesen, stoppen: stoppen)
@@ -2469,6 +2486,9 @@ private struct Luzernfahrt: View {
                 .accessibilityIdentifier("ausflug-antwort").id(Ziel.ergebnis)
                 .accessibilityFocused($fokus, equals: .ergebnis)
             einzelton(h.ansage(.ergebnis), "Eigene Wahl und Erklärung hören", "ergebnis")
+            if let original = f.nachlegen(klasse: heft.stufe, halt: f.position) {
+                werkzeug(original, frage: h.aufgabe.frage, probe: nil, id: "ausflug-nachlegen")
+            }
             if let nächste = Reiseprobe.für(f, klasse: heft.stufe, halt: f.position) {
                 werkzeug(nächste.material, frage: nächste.frage, probe: nächste, id: "ausflug-neu")
             }
@@ -2476,6 +2496,14 @@ private struct Luzernfahrt: View {
                 .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("ausflug-weiter")
         } else {
+            if let wahl = h.wahl, let text = h.offeneWahl {
+                Text("Deine Wahl · " + text).font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityLabel(Text("Deine Wahl. " + Lernansage.fahrplan(text)))
+                    .accessibilityIdentifier("ausflug-offen").id(Ziel.wahl(wahl))
+                    .accessibilityFocused($fokus, equals: .wahl(wahl))
+                Text("Du kannst deine Wahl oben noch ändern.").font(.callout)
+            }
             Button("Wahl prüfen") { zug(.prüfen) }
                 .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
                 .disabled(h.wahl == nil).accessibilityIdentifier("ausflug-pruefen")
@@ -2535,6 +2563,9 @@ private struct Luzernfahrt: View {
                         Text(antwort).accessibilityLabel(Text(Lernansage.fahrplan(antwort)))
                         Button("Halt \(i + 1) vorlesen") { stoppen(); lesen(Lernansage.fahrplan(h.lesetext)) }
                             .buttonStyle(.bordered).controlSize(.large).disabled(!stimme)
+                        if let original = f.nachlegen(klasse: a.klasse, halt: i) {
+                            werkzeug(original, frage: h.aufgabe.frage, probe: nil, id: "ausflug-buch-nachlegen-\(i)")
+                        }
                         if let nächste = Reiseprobe.für(f, klasse: a.klasse, halt: i) {
                             werkzeug(nächste.material, frage: nächste.frage, probe: nächste, id: "ausflug-buch-neu-\(i)")
                         }
@@ -2645,7 +2676,7 @@ private struct Reisewerkstatt: View {
 
     private var zählbild: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Tippe auf die Bilder. Ein zweites Tippen nimmt das Häkchen weg.").font(.headline)
+            Text(material.bildanleitung).font(.headline)
             ForEach(material.gruppen.indices, id: \.self) { i in
                 let gruppe = material.gruppen[i]
                 let anfang = material.gruppen.prefix(i).reduce(0) { $0 + $1.zahl }
@@ -2660,19 +2691,14 @@ private struct Reisewerkstatt: View {
                     }
                 }
             }
-            Text("Markiert · \(material.markiert.count)")
-                .font(.headline).accessibilityIdentifier("fahrt-anzahl")
+            Text(material.bildstand)
+                .font(.headline).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("fahrt-anzahl")
             if stimme {
-                hören("Bilder hören", bildtext, "bilder")
+                hören("Bilder hören", material.bildansage, "bilder")
             }
         }
         .padding(12).background(.background, in: RoundedRectangle(cornerRadius: 16))
-    }
-
-    private var bildtext: String {
-        let reihe = material.gruppen.map { $0.zahl == 1 ? $0.name : "\($0.name). \($0.zahl)" }
-        return "Tippe auf die Bilder. Ein zweites Tippen nimmt das Häkchen weg. " +
-            reihe.joined(separator: ". ") + ". Markiert sind \(material.markiert.count)."
     }
 
     private func punkt(_ gruppe: Reisematerial.Gruppe, _ id: Int, _ stelle: Int) -> some View {
@@ -2701,14 +2727,14 @@ private struct Reisewerkstatt: View {
                         in: RoundedRectangle(cornerRadius: 12))
             .overlay(alignment: .topTrailing) {
                 if an && gruppe.zahl > 1 {
-                    Image(systemName: "checkmark.circle.fill").font(.caption.bold())
-                        .background(.background, in: Circle()).padding(2)
+                    Image(systemName: material.wegnahme ? "minus.circle.fill" : "checkmark.circle.fill")
+                        .font(.body.bold()).background(.background, in: Circle()).padding(2)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(name))
+        .accessibilityLabel(Text(material.bildname(id) ?? name))
         .accessibilityAddTraits(an ? .isSelected : [])
         .accessibilityIdentifier("fahrt-bild-\(id)")
     }
