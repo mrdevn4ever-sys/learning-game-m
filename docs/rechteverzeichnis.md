@@ -345,3 +345,7 @@ Die [sechs Hefte](lehrplan/selbst-antworten.md) verwenden die Lerntexte aus dem 
 ## Zahlenaufgaben und sechs Klassenhefte · 87eb192
 
 Die 181 neuen Aufträge mit Titeln, zwei Hilfen, Rechenweg und eigener Anwendung sind mit KI-Unterstützung entstanden. Die [sechs Hefte](lehrplan/zahlenaufgaben.md) verwenden die Texte aus [Zahlenheft.swift](../produkt/Packages/Sources/TaskEngine/Zahlenheft.swift). Die [Vergleichstabelle](lehrplan/zahlenvergleich.tsv) enthält KI-Antworten ohne Lösungsschlüssel. Die Stationsnamen und die Verweise auf die kantonalen Dokumente stammen aus den beiden Projektregistern. Es wurden keine Lehrplanseiten, Schülerarbeiten oder Tonaufnahmen übernommen. Die unabhängige Prüfung steht aus.
+
+## Klassenrat · 29. Dezember 2026
+
+Die [42 Fälle, Vergleiche und Hilfen](lehrplan/klassenrat.md) sind eigens für Chnobel mit KI erstellte deutschsprachige Texte. Die Spiele und Abstimmungen sind fiktiv. Die [Themenmatrix](lehrplan/primarstufe/bne_matrix.json) führt zu den Lehrplänen beider Kantone. Die Einteilung in sechs Klassen ist redaktionell. Die App enthält weder Aufnahmen der Kinder noch mitgelieferte Stimmdateien für diese Fälle. Die unabhängige Rechteprüfung ist offen.

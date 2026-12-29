@@ -1,12 +1,12 @@
 # Selber ausprobieren · 24 Karten für die Klassen 1 bis 6
 
-[App 87eb192](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) · [Fach und Klasse](weiterwahl.md) · [Aufgaben in der App](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) · [Bedienung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/App/Chnobel/Views/StationenView.swift)
+[App 156a4c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Fach und Klasse](weiterwahl.md) · [Aufgaben in der App](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) · [Bedienung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/App/Chnobel/Views/StationenView.swift)
 
 Öffne ein Fach und wähle «Selbst ausprobieren». Schau dir das Beispiel erst an, wenn du eine eigene Idee hast. Versuche danach die kleine Änderung. Dein Ergebnis kann anders aussehen oder klingen. Halte fest, woran du den Unterschied merkst.
 
 Für die Gestaltung genügen einfache Materialien. Besprich die Auswahl mit einer erwachsenen Person. Plane die Sportideen im Sitzen mit den Fingern oder auf Papier. Bei Musik kannst du die Bewegung mit den Augen verfolgen oder einen Takt mit dem Finger zeigen.
 
-Nach dem zweiten Vergleich kannst du «Eine neue Idee ausprobieren» wählen. Zeige oder erkläre deine Idee, bevor du die mögliche Lösung öffnest. Für beide Versuche gibt es einen eigenen Tipp. [Was beim Gegenlesen auffiel](praxisvergleich.md) steht in den Hinweisen für Erwachsene. Die Verweise LU und BE führen jeweils zur ersten hinterlegten Seite der zugehörigen Station. Die Karten greifen einen Teil der Tätigkeit auf. Ihre Zuordnung ist im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536582820) geprüft. Ein Nachweis der praktischen Ausführung durch ein Kind ist damit nicht verbunden.
+Nach dem zweiten Vergleich kannst du «Eine neue Idee ausprobieren» wählen. Zeige oder erkläre deine Idee, bevor du die mögliche Lösung öffnest. Für beide Versuche gibt es einen eigenen Tipp. [Was beim Gegenlesen auffiel](praxisvergleich.md) steht in den Hinweisen für Erwachsene. Die Verweise LU und BE führen jeweils zur ersten hinterlegten Seite der zugehörigen Station. Die Karten greifen einen Teil der Tätigkeit auf. Ihre Zuordnung ist im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) geprüft. Ein Nachweis der praktischen Ausführung durch ein Kind ist damit nicht verbunden.
 
 ## 1. Klasse
 
@@ -73,7 +73,7 @@ Ich schnippe gegen eine Ecke. Es macht kurz «paff». Die Ecke zittert.
 
 **Worauf achten?** Den Klang mit der Bewegung des Blatts verbinden.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L31)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L31)
 
 </details>
 
@@ -140,7 +140,7 @@ Zum Strich sage ich «hui». Danach kommen wieder zwei Punkte für «Hopp, hopp�
 
 **Worauf achten?** Kurze und lange Handbewegungen an der Spur erkennen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L24)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L24)
 
 </details>
 
@@ -207,7 +207,7 @@ Mein Tuch hat viele winzige weiche Schlaufen. Wenn ich darüberstreiche, kitzeln
 
 **Worauf achten?** Eine Tastbeobachtung mit einer erkennbaren Eigenschaft des Stoffs verbinden.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L21)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L21)
 
 </details>
 
@@ -274,7 +274,7 @@ Bei «Wind» wackeln meine Fingerspitzen. Bei «Ruhe» bleibt die Hand als Baum 
 
 **Worauf achten?** Zu jedem Liedbild eine erkennbare Bewegung finden.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L11)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L11)
 
 </details>
 
@@ -343,7 +343,7 @@ Die ersten beiden Töne dauern je einen Schlag, dann folgen zwei und vier Schlä
 
 **Worauf achten?** Vier Einsätze von acht gleichmässigen Schlägen unterscheiden. Ein Schlag steht hier für eine Achtelnote.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L24)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L24)
 
 </details>
 
@@ -410,7 +410,7 @@ Ich zeichne die Spur als dicke Linie zwischen all den feinen Zweigen. So sehe ic
 
 **Worauf achten?** Eine gezielte Linie in einer gekritzelten Fläche verfolgen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L25)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L25)
 
 </details>
 
@@ -477,7 +477,7 @@ Das weiche Kissen polstert die Mitte. Das festere stützt den Rand, damit die Ei
 
 **Worauf achten?** Nachgiebigkeit an Papierproben vergleichen. Das eigene Nest ist eine weitere Gestaltungsaufgabe.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L6)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L6)
 
 </details>
 
@@ -544,7 +544,7 @@ Im einzelnen Kreis landet ein Finger. Bei zwei Kreisen landen zwei Finger gleich
 
 **Worauf achten?** Die Zahl der Landungen von der Zahl der eingesetzten Finger trennen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L18)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L18)
 
 </details>
 
@@ -613,7 +613,7 @@ Ich gehe «tipp tapp, tipp tapp». An der Ampel warte ich. Bei Grün gehe ich sc
 
 **Worauf achten?** Ein Motiv über die Pause hinweg erkennen. Die vorgegebene Zugfahrt allein sagt noch nichts über eine eigene Komposition aus.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L6)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L6)
 
 </details>
 
@@ -680,7 +680,7 @@ Ich drücke etwas fester als zuerst links und weniger fest als zuerst rechts. Ic
 
 **Worauf achten?** Unterschiedlichen Druck als Ursache verschiedener Helligkeit erproben.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L26)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L26)
 
 </details>
 
@@ -747,7 +747,7 @@ Ich zeichne eine lange Rampe. Sie steigt flach an, führt über den Gummi und au
 
 **Worauf achten?** Erklären, an welcher Stelle eine Rolle nützt und wo das vereinfachte Modell an Grenzen kommt.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L36)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L36)
 
 </details>
 
@@ -814,7 +814,7 @@ Ich lasse den Zeigefinger gekrümmt und schiebe den Arm vor. Der Finger bleibt g
 
 **Worauf achten?** Die Bewegung von Hand und Finger getrennt wahrnehmen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L7)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L7)
 
 </details>
 
@@ -883,7 +883,7 @@ Nur auf drei höre ich die Stimme allein. Auf eins pausiere ich. Auf zwei und vi
 
 **Worauf achten?** Grundschlag, Betonung und Sprechpause getrennt zeigen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L37)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L37)
 
 </details>
 
@@ -950,7 +950,7 @@ Mein Stern blieb gleich gross und in der Mitte. Bei den Kreuzen lenken mich die 
 
 **Worauf achten?** Den Einfluss der Anordnung vom Einfluss der Form unterscheiden.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L13)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L13)
 
 </details>
 
@@ -1017,7 +1017,7 @@ Ich prüfe, ob ich die Punkte besser erkenne. Für den Stand lasse ich die Schri
 
 **Worauf achten?** Vermutung und Beobachtung zu Standfestigkeit und Lesbarkeit auseinanderhalten.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt2.swift#L14)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt2.swift#L14)
 
 </details>
 
@@ -1084,7 +1084,7 @@ Eine halbe Drehung reicht. Linksherum und rechtsherum sind die beiden Halbkreise
 
 **Worauf achten?** Drehweg und Endrichtung der Figur unterscheiden.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L44)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L44)
 
 </details>
 
@@ -1153,7 +1153,7 @@ Ich halte die Hand auf gleicher Höhe. Ich vergleiche beide Laute mit demselben 
 
 **Worauf achten?** Klangfarbe und Tonhöhe getrennt beschreiben.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L21)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L21)
 
 </details>
 
@@ -1220,7 +1220,7 @@ In der Mitte lasse ich die grössten Lücken. Zu beiden Rändern hin zeichne ich
 
 **Worauf achten?** Den Strichabstand verändern und die Stärke der einzelnen Striche möglichst konstant halten.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L28)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L28)
 
 </details>
 
@@ -1287,7 +1287,7 @@ Ich lege dieselbe Karte nacheinander in zwei gleich grosse Papiertaschen. Bei ei
 
 **Worauf achten?** Öffnungsrichtung und Bewegung der Hand aufeinander beziehen. Ein Papierentwurf hält noch keine Karten fest.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L11)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L11)
 
 </details>
 
@@ -1354,7 +1354,7 @@ Trenne das, was du gesehen hast, von deiner Vermutung. Bitte das andere Team um 
 
 **Worauf achten?** Die vereinbarte Regel auf den Grenzfall anwenden und die Reaktion beider Teams begründen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L28)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L28)
 
 </details>
 
@@ -1423,7 +1423,7 @@ Ich betone «Bass» auf Schlag fünf. Danach tippe ich drei Schläge ohne Worte.
 
 **Worauf achten?** Betonung auf einen bestimmten Grundschlag legen und ihre Wirkung erklären.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L28)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L28)
 
 </details>
 
@@ -1490,7 +1490,7 @@ Ich kreise den Haken am Daumen ein. Auch wenn er andersherum zeigt, erkenne ich 
 
 **Worauf achten?** Das zufällige Detail trotz Wiederholung oder Drehung erkennen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L22)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L22)
 
 </details>
 
@@ -1557,7 +1557,7 @@ Ich möchte ein breites Lesezeichen griffbereit haben. Ich rücke die Wand zum S
 
 **Worauf achten?** Ein eigenes Ordnungskriterium benennen und am Modell prüfen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L13)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L13)
 
 </details>
 
@@ -1624,6 +1624,6 @@ Zuerst nehme ich an und passe nach links. Beim neuen Versuch nehme ich wieder an
 
 **Worauf achten?** Den ersten Kontakt und den Pass trennen und das verfügbare Ziel begründen.
 
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L33)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L33)
 
 </details>

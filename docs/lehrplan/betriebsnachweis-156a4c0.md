@@ -1,0 +1,100 @@
+# Wiederherstellung und Freigabesperren für 156a4c0
+
+[Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829) · [Gruppen, Fallzahlen und Prüfsummen](betriebsnachweis-156a4c0.json)
+
+Der Entwicklungsdurchlauf nutzt feste Testidentitäten und die unveränderten Prüfprogramme des Projekts. Der Windows-Auftrag hat das eigene temporäre NTFS-Volume zum Schreiben und Lesen benutzt. Das separate Werkzeug [fc400b3](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc400b34980be3c3e14b9715e10c061a892e122e) hat ausschliesslich dieses Volume angelegt und bereinigt. Seine Git-Kennung und die Datei wurden vor beiden Schritten abgeglichen. Die zusätzliche Kontextprüfung des Werkzeugs mit 38 Fällen bleibt getrennt.
+
+## Beobachtete Fälle
+
+Der [Windows-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839314) hat die acht Volumeprüfungen, 38 Kontextprüfungen und 83 Prüfungen der Steuerung bestanden. Die folgenden konkreten Fälle sind im Ausführungsprotokoll einzeln als erfolgreich verzeichnet. Sie verwenden eine lokale, synthetische Gegenstelle. Es gab keinen Apple-Upload.
+
+| Fragestellung | Geprüfte Beobachtung | Ausgeführte Beispiele |
+|---|---|---|
+| Zwei Prozesse übernehmen denselben Auftrag | Eine lokale Wirkung wird genau einmal bestätigt. | `test_two_spawned_processes_confirm_only_one_local_effect` |
+| Ende des Prozesses nach dem Versand | Die nachfolgende Instanz erkennt die Wirkung. Ein unklarer Vorgang bleibt offen. | `test_process_dies_after_local_effect_successor_finds_no_reupload`, `test_process_dies_after_intent_absence_stays_pending` |
+| Ausgelassener oder leerer Pflichtlauf | Ausführung und positive Fallzahl sind nötig. | `test_every_job_requires_passed_and_boolean_executed_true`, `test_policy_cannot_omit_jobs_or_accept_zero_or_boolean_counts` |
+| Anderer Kandidat oder anderes Archiv | Ein fremdes Archiv oder ein abweichender Vorgang wird zurückgewiesen. | `test_exact_candidate_archive_rules_and_issuer_at_both_levels`, `test_wrong_candidate_archive_target_or_operation_proof_fails` |
+| Wiederherstellung der Steuerung | Aufträge, Artefakte und ungeklärte Wirkungen werden rekonstruiert. Eine gefundene Wirkung wird nicht erneut versandt. | `test_backup_restore_includes_jobs_artifact_bytes_and_open_effects`, `test_restored_unknown_effect_can_be_found_without_resending` |
+
+Der [getrennte Referenzlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839620) hat 232 und 424 Fälle vollständig ausgeführt und bestanden. Die Proben betreffen die bestehenden Referenzprogramme und die lokale Betriebssteuerung. Die fünf formellen Betriebsnachweise für einen integrierten und unabhängig abgenommenen Kandidaten, ein echtes signiertes Archiv und der Abgleich mit dem Apple-Dienst bleiben offen.
+
+## Warum die Integration gesperrt bleibt
+
+Die ursprüngliche Windows-Einrichtung [brach auf 9abb1f8 ab](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52211907957) und meldete beim aktuellen Systemabbild die nicht erfüllte Bedingung für ImageOS. Die [getrennte Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52212321751) mit dem dafür vorgesehenen Werkzeug war erfolgreich. Die Einrichtung im Produktzweig und die alte Prüfvorgabe bleiben unverändert. Der gemeinsame Nachweis benötigt die externe Bindung gemäss [ADR 0011](../adr/0011-externe-revisionsbindung.md) und [ADR 0012](../adr/0012-geraeteproben-und-lernheft.md).
+
+Die [unveränderte Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839503) startete alle 554 registrierten Fälle. 551 bestanden. Zwei Prüfungen des alten Quellstands beanstanden den Baum `produkt/App`. Die dritte Prüfung beanstandet die Abweichungen von der historischen Änderungsliste. Die vollständigen Namen stehen im verknüpften JSON. Die [Erhaltung der Testdefinitionen](erhaltung-156a4c0.json) ändert keines dieser Ergebnisse.
+
+## Rückgabe der Heftaufgabe
+
+Der [Mac-Lauf zu 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304/job/162410403637) bestand die 1’881 Pakettests. Beim unsignierten Gerätebuild und beim Simulatorbuild brach Xcode mit derselben Meldung an Zeile 99 der [damaligen Heftansicht](https://github.com/mrdevn4ever-sys/learning-game-m/blob/107eff290d095195b64821282c5d7fe9ddb74286/produkt/App/Chnobel/Views/NotebookView.swift) ab. Die Eigenschaft für die Aufgabe legt zuerst die Breitenwahl und das Layout fest. Sie hatte keine ausdrückliche Rückgabe für den anschliessend erstellten Stapel. Die zugehörige Warnung meldete das ungenutzte Ergebnis am Ende der Ansicht.
+
+Im [aktuellen Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) gibt die Eigenschaft diese Ansicht zurück. Die [zusätzliche statische Probe](../../steuerung/werkzeuge/lernreise/aufgabenansicht.py) durchlief 70 Quelldateien mit 872 Zeilen der geprüften Deklarationsform. Bei Wegnahme genau dieser Rückgabe erhielt sie den früheren Dateiinhalt mit derselben SHA-256-Prüfsumme und dem Treffer in Zeile 99. Die Suche erkennt ein bestimmtes Muster und kann weitere Fehler übersehen. Der [Apple-Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563) für die geänderte Datei ist noch offen. Eine Kompilierung oder die Ausführung auf dem iPad ist damit nicht belegt.
+
+## Klassenrat, Zugriff auf den Text und Profile
+
+Die [erste Registerprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539343649) konnte eine Methode wegen eines Umlauts im Namen nicht zuordnen. Nach der Umbenennung kam der [Swift-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539590836/job/162553638275) bis zur Speicherprobe. Er wies den nicht zugelassenen Profilnamen «rat» zurück. Für die Wiederherstellung verwendet der Test nun «hase» und «vogel». Zusätzlich verlangt er die Ablehnung des ungültigen Namens. Die Beschränkung im Speicher blieb unverändert. Die Wiederholungsprüfung unterscheidet jetzt eine vor dem Versuch genutzte inhaltliche Hilfe von einer Vorleseanfrage und einem nachträglichen Vergleich.
+
+Im [neuen Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) bestanden alle 1’980 Pakettests. Die acht neuen Prüfungen umfassen unter anderem 2’016 Wege über eine Korrektur, zwei getrennte Profile, ungültige Reihenfolgen und Gerätezeiten. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300) liefert KLASSENRAT-V1 42 84 42 798. Das [Prüfprogramm](../../steuerung/werkzeuge/lernreise/klassenrat.py) vergleicht 42 Fälle, 84 thematische Profilverweise und 42 separat gelesene Sachantworten. Pro Fall erkannte es 19 Veränderungen an Testkopien. Die [Nachprüfung der Zahlenaufgaben](zahlenaufgaben.md) lieferte ZAHLENAUFGABEN-V1 181 362 180 13 181 2172.
+
+~~~bash
+python3 -I -B steuerung/werkzeuge/lernreise/klassenrat.py .
+python3 -I -B steuerung/werkzeuge/lernreise/ratdruck.py .
+~~~
+
+Die sechs [HTML-Druckfassungen](klassenrat.md) mit [wiederholbarer Vergleichsprüfung](../../steuerung/werkzeuge/lernreise/ratdruck.py) wurden aus den gleichen Daten erstellt. Ein gesonderter Textvergleich prüfte die 84 Abschnitte, die Trennung von Aufgaben und Erklärungen, 84 Lehrplanverweise und die Ziele der 288 internen Links. Entfernen einzelner Felder in Kopien wurde in 672 von 672 Fällen erkannt. Browserdarstellung, Ausdruck und Vorlesen der Druckfassung sind nicht bestätigt.
+
+Die Änderungen im Bildweg, am Bauatelier, an der Hausaufgabe, in der Themenliste und an der Belegstelle betreffen frühere Fehler aus den Simulatorläufen. Die statischen Prüfungen und die Zuordnung der früheren Fehler liefern kein Ergebnis zur Bedienung auf 156a4c0. Die [Geräteanleitung](geraetecheck.md) enthält die zu beobachtenden Schritte.
+
+## Nachtrag zum Simulatorlauf von 4161ac0
+
+Seit dem Anlegen der Diagnose ist der [Vergleich von 45 gemeinsamen Fällen](ipad-vergleich-4161ac0.md) verfügbar. Der [eigenständige Prüfauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52536771497/job/162543937668) hat die 13 Fehler und den einen Abbruch den heutigen Gruppen zugeordnet. Im selben Auftrag bestanden die 64 Prüfungen der Aufteilung und die sechs Zahlenhefte samt 2’172 Gegenproben auf einem mit dem Produkt identischen Verzeichnis. Der Simulatorlauf gehört ausschliesslich zum früheren Stand.
+
+## Eigene Zahlen und Nachversuche
+
+Acht zusätzliche [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) prüfen alle 181 Mathematikstationen in beiden Profilen. In 724 Abläufen werden die Hilfen vor dem zweiten Versuch einzeln geöffnet. Der Text zum Vorlesen darf den Lösungsweg erst nach der Korrektur enthalten. Ausserdem geprüft sind absichtliche Fehlzuordnungen, ungültige Zahlen, versehentliche Doppelabgaben, Zeiten und die getrennte Wiederherstellung zweier lokaler Profile. Zwei verschiedene Eingaben mit gleichem Vergleich ergaben dieselbe gespeicherte Aktion. Aus einem Treffer und dem bekannten Auftrag ist die Zielzahl ableitbar.
+
+Das [Prüfprogramm](../../steuerung/werkzeuge/lernreise/zahlenaufgaben.py) wurde lokal mit den aus Git gelesenen vier Dateien und den sechs neuen [Heften](zahlenaufgaben.md) ausgeführt. Im Projektordner mit Python 3 wiederholbar.
+
+~~~bash
+python3 -I -B steuerung/werkzeuge/lernreise/zahlenaufgaben.py .
+~~~
+
+Ergebnis · ZAHLENAUFGABEN-V1 181 362 180 13 181 2172. Die Werte bezeichnen Fragen, Profilzuordnungen, passende erste Antworten, neu gelöste Fragen, passende Antworten im Endstand und erkannte Änderungen in Kopien. Pro Block wurden einzeln Code, Titel, Frage, beide Hilfen, Zahl, Lösung, weiterer Auftrag, Stationsname, beide Quellen und ein Klappelement gestört. Die Durchgänge ohne Schlüssel stammen von KI. Die Prüfung kontrolliert Verweise anhand beider Register und bewertet keine pädagogische Wirkung.
+
+Die native Diagnose umfasst die bisherigen 294 Fälle. Eine Beobachtung der neuen Interaktion auf dem Gerät ist separat im [Geräteplan](geraetecheck.md) beschrieben und noch offen.
+
+## Eigene Wortantworten und zweisprachiges Vorlesen
+
+Zehn zusätzliche Tests im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) umfassen die 73 Wortpaare, die 32 zusätzlichen Formen, die 20 auf Nachfrage erhältlichen Hilfen und den Eintrag beim Vorlesen. Von den 61 Abschnitten enthalten 27 fremdsprachige Zitate. Acht deutschsprachige Zitate wurden gesondert geprüft. Die Bedienung, VoiceOver, der Wechsel von Stimmen und das Anhalten bei Unterbrechungen stehen im [Geräteplan](geraetecheck.md).
+
+Der [lokale Heftabgleich](../../steuerung/werkzeuge/lernreise/selbstantworten.py) auf der Katalogdatei mit Git-Kennung 3511c1972e794be206307e7135d84e09f005d495 lieferte SELBSTANTWORTEN-V1 147 142 143 73 74 1176. Er vergleicht die sechs Hefte mit der App-Vorlage. Zu jeder Aufgabe wurden sieben Textstellen einzeln entfernt und ein Vergleich vorab geöffnet. Alle 1’176 Änderungen in Kopien wurden erkannt. Die Übereinstimmung mit dem Katalog ersetzt keine fachliche Abnahme.
+
+## Zweite Anwendung in der Jahresbilanz
+
+Der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) prüft die beiden Hilfestufen in den 124 Klassenangeboten der zwei Kantone. Es gibt 744 Kombinationen aus Angebot, bestätigter Option und gewähltem Hilfeumfang. Die acht neuen Tests bilden die Texte, die Kombinationen, die Reihenfolge der Eingaben, die Terminbindung, den Sprachwechsel, alternative Lösungen und zwei Speicherfolgen ab. Die Speicherproben laden die Datei in einem temporären Ordner nach jedem Schritt erneut. Der [Gerätefall](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563) erweitert den bisherigen Vergleich um den Neustart mit geöffneter Hilfe.
+
+Die [offene Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300) vergleicht die Position der 64 richtigen Antworten mit den getrennten Lesungen und erkennt 320 Veränderungen. Bei der Passaufgabe gibt es fünf mögliche Folgen mit B am Ende, wenn die Diagonale offen ist und alle Figuren beteiligt sind. Mit gesperrter Diagonale sind es drei Folgen mit A oder C am Ende. Die [Aufgaben nach Klasse](jahreswechsel.md) verweisen auf die Kapitel in beiden Registern.
+
+## Erklären, ausprobieren und vergleichen
+
+Sechs zusätzliche [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) prüfen die 24 Aufgabenerweiterungen, die freiwilligen Zwischenhilfen in beiden Kantonen, die Rückkehr ohne vorgelesene Lösung, die beiden Tempi und ausgewählte Begriffe. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563) umfasst denselben registrierten Oberflächenfall mit zusätzlichem Durchgang auf der Papierkarte.
+
+Beim [Vergleich von App und Heft](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300) stimmen elf Textfelder je Karte überein. Alle 264 Ersetzungen durch das jeweils nächste Feld und 72 zusätzlich offen angezeigte Lösungen wurden erkannt. Die Prüfung wurde mit dem aktuellen Produkt und den im Wortlaut unveränderten Aufgaben wiederholt. Die [Blindprobe](praxisvergleich.md) enthält auch die Mehrdeutigkeiten der früheren Formulierungen.
+
+## Eingaben und Speichern
+
+Der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) bestand mit 1’980 Tests in 195 Gruppen. [22 weitere Pakettests und vier native Speicherfälle](heftstart-156a4c0.md) betreffen die Übernahme von Uhrzeit und Geld, die Handschrift, die Bindung an das Nachrichtenjournal, die Zeitpause und den Start des lokalen Hefts. Die vier neuen Fälle bestanden mit dem Speicherersatz unter Linux. Dazu kommen [sechs Pakettests zum eigenen Erklären](weiterwahl.md) und elf Prüfungen der Tabellen. Die 24 praktischen Versuche werden nicht benotet. Im [älteren Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52515533929/job/162471685622) überschritt die Sportaufgabe für Klasse 5 mit 202 Zeichen die Grenze von 200. Die korrigierte Aufgabe umfasst 195 Zeichen. Die Grenze und der Test blieben unverändert. Die native Ausführung steht aus. Die [Stellenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300) führte 34’320 Positionsvergleiche über das echte Eingabeblatt aus. Derselbe Lauf umfasst die 16 neuen Mitteilungen mit 96 Gegenproben, 794 Satzfassungen und 108 Heftrechnungen mit 540 Gegenproben.
+
+Der [ältere iPad-Lauf für f2d4718](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100/job/161451752520) endete nach der Zeitgrenze von 305 Minuten ohne vollständiges Ergebnis. Bei 42 begonnenen Bedienfällen gab es 34 Erfolge, sieben Fehler und eine fehlende Abschlussmeldung. Bei 46 nativen Methoden meldete das Protokoll Erfolg. Der [Abgleich](ipad-rueckwege-156a4c0.json) listet die betroffenen Fälle in ihren heutigen Gruppen auf. Die aktuelle App muss getrennt geprüft werden.
+
+Die [erneute Prüfung der Änderungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541493163/job/162560197963) bestätigte 711 Produktpfade und erkannte 63 Fehlerproben. Die ursprüngliche Integrationsprüfung bleibt gesperrt.
+
+Die [separate Ausführung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541149149/job/162558997254) prüfte 652 Aufgabenpaare mit 20’864 Abgaben und 11’736 Zeitvarianten. Der [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300) umfasst 25 Nachfolger, 50 Varianten, 64 Jahresaufgaben, 2’562 Zuordnungen und 3’163 Verbindungen. Die 64 Prüfungen der Aufteilung und der simulierten Xcode-Ausgaben bestätigten die Zuordnung aller 294 Apple-Fälle.
+
+Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563) hat noch kein Ergebnis. Die [zehn Gruppen](ipadfolgen-156a4c0.json) enthalten je 24 Oberflächenprüfungen sowie zusammen 44 Speicher- und zehn Tonfälle. Der unabhängige Pflichtlauf und die interne Verarbeitung eines signierten Builds bei Apple bleiben offen.
+
+## Getrennt geprüfte ältere Apple-Fehler
+
+Die [Mac-Ausführung für 3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099/job/161443483969) und die [Mac-Ausführung für f2d4718](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100/job/161451752205) brachen beide in Zeile 751 der damals erzeugten Sprachprobe ab. Beide nutzen [dieselbe ältere Prüffassung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/3abcd4b00e5b25b05eff3e9e7b4bc0e1e241d9fa/steuerung/werkzeuge/lernreise/stimmprobe.py) mit der Git-Dateikennung `0731331d233c5c8fefcbf6b99be466ea967afb70`.
+
+Der [aktuelle Test](https://github.com/mrdevn4ever-sys/learning-game-m/blob/156a4c0f3dd635f0bbe436054f02584486124c99/steuerung/werkzeuge/lernreise/stimmprobe.py) trägt die Dateikennung `62195707b618cb2871672f7ecb054b7add9de1f3`. Der [Diagnosejob](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839503) bestätigt die synthetische Ausgabe einschliesslich Abbruch ohne falsche Bestätigung in beiden Übersetzungsarten. Derselbe Job meldet anschliessend die drei offenen Fehler des historischen Abgleichs. Die beiden älteren Apple-Fehler bleiben bei ihren ursprünglichen Ständen. Es gibt keinen Gerätebefund für 156a4c0.

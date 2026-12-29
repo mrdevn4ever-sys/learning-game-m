@@ -1061,3 +1061,23 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 5. Im Berner Profil mit grosser Schrift eine neue Aufgabe ohne Hilfe gleich richtig lösen und «Ich habe meinen Weg gezeigt» wählen. Den Termin nach drei Tagen, die noch frühere Frist nach verfrühtem Üben und das Verhalten bei fehlender Uhrzeit getrennt prüfen. Einen offenen Entwurf erst behalten und dann verwerfen. Bei einer anderen Aufgabe ohne Abgabe selbst vergleichen.
 
 6. Elternansicht und Export getrennt prüfen. Nach 21 Versuchen zeigt die Übersicht die letzten 20, der gewählte Teil «Lernstationen» enthält alle. Keine Rohzahl, kein als Erfolg verbuchter Selbstvergleich, keine an das andere Kinderprofil übertragene Antwort. Mit Tastatur und Schaltersteuerung im Hoch- und Querformat wiederholen.
+
+## Klassenrat und Rückkehr zum richtigen Text · 156a4c0
+
+[Material](klassenrat.md) · [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) · [Apple-Auftrag für die 294 registrierten Fälle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563). Diese manuelle Liste führt über die registrierten Fälle hinaus. Alle Beobachtungen stehen offen.
+
+1. Mit einem leeren Bildprofil die erste Klasse in Luzern einstellen. Unter «Zusammenleben und Umwelt» die Geschichte mit der Linie auf dem Pausenplatz öffnen. Bei grösster Schrift, im schmalen Fenster und mit VoiceOver prüfen, dass der Titel und die Sachfrage erreichbar sind. Weder Ton noch Beschriftung sollen die Lösung vor der Prüfung verraten.
+
+2. «Hüpfen» auswählen und die geöffneten Texte vorlesen lassen. Vorlesen stoppen. Die Wahl muss erhalten bleiben. Erst prüfen, dann einen Tipp und die andere Darstellung öffnen. Keine Erklärung vor dem zweiten Versuch. «Murmeln rollen lassen» wählen und die Erklärung hören. Bei einem anderen Durchlauf die Erklärung ohne Abgabe öffnen. Im Bericht müssen die Wege unterscheidbar bleiben.
+
+3. Zunächst die Folge der zweiten Idee öffnen. Die neue Situation darf noch nicht anwählbar sein. In den Hintergrund wechseln, Profil wechseln, im ersten Profil fortsetzen. Erst nach der ersten Folge die Änderung öffnen. In diesem Durchlauf ohne Beispiel eine eigene Lösung zeigen. In einem zweiten Durchgang das Beispiel vor der Angabe lesen. Der Fokus muss jede neu geöffnete Stelle erreichen. Den Ablauf in Bern mit umgekehrter Reihenfolge und in der sechsten Klasse mit den Wegweisern wiederholen.
+
+4. Aufnahme eines Tons ist nicht Teil der Übung. Vorlesen während einer Unterbrechung, Sperre und Rückkehr, mit fehlender Stimme und ohne Netz prüfen. Persönliche Begründungen dürfen weder im Heft noch im Bericht erscheinen. In einem weiteren Profil ohne übernommene Runde beginnen. In einer fremden Klasse die flüchtige Ansicht verlassen. Im Ausgangsprofil darf dadurch kein neuer Eintrag entstehen.
+
+5. Bei passender erster Wahl und «Ich habe meine Idee begründet» die Termine mit und ohne Vorlesen sowie mit nachträglich geöffneter Hilfe vergleichen. Ohne vorherige inhaltliche Hilfe und ohne Beispiel gelten 72 Stunden. Mit vorheriger Hilfe gelten 24 Stunden. Bei einem vorzeitigen Neustart darf ein noch ausstehender früherer Termin nicht nach hinten wandern. Fehlende Zeit muss erkennbar sein.
+
+6. Im Testprofil 21 Runden anlegen. Die Ansicht zeigt die 20 zuletzt begonnenen Runden. Die Auswahl «Lernstationen» umfasst alle 21. Bei Auswahl eines anderen belegten Bereichs die Trennung prüfen. Profil mit der vorgesehenen Bestätigung löschen und App neu öffnen. Keine Runde dieses Profils darf wiederkehren. Das andere Profil muss unverändert sein.
+
+7. Im Bildweg den Tipp vor dem vergrösserten Bild prüfen. Im Bauatelier beim Laden der Stimmen die Lage der Auswahl und die drei Tippziele vergleichen. In der Hausaufgabe nach der Übernahme und nach der Rückkehr zum nächsten Schritt wechseln. Die freien Themen bis zum letzten Eintrag öffnen. In der Suche die zweite Fundstelle derselben Karte ansteuern. Nach einer falschen Wahl muss die zugehörige Belegstelle erreichbar bleiben.
+
+Pro Beobachtung Build, Gerät, Sprache, Schriftgrösse, Hilfsmittel, Schritte und tatsächliche Wirkung eintragen. Bei Abbruch den letzten sichtbaren Schritt festhalten. Keine echten Kinderdaten für die Probe verwenden.

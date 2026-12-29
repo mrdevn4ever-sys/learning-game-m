@@ -1,5 +1,19 @@
 # Blocker
 
+## Offene Nachweise zu 156a4c0 am 29. Dezember 2026
+
+[Stand 156a4c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-156a4c0.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563)
+
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563) liefert bisher kein Ergebnis zum aktuellen Produkt. Die 294 Gerätefälle, der unabhängige Abgleich von Bildschirm und Ton und der Test mit echten Unterbrüchen bleiben offen. Ein Simulatorlauf eines älteren Stands ist dafür kein Nachweis.
+
+- Die [geschützte Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839503) meldet zwei historische Quellbindungen und die frühere Änderungsgrenze. Der heutige [Abgleich der geänderten Bereiche](../docs/lehrplan/spannen.md) ersetzt die unabhängige Revisionsbindung von ADR 0011 nicht.
+
+- Für die [13 Kriterien](../docs/lehrplan/abnahme.md) fehlen unter anderem die unabhängige Unterrichtsprüfung, verdeckte Handschriftgruppen, die Beobachtung der praktischen Aufgaben, die Prüfung der Bedienungshilfen, der Elternberichte, der Rechte und des Datenschutzes. Die Gegenrechnungen und die Lesungen zu den Sachfragen im Klassenrat sind KI-Durchgänge.
+
+- Ein geschützter privater Prüfbereich, Apple-Signierberechtigung, Zugriff auf App Store Connect und die Verarbeitung eines internen Builds für diesen Stand sind unbestätigt. Die Diagnosezweige können weder signieren noch hochladen.
+
+Die folgenden Einträge gehören zu früheren Ständen.
+
 ## Offene Nachweise zu 87eb192 am 29. Dezember 2026
 
 [Stand 87eb192](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-87eb192.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52535866286)

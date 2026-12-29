@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Klassenrat in sechs Klassen und erneute Geräteprüfung · 29. Dezember 2026
+
+[Stand 156a4c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-156a4c0.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52542799563)
+
+Die [42 neuen Fälle](../docs/lehrplan/klassenrat.md) bieten zu jedem der sieben BNE-Themen eine Geschichte je Klasse, zwei Hilfen, eine Sachfrage, zwei mögliche Entscheidungen mit Folgen und eine Änderung. Die eigene Begründung bleibt beim Kind. App und sechs Hefte stimmen im [Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541476017/job/162560137300) überein. 84 thematische Zuordnungen und 798 Veränderungen in Kopien wurden geprüft. Die 42 Sachantworten wurden in einem weiteren KI-Durchgang ohne Schlüssel verglichen. Sechs HTML-Dateien ergänzen die Hefte für die Offline-Lektüre und den Ausdruck.
+
+Im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839051) bestanden 1’980 Tests in 195 Gruppen. Der [Abgleich der Testdefinitionen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541149149/job/162558997254) bestand. Der Profilfehler in der neuen Speicherprobe wurde behoben. Die [ursprüngliche Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839503) meldet drei Konflikte. [Bedienung und Vorlesen auf dem iPad](../docs/lehrplan/geraetecheck.md), unabhängige Prüfungen und der verarbeitete interne TestFlight-Build bleiben offen.
+
 ## Zahlen selbst bestimmen · 87eb192 · 29. Dezember 2026
 
 [Stand 87eb192](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-87eb192.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52535866286)
