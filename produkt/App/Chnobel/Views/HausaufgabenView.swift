@@ -25,6 +25,8 @@ struct HausaufgabenView: View {
     @State private var beschäftigt = false
     @State private var aktion: Aktion?
     @State private var blattID = UUID()
+    @State private var sitzung: UUID? = UUID()
+    @Environment(\.zeitpause) private var pause
     @State private var bisherigesWort: Auftragswort?
     @State private var bisherigesThema: Lernlektion?
     @State private var generation = UUID()
@@ -83,7 +85,7 @@ struct HausaufgabenView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") {
                         schreibt = nil
-                        if geändert { aktion = .schliessen } else { schliessen() }
+                        if geändert { aktion = .schliessen } else { beenden() }
                     }.accessibilityIdentifier("haus-schliessen")
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -96,13 +98,18 @@ struct HausaufgabenView: View {
             }
             .alert(item: $aktion) { entscheidung($0) }
         }
-        .disabled(beschäftigt)
+        .modifier(Pausenblatt(profil: profil, fach: .hausaufgaben, blatt: $blatt, ursprung: $ursprung, sitzung: $sitzung,
+                             stand: stand, arbeitet: beschäftigt, geändert: geändert, erneut: { laden() },
+                             vorbereiten: vorbereiten))
+        .disabled(beschäftigt || phase != .active)
         .writingToolsBehavior(.disabled)
         .privacySensitive()
-        .interactiveDismissDisabled(geändert || beschäftigt)
         .task { if ort == nil { laden() } }
         .onChange(of: phase) {
-            if phase != .active { schreibt = nil }
+            if phase != .active {
+                schreibt = nil
+                aktion = nil
+            }
             if phase == .background && sucht { sucheLöschen() }
         }
         .onChange(of: blatt) { alt, neu in
@@ -203,7 +210,7 @@ struct HausaufgabenView: View {
     private var auftragstext: Binding<String> {
         let id = blattID
         return Binding(get: { blatt.auftrag }, set: { text in
-            guard id == blattID, text != blatt.auftrag else { return }
+            guard id == blattID, phase == .active, !beschäftigt, aktion == nil, text != blatt.auftrag else { return }
             if let wort = blatt.schlüssel { bisherigesWort = wort }
             if let lektion = blatt.lektion { bisherigesThema = lektion }
             übungswort = nil
@@ -381,7 +388,13 @@ struct HausaufgabenView: View {
     }
 
     private func feld(_ titel: String, _ text: Binding<String>, _ id: String, _ grenze: Int) -> some View {
-        TextField(titel, text: text, axis: .vertical)
+        let seite = blattID
+        let eingabe = Binding<String>(get: { text.wrappedValue }, set: { wert in
+            guard seite == blattID, phase == .active, !beschäftigt, aktion == nil else { return }
+            text.wrappedValue = wert
+        })
+        return TextField(titel, text: eingabe, axis: .vertical)
+            .id("\(seite)-\(id)")
             .lineLimit(1...8).textFieldStyle(.roundedBorder)
             .focused($schreibt, equals: id).autocorrectionDisabled()
             .textInputAutocapitalization(.never)
@@ -465,7 +478,7 @@ struct HausaufgabenView: View {
             schreibt = nil
             if gespeichert { aktion = .ersetzen } else { schreiben(löschen: false) }
         }
-        .disabled(stand == nil || stand?.beschädigt == true || bildDefekt || blatt.hinweis != nil || !geändert)
+        .disabled(stand == nil || stand?.beschädigt == true || bildDefekt || blatt.hinweis != nil || !geändert || stand?.blatt == blatt)
         .accessibilityIdentifier(id)
     }
 
@@ -479,6 +492,12 @@ struct HausaufgabenView: View {
             }
             if !meldung.isEmpty { Text(meldung).accessibilityIdentifier("haus-status-unten") }
         }
+    }
+
+    private func beenden() {
+        guard phase == .active, !beschäftigt else { return }
+        Pausenblatt.abmelden($sitzung, aus: pause, profil: profil, fach: .hausaufgaben)
+        schliessen()
     }
 
     private func entscheidung(_ wahl: Aktion) -> Alert {
@@ -504,7 +523,7 @@ struct HausaufgabenView: View {
             case .ersetzen: schreiben(löschen: false)
             case .löschen: schreiben(löschen: true)
             case .skizze: generation = UUID(); zeichnung = nil; blatt.skizze = nil
-            case .schliessen: schliessen()
+            case .schliessen: beenden()
             case .öffnen: laden(öffnen: true)
             case .neu: wechseln(auf: leer)
             }
@@ -512,14 +531,21 @@ struct HausaufgabenView: View {
     }
 
     private func wechseln(auf neu: Hausblatt) {
+        guard vorbereiten(neu) else {
+            meldung = "Diese Skizze lässt sich nicht öffnen. Das gespeicherte Blatt bleibt erhalten."
+            return
+        }
+        blatt = neu
+        ursprung = neu
+    }
+
+    private func vorbereiten(_ neu: Hausblatt) -> Bool {
         var bild: PKDrawing?
         if let daten = neu.skizze {
             do { bild = try PKDrawing(data: daten) }
-            catch {
-                meldung = "Diese Skizze lässt sich nicht öffnen. Das gespeicherte Blatt bleibt erhalten."
-                return
-            }
+            catch { return false }
         }
+        schreibt = nil
         sucheLöschen()
         blattID = UUID()
         bisherigesWort = nil
@@ -528,9 +554,8 @@ struct HausaufgabenView: View {
         skizzeOffen = false
         generation = UUID()
         zeichnung = bild
-        blatt = neu
-        ursprung = neu
         meldung = ""
+        return true
     }
 
     private func suchen() {
@@ -593,6 +618,7 @@ struct HausaufgabenView: View {
 
     private func schreiben(löschen: Bool) {
         guard !beschäftigt, phase == .active, let ort, let vorher = stand else { return }
+        guard löschen || (geändert && vorher.blatt != blatt) else { return }
         let neu = blatt
         beschäftigt = true
         Task {
@@ -602,7 +628,7 @@ struct HausaufgabenView: View {
                 if löschen {
                     bildDefekt = false
                     if !geändert { wechseln(auf: leer) }
-                    else { ursprung = leer }
+                    else { ursprung = Hausblatt(kanton: blatt.kanton, klasse: blatt.klasse) }
                     meldung = "Gespeichertes Blatt gelöscht."
                 } else {
                     ursprung = neu

@@ -3,6 +3,232 @@ import Testing
 import TaskEngine
 
 struct HausblattTests {
+    @Test func zeitpauseBrauchtFreigabeUndBewahrtLetzteAenderungMitUrsprung() throws {
+        var pause = Zeitpause()
+        let id = UUID()
+        var alt = Hausblatt(kanton: .bern, klasse: 4)
+        alt.auftrag = "Zeichne zwei Kreise."
+        var neu = alt
+        neu.weg = "Links ist ein Kreis."
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: neu, ursprung: alt)
+        pause.anhalten(profil: .fuchs)
+        pause.freigeben(profil: .fuchs)
+        #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben) == nil)
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: neu, ursprung: alt)
+        neu.fassung = "Rechts ist der zweite Kreis."
+        neu.schlüssel = .zeichnen
+        neu.skizze = Data([1, 2, 3])
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: neu, ursprung: alt)
+        pause.freigeben(profil: .fuchs)
+        #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben) == nil)
+        #expect(!pause.wartet(profil: .fuchs, fach: .hausaufgaben))
+        pause.anhalten(profil: .fuchs)
+        #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben) == nil)
+        #expect(pause.wartet(profil: .fuchs, fach: .hausaufgaben))
+        #expect(!pause.wartet(profil: .hase, fach: .hausaufgaben))
+        #expect(!pause.wartet(profil: .fuchs, fach: .deutsch))
+        pause.entfernen(profil: .fuchs, fach: .hausaufgaben, id: id)
+        pause.freigeben(profil: .fuchs)
+        #expect(pause.wartet(profil: .fuchs, fach: .hausaufgaben))
+        let seite = try #require(pause.angebot(profil: .fuchs, fach: .hausaufgaben))
+        #expect(seite.id == id)
+        #expect(seite.blatt == neu)
+        #expect(seite.ursprung == alt)
+    }
+
+    @Test func zeitpauseTrenntBeideBlaetterUndEntferntNurDieGewaehlteSeite() {
+        var pause = Zeitpause()
+        let hausID = UUID(), textID = UUID()
+        let leer = Hausblatt(kanton: .luzern, klasse: 3)
+        var haus = leer
+        haus.auftrag = "Vergleiche zwei Strecken."
+        var anfang = Hausblatt(kanton: .luzern, klasse: 2)
+        anfang.auftrag = "Schreibheft"
+        var text = anfang
+        text.weg = "Der Vogel fliegt."
+        pause.freigeben(profil: .hase)
+        pause.vormerken(profil: .hase, fach: .hausaufgaben, id: hausID, blatt: haus, ursprung: leer)
+        pause.vormerken(profil: .hase, fach: .deutsch, id: textID, blatt: text, ursprung: anfang)
+        pause.anhalten(profil: .hase)
+        pause.freigeben(profil: .hase)
+        pause.entfernen(profil: .vogel, fach: .deutsch, id: textID)
+        pause.entfernen(profil: .hase, fach: .hausaufgaben, id: textID)
+        pause.entfernen(profil: .hase, fach: .deutsch, id: UUID())
+        #expect(pause.angebot(profil: .hase, fach: .hausaufgaben)?.blatt == haus)
+        #expect(pause.angebot(profil: .hase, fach: .deutsch)?.blatt == text)
+        pause.entfernen(profil: .hase, fach: .deutsch, id: textID)
+        #expect(pause.angebot(profil: .hase, fach: .deutsch) == nil)
+        #expect(!pause.wartet(profil: .hase, fach: .deutsch))
+        #expect(pause.angebot(profil: .hase, fach: .hausaufgaben)?.id == hausID)
+    }
+
+    @Test func zweiteZeitpauseUeberschreibtKeinAngebotUndSperrtAlteSeiten() {
+        var pause = Zeitpause()
+        let a = UUID(), b = UUID(), c = UUID()
+        let leer = Hausblatt(kanton: .bern, klasse: 5)
+        var blatt = leer
+        blatt.weg = "Erster Versuch"
+        pause.freigeben(profil: .vogel)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: a, blatt: blatt, ursprung: leer)
+        pause.anhalten(profil: .vogel)
+        blatt.weg = "Zweiter Versuch"
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: c, blatt: blatt, ursprung: leer)
+        pause.freigeben(profil: .vogel)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: b, blatt: blatt, ursprung: leer)
+        pause.anhalten(profil: .vogel)
+        pause.anhalten(profil: .vogel)
+        pause.freigeben(profil: .vogel)
+        #expect(pause.angebot(profil: .vogel, fach: .hausaufgaben)?.blatt.weg == "Erster Versuch")
+        pause.entfernen(profil: .vogel, fach: .hausaufgaben, id: a)
+        for id in [a, b, c] {
+            pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: id, blatt: blatt, ursprung: leer)
+        }
+        pause.anhalten(profil: .vogel)
+        pause.freigeben(profil: .vogel)
+        #expect(pause.angebot(profil: .vogel, fach: .hausaufgaben) == nil)
+    }
+
+    @Test func profilwechselLoeschtUnterbrocheneUndOffeneBlaetter() {
+        for unterbrochen in [false, true] {
+            var pause = Zeitpause()
+            let id = UUID()
+            let leer = Hausblatt(kanton: .bern, klasse: 1)
+            var neu = leer
+            neu.weg = "Drei rote Punkte."
+            pause.freigeben(profil: .fuchs)
+            pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: neu, ursprung: leer)
+            if unterbrochen { pause.anhalten(profil: .fuchs) }
+            pause.freigeben(profil: .hase)
+            #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben) == nil)
+            pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: UUID(), blatt: neu, ursprung: leer)
+            pause.anhalten(profil: .hase)
+            pause.freigeben(profil: .hase)
+            #expect(pause.angebot(profil: .hase, fach: .hausaufgaben) == nil)
+            pause.freigeben(profil: .fuchs)
+            pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: neu, ursprung: leer)
+            pause.anhalten(profil: .fuchs)
+            pause.freigeben(profil: .fuchs)
+            #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben) == nil)
+        }
+    }
+
+    @Test func zeitpauseUnterscheidetAbmeldungUndSpaeteMeldungEinerAltenSeite() {
+        var pause = Zeitpause()
+        let a = UUID(), b = UUID(), c = UUID()
+        let leer = Hausblatt(kanton: .luzern, klasse: 1)
+        var neu = leer
+        neu.weg = "Vier Punkte."
+        pause.freigeben(profil: .vogel)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: a, blatt: neu, ursprung: leer)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: a, blatt: nil, ursprung: nil)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: a, blatt: neu, ursprung: leer)
+        pause.anhalten(profil: .vogel)
+        pause.freigeben(profil: .vogel)
+        #expect(pause.angebot(profil: .vogel, fach: .hausaufgaben) == nil)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: b, blatt: neu, ursprung: leer)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: c, blatt: neu, ursprung: leer)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: b, blatt: nil, ursprung: nil)
+        pause.vormerken(profil: .vogel, fach: .hausaufgaben, id: b, blatt: neu, ursprung: leer)
+        pause.anhalten(profil: .vogel)
+        pause.freigeben(profil: .vogel)
+        #expect(pause.angebot(profil: .vogel, fach: .hausaufgaben)?.id == c)
+    }
+
+    @Test func zeitpausePrueftBeideFassungenUndLaesstKeineVerworfenenTeiltexteZurueck() {
+        let leer = Hausblatt(kanton: .luzern, klasse: 3)
+        var gut = leer
+        gut.weg = "Drei Bäume."
+        var privat = gut, hilfe = gut, lang = gut, gross = gut, thema = gut
+        privat.weg = "meine Adresse"
+        hilfe.fassung = "Jemand tut mir weh."
+        lang.weg = String(repeating: "Ü", count: 601)
+        gross.skizze = Data(repeating: 0, count: 1_048_577)
+        thema.thema = "unbekannt"
+        for (blatt, basis) in [(gut, gut), (privat, leer), (hilfe, leer), (lang, leer),
+                               (gross, leer), (thema, leer), (gut, privat), (gut, lang),
+                               (gut, Hausblatt(kanton: .bern, klasse: 3)),
+                               (gut, Hausblatt(kanton: .luzern, klasse: 4))] {
+            var pause = Zeitpause()
+            let id = UUID()
+            pause.freigeben(profil: .hase)
+            pause.vormerken(profil: .hase, fach: .hausaufgaben, id: id, blatt: gut, ursprung: leer)
+            pause.vormerken(profil: .hase, fach: .hausaufgaben, id: id, blatt: blatt, ursprung: basis)
+            pause.anhalten(profil: .hase)
+            pause.freigeben(profil: .hase)
+            #expect(pause.angebot(profil: .hase, fach: .hausaufgaben) == nil)
+        }
+    }
+
+    @Test func lernzeitBisZurLetztenSekundeUndAmNaechstenTag() throws {
+        let mittag = Date(timeIntervalSince1970: 1_735_732_800)
+        var zeit = Reisezeit()
+        zeit.grenze = .fünf
+        var pause = Zeitpause()
+        let id = UUID(), leer = Hausblatt(kanton: .bern, klasse: 5)
+        var text = leer
+        text.fassung = "Meine erste Lösung."
+        for i in 0..<60 {
+            let buchung = zeit.reservieren(am: mittag.addingTimeInterval(Double(i * 5)))
+            let abschnitt = try #require(buchung)
+            #expect(abschnitt.dauer == 5)
+            pause.freigeben(profil: .fuchs)
+            if i == 0 { pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: text, ursprung: leer) }
+            #expect(!pause.wartet(profil: .fuchs, fach: .hausaufgaben))
+        }
+        #expect(zeit.rest == 0)
+        text.fassung = "Jetzt prüfe ich das Ergebnis."
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: text, ursprung: leer)
+        let rest = zeit.reservieren(am: mittag.addingTimeInterval(300))
+        #expect(rest == nil)
+        pause.anhalten(profil: .fuchs)
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: nil, ursprung: nil)
+        #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben) == nil)
+        let morgen = zeit.reservieren(am: mittag.addingTimeInterval(86_400))
+        _ = try #require(morgen)
+        pause.freigeben(profil: .fuchs)
+        #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben)?.blatt == text)
+    }
+
+    @Test func aufgehobenesLimitLaesstNurAlteAngeboteZu() {
+        var pause = Zeitpause()
+        let id = UUID(), leer = Hausblatt(kanton: .bern, klasse: 2)
+        var blatt = leer
+        blatt.weg = "Zwei Blumen"
+        pause.freigeben(profil: .fuchs)
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: id, blatt: blatt, ursprung: leer)
+        pause.anhalten(profil: .fuchs)
+        pause.freigeben(profil: .fuchs, mitLimit: false)
+        #expect(pause.angebot(profil: .fuchs, fach: .hausaufgaben)?.blatt == blatt)
+        pause.entfernen(profil: .fuchs, fach: .hausaufgaben, id: id)
+        pause.vormerken(profil: .fuchs, fach: .hausaufgaben, id: UUID(), blatt: blatt, ursprung: leer)
+        pause.anhalten(profil: .fuchs)
+        pause.freigeben(profil: .fuchs)
+        #expect(!pause.wartet(profil: .fuchs, fach: .hausaufgaben))
+    }
+
+    @Test func zeitpauseImSchreibheftErfordertTextUndPassendenAuftrag() {
+        var basis = Hausblatt(kanton: .luzern, klasse: 2)
+        basis.auftrag = "Schreibheft"
+        var text = basis
+        text.fassung = "Ein grüner Baum."
+        var skizze = text, fremd = text, leer = text, wort = text
+        skizze.skizze = Data([1])
+        fremd.auftrag = "Mathematik"
+        leer.fassung = "  "
+        wort.schlüssel = .zeichnen
+        var falscherStart = basis
+        falscherStart.auftrag = fremd.auftrag
+        for (blatt, start) in [(skizze, basis), (leer, basis), (wort, basis),
+                               (fremd, basis), (fremd, falscherStart)] {
+            var pause = Zeitpause()
+            pause.freigeben(profil: .fuchs)
+            pause.vormerken(profil: .fuchs, fach: .deutsch, id: UUID(), blatt: blatt, ursprung: start)
+            pause.anhalten(profil: .fuchs)
+            pause.freigeben(profil: .fuchs)
+            #expect(pause.angebot(profil: .fuchs, fach: .deutsch) == nil)
+        }
+    }
+
     @Test func feldgrenzenTrennenKeineVollstaendigenHilferufe() {
         var b = Hausblatt(kanton: .luzern, klasse: 3)
         b.auftrag = "Hilf"

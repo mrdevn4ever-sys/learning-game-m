@@ -38,8 +38,189 @@ struct Schreibknopf: View {
     }
 }
 
+/// Die Speicherprüfung läuft unabhängig von der Entscheidung über die Pause.
+/// Die Eingabefelder darunter sind bis zur Entscheidung gesperrt.
 @MainActor
-private struct SchreibheftView: View {
+struct Pausenblatt: ViewModifier {
+    private struct Meldung: Equatable {
+        let id: UUID
+        let blatt: Hausblatt
+        let ursprung: Hausblatt
+    }
+    private enum Wahl {
+        case öffnen, verwerfen, schliessen
+
+        var titel: String {
+            switch self {
+            case .öffnen: "Offenen Text ersetzen?"
+            case .verwerfen: "Unterbrochenen Entwurf verwerfen?"
+            case .schliessen: "Zurück zu deinem Text?"
+            }
+        }
+
+        var taste: String {
+            switch self {
+            case .öffnen: "Text ersetzen"
+            case .verwerfen: "Entwurf verwerfen"
+            case .schliessen: "Zurück"
+            }
+        }
+
+        var erklärung: String {
+            switch self {
+            case .öffnen: "Der mitgebrachte Text auf diesem Blatt wird ersetzt. Das gespeicherte Blatt bleibt erhalten."
+            case .verwerfen: "Du entfernst nur den Entwurf aus der Pause. Dein offenes Blatt und die gespeicherte Fassung bleiben erhalten."
+            case .schliessen: "Dein Text bleibt auf der vorherigen Seite. Der Entwurf aus der Pause bleibt in dieser App zur Auswahl."
+            }
+        }
+    }
+    private struct Rückfrage {
+        let id: UUID
+        let wahl: Wahl
+    }
+    let profil: Bildprofil
+    let fach: Hausablage.Fach
+    @Binding var blatt: Hausblatt
+    @Binding var ursprung: Hausblatt
+    @Binding var sitzung: UUID?
+    let stand: Hausablage.Stand?
+    let arbeitet: Bool
+    let geändert: Bool
+    let erneut: () -> Void
+    let vorbereiten: (Hausblatt) -> Bool
+    @Environment(\.zeitpause) private var pause
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dismiss) private var schliessen
+    @State private var rückfrage: Rückfrage?
+    @State private var fehler = false
+
+    private var angebot: Zeitpause.Entwurf? {
+        pause?.wrappedValue.angebot(profil: profil, fach: fach)
+    }
+    private var kennung: String {
+        fach == .deutsch ? "schreibheft-pause-" : "haus-pause-"
+    }
+
+    static func abmelden(_ sitzung: Binding<UUID?>, aus pause: Binding<Zeitpause>?,
+                         profil: Bildprofil, fach: Hausablage.Fach) {
+        guard let id = sitzung.wrappedValue else { return }
+        sitzung.wrappedValue = nil
+        guard let pause else { return }
+        pause.wrappedValue.vormerken(profil: profil, fach: fach, id: id, blatt: nil, ursprung: nil)
+    }
+
+    func body(content: Content) -> some View {
+        let offen = angebot
+        let meldung = sitzung.map { Meldung(id: $0, blatt: blatt, ursprung: ursprung) }
+        return ZStack {
+            content
+                .disabled(offen != nil)
+                .allowsHitTesting(offen == nil)
+                .accessibilityHidden(offen != nil)
+                .opacity(offen == nil ? 1 : 0)
+            if let offen { auswahl(offen) }
+        }
+        .onAppear { if sitzung == nil { sitzung = UUID() } }
+        .onChange(of: meldung, initial: true) {
+            guard let pause, let meldung, meldung.id == sitzung, angebot == nil else { return }
+            pause.wrappedValue.vormerken(profil: profil, fach: fach, id: meldung.id,
+                                        blatt: meldung.blatt, ursprung: meldung.ursprung)
+        }
+        .onDisappear { Self.abmelden($sitzung, aus: pause, profil: profil, fach: fach) }
+        .onChange(of: phase) { if phase != .active { rückfrage = nil } }
+        .interactiveDismissDisabled(offen != nil || geändert || arbeitet)
+    }
+
+    private func auswahl(_ entwurf: Zeitpause.Entwurf) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("Dein Blatt vor der Pause")
+                    .font(.title.bold()).accessibilityAddTraits(.isHeader)
+                Text("\(profil.name) · \(entwurf.blatt.kanton.rawValue) · \(entwurf.blatt.klasse). Klasse")
+                    .font(.headline)
+                if arbeitet {
+                    ProgressView("Speicherstand prüfen …")
+                } else if stand == nil {
+                    Text("Der Speicher ist gerade nicht erreichbar. Dein Entwurf bleibt zur Auswahl.")
+                    Button("Speicherstand neu prüfen", action: erneut)
+                        .accessibilityIdentifier(kennung + "erneut")
+                } else if stand?.blatt == entwurf.blatt {
+                    Text("Dieses Blatt ist schon auf dem Gerät gesichert.")
+                } else {
+                    Text("Der Entwurf ist nur in der laufenden App verfügbar. Ein gespeichertes Blatt bleibt beim Öffnen erhalten.")
+                }
+                if fehler {
+                    Text("Die Skizze lässt sich gerade nicht öffnen. Du kannst es erneut versuchen.")
+                        .accessibilityIdentifier(kennung + "fehler")
+                }
+                Button("Unterbrochenen Entwurf öffnen") {
+                    guard phase == .active, !arbeitet, stand != nil else { return }
+                    let wahl = Rückfrage(id: entwurf.id, wahl: .öffnen)
+                    if geändert && blatt != entwurf.blatt { rückfrage = wahl }
+                    else { entscheiden(wahl) }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(stand == nil)
+                .accessibilityIdentifier(kennung + "oeffnen")
+                Button("Verwerfen", role: .destructive) {
+                    guard phase == .active, !arbeitet else { return }
+                    rückfrage = Rückfrage(id: entwurf.id, wahl: .verwerfen)
+                }
+                .accessibilityIdentifier(kennung + "verwerfen")
+                Button("Schliessen") {
+                    guard phase == .active, !arbeitet else { return }
+                    let wahl = Rückfrage(id: entwurf.id, wahl: .schliessen)
+                    if geändert { rückfrage = wahl }
+                    else { entscheiden(wahl) }
+                }.accessibilityIdentifier(kennung + "schliessen")
+            }
+            .buttonStyle(.bordered).controlSize(.large)
+            .frame(maxWidth: 580, alignment: .leading)
+            .padding(24)
+        }
+        .alert(rückfrage?.wahl.titel ?? "",
+               isPresented: Binding(get: { rückfrage != nil }, set: { if !$0 { rückfrage = nil } }),
+               presenting: rückfrage) { wahl in
+            Button("Abbrechen", role: .cancel) { rückfrage = nil }
+                .accessibilityIdentifier(kennung + "abbrechen")
+            Button(wahl.wahl.taste, role: wahl.wahl == .schliessen ? nil : .destructive) {
+                entscheiden(wahl)
+            }.accessibilityIdentifier(kennung + "bestaetigen")
+        } message: { wahl in
+            Text(wahl.wahl.erklärung)
+        }
+    }
+
+    private func entscheiden(_ frage: Rückfrage) {
+        guard phase == .active, !arbeitet, let pause, let entwurf = angebot, entwurf.id == frage.id else { return }
+        if frage.wahl == .schliessen {
+            Self.abmelden($sitzung, aus: pause, profil: profil, fach: fach)
+            schliessen()
+            return
+        }
+        if frage.wahl == .öffnen {
+            guard stand != nil else { return }
+            guard vorbereiten(entwurf.blatt) else { fehler = true; return }
+        }
+        let neu = frage.wahl == .öffnen ? entwurf.blatt : blatt
+        let alt = frage.wahl == .öffnen ? entwurf.ursprung : ursprung
+        let basis = stand?.blatt == neu ? neu : alt
+        let id = UUID()
+        // Auch ein sofortiges Ende der Lernzeit sieht schon die neue Sitzung.
+        var p = pause.wrappedValue
+        guard p.angebot(profil: profil, fach: fach)?.id == frage.id else { return }
+        p.entfernen(profil: profil, fach: fach, id: frage.id)
+        p.vormerken(profil: profil, fach: fach, id: id, blatt: neu, ursprung: basis)
+        pause.wrappedValue = p
+        sitzung = id
+        fehler = false
+        blatt = neu
+        ursprung = basis
+    }
+}
+
+@MainActor
+struct SchreibheftView: View {
     private enum Wunsch: String, Identifiable {
         case schliessen = "Ungesicherte Änderungen verwerfen?"
         case ersetzen = "Das bisherige Blatt im Schreibheft ersetzen?"
@@ -56,6 +237,9 @@ private struct SchreibheftView: View {
     @State private var wunsch: Wunsch?
     @State private var arbeitet = false
     @State private var plan = false
+    @State private var blattID = UUID()
+    @State private var sitzung: UUID? = UUID()
+    @Environment(\.zeitpause) private var pause
     @Environment(\.scenePhase) private var phase
     @Environment(\.dismiss) private var schliessen
     @FocusState private var fokus: Int?
@@ -137,14 +321,14 @@ private struct SchreibheftView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") {
                         fokus = nil
-                        if geändert { wunsch = .schliessen } else { schliessen() }
+                        if geändert { wunsch = .schliessen } else { beenden() }
                     }.accessibilityIdentifier("schreibheft-schliessen")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Sichern") {
                         fokus = nil
                         if vorhanden { wunsch = .ersetzen } else { schreiben(false) }
-                    }.disabled(stand == nil || stand?.beschädigt == true || leer || text.hinweis != nil)
+                    }.disabled(stand == nil || stand?.beschädigt == true || leer || text.hinweis != nil || !geändert || stand?.blatt == text)
                         .accessibilityIdentifier("schreibheft-sichern")
                 }
             }
@@ -153,6 +337,15 @@ private struct SchreibheftView: View {
             }
             .alert(item: $wunsch, content: dialog)
         }
+        .modifier(Pausenblatt(profil: rahmen.profil, fach: .deutsch, blatt: $text, ursprung: $alt, sitzung: $sitzung,
+                             stand: stand, arbeitet: arbeitet, geändert: geändert, erneut: { Task { await prüfen() } },
+                             vorbereiten: { _ in
+                                 blattID = UUID()
+                                 fokus = nil
+                                 plan = false
+                                 hinweis = ""
+                                 return true
+                             }))
         .onChange(of: text) { if stand != nil && geändert { hinweis = "" } }
         .task { await prüfen() }
         .disabled(arbeitet || phase != .active)
@@ -162,7 +355,6 @@ private struct SchreibheftView: View {
                 wunsch = nil
             }
         }
-        .interactiveDismissDisabled(arbeitet || geändert)
         .writingToolsBehavior(.disabled)
         .privacySensitive()
         .accessibilityHidden(phase != .active)
@@ -175,12 +367,14 @@ private struct SchreibheftView: View {
     }
 
     private func feld(_ titel: String, _ wert: Binding<String>, _ id: Int) -> some View {
-        VStack(alignment: .leading, spacing: 5) {
+        let seite = blattID
+        return VStack(alignment: .leading, spacing: 5) {
             Text(titel).font(.headline)
             TextEditor(text: Binding(get: { wert.wrappedValue }, set: { neu in
-                guard phase == .active, !arbeitet, wunsch == nil else { return }
+                guard seite == blattID, phase == .active, !arbeitet, wunsch == nil else { return }
                 wert.wrappedValue = neu
             }))
+                .id("\(seite)-\(id)")
                 .focused($fokus, equals: id).frame(minHeight: 125).padding(6)
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(.secondary))
@@ -190,10 +384,16 @@ private struct SchreibheftView: View {
         }
     }
 
+    private func beenden() {
+        guard phase == .active, !arbeitet else { return }
+        Pausenblatt.abmelden($sitzung, aus: pause, profil: rahmen.profil, fach: .deutsch)
+        schliessen()
+    }
+
     private func dialog(_ a: Wunsch) -> Alert {
         let taste: Alert.Button
         switch a {
-        case .schliessen: taste = .destructive(Text("Verwerfen")) { schliessen() }
+        case .schliessen: taste = .destructive(Text("Verwerfen")) { beenden() }
         case .ersetzen: taste = .destructive(Text("Ersetzen")) { schreiben(false) }
         case .laden: taste = .destructive(Text("Öffnen")) { if let b = stand?.blatt { laden(b) } }
         case .löschen: taste = .destructive(Text("Löschen")) { schreiben(true) }
@@ -206,6 +406,7 @@ private struct SchreibheftView: View {
         if let s = Lernstation.finden(b.auftrag), s.klasse == b.klasse, s.fach == .deutsch {
             kopie.auftrag = s.code
         } else { kopie.auftrag = "Schreibheft" }
+        blattID = UUID()
         plan = false
         text = kopie
         alt = kopie
@@ -230,6 +431,7 @@ private struct SchreibheftView: View {
 
     private func schreiben(_ löschen: Bool) {
         guard !arbeitet, let ziel, let stand, phase == .active else { return }
+        guard löschen || (geändert && stand.blatt != text) else { return }
         arbeitet = true
         let neu = text
         Task {

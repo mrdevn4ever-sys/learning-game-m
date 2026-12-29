@@ -4,6 +4,7 @@ import TaskEngine
 
 extension EnvironmentValues {
     @Entry var handschriftAktiv: Bool = true
+    @Entry var zeitpause: Binding<Zeitpause>? = nil
 }
 
 typealias Reiseprofil = Bildprofil
@@ -126,6 +127,25 @@ struct ReiseheftView: View {
     @State private var entwurf = Reisezeit()
     @State private var abschnitt: Reisezeit.Abschnitt?
     @State private var beginn: ContinuousClock.Instant?
+    @State private var pause = Zeitpause()
+    @State private var pausenkennung = UUID()
+    private var wartet: Bool {
+        pause.wartet(profil: profile, fach: .hausaufgaben) || pause.wartet(profil: profile, fach: .deutsch)
+    }
+
+    /// Ausgehende Blätter können auch nach dem Abbau der Navigation
+    /// noch Ereignisse liefern. Sie erhalten keinen Zugriff auf neue Seiten.
+    private var zeitpuffer: Binding<Zeitpause>? {
+        guard bookmark.zeit.grenze != .unbegrenzt || wartet else { return nil }
+        let kennung = pausenkennung
+        let kind = profile
+        return Binding(get: {
+            kennung == pausenkennung && kind == profile ? pause : Zeitpause()
+        }, set: { neu in
+            guard kennung == pausenkennung, kind == profile, loaded, !unterbrochen, !entfernen else { return }
+            pause = neu
+        })
+    }
     private var erschöpft: Bool { abschnitt == nil && bookmark.zeit.rest == 0 }
     private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern && !zugang.pausiert && !unterbrochen && !entfernen }
     @State private var warning: String?
@@ -154,7 +174,9 @@ struct ReiseheftView: View {
                             .buttonStyle(.bordered).accessibilityIdentifier("profil-loeschung-fortsetzen")
                     } else if erschöpft {
                         ContentUnavailableView("Für heute ist Pause", systemImage: "moon.stars.fill",
-                            description: Text("Deine Seite wartet morgen auf dich."))
+                            description: Text(wartet
+                                ? "Ein Entwurf wartet in der Lernreise. Er ist nur hier im offenen Reiseheft. Beim Profilwechsel oder Beenden der App geht er verloren."
+                                : "Wenn du wieder Lernzeit hast, kannst du deine Seite öffnen."))
                             .accessibilityIdentifier("reisezeit-pause")
                     } else {
                         angebote
@@ -185,6 +207,7 @@ struct ReiseheftView: View {
                     case .lernreise:
                         LernreiseView(profil: profile, auftrag: .lernen(reisebuchÖffnen),
                                       reisewunsch: bookmark.weg)
+                            .environment(\.zeitpause, zeitpuffer)
                     case .rechnen: Phase0RootView(profile: profile)
                     case .lesen: LeseprobeView(profileID: profile.rawValue)
                     case .schreiben: SchreibblattView()
@@ -314,6 +337,10 @@ struct ReiseheftView: View {
                              ? "Zum Wechseln brauchst du den Gerätecode."
                              : "Alle können wechseln. Erwachsene können den Wechsel schützen.")
                             .font(.callout).fixedSize(horizontal: false, vertical: true)
+                        if wartet {
+                            Text("Beim Profilwechsel gehen die Entwürfe aus der Zeitpause verloren. Gesicherte Blätter bleiben.")
+                                .font(.callout).fixedSize(horizontal: false, vertical: true)
+                        }
                         ForEach(Reiseprofil.allCases, id: \.self) { item in
                             Button {
                                 profiles = false
@@ -450,8 +477,38 @@ struct ReiseheftView: View {
         }
     }
 
+    #if DEBUG
+    /// Im frischen UI-Testordner zwei leere Ablagen mit unterbrochenen
+    /// Entwürfen öffnen. Weder die Uhr noch der Gerätecode werden umgangen.
+    private func pausenprobe(_ basis: URL) throws {
+        let argumente = ProcessInfo.processInfo.arguments
+        guard argumente.contains("--reiseheft"), argumente.contains("--uitest-entwuerfe"),
+              let index = argumente.firstIndex(of: "--uitest-store"),
+              argumente.indices.contains(index + 1), let id = UUID(uuidString: argumente[index + 1]),
+              basis.lastPathComponent == "ui-test-" + id.uuidString,
+              try FileManager.default.contentsOfDirectory(atPath: basis.path).isEmpty else { return }
+        var probe = Zeitpause()
+        probe.freigeben(profil: .fuchs)
+        var leer = Hausblatt(kanton: .bern, klasse: 4)
+        var haus = leer
+        haus.auftrag = "Zeichne zwei Kreise."
+        haus.weg = "Links ist ein Kreis."
+        probe.vormerken(profil: .fuchs, fach: .hausaufgaben, id: UUID(), blatt: haus, ursprung: leer)
+        leer.auftrag = "Schreibheft"
+        var brief = leer
+        brief.weg = "Das Boot"
+        brief.fassung = "Das rote Boot"
+        probe.vormerken(profil: .fuchs, fach: .deutsch, id: UUID(), blatt: brief, ursprung: leer)
+        probe.anhalten(profil: .fuchs)
+        pause = probe
+    }
+    #endif
+
     private func laden() {
         do {
+            #if DEBUG
+            try pausenprobe(Profilverwaltung.basis())
+            #endif
             bookmark = try Reisezeichen.laden(in: Profilverwaltung.basis())
             loaded = true
             warning = nil
@@ -461,8 +518,20 @@ struct ReiseheftView: View {
         }
     }
 
+    private func zeitpauseLeeren() {
+        pausenkennung = UUID()
+        pause = Zeitpause()
+    }
+
+    private func lernzeitBeenden() {
+        pause.anhalten(profil: profile)
+        pausenkennung = UUID()
+        path = []
+    }
+
     private func sperren(_ grund: String) {
         loaded = false
+        zeitpauseLeeren()
         zugang.abbrechen()
         anfrage?.invalidate()
         anfrage = nil
@@ -476,15 +545,19 @@ struct ReiseheftView: View {
 
     private func starten() {
         guard loaded, phase == .active, !eltern, !zugang.pausiert, !unterbrochen, !entfernen,
-              anfrage == nil, abschnitt == nil,
-              bookmark.zeit.grenze != .unbegrenzt else { return }
+              anfrage == nil, abschnitt == nil else { return }
+        guard bookmark.zeit.grenze != .unbegrenzt else {
+            pause.freigeben(profil: profile, mitLimit: false)
+            return
+        }
         guard let neu = bookmark.zeit.reservieren(am: Date()) else {
-            path = []
+            lernzeitBeenden()
             return
         }
         // Erst dauerhaft verbuchen, dann das Profil freigeben.
         persist()
         guard loaded else { return }
+        pause.freigeben(profil: profile)
         abschnitt = neu
         beginn = .now
     }
@@ -497,7 +570,7 @@ struct ReiseheftView: View {
         abschnitt = nil
         beginn = nil
         persist()
-        if erschöpft { path = [] }
+        if loaded && erschöpft { lernzeitBeenden() }
     }
 
     private func wechseln(_ ziel: Reiseprofil) {
@@ -505,6 +578,7 @@ struct ReiseheftView: View {
         pausieren()
         guard loaded else { return }
         warning = nil
+        zeitpauseLeeren()
         bookmark.profil = ziel
         persist()
         starten()
@@ -627,6 +701,7 @@ struct ReiseheftView: View {
             let basis = try Profilverwaltung.basis()
             guard löschungErlaubt(zeit) else { return }
             try bookmark.zumLöschenVormerken(in: basis, erwartet: gewählt)
+            zeitpauseLeeren()
             schliesseEinstellungen()
             bookmark = try await Reiseablage.gemeinsam.profildatenEntfernen(
                 in: basis, erwartet: bookmark, ankerEntfernen: Profilverwaltung.ankerEntfernen
@@ -666,6 +741,7 @@ struct ReiseheftView: View {
                     }
                     Text("Es zählt die aktive Zeit mit diesem Bildprofil. Im Hintergrund, im Reisebuch und in den Einstellungen pausiert die Uhr. Bei einem abrupten Ende können bis zu fünf Sekunden zusätzlich zählen.")
                     Text("Der Tag wechselt um Mitternacht Schweizer Zeit. Eine vorgestellte Geräteuhr kann das Limit umgehen.")
+                    Text("Beim Zeitstopp bleibt je ein zulässiger Entwurf aus Hausaufgaben und Schreibheft vorübergehend im Arbeitsspeicher. Das Kind kann ihn bei neuer Lernzeit öffnen. Beim Profilwechsel oder Beenden der App geht er verloren. Nur ausdrücklich gesicherte Blätter bleiben auf dem Gerät.")
                 }
                 Section("Lokale Daten · " + profile.name) {
                     Text("Die Heftseiten bleiben auf diesem iPad und sind vom Gerätebackup ausgenommen. Nach dem Löschen oder Verlust des iPads gibt es in der App keine Wiederherstellung. Ein Bericht ist keine Sicherung zum Einlesen.")

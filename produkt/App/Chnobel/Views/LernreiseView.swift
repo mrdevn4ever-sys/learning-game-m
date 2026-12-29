@@ -71,6 +71,8 @@ struct LernreiseView: View {
     @State private var nurRechnung = false
     @State private var lernstart: Lernstart?
     @State private var hausaufgaben = false
+    @State private var schreibheftOffen = false
+    @Environment(\.zeitpause) private var zeitpause
     @State private var tagesziel = false
     @State private var zielwege = false
     @State private var übungsziel: String?
@@ -762,10 +764,20 @@ struct LernreiseView: View {
     private var direkt: some View {
         Reiseraster(gross: schrift.isAccessibilitySize) {
             angebot("Stell eine Frage", "magnifyingglass", "lernreise-suche", farbe: .teal) { lernstart = .suche }
-            angebot("Hausaufgaben", "pencil.and.list.clipboard", "lernreise-hausaufgaben", farbe: .purple) {
+            angebot(zeitpause?.wrappedValue.wartet(profil: profil, fach: .hausaufgaben) == true
+                    ? "Hausaufgaben · Entwurf nach der Pause" : "Hausaufgaben",
+                    "pencil.and.list.clipboard", "lernreise-hausaufgaben", farbe: .purple) {
                 hausaufgaben = true
             }
             angebot("Lernen mit Beispielen", "books.vertical.fill", "lernreise-material") { lernstart = .bibliothek }
+            angebot(zeitpause?.wrappedValue.wartet(profil: profil, fach: .deutsch) == true
+                    ? "Schreibheft · Entwurf nach der Pause" : "Schreibheft",
+                    "square.and.pencil", "lernreise-schreibheft", farbe: .indigo) {
+                schreibheftOffen = true
+            }
+        }
+        .sheet(isPresented: $schreibheftOffen) {
+            SchreibheftView(rahmen: schreibrahmen, code: "Schreibheft", text: "")
         }
     }
 

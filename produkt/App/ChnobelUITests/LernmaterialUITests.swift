@@ -2945,6 +2945,11 @@ final class LernmaterialUITests: XCTestCase {
 
     @MainActor func testDeutschSchreibheftZweiFassungenNachNeustart() {
         let app = start()
+        tippe("lernreise-schreibheft", app)
+        XCTAssertTrue(finde("schreibheft-klasse", app).label.contains("Freies Schreiben"))
+        XCTAssertFalse(element("schreibheft-pause-oeffnen", app).exists)
+        tippe("schreibheft-schliessen", app)
+        XCTAssertTrue(element("schreibheft-text-1", app).waitForNonExistence(timeout: 8))
         tippe("lernreise-deutsch", app)
         tippe("schreibheft-oeffnen", app)
         eingeben("schreibheft-text-1", "Das Boot", app)
@@ -2970,6 +2975,45 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("schreibheft-muster", app).exists)
         app.terminate()
         andereLektionsklasse()
+        entwürfeNachZeitpause()
+    }
+
+    @MainActor private func entwürfeNachZeitpause() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--uitest-entwuerfe"]
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-schreibheft", app)
+        tippe("schreibheft-pause-verwerfen", app)
+        let zurück = app.alerts.buttons["Abbrechen"]
+        XCTAssertTrue(zurück.waitForExistence(timeout: 8))
+        zurück.tap()
+        tippe("schreibheft-pause-oeffnen", app)
+        warteAufText("schreibheft-klasse", "4. Klasse", app)
+        XCTAssertEqual(finde("schreibheft-text-1", app).value as? String, "Das Boot")
+        XCTAssertEqual(finde("schreibheft-text-2", app).value as? String, "Das rote Boot")
+        XCTAssertFalse(element("schreibheft-laden", app).exists)
+        tippe("schreibheft-sichern", app)
+        warteAufText("schreibheft-status", "gesichert", app)
+        tippe("schreibheft-schliessen", app)
+        tippe("lernreise-hausaufgaben", app)
+        tippe("haus-pause-oeffnen", app)
+        XCTAssertEqual(finde("haus-auftrag", app).value as? String, "Zeichne zwei Kreise.")
+        XCTAssertEqual(finde("haus-weg", app).value as? String, "Links ist ein Kreis.")
+        XCTAssertFalse(element("haus-oeffnen", app).exists)
+        app.terminate()
+        app.launchArguments = Array(app.launchArguments.dropLast())
+        app.launch()
+        tippe("station-lernreise", app)
+        tippe("lernreise-hausaufgaben", app)
+        XCTAssertTrue(finde("haus-auftrag", app).exists)
+        XCTAssertFalse(element("haus-pause-oeffnen", app).exists)
+        XCTAssertFalse(element("haus-oeffnen", app).exists)
+        XCTAssertNotEqual(element("haus-auftrag", app).value as? String, "Zeichne zwei Kreise.")
+        tippe("haus-schliessen", app)
+        tippe("lernreise-schreibheft", app)
+        tippe("schreibheft-laden", app)
+        XCTAssertEqual(finde("schreibheft-text-2", app).value as? String, "Das rote Boot")
     }
 
     @MainActor private func andereLektionsklasse() {
@@ -3006,6 +3050,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("schreibheft-laden", app)
         warteAufText("schreibheft-klasse", "5. Klasse", app)
         XCTAssertEqual(finde("schreibheft-text-1", app).value as? String, "Der Ball rollt.")
+        app.terminate()
     }
 
     @MainActor func testZweiLesartenUndErneuteWahlEntferntVorigenHinweis() {

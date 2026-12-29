@@ -190,7 +190,7 @@ public struct Hausablage: Sendable {
     fileprivate func lesen() throws -> Data? { try datei.lesen() }
 
     fileprivate func kodieren(_ blatt: Hausblatt) throws -> Data {
-        guard blatt.hinweis == nil, passt(blatt) else { throw Fehler.inhalt }
+        guard blatt.hinweis == nil, Self.passt(blatt, fach: fach) else { throw Fehler.inhalt }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         let roh = try encoder.encode(Inhalt(fach: fach == .hausaufgaben ? nil : fach, profil: profil, version: 1, blatt: blatt))
@@ -199,14 +199,15 @@ public struct Hausablage: Sendable {
         return hülle
     }
 
-    private func passt(_ blatt: Hausblatt, lesen: Bool = false) -> Bool {
+    fileprivate static func passt(_ blatt: Hausblatt, fach: Fach, lesen: Bool = false,
+                                  alsUrsprung: Bool = false) -> Bool {
         if fach == .hausaufgaben {
             guard let s = blatt.sachweg else { return true }
             return s.klasse == blatt.klasse && s.gültig
         }
         guard blatt.sachweg == nil else { return false }
         guard blatt.skizze == nil, blatt.schlüssel == nil, blatt.thema == nil,
-              ![blatt.weg, blatt.fassung].allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+              alsUrsprung || ![blatt.weg, blatt.fassung].allSatisfy({ $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
         else { return false }
         if blatt.auftrag == "Schreibheft" { return true }
         if lesen {
@@ -231,10 +232,99 @@ public struct Hausablage: Sendable {
               (inhalt.blatt.thema?.utf8.count ?? 0) <= 128,
               inhalt.blatt.auftrag.utf8.count <= 640, inhalt.blatt.weg.utf8.count <= 2_400,
               inhalt.blatt.fassung.utf8.count <= 2_400,
-              (inhalt.blatt.skizze?.count ?? 0) <= 1_048_576, passt(inhalt.blatt, lesen: true) else { return ergebnis(nil) }
+              (inhalt.blatt.skizze?.count ?? 0) <= 1_048_576,
+              Self.passt(inhalt.blatt, fach: fach, lesen: true) else { return ergebnis(nil) }
         // Auch wenn die zugehörige Lernseite einmal zurückgezogen wird,
         // muss sich der eigene Entwurf noch öffnen lassen.
         return ergebnis(inhalt.blatt)
+    }
+}
+
+/// Nur im Arbeitsspeicher der laufenden App. Die Zeitpause speichert kein
+/// Blatt auf dem Gerät und erteilt selbst keine zusätzliche Lernzeit.
+public struct Zeitpause: Sendable {
+    public struct Entwurf: Sendable {
+        public let id: UUID
+        public let blatt: Hausblatt
+        public let ursprung: Hausblatt
+    }
+
+    private var profil: Bildprofil?
+    private var frei = false
+    private var mitLimit = false
+    private var sitzungen = [Hausablage.Fach: UUID]()
+    private var laufend = [Hausablage.Fach: Entwurf]()
+    private var angebote = [Hausablage.Fach: Entwurf]()
+    // Nur Kennungen, keine Texte. Auch verspätete Meldungen nach der
+    // Rückkehr zum selben Profil dürfen geschlossene Seiten nicht beleben.
+    private var beendet = Set<UUID>()
+
+    public init() {}
+
+    public mutating func vormerken(profil: Bildprofil, fach: Hausablage.Fach, id: UUID,
+                                   blatt: Hausblatt?, ursprung: Hausblatt?) {
+        guard self.profil == profil, !beendet.contains(id) else { return }
+        guard frei, mitLimit else { beendet.insert(id); return }
+        guard let blatt, let ursprung else {
+            beendet.insert(id)
+            if sitzungen[fach] == id {
+                laufend[fach] = nil
+                sitzungen[fach] = nil
+            }
+            return
+        }
+        if let bisher = sitzungen[fach], bisher != id { beendet.insert(bisher) }
+        sitzungen[fach] = id
+        // Ein ungültiger neuer Stand darf auch keinen mittlerweile
+        // verworfenen Teiltext als scheinbar aktuellen Entwurf zurücklassen.
+        laufend[fach] = nil
+        guard angebote[fach] == nil, blatt != ursprung,
+              blatt.kanton == ursprung.kanton, blatt.klasse == ursprung.klasse,
+              fach != .deutsch || blatt.auftrag == ursprung.auftrag,
+              (blatt.thema?.utf8.count ?? 0) <= 128, (ursprung.thema?.utf8.count ?? 0) <= 128,
+              blatt.hinweis == nil, Hausablage.passt(blatt, fach: fach),
+              ursprung == Hausblatt(kanton: blatt.kanton, klasse: blatt.klasse) || ursprung.hinweis == nil,
+              Hausablage.passt(ursprung, fach: fach, alsUrsprung: true) else { return }
+        laufend[fach] = Entwurf(id: id, blatt: blatt, ursprung: ursprung)
+    }
+
+    public mutating func anhalten(profil: Bildprofil) {
+        guard self.profil == profil, frei else { return }
+        frei = false
+        beendet.formUnion(sitzungen.values)
+        sitzungen.removeAll()
+        for (fach, seite) in laufend where angebote[fach] == nil {
+            angebote[fach] = seite
+        }
+        laufend.removeAll()
+    }
+
+    /// Bei aufgehobenem Zeitlimit nur noch alte Angebote abholen.
+    public mutating func freigeben(profil: Bildprofil, mitLimit: Bool = true) {
+        if self.profil != profil || self.mitLimit != mitLimit {
+            beendet.formUnion(sitzungen.values)
+            sitzungen.removeAll()
+            laufend.removeAll()
+            if self.profil != profil { angebote.removeAll() }
+            self.profil = profil
+            self.mitLimit = mitLimit
+        }
+        frei = true
+    }
+
+    /// Die Pausenseite darf auf einen Entwurf hinweisen, ohne ihn zu öffnen.
+    public func wartet(profil: Bildprofil, fach: Hausablage.Fach) -> Bool {
+        self.profil == profil && angebote[fach] != nil
+    }
+
+    public func angebot(profil: Bildprofil, fach: Hausablage.Fach) -> Entwurf? {
+        guard frei, self.profil == profil else { return nil }
+        return angebote[fach]
+    }
+
+    public mutating func entfernen(profil: Bildprofil, fach: Hausablage.Fach, id: UUID) {
+        guard angebot(profil: profil, fach: fach)?.id == id else { return }
+        angebote[fach] = nil
     }
 }
 
