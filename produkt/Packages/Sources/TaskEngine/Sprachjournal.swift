@@ -78,6 +78,11 @@ public struct Sprachjournal: Equatable, Sendable {
 
     private var karte = [Schlüssel: Termin]()
 
+    func letzterIndex(_ s: Lernstation, richtung: Richtung? = nil) -> Int {
+        if let richtung { return karte[Schlüssel(code: s.code, richtung: richtung)]?.index ?? -1 }
+        return sätze[s.code]?.index ?? -1
+    }
+
     private func planen(_ alt: Termin?, start: Int, zeit: Int64, bald: Bool) -> Termin {
         let i = einträge.count
         let ab = zeit + (bald ? 86_400 : 259_200)

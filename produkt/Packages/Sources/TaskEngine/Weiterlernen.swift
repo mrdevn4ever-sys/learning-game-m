@@ -1,3 +1,5 @@
+import Foundation
+
 /// Ein Wegweiser zu einem vorhandenen Versuch im aktuellen Bildprofil.
 /// Er enthält nur feste Überschriften und den Arbeitsstand. Entwürfe,
 /// Antworten und Angaben der Kinder werden hier nie angezeigt.
@@ -16,6 +18,11 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case mathepaar(Mathejournal.Kennung)
         case station(Stationsjournal.Kennung, Reisefach)
         case labor(String, Int)
+    }
+
+    public static func treffer(in stellen: [Self], suche: String) -> [Self] {
+        let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
+        return wort.isEmpty ? stellen : stellen.filter { $0.titel.localizedStandardContains(wort) }
     }
 
     public let weg: Weg

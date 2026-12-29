@@ -193,4 +193,33 @@ struct ZielverlaufTests {
         #expect(blick.einträge.first?.grenze.contains("verwandten Thema") == true)
         #expect(try !zeile(h, .bern).hatVerlauf)
     }
+
+    @Test func hilfeZwischenZweiAbgabenWirdNachNeustartGetrenntAusgewiesen() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        var h = try ort.laden()
+        let w = try #require(Tagesweg.finden(z, ort: .luzern))
+        guard case .erkannt(let a) = w.frage.prüfen("9374"), case .erkannt(let b) = w.frage.prüfen("1") else {
+            Issue.record("Kurzaufgabe fehlt")
+            return
+        }
+        let nr = h.freiheft.nächste(z, ort: .luzern)
+        for s: Freiheft.Schritt in [.beginnen, .abgeben(a), .hilfe(1), .frageHören] {
+            let alt = h
+            try #require(h.anwenden(.freiversuchV1(nr, s), zeit: 20) == true)
+            try ort.speichern(h, nach: alt)
+            h = try ort.laden()
+        }
+        let k = try #require(h.freiheft.letztes(z, ort: .luzern))
+        let text = try #require(k.nachtrag)
+        #expect(k.abgaben.first?.ohneHilfe == true && k.bericht.contains(text))
+        #expect(text.contains("Tipp geöffnet") && text.contains("Vorlesen angefragt"))
+        let stand = try zeile(h)
+        #expect(stand.einträge.first?.hilfen.contains(text) == true)
+        #expect(!h.bericht().contains("9374"))
+        try #require(h.anwenden(.freiversuchV1(nr, .abgeben(b)), zeit: 21) == true)
+        let ende = try #require(h.freiheft.letztes(z, ort: .luzern))
+        #expect(ende.nachtrag == nil && ende.abgaben.last?.ohneHilfe == false)
+    }
 }

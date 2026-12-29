@@ -64,6 +64,20 @@ public struct Freiheft: Sendable, Equatable {
         public fileprivate(set) var formhilfe = false
         public fileprivate(set) var abgaben = [Abgabe]()
         public fileprivate(set) var klärung = Klärung()
+        /// Eine Abgabe behält ihren damaligen Hilfestand. Nachträglich
+        /// geöffnete Hilfen bis zum nächsten Entscheid separat ausweisen.
+        var nachtrag: String? {
+            guard !fertig, let erste = abgaben.last else { return nil }
+            var änderung = [String]()
+            if hilfen > erste.hilfen {
+                if erste.hilfen == 0 { änderung.append("Tipp geöffnet") }
+                if hilfen == 2 { änderung.append("Beispiel geöffnet") }
+            }
+            if vorlesen && !erste.vorlesen { änderung.append("Vorlesen angefragt") }
+            guard !änderung.isEmpty else { return nil }
+            return "Nach der ersten Abgabe · " + änderung.joined(separator: " · ") + "."
+        }
+
         public var darfNachfragen: Bool {
             !fertig && abgaben.count == 1 && abgaben.first?.befund.passt == false
         }
@@ -85,6 +99,7 @@ public struct Freiheft: Sendable, Equatable {
             for (i, a) in abgaben.enumerated() {
                 sätze.append((i == 0 ? "Erster Versuch · " : "Nach dem Prüfhinweis · ") + a.beschreibung)
             }
+            if let nachtrag { sätze.append(nachtrag) }
             if darfNachfragen { sätze.append("Die zweite Eingabe ist noch offen.") }
             if !klärung.blätter.isEmpty {
                 sätze.append("Die Rückfragen zählen getrennt von der Kurzantwort.")
@@ -116,7 +131,7 @@ public struct Freiheft: Sendable, Equatable {
             var zeilen = ["Kurzaufgabe ohne Auswahl · \(id.ort.rawValue) · \(frage.klasse). Klasse · \(frage.fach.titel) · \(frage.titel)",
                           frage.frage, text]
             if !abgaben.isEmpty {
-                zeilen.append("Die Hilfen und der Vorlesewunsch gelten jeweils bis zu dieser Abgabe. Ein Wunsch belegt kein Zuhören.")
+                zeilen.append("Die Angaben beim Versuch beschreiben die Hilfen bis zu dieser Abgabe. Ein Vorlesewunsch belegt kein Zuhören.")
             }
             if formhinweis {
                 zeilen.append("Die Anfrage belegt kein Lesen. Der eingegebene Text wird nicht gespeichert.")

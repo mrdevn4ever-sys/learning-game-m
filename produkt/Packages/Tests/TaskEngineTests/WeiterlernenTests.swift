@@ -224,4 +224,20 @@ struct WeiterlernenTests {
         try schreibe(&h, .bildwegV1(.luzern, 1, h.bildheft.revision, .schliessen))
         #expect(h.weiterlernen.isEmpty)
     }
+
+    @Test func sucheFindetAuchDenOberstenVerweisUndBehaeltDieReihenfolge() throws {
+        var h = Lernreise()
+        for weg in Zielweg.angebot(.luzern, 1).prefix(7) {
+            let id = h.zieljournal.nächste(weg.id, .üben)
+            try schreibe(&h, .zielwegV1(id, .beginnen))
+        }
+        let s = h.weiterlernen
+        let erste = try #require(s.first)
+        #expect(s.count == 7)
+        #expect(Weiterstelle.treffer(in: s, suche: "  " + erste.titel.uppercased() + "  ").first == erste)
+        #expect(Weiterstelle.treffer(in: s, suche: "    ") == s)
+        #expect(Weiterstelle.treffer(in: s, suche: "nichtvorhanden96337").isEmpty)
+        let neu = try neuLaden(h)
+        #expect(Weiterstelle.treffer(in: neu.weiterlernen, suche: erste.titel).first == erste)
+    }
 }

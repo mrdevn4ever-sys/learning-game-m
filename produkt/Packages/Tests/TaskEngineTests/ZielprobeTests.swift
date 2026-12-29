@@ -262,4 +262,30 @@ struct ZielprobeTests {
         #expect(!bericht.contains(roh))
         #expect(!String(decoding: try JSONEncoder().encode(h.schritte), as: UTF8.self).contains(roh))
     }
+
+    @Test func abweichendeZusatzantwortErhaeltVorEinemNeuenZielEineUebung() throws {
+        var h = Lernreise()
+        let id = try antwort(&h, .anwenden)
+        try setze(&h, id, .probeV1(.öffnen(.wechsel)))
+        try setze(&h, id, .probeV1(.antwort(.wechsel, .tastatur(.alternative))))
+        let weg = try #require(Zielweg.finden(doppelt))
+        let anderes = try #require(Zielweg.finden("mathematik-1-paare-zusatz"))
+        let wahl = try #require(h.zieljournal.tagesziel([anderes, weg], jetzt: 100, kanton: .luzern))
+        #expect(wahl.id == doppelt && wahl.wahl.teil == .üben)
+    }
+
+    @Test func rueckblickBenenntDieHoechsteHilfeVorDerAbgabe() throws {
+        for anzahl in 0...3 {
+            var h = Lernreise()
+            let id = h.zieljournal.nächste(doppelt, .üben)
+            try setze(&h, id, .beginnen)
+            for _ in 0..<anzahl { try setze(&h, id, .tipp) }
+            try setze(&h, id, .abgeben(.tastatur(.ziel)))
+            let b = try #require(h.zieljournal.beobachtung(id))
+            #expect(b.hilfetext.contains("vor der Abgabe geöffnet") == (anzahl > 0))
+            #expect(b.hilfetext.contains("Lösung mit Begründung") == (anzahl == 3))
+            #expect(b.hilfetext.contains("Ersten Schritt") == (anzahl == 2))
+            #expect(h.bericht().contains(b.hilfetext))
+        }
+    }
 }

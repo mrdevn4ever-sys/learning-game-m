@@ -235,7 +235,11 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
             if versuch.zurückZurEingabe { teile.append("Antworten vor der Rückkehr zur Eingabe gesehen") }
             if let grund = versuch.vorübung { teile.append(grund.einordnung) }
             if versuch.darstellung { teile.append("Andere Erklärung geöffnet") }
-            if versuch.tipps > 0 { teile.append("Hilfe \(versuch.tipps) von 3 geöffnet") }
+            if versuch.tipps > 0 {
+                let inhalt = versuch.tipps == 3 ? "Lösung mit Begründung vor der Abgabe geöffnet" :
+                    versuch.tipps == 2 ? "Ersten Schritt vor der Abgabe geöffnet" : "Tipp vor der Abgabe geöffnet"
+                teile.append("Hilfe \(versuch.tipps) von 3 geöffnet · " + inhalt)
+            }
             if versuch.vorlesen { teile.append("Vorlesen angefordert") }
             if teile.isEmpty { teile.append("Keine Hilfe auf diesem Blatt geöffnet") }
             if case .schreibblattV1 = eingabe { teile.append("Zahl vom Schreibblatt übernommen") }
@@ -313,6 +317,12 @@ public struct Zieljournal: Equatable, Sendable {
               spur(id.ziel).offen[id.teil] == nil || proben[id]?.offen != nil,
               Zielprobe.aufgabe(id.ziel, .auftrag) != nil else { return nil }
         return proben[id] ?? Zielprobe(b)
+    }
+
+    public func offeneFrage(_ ziel: String, _ teil: Zielweg.Teil, kanton: Reisekanton) -> Zielkennung? {
+        guard let b = spur(ziel).letzteAntwort(teil, kanton: kanton),
+              rückfrage(b.id, kanton: kanton)?.offen != nil else { return nil }
+        return b.id
     }
 
     public func fortsetzen(_ ziel: String, kanton: Reisekanton) -> Zielkennung? {
@@ -535,7 +545,8 @@ public extension Zieljournal {
         }
         if let versucht = vorschläge.first(where: {
             guard let b = spur($0.id).letzte else { return false }
-            return !b.passt || b.versuch.hilfe
+            return !b.passt || b.versuch.hilfe ||
+                (b.id == spur($0.id).anker?.id && probe(b.id)?.früherÜben == true)
         }) { return versucht }
         var gesehen = Set<String>()
         for abgabe in modul.reversed() {

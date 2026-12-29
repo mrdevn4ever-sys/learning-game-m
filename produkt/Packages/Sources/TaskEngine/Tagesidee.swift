@@ -198,7 +198,19 @@ public extension Lernreise {
         // zweiten Kanton offener Versuch inzwischen abgeschlossen wurde.
         if let ab, teile.contains(where: { (beginn[$0] ?? 0) >= ab }) { return nil }
         let offen = zieljournal.spur(b.id.ziel).offen
-        let frei = teile.first { (offen[$0]?.kanton ?? kanton) == kanton }
+        // Ein nach dem Termin angefangener eigener Versuch geht vor.
+        // Vor der Frist begonnene Blätter und alte Rückfragen bleiben über
+        // «Hier weitermachen» offen, zählen aber nicht als neuer Versuch.
+        let hier = teile.filter { (offen[$0]?.kanton ?? kanton) == kanton }
+        let fällig = ab.map { $0 <= jetzt } ?? false
+        let neu = hier.first { teil in
+            guard let ab, fällig, let v = offen[teil] else { return false }
+            return v.start >= ab && zieljournal.offeneFrage(b.id.ziel, teil, kanton: kanton) == nil
+        }
+        let verfügbar = hier.first { teil in
+            offen[teil] == nil && zieljournal.offeneFrage(b.id.ziel, teil, kanton: kanton) == nil
+        }
+        let frei = fällig ? (neu ?? verfügbar ?? hier.first) : hier.first
         let teil = frei ?? erster
         let belegtIn = frei == nil ? offen[erster]?.kanton : nil
         let grund: String

@@ -35,6 +35,7 @@ public extension Zielblick {
             let selbst = k.selbstVerglichen ? "Die Lösung wurde zum eigenen Vergleich geöffnet." : nil
             let auskunft = [erster, zweiter, selbst].compactMap { $0 }.joined(separator: "\n")
             var dazu = [String]()
+            if let text = k.nachtrag { dazu.append(text) }
             if k.schonBearbeitet { dazu.append("Du hast diese Aufgabe schon einmal geöffnet.") }
             if k.selbstVerglichen {
                 dazu.append("Beim eigenen Vergleich · Hilfe \(k.hilfen) von 2." + (k.vorlesen ? " Vorlesen angefragt." : ""))

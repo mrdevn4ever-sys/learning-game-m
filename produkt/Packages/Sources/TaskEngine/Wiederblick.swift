@@ -19,6 +19,9 @@ public struct Wiederblick: Equatable, Sendable {
         public let art: String
         public let weg: Weg
         public let fortsetzen: Bool
+        // Die Listen-ID bleibt stabil. Eine veraltete Zeile darf aber
+        // keinen inzwischen neu begonnenen Versuch mehr öffnen.
+        fileprivate var bezug = [Int]()
 
         public var id: String {
             let kennung: String
@@ -77,10 +80,10 @@ public struct Wiederblick: Equatable, Sendable {
         var liste = [Punkt]()
         var transfer = [Punkt]()
         func aufnehmen(_ fach: Reisefach, _ titel: String, _ art: String, _ weg: Weg,
-                       weiter: Bool = false) {
+                       weiter: Bool = false, bezug: [Int] = []) {
             guard erlaubt.contains(fach), (gültig || weiter), ziele.insert(weg).inserted else { return }
             liste.append(Punkt(kanton: k, klasse: klasse, fach: fach, titel: titel,
-                               art: art, weg: weg, fortsetzen: weiter))
+                               art: art, weg: weg, fortsetzen: weiter, bezug: bezug))
         }
         // Eine Pause sperrt genau dieses Fach für weitere Modulrunden.
         // Auch eine bereits bestätigte Wahl wird an Ort und Stelle fortgesetzt.
@@ -93,14 +96,14 @@ public struct Wiederblick: Equatable, Sendable {
             for fach in h.fächer where bearbeitet.contains(fach) {
                 if let r = h.modulpause(fach) {
                     let stand = "Frage \(r.index + 1) von \(r.karten.count)"
-                    aufnehmen(fach, "Modultest", stand, .modulpause(r.nummer), weiter: true)
+                    aufnehmen(fach, "Modultest", stand, .modulpause(r.nummer), weiter: true, bezug: [r.anzeigeSchritt])
                     continue
                 }
                 guard let b = Jahresbilanz(heft: h, fach: fach, jetzt: jetzt, auswahl: .mitAnwendung) else { continue }
                 for a in b.abschnitte {
                     guard let plan = a.plan, plan.tage != nil else { continue }
                     if plan.fälligAb == nil { unsicher = true }
-                    if plan.fällig { aufnehmen(fach, a.ziel.titel, "Modulfrage", .modul(a.frage.id)) }
+                    if plan.fällig { aufnehmen(fach, a.ziel.titel, "Modulfrage", .modul(a.frage.id), bezug: [a.abgaben]) }
                 }
             }
         }
@@ -114,7 +117,7 @@ public struct Wiederblick: Equatable, Sendable {
                 let offene = journal.spur(z.id).offen
                 if e.fällig && offene[e.teil] == nil && !offene.values.contains(where: { $0.kanton == k })
                     && journal.fortsetzen(z.id, kanton: k) == nil {
-                    aufnehmen(z.fach, z.titel, "Übungsweg", .übungsweg(z.id))
+                    aufnehmen(z.fach, z.titel, "Übungsweg", .übungsweg(z.id), bezug: Zielweg.Teil.allCases.map { journal.nächste(z.id, $0).nummer })
                 }
             }
         }
@@ -127,12 +130,12 @@ public struct Wiederblick: Equatable, Sendable {
                     let thema = s.bereich + " · " + s.code
                     if satz == .offen || satz == .fällig {
                         aufnehmen(fach, thema, satz == .offen ? "Zweiten Satz schreiben" : "Sätze bauen",
-                                  .satz(s.code), weiter: satz == .offen)
+                                  .satz(s.code), weiter: satz == .offen, bezug: [h.sprache.letzterIndex(s)])
                     }
                     if satz == .zeitUnklar { unsicher = true }
                     for r in Sprachjournal.Richtung.allCases {
                         switch h.sprache.stand(s, r, jetzt: jetzt) {
-                        case .fällig: aufnehmen(fach, thema, "Wortkarte · " + r.titel, .wort(s.code, r))
+                        case .fällig: aufnehmen(fach, thema, "Wortkarte · " + r.titel, .wort(s.code, r), bezug: [h.sprache.letzterIndex(s, richtung: r)])
                         case .zeitUnklar: unsicher = true
                         default: break
                         }
@@ -144,34 +147,38 @@ public struct Wiederblick: Equatable, Sendable {
             if v.termin == nil { unsicher = true }
             if v.fällig {
                 let l = v.eintrag.lektion
-                aufnehmen(l.fach, l.titel, "Lektionscheck", .lektion(l.id))
+                aufnehmen(l.fach, l.titel, "Lektionscheck", .lektion(l.id), bezug: [v.eintrag.id])
             }
         }
         for b in h.freiheft.blätter.reversed() where b.id.ort == k && b.frage.klasse == klasse && b.fertig {
             guard h.freiheft.letztes(b.id.ziel, ort: k)?.id == b.id else { continue }
             guard let ab = h.freiheft.nächsterTag(b, jetzt: jetzt) else { unsicher = true; continue }
-            if jetzt >= ab { aufnehmen(b.frage.fach, b.frage.titel, "Kurzaufgabe", .kurz(b.id.ziel)) }
+            if jetzt >= ab { aufnehmen(b.frage.fach, b.frage.titel, "Kurzaufgabe", .kurz(b.id.ziel), bezug: [b.id.nummer]) }
         }
         // Ein Tagesblatt, die Kurzaufgabe und die andere Anwendung haben
         // eigene Fristen. Ein offenes Tagesblatt hat im Tagesheft Vorrang.
         if !h.tagesheft.blätter.isEmpty || !h.freiheft.blätter.isEmpty {
             let aktiv = h.tagesheft.aktiv(k, klasse: klasse)
             if let b = aktiv {
-                aufnehmen(b.weg.frage.fach, b.weg.frage.titel, "Tagesziel", .tag(b.id.ziel), weiter: true)
+                aufnehmen(b.weg.frage.fach, b.weg.frage.titel, "Tagesziel", .tag(b.id.ziel), weiter: true, bezug: [b.id.nummer])
             }
             let wege = Tagesweg.angebot(k, klasse: klasse)
             for idee in h.tagesideen(wege, jetzt: jetzt) {
                 let frage = idee.weg.frage
                 if idee.zeitOffen { unsicher = true }
                 if aktiv == nil, idee.tageszielFällig {
-                    aufnehmen(frage.fach, frage.titel, "Tagesziel", .tag(idee.id))
+                    aufnehmen(frage.fach, frage.titel, "Tagesziel", .tag(idee.id), bezug: [h.tagesheft.letzterEintrag(k, ziel: idee.id)?.id.nummer ?? 0])
                 }
                 if let a = idee.wiederaufnahme, a.fällig, a.belegtIn == nil, gültig,
                    erlaubt.contains(frage.fach), h.freiheft.letztes(idee.id, ort: k)?.fertig == true {
                     let offen = journal.spur(idee.id).offen[a.teil]
+                    let rückfrage = journal.offeneFrage(idee.id, a.teil, kanton: k)
+                    let bezug = [h.freiheft.letztes(idee.id, ort: k)?.id.nummer ?? 0,
+                                 journal.nächste(idee.id, a.teil).nummer, rückfrage?.nummer ?? 0]
                     transfer.append(Punkt(kanton: k, klasse: klasse, fach: frage.fach, titel: frage.titel,
                                           art: "Andere Anwendung nach der Kurzaufgabe",
-                                          weg: .anwendung(idee.id, a.teil), fortsetzen: offen?.kanton == k))
+                                          weg: .anwendung(idee.id, a.teil),
+                                          fortsetzen: offen?.kanton == k || rückfrage != nil, bezug: bezug))
                 }
             }
         }
@@ -200,7 +207,7 @@ public struct Wiederblick: Equatable, Sendable {
             let f = b.runde.fall
             guard h.forschen.letzter(k, f.id)?.id == b.id else { continue }
             switch h.forschen.stand(k, f.id, jetzt: jetzt) {
-            case .fällig: aufnehmen(f.fach, f.titel, "Forscherfall", .forschen(f.id))
+            case .fällig: aufnehmen(f.fach, f.titel, "Forscherfall", .forschen(f.id), bezug: [b.id.nummer])
             case .zeitUnklar: unsicher = true
             default: break
             }
@@ -209,7 +216,7 @@ public struct Wiederblick: Equatable, Sendable {
             let s = b.blatt.station
             guard h.stationen.letzter(k, s.code)?.id == b.id else { continue }
             switch h.stationen.stand(k, s.code, jetzt: jetzt) {
-            case .fällig: aufnehmen(s.fach, s.titel, "Lernstation", .station(s.code))
+            case .fällig: aufnehmen(s.fach, s.titel, "Lernstation", .station(s.code), bezug: [b.id.nummer])
             case .zeitUnklar: unsicher = true
             default: break
             }
@@ -222,7 +229,7 @@ public struct Wiederblick: Equatable, Sendable {
                       s.klasse == klasse, s.passt(in: k) else { continue }
                 if journal.termin(k, c, jetzt: jetzt) == nil { unsicher = true }
                 if journal.fällig(k, c, jetzt: jetzt) {
-                    aufnehmen(s.fach, s.titel, "Zwei Aufgaben", .paar(c))
+                    aufnehmen(s.fach, s.titel, "Zwei Aufgaben", .paar(c), bezug: [e.blatt.id.nummer])
                 }
             }
         }
@@ -234,7 +241,7 @@ public struct Wiederblick: Equatable, Sendable {
             for t in kompass.themen where t.fällig {
                 let a = t.letzte
                 guard a.kanton == k, a.karte.stufe == klasse, Lernkompass.aktiv(a.karte) else { continue }
-                aufnehmen(t.lektion.fach, t.lektion.titel, "Spielkarte", .karte(a.karte.id))
+                aufnehmen(t.lektion.fach, t.lektion.titel, "Spielkarte", .karte(a.karte.id), bezug: [a.anzeigeSchritt])
             }
         }
         // Im Heft ist für jedes Thema nur der letzte Durchlauf fällig.

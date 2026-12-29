@@ -21,7 +21,7 @@ struct TransferView: View {
     @State private var sprache: String?
     @State private var fehlt = false
     @State private var hörprobe = Kapitelton()
-    @State private var neueFrageBegonnen = false
+    @State private var folge = Kapitelversuch()
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
@@ -41,7 +41,7 @@ struct TransferView: View {
                     } else if aufgabe.fach == .mathematik && aufgabe.stufe == 2 {
                         PunktefeldView(mitZehnern: true)
                     }
-                    Lernentwurf(notiz: $entwurf)
+                    Lernentwurf(notiz: $entwurf, abschnitt: .ersteIdee)
                     vergleich
                     rückblick
                     if let eintragen { eintrag(eintragen) }
@@ -52,7 +52,14 @@ struct TransferView: View {
             .onChange(of: tippOffen) { if tippOffen { verschiebe(scroll, "tipp") } }
             .onChange(of: lösungOffen) { if lösungOffen { verschiebe(scroll, "lösung") } }
             .onChange(of: prüfung.einschätzung) {
-                if prüfung.einschätzung != nil { verschiebe(scroll, "idee") }
+                if prüfung.einschätzung == .selbst { verschiebe(scroll, "zweite") }
+                else if prüfung.einschätzung != nil { verschiebe(scroll, "idee") }
+            }
+            .onChange(of: folge.begonnen) {
+                if folge.begonnen { verschiebe(scroll, "zweite") }
+            }
+            .onChange(of: folge.sichtbar) {
+                if let stufe = folge.sichtbar { verschiebe(scroll, "folge-" + String(stufe.rawValue)) }
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
@@ -70,16 +77,16 @@ struct TransferView: View {
                 if zweite == nil { hörprobe.stimmeFehlt() }
             }
         }
-        .onDisappear { anhalten() }
+        .onDisappear { anhalten(); folge.zudecken() }
         .onChange(of: schrift) { if schrift { lesefassungGeöffnet = true } }
-        .onChange(of: phase) { if phase != .active { anhalten() } }
+        .onChange(of: phase) { if phase != .active { anhalten(); folge.zudecken() } }
     }
 
     private func eintrag(_ speichern: @escaping (Kapitelnotiz.Angabe) -> Void) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Divider()
             Text("Deine Jahresbilanz").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            Text("Du kannst eine eigene Angabe ins Reisebuch eintragen. Erwachsene können sie und die unten angezeigten Hilfen lesen und exportieren. Deine Zeichnung und dein Text bleiben auf dieser Seite.")
+            Text("Du kannst eine eigene Angabe ins Reisebuch eintragen. Erwachsene können sie und die unten angezeigten Hilfen zu beiden Fragen lesen und exportieren. Deine Zeichnungen und Texte bleiben auf dieser Seite.")
             ForEach(Kapitelnotiz.Art.allCases, id: \.self) { art in
                 Button {
                     eigeneAngabe = eigeneAngabe == art ? nil : art
@@ -93,7 +100,7 @@ struct TransferView: View {
             if let art = eigeneAngabe {
                 let eintrag = Kapitelnotiz.Angabe(id: aufgabe.id, art: art, tipp: prüfung.tippGenutzt,
                       beispiel: prüfung.beispielGesehen, mitgelesen: lesefassungGeöffnet || schrift,
-                      ton: hörprobe.stand)
+                      ton: hörprobe.stand, folgehilfe: folge.genutzt)
                 Text(eintrag.hilfen).font(.callout)
                 Button("Angabe eintragen und schliessen") {
                     anhalten()
@@ -204,6 +211,7 @@ struct TransferView: View {
             }
             Text("Prüfe deinen Weg").font(.headline).accessibilityAddTraits(.isHeader)
             Text(aufgabe.prüfpunkt).font(.title3)
+            sprechtasten(aufgabe.prüfpunkt, titel: "Prüfpunkt", id: "pruefpunkt")
             Button(lösungOffen ? "Beispiel zudecken" : "Mit einem Beispiel vergleichen") {
                 anhalten()
                 prüfung.vergleichen()
@@ -236,24 +244,80 @@ struct TransferView: View {
             ForEach(Transfervergleich.Einschätzung.allCases, id: \.self) { wahl in
                 let aktiv = prüfung.einschätzung == wahl
                 Button {
+                    anhalten()
                     prüfung.wählen(wahl)
+                    if wahl == .selbst { folge.beginnen() }
                 } label: {
                     Label(wahl.rawValue, systemImage: aktiv ? "checkmark.circle.fill" : "circle")
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .multilineTextAlignment(.leading)
                 }
                 .accessibilityAddTraits(aktiv ? .isSelected : [])
+                .accessibilityIdentifier(wahl == .selbst ? "transfer-selbst" :
+                    wahl == .gestützt ? "transfer-gestuetzt" :
+                    wahl == .unsicher ? "transfer-unsicher" : "transfer-ueben")
             }
-            if let idee = prüfung.vorschlag(zu: aufgabe) {
+            if prüfung.einschätzung != .selbst, let idee = prüfung.vorschlag(zu: aufgabe) {
                 hinweis("Probier das", idee, "idee")
             }
-            if prüfung.einschätzung == .selbst || neueFrageBegonnen {
-                Text("Platz für die neue Frage").font(.headline)
-                Lernentwurf(notiz: $weiter)
+            if folge.begonnen {
+                neueFrage
+            } else {
+                Button {
+                    anhalten()
+                    folge.beginnen()
+                } label: {
+                    Label("Neue Frage ausprobieren", systemImage: "arrow.right.circle")
+                        .frame(minHeight: 44)
+                }.buttonStyle(.bordered).accessibilityIdentifier("transfer-neu")
             }
         }
-        .onChange(of: prüfung.einschätzung) { if prüfung.einschätzung == .selbst { neueFrageBegonnen = true } }
         .privacySensitive()
+    }
+
+    private var neueFrage: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Neue Frage").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($fokus, equals: "zweite").id("zweite")
+            if prüfung.tippGenutzt || prüfung.beispielGesehen {
+                Text("Bei der ersten Aufgabe war eine Hilfe offen. Probier jetzt deinen eigenen Weg.")
+            }
+            Text(aufgabe.weiter).font(.title3).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("transfer-folgefrage")
+            sprechtasten(aufgabe.weiter, titel: "Neue Frage", id: "folgefrage")
+            Lernentwurf(notiz: $weiter, abschnitt: .weitereIdee)
+            if let s = Kapitelschritt.für(aufgabe) {
+                if folge.zeigt(.tipp) { hinweis("Tipp zur neuen Frage", s.tipp, "folge-1") }
+                if folge.zeigt(.schritt) { hinweis("Erster Schritt", s.schritt, "folge-2") }
+                if folge.zeigt(.beispiel) {
+                    hinweis("Ein möglicher Weg", s.beispiel, "folge-3")
+                    Text("So prüfst du deinen Weg").font(.headline)
+                    Text(s.prüfpunkt).font(.body).accessibilityIdentifier("transfer-folge-pruefen")
+                    sprechtasten(s.prüfpunkt, titel: "Neue Prüffrage", id: "folge-pruefen")
+                    Text("Deine Idee darf anders aussehen. Vergleiche sie mit der Prüffrage.")
+                }
+                if let nächste = folge.nächste {
+                    Button {
+                        guard phase == .active, nächste == folge.nächste else { return }
+                        anhalten()
+                        folge.weiter()
+                    } label: {
+                        Text(nächste == .tipp ? "Tipp zur neuen Frage" :
+                                nächste == .schritt ? "Ersten Schritt anschauen" : "Mit einem Weg vergleichen")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }.buttonStyle(.bordered).accessibilityIdentifier("transfer-folge-hilfe")
+                }
+                if folge.sichtbar != nil {
+                    Button("Hilfen zudecken") {
+                        anhalten()
+                        folge.zudecken()
+                        fokus = "zweite"
+                    }.frame(minHeight: 44).accessibilityIdentifier("transfer-folge-zu")
+                }
+            }
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 18))
     }
 }
 

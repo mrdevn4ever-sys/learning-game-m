@@ -285,4 +285,30 @@ struct TagesfolgeTests {
         let danach = try #require(h.tagesideen([w], jetzt: 50).first)
         #expect(danach.anlass == .station && danach.art == .einstieg)
     }
+
+    @Test func einAmTerminNeuBegonnenerZweiterWegBleibtVorrangig() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        for teil in [Zielweg.Teil.anwenden, .wiederholen] {
+            var h = try ersteKurzantwort()
+            let id = h.zieljournal.nächste(ziel, teil)
+            try #require(h.anwenden(.zielwegV1(id, .beginnen), zeit: 86_470) == true)
+            let plan = try #require(h.tagesideen([w], jetzt: 86_470).first?.wiederaufnahme)
+            #expect(plan.teil == teil && plan.fällig && plan.belegtIn == nil)
+            let p = try #require(Wiederblick(h, jetzt: 86_470).anwendungen.first)
+            #expect(p.fortsetzen && p.weg == .anwendung(ziel, teil))
+        }
+    }
+
+    @Test func alteZusatzfrageBleibtErreichbarUndGibtAndereAnwendungFrei() throws {
+        var h = try ersteKurzantwort()
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let id = h.zieljournal.nächste(ziel, .anwenden)
+        for s: Zielweg.Schritt in [.beginnen, .abgeben(.tastatur(.ziel)), .probeV1(.öffnen(.wechsel))] {
+            try #require(h.anwenden(.zielwegV1(id, s), zeit: 75) == true)
+        }
+        let plan = try #require(h.tagesideen([w], jetzt: 86_470).first?.wiederaufnahme)
+        #expect(plan.teil == .wiederholen && plan.fällig)
+        #expect(h.zieljournal.offeneFrage(ziel, .anwenden, kanton: .luzern) == id)
+        #expect(h.zieljournal.offeneFrage(ziel, .anwenden, kanton: .bern) == nil)
+    }
 }

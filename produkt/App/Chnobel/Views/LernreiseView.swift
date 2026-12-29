@@ -1853,12 +1853,16 @@ private struct Weiterwahl: View {
     @State private var mehr = false
     @State private var suche = ""
 
+    private var treffer: [Weiterstelle] {
+        Weiterstelle.treffer(in: stellen, suche: mehr ? suche : "")
+    }
+
     var body: some View {
         if let erste = stellen.first {
             VStack(alignment: .leading, spacing: 10) {
                 Label("Hier weitermachen", systemImage: "bookmark.fill")
                     .font(.headline).accessibilityAddTraits(.isHeader)
-                knopf(erste, kennung: "weiter-zuletzt")
+                if treffer.first == erste { knopf(erste, kennung: "weiter-zuletzt") }
                 if stellen.count > 1 {
                     Button {
                         mehr.toggle()
@@ -1880,8 +1884,7 @@ private struct Weiterwahl: View {
     }
 
     @ViewBuilder private var liste: some View {
-        let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        let treffer = stellen.dropFirst().filter { wort.isEmpty || $0.titel.localizedStandardContains(wort) }
+        let weitere = treffer.filter { $0.id != stellen.first?.id }
         if stellen.count > 6 || !suche.isEmpty {
             TextField("Offene Aufgabe suchen", text: $suche)
                 .textFieldStyle(.roundedBorder)
@@ -1892,10 +1895,12 @@ private struct Weiterwahl: View {
         }
         if treffer.isEmpty {
             Text("Unter diesem Titel ist gerade nichts offen.")
+        }
+        if !suche.isEmpty {
             Button("Alle zeigen") { suche = "" }.frame(minHeight: 44)
         }
         LazyVStack(alignment: .leading, spacing: 8) {
-            ForEach(treffer) { stelle in
+            ForEach(weitere) { stelle in
                 knopf(stelle, kennung: "weiter-" + stelle.id)
             }
         }

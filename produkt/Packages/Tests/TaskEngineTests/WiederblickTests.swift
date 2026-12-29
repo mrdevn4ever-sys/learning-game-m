@@ -115,6 +115,9 @@ struct WiederblickTests {
         try schritt(&h, .lektionscheckV1(.luzern, 1, 1, "ma-1-doppelt", .erklären, 0), 1_000_000)
         #expect(!h.verfügbar(alt, jetzt: 1_000_000))
         #expect(plan(h, 3_000_000).punkte.count == 1)
+        #expect(!h.verfügbar(alt, jetzt: 3_000_000))
+        let neu = try #require(plan(h, 3_000_000).punkte.first)
+        #expect(neu.id == alt.id && h.verfügbar(neu, jetzt: 3_000_000))
     }
 
     @Test func forscherfallMitHilfeWirdNachEinemTagErreichbarUndStartetOhneLoesung() throws {
@@ -333,5 +336,20 @@ struct WiederblickTests {
         #expect(try Data(contentsOf: url) == daten)
         let leer = Lernreise()
         #expect(plan(leer).punkte.isEmpty)
+    }
+
+    @Test func neuesBlattDesselbenZielsMachtAltenVerweisUngueltig() throws {
+        var h = Lernreise()
+        let w = try #require(Tagesweg.finden("ma-1-doppelt", ort: .luzern))
+        let id = h.tagesheft.nächstes(w, art: .einstieg)
+        try schritt(&h, .tageszielV1(id, .beginnen))
+        let alt = try #require(plan(h, 100).punkte.first)
+        try schritt(&h, .tageszielV1(id, .ablegen))
+        let neu = h.tagesheft.nächstes(w, art: .einstieg)
+        try schritt(&h, .tageszielV1(neu, .beginnen))
+        let jetzt = try #require(plan(h, 100).punkte.first)
+        #expect(alt.id == jetzt.id && alt != jetzt)
+        #expect(!h.verfügbar(alt, jetzt: 100))
+        #expect(h.verfügbar(jetzt, jetzt: 100))
     }
 }

@@ -102,10 +102,7 @@ struct ZielwegeView: View {
     }
 
     private func offeneFrage(_ ziel: String, _ teil: Zielweg.Teil) -> Zielkennung? {
-        let ort = heft.kanton
-        guard let b = journal.spur(ziel).letzteAntwort(teil, kanton: ort),
-              journal.rückfrage(b.id, kanton: ort)?.offen != nil else { return nil }
-        return b.id
+        journal.offeneFrage(ziel, teil, kanton: heft.kanton)
     }
 
     // Ältere Hefte haben einen gemeinsamen Platz pro Teil. Eine im
@@ -422,7 +419,7 @@ struct ZielwegeView: View {
         let zusatz = journal.rückfrage(b.id, kanton: heft.kanton)?.rückblickZumHören ?? ""
         let grund = b.versuch.vorübung
         let übung = grund?.passt == false ? grund?.alternative ?? "" : ""
-        let lesetext = [b.ergebnis, fall.auflösung, übung, zeigen ? weg.darstellung : "", aktuell ? hinweis(weg, plan) : "", zusatz]
+        let lesetext = [fall.frage, b.ergebnis, b.hilfetext, fall.auflösung, übung, zeigen ? weg.darstellung : "", aktuell ? hinweis(weg, plan) : "", zusatz]
         Zielton(text: lesetext.joined(separator: " "), fach: weg.fach, freigegeben: true) {}
     }
 }

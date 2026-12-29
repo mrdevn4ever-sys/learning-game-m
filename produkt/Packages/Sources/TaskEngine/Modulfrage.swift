@@ -91,23 +91,28 @@ public struct Kapitelnotiz: Sendable, Equatable {
         public let mitgelesen: Bool
         // nil bleibt bei alten Journalen bytegleich und erlaubt keine Aussage zum Hören.
         public let ton: Kapitelton.Beleg?
+        /// Nur die höchste tatsächlich geöffnete Stufe zur Zusatzfrage.
+        /// Frühere Angaben enthalten keine Information über diese Hilfen.
+        public let folgehilfe: Kapitelhilfe?
         public init(id: String, art: Art, tipp: Bool, beispiel: Bool, mitgelesen: Bool,
-                    ton: Kapitelton.Beleg? = nil) {
+                    ton: Kapitelton.Beleg? = nil, folgehilfe: Kapitelhilfe? = nil) {
             self.id = id
             self.art = art
             self.tipp = tipp
             self.beispiel = beispiel
             self.mitgelesen = mitgelesen
             self.ton = ton
+            self.folgehilfe = folgehilfe
         }
         public var hilfen: String {
             var teile = [String]()
             if tipp { teile.append("Tipp") }
             if beispiel { teile.append("Beispiel") }
             if mitgelesen { teile.append("Lesefassung") }
-            let seite = teile.isEmpty ? "Auf dieser Seite wurde keine dieser Hilfen geöffnet." :
-                "Auf dieser Seite geöffnet · " + teile.joined(separator: ", ")
-            return [seite, ton?.text].compactMap { $0 }.joined(separator: " ")
+            let seite = teile.isEmpty ? "Erste Aufgabe · Kein Tipp, Beispiel oder Lesetext geöffnet." :
+                "Erste Aufgabe · " + teile.joined(separator: ", ")
+            let andere = folgehilfe.map { "Neue Frage · Geöffnet bis zur Stufe «" + $0.text + "»." }
+            return [seite, ton?.text, andere].compactMap { $0 }.joined(separator: " ")
         }
     }
 
