@@ -26,7 +26,7 @@ public extension Bildwort {
 
 public struct Bildheft: Equatable, Sendable {
     public enum Spiel: Codable, Equatable, Sendable {
-        case paar, menge, reihe, wort(Reisefach), rätsel
+        case paar, menge, reihe, wort(Reisefach), rätsel, satz(Reisefach)
 
         public var titel: String {
             switch self {
@@ -34,12 +34,14 @@ public struct Bildheft: Equatable, Sendable {
             case .menge: "Gleich viele finden"
             case .reihe: "Reihe fortsetzen"
             case .wort(let fach): "Wort und Bild · " + fach.titel
+            case .satz(let fach): "Satz und Bild · " + fach.titel
             case .rätsel: "Bilderrätsel"
             }
         }
 
         public var sprache: Reisefach {
             if case .wort(let fach) = self { return fach }
+            if case .satz(let fach) = self { return fach }
             return .deutsch
         }
 
@@ -49,6 +51,7 @@ public struct Bildheft: Equatable, Sendable {
             case .menge: "Wie viele Punkte sind es? Finde das Bild mit gleich vielen Dingen."
             case .reihe: "Die Bilder wiederholen sich. Was kommt als Nächstes?"
             case .wort: "Welches Bild passt zum Wort?"
+            case .satz: "Hör zu oder lies. Welches Bild passt zum ganzen Satz?"
             case .rätsel: "Welches Bild passt zur Beschreibung?"
             }
         }
@@ -86,19 +89,25 @@ public struct Bildheft: Equatable, Sendable {
         public let wiederholt: Bool
         public let takt: Int
 
+        public var bildsatz: Bildsatz? {
+            guard case .satz(let sprache) = spiel else { return nil }
+            return Bildsatz.finden(motiv, sprache, erneut: wiederholt)
+        }
+
         public var vorlage: String {
             switch spiel {
             case .paar: motiv.wort
             case .menge: punkte == 1 ? "Ein Punkt" : "\(punkte) Punkte"
             case .reihe: folge.map(\.wort).joined(separator: ", ") + ", Fragezeichen"
             case .wort(let sprache): motiv.name(sprache)
+            case .satz: bildsatz?.text ?? ""
             case .rätsel: motiv.merkmal
             }
         }
 
         public var sprechtext: String {
             switch spiel {
-            case .wort: vorlage
+            case .wort, .satz: vorlage
             case .paar, .menge: spiel.auftrag
             case .reihe, .rätsel: spiel.auftrag + " " + vorlage
             }
@@ -110,9 +119,23 @@ public struct Bildheft: Equatable, Sendable {
             case .menge: "Zähle die Punkte zuerst oben und dann unten. Tippe jeden einzeln an."
             case .reihe: "Eine Gruppe hat \(takt) Bilder. Die nächste Gruppe beginnt wieder gleich."
             case .wort: motiv.bildhinweis
-            case .rätsel: "Achte auf den Anfang des Wortes. Es beginnt mit " +
-                String(motiv.wort.split(separator: " ").last?.prefix(1) ?? "") + "."
+            case .rätsel: buchstabenhilfe
+            case .satz(let fach):
+                fach == .deutsch ? motiv.bildhinweis :
+                    "Auf Deutsch heisst der Satz so. " + (Bildsatz.finden(motiv, .deutsch, erneut: wiederholt)?.text ?? "")
             }
+        }
+
+        private var buchstabenhilfe: String {
+            func anfang(_ bild: Bildwort) -> String {
+                String(bild.wort.split(separator: " ").last?.prefix(1) ?? "")
+            }
+            let buchstabe = anfang(motiv)
+            let beginn = "Achte auf den Anfang des Wortes. Es beginnt mit " + buchstabe + "."
+            if auswahl.contains(where: { $0.bild.id != motiv.id && anfang($0.bild) == buchstabe }) {
+                return beginn + " " + motiv.bildhinweis
+            }
+            return beginn
         }
 
         public var grund: String {
@@ -120,6 +143,7 @@ public struct Bildheft: Equatable, Sendable {
             case .menge: "Beide Gruppen haben \(punkte) " + (punkte == 1 ? "Element." : "Elemente.")
             case .reihe:
                 "Immer \(takt) Bilder bilden eine Gruppe. Es fehlt Bild \(folge.count % max(1, takt) + 1) der nächsten Gruppe."
+            case .satz: (Bildsatz.finden(motiv, .deutsch, erneut: wiederholt)?.text ?? "") + " " + motiv.merkmal
             case .paar, .wort, .rätsel: motiv.wort + " · " + motiv.merkmal
             }
         }
@@ -133,6 +157,14 @@ public struct Bildheft: Equatable, Sendable {
         public let vorlesen: Bool
         public let zeit: Int64
         public var passt: Bool { wahl == karte.richtig }
+        public var erklärung: String {
+            if case .satz = karte.spiel, !passt {
+                let anderes = karte.auswahl[wahl].bild
+                return "Du hast dieses Bild gewählt. " + anderes.wort + ". " + anderes.merkmal
+                    + " Im Satz geht es um ein anderes Bild. " + karte.motiv.wort + ". " + karte.grund
+            }
+            return karte.grund
+        }
         public var bericht: String {
             let k = karte
             var zeilen = [
@@ -144,6 +176,9 @@ public struct Bildheft: Equatable, Sendable {
             ]
             if k.spiel == .menge && k.motiv != k.auswahl[k.richtig].bild {
                 zeilen.append("Dieselbe Menge mit anderem Motiv. Zuerst gezeigt · " + k.motiv.wort)
+            }
+            if case .satz = k.spiel {
+                zeilen.append("Satz und Bild zugeordnet. Das Nachbauen von Sätzen wird nicht gespeichert. Die Wahl allein belegt kein Hörverständnis.")
             }
             if vorlesen { zeilen.append("Ton angefordert. Ob das Kind zugehört hat, bleibt offen.") }
             zeilen.append("Die Auswahl belegt weder selbstständiges Lesen noch freies Benennen.")
@@ -168,6 +203,13 @@ public struct Bildheft: Equatable, Sendable {
         fileprivate init?(gruppe: Int, spiel: Spiel, nummer: Int) {
             let gruppeWörter = Bildwort.alle.filter { $0.gruppe == gruppe }
             guard Bildwort.gruppen.indices.contains(gruppe), gruppeWörter.count == 6 else { return nil }
+            if case .satz(let fach) = spiel {
+                guard gruppeWörter.allSatisfy({ bild in
+                    [true, false].allSatisfy {
+                        Bildsatz.finden(bild, fach, erneut: $0) != nil && Bildsatz.finden(bild, .deutsch, erneut: $0) != nil
+                    }
+                }) else { return nil }
+            }
             self.gruppe = gruppe
             self.spiel = spiel
             self.nummer = nummer
@@ -312,7 +354,7 @@ public extension Bildwort {
         case "fisch": "Suche die Flossen und die kleinen Bögen auf den Schuppen."
         case "vogel": "Schau nach dem Schnabel und den zwei dünnen Beinen."
         case "hase": "Schau nach den sehr langen Ohren und den zwei Zähnen."
-        case "schmetterling": "Suche die beiden Fühler und vier runden Flecken auf den Flügeln."
+        case "schmetterling": "Suche die beiden Fühler und die vier grossen Flecken auf den Flügeln."
         case "apfel": "Schau nach der runden Frucht mit einem kleinen Blatt oben am Stiel."
         case "birne": "Unten ist die Frucht breit. Oben wird sie schmal."
         case "banane": "Suche die lange Frucht, die wie ein Bogen aussieht."

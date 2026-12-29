@@ -196,7 +196,7 @@ public struct Bildwort: Sendable, Equatable, Identifiable {
         Bildwort("bus", 6, "der Bus", "die Busse", "Der Bus hält vor der Schule.",
                  en: "the bus", "The bus stops in front of the school.",
                  fr: "le bus", "Le bus s’arrête devant l’école.",
-                 merkmal: "Es fährt auf der Strasse. Viele Menschen steigen an der Haltestelle ein."),
+                 merkmal: "Er fährt auf der Strasse. Viele Menschen steigen an der Haltestelle ein."),
         Bildwort("zug", 6, "der Zug", "die Züge", "Der Zug fährt durch den Tunnel.",
                  en: "the train", "The train goes through the tunnel.",
                  fr: "le train", "Le train passe dans le tunnel.",

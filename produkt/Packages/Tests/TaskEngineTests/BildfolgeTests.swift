@@ -35,6 +35,164 @@ struct BildfolgeTests {
         "puzzle": "ineinander", "wuerfel": "sechs Seiten"
     ]
 
+
+    @Test func zweiNeueSaetzeJeBildInDreiSprachen() throws {
+        var sätze = Set<String>()
+        for bild in Bildwort.alle {
+            for fach in [Reisefach.deutsch, .englisch, .franzoesisch] {
+                for später in [false, true] {
+                    let satz = try #require(Bildsatz.finden(bild, fach, erneut: später))
+                    #expect(satz.text.hasSuffix(".") && satz.text.first?.isUppercase == true)
+                    #expect(satz.text != bild.beispiel(fach) && satz.text != bild.merkmal)
+                    #expect(satz.teile.count == 3 && Set(satz.teile).count == 3)
+                    #expect(!satz.text.contains("  ") && !satz.text.contains("~"))
+                    let neu = sätze.insert(satz.text).inserted
+                    #expect(neu)
+                }
+            }
+            #expect(Bildsatz.finden(bild, .mathematik, erneut: false) == nil)
+        }
+        #expect(sätze.count == 288)
+    }
+
+    @Test func jedeSatzrundeInJedemZugelassenenProfilMitAllenIrrwegen() throws {
+        var runden = 0
+        var irrwege = 0
+        for kanton in Reisekanton.allCases {
+            for klasse in 1...6 {
+                let ort = Ort(kanton, klasse)
+                for fach in sprachen(ort) {
+                    for gruppe in 0..<8 {
+                        var heft = Bildheft()
+                        let spiel = Spiel.satz(fach)
+                        try zug(&heft, ort, .starten(gruppe, spiel))
+                        var früh = [Karte]()
+                        for i in 0..<12 {
+                            let karte = try #require(heft.runde(ort)?.karte)
+                            let ziel = try lösen(karte, gruppe: gruppe, spiel: spiel)
+                            guard karte.wiederholt == (i >= 6), karte.spiel.sprache == fach,
+                                  !karte.grund.isEmpty, !karte.tipp.isEmpty else { throw Fehler(karte.vorlage) }
+                            if i < 6 { früh.append(karte) } else {
+                                let vor = früh[i - 6]
+                                guard vor.motiv == karte.motiv, vor.auswahl != karte.auswahl,
+                                      vor.richtig != ziel, vor.vorlage != karte.vorlage else {
+                                    throw Fehler("Keine zweite Beschreibung bei \(karte.vorlage)")
+                                }
+                            }
+                            for falsch in karte.auswahl.indices where falsch != ziel {
+                                var kopie = heft
+                                try zug(&kopie, ort, .wählen(falsch))
+                                try zug(&kopie, ort, .prüfen)
+                                let e = try #require(kopie.runde(ort)?.abgabe)
+                                guard !e.passt, e.erklärung.contains(karte.auswahl[falsch].bild.merkmal),
+                                      e.erklärung.contains(karte.motiv.merkmal),
+                                      e.bericht.contains("kein Hörverständnis") else { throw Fehler(e.bericht) }
+                                irrwege += 1
+                            }
+                            if i < 6 && i.isMultiple(of: 2) { try zug(&heft, ort, .hilfe) }
+                            let nummer = i < 6 && !i.isMultiple(of: 2) ? (ziel + 1) % 3 : ziel
+                            try zug(&heft, ort, .wählen(nummer))
+                            try zug(&heft, ort, .prüfen)
+                            guard heft.runde(ort)?.abgabe?.passt == (nummer == ziel) else { throw Fehler(karte.vorlage) }
+                            try zug(&heft, ort, .weiter)
+                        }
+                        #expect(heft.runde(ort)?.fertig == true && heft.einträge.count == 12)
+                        runden += 1
+                    }
+                }
+            }
+        }
+        #expect(runden == 192 && irrwege == 4_608)
+    }
+
+    @Test func erklaerungUndTonZurTatsaechlichenSatzsprache() throws {
+        let ort = Ort(.bern, 3)
+        var h = Bildheft()
+        try zug(&h, ort, .starten(0, .satz(.franzoesisch)))
+        try zug(&h, ort, .vorlesen)
+        let k = try #require(h.runde(ort)?.karte)
+        #expect(k.vorlage == "Je ronronne sur tes genoux.")
+        #expect(k.sprechtext == k.vorlage && !k.sprechtext.contains("chat"))
+        #expect(k.tipp == "Auf Deutsch heisst der Satz so. Ich schnurre auf deinem Schoss.")
+        try zug(&h, ort, .wählen(k.richtig))
+        try zug(&h, ort, .prüfen)
+        let e = try #require(h.einträge.first)
+        #expect(e.vorlesen && !e.hilfe && e.bericht.contains("Ton angefordert"))
+        #expect(h.runde(ort)?.umfang == 6)
+    }
+
+    @Test func gleichlautendeAnfaengeBrauchenEinZweitesMerkmal() throws {
+        var doppelt = 0
+        var dreifach = 0
+        let ort = Ort(.luzern, 2)
+        for gruppe in 0..<8 {
+            var h = Bildheft()
+            for _ in 1...30 {
+                try zug(&h, ort, .starten(gruppe, .rätsel))
+                for _ in 0..<6 {
+                    let k = try #require(h.runde(ort)?.karte)
+                    let anfang = k.motiv.wort.split(separator: " ").last?.first
+                    let gleich = k.auswahl.filter { $0.bild.wort.split(separator: " ").last?.first == anfang }.count
+                    if gleich == 2 { doppelt += 1 }
+                    if gleich == 3 { dreifach += 1 }
+                    guard k.tipp.hasSuffix(k.motiv.bildhinweis) == (gleich > 1) else { throw Fehler(k.vorlage) }
+                    try zug(&h, ort, .auslassen)
+                }
+                try zug(&h, ort, .schliessen)
+            }
+        }
+        #expect(doppelt == 276 && dreifach == 42)
+    }
+
+    @Test func alleSechsAnordnungenDer288SaetzeUndIhreReparatur() throws {
+        var geprüft = 0
+        for wort in Bildwort.alle {
+            for fach in [Reisefach.deutsch, .englisch, .franzoesisch] {
+                for erneut in [false, true] {
+                    let s = try #require(Bildsatz.finden(wort, fach, erneut: erneut))
+                    for a in 0..<3 {
+                        for b in 0..<3 where b != a {
+                            var r = Satzstreifen(s)
+                            let abfolge = [a, b, 3 - a - b]
+                            guard r.auswahl != s.teile, r.lesetext == nil, !r.tun(.prüfen),
+                                  abfolge.allSatisfy({ r.tun(.anfügen($0)) }), r.tun(.prüfen),
+                                  r.fertig == (r.entwurf == s.text), r.meldung != nil, !r.tun(.prüfen)
+                            else { throw Fehler(s.text) }
+                            if !r.fertig {
+                                guard r.lesetext == nil, r.tun(.zurück), r.tun(.anfügen(abfolge[2])),
+                                      r.tun(.prüfen), r.offen, r.lesetext == s.text else { throw Fehler("Zweite Hilfe") }
+                                while r.tun(.zurück) {}
+                                for teil in s.teile {
+                                    let index = try #require(r.auswahl.firstIndex(of: teil))
+                                    guard r.tun(.anfügen(index)) else { throw Fehler(teil) }
+                                }
+                                guard r.tun(.prüfen), r.fertig, r.entwurf == s.text else { throw Fehler(s.text) }
+                            }
+                            let vorher = r.auswahl
+                            guard !r.tun(.zurück), r.tun(.erneut), r.auswahl != vorher, r.auswahl != s.teile,
+                                  r.versuche == 0, r.entwurf.isEmpty, r.lesetext == nil else { throw Fehler("Neustart") }
+                            geprüft += 1
+                        }
+                    }
+                }
+            }
+        }
+        #expect(geprüft == 1_728)
+    }
+
+    @Test func unvollstaendigeOderDoppelteSatzwahlBewirktKeinUrteil() throws {
+        let bild = try #require(Bildwort.finden("schere"))
+        let s = try #require(Bildsatz.finden(bild, .englisch, erneut: true))
+        var r = Satzstreifen(s)
+        #expect(!r.tun(.anfügen(-1)) && !r.tun(.anfügen(3)))
+        #expect(!r.tun(.erneut) && !r.tun(.zurück))
+        #expect(r.tun(.anfügen(1)) == true)
+        #expect(!r.tun(.anfügen(1)) && !r.tun(.prüfen))
+        #expect(r.tun(.vorlage) && r.lesetext == s.text)
+        #expect(r.tun(.vorlage) && r.lesetext == nil)
+        #expect(r.gelegt == [1] && r.versuche == 0 && r.meldung == nil)
+    }
+
     @Test func welchesMerkmalUnterscheidetDasBildVonDenAnderen() {
         #expect(Set(merkmale.keys) == Set(Bildwort.alle.map(\.id)))
         for (motiv, hinweis) in merkmale {
@@ -115,6 +273,12 @@ struct BildfolgeTests {
             case .franzoesisch: passt = { $0.bild.französisch == k.vorlage }
             default: throw Fehler("Sprachfach \(fach)")
             }
+        case .satz(let fach):
+            let treffer = Bildwort.alle.filter { Bildsatz.finden($0, fach, erneut: k.wiederholt)?.text == k.vorlage }
+            guard treffer.count == 1, let bild = treffer.first, k.sprechtext == k.vorlage else {
+                throw Fehler("Uneindeutige Satzvorlage \(k.vorlage)")
+            }
+            passt = { $0.bild == bild }
         case .rätsel:
             let treffer = merkmale.filter { k.vorlage.contains($0.value) }
             guard treffer.count == 1, let id = treffer.first?.key else { throw Fehler(k.vorlage) }

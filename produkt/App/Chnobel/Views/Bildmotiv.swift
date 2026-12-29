@@ -60,6 +60,9 @@ struct Bildbeispiel: View {
         case .menge: return "Beispiel. Zwei Punkte und zwei Bilder sind gleich viele."
         case .reihe: return "Beispiel. \(a), \(b), \(a), \(b). Dann wieder \(a)."
         case .rätsel: return "Beispiel. " + (Bildwort.finden(motive.0)?.merkmal ?? "") + " Das ist " + a + "."
+        case .satz(let fach):
+            guard let bild = Bildwort.finden(motive.0), let satz = Bildsatz.finden(bild, fach, erneut: false) else { return "" }
+            return "Beispiel. " + satz.text + " Das ist " + a + "."
         case .wort(.deutsch): return "Beispiel. Zum Wort «" + a + "» passt das Bild mit diesem Namen."
         case .wort(let fach): return "Beispiel. " + (Bildwort.finden(motive.0)?.name(fach) ?? "") + " bedeutet " + a + "."
         }
@@ -79,6 +82,11 @@ struct Bildbeispiel: View {
                 case .reihe:
                     ForEach(0..<4, id: \.self) { i in
                         Bildmotiv(id: i % 2 == 0 ? motive.0 : motive.1, seite: 41)
+                    }
+                case .satz(let sprache):
+                    if let bild = Bildwort.finden(motive.0), let satz = Bildsatz.finden(bild, sprache, erneut: false) {
+                        Text(satz.text).fixedSize(horizontal: false, vertical: true)
+                            .environment(\.locale, sprache.sprachort)
                     }
                 case .wort(let sprache):
                     Text(Bildwort.finden(motive.0)?.name(sprache) ?? "").font(.headline)

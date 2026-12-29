@@ -23,8 +23,9 @@ struct BildwegView: View {
     @State private var nachSpeichern: Sprung?
     @State private var ziel = Sprung.oben
     @State private var wechsel = 0
+    @State private var streifen: Satzstreifen?
     @AccessibilityFocusState private var fokus: Sprung?
-    private enum Sprung: Hashable { case oben, hilfe, ergebnis, prüfen, fehler }
+    private enum Sprung: Hashable { case oben, hilfe, ergebnis, prüfen, fehler, legen, vergleich }
 
     private var ort: Bildheft.Ort { .init(heft.kanton, heft.stufe) }
     private var runde: Bildheft.Runde? { heft.bildheft.runde(ort) }
@@ -63,10 +64,16 @@ struct BildwegView: View {
                     .frame(maxWidth: 720, alignment: .leading).padding(18)
                     .frame(maxWidth: .infinity)
                 }
+                .onAppear {
+                    // Auch der erste Aufbau nach einer Pause braucht ein Leseziel.
+                    guard verfügbar, let r = runde, !r.fertig else { return }
+                    if r.abgabe != nil { springe(.ergebnis) }
+                    else if r.hilfe { springe(.hilfe) }
+                }
                 .onChange(of: wechsel) {
                     // Ein langer Tipp muss auch bei sehr grosser Schrift
                     // von Anfang an lesbar sein. Die Mitte kann unterhalb liegen.
-                    scroll.scrollTo(ziel, anchor: ziel == .oben || ziel == .hilfe ? .top : .center)
+                    scroll.scrollTo(ziel, anchor: ziel == .prüfen ? .center : .top)
                     fokus = ziel
                 }
             }
@@ -107,6 +114,13 @@ struct BildwegView: View {
                 Label(runde == nil || !verfügbar ? "Schliessen" : "Pause",
                       systemImage: runde == nil || !verfügbar ? "xmark.circle" : "pause.circle.fill")
             }.disabled(beschäftigt).accessibilityIdentifier("bildweg-schliessen")
+        }
+        if !stimmen.isEmpty {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { stoppen() } label: {
+                    Label("Ton stoppen", systemImage: "stop.circle.fill")
+                }.accessibilityIdentifier("bildweg-ton-stopp")
+            }
         }
         if runde == nil && gruppe != nil {
             ToolbarItem(placement: .primaryAction) {
@@ -155,6 +169,7 @@ struct BildwegView: View {
             }
             return
         }
+        streifen = nil
         springe(nachSpeichern ?? .oben)
         nachSpeichern = nil
     }
@@ -181,11 +196,6 @@ struct BildwegView: View {
     }
 
     @ViewBuilder private var tonsteuerung: some View {
-        if !stimmen.isEmpty {
-            Button { stoppen() } label: {
-                Label("Ton stoppen", systemImage: "stop.circle").frame(minHeight: 44)
-            }.accessibilityIdentifier("bildweg-ton-stopp")
-        }
         if tonFehlt { Tonhinweis() }
     }
 
@@ -212,7 +222,7 @@ struct BildwegView: View {
     }
 
     private func bildtaste(_ wort: Bildwort, titel: String, id: String, aktion: @escaping () -> Void) -> some View {
-        Button(action: aktion) {
+        Button { stoppen(); aktion() } label: {
             VStack(spacing: 8) {
                 Bildmotiv(id: wort.id, seite: 112)
                 Text(titel).font(.headline).multilineTextAlignment(.center)
@@ -241,6 +251,9 @@ struct BildwegView: View {
             spielknopf(gruppe, .rätsel, "questionmark.circle", "raetsel")
             ForEach(sprachen, id: \.self) { fach in
                 spielknopf(gruppe, .wort(fach), "text.bubble", "wort-" + fach.rawValue)
+            }
+            ForEach(sprachen, id: \.self) { fach in
+                spielknopf(gruppe, .satz(fach), "text.quote", "satz-" + fach.rawValue)
             }
             Text("Bei Pause bleiben Auswahl und Hilfe auf dem iPad. Eine Antwort zählt erst nach dem Häkchen.")
                 .font(.callout)
@@ -324,6 +337,11 @@ struct BildwegView: View {
     @ViewBuilder private func auftrag(_ r: Bildheft.Runde, _ k: Bildheft.Karte) -> some View {
         Text(k.spiel.auftrag).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("bildweg-auftrag")
+        if case .wort = k.spiel {
+            hörbar(k.spiel.auftrag, fach: .deutsch, id: "anleitung", titel: "Auftrag hören")
+        } else if case .satz = k.spiel {
+            hörbar(k.spiel.auftrag, fach: .deutsch, id: "anleitung", titel: "Auftrag hören")
+        }
         if r.position == 0 || r.hilfe {
             Bildbeispiel(spiel: r.spiel, gruppe: r.gruppe)
         }
@@ -338,6 +356,7 @@ struct BildwegView: View {
                 .accessibilityLabel(Text(k.tipp))
                 .accessibilityFocused($fokus, equals: .hilfe).id(Sprung.hilfe)
                 .accessibilityIdentifier("bildweg-hinweis")
+            hörbar(k.tipp, fach: .deutsch, id: "hinweis", titel: "Tipp hören")
         } else {
             Button { senden(.hilfe) } label: {
                 Label("Zeig es mir", systemImage: "lightbulb.fill")
@@ -350,7 +369,7 @@ struct BildwegView: View {
         }
         vorlage(k, hilfe: r.hilfe).id("vorlage-\(r.nummer)-\(r.position)")
         hörbar(k.sprechtext, fach: k.spiel.sprache, id: "auftrag",
-                titel: k.spiel.sprache == .deutsch && k.spiel != .wort(.deutsch) ? "Auftrag hören" : "Wort hören",
+                titel: k.bildsatz != nil ? "Satz hören" : (k.spiel.sprache == .deutsch && k.spiel != .wort(.deutsch) ? "Auftrag hören" : "Wort hören"),
                 anfordern: !r.vorlesen)
         optionen(r, k)
         Button { senden(.prüfen) } label: {
@@ -382,6 +401,9 @@ struct BildwegView: View {
         case .wort(let fach):
             Text(k.vorlage).font(.largeTitle.bold()).fixedSize(horizontal: false, vertical: true)
                 .environment(\.locale, fach.sprachort).accessibilityIdentifier("bildweg-lesewort")
+        case .satz(let fach):
+            Text(k.vorlage).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
+                .environment(\.locale, fach.sprachort).accessibilityIdentifier("bildweg-bildsatz")
         case .rätsel:
             Text(k.vorlage).font(.title2).fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("bildweg-raetsel")
@@ -400,10 +422,11 @@ struct BildwegView: View {
     private func bildwahl(_ k: Bildheft.Karte, _ i: Int, gewählt: Bool, hilfe: Bool) -> some View {
         let option = k.auswahl[i]
         let label: String
-        if case .wort = k.spiel {
-            // Der deutsche Name wäre schon die Lösung der Wortfrage.
-            label = option.bild.merkmal
-        } else { label = option.beschreibung }
+        switch k.spiel {
+        case .wort: label = option.bild.merkmal
+        case .satz: label = option.bild.bildhinweis
+        default: label = option.beschreibung
+        }
         return Button { senden(.wählen(i)) } label: {
             VStack(spacing: 6) {
                 Bildmenge(option: option, rahmen: hilfe && k.spiel == .menge)
@@ -444,13 +467,121 @@ struct BildwegView: View {
             vergleich(gewählt, titel: "Deine Wahl", symbol: "hand.tap.fill", rahmen: k.spiel == .menge)
         }
         vergleich(richtig, titel: "Das passt dazu", symbol: "checkmark.circle.fill", rahmen: k.spiel == .menge)
-        Text(k.grund).fixedSize(horizontal: false, vertical: true)
+        if let satz = k.bildsatz {
+            Text(satz.text).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+                .environment(\.locale, k.spiel.sprache.sprachort)
+            hörbar(satz.text, fach: k.spiel.sprache, id: "vergleich", titel: "Satz noch einmal hören")
+        }
+        Text(eintrag.erklärung).fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("bildweg-grund")
+        hörbar(eintrag.erklärung, fach: .deutsch, id: "grund", titel: "Erklärung hören")
+        if let satz = k.bildsatz {
+            streifenaufgabe(satz, k.spiel.sprache)
+        }
         if eintrag.hilfe { Label("Hilfe geöffnet", systemImage: "lightbulb.fill").font(.callout) }
         Button { senden(.weiter) } label: {
             Label("Weiter", systemImage: "arrow.right.circle.fill")
                 .font(.headline).frame(maxWidth: .infinity, minHeight: 48)
         }.buttonStyle(.borderedProminent).accessibilityIdentifier("bildweg-weiter")
         wortkarte(richtig.bild, k.spiel.sprache)
+    }
+
+    private func legen(_ schritt: Satzstreifen.Schritt) {
+        guard !gesperrt, var r = streifen, r.tun(schritt) else { return }
+        stoppen()
+        streifen = r
+        switch schritt {
+        case .prüfen: springe(.vergleich)
+        case .erneut, .vorlage: springe(.legen)
+        case .anfügen, .zurück: break
+        }
+    }
+
+    @ViewBuilder private func streifenaufgabe(_ satz: Bildsatz, _ fach: Reisefach) -> some View {
+        if let r = streifen, r.satz == satz {
+            VStack(alignment: .leading, spacing: 14) {
+                let auftrag = "Baue genau diesen Satz nach. Tippe die drei Teile der Reihe nach an. Hier kannst du üben, ohne etwas zu speichern."
+                Text(auftrag).font(.headline).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($fokus, equals: .legen).id(Sprung.legen)
+                    .accessibilityIdentifier("streifen-auftrag")
+                hörbar(auftrag, fach: .deutsch, id: "streifen-start", titel: "Auftrag hören")
+                if let text = r.lesetext {
+                    Text(text).font(.title3.bold()).environment(\.locale, fach.sprachort)
+                        .accessibilityIdentifier("streifen-vorlage")
+                }
+                hörbar(satz.text, fach: fach, id: "streifen", titel: "Vorlage hören")
+                if !r.fertig {
+                    Button(r.offen ? "Vorlage zudecken" : "Vorlage zeigen") { legen(.vorlage) }
+                        .frame(minHeight: 44).accessibilityIdentifier("streifen-zeigen")
+                    ForEach(r.auswahl.indices, id: \.self) { i in
+                        HStack(spacing: 10) {
+                            Button { legen(.anfügen(i)) } label: {
+                                HStack {
+                                    if let platz = r.gelegt.firstIndex(of: i) {
+                                        Text("\(platz + 1).").font(.headline)
+                                    }
+                                    Text(r.auswahl[i]).font(.title3)
+                                        .environment(\.locale, fach.sprachort)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }.frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                            }
+                            .buttonStyle(.bordered).disabled(r.gelegt.contains(i))
+                            .accessibilityIdentifier("streifen-teil-\(i)")
+                            if stimmen[fach] != nil {
+                                Button { sprich(r.auswahl[i], fach) } label: {
+                                    Image(systemName: "speaker.wave.2").frame(width: 48, height: 48)
+                                }
+                                .accessibilityLabel("Teil \(i + 1) hören")
+                                .accessibilityIdentifier("streifen-hoeren-\(i)")
+                            }
+                        }
+                    }
+                }
+                if !r.gelegt.isEmpty {
+                    Text(r.entwurf).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+                        .environment(\.locale, fach.sprachort).accessibilityIdentifier("streifen-satz")
+                    hörbar(r.entwurf, fach: fach, id: "entwurf", titel: "Meine Reihenfolge hören")
+                }
+                if let meldung = r.meldung {
+                    Text(meldung).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityFocused($fokus, equals: .vergleich).id(Sprung.vergleich)
+                        .accessibilityIdentifier("streifen-vergleich")
+                    hörbar(meldung, fach: .deutsch, id: "streifen-vergleich", titel: "Rückmeldung hören")
+                    if r.versuche > 1 && !r.fertig {
+                        ForEach(satz.teile.indices, id: \.self) { i in
+                            Text("\(i + 1). " + satz.teile[i]).environment(\.locale, fach.sprachort)
+                        }
+                    }
+                }
+                if r.fertig {
+                    Button("Neu mischen") { legen(.erneut) }
+                        .frame(minHeight: 44).accessibilityIdentifier("streifen-erneut")
+                } else {
+                    Button { legen(.zurück) } label: {
+                        Label("Letzten Teil zurücknehmen", systemImage: "arrow.uturn.backward").frame(minHeight: 44)
+                    }.disabled(r.gelegt.isEmpty).accessibilityIdentifier("streifen-zurueck")
+                    Button("Mit der Vorlage vergleichen") { legen(.prüfen) }
+                        .frame(minHeight: 44).buttonStyle(.borderedProminent)
+                        .disabled(r.gelegt.count != 3 || r.meldung != nil)
+                        .accessibilityIdentifier("streifen-pruefen")
+                }
+                Button("Satzübung schliessen") {
+                    stoppen()
+                    streifen = nil
+                    springe(.ergebnis)
+                }.frame(minHeight: 44).accessibilityIdentifier("streifen-schliessen")
+            }
+            .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.background, in: RoundedRectangle(cornerRadius: 18))
+        } else {
+            Button {
+                stoppen()
+                streifen = Satzstreifen(satz)
+                springe(.legen)
+            } label: {
+                Label("Satz nachbauen", systemImage: "text.badge.plus").frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("streifen-start")
+        }
     }
 
     private func vergleich(_ option: Bildheft.Wahl, titel: String, symbol: String, rahmen: Bool) -> some View {

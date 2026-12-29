@@ -25,6 +25,85 @@ struct BildheftTests {
         }
     }
 
+
+    @Test func satzwahlImHeftNachJedemSchrittUndBeimWiederholen() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        func speicher() throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: "dachs") { $0.base64EncodedString() }
+        }
+        var h = Lernreise()
+        for zug in [Bildheft.Zug.starten(0, .satz(.deutsch)), .hilfe, .vorlesen, .wählen(2),
+                    .prüfen, .weiter, .auslassen, .auslassen, .auslassen, .auslassen, .auslassen] {
+            let alt = h
+            try ausführen(&h, zug)
+            try speicher().speichern(h, nach: alt)
+            let neu = try speicher().laden()
+            #expect(neu == h && neu.bericht() == h.bericht())
+            h = neu
+        }
+        let k = try #require(h.bildheft.runde(ort)?.karte)
+        #expect(k.wiederholt && k.motiv.id == "katze")
+        #expect(k.vorlage == "Hinter der Tür höre ich ein leises Miau.")
+        #expect(h.bildheft.runde(ort)?.umfang == 7 && h.bildheft.einträge.count == 1)
+        #expect(h.verlauf.isEmpty && h.zieljournal.belege.isEmpty)
+        try speicher().löschen(h)
+        #expect(try speicher().laden() == Lernreise())
+    }
+
+    @Test func keineSatzaufgabeInFremderSpracheUndKeinVermischterFortschritt() throws {
+        var h = Lernreise()
+        ablehnen(&h, [.starten(0, .satz(.englisch)), .starten(0, .satz(.franzoesisch)), .starten(0, .satz(.mathematik))])
+        #expect(h.anwenden(.profil(.luzern, 3), zeit: 1) == true)
+        ablehnen(&h, [.starten(1, .satz(.franzoesisch))])
+        try ausführen(&h, .starten(0, .satz(.englisch)))
+        try ausführen(&h, .hilfe)
+        try ausführen(&h, .wählen(1))
+        let vorher = try #require(h.bildheft.runde(.init(.luzern, 3)))
+        #expect(vorher.karte?.vorlage == "I purr on your lap.")
+        #expect(h.anwenden(.profil(.bern, 3), zeit: 90) == true)
+        ablehnen(&h, [.starten(1, .satz(.englisch)), .prüfen])
+        try ausführen(&h, .starten(0, .satz(.franzoesisch)), zeit: 100)
+        let bern = try #require(h.bildheft.runde(.init(.bern, 3)))
+        #expect(bern.karte?.vorlage == "Je ronronne sur tes genoux.")
+        #expect(!bern.hilfe && bern.wahl == nil && h.bildheft.einträge.isEmpty)
+        #expect(h.bildheft.runde(.init(.luzern, 3)) == vorher)
+    }
+
+    @Test func nurBestaetigteWahlWirdInDerSatzrundeBerichtet() throws {
+        var h = Lernreise()
+        try ausführen(&h, .starten(0, .satz(.deutsch)))
+        try ausführen(&h, .wählen(1))
+        #expect(!h.bericht().contains("Ich schnurre auf deinem Schoss."))
+        try ausführen(&h, .wählen(0))
+        try ausführen(&h, .prüfen)
+        let vor = h.bericht()
+        #expect(vor.contains("Satz und Bild") && vor.contains("kein Hörverständnis"))
+        let k = try #require(h.bildheft.einträge.first?.karte.bildsatz)
+        var übung = Satzstreifen(k)
+        for teil in k.teile {
+            let i = try #require(übung.auswahl.firstIndex(of: teil))
+            übung.tun(.anfügen(i))
+        }
+        übung.tun(.prüfen)
+        #expect(übung.fertig && vor == h.bericht())
+        #expect(h.bildheft.einträge.count == 1 && h.bildheft.runde(ort)?.umfang == 6)
+        ablehnen(&h, [.vorlesen, .hilfe, .wählen(1), .prüfen])
+    }
+
+    @Test func alteUndNeueSpielartenGetrenntCodieren() throws {
+        let bisher = #"{"wort":{"_0":"englisch"}}"#
+        let decoder = JSONDecoder()
+        let alt = try decoder.decode(Bildheft.Spiel.self, from: Data(bisher.utf8))
+        #expect(alt == .wort(.englisch))
+        for fach in [Reisefach.deutsch, .englisch, .franzoesisch] {
+            let neu = Bildheft.Spiel.satz(fach)
+            let daten = try JSONEncoder().encode(neu)
+            let gelesen = try decoder.decode(Bildheft.Spiel.self, from: daten)
+            #expect(gelesen == neu && gelesen != .wort(fach) && gelesen.sprache == fach)
+        }
+    }
+
     @Test func keineVerwechslungVonProfilSpracheGruppeKlasseUndAktiverSpielrunde() throws {
         var h = Lernreise()
         ablehnen(&h, [.wählen(0), .hilfe, .vorlesen, .prüfen, .weiter, .auslassen, .schliessen,

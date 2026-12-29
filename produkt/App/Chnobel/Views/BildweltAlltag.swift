@@ -426,11 +426,14 @@ enum BildweltAlltag {
             punkt(.gelb, 41, 58, 11, 2)
             punkt(.tinte, 41, 58, 7)
             linie([.m(23, 68), .l(31, 76)], 5.5)
-            linie([.m(26, 70), .l(80, 16), .m(29, 73), .l(83, 19)], 1.4, .papier)
+            for i in 0..<6 {
+                let versatz = CGFloat(i) * 0.94
+                linie([.m(25 + versatz, 69 + versatz), .l(79 + versatz, 15 + versatz)], 0.58, .papier)
+            }
             form(.holz, [.m(69, 21), .l(82, 9), .l(91, 18), .l(79, 31), .z], 2.5)
-            for x: CGFloat in [72, 78] {
-                punkt(.gelb, x, 88 - x, 2.5, 1.6)
-                punkt(.gelb, x + 12, 100 - x, 2.5, 1.6)
+            for x: CGFloat in [71, 75, 79] {
+                punkt(.gelb, x, 88 - x, 1.9, 1.2)
+                punkt(.gelb, x + 11, 99 - x, 1.9, 1.2)
             }
         }
 

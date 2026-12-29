@@ -713,6 +713,7 @@ final class LernmaterialUITests: XCTestCase {
         app.launch()
         tippe("station-lernreise", app)
         tippe("lernreise-bilder", app)
+        XCTAssertEqual(neuerBildhinweis(app).label, tipp)
         XCTAssertEqual(finde("bildweg-nummer", app).label, "Bild 1 von 6")
         XCTAssertEqual(finde("bildweg-hinweis", app).label, tipp)
         XCTAssertEqual(tasten.map { finde($0, app).label }, namen)
@@ -769,6 +770,48 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("bildweg-gruppe-0", app).exists)
         XCTAssertFalse(element("bildweg-ende", app).exists)
         XCTAssertFalse(element("bildweg-nummer", app).exists)
+
+        // Zweite Runde nach dem Auslassen. Weder die Auswahl noch die Hilfe
+        // der Mengenaufgabe dürfen in die Sprachaufgabe übernommen werden.
+        tippe("bildweg-gruppe-0", app)
+        XCTAssertFalse(element("bildweg-start-satz-englisch", app).exists)
+        XCTAssertFalse(element("bildweg-start-satz-franzoesisch", app).exists)
+        tippe("bildweg-start-satz-deutsch", app)
+        XCTAssertEqual(finde("bildweg-bildsatz", app).label, "Am Gartentor belle ich ganz laut.")
+        XCTAssertFalse(element("streifen-start", app).exists)
+        XCTAssertFalse(element("bildweg-hinweis", app).exists)
+        XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
+        let bilder = (0..<3).map { "bildweg-wahl-\($0)" }
+        guard let hund = bilder.first(where: { finde($0, app).label.contains("hängenden Ohren") }) else {
+            return XCTFail("Das Bild mit den hängenden Ohren fehlt.")
+        }
+        tippe(hund, app)
+        tippe("bildweg-pruefen", app)
+        XCTAssertTrue(finde("bildweg-grund", app).label.contains("bellt"))
+        tippe("streifen-start", app)
+        XCTAssertTrue(element("streifen-auftrag", app).waitForExistence(timeout: 8))
+        sichtbarerAnfang("streifen-auftrag", app)
+        XCTAssertFalse(element("streifen-vorlage", app).exists)
+        let teile = (0..<3).map { "streifen-teil-\($0)" }
+        let worte = teile.map { finde($0, app).label }
+        guard let a = worte.firstIndex(of: "Am Gartentor"), let b = worte.firstIndex(of: "belle ich"),
+              let c = worte.firstIndex(of: "ganz laut.") else {
+            return XCTFail("Die Satzteile fehlen.")
+        }
+        for i in [a, c, b] { tippe(teile[i], app) }
+        tippe("streifen-pruefen", app)
+        XCTAssertTrue(finde("streifen-vergleich", app).label.contains("Tausche"))
+        tippe("streifen-zurueck", app)
+        tippe("streifen-zurueck", app)
+        for i in [b, c] { tippe(teile[i], app) }
+        tippe("streifen-pruefen", app)
+        XCTAssertTrue(finde("streifen-vergleich", app).label.contains("nachgebaut"))
+        XCTAssertEqual(finde("streifen-satz", app).label, "Am Gartentor belle ich ganz laut.")
+        tippe("streifen-schliessen", app)
+        tippe("bildweg-weiter", app)
+        XCTAssertTrue(finde("bildweg-nummer", app).wait(for: \.label, toEqual: "Bild 2 von 6", timeout: 8))
+        XCTAssertFalse(element("streifen-satz", app).exists)
+        XCTAssertFalse(element("bildweg-ergebnis", app).exists)
     }
 
     @MainActor func testBildspracheWechseltZwischenLuzernUndBern() {
@@ -780,6 +823,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(sprachen.wait(for: \.label, toEqual: "Englisch · Französisch ab der 5. Klasse", timeout: 8))
         tippe("lernreise-bilder", app)
         tippe("bildweg-gruppe-0", app)
+        XCTAssertTrue(element("bildweg-start-satz-englisch", app).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("bildweg-start-satz-franzoesisch", app).exists)
         tippe("bildweg-wort-katze", app)
         XCTAssertEqual(finde("bildweg-name-englisch", app).label, "the cat")
         XCTAssertEqual(finde("bildweg-satz-englisch", app).label, "The cat sleeps in the basket.")
@@ -801,6 +846,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernreise-bilder", app)
         tippe("bildweg-gruppe-0", app)
         XCTAssertFalse(element("bildweg-start-wort-englisch", app).exists)
+        XCTAssertFalse(element("bildweg-start-satz-englisch", app).exists)
+        XCTAssertTrue(element("bildweg-start-satz-franzoesisch", app).waitForExistence(timeout: 8))
         tippe("bildweg-start-wort-franzoesisch", app)
         XCTAssertEqual(finde("bildweg-lesewort", app).label, "le chat")
         XCTAssertFalse(element("bildweg-hinweis", app).exists)
@@ -822,6 +869,7 @@ final class LernmaterialUITests: XCTestCase {
         app.buttons["Luzern"].tap()
         XCTAssertTrue(sprachen.wait(for: \.label, toEqual: "Englisch · Französisch ab der 5. Klasse", timeout: 8))
         tippe("lernreise-bilder", app)
+        XCTAssertEqual(neuerBildhinweis(app).label, tipp)
         XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
         XCTAssertEqual(finde("bildweg-hinweis", app).label, tipp)
         XCTAssertFalse(finde("bildweg-pruefen", app).isEnabled)
@@ -865,9 +913,11 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(sprachen.wait(for: \.label, toEqual: luzern, timeout: 8))
         XCTAssertTrue(finde("weiter-zuletzt", app).exists)
         app.terminate()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
         app.launch()
         tippe("station-lernreise", app)
         tippe("weiter-zuletzt", app)
+        XCTAssertEqual(neuerBildhinweis(app).label, tipp)
         XCTAssertEqual(finde("bildweg-lesewort", app).label, "the cat")
         XCTAssertEqual(finde("bildweg-hinweis", app).label, tipp)
         XCTAssertFalse(element("bildweg-hilfe", app).exists)
