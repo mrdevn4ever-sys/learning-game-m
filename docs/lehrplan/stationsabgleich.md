@@ -1,6 +1,6 @@
 # Vom kantonalen Eintrag zur Lernstation
 
-[Produkt bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) · [Ergebnis im Prüfprotokoll](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52410325798/job/162120495080) · [Programm](../../steuerung/werkzeuge/lernreise/stationsabgleich/stationen.py) · [Acht Tests](../../steuerung/werkzeuge/lernreise/stationsabgleich/test_stationen.py)
+[Produkt aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [Ergebnis im Prüfprotokoll](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414883001/job/162135773920) · [Programm](../../steuerung/werkzeuge/lernreise/stationsabgleich/stationen.py) · [Acht Tests](../../steuerung/werkzeuge/lernreise/stationsabgleich/test_stationen.py)
 
 Die Prüfung beginnt mit jeder Zeile der beiden hinterlegten kantonalen Register. Sie sucht den passenden Code in 28 Swift-Dateien mit Stationsdaten und vergleicht die Stationskennung, den Titel und die empfohlene Klasse. Die Klasse muss zu einem der vermerkten Zyklen passen. Die Quellenadresse muss zum kantonalen Lehrplanportal gehören. Jeder Eintrag braucht eine oder mehrere positive Seitenzahlen.
 

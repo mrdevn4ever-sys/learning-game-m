@@ -2,6 +2,10 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Hörvergleiche und eigene Varianten · aae6cf5
+
+Der [Hördetektiv](../lehrplan/klangvergleich.md) erzeugt beide kurzen Folgen lokal aus dem Motiv. Die Wahl eines der vier Plätze und das Aufklappen der Zeichen liegen im Zustand der Ansicht. Es gibt dafür keinen neuen Journalvorgang, keinen Eintrag im Elternbericht und keine Aufnahme. Die eigentliche Rasterwahl, die Zeichenhilfe der Hauptaufgabe und die gespeicherte Variante bleiben wie unten beschrieben. Hinweise zur Variante werden bei der Anzeige neu abgeleitet. Die Ausgabe über Systemstimme und Lautsprecher muss am Gerät geprüft werden.
+
 ## Was wird gespeichert?
 
 | Daten | Ort | Zweck und Grenzen |

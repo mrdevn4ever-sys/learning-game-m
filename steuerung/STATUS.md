@@ -5,6 +5,17 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Klang, Bewegung und Gestaltung am 29. Dezember 2026
+
+[Produkt aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-aae6cf5.md). Keine Freigabe.
+
+- Nach dem Nachbauen gibt es in [128 Musikstationen](../docs/lehrplan/klangvergleich.md) je zwei freiwillige Hörfragen. Die Gegenprobe kontrolliert 512 Tonfolgen, 1’024 Antwortpositionen und 5’120 Einzeländerungen. [Sechs Klassenblätter](../docs/lehrplan/musikblaetter.md) enthalten dieselben Folgen, Erklärungen und Anwendungen. Die Wirkung im Unterricht bleibt offen.
+- Sechs Aufgaben erhalten Hinweise zur eigenen Variante. Bei zwei weiteren Aufgaben unterscheiden Bild und Stimme zwischen der Stille der App und der Dauer, die das Kind mitzählt oder spricht. Die Pulswerkstatt trennt vor und nach der letzten Eingabe geöffnete Hilfen.
+- Im Sport bleibt der Passhinweis nach einem gesperrten Zug erhalten. Die Vorlesefunktion erklärt die Kartenfolge. Papierbrücken werden nur bei klaren Angaben paarweise verglichen. Im Bildatelier benennt der Hinweis zwei konkrete Felder und die jeweilige Schicht. Beim Schild gibt es auch dann eine Begründung, wenn keiner der Füsse auf das Brett passt.
+- [1’646 Pakettests in 189 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216091), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414883001/job/162135773920) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 23’545 Zeichenketten in 329 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52415190984) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-aae6cf5.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-aae6cf5.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die Verarbeitung eines signierten internen Builds bei Apple bleiben offen.
+- Nächste Prüfung beim Eingang eines iPad-Protokolls. Die neun Gruppen einzeln auf Lücken, Unterbrechungen und die 39 früher aufgefallenen Testmethoden prüfen. Beim [Hörvergleich](../docs/lehrplan/klangvergleich.md) Tonende, alternative Darstellung, Rückkehr und zweite Aufgabe kontrollieren.
+
 ## Üben nach der Pause am 29. Dezember 2026
 
 [Produkt bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-bd7e842.md). Keine Freigabe.

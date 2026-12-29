@@ -247,3 +247,7 @@ Die [Lesefassungen](../produkt/Packages/Sources/TaskEngine/Lernansage.swift) und
 ## Vergleich und Wiederholung im Matheatelier
 
 [Entwicklungsstand bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4). Die Hinweise im [Atelierplan](../produkt/Packages/Sources/TaskEngine/Atelierplan.swift), die Bedientexte der [Aufgabenreihe](../produkt/App/Chnobel/Views/MatheatelierView.swift) sowie die überarbeiteten Anleitungen für Klangraster, Puls und Zeitabstand sind eigene deutsche Texte. Sie dienen der Rückmeldung, dem erneuten Aufruf und dem freiwilligen Bericht. Die Vorlesefassung nutzt die vorhandene Systemstimme. Es gibt dafür keine zusätzlichen Tondateien, Aufnahmen oder externen Medien. Die Prüfung des vollständigen App-Pakets bleibt offen.
+
+## Eigene Klangvergleiche und Notenwerte · aae6cf5
+
+Die [Zusatzvergleiche](../produkt/Packages/Sources/TaskEngine/Klangblick.swift) verwenden die vorhandenen achtstelligen Motive und die lokale Tonsynthese. Notenköpfe, Balken und Zeitbänder werden aus geometrischen Formen im [Klangraster](../produkt/App/Chnobel/Views/KlangrasterView.swift) gezeichnet. Die deutschen Hinweise zur Variantenbildung, zum Legen von Schichten, zu Papierbrücken und zum Passspiel sind eigene Texte. Es kommen weder fremde Aufnahmen noch ein neuer Notenzeichensatz hinzu. Eine unabhängige Gesamtprüfung der Rechte bleibt offen.

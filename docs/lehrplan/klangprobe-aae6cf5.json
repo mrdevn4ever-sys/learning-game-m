@@ -1,0 +1,4134 @@
+{
+  "produkt": "aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6",
+  "werkzeuge": "2acbe64646d1e5a25707139715d3e40064579496",
+  "pruefung": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414883001/job/162135773920",
+  "quellen": {
+    "docs/lehrplan/stufen-BE.tsv": "a339d9ef612497abfc5b1c42dbb478453f459e39",
+    "docs/lehrplan/stufen-LU.tsv": "4b0f03e3949ea798010e185982cfd89e6be515e9",
+    "produkt/Packages/Sources/TaskEngine/Klangblick.swift": "73acec539203e97d1581e0c8d42ccf092d220c78",
+    "produkt/Packages/Sources/TaskEngine/Klangraster.swift": "16185ed7bc8f08b0763538575109b31cd0616856",
+    "produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift": "e629bca575b518a9adf9af7a79421a8072fda608",
+    "produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift": "b4c5ffe0d1a02054910a31116ff2cf5beb719a3d",
+    "produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift": "d9299462a9ee9c869b3d5bb68d3889c689a17bdf",
+    "produkt/Packages/Sources/TaskEngine/Parallelangebot7.swift": "df784dd99fe60eec4cce0f4b40d7918a2fc474c2",
+    "produkt/Packages/Sources/TaskEngine/Zusatzinhalt3.swift": "c91644f744d592268b7869a685455b3efa0e3cae",
+    "steuerung/werkzeuge/lernreise/klang/Klangprobe.swift": "d3e8b1409439c6fab2bfb20a7417cc2a9ab104b0",
+    "steuerung/werkzeuge/lernreise/klang/gegenprobe.py": "4f1e30cf4c251d52f9f93b0b97afcef8629103f0"
+  },
+  "antwortpositionenJeHaelfte": [
+    [
+      41,
+      37,
+      26,
+      24
+    ],
+    [
+      33,
+      45,
+      46,
+      4
+    ]
+  ],
+  "ergebnisse": [
+    "KLANGPROBE-V1 128 256 512 1024 5120 115 6 2",
+    "KLANGREGISTER-V1 128 128 128 2048"
+  ],
+  "aufgaben": [
+    {
+      "code": "MU.1.A.1.a",
+      "klasse": 1,
+      "titel": "Ruf über den Bach",
+      "motiv": "CE-DCE--",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CE-D",
+          "vergleich": "GE-D",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "CE--",
+          "vergleich": "C-E-",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.b",
+      "klasse": 1,
+      "titel": "Platz für alle Stimmen",
+      "motiv": "CDDC-E-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDDC",
+          "vergleich": "CDCC",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-E-D",
+          "vergleich": "E--D",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.c",
+      "klasse": 2,
+      "titel": "Der Klang im Kopf",
+      "motiv": "CEG-EGD-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEG-",
+          "vergleich": "CGG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "EGD-",
+          "vergleich": "EG-D",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.d",
+      "klasse": 2,
+      "titel": "Wie eine einzige Stimme",
+      "motiv": "CDE-EDCC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDE-",
+          "vergleich": "GDE-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EDCC",
+          "vergleich": "EDGC",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.e",
+      "klasse": 3,
+      "titel": "Der zweite Start",
+      "motiv": "CDC-EFE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDC-",
+          "vergleich": "GDC-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EFE-",
+          "vergleich": "EF-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.f",
+      "klasse": 3,
+      "titel": "Ein gemeinsamer Schluss",
+      "motiv": "CE-FEDC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CE-F",
+          "vergleich": "CF-F",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "EDC-",
+          "vergleich": "ED-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.g",
+      "klasse": 4,
+      "titel": "Mein Weg unter der Melodie",
+      "motiv": "CEC-EDC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEC-",
+          "vergleich": "GEC-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EDC-",
+          "vergleich": "ED-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.h",
+      "klasse": 5,
+      "titel": "Blick zur Chorleitung",
+      "motiv": "C-DFE-GE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "C-DF",
+          "vergleich": "C-DC",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "E-GE",
+          "vergleich": "EG-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.A.1.i",
+      "klasse": 6,
+      "titel": "Zwei Auftritte für ein Lied",
+      "motiv": "CGE-DFFC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 10,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 10,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CGE-",
+          "vergleich": "CEE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DFFC",
+          "vergleich": "FFFC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1a",
+      "klasse": 1,
+      "titel": "Biene oder Eule",
+      "motiv": "CD-CED--",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CD-C",
+          "vergleich": "CF-C",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "ED--",
+          "vergleich": "E-D-",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1b",
+      "klasse": 1,
+      "titel": "Duft in der Pause",
+      "motiv": "CDE--EDC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDE-",
+          "vergleich": "CGE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "-EDC",
+          "vergleich": "E-DC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1c",
+      "klasse": 2,
+      "titel": "Drei Töne im Garten",
+      "motiv": "CDE-DCE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDE-",
+          "vergleich": "CEE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DCE-",
+          "vergleich": "DC-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1d",
+      "klasse": 2,
+      "titel": "Melodie im Versteck",
+      "motiv": "CED-CEDC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CED-",
+          "vergleich": "CEG-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "CEDC",
+          "vergleich": "DEDC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1e",
+      "klasse": 3,
+      "titel": "Was trägt den Ton?",
+      "motiv": "CDF-DFEC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDF-",
+          "vergleich": "GDF-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "DFEC",
+          "vergleich": "DFGC",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1f",
+      "klasse": 4,
+      "titel": "Schlagzeug mit dem Mund",
+      "motiv": "CD-EFG-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CD-E",
+          "vergleich": "FD-E",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FG-D",
+          "vergleich": "FGD-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1g",
+      "klasse": 4,
+      "titel": "Einen Ton wiederfinden",
+      "motiv": "CEGE-CED",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEGE",
+          "vergleich": "CGGE",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "-CED",
+          "vergleich": "C-ED",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.1h",
+      "klasse": 5,
+      "titel": "Zwei Farben auf einem Ton",
+      "motiv": "CC-EE-GG",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CC-E",
+          "vergleich": "CD-E",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "E-GG",
+          "vergleich": "-EGG",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2a",
+      "klasse": 1,
+      "titel": "Der Regen spricht",
+      "motiv": "CGG-C-GC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CGG-",
+          "vergleich": "GGG-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "C-GC",
+          "vergleich": "-CGC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2b",
+      "klasse": 2,
+      "titel": "Reime auf leisen Pfoten",
+      "motiv": "CDE-CGE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDE-",
+          "vergleich": "CDG-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "CGE-",
+          "vergleich": "CG-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2c",
+      "klasse": 1,
+      "titel": "Wer ist da?",
+      "motiv": "CEG----C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEG-",
+          "vergleich": "CCG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "---C",
+          "vergleich": "--C-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2d",
+      "klasse": 3,
+      "titel": "Ein Laut macht den Unterschied",
+      "motiv": "CD-EF-G-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CD-E",
+          "vergleich": "CE-E",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "F-G-",
+          "vergleich": "F--G",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2e",
+      "klasse": 4,
+      "titel": "Fliegende Zungen",
+      "motiv": "CEF-GEDF",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEF-",
+          "vergleich": "CCF-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "GEDF",
+          "vergleich": "GECF",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2f",
+      "klasse": 5,
+      "titel": "Durch den Tunnel",
+      "motiv": "CFE-DGEC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CFE-",
+          "vergleich": "CDE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DGEC",
+          "vergleich": "DDEC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.B.1.2g",
+      "klasse": 6,
+      "titel": "Wörter auf dem Beat",
+      "motiv": "CGE-CGE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 11,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 11,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CGE-",
+          "vergleich": "CGD-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "CGE-",
+          "vergleich": "CG-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.a",
+      "klasse": 1,
+      "titel": "Wolken und Sonne",
+      "motiv": "CF-ED-GC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CF-E",
+          "vergleich": "FF-E",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "D-GC",
+          "vergleich": "DG-C",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.b",
+      "klasse": 2,
+      "titel": "Ein Spiel für die Pause",
+      "motiv": "CG-EE-DC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CG-E",
+          "vergleich": "CD-E",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "E-DC",
+          "vergleich": "ED-C",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.c",
+      "klasse": 2,
+      "titel": "Drei Lieder im Kreis",
+      "motiv": "CDG-E-CD",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDG-",
+          "vergleich": "CDD-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "E-CD",
+          "vergleich": "-ECD",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.d",
+      "klasse": 3,
+      "titel": "Lieder aus dem Gedächtnis",
+      "motiv": "CEC-FGD-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEC-",
+          "vergleich": "EEC-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FGD-",
+          "vergleich": "FG-D",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.e",
+      "klasse": 4,
+      "titel": "Zwei Arten zu singen",
+      "motiv": "CDEF-GEC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDEF",
+          "vergleich": "CGEF",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "-GEC",
+          "vergleich": "G-EC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.f",
+      "klasse": 5,
+      "titel": "Wann wird dieses Lied gesungen?",
+      "motiv": "CFE-CG-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CFE-",
+          "vergleich": "CEE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "CG-D",
+          "vergleich": "C-GD",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.1.C.1.g",
+      "klasse": 6,
+      "titel": "Meine Wahl fürs Klassenkonzert",
+      "motiv": "C-DGFE-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 12,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 12,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "C-DG",
+          "vergleich": "C-CG",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "FE-D",
+          "vergleich": "F-ED",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.A.1.a",
+      "klasse": 1,
+      "titel": "Ohren auf für Papier",
+      "motiv": "D-FEC-G-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 13,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 13,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-FE",
+          "vergleich": "D-EE",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "C-G-",
+          "vergleich": "C--G",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.A.1.c",
+      "klasse": 3,
+      "titel": "Drei Plätze fürs Ohr",
+      "motiv": "D-GEDCC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 13,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 13,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-GE",
+          "vergleich": "D-GG",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "DCC-",
+          "vergleich": "DC-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.B.1.a",
+      "klasse": 1,
+      "titel": "Musik aus meinem Tag",
+      "motiv": "DE-CG-FD",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 14,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 14,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DE-C",
+          "vergleich": "DC-C",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "G-FD",
+          "vergleich": "-GFD",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.2.B.1.b",
+      "klasse": 2,
+      "titel": "Das versteckte Echo",
+      "motiv": "DG-EFCC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 14,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 14,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DG-E",
+          "vergleich": "DE-E",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "FCC-",
+          "vergleich": "FC-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.B.1.c",
+      "klasse": 2,
+      "titel": "Rap oder Marsch",
+      "motiv": "DC-FDG-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 14,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 14,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DC-F",
+          "vergleich": "DF-F",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DG-E",
+          "vergleich": "D-GE",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.B.1.d",
+      "klasse": 3,
+      "titel": "Unterwegs mit einer Clique",
+      "motiv": "DF-CG-ED",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 14,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 14,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DF-C",
+          "vergleich": "DF-F",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "G-ED",
+          "vergleich": "GE-D",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.B.1.e",
+      "klasse": 4,
+      "titel": "Geige oder Klavier",
+      "motiv": "DGE-FC-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 14,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 14,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DGE-",
+          "vergleich": "DCE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "FC-D",
+          "vergleich": "F-CD",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.B.1.f",
+      "klasse": 6,
+      "titel": "Altes Stück, neuer Auftritt",
+      "motiv": "DCG-EFD-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 14,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 14,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DCG-",
+          "vergleich": "DDG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "EFD-",
+          "vergleich": "EF-D",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.1a",
+      "klasse": 1,
+      "titel": "Auftritt in der Manege",
+      "motiv": "D-EF-GG-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-EF",
+          "vergleich": "F-EF",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "-GG-",
+          "vergleich": "-G-G",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.1b",
+      "klasse": 1,
+      "titel": "Gesichter im Fenster",
+      "motiv": "DG-C--FE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DG-C",
+          "vergleich": "EG-C",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "--FE",
+          "vergleich": "-F-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.1c",
+      "klasse": 2,
+      "titel": "Wer schleicht da?",
+      "motiv": "DCED--FG",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DCED",
+          "vergleich": "DCEE",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "--FG",
+          "vergleich": "-F-G",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.1d",
+      "klasse": 4,
+      "titel": "Wo spielt der Schwan?",
+      "motiv": "DG-FC-EC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DG-F",
+          "vergleich": "FG-F",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "C-EC",
+          "vergleich": "CE-C",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.1e",
+      "klasse": 5,
+      "titel": "Zwei Szenen am Bahnhof",
+      "motiv": "DF--CE-G",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DF--",
+          "vergleich": "FF--",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "CE-G",
+          "vergleich": "CEG-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.1f",
+      "klasse": 6,
+      "titel": "Meine Wahl fürs Kopfhörerkonzert",
+      "motiv": "DCEG-F-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DCEG",
+          "vergleich": "DCCG",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-F-D",
+          "vergleich": "F--D",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.2.C.1.2a",
+      "klasse": 4,
+      "titel": "Leise starten",
+      "motiv": "DEG-CF-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 15,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 15,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DEG-",
+          "vergleich": "FEG-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "CF-D",
+          "vergleich": "CFD-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.a",
+      "klasse": 1,
+      "titel": "Der Ellbogen grüsst",
+      "motiv": "DFE-GCCD",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DFE-",
+          "vergleich": "DFC-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "GCCD",
+          "vergleich": "GCCE",
+          "ersterUnterschied": 4
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.b",
+      "klasse": 1,
+      "titel": "Wohin zeigt die Nase?",
+      "motiv": "D-CFG-CE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-CF",
+          "vergleich": "F-CF",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "G-CE",
+          "vergleich": "GC-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.c",
+      "klasse": 2,
+      "titel": "Boote im Hafen",
+      "motiv": "DCE-F-GD",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DCE-",
+          "vergleich": "DFE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "F-GD",
+          "vergleich": "-FGD",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.d",
+      "klasse": 1,
+      "titel": "Ein Blatt im Wind",
+      "motiv": "DEG-FEDC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DEG-",
+          "vergleich": "CEG-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FEDC",
+          "vergleich": "FCDC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.e",
+      "klasse": 2,
+      "titel": "Von der Welle zum Punkt",
+      "motiv": "DEFC-G-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DEFC",
+          "vergleich": "DEFG",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "-G-D",
+          "vergleich": "G--D",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.f",
+      "klasse": 3,
+      "titel": "Drachen über der Wiese",
+      "motiv": "DFG-GE-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DFG-",
+          "vergleich": "DFC-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "GE-C",
+          "vergleich": "GEC-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.3.A.1.g",
+      "klasse": 4,
+      "titel": "Zwei Arten von Puls",
+      "motiv": "DF-CGE-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 16,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 16,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DF-C",
+          "vergleich": "DF-F",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "GE-D",
+          "vergleich": "GED-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.3.B.1.a",
+      "klasse": 1,
+      "titel": "Ein Tuch malt Töne",
+      "motiv": "DG-CF-EC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 17,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 17,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DG-C",
+          "vergleich": "GG-C",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "F-EC",
+          "vergleich": "-FEC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.3.B.1.b",
+      "klasse": 2,
+      "titel": "Wie klingt eine Hand?",
+      "motiv": "D--FG-EF",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 17,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 17,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D--F",
+          "vergleich": "G--F",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "G-EF",
+          "vergleich": "GE-F",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.B.1.c",
+      "klasse": 2,
+      "titel": "Ein Gruss mit Schwung",
+      "motiv": "D-FGEC-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 17,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 17,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-FG",
+          "vergleich": "E-FG",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EC-D",
+          "vergleich": "E-CD",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.B.1.d",
+      "klasse": 3,
+      "titel": "Zweimal dieselbe Tür",
+      "motiv": "DF-CDF-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 17,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 17,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DF-C",
+          "vergleich": "EF-C",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "DF-C",
+          "vergleich": "D-FC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.B.1.e",
+      "klasse": 4,
+      "titel": "Ein Bild aus Nebel",
+      "motiv": "D-E--GFC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 17,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 17,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-E-",
+          "vergleich": "D-D-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-GFC",
+          "vergleich": "G-FC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.3.B.1.f",
+      "klasse": 5,
+      "titel": "Der Hut verwandelt sich",
+      "motiv": "DEFG-C-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 17,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 17,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DEFG",
+          "vergleich": "DEFF",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "-C-E",
+          "vergleich": "C--E",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.a",
+      "klasse": 1,
+      "titel": "Rund um die Sonne",
+      "motiv": "DCE-FG-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DCE-",
+          "vergleich": "GCE-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FG-C",
+          "vergleich": "F-GC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.b",
+      "klasse": 2,
+      "titel": "Füsse gehen, Hände ruhen",
+      "motiv": "DG-EDG-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DG-E",
+          "vergleich": "DG-G",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "DG-E",
+          "vergleich": "D-GE",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.c",
+      "klasse": 2,
+      "titel": "Kleine und grosse Sterne",
+      "motiv": "DECFG-D-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DECF",
+          "vergleich": "DCCF",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "G-D-",
+          "vergleich": "G--D",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.d",
+      "klasse": 3,
+      "titel": "Eine Kette wandert",
+      "motiv": "DG-CFE-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DG-C",
+          "vergleich": "DG-E",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "FE-D",
+          "vergleich": "F-ED",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.e",
+      "klasse": 4,
+      "titel": "Acht Schläge für die Bühne",
+      "motiv": "DCEFG-DC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DCEF",
+          "vergleich": "DCEG",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "G-DC",
+          "vergleich": "-GDC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.f",
+      "klasse": 5,
+      "titel": "Tippen oder belasten",
+      "motiv": "DF-GDC-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DF-G",
+          "vergleich": "DF-D",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "DC-E",
+          "vergleich": "D-CE",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.3.C.1.g",
+      "klasse": 6,
+      "titel": "Vormachen und Antworten",
+      "motiv": "DGC-FE-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 18,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 18,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DGC-",
+          "vergleich": "DEC-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "FE-D",
+          "vergleich": "F-ED",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.A.1.a",
+      "klasse": 1,
+      "titel": "Leise Pfoten",
+      "motiv": "EF-DG-EE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 19,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 19,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EF-D",
+          "vergleich": "GF-D",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "G-EE",
+          "vergleich": "-GEE",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.4.A.1.b",
+      "klasse": 1,
+      "titel": "Eine Welle rollt",
+      "motiv": "EDFGF-DE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 19,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 19,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EDFG",
+          "vergleich": "FDFG",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "F-DE",
+          "vergleich": "FD-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.A.1.c",
+      "klasse": 2,
+      "titel": "Platz für die Trommel",
+      "motiv": "EGD-EFC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 19,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 19,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EGD-",
+          "vergleich": "FGD-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EFC-",
+          "vergleich": "EF-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.A.1.d",
+      "klasse": 3,
+      "titel": "Das Muster bleibt",
+      "motiv": "E-GDFEC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 19,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 19,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "E-GD",
+          "vergleich": "F-GD",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FEC-",
+          "vergleich": "FE-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.A.1.e",
+      "klasse": 5,
+      "titel": "Schritte im Schnee",
+      "motiv": "ED-GFE-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 19,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 19,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "ED-G",
+          "vergleich": "ED-E",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "FE-C",
+          "vergleich": "FEC-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.A.1.f",
+      "klasse": 6,
+      "titel": "Zwei Gesichter einer Szene",
+      "motiv": "EFG-D-CE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 19,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 19,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFG-",
+          "vergleich": "EFC-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "D-CE",
+          "vergleich": "DC-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.1a",
+      "klasse": 1,
+      "titel": "Papier macht Musik",
+      "motiv": "EFC--DG-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFC-",
+          "vergleich": "EFE-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-DG-",
+          "vergleich": "D-G-",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.1b",
+      "klasse": 2,
+      "titel": "Geheime Zeichen",
+      "motiv": "E-GDE-GC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "E-GD",
+          "vergleich": "E-CD",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "E-GC",
+          "vergleich": "-EGC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.1c",
+      "klasse": 2,
+      "titel": "Die Maus an der Tür",
+      "motiv": "EDE-GFDC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EDE-",
+          "vergleich": "EEE-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "GFDC",
+          "vergleich": "GDDC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.1d",
+      "klasse": 3,
+      "titel": "Eine Antwort aus Holz",
+      "motiv": "EF--DG--",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EF--",
+          "vergleich": "GF--",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "DG--",
+          "vergleich": "D-G-",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.1e",
+      "klasse": 4,
+      "titel": "Zwei Spuren auf Papier",
+      "motiv": "ED-GFC-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "ED-G",
+          "vergleich": "CD-G",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FC-E",
+          "vergleich": "FCE-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.1f",
+      "klasse": 5,
+      "titel": "Mut und Zweifel",
+      "motiv": "ECF-EG-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "ECF-",
+          "vergleich": "EEF-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "EG-D",
+          "vergleich": "EGD-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.2a",
+      "klasse": 4,
+      "titel": "Klatschen im Popbeat",
+      "motiv": "E-GDEF-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "E-GD",
+          "vergleich": "E-GE",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "EF-C",
+          "vergleich": "E-FC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.2b",
+      "klasse": 5,
+      "titel": "Der Sprung im Klanglabor",
+      "motiv": "EC-DFFGE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EC-D",
+          "vergleich": "FC-D",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FFGE",
+          "vergleich": "FFGF",
+          "ersterUnterschied": 4
+        }
+      ]
+    },
+    {
+      "code": "MU.4.B.1.2c",
+      "klasse": 6,
+      "titel": "Bass und Melodie am Keyboard",
+      "motiv": "EG-FDC-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 20,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 20,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EG-F",
+          "vergleich": "ED-F",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DC-E",
+          "vergleich": "DCE-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.a",
+      "klasse": 1,
+      "titel": "Ein Becher wird zur Trommel",
+      "motiv": "E-CDE-EG",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "E-CD",
+          "vergleich": "E-FD",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "E-EG",
+          "vergleich": "-EEG",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.b",
+      "klasse": 2,
+      "titel": "Das klingende Dreieck",
+      "motiv": "EDE-EC-G",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EDE-",
+          "vergleich": "DDE-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EC-G",
+          "vergleich": "E-CG",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.d",
+      "klasse": 3,
+      "titel": "Die singende Tischkante",
+      "motiv": "EG--GD-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EG--",
+          "vergleich": "EF--",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "GD-E",
+          "vergleich": "G-DE",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.e",
+      "klasse": 4,
+      "titel": "Wind und Regentropfen",
+      "motiv": "EFG-DCE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFG-",
+          "vergleich": "EDG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DCE-",
+          "vergleich": "DC-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.f",
+      "klasse": 5,
+      "titel": "Vier Plätze auf der Bühne",
+      "motiv": "E-GFE-DC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "E-GF",
+          "vergleich": "C-GF",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "E-DC",
+          "vergleich": "ED-C",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.g",
+      "klasse": 6,
+      "titel": "Wer spielt in der Band?",
+      "motiv": "EF-CGD-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EF-C",
+          "vergleich": "EF-G",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "GD-E",
+          "vergleich": "G-DE",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.h",
+      "klasse": 6,
+      "titel": "Zweimal derselbe Ton?",
+      "motiv": "EED-GFE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EED-",
+          "vergleich": "EEC-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "GFE-",
+          "vergleich": "GF-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.5.A.1.a",
+      "klasse": 2,
+      "titel": "Was raschelt im Zimmer?",
+      "motiv": "CD--GE--",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 22,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 22,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CD--",
+          "vergleich": "CF--",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "GE--",
+          "vergleich": "G-E-",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.5.A.1.c",
+      "klasse": 3,
+      "titel": "Eine Fahrt wird Musik",
+      "motiv": "CDG--ECD",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 22,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 22,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDG-",
+          "vergleich": "CDD-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-ECD",
+          "vergleich": "E-CD",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.B.1.a",
+      "klasse": 1,
+      "titel": "Ein Bild aus Tönen",
+      "motiv": "CE-GFD-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 23,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 23,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CE-G",
+          "vergleich": "CE-C",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "FD-C",
+          "vergleich": "FDC-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.5.B.1.b",
+      "klasse": 2,
+      "titel": "Die Katze auf der Lauer",
+      "motiv": "CDD--GEC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 23,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 23,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CDD-",
+          "vergleich": "CDC-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-GEC",
+          "vergleich": "G-EC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.B.1.d",
+      "klasse": 5,
+      "titel": "Ein Tanz mit Spiegelbild",
+      "motiv": "CEG--GDC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 23,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 23,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEG-",
+          "vergleich": "FEG-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "-GDC",
+          "vergleich": "G-DC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.B.1.e",
+      "klasse": 6,
+      "titel": "Die Tür im Nebel",
+      "motiv": "CFC--GED",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 23,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 23,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CFC-",
+          "vergleich": "CFG-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-GED",
+          "vergleich": "G-ED",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.C.1.a",
+      "klasse": 1,
+      "titel": "Mein eigener Schluss",
+      "motiv": "CD-EGC-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 24,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 24,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CD-E",
+          "vergleich": "CD-G",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "GC-D",
+          "vergleich": "G-CD",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.5.C.1.b",
+      "klasse": 2,
+      "titel": "Eine kleine Bühne",
+      "motiv": "CE-DC-GE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 24,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 24,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CE-D",
+          "vergleich": "CE-G",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "C-GE",
+          "vergleich": "-CGE",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.C.1.c",
+      "klasse": 4,
+      "titel": "Drei Teile für die Klasse",
+      "motiv": "CEFD-CG-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 24,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 24,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEFD",
+          "vergleich": "DEFD",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "-CG-",
+          "vergleich": "-C-G",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.5.C.1.d",
+      "klasse": 5,
+      "titel": "Vom Vorspiel bis zum Schlussbild",
+      "motiv": "CFED-EG-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 24,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 24,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CFED",
+          "vergleich": "CFEG",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "-EG-",
+          "vergleich": "E-G-",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.C.1.e",
+      "klasse": 6,
+      "titel": "Was ich tatsächlich gehört habe",
+      "motiv": "CE-GFD-E",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 24,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 24,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CE-G",
+          "vergleich": "FE-G",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FD-E",
+          "vergleich": "FDE-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2b",
+      "klasse": 1,
+      "titel": "Eine Treppe zum Singen",
+      "motiv": "EFG-GFE-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFG-",
+          "vergleich": "ECG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "GFE-",
+          "vergleich": "GF-E",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2c",
+      "klasse": 2,
+      "titel": "Echo mit einer Lücke",
+      "motiv": "EG-FED-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EG-F",
+          "vergleich": "EG-G",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "ED-C",
+          "vergleich": "E-DC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2d",
+      "klasse": 3,
+      "titel": "Die Hand zeigt den Weg",
+      "motiv": "EDC-EFG-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EDC-",
+          "vergleich": "ECC-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "EFG-",
+          "vergleich": "EF-G",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2e",
+      "klasse": 4,
+      "titel": "Der kleinste Schritt",
+      "motiv": "EFG-DEF-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFG-",
+          "vergleich": "EFF-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "DEF-",
+          "vergleich": "DE-F",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2f",
+      "klasse": 5,
+      "titel": "Wo wohnt das Do?",
+      "motiv": "ECDF-GEC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "ECDF",
+          "vergleich": "ECFF",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "-GEC",
+          "vergleich": "G-EC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2g",
+      "klasse": 6,
+      "titel": "Gleiche Töne, anderer Anfang",
+      "motiv": "EGD-FCEC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EGD-",
+          "vergleich": "DGD-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "FCEC",
+          "vergleich": "DCEC",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.3a",
+      "klasse": 6,
+      "titel": "Vom Aufbruch zur Rückkehr",
+      "motiv": "EGF-DGC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 26,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 26,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EGF-",
+          "vergleich": "ECF-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "DGC-",
+          "vergleich": "DG-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.b",
+      "klasse": 1,
+      "titel": "Punkte auf Wanderschaft",
+      "motiv": "EFG-FED-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFG-",
+          "vergleich": "EEG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "FED-",
+          "vergleich": "FE-D",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.c",
+      "klasse": 2,
+      "titel": "Acht kleine Schritte",
+      "motiv": "E---G-DC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "E---",
+          "vergleich": "C---",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "G-DC",
+          "vergleich": "GD-C",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.e",
+      "klasse": 3,
+      "titel": "Linien, Lücken und Zeichen",
+      "motiv": "EGF-EF-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EGF-",
+          "vergleich": "FGF-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EF-D",
+          "vergleich": "EFD-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.f",
+      "klasse": 4,
+      "titel": "Ein Takt zum Weitergeben",
+      "motiv": "EFEGG-FE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFEG",
+          "vergleich": "DFEG",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "G-FE",
+          "vergleich": "GF-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.4.C.1.c",
+      "klasse": 3,
+      "titel": "Fell oder Stäbe?",
+      "motiv": "CED-G-EC",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 21,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 21,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CED-",
+          "vergleich": "CEC-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "G-EC",
+          "vergleich": "GE-C",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.5.A.1.b",
+      "klasse": 2,
+      "titel": "Regen am Höhlenrand",
+      "motiv": "G-G-ED-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 22,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 22,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "G-G-",
+          "vergleich": "G-F-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "ED-C",
+          "vergleich": "E-DC",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.5.A.1.d",
+      "klasse": 5,
+      "titel": "Von Zweifel zu Mut",
+      "motiv": "D-E-DC-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 22,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 22,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "D-E-",
+          "vergleich": "D-G-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "DC-D",
+          "vergleich": "D-CD",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1b",
+      "klasse": 1,
+      "titel": "Zwei Tupfer und ein Halt",
+      "motiv": "CC-E-EC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CC-E",
+          "vergleich": "CC-D",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "-EC-",
+          "vergleich": "E-C-",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.2a",
+      "klasse": 2,
+      "titel": "Die kleine Tontreppe",
+      "motiv": "CEG-GEC-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CEG-",
+          "vergleich": "CCG-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "GEC-",
+          "vergleich": "GE-C",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.A.1.b",
+      "klasse": 1,
+      "titel": "Ein Vogel aus Punkten",
+      "motiv": "CE--GED-",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 13,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 13,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "CE--",
+          "vergleich": "DE--",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "GED-",
+          "vergleich": "GE-D",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.2.A.1.d",
+      "klasse": 5,
+      "titel": "Die zweite Kuppe",
+      "motiv": "DFD-EGFE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 13,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 13,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "DFD-",
+          "vergleich": "FFD-",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "EGFE",
+          "vergleich": "EGFF",
+          "ersterUnterschied": 4
+        }
+      ]
+    },
+    {
+      "code": "MU.2.A.1.e",
+      "klasse": 6,
+      "titel": "Ein Ruf kehrt zurück",
+      "motiv": "EG-DC-EG",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 13,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 13,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EG-D",
+          "vergleich": "EE-D",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "C-EG",
+          "vergleich": "-CEG",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.5.B.1.c",
+      "klasse": 3,
+      "titel": "Meine Antwort in der Lücke",
+      "motiv": "ED-CCG-F",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 23,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 23,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "ED-C",
+          "vergleich": "EC-C",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "CG-F",
+          "vergleich": "C-GF",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1a",
+      "klasse": 1,
+      "titel": "Zwei Uhren für die Töne",
+      "motiv": "EC-EDG-D",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EC-E",
+          "vergleich": "EC-F",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "DG-D",
+          "vergleich": "DGD-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1c",
+      "klasse": 2,
+      "titel": "Birne auf zwei Plätzen",
+      "motiv": "GF-DECDE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "GF-D",
+          "vergleich": "EF-D",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "ECDE",
+          "vergleich": "ECDF",
+          "ersterUnterschied": 4
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1d",
+      "klasse": 2,
+      "titel": "Ein grosser Punkt bleibt vorn",
+      "motiv": "EDC-E-GG",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EDC-",
+          "vergleich": "EDG-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "E-GG",
+          "vergleich": "-EGG",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1e",
+      "klasse": 4,
+      "titel": "Sechs Schläge, zwei Lesarten",
+      "motiv": "FG-EFC--",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "FG-E",
+          "vergleich": "FG-G",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "FC--",
+          "vergleich": "F-C-",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1f",
+      "klasse": 5,
+      "titel": "Die Sprache der zwei Felder",
+      "motiv": "EFD-G-CE",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "EFD-",
+          "vergleich": "EFF-",
+          "ersterUnterschied": 3
+        },
+        {
+          "vorlage": "G-CE",
+          "vergleich": "GC-E",
+          "ersterUnterschied": 2
+        }
+      ]
+    },
+    {
+      "code": "MU.6.A.1.1g",
+      "klasse": 6,
+      "titel": "Drei Silben in einem Schlag",
+      "motiv": "GFD-EF-C",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 25,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 25,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "GFD-",
+          "vergleich": "GDD-",
+          "ersterUnterschied": 2
+        },
+        {
+          "vorlage": "EF-C",
+          "vergleich": "EFC-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.a",
+      "klasse": 1,
+      "titel": "Punkte reden, Striche ruhen",
+      "motiv": "G-ED-F--",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "G-ED",
+          "vergleich": "G-EE",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "-F--",
+          "vergleich": "F---",
+          "ersterUnterschied": 1
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.d",
+      "klasse": 3,
+      "titel": "Die geheime Schlussnote",
+      "motiv": "GE-CDF-G",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "GE-C",
+          "vergleich": "CE-C",
+          "ersterUnterschied": 1
+        },
+        {
+          "vorlage": "DF-G",
+          "vergleich": "DFG-",
+          "ersterUnterschied": 3
+        }
+      ]
+    },
+    {
+      "code": "MU.6.B.1.g",
+      "klasse": 6,
+      "titel": "Drei Kästchen für eine Note",
+      "motiv": "GD-CF-EG",
+      "quellen": [
+        {
+          "kanton": "LU",
+          "blatt": 27,
+          "quelle": "https://lu.lehrplan.ch/container/LU_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-02-29"
+        },
+        {
+          "kanton": "BE",
+          "blatt": 27,
+          "quelle": "https://be.lehrplan.ch/container/BE_DE_Fachbereich_MU.pdf",
+          "ausgabe": "2016-06-23"
+        }
+      ],
+      "fragen": [
+        {
+          "vorlage": "GD-C",
+          "vergleich": "GD-D",
+          "ersterUnterschied": 4
+        },
+        {
+          "vorlage": "F-EG",
+          "vergleich": "FE-G",
+          "ersterUnterschied": 2
+        }
+      ]
+    }
+  ]
+}

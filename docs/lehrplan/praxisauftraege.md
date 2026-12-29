@@ -1,6 +1,6 @@
 # Chnobel · 25 Versuche zum Selbermachen
 
-[App und Pakete bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) · [Lernkarten](ersatz-v2.md) · [Fachübersicht](fachuebersicht.md) · [Vergleich mit dem Auftrag](abnahme.md)
+[App und Pakete aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [Lernkarten](ersatz-v2.md) · [Fachübersicht](fachuebersicht.md) · [Vergleich mit dem Auftrag](abnahme.md)
 
 Wähle in der App bei einer dieser Lernkarten «Selbst probieren». Unter «Vom Plan zum Versuch» kannst du die Anleitung oder den anderen Weg öffnen. Erzähle vor dem Aufdecken des Beispiels, was du bemerkt hast. Beim letzten Schritt veränderst du die Aufgabe. Vergleiche deine Beobachtungen mit einer zweiten Person.
 

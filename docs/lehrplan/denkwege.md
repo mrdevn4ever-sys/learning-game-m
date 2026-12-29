@@ -1,6 +1,6 @@
 # Noch einmal anders
 
-[Produkt bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) · [Aufgaben](../../produkt/Packages/Sources/TaskEngine/Denkaufgaben.swift) · [Lernheft](../../produkt/Packages/Sources/TaskEngine/Denkspur.swift) · [Offener Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52409513561/job/162117773458) · [Einzelne Zählungen](denkwege-bd7e842.json)
+[Produkt aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [Aufgaben](../../produkt/Packages/Sources/TaskEngine/Denkaufgaben.swift) · [Lernheft](../../produkt/Packages/Sources/TaskEngine/Denkspur.swift) · [Offener Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216472) · [Einzelne Zählungen](denkwege-aae6cf5.json)
 
 ## Was das Kind sieht
 
@@ -43,11 +43,11 @@ Der [erste Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs
 
 Für jede der drei Kategorien gab es null falsche Zuschreibungen unter den als solche ausgegebenen Fällen und null ausgelassene Urteile unter den erwarteten Fällen. Die Nenner sind jeweils 191, 86 und 35. Das gilt für die Kategorie und den ersten Satz. Wortmuster für pauschale Zuschreibungen erfassen keine beliebigen Umschreibungen. Die getesteten Fälle sind offen und beim Entwickeln bekannt. Das ist keine unabhängige verdeckte Abnahme.
 
-Die [13 Pakettests](../../produkt/Packages/Tests/TaskEngineTests/DenkspurTests.swift) im [gesamten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52409513561/job/162117773864) prüfen zusätzlich 672 Kombinationen aus Aufgabe, Wahl einschliesslich Auslassen, vier Hilfeständen und zwei Selbsteinschätzungen. Darin enthalten sind separate Tests für Profilgrenzen, doppelte Eingaben, den zeitlichen Abstand, das Ablehnen veralteter Eingaben und das Wiederladen bestätigter Einträge.
+Die [13 Pakettests](../../produkt/Packages/Tests/TaskEngineTests/DenkspurTests.swift) im [gesamten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216091) prüfen zusätzlich 672 Kombinationen aus Aufgabe, Wahl einschliesslich Auslassen, vier Hilfeständen und zwei Selbsteinschätzungen. Darin enthalten sind separate Tests für Profilgrenzen, doppelte Eingaben, den zeitlichen Abstand, das Ablehnen veralteter Eingaben und das Wiederladen bestätigter Einträge.
 
 ## Was am Gerät offen ist
 
-Die [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) für lesefähige Kinder nutzt nach dem Öffnen des Reisehefts sichtbare Beschriftungen. Die Bedienfunktion kennt keine Lösung. Für den Fall zur Gleichheit prüft der aufrufende Test nach dem Neustart drei angezeigte Rückmeldungen. Der [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52410609312) ist separat nachzuweisen. Die 104 durch die Lernlogik geprüften Verläufe sind keine 104 Bedienläufe.
+Die [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) für lesefähige Kinder nutzt nach dem Öffnen des Reisehefts sichtbare Beschriftungen. Die Bedienfunktion kennt keine Lösung. Für den Fall zur Gleichheit prüft der aufrufende Test nach dem Neustart drei angezeigte Rückmeldungen. Der [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52415190984) ist separat nachzuweisen. Die 104 durch die Lernlogik geprüften Verläufe sind keine 104 Bedienläufe.
 
 - Auf kleinem und grossem Bildschirm alle Plättchen ohne seitliches Suchen markieren, einzeln zurücknehmen und neu anordnen lassen. Stimmen Zahl, Haken und zugänglicher Zustand überein?
 - Bei «Fisch» nach dem Wechsel vom erfundenen Wort prüfen, dass die neue Anleitung zum Ende führt. Den Vorleseknopf vor der Wahl getrennt von VoiceOver prüfen. Der Vorleseknopf spricht die Anweisung ohne das Prüfwort. VoiceOver soll die Buchstaben einzeln zugänglich machen. Die [Lesefassungen](lesefassungen.md) enthalten die erwarteten Ansagen und den Ablauf nach einer Pause.
@@ -55,6 +55,6 @@ Die [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) f�
 - Beim Wasserbeispiel die Vorhersage selbst formulieren, Beobachtung einblenden und am Ende die Erklärung ändern. Die eigene Erklärung, das Hören, das Anschauen, die physische Bewegung und die Qualität eines Denkwegs bleiben ungeprüft.
 - Eine nicht lesende Persona und eine VoiceOver-Persona brauchen eigene zugangsgerechte Bediennachweise. Die Bedienprüfung muss sich dabei auf wahrnehmbare Inhalte stützen.
 
-## Uhrwechsel · bd7e842
+## Uhrwechsel · aae6cf5
 
 Der Zeitpunkt der nächsten Wiederholung und der Zeitbeleg sind getrennt. Bei einem beobachteten Rücksprung der Gerätezeit gilt der Abstand im bisherigen Durchlauf als unklar. Der Vorschlag in der Übersicht kann erst nach einem Gerätetag ab der letzten höheren Zeit zurückkehren. Frühere gültige Wiederaufnahmen bleiben lesbar. Siehe [Übungstermine](uebungstermine.md).

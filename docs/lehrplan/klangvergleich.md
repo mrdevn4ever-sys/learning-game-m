@@ -45,3 +45,34 @@ Ein Fall kann in einem Lauf scheitern und im anderen ohne Ergebnis bleiben. Die 
 ## Bedienung der Vorlage · fac2679
 
 Der Weg «Zum Klangraster» führt zur Überschrift «Acht Schläge». Beim Abspielen einer Vorlage erscheint der Status zusammen mit «Ton stoppen» an der gewählten Spur. Ein erneutes Antippen führt zu keinem automatischen Sprung zum Ende aller drei Spuren. Die bestehende [Geräteprüfung](geraetecheck.md) verlangt die Erreichbarkeit der Vorlage und der Stopptaste vor dem nächsten Wischen. Die Darstellung bei grosser Schrift und der Ton auf dem iPad bleiben offen.
+
+## Töne und Pausen vergleichen · aae6cf5
+
+[Produkt aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216091) · [Audioprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414883001/job/162135773920) · [Einzelfälle mit beiden Fundstellen](klangprobe-aae6cf5.json) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52415190984)
+
+Nach der ersten Abgabe kann das Kind beide Hälften der Vorlage einzeln vergleichen. Jede Hälfte beginnt wieder bei eins. In der ersten Aufgabe ändert sich die Tonhöhe an genau einem klingenden Platz. In der zweiten wandert eine Pause um einen Platz, wenn die Hälfte eine Pause enthält. Bei vier klingenden Plätzen wechselt wieder eine Tonhöhe. Die Aufgabe fragt nach dem **ersten** Unterschied. Zeigt ein Kind auf den zweiten Unterschied eines Pausentauschs, bestätigt die Erklärung die Beobachtung und führt zum Platz davor.
+
+Die beiden Viererfolgen lassen sich hören, als Zeichen lesen oder vorlesen. Die Zusatzfrage ist freiwillig und trägt keine Punkte ins Journal ein. Die Vorlage dient als Bezug für den letzten Nachbau und die gespeicherte eigene Fassung. Die Anzeige trennt höhere und tiefere Töne, neue Töne an zuvor stillen Stellen und neu gesetzte Pausen.
+
+| Auftrag | Woran der Hinweis anknüpft |
+|---|---|
+| MU.1.B.1.1c | Bei C, D und E bleiben, auf fünf bis sieben andere Töne ausprobieren und die beiden Pausen bewahren. |
+| MU.2.B.1.b | Die ersten vier Plätze wiedererkennen und nur die zweite Hälfte abwandeln. |
+| MU.4.B.1.2a | Eine Pause pro Hälfte um einen Platz verschieben. Beide Richtungen sind möglich. |
+| MU.4.B.1.2b | Den zweiten Ton C durch G ersetzen und die übrigen sieben Plätze erhalten. |
+| MU.5.A.1.c | Nach dem Halt die Weiterfahrt verändern und die Wirkung mit dem alten Anfang vergleichen. |
+| MU.5.C.1.a | Einen anderen Schlusston als D wählen und beide Fassungen summen. |
+
+Ein fehlgeschlagener Nachbau kann bereits die gewünschte Variante ergeben. Dann lässt sich diese Fassung direkt als Variante speichern. Der Nachbau bleibt als Versuch sichtbar. Die Hinweise greifen jeweils nur bei zusammenpassender Aufgabenkennung und Originalfolge. Sie sind Gesprächsanlässe. Eine freie Fassung lässt sich auch speichern, wenn sie vom Beispiel abweicht. Das Raster erkennt weder die künstlerische Wirkung noch das Singen, Mitspielen oder Zuhören.
+
+### Wann der Strich anders gelesen wird
+
+Bei «Acht kleine Schritte» zeigt die Grafik eine halbe Note, eine Viertelnote und zwei Achtelnoten. Die Bänder machen die Dauer im Verhältnis vier zu zwei zu eins zu eins sichtbar. Die App gibt jeweils nur den Anfang an. In der gesprochenen Aufgabe «Die Sprache der zwei Felder» kann die Stimme des Kindes die zweite Hälfte von «ta» aushalten, während die App still ist. Die Regel wird in beiden Fällen auch vorgelesen.
+
+### Was technisch geprüft ist
+
+Die [separate Klangprobe](../../steuerung/werkzeuge/lernreise/klang/Klangprobe.swift) liest 110 reguläre, fünf zusätzliche und 13 parallele Einträge direkt aus den eingefrorenen Quellen. Sie vergleicht 128 verschiedene Motive und 256 Fragen mit 1’024 Antwortpositionen. 115 der zweiten Hälften enthalten einen Pausentausch. An allen 5’120 möglichen Änderungen eines einzelnen Platzes wird der Richtungshinweis oder ein Wechsel zwischen Ton und Stille geprüft.
+
+Die [zweite Auswertung](../../steuerung/werkzeuge/lernreise/klang/gegenprobe.py) liest das Protokoll in Python. Sie gleicht Code, Titel, Klasse und Fundstelle mit beiden Registern ab und weist 2’048 Gegenbeispiele zurück. Für jede Frage sind das drei falsche Plätze, zwei ungültige Nummern sowie drei fehlerhafte Folgen. Die [sechs Klassenblätter](musikblaetter.md) enthalten die getesteten Viererfolgen.
+
+Bei 512 lokal erzeugten WAV-Folgen von je drei Sekunden kontrolliert die Probe Dateikopf, Länge, 16-kHz-Monoformat, Stille, Spitzenwert und die Tonhöhe anhand positiver Nulldurchgänge. Die Sollfrequenzen stehen separat im Prüfprogramm. Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216091) sichern zusätzlich den Vergleich vor und nach dem Speichern, die sechs Aufträge und beide Zählweisen. Die [Geräteprüfung](geraetecheck.md) ist für tatsächliche Ausgabe, Unterbrechung, Drehung, Darstellung und Bedienbarkeit notwendig. Eine technische Probe mit erzeugten Daten gibt keine Auskunft über den Lernerfolg von Kindern.

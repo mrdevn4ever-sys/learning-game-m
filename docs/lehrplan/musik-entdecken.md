@@ -2,6 +2,14 @@
 
 In der **Lernreise** eine Klasse wählen und **Musik hören und gestalten** öffnen. Oben stehen die [Pulswerkstatt](praxis.md) zum Klopfen sowie die Musikwörter. Zu jeder Station gehören ein kurzer Lerntext, ein praktischer Auftrag, drei Hilfen, ein Klangraster, eine eigene Kontrollfrage und eine zweite Anwendung mit Beispiel. Der praktische Auftrag kann mit anderen Kindern, Instrumenten oder Hörbeispielen der Lehrperson arbeiten. Die acht erzeugten Schläge bilden dafür einen Ausgangspunkt.
 
+## Vier Schläge genau vergleichen
+
+Die [128 Musikblätter nach Klasse](musikblaetter.md) enthalten die Vorlagen, Aufgaben und Kurzvergleiche auch zum Lesen auf Papier.
+
+Öffne nach dem Nachbauen den [Hördetektiv](klangvergleich.md). Höre beide kurzen Folgen oder lass dir die Plätze anzeigen. Zähle in jeder Folge von eins bis vier. Wo hörst oder siehst du den ersten Unterschied? Wenn du eine verschobene Pause am zweiten Platz erkennst, schau auch einen Platz zurück. In der zweiten Hälfte fängst du wieder bei eins an. Die freiwillige Frage verändert deinen Lernstand nicht.
+
+Bei **Acht kleine Schritte** zeigen die Balken unter den Noten, wie lange du weiterzählst. Klatsche nur am Anfang einer Note. Bei **Die Sprache der zwei Felder** darf dein «ta» auch dann noch klingen, wenn die App schon still ist.
+
 ## Ein Beispiel für die erste Klasse
 
 Bei **Ruf über den Bach** hört die Gruppe C, E, eine Pause, D, C, E und zwei Pausen. Ein Kind singt den Ruf vor. Ein anderes antwortet und lässt an denselben Stellen Platz. Danach wechseln die Rollen. Ob die Stimme die Töne getroffen hat, besprechen die Kinder miteinander. Im Raster kann jedes Kind die Vorlage aufschreiben und eine eigene Fassung erfinden.

@@ -640,3 +640,16 @@ Diese Geräteprüfungen sind offen. Ausschliesslich synthetische Profile verwend
 | Ton und Zeichnung | Einen Strich im Muster zur punktierten Achtel ansehen und vorlesen lassen. Beim Nachlegen einer Tonreihe mit veränderten Pausen muss die Rückmeldung zum Auftrag passen. 33 Farbänderungen und 32 Rücknahmen ausführen, das verbleibende Feld im Rückblick kontrollieren. |
 
 Die Prüfungen im Hoch- und Querformat mit VoiceOver und vergrösserter Schrift getrennt festhalten. Die neue Wiederaufnahme und die Rückfrage auch mit ausgeschalteter Sprache öffnen.
+
+## Klang, Bewegung und Gestaltung · aae6cf5
+
+[Zu prüfender Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52415190984) · [Audioprobe](klangvergleich.md). Die folgenden Bedienproben sind offen.
+
+| Ort | Handlung | Erwartung |
+|---|---|---|
+| Ruf über den Bach | Nach korrektem Nachbau den ersten Ton auf G ändern, speichern und im Archiv nach Neustart ansehen. | «G klingt höher als C» bleibt lesbar. Der erste Nachbau und die freie Fassung bleiben getrennt. |
+| Hördetektiv | Erste Hälfte auf vier und dann eins tippen. In der zweiten Hälfte zwei wählen. Je eine Folge anhören, mitlesen und vorlesen lassen. | Erst Rückfrage nach einem früheren Unterschied, dann zweimal Bestätigung. Beim Verlassen keine zusätzliche Antwort im Lernstand. |
+| Wiedergabe | Tempo bei laufendem Raster ändern, erneut starten, Tonende abwarten, schnell zwischen Spuren wechseln, sperren und entsperren. | Keine alte Statusanzeige oder nachlaufende Tonspur. Das Ende einer alten Ausgabe löscht keine neu gestartete. |
+| Notenwerte | «Acht kleine Schritte» hochkant, quer und mit grösster Schrift öffnen. Mit VoiceOver anhören. | Einsatz auf eins, fünf, sieben und acht. Die Dauer ist ohne Farbe und ohne Ton verständlich. |
+| Bewegung | Kartenauftrag vorlesen, ohne gelegte Karte auslassen und den Plan anhören. In der Frage erneut prüfen. | Verzicht wird vorgelesen. Die Frage gibt den Plan nicht mehr frei. Im Passfeld lässt ein gesperrter Zug den letzten Passhinweis bestehen. |
+| Gestalten | Bei A nur planen, B oben und C unten melden. Zwei überlagerte Bilder mit nur einer passenden Ebene herstellen. | Nur B und C werden verglichen. Beim Bild werden beide Koordinaten, die passende Ebene und die fehlende Änderung genannt. |
