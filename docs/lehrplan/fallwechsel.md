@@ -1,6 +1,23 @@
 # Dieselbe Idee an einem anderen Beispiel
 
-[Produkt 9de93e9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9de93e9902c3e480a0b6608e8c54c24ee4707c9b) · [Beide Fragen und Antwortpaare je Station](fallwechsel.tsv) · [Klassen und Lehrplanstellen beider Kantone](fallproben.tsv)
+[Produkt 5309ad1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5309ad17a3c8fa36f226678312aaced57da4f69d) · [Beide Fragen und Antwortpaare je Station](fallwechsel.tsv) · [Klassen und Lehrplanstellen beider Kantone](fallproben.tsv)
+
+## Welche Angaben für die Lösung nötig sind
+
+Im [Stand 5309ad1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5309ad17a3c8fa36f226678312aaced57da4f69d) wurden 36 Übertragungen und eine Ausgangsfrage sprachlich oder fachlich präzisiert. Bei 32 Aufgaben hat sich die Frage oder ein Antworttext geändert. Bei den übrigen fünf betreffen die Anpassungen nur Hinweise oder Erklärungen. Alle 652 Kennungen, die Position der passenden Wahl im Katalog und die bestehenden Abstände für die Wiederholung bleiben gleich.
+
+| Lernbereich | Fälle | Ein Beispiel |
+|---|---:|---|
+| Natur, Mensch, Gesellschaft | 13 | Bei NMG.4.4.1a trägt das Kind den tatsächlich beobachteten Himmel nach dem Znüni ein. Es muss keine unbekannte Wettervorhersage erraten. |
+| Bewegung und Sport | 12 | Bei BS.4.B.1.5c stehen Rot, Blau, Grün und Gelb im Team. Nur Blau fehlt in der Passfolge. Bei BS.2.A.1.3c zählt auch die Erklärung in Taktschlägen. |
+| Musik | 5 | Bei MU.1.B.1.1c hat das Lied genau drei Töne. G und H sind die Randtöne. Jeder Ton kommt einmal vor. Damit bleibt nur A in der Mitte. |
+| Bildnerisches Gestalten | 3 | Bei BG.2.C.1.4d bleibt der Schwanz halb so lang wie der Körper. Nach der Verlängerung auf zehn Kästchen sind fünf gefragt. |
+| Textiles und Technisches Gestalten | 3 | Bei TTG.2.C.1.3a ist ausdrücklich dieselbe Farbe gefragt. Ob zwei verschiedene Farben gut zusammenpassen, ist Geschmackssache. |
+| Medien und Informatik | 1 | Bei MI.1.1.c steht nun fest, wer auf dem Foto ist und wer es weiterleitet. Die Erklärung lässt offen, wer es bereits gesehen hat. |
+
+Die [Rückfallprobe](../../steuerung/werkzeuge/lernreise/stationsabgleich/angaben.py) entfernt in Kopien einzeln 75 erforderliche Angaben und vertauscht bei allen 37 Codes die Situation. Der [Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443607857/job/162232424281) hat alle 112 Eingriffe erkannt. Er prüft den vereinbarten Wortlaut dieser Stellen. Ob eine andere Formulierung fachlich besser wäre oder für ein bestimmtes Kind verständlicher ist, bleibt eine eigene Frage.
+
+Das Heft speichert die Schritte, die Anordnung und bei einer abgegebenen Wahl deren Position. Beim Laden werden die Texte aus dem aktuellen Katalog eingesetzt. Auch ein bereits begonnener Fall zeigt damit den präzisierten Wortlaut. Für den Wechsel von einer früheren Installation sind eine [Bedienprobe](geraetecheck.md) und eine unabhängige Beurteilung offen.
 
 ## Beispiel aus der ersten Klasse
 
@@ -46,8 +63,8 @@ Eine frühe Abgabe darf den bisherigen Termin auch bei Hilfe oder Unsicherheit h
 
 ## Was die Prüfungen aussagen
 
-Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52440420701/job/162221821253) prüfen die beiden Anordnungen, alle neuen Beispiele in beiden Profilen, das getrennte Speichern der Unsicherheit, die drei Hilfen sowie Neustarts nach den einzelnen Schritten. Die [Tests für den Wechsel](../../produkt/Packages/Tests/TaskEngineTests/FallwechselTests.swift) prüfen auch ältere Startschritte, einen Profilwechsel, die 24-Stunden-Grenze und ungültige Reihenfolgen. Das Gerät muss für die Tests der Oberfläche noch separat geprüft werden.
+Die [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443256646/job/162231261548) prüfen die beiden Anordnungen, alle neuen Beispiele in beiden Profilen, das getrennte Speichern der Unsicherheit, die drei Hilfen sowie Neustarts nach den einzelnen Schritten. Die [Tests für den Wechsel](../../produkt/Packages/Tests/TaskEngineTests/FallwechselTests.swift) prüfen auch ältere Startschritte, einen Profilwechsel, die 24-Stunden-Grenze und ungültige Reihenfolgen. Das Gerät muss für die Tests der Oberfläche noch separat geprüft werden.
 
-Der [getrennte Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441575801/job/162225655793) vergleicht die sechs Felder beider Fassungen mit dem Stationsbestand. Alle 1’304 Fragen, alle 1’304 Hinweise und alle 1’304 Begründungen unterscheiden sich je Textart nach Angleichung von Gross- und Kleinschreibung. Dieselben Texte stehen nicht wortgleich in den neun geprüften Feldern der zugehörigen Ausgangsstationen. Die [Prüfung der Paare](../../steuerung/werkzeuge/lernreise/stationsabgleich/fallwechsel.py) verwirft je Station fünf Änderungen an der Zuordnung oder am Wortlaut und drei Vertauschungen in der Tabelle sowie drei fehlerhafte Gesamtlisten. Das ergibt 5’219 Gegenproben. Dabei wird keine neue Unterrichtsleistung gemessen.
+Der [getrennte Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443607857/job/162232424281) vergleicht die sechs Felder beider Fassungen mit dem Stationsbestand. Alle 1’304 Fragen, alle 1’304 Hinweise und alle 1’304 Begründungen unterscheiden sich je Textart nach Angleichung von Gross- und Kleinschreibung. Dieselben Texte stehen nicht wortgleich in den neun geprüften Feldern der zugehörigen Ausgangsstationen. Die [Prüfung der Paare](../../steuerung/werkzeuge/lernreise/stationsabgleich/fallwechsel.py) verwirft je Station fünf Änderungen an der Zuordnung oder am Wortlaut und drei Vertauschungen in der Tabelle sowie drei fehlerhafte Gesamtlisten. Das ergibt 5’219 Gegenproben. Dabei wird keine neue Unterrichtsleistung gemessen.
 
-Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441807732) und die [Prüfrunden für das iPad](geraetecheck.md) sind gesondert zu beurteilen. Für die [Abnahme](abnahme.md) fehlen insbesondere eine unabhängige Beurteilung der Kompetenzbezüge, Altersangemessenheit, plausiblen Alternativen und praktischen Tätigkeiten sowie Nachweise zur Zugänglichkeit und zur Verarbeitung bei Apple.
+Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443869882) und die [Prüfrunden für das iPad](geraetecheck.md) sind gesondert zu beurteilen. Für die [Abnahme](abnahme.md) fehlen insbesondere eine unabhängige Beurteilung der Kompetenzbezüge, Altersangemessenheit, plausiblen Alternativen und praktischen Tätigkeiten sowie Nachweise zur Zugänglichkeit und zur Verarbeitung bei Apple.

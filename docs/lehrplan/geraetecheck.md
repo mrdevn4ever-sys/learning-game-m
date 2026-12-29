@@ -747,3 +747,16 @@ Die folgenden Bedienproben sind offen. Mit künstlichem Profil, ohne echte Kinde
 | Früherer Vergleich | Auf der Vorschau «Letzten Vergleich lesen», schliessen, wieder öffnen und ohne Tipp lösen. | Der Vergleich erscheint erst nach Übernahme des Schritts. Innerhalb von 24 Stunden zählt er als Hilfe. Keine Übertragung auf ein zweites Profil. |
 | Unterbrechung | Mit offener Unsicherheitsmarkierung die App beenden, bei einem weiteren Versuch einen Speicherfehler darstellen. | Unbestätigte Markierung verworfen. Keine neue Rückmeldung ohne bestätigten Schreibvorgang. Profil, Hilfe und Antwortpositionen stimmen nach Neustart. |
 | Vorherige Version | Einen Testverlauf mit einem begonnenen älteren Blatt einlesen. | Genau das ältere Blatt mit zwei Hilfen ist sichtbar. Nach seinem Abschluss kommt das andere Beispiel mit drei Hilfen. |
+
+## Eindeutige Angaben und bestehende Spielstände · 5309ad1
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5309ad17a3c8fa36f226678312aaced57da4f69d) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443869882) · [Aufgabentexte](fallwechsel.md)
+
+Offene Bedienproben mit synthetischen Profilen. Die 49 Prüfungen der Auswertung mit nachgebildeten Antworten zählen hier nicht als echte Gerätebeobachtung.
+
+| Probe | Handlung | Erwartung |
+|---|---|---|
+| Bereits geöffnete Aufgabe | Unter 9de93e9 bei BS.4.B.1.5c die erste Hilfe öffnen, die Reihenfolge der Antworten notieren und das Blatt offen lassen. Dieselben Testdaten unter 5309ad1 laden. | Das Team mit allen vier Farben steht in der Aufgabe. Die Reihenfolge bleibt gleich und die erste Hilfe ist geöffnet. Das Heft hat keine Antwort gewertet. |
+| Gespeicherte Auswahl | Beide Anordnungen von NMG.12.2.b in getrennten Testprofilen mit je einer abgegebenen Antwort speichern und wieder öffnen. | Die Sätze stehen im Singular. Eine passende Wahl bleibt passend und eine abweichende bleibt abweichend. |
+| Vorlesen und grosse Schrift | MU.1.B.1.1c sowie BS.2.A.1.3c hoch und quer mit der grössten Schrift öffnen, vorlesen und die Auflösung anhören. | Die Anzahl der Töne ist erreichbar. In der Pendelaufgabe nennen Frage und Auflösung Taktschläge. Kein Text überlagert die Antwort oder verschwindet am Rand. |
+| Hilfen und Vergleich | Bei NMG.1.5.b die erste Hilfe öffnen. Ohne Antwort vergleichen und in das andere Profil wechseln. | Die Hilfe grenzt die Karte zum Arm ausdrücklich aus. Das erste Profil hält nur Unsicherheit fest. Das andere Profil hat keinen neuen Eintrag. |
