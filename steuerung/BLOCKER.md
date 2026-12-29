@@ -1,5 +1,16 @@
 # Blocker
 
+## Entwicklungsstand 4584ce0 am 29. Dezember 2026
+
+[Produkt 4584ce0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4584ce0c3a28db52279b750dde7820409344182b) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
+
+- Der [neue iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52450882796) wartet in der Gruppe des [am 28. Dezember angeforderten Laufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419). Dessen erstem Auftrag ist weiterhin kein Mac zugeteilt. GitHub hat den [zuvor wartenden Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446724264) ohne Testergebnisse beendet. Die Prüfung der [253 Testidentitäten](../docs/lehrplan/ipadfolgen-4584ce0.json) belegt die Aufteilung. Es fehlen die iPad-Ergebnisse, Prüfungen mit Stift, Ton und VoiceOver und die Datenschutzbeobachtungen am Gerät.
+- Die [Nachleseübungen](../docs/lehrplan/fragehilfe.md) und das [Meinungsblatt](../docs/lehrplan/hausaufgaben.md) sind in der Paketprüfung enthalten. Verständlichkeit, didaktische Tiefe und eigenständiger Transfer für beide Kantone bleiben unabhängig nachzuweisen. Verdeckte Prüfungen der Handschrift und eine unabhängige Prüfung der sichtbaren, gesprochenen und exportierten Texte fehlen.
+- Die [historische Integration](../docs/lehrplan/betriebsnachweis-4584ce0.md) meldet 551 von 554 Prüfungen erfolgreich. Zwei Fehler betreffen den App-Baum und einer die damalige Änderungsliste. [1’603 abweichende Pfade](../docs/lehrplan/spannen.md) und die [Abstammung](../docs/lehrplan/vergleich-4584ce0.json) sind geprüft. Externe Bestätigung und gemeinsamer Pflichtlauf bleiben offen.
+- Die Signierberechtigung in release-internal, die Schlüsselkonfiguration und der Zugriff auf den passenden App-Eintrag in App Store Connect sind unbestätigt. Kein signiertes Archiv und keine Bestätigung der internen Verarbeitung für diesen Stand. Keine Veröffentlichung oder Einladung.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Entwicklungsstand 799f413 am 29. Dezember 2026
 
 [Produkt 799f413](https://github.com/mrdevn4ever-sys/learning-game-m/commit/799f4135af47cda5802ae5e44ea72ec7bc0e498d) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)

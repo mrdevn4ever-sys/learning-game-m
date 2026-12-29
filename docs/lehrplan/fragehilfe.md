@@ -1,5 +1,28 @@
 # Offline nachfragen und vergleichen
 
+## Von der Fundstelle zur eigenen Aufgabe · 4584ce0
+
+«Mit Beispiel üben» öffnet die zur Fundstelle gehörende [Station](../../produkt/Packages/Sources/TaskEngine/Textregister.swift). Das Kind kann bei einem Ziel anfangen, den Auftrag lesen oder hören, dann erst einen Tipp, einen Zwischenschritt und ein Beispiel ansehen. «Direkt zur anderen Aufgabe» überspringt die weiteren Hilfen. Der Vergleich kommt erst auf dem nächsten Blatt. Wer zurückblättert, kehrt an die tatsächlich gewählte Stelle zurück.
+
+- Bei den Sprachkarten bleibt die Sprache der Vorlage erhalten. Die fremdsprachige Stufe muss zum Kanton und zur Klasse passen. Ein nicht passender Text, Titel oder Code öffnet kein Blatt.
+- Wenn eine Aufgabe ein Bild im Kopf, eine Geschichte oder eine Beobachtung braucht, erscheint die zugehörige Vorlage vor der Arbeit. Für Musik gibt es die Tonfolge zum Mitlesen und Abspielen, für Sport die zu ordnenden Karten. Hinweise zum Planen und zum sicheren Gestalten stehen beim Ziel.
+- Die freiwillige Zeichnung verschwindet beim Schliessen des Blatts und beim Wechsel in den Hintergrund. Blättern, Lesen und das Aufdecken des Vergleichs bewirken keine Einträge im Reisebuch. Ein neuer Termin entsteht nur im dafür bestimmten Übungsweg.
+
+Die [Paketprüfung](../../produkt/Packages/Tests/TaskEngineTests/TextregisterTests.swift) setzt die Abschnitte aus den Quellen von [1’405 Stationen in zehn Fachbereichen](nachleseuebungen.md) zusammen. Die 1’281 Zuordnungen je Kanton ergeben 2’562 Fälle. Die gesonderten Geschichten zu nachhaltiger Entwicklung werden nicht nochmals als Stationen gezählt. Diese Prüfung belegt Zuordnung und Reihenfolge. Ob Kinder jeden Schritt verstehen, ist damit offen.
+
+## Zahlen, Wörter und Hilfe · 4584ce0
+
+| Eingabe | Verhalten |
+|---|---|
+| 1’000 + 7 | Die Vorschau und die abgeschickte Rechnung erkennen dieselbe Gruppierung. Bei fünf aufeinanderfolgenden oder insgesamt acht Ziffern hat der Schutz vor Kontaktdaten Vorrang. |
+| 35 : 6 | Bei getrennter Eingabe gehören 5 ins Feld für die Gruppen und 5 ins Feld für den Rest. Eine 6 als Rest lässt noch eine ganze Gruppe zu. |
+| 1/524’288 | Als Bruch ist das genau 0,0000019073486328125. Ein abgeschnittener Dezimalwert zählt nicht als gleich. Für längere Werte die Tastatur oder einen gleichwertigen Bruch verwenden. |
+| 1 123/250 | Die Schreibweise könnte einen Tausender oder eine gemischte Zahl meinen. Ein Hochkomma oder ein Pluszeichen macht die Absicht deutlich. |
+| Vergleiche ½ mit ¾ | Die Bruchwerkstatt öffnet den Vergleich. Bei einem Nenner von null erscheint ein Hinweis. Der Vergleich von zwei Sachbegriffen bleibt separat. |
+| Hilf mir | Die freie Frage zeigt den Hinweis auf eine vertraute erwachsene Person. Wer ausdrücklich «Wie heisst hilf mir auf Französisch?» fragt, erhält bei passendem Sprachangebot «aide-moi». |
+
+Die [Rechenproben](../../produkt/Packages/Tests/TaskEngineTests/LesartenTests.swift) bilden für die Stammbrüche mit allen 98 Nennern zwischen 2 und 999’999, die nur Zweier und Fünfer als Primfaktoren haben, einen Vergleichswert durch Erweitern auf eine Zehnerpotenz. Die App verwendet eine schriftliche Division. Die [Sprachproben](../../produkt/Packages/Tests/TaskEngineTests/SchutzfrageTests.swift) unterscheiden den Hilferuf, eine Lernfrage und einen Übersetzungswunsch. Der Schutz ist eine lokale Prüfung auf bestimmte Muster und erkennt nicht jede Notlage. Bei unklarem Wortlaut kann auch eine Lernfrage zurückgestellt werden.
+
 Der erste Band stammt vom 27. Dezember 2026, der zweite und dritte vom 28. Dezember 2026. In der [Lernreise](wiederblick.md) auf «Stell eine Frage» tippen. Die Suche ist auch über «Lernen mit Beispielen» erreichbar. Die [Ansicht](../../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet die [lokale Suche](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) und den [Fragefaden](../../produkt/Packages/Sources/TaskEngine/Fragefaden.swift). Es gibt keine offene Internetabfrage.
 
 ## Zwei Begriffe in einer Frage
@@ -194,7 +217,7 @@ Der Wortabgleich kann einen grammatischen Fehler mit gleicher Wortmenge überseh
 | Was bedeutet ein Massstab von 1:25000? | Dieselbe lokale Karte wie bei ausgeschriebener Zahl. Nur die vollständig erkannte Frage darf die fünfstellige Zahl enthalten. |
 | Wie heisst der Morgen auf Englisch? | «Morning» als Tageszeit mit einem Hinweis auf «tomorrow» für den nächsten Tag. Die Antwort nennt die zugehörige Lektion. |
 
-Der genaue Vergleich mit einem Bruch arbeitet in ganzen Zahlen. Die Eingabe unterstützt bis zu zwölf Ziffern pro Teil und höchstens 64 UTF-8-Bytes. Bei einer Uhrzeit mit zwei Minutenstellen und ohne Zwischenraum erscheint die Wahl. Die ursprüngliche Rechnung mit Rest bleibt separat verfügbar. Ein Wechsel der Lesart entfernt die vorherige Eingabe und den Vergleich.
+Der genaue Vergleich mit einem Bruch arbeitet in ganzen Zahlen. Die Antwort ist auf 64 UTF-8-Bytes begrenzt. Vor dem Komma passen bis zu zwölf Ziffern. Nach dem Komma sind zwölf Stellen zulässig, bei Nennern mit höheren Zweierpotenzen bis zu 19. Bei einer Uhrzeit mit zwei Minutenstellen und ohne Zwischenraum erscheint die Wahl. Die ursprüngliche Rechnung mit Rest bleibt separat verfügbar. Ein Wechsel der Lesart entfernt die vorherige Eingabe und den Vergleich.
 
 Die [Gegenproben](../../produkt/Packages/Tests/TaskEngineTests/LesartenTests.swift) prüfen ausserdem Hilfesätze mit passiven Verbformen und Familienbezeichnungen sowie Eingaben zum Verschlucken von Gegenständen. Ein passender Hinweis hat Vorrang vor der Einordnung als aktuelle Nachricht oder persönliche Angabe. Bei den geprüften Hilfesätzen bleiben die fachlichen Treffer leer. Die lokale Wortprüfung kann andere Formulierungen übersehen oder ungefährliche Sätze falsch einordnen. Eine unabhängige Prüfung des Kinderschutzes steht aus.
 

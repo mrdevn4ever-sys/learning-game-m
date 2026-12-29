@@ -1,8 +1,8 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle 799f413](https://github.com/mrdevn4ever-sys/learning-game-m/commit/799f4135af47cda5802ae5e44ea72ec7bc0e498d) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’726 Paketfälle und 250 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 204 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle 4584ce0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4584ce0c3a28db52279b750dde7820409344182b) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’738 Paketfälle und 253 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 207 UI-Fälle. Die Paketprüfung bleibt separat.
 
-Die neue Prüfung der Fallfrage belegt einen zusätzlichen Platz in Gruppe drei. Die historischen 249 Identitäten bleiben für den Vergleich in ihren Gruppen. Die Zuordnung verlangt alle 250 Methoden genau einmal. Frühere Zeiten und Fehlermeldungen werden ausschliesslich den damals tatsächlich vorhandenen Methoden zugeordnet. Die [aktuelle Aufteilung](../../../../docs/lehrplan/ipadfolgen-799f413.json) enthält die getrennten Summen und Prüfsummen.
+Die früheren 249 Identitäten und die Fallfrage in Gruppe drei bleiben in ihren bisherigen Gruppen. Die ersten drei Gruppen enthalten je eine neue Prüfung für das Nachlesen, die getrennten Restfelder und den Wechsel zwischen Uhrzeit und Bruchvergleich. Jede der neun Gruppen umfasst 23 Bedienprüfungen. Die Zuordnung verlangt alle 253 Methoden genau einmal. Die 55 Werkzeugtests prüfen auch, ob zwei der neuen Methoden unerlaubt die Plätze getauscht haben. Frühere Zeiten und Fehlermeldungen werden ausschliesslich den damals tatsächlich vorhandenen Methoden zugeordnet. Die [aktuelle Aufteilung](../../../../docs/lehrplan/ipadfolgen-4584ce0.json) enthält die getrennten Summen und Prüfsummen.
 
 ## Warum neun Gruppen
 
@@ -32,7 +32,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" 799f4135af47cda5802ae5e44ea72ec7bc0e498d
+git -C "$werkzeug" worktree add --detach "$ordner/app" 4584ce0c3a28db52279b750dde7820409344182b
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"

@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Nachlesen, Zahleneingabe und Schutz der Textentwürfe am 29. Dezember 2026
+
+[Produkt 4584ce0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4584ce0c3a28db52279b750dde7820409344182b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-4584ce0.md)
+
+- Über «Mit Beispiel üben» lassen sich die hinterlegten Aufträge, Hilfen, Beispiele und zweiten Versuche zu [1’405 Stationen in zehn Fachbereichen](../docs/lehrplan/nachleseuebungen.md) nachlesen. Die zusätzlichen Entscheidungsgeschichten bleiben separat. Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) trennt Uhrzeit, Bruch und Rechnung mit Rest. Die [Meinungsaufgabe](../docs/lehrplan/hausaufgaben.md) unterbricht den Wortvergleich bei einem Hilferuf.
+- [1’738 Swift-Pakettests in 195 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449853570/job/162253008719), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. Der [Inhaltsvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52450063401/job/162253713703) erfasst beide Kantone. Die 55 Prüfungen zur Aufteilung und Auswertung verwenden nachgebildete Antworten. Der [getrennte Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449864798/job/162253044600) erfasst 652 Aufgabenpaare.
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52450882796) ist angefordert. Die 207 Bedienprüfungen und 46 nativen Fälle sind offen. Drei historische Prüfungen sperren die Integration. Unabhängige Nachweise und der verarbeitete interne TestFlight-Build fehlen. Keine Freigabe.
+
+Die folgenden Einträge dokumentieren die jeweiligen früheren Stände.
+
 ## Verständnishilfen vor der Antwort am 29. Dezember 2026
 
 [Produkt 799f413](https://github.com/mrdevn4ever-sys/learning-game-m/commit/799f4135af47cda5802ae5e44ea72ec7bc0e498d) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-799f413.md). Keine Freigabe.

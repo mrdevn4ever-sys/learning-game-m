@@ -279,3 +279,7 @@ Die [652 ergänzenden Fragen](lehrplan/fallwechsel.tsv), die kurzen Antwortmögl
 ## Fragebeginn und Denkaufträge am 29. Dezember 2026
 
 Im [Fallheft](../produkt/Packages/Sources/TaskEngine/Fallheft.swift) und in der [Stationsansicht](../produkt/App/Chnobel/Views/StationenView.swift) sind eigene kurze Anleitungen zur Gliederung, Wahl und Begründung hinzugekommen. Sie kombinieren die zwei vorhandenen Ideen, die Frage, den Tipp und die Erklärung desselben Falls. Die [Fragentabelle](lehrplan/fallwechsel.tsv) blieb unverändert. Der [separate Abgleich](../steuerung/werkzeuge/lernreise/stationsabgleich/Fallvergleich.swift) enthält synthetische Abläufe. Keine neuen Dritttexte, Aufnahmen oder Antworten von Kindern. Unabhängige Prüfung der Rechte und der Ausgabe am Gerät offen.
+
+### Lernsuche, Rechenhinweise und Meinungsentwürfe · 4584ce0
+
+Die [Übungsansicht](../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet vorhandene Stationstexte, Sprachvorlagen und Tonmuster. Die neuen Bedientexte, Beispiele zur Zahlenschreibweise und Prüfaufträge wurden für Chnobel formuliert. Das [Meinungsblatt](../produkt/App/Chnobel/Views/ArgumenthilfeView.swift) verwendet die festen Hinweise des Hausblatts. Dieser Stand fügt keine fremden Lehrbuchseiten, Aufnahmen oder Nutzereingaben als Unterrichtsmaterial ein. Die Zuordnung der einzelnen sichtbaren und gesprochenen Texte zur abschliessenden Prüfung bleibt offen.

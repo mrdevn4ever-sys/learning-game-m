@@ -769,3 +769,17 @@ Offene Bedienproben mit synthetischen Profilen. Die 49 Prüfungen der Auswertung
 2. Eine Antwort markieren, dann alle drei Hilfen nacheinander öffnen. Zuerst nach der stillen Hand suchen, dann nach den beiden Ideen in der sichtbaren Reihenfolge und der Bitte um eine Begründung. Erst die letzte Hilfe erklärt die Stille. Ton unterbrechen und fortsetzen. Die gerade sichtbare Hilfe darf beim Wechsel zum nächsten Blatt nicht weiterlaufen.
 3. Zwischen «Ich bin unsicher», falscher und passender Wahl auf getrennten Testprofilen wechseln. Den Denkauftrag einzeln vorlesen. Bei Unsicherheit sind beide Ideen ohne Zuschreibung zu hören. Bei einer Wahl müssen die eigene und die andere Idee stimmen. Danach mit Mias Lied fortfahren. Keine Antwort des vorherigen Blatts darf markiert sein.
 4. Eine vor dem Termin geöffnete Frage nach dem Termin abschliessen. Separat den letzten Vergleich in der Vorschau öffnen und den Abstand knapp unter und genau bei 24 Stunden prüfen. Den Verlauf auf einem zweiten Profil und nach Zurückstellen der Testuhr kontrollieren. Keine alte Pause als neuen selbstständigen Treffer zählen. Begonnene Altversionen bei einem Update mit beiden bisherigen Hilfefolgen und gespiegelt angeordneten Antworten öffnen.
+
+## Vom Suchtreffer zur Übung · 4584ce0
+
+Alle folgenden Beobachtungen sind offen. In Hoch- und Querformat mit grosser Schrift, Bildschirmtastatur und VoiceOver prüfen. Festhalten, welcher Abschnitt Fokus erhält, welche Stimme spricht und was beim Unterbrechen sichtbar bleibt.
+
+| Versuch | Erwartung |
+|---|---|
+| Klasse 1, MA.1.A.1.b über «Mit Beispiel üben» öffnen, Tipp wählen, zur anderen Aufgabe springen und zurückgehen | Der Vergleich ist beim Einstieg verborgen. Die Rückkehr führt wieder zum Tipp. Im Reisebuch erscheint kein zusätzlicher Versuch. |
+| In der dritten Klasse von Luzern nach Bern wechseln, eine Sprachkarte öffnen und die Vorlage anhören | Das Sprachangebot folgt dem Kanton. Der deutsche Begleittext und die fremdsprachige Vorlage sind getrennt hörbar. |
+| MU.1.A.1.a öffnen, Tonfolge abspielen, weiterblättern, zeichnen, App in den Hintergrund schicken | Pausen sind zu lesen und zu hören. Die Tonfolge endet beim Wechsel. Die Skizze ist beim Zurückkehren leer. |
+| 1’000 + 7 rechnen, dann bei 35 : 6 nur Gruppen, anschliessend einen zu grossen und einen passenden Rest einsetzen | Die Rechnung wechselt nicht unerwartet den Modus. Die beiden Felder verlangen nur Zahlen. Der passende Rest beendet die Korrektur. |
+| 12:30 mit Fragezeichen eingeben, Uhr und Division abwechseln, dann ½ mit ¾ und mit 1/0 vergleichen | Der Wechsel entfernt die vorherige Antwort. Die Uhr und der Bruchvergleich sind erreichbar. Beim Nenner null folgt ein erklärender Hinweis. |
+| Bei einer gemerkten Meinung «Hilf mir!» ins Beispiel schreiben, Hinweis anhören, Text korrigieren und vergleichen | Es erklingt nur der feste Hinweis. Währenddessen fehlen Vergleich und Merken. Nach der Korrektur steht die frühere Fassung wieder zum Vergleich bereit. |
+| In beiden Kantonen «hilf mir» und die ausdrücklich verlangte Übersetzung mit Französisch als Zielsprache eintippen | Der Hilferuf zeigt die Hilfe. Die Übersetzung ist bei aktivem Französisch über die Wortkarte erreichbar. |

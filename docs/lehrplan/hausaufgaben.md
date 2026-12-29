@@ -1,6 +1,14 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
-Entwicklungsstand vom 28. Dezember 2026. Aufruf im Reiseheft unter Lernreise → Hausaufgaben. Die [Ansicht](../../produkt/App/Chnobel/Views/HausaufgabenView.swift) übernimmt Klasse, Kanton und Bildprofil. Ein gespeichertes Blatt behält seinen ursprünglichen Jahrgang. Die Lernreise selbst wechselt dadurch weder Klasse noch Kanton.
+## Schutz beim Begründen und Hilfe beim Rechnen · 4584ce0
+
+Bei «Eine Meinung begründen» werden Meinung, Grund, Beispiel und Einwand nach jeder angenommenen Änderung einzeln und als Lesetext geprüft. «Hilf» im ersten und «mir» im zweiten Feld lösen gemeinsam einen Hinweis aus. Auch wenn in einem anderen Feld Kontaktdaten stehen, geht der Hilferuf vor. Das Kind kann die Eingabe ändern oder beide Entwürfe löschen. Die Vorlesetaste für den Hinweis spricht nur dessen festen Text.
+
+Bei einem Hinweis sind das Lesen des zusammengefügten Entwurfs, die Rückmeldung zu Wörtern und der Fassungsvergleich ausgeblendet. «Fassung merken» kann die letzte unauffällige Fassung nicht überschreiben. Nach der Korrektur kann das Kind erneut prüfen und vergleichen. Erster und zweiter Auftrag behalten ihren eigenen Stand nur in dieser Ansicht. [Prüfungen mit beiden Entwürfen](../../produkt/Packages/Tests/TaskEngineTests/ArgumenthilfeTests.swift) decken die vier Teile, einen geteilten Hilferuf, die Korrektur und das Löschen ab. Die lokale Prüfung kann Namen und persönliche Angaben übersehen.
+
+Wie in der [Fragehilfe](fragehilfe.md) kann das Kind bei einer Uhrzeit oder einem Bruch zuerst die Bedeutung wählen. Bei «1 123/250» zeigt das Blatt die zwei möglichen Schreibweisen. Ein nicht zulässiger Nenner in einer Vergleichsfrage führt zum eigenen Hinweis. Der Zahlenblock für Dezimalwerte hat Platz für neun Nachkommastellen. Für längere genaue Antworten in der Fragehilfe stehen die Tastatur und die Bruchschreibweise zur Verfügung.
+
+Entwicklungsstand vom 29. Dezember 2026. Aufruf im Reiseheft unter Lernreise → Hausaufgaben. Die [Ansicht](../../produkt/App/Chnobel/Views/HausaufgabenView.swift) übernimmt Klasse, Kanton und Bildprofil. Ein gespeichertes Blatt behält seinen ursprünglichen Jahrgang. Die Lernreise selbst wechselt dadurch weder Klasse noch Kanton.
 
 ## Ablauf
 
