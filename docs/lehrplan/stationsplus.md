@@ -1,5 +1,7 @@
 # Von der Rückmeldung zur nächsten Aufgabe
 
+Die Zahlen dieses Berichts gelten für den dort verlinkten Entwicklungsstand. Die [Ergänzung mit 652 neuen Fällen](fallproben.md) deckt auch die damals übrigen Stationen ab.
+
 [App-Stand 0f943f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f943f48489dfb44f740d759adc3b2ed645d3659) · [Swift-Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190951991) · [Abgleich der Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432027032/job/162193686202) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432289904)
 
 ## Zwei Beispiele für die erste Klasse

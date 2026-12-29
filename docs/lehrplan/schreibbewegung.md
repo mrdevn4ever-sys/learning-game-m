@@ -1,6 +1,6 @@
 # Wie Chnobel eine geschriebene Zahl liest
 
-[Produkt 0f943f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f943f48489dfb44f740d759adc3b2ed645d3659) · [Offene Messung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190952067) · [Alle Gruppen](schreibbewegung-0f943f4.json) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190951991) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432289904)
+[Produkt a83850c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a83850cc92b384d227bd99a7ddff747fdb2b50d0) · [Offene Messung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52436454361/job/162208623964) · [Alle Gruppen](schreibbewegung-a83850c.json) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52436454361/job/162208623932) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437922651)
 
 ## Vom Stift zur Rückfrage
 
@@ -40,13 +40,13 @@ Die Folgen verwenden dieselben Felder erneut. Bei jeder Eingabe wird nach dem Le
 
 - [Bisherige Formen](../../steuerung/werkzeuge/lernreise/schrift/formtest.swift) mit 2’074 Fällen. Aus 1’488 Sollantworten ergeben sich 1’460 richtige, 0 falsche und 28 offene Vorschauen. 586 von 586 geforderten Ablehnungen blieben offen. 21 neue richtige Vorschauen und 0 verlorene Treffer.
 - [Geraden, Ellipsen und Richtungswechsel](../../steuerung/werkzeuge/lernreise/schrift/grenztest.swift) mit 648 weiteren Spuren, jeweils in zwei Alphabeten. Unter 504 erwarteten Zeichen ergaben sich 504 richtige, 0 offene und 0 falsche Vorschauen. Bei 792 erwarteten Ablehnungen blieben 792 offen und 0 führten zu einem unerwarteten Vorschlag. Der Vergleich zählt 0 neu falsch gelesene, 0 neu unerwartete und 0 verlorene richtige Vorschläge.
-- [48 weitere Profile](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190952067) mit 2’448 Eingaben. [Der Adapter](../../steuerung/werkzeuge/lernreise/schrift/Blaetter.swift) liest die vollständigen Felder mit dem App-Pfad. Vor dem Vergleich liegen die Testdaten fest. Die [vorhandene Auswertung](../../steuerung/werkzeuge/lernreise/bewegung/pruefen.py) kontrolliert zusätzlich 48 Kontextpaare. Dabei ergaben sich 0 unerwünschte oder falsche Vorschläge, 0 verlorene Treffer und 5 offene Folgen unter 288. Unter den 96 gespiegelten Zweien und Fünfen waren 96 richtige und 0 offene Vorschauen. Beide Durchläufe ergaben dieselbe Ausgabe.
+- [48 weitere Profile](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52436454361/job/162208623964) mit 2’448 Eingaben. [Der Adapter](../../steuerung/werkzeuge/lernreise/schrift/Blaetter.swift) liest die vollständigen Felder mit dem App-Pfad. Vor dem Vergleich liegen die Testdaten fest. Die [vorhandene Auswertung](../../steuerung/werkzeuge/lernreise/bewegung/pruefen.py) kontrolliert zusätzlich 48 Kontextpaare. Dabei ergaben sich 0 unerwünschte oder falsche Vorschläge, 0 verlorene Treffer und 5 offene Folgen unter 288. Unter den 96 gespiegelten Zweien und Fünfen waren 96 richtige und 0 offene Vorschauen. Beide Durchläufe ergaben dieselbe Ausgabe.
 
 Diese öffentlich im Projekt sichtbaren Proben dienten der Entwicklung. Die offenen Ergebnisse der Bewegungsprobe flossen in die Auswahl der zusätzlichen Formprüfungen ein. Die Prüfungen wurden unter Linux mit der Swift-Referenz ausgeführt. Sie liefern keinen unabhängigen Abnahmenachweis, keine Vertrauensgrenze für unbekannte Familien und keine Aussage über Kinder. Ausstehend sind das native Laden und Rechnen auf Apple-Systemen, Gesten, der Test am Gerät mit Pencil und die getrennte verdeckte Messung gemäss Projektauftrag.
 
-## Schreiben, Lesarten und Rückfrage · 0f943f4
+## Schreiben, Lesarten und Rückfrage · a83850c
 
-[Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f943f48489dfb44f740d759adc3b2ed645d3659) · [Automatisierte Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432289904) · [Weitere Geräteprüfungen](geraetecheck.md)
+[Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a83850cc92b384d227bd99a7ddff747fdb2b50d0) · [Automatisierte Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437922651) · [Weitere Geräteprüfungen](geraetecheck.md)
 
 Die folgenden Ergebnisse sind noch nicht belegt. Für diese Prüfungen nur künstliche Aufgaben und Testprofile verwenden. Die Bedienung mit einem physischen Stift getrennt von Simulatorgesten protokollieren.
 

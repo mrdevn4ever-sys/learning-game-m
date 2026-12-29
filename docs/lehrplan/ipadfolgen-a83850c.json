@@ -1,0 +1,574 @@
+{
+  "produkt": "a83850cc92b384d227bd99a7ddff747fdb2b50d0",
+  "inventar": "bcbbd3815103f699a6a8eeec5f7f1ae03b6a0d3b90c2fb526c3d9316c68c1fb2",
+  "werkzeuge": "141dec19e5e7fbab64283bc699c33935e7b76476",
+  "kontrolle": {
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437660300/job/162212600968",
+    "bestandenePrüfungen": 49,
+    "nachgebildeteXcodeAntworten": true
+  },
+  "appleDiagnose": {
+    "workflow": "23147efdf4ae50e7e949c25424571f0b17c1fc5d",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437922651",
+    "ergebnisZumZeitpunktDerErfassung": "pending",
+    "alsBestandenGezählt": false,
+    "plattform": "macos-26",
+    "xcode": "26.3"
+  },
+  "teilinventare": [
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 16,
+      "folge": 1,
+      "inventar": "25305d931ee3ef712c3f878712d8685ea3bdc33151ac7026adcb73293e12205a",
+      "lesetipp": false,
+      "mitAbbruch": 1,
+      "mitFehler": 1,
+      "mitZeit": 9,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+        "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited"
+      ],
+      "nativ": 13,
+      "neueFehler": 0,
+      "ui": 22,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+      ],
+      "vereinigtFehler": 3,
+      "vereinigtZeiten": 17
+    },
+    {
+      "alleFehler": 2,
+      "alleZeitwerte": 17,
+      "folge": 2,
+      "inventar": "190ce5e4c02d681a0f6b7624b9c8e3004fb441bc03e9ee312d414ff5e557a591",
+      "lesetipp": false,
+      "mitAbbruch": 1,
+      "mitFehler": 0,
+      "mitZeit": 8,
+      "mitZusatzfehler": 2,
+      "nachlauf": [
+        "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite"
+      ],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+        "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+        "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate"
+      ],
+      "nativ": 5,
+      "neueFehler": 0,
+      "ui": 22,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+        "ChnobelUITests.LernmaterialUITests.testZweiBilderZurEnglischenGeschichteMitBeschreibungen"
+      ],
+      "vereinigtFehler": 2,
+      "vereinigtZeiten": 17
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 14,
+      "folge": 3,
+      "inventar": "afc0db05131a9e995f83db8a843dc04d6ea53a22a66fedd3ddfb2ca1d9ac635d",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 7,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+        "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+        "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn"
+      ],
+      "nativ": 4,
+      "neueFehler": 0,
+      "ui": 21,
+      "unterbrochen": [],
+      "vereinigtFehler": 3,
+      "vereinigtZeiten": 15
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 17,
+      "folge": 4,
+      "inventar": "54962c3a30360bac96d4f9d069254fa84b07d651a484b73d542f2849bbba120e",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 3,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+        "ChnobelUITests.LernmaterialUITests.testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+        "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 23,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 14,
+      "folge": 5,
+      "inventar": "42e9ab51c085bc85e647f08091675d44f4126ebad3411c6657a26f008ac77d56",
+      "lesetipp": true,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 10,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+        "ChnobelUITests.LernmaterialUITests.testSameEnvelopeWithAChangedPlan",
+        "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 23,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 17
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 16,
+      "folge": 6,
+      "inventar": "f0426b396c9a1d64196e2ce80517640963c0a92e70070692256f31cf17883728",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 7,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+        "ChnobelUITests.LernmaterialUITests.testRightAmountAloneDoesNotSettleChangeDirection",
+        "ChnobelUITests.LernmaterialUITests.testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 23,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 16,
+      "folge": 7,
+      "inventar": "e5fa3510c57e73f9cc70d7efadaf27e266a4d6a0d9c97ea4850fad88a046840e",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 8,
+      "mitZusatzfehler": 1,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+        "ChnobelUITests.LernmaterialUITests.testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+        "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+        "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 23,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 17,
+      "folge": 8,
+      "inventar": "f52516abd107a8c111d2664aaba18bc7376dadf68f5f30e771e46085b2f6ad77",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 9,
+      "mitZusatzfehler": 1,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+        "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+        "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+        "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 23,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 15,
+      "folge": 9,
+      "inventar": "4dd701959f74ea1f757cd704d4b723978445dca1e6a3077ef4fca19e20a38fed",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 8,
+      "mitZusatzfehler": 1,
+      "nachlauf": [
+        "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt"
+      ],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+        "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+        "ChnobelUITests.LernmaterialUITests.testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+        "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 23,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    }
+  ],
+  "freigabe": false,
+  "nachprüfung": [
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBruchwegAdditionOhneHilfeUndNeueAufgabe",
+        "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+        "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited"
+      ],
+      "folge": 1,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+      ]
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+        "ChnobelUITests.LernmaterialUITests.testEnglishMessageSeparatesReadingHelpAndTheNextAttempt",
+        "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+        "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate"
+      ],
+      "folge": 2,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+        "ChnobelUITests.LernmaterialUITests.testZweiBilderZurEnglischenGeschichteMitBeschreibungen"
+      ]
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+        "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+        "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn"
+      ],
+      "folge": 3,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testMessblattGeldErstNachKorrekturUndPruefung",
+        "ChnobelUITests.LernmaterialUITests.testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+        "ChnobelUITests.LernmaterialUITests.testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+        "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart"
+      ],
+      "folge": 4,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+        "ChnobelUITests.LernmaterialUITests.testSameEnvelopeWithAChangedPlan",
+        "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis"
+      ],
+      "folge": 5,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+        "ChnobelUITests.LernmaterialUITests.testRightAmountAloneDoesNotSettleChangeDirection",
+        "ChnobelUITests.LernmaterialUITests.testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+      ],
+      "folge": 6,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+        "ChnobelUITests.LernmaterialUITests.testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+        "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+        "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt"
+      ],
+      "folge": 7,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+        "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+        "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+        "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren"
+      ],
+      "folge": 8,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+        "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+        "ChnobelUITests.LernmaterialUITests.testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+        "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+      ],
+      "folge": 9,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+        "ChnobelUITests.LernmaterialUITests.testTageszielWahlPauseNeustartUndStation"
+      ]
+    }
+  ],
+  "einzelproben": [
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBruchwegAdditionOhneHilfeUndNeueAufgabe",
+        "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+        "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited"
+      ],
+      "folge": 1,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+      ]
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+        "ChnobelUITests.LernmaterialUITests.testEnglishMessageSeparatesReadingHelpAndTheNextAttempt",
+        "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+        "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate"
+      ],
+      "folge": 2,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+        "ChnobelUITests.LernmaterialUITests.testZweiBilderZurEnglischenGeschichteMitBeschreibungen"
+      ]
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+        "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+        "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn"
+      ],
+      "folge": 3,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart"
+      ]
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testMessblattGeldErstNachKorrekturUndPruefung",
+        "ChnobelUITests.LernmaterialUITests.testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+        "ChnobelUITests.LernmaterialUITests.testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+        "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart"
+      ],
+      "folge": 4,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft"
+      ]
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+        "ChnobelUITests.LernmaterialUITests.testSameEnvelopeWithAChangedPlan",
+        "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis"
+      ],
+      "folge": 5,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+        "ChnobelUITests.LernmaterialUITests.testRightAmountAloneDoesNotSettleChangeDirection",
+        "ChnobelUITests.LernmaterialUITests.testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+        "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations"
+      ],
+      "folge": 6,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+        "ChnobelUITests.LernmaterialUITests.testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+        "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+        "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt"
+      ],
+      "folge": 7,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+        "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+        "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+        "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren"
+      ],
+      "folge": 8,
+      "unterbrochen": []
+    },
+    {
+      "fehler": [
+        "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+        "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+        "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+        "ChnobelUITests.LernmaterialUITests.testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+        "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+      ],
+      "folge": 9,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+        "ChnobelUITests.LernmaterialUITests.testTageszielWahlPauseNeustartUndStation"
+      ]
+    }
+  ],
+  "zusatzquelle": "ipad-einzelproben-87b835d.json",
+  "nachtragB707f60": {
+    "quelle": "ipad-einzelproben-b707f60.json",
+    "gruppen": [
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testBruchwegAdditionOhneHilfeUndNeueAufgabe",
+          "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+          "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+          "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited"
+        ],
+        "folge": 1,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+          "ChnobelUITests.LernmaterialUITests.testEnglishMessageSeparatesReadingHelpAndTheNextAttempt",
+          "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+          "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate"
+        ],
+        "folge": 2,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+          "ChnobelUITests.LernmaterialUITests.testZweiBilderZurEnglischenGeschichteMitBeschreibungen"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+          "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+          "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn"
+        ],
+        "folge": 3,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testMessblattGeldErstNachKorrekturUndPruefung",
+          "ChnobelUITests.LernmaterialUITests.testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+          "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+          "ChnobelUITests.LernmaterialUITests.testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+          "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart"
+        ],
+        "folge": 4,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+          "ChnobelUITests.LernmaterialUITests.testVomTageszielZumUebungswegUndGetrenntZurueck"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+          "ChnobelUITests.LernmaterialUITests.testSameEnvelopeWithAChangedPlan",
+          "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+          "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis"
+        ],
+        "folge": 5,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+          "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+          "ChnobelUITests.LernmaterialUITests.testRightAmountAloneDoesNotSettleChangeDirection",
+          "ChnobelUITests.LernmaterialUITests.testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+          "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations"
+        ],
+        "folge": 6,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testGrundWahlNachNeustartErstBestaetigenDannSelbstRechnen",
+          "ChnobelUITests.LernmaterialUITests.testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+          "ChnobelUITests.LernmaterialUITests.testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+          "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+          "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt"
+        ],
+        "folge": 7,
+        "unterbrochen": []
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+          "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+          "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren"
+        ],
+        "folge": 8,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren"
+        ]
+      },
+      {
+        "fehler": [
+          "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+          "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+          "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+          "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+          "ChnobelUITests.LernmaterialUITests.testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+          "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        ],
+        "folge": 9,
+        "unterbrochen": [
+          "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+          "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+          "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+          "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+          "ChnobelUITests.LernmaterialUITests.testTageszielWahlPauseNeustartUndStation"
+        ]
+      }
+    ]
+  }
+}

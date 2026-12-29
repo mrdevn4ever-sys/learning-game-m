@@ -717,3 +717,18 @@ Alle folgenden Gerätebelege stehen aus. Mit einem synthetischen Bildprofil arbe
 | In Luzern und Bern Klasse 3 die Fremdsprachenkarte und den Satz zum selben Code öffnen | Richtige Sprache und Richtung. Kein verdecktes Beispiel, kein Eintrag bei Abbruch. Nach der ersten Satzabgabe steht das offene Satzpaar vorne. |
 | Speicherung bei einer normalen Eingabe, einer zweiten Aufgabe und einem Aufgabenpaar mit Testmitteln ablehnen | Warnung und noch geöffneter Entwurf bleiben lesbar. Keine Erfolgsmeldung, kein unbestätigter Eintrag. Abbruch des Schliessdialogs behält den Entwurf. Nach Verwerfen und Profilwechsel erscheint er nicht erneut. |
 | Im Kapitel den Auftrag vorlesen, Hörbeispiel oder Musik spielen und stoppen | Der Stopp ist beim Scrollen erreichbar. Vor Start bleibt die Anforderung ungeklärt. Ein bestätigter Start bleibt im Beleg. Nach Tonende verschwindet die Taste, bei erneutem Abspielen beendet ein alter Rückruf keinen neuen Ton. |
+
+## Neue Fälle nach dem Ergebnis · a83850c
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a83850cc92b384d227bd99a7ddff747fdb2b50d0) · [Ausführung auf Apple](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437922651) · [Regeln und Quellen](fallproben.md)
+
+Noch ohne bestätigtes Geräteergebnis. Mit künstlichem Profil und ohne persönliche Eingaben prüfen.
+
+| Weg | Handlung | Erwartung |
+|---|---|---|
+| LU, Klasse 1, Musik | Nach MU.1.A.1.a den Fall öffnen, einen Tipp zeigen, schliessen, fortsetzen und das Wissen öffnen. | Gleiche Reihenfolge, keine vorgezogene Begründung. Nach richtiger Bestätigung erscheint «Mit Hilfe gefunden». |
+| BE, Klasse 1, NMG | NMG.1.1.a bearbeiten und beim neuen Fall die Fellfarbe wählen. Zuerst nur markieren, dann prüfen. | Erst nach Prüfung werden die weissen Pfoten erklärt. Die ursprüngliche Station behält ihren eigenen Beleg. |
+| Wiederaufnahme | Blatt öffnen, Hilfe lesen, nur markieren, beenden, Profil wechseln und zurückkehren. | Die Hilfe ist im richtigen Profil vorhanden. Weder Auswahl noch fremde Antwort im Wegweiser. |
+| Wiederholung | Früher, am Termin und verspätet öffnen. Uhr zurückstellen und eine alte Zeile auswählen. | Frühes Üben verschiebt keinen bestehenden Termin nach hinten. Alte Zeilen öffnen keinen fremden Fall. |
+| VoiceOver und grosse Schrift | Beide Antworten, Lesefenster und zwei Hilfen öffnen. Die App beim Vorlesen verlassen. | Vollständiger Text, erreichbare Tasten, keine Ansage der Lösung vor Abgabe. Ton endet und inaktive Ansicht bleibt verdeckt. |
+| Speicherfehler | Beim Bestätigen mit Testprofil die Schreibbestätigung ausfallen lassen. | Kein positives Ergebnis für eine ungesicherte Wahl. Nach dem Öffnen nur bestätigten Stand zeigen. |

@@ -267,3 +267,7 @@ Die [Behauptungen und offenen Angaben](../produkt/Packages/Sources/TaskEngine/Qu
 ## Eingabehilfen und Stationswechsel · 0f943f4
 
 Eigene Bedien- und Hinweistexte, ergänzende [Kurzformen](../produkt/Packages/Sources/TaskEngine/Stationsantwort.swift) zu den vorhandenen Fragen und eine präzisierte Rechenhilfe. Die [Zusammenstellung](lehrplan/stationsplus.tsv) verweist auf die vorhandenen Stationen und ihre kantonalen Fundstellen. Die Wiedergabe verwendet die bestehenden Systemstimmen und Klangfolgen. Keine zusätzlichen Bild-, Ton- oder Lehrmitteldateien. Die unabhängige Rechteprüfung bleibt offen.
+
+## Weitere Fälle an Lernstationen · a83850c
+
+Die 652 Situationen, Antwortmöglichkeiten, Hinweise und Vergleiche wurden für Chnobel formuliert. Das [Register](lehrplan/fallproben.tsv) verknüpft die Codes mit den kantonalen Lehrplanseiten. Die neuen Fälle enthalten keine Musikaufnahmen, Liedtexte aus bestehenden Liedern, Fotos, Arbeitsblattkopien oder fremden Illustrationen. Titelangaben dienen dem Unterrichtskontext. Die zweite Hilfe verwendet die vorhandene Wissenszeile der jeweiligen Station. Rechteprüfung und unabhängige Inhaltsprüfung bleiben gesondert offen.
