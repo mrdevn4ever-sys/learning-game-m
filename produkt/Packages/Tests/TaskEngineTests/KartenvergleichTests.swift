@@ -186,4 +186,22 @@ struct KartenvergleichTests {
             a[0][feld] = alt
         }
     }
+
+    @Test func einGanzerTitelHatVorrangVorEinerLeerenTeilung() throws {
+        for ort in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: ort, stufe: 6)
+            for (name, id) in [("Tag und Nacht", "natur-tag"), ("Sommer und Winter", "natur-jahreszeiten")] {
+                for frage in ["Vergleiche " + name, "Was ist der Unterschied zwischen " + name + "?"] {
+                    let v = try #require(suche.auskunft(frage).vergleich)
+                    #expect(v.gleicheKarte && v.erste.first?.id == id)
+                    #expect(!v.eindeutig && v.aufgabe == nil)
+                }
+            }
+            let beide = try #require(suche.auskunft("Vergleiche Tag und Nacht mit den Jahreszeiten").vergleich)
+            #expect(beide.eindeutig && !beide.gleicheKarte)
+            let mehr = try #require(suche.auskunft("Vergleiche Radius mit Durchmesser und Mars").vergleich)
+            #expect(!mehr.eindeutig && !mehr.gleicheKarte)
+            #expect(suche.auskunft("Vergleiche Tag und Nacht meine Adresse").vergleich == nil)
+        }
+    }
 }

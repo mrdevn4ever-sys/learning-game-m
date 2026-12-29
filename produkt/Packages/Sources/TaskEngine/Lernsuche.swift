@@ -75,6 +75,7 @@ public struct Lernsuche: Sendable {
             }
         }
         public var ziel: String {
+            if let vertiefung { return vertiefung.auftrag }
             switch art {
             case .wort(let paar): return "Sag «\(paar.deutsch)» auf " + lektion.fach.titel + "."
             case .bruchvergleich: return "Vergleiche Bruchteile bei gleich grossen und verschieden grossen Broten."
@@ -898,22 +899,67 @@ extension Lernsuche {
             }
         }
 
-        public func passt(_ eingabe: String) -> Bool {
-            let tipp = eingabe.lowercased().replacingOccurrences(of: "−", with: "-")
-                .split(whereSeparator: \.isWhitespace).joined(separator: " ")
-            return lösung?.lowercased() == tipp
+        public enum Antwort: Sendable, Equatable {
+            case passt, format, durchNull, restFehlt, restForm, restZuGross, restPrüfen, gruppen, vorzeichen, nachrechnen
+            public var text: String {
+                switch self {
+                case .passt: "Das passt. Erkläre, wie du gerechnet hast."
+                case .format: "Schreibe eine ganze Zahl. Lass Einheiten und Rechenzeichen weg. Vor der Zahl darf ein Minus stehen."
+                case .durchNull: "Durch null kannst du nicht teilen."
+                case .restFehlt: "Die Zahl der ganzen Gruppen passt. Es bleibt noch etwas übrig. Schreibe nach der Zahl das Wort «Rest» und dann die übrige Anzahl."
+                case .restForm: "Schreibe zuerst die Anzahl ganzer Gruppen, dann das Wort «Rest» und dann die übrige Anzahl. Lass dazwischen Platz."
+                case .restZuGross: "Der Rest ist mindestens so gross wie eine Gruppe. Wie viele weitere ganze Gruppen kannst du bilden?"
+                case .restPrüfen: "Die ganzen Gruppen passen. Ziehe ihren Gesamtwert von der ersten Zahl ab. Wie viel bleibt übrig?"
+                case .gruppen: "Prüfe die Zahl der ganzen Gruppen. Multipliziere sie mit der Gruppengrösse. Passt noch eine Gruppe oder sind es zu viele?"
+                case .vorzeichen: "Der Betrag passt. Prüfe, auf welcher Seite der Null dein Ergebnis liegt."
+                case .nachrechnen: "Prüfe die Rechnung noch einmal. Beginne mit einem kleinen Schritt oder öffne den Tipp."
+                }
+            }
         }
+
+        public func prüfen(_ eingabe: String) -> Antwort {
+            guard lösung != nil else { return .durchNull }
+            guard eingabe.utf8.count <= 64 else { return .format }
+            let text = eingabe.trimmingCharacters(in: .whitespacesAndNewlines)
+            if zeichen != "÷" {
+                guard let n = Zahlenhilfe.zahl(text, vorzeichen: true) else { return .format }
+                let soll = zeichen == "+" ? a + b : zeichen == "−" ? a - b : a * b
+                if n == soll { return .passt }
+                return n == -soll ? .vorzeichen : .nachrechnen
+            }
+            let teile = text.lowercased().components(separatedBy: "rest")
+            guard teile.count <= 2 else { return .restForm }
+            var rest: Int?
+            if teile.count == 2 {
+                guard teile[0].last?.isWhitespace == true, teile[1].first?.isWhitespace == true,
+                      let r = Zahlenhilfe.zahl(teile[1].trimmingCharacters(in: .whitespacesAndNewlines), vorzeichen: false)
+                else { return .restForm }
+                rest = r
+            }
+            guard let gruppen = Zahlenhilfe.zahl(teile[0].trimmingCharacters(in: .whitespacesAndNewlines), vorzeichen: false)
+            else { return .restForm }
+            if let rest, rest >= b { return .restZuGross }
+            if gruppen != a / b { return .gruppen }
+            if let rest { return rest == a % b ? .passt : .restPrüfen }
+            return a % b == 0 ? .passt : .restFehlt
+        }
+
+        public func passt(_ eingabe: String) -> Bool { prüfen(eingabe) == .passt }
 
         public struct Schritt: Equatable, Sendable {
             public let frage: String
             fileprivate let zahl: Int
             public let weiter: String
 
-            public func passt(_ eingabe: String) -> Bool {
-                let wert = eingabe.replacingOccurrences(of: "−", with: "-")
-                    .trimmingCharacters(in: .whitespacesAndNewlines)
-                return Int(wert) == zahl
+            public func prüfen(_ eingabe: String) -> Antwort {
+                guard eingabe.utf8.count <= 64,
+                      let n = Zahlenhilfe.zahl(eingabe.trimmingCharacters(in: .whitespacesAndNewlines), vorzeichen: true)
+                else { return .format }
+                if n == zahl { return .passt }
+                return n == -zahl ? .vorzeichen : .nachrechnen
             }
+
+            public func passt(_ eingabe: String) -> Bool { prüfen(eingabe) == .passt }
         }
 
         public var schritt: Schritt? {
@@ -931,6 +977,15 @@ extension Lernsuche {
             case "−": return Schritt(frage: anfang, zahl: a - teil, weiter: "Ziehe noch \(rest) ab.")
             default: return Schritt(frage: anfang, zahl: a * teil, weiter: "Zähle noch \(a) × \(rest) dazu.")
             }
+        }
+
+        /// Das Üben mit Rest soll auch nach einem Aufgabenwechsel möglich sein.
+        public var mitRest: Rechenweg? {
+            guard zeichen == "÷", b > 1, a % b != 0 else { return nil }
+            let grösseDerGruppe = b % 7 + 2
+            let gruppen = a < b ? 0 : a % 8 + 2
+            let rest = (a % b) % (grösseDerGruppe - 1) + 1
+            return Rechenweg("\(gruppen * grösseDerGruppe + rest) ÷ \(grösseDerGruppe)")
         }
 
         /// Dieselbe Rechenart mit anderen Zahlen, beim Teilen ohne Rest.

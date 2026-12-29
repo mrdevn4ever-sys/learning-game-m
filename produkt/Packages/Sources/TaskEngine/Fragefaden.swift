@@ -330,8 +330,18 @@ public struct Fragefaden: Sendable, Equatable {
         default: return .nmg
         }
     }
+    public var lesefach: Reisefach {
+        if let seite, case .wort = seite.art { return .deutsch }
+        if seite?.vertiefung != nil && (fach == .englisch || fach == .franzoesisch) { return .deutsch }
+        return fach
+    }
+    public var antwortsprache: Reisefach {
+        if sicht == .anders, let seite, case .wort = seite.art { return seite.lektion.fach }
+        return lesefach
+    }
     public var auswahl: [Sicht] {
         if karte != nil { return Sicht.allCases }
+        if seite?.vertiefung != nil { return [.kurz, .anders, .warum, .zeigen] }
         return [.kurz, .anders, .zeigen]
     }
 
@@ -390,6 +400,14 @@ public struct Fragefaden: Sendable, Equatable {
             }
         }
         guard let s = seite else { return "" }
+        if let v = s.vertiefung {
+            switch sicht {
+            case .anders: return v.beispiel
+            case .warum: return s.erklärung + "\n\n" + v.grund
+            case .zeigen: return v.auftrag
+            case .kurz, .irrtum: break
+            }
+        }
         switch sicht {
         case .kurz: return s.erklärung
         case .anders:
@@ -415,6 +433,7 @@ public struct Fragefaden: Sendable, Equatable {
 
     public var vergleich: String? {
         if sicht == .zeigen, let karte { return karte.probe }
+        if sicht == .zeigen, let v = seite?.vertiefung { return v.probe }
         if sicht == .anders, let seite, case .wort(let wort) = seite.art { return wort.original }
         return nil
     }

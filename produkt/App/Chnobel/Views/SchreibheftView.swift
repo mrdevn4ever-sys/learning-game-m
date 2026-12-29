@@ -98,7 +98,7 @@ private struct SchreibheftView: View {
                         if !s.hörtext, let impuls = s.impuls { Text(impuls).italic() }
                     }
                     feld("Erste Fassung", $text.weg, 1)
-                    if !text.weg.isEmpty && text.fassung.isEmpty {
+                    if text.hinweis == nil && !text.weg.isEmpty && text.fassung.isEmpty {
                         Button("Eine Kopie überarbeiten") {
                             text.fassung = text.weg
                             fokus = 2
@@ -107,15 +107,18 @@ private struct SchreibheftView: View {
                     feld("Neue Fassung", $text.fassung, 2)
                     if let vergleich = text.vergleich {
                         Text(vergleich).accessibilityIdentifier("schreibheft-vergleich")
+                        FassungenView(blatt: text, kennung: "schreibheft") { fokus = nil }
                     }
-                    DisclosureGroup("Eine Meinung begründen", isExpanded: $plan) {
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text("Schreibe deine Meinung, deinen Grund und ein Beispiel auf je eine Zeile. Ich vergleiche nur die Zeilen. Du prüfst, ob die Gedanken zusammenpassen.")
-                            ForEach(Schreibplan.prüfen(text.fassung.isEmpty ? text.weg : text.fassung), id: \.self) { s in
-                                Text(s)
-                            }
-                        }.padding(.vertical, 10)
-                    }.accessibilityIdentifier("schreibheft-plan")
+                    if leer || text.hinweis == nil {
+                        DisclosureGroup("Eine Meinung begründen", isExpanded: $plan) {
+                            VStack(alignment: .leading, spacing: 12) {
+                                Text("Schreibe deine Meinung, deinen Grund und ein Beispiel auf je eine Zeile. Ich vergleiche nur die Zeilen. Du prüfst, ob die Gedanken zusammenpassen.")
+                                ForEach(Schreibplan.prüfen(text.fassung.isEmpty ? text.weg : text.fassung), id: \.self) { s in
+                                    Text(s)
+                                }
+                            }.padding(.vertical, 10)
+                        }.accessibilityIdentifier("schreibheft-plan")
+                    }
                     if !leer, let grund = text.hinweis { Text(grund.text) }
                     if geändert { Text("Änderungen noch nicht gesichert.").font(.callout.bold()) }
                     if vorhanden {
@@ -193,6 +196,7 @@ private struct SchreibheftView: View {
         if let s = Lernstation.finden(b.auftrag), s.klasse == b.klasse, s.fach == .deutsch {
             kopie.auftrag = s.code
         } else { kopie.auftrag = "Schreibheft" }
+        plan = false
         text = kopie
         alt = kopie
         fokus = nil
@@ -238,5 +242,100 @@ private struct SchreibheftView: View {
                 hinweis = "Änderung nicht bestätigt. Prüfe den Speicherstand. Dein Entwurf ist noch geöffnet."
             }
         }
+    }
+}
+
+@MainActor
+struct FassungenView: View {
+    let blatt: Hausblatt
+    let kennung: String
+    let tastaturSchliessen: () -> Void
+    @State private var offen = false
+    @State private var index = 0
+    @State private var beispiel = false
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var hier: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                guard phase == .active else { return }
+                tastaturSchliessen()
+                index = 0
+                beispiel = false
+                offen.toggle()
+            } label: {
+                Label(offen ? "Vergleich schliessen" : "Änderungen ansehen",
+                      systemImage: offen ? "chevron.up" : "text.magnifyingglass")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }.accessibilityIdentifier(kennung + "-aenderungen")
+            if offen, phase == .active, let v = blatt.änderungen {
+                if v.stellen.indices.contains(index) {
+                    stelle(v.stellen[index], gesamt: v.stellen.count)
+                } else if v.stellen.isEmpty {
+                    Text("Gleich geblieben. Welches Wort könntest du genauer machen?").font(.headline)
+                }
+                if let wort = blatt.schlüssel {
+                    Text(wort.rawValue.capitalized).font(.headline)
+                    Text(wort.überarbeiten).accessibilityIdentifier(kennung + "-auftragscheck")
+                }
+                Text("Du entscheidest, welche Fassung besser zu deinem Auftrag passt.").font(.callout)
+            }
+        }
+        .buttonStyle(.bordered)
+        .onChange(of: blatt) { zuklappen() }
+        .onChange(of: phase) { if phase != .active { zuklappen() } }
+        .onDisappear { zuklappen() }
+    }
+
+    private func zuklappen() {
+        offen = false
+        beispiel = false
+        index = 0
+    }
+
+    @ViewBuilder private func stelle(_ s: Fassungsvergleich.Stelle, gesamt: Int) -> some View {
+        Text("Stelle \(index + 1) von \(gesamt) · " + s.art.rawValue)
+            .font(.headline).accessibilityAddTraits(.isHeader).accessibilityFocused($hier)
+            .accessibilityIdentifier(kennung + "-stelle")
+        ausschnitt("Vorher", s.altOrt, s.vorher, "vorher")
+        ausschnitt("Jetzt", s.neuOrt, s.nachher, "jetzt")
+        Text(s.art.frage).font(.headline).fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier(kennung + "-rueckfrage")
+        Button(beispiel ? "Beispiel ausblenden" : "An einem Beispiel verstehen") {
+            beispiel.toggle()
+        }.accessibilityIdentifier(kennung + "-beispiel")
+        if beispiel {
+            Text(s.art.beispiel).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier(kennung + "-muster")
+        }
+        let hilfe = s.hörtext + (beispiel ? " " + s.art.beispiel : "") + (blatt.schlüssel.map { " " + $0.überarbeiten } ?? "")
+        Zielton(text: hilfe, fach: .deutsch, freigegeben: true, kennung: kennung + "-hinweis-ton") {}
+            .id(index)
+        if gesamt > 1 {
+            Button("Vorige Stelle") { wechseln(index - 1) }
+                .disabled(index == 0).accessibilityIdentifier(kennung + "-vorige")
+            Button("Nächste Stelle") { wechseln(index + 1) }
+                .disabled(index + 1 == gesamt).accessibilityIdentifier(kennung + "-naechste")
+        }
+    }
+
+    private func wechseln(_ i: Int) {
+        index = i
+        beispiel = false
+        hier = true
+    }
+
+    private func ausschnitt(_ titel: String, _ ort: String, _ wörter: [String], _ id: String) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(titel + " · " + ort).font(.subheadline.bold())
+            if !wörter.isEmpty {
+                Text(verbatim: wörter.joined(separator: " ")).fixedSize(horizontal: false, vertical: true)
+                    .privacySensitive()
+            }
+        }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.secondary.opacity(0.09), in: RoundedRectangle(cornerRadius: 12))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(kennung + "-" + id)
     }
 }

@@ -390,12 +390,24 @@ struct HausaufgabenView: View {
                         .accessibilityIdentifier("haus-skizze-entfernen")
                 }
             }
-            if let wort = blatt.schlüssel { Text(wort.plan.kontrolle).font(.headline) }
+            if blatt.hinweis == nil, let wort = blatt.schlüssel { Text(wort.plan.kontrolle).font(.headline) }
+            if blatt.hinweis == nil && !blatt.weg.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && blatt.fassung.isEmpty {
+                Button("Ersten Weg zum Überarbeiten kopieren") {
+                    guard phase == .active, !beschäftigt, blatt.fassung.isEmpty, blatt.hinweis == nil else { return }
+                    blatt.fassung = blatt.weg
+                    schreibt = "haus-fassung"
+                }.accessibilityIdentifier("haus-kopie")
+            }
             feld("Mein zweiter Weg", $blatt.fassung, "haus-fassung", 600)
             if let vergleich = blatt.vergleich {
                 Text(vergleich).accessibilityIdentifier("haus-vergleich")
+                FassungenView(blatt: blatt, kennung: "haus") { schreibt = nil }.id(blattID)
             }
-            Text("Zeige, wie du auf die Lösung gekommen bist. Was ist jetzt klarer? Was möchtest du deiner Lehrperson zeigen?")
+            if let schutz = blatt.hinweis, schutz != .leer {
+                Text(schutz.text).accessibilityIdentifier("haus-entwurf-schutz")
+            } else {
+                Text("Zeige, wie du auf die Lösung gekommen bist. Was ist jetzt klarer? Was möchtest du deiner Lehrperson zeigen?")
+            }
         } header: {
             Text("3 · Ausprobieren und überarbeiten")
         } footer: {
@@ -857,7 +869,10 @@ private struct SachaufgabeView: View {
                     .accessibilityIdentifier("sach-anfang-" + wert.rawValue)
             }
         case .modell:
-            if let start = weg.beginn { Text(start.frage) }
+            if let start = weg.beginn {
+                Text(start.einstieg).accessibilityIdentifier("sach-einstieg")
+                Zielton(text: start.einstieg, fach: .mathematik, freigegeben: true, kennung: "sach-einstieg-ton") {}
+            }
             ForEach(Sachmodell.allCases, id: \.self) { m in
                 Button { prüfen(weg.zuordnen(m)) } label: {
                     Label(m.titel, systemImage: m.symbol)
@@ -950,9 +965,10 @@ private struct SachaufgabeView: View {
                     Text(probe)
                     Text("Gegenrechnung").font(.headline)
                     Text(h.kontrolle).accessibilityLabel(Text(Reisekarte.sprechtext(h.kontrolle, fach: .mathematik)))
-                    Text(weg.hilfetext).font(.callout).accessibilityIdentifier("sach-hilfen")
-                    Zielton(text: text + ". " + probe + " Gegenrechnung. " + h.kontrolle,
-                            fach: .mathematik, freigegeben: true) {}
+                    Text(weg.hilfenAmSchluss).font(.callout).accessibilityIdentifier("sach-hilfen")
+                    if let lesetext = weg.vergleichZumHören {
+                        Zielton(text: lesetext, fach: .mathematik, freigegeben: true, kennung: "sach-vergleich-ton") {}
+                    }
                 }.padding(16).background(Color.teal.opacity(0.11), in: RoundedRectangle(cornerRadius: 16))
                 if let neu = weg.andere {
                     Button("Andere Geschichte · \(neu.klasse). Klasse") { wechsel = .andere }

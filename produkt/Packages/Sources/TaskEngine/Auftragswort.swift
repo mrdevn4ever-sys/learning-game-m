@@ -6,6 +6,25 @@ public enum Auftragswort: String, Codable, CaseIterable, Sendable {
 
     public var plan: Leseplan { Self.karten[self]! }
 
+    public var überarbeiten: String {
+        switch self {
+        case .nennen: "Zähle deine Beispiele. Passen alle zur gesuchten Gruppe?"
+        case .beschreiben: "Welches neue Detail hilft jemandem, sich das Bild vorzustellen?"
+        case .erklären: "Zeige zuerst die Ursache und dann die Folge. Was verbindet die beiden?"
+        case .begründen: "Welche Stelle nennt deine Meinung? Welche erklärt, warum du sie hast?"
+        case .vergleichen: "Markiere bei beiden Dingen dieselbe Eigenschaft. Worin unterscheiden sie sich?"
+        case .ordnen: "Nenne deine Regel. Passt sie auch beim letzten Paar?"
+        case .zeichnen: "Zeige in der Skizze auf jedes wichtige Wort deiner neuen Fassung. Was fehlt?"
+        case .berechnen: "Was bedeutet jede Zahl? Prüfe, ob du mit dem Ergebnis die Frage beantwortest."
+        case .schätzen: "Nenne eine Zahl, mit der du vergleichst. Ist dein Wert eher grösser oder kleiner?"
+        case .prüfen: "Zeige, woher du es weisst. Was würde gegen deine Antwort sprechen?"
+        case .markieren: "Lies die Stelle vor und nach deiner Markierung. Wo beginnt die gesuchte Aussage?"
+        case .übersetzen: "Wer tut was? Prüfe die Zeit, die Anzahl und Wörter wie «nicht» in beiden Sprachen."
+        case .untersuchen: "Trenne deine Beobachtung von deiner Vermutung. Was hast du verändert?"
+        case .zusammenfassen: "Welcher Satz sagt das Wichtigste? Welche Einzelheit kannst du streichen?"
+        }
+    }
+
     /// Kandidaten für die freiwillige Auswahl. Bei Alternativen oder
     /// Verneinung entscheidet das Kind selbst, ohne vorgewähltes Ziel.
     public static func ideen(_ text: String) -> [Auftragswort] {
@@ -25,7 +44,8 @@ public enum Auftragswort: String, Codable, CaseIterable, Sendable {
             satz.split { !$0.isLetter }.map(String.init)
         }
         let teile = sätze.flatMap { $0 }
-        let nein = ["nicht","oder","statt","ohne","nie","kein","keine","keinen","keiner","keinem","keines"]
+        let nein = ["nicht", "oder", "statt", "anstatt", "ohne", "nie", "niemals", "weder", "entweder",
+                    "keinesfalls", "keineswegs", "kein", "keine", "keinen", "keiner", "keinem", "keines"]
         guard ende == nil, Set(teile).isDisjoint(with: nein) else { return [] }
         var liste = [Auftragswort]()
         // «auf» als Ortsangabe ist kein Teil von «aufzählen». Eine

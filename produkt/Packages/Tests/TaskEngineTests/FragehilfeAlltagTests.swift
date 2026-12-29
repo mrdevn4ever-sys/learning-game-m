@@ -60,4 +60,43 @@ struct FragehilfeAlltagTests {
         #expect(fund("Ist 2,5 eine gerade Zahl?") == nil)
         #expect(fund("Ist 3 + 4 gerade?") == nil)
     }
+
+    @Test func kurzeAntwortenBleibenBeiBeispielGrundUndAnwendungAmThema() throws {
+        let fälle = [("Was ist ein Velo?", "Velo"), ("Was ist ein Billett?", "Billett"),
+                     ("Was ist ein Znüni?", "Morgenpause"), ("Was ist ein Guetzli?", "Guetzli"),
+                     ("Was ist Retourgeld?", "Rückgeld"), ("Ist 7 gerade?", "Punkte"),
+                     ("Ist ein Quadrat ein Rechteck?", "Rechteck"), ("Ist ein Rechteck ein Quadrat?", "Rechteck"),
+                     ("Ist ein Dreieck ein Kreis?", "Ecke")]
+        for ort in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: ort, stufe: 6)
+            for (text, begriff) in fälle {
+                let f = try #require(suche.auskunft(text).faden, "\(ort) · \(text)")
+                let anders = try #require(suche.auskunft("Sag es anders", nach: f).faden)
+                let warum = try #require(suche.auskunft("Warum?", nach: anders).faden)
+                let zeigen = try #require(suche.auskunft("Zeig es mir", nach: warum).faden)
+                #expect(f.auswahl.contains(.warum))
+                #expect(f.quelle == anders.quelle && f.quelle == warum.quelle && f.quelle == zeigen.quelle)
+                #expect(!warum.text.contains("begründet das nicht") && warum.text.contains(f.text))
+                #expect(anders.text != zeigen.text && anders.vergleich == nil && warum.vergleich == nil)
+                #expect(zeigen.text.contains(begriff) && zeigen.vergleich != nil, "\(text) · \(zeigen.text)")
+                #expect(!zeigen.text.contains("Etui"))
+                if text == "Ist 7 gerade?" {
+                    #expect(warum.text.contains("2 × 3 + 1") && warum.text.contains("Paar"))
+                    #expect(!zeigen.text.contains("7"))
+                }
+            }
+        }
+    }
+
+    @Test func auftragBleibtDeutschUndDieLoesungHatDieZielsprache() throws {
+        for (frage, wort, fach) in [("Wie heisst warum auf Englisch?", "why", Reisefach.englisch),
+                                    ("Was heisst où auf Deutsch?", "où", .franzoesisch)] {
+            let erster = try #require(Self.lu.auskunft(frage).faden)
+            let f = erster.wechseln(.anders)
+            #expect(f.lesefach == .deutsch && f.antwortsprache == fach)
+            #expect(f.vergleich == wort && !f.text.contains(wort))
+            #expect(erster.wechseln(.zeigen).vergleich == nil)
+            #expect(erster.quelle == f.quelle)
+        }
+    }
 }

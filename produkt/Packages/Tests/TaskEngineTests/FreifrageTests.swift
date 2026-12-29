@@ -131,4 +131,33 @@ struct FreifrageTests {
         let gekürzt = try JSONSerialization.data(withJSONObject: a)
         #expect(Freifrage.lesen(gekürzt).isEmpty)
     }
+
+    @Test func stellenzahlNurBeiAusdruecklicherFormvorgabe() throws {
+        let fest: Set<String> = ["informatik-5-testfall-v1", "musik-1-klang-v1", "musik-2-tempo-v1", "musik-2-saite-v1",
+            "gestalten-1-form-v1", "gestalten-3-vertiefung-schablone-v2", "gestalten-4-sicht-v1",
+            "technik-2-plan-v1", "technik-3-weben-v1", "technik-6-vertiefung-wechsel-v1",
+            "sport-1-punkte-v2", "sport-2-muster-v1", "sport-3-staffel-v2", "sport-3-bogen-v2",
+            "sport-4-vertiefung-freilauf-v1", "sport-4-choreo-v1", "sport-6-teilung-v2", "sport-6-vergleich-v1"]
+        for id in fest {
+            let f = try #require(Freifrage.finden(id))
+            for zahl in 0...9 {
+                if case .erkannt = f.prüfen(String(zahl)) {} else { Issue.record("Einzelziffer fehlt") }
+                guard case .zurück(let text) = f.prüfen("00\(zahl)") else {
+                    Issue.record("Stellenzahl übergangen · \(id)")
+                    continue
+                }
+                #expect(text.contains("eine Ziffer"))
+            }
+        }
+        let jahr = try #require(Freifrage.finden("nmg-3-zeit-v1"))
+        for z in ["1", "19", "197"] {
+            guard case .zurück(let t) = jahr.prüfen(z) else { Issue.record("Jahreszahl zu kurz"); continue }
+            #expect(t.contains("vier Ziffern") && !t.contains("1970"))
+        }
+        guard case .erkannt(let befund) = jahr.prüfen("1970") else { Issue.record("Jahr fehlt"); return }
+        #expect(befund.passt)
+        let mengen = Freifrage.alle.values.filter { $0.art == .zahl && !fest.contains($0.id) && $0.id != jahr.id }
+        #expect(mengen.count == 55)
+        for f in mengen { #expect(f.prüfen("0001") == f.prüfen("1")) }
+    }
 }

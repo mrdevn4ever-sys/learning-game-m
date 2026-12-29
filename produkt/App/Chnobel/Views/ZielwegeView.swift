@@ -623,6 +623,7 @@ struct Zielton: View {
     let fach: Reisefach
     let freigegeben: Bool
     var kennung: String = "ziel-ton"
+    var originalsprache = false
     let anfragen: () -> Void
     @State private var ton = Vorleseauftrag()
     @State private var stimme: String?
@@ -640,14 +641,17 @@ struct Zielton: View {
                     Label("Vorlesen", systemImage: "speaker.wave.2")
                 }.accessibilityIdentifier(kennung)
                 Button("Ton stoppen") { stoppen() }
-                if fach == .englisch || fach == .franzoesisch {
+                if !originalsprache && (fach == .englisch || fach == .franzoesisch) {
                     Text("Die Vorlesestimme spricht Deutsch. Fremde Wörter können anders klingen.").font(.callout)
                 }
             }
             if fehlt { Text("Kein Ton verfügbar. Du kannst hier lesen oder dir vorlesen lassen.").font(.callout) }
         }
-        .task {
-            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+        .task(id: originalsprache ? fach : .deutsch) {
+            stoppen()
+            stimme = nil
+            fehlt = false
+            let id = await ton.stimme(für: originalsprache ? fach.sprachstimmen : ["de-CH", "de-DE"])
             guard !Task.isCancelled else { return }
             stimme = id
             fehlt = id == nil
@@ -663,7 +667,8 @@ struct Zielton: View {
     private func hören() {
         guard phase == .active, let stimme else { return }
         fehlt = false
-        ton.sprich(Reisekarte.sprechtext(text, fach: fach), stimmenID: stimme) { fehlt = true }
+        let inhalt = originalsprache ? text : Reisekarte.sprechtext(text, fach: fach)
+        ton.sprich(inhalt, stimmenID: stimme) { fehlt = true }
     }
 
     private func stoppen() { wartet = false; ton.stoppe() }

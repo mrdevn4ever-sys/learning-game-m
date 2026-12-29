@@ -81,11 +81,25 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         }
     }
 
+    /// Eine Menge darf führende Nullen haben. Nur eine ausdrücklich
+    /// geforderte Stellenzahl gehört zur Antwortform.
+    private static func ziffern(_ d: Inhalt) -> Int? {
+        guard d.art == .zahl else { return nil }
+        if d.format == "Schreibe die vier Ziffern der Jahreszahl." { return 4 }
+        let teile = d.format.split { !$0.isLetter }
+        return teile.contains("Ziffer") ? 1 : nil
+    }
+
     public func prüfen(_ roh: String) -> Prüfung {
         guard roh.utf8.count <= 320, roh.count <= 80 else { return .zurück("Schreibe höchstens 80 Zeichen.") }
         if let schutz = Lernsuche.schreibschutz([roh]) { return .zurück(schutz.text) }
         guard let n = Self.norm(roh, art) else {
             return .zurück(art == .zahl ? "Gib nur eine ganze Zahl mit bis zu vier Ziffern ein." : "Schreibe zuerst deine Antwort.")
+        }
+        if let breite = Self.ziffern(daten),
+           roh.trimmingCharacters(in: .whitespacesAndNewlines).utf8.count != breite {
+            return .zurück(breite == 4 ? "Hier ist eine Jahreszahl mit genau vier Ziffern gefragt." :
+                           "Hier ist genau eine Ziffer gefragt. Lass zusätzliche Nullen weg.")
         }
         if let i = daten.passend.firstIndex(where: { Self.norm($0, art) == n }) {
             return .erkannt(Befund(id, .passend, i))
@@ -147,6 +161,7 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
                   d.art != .zahl || d.passend.count == 1,
                   wörter.allSatisfy({ (1...65).contains($0.count) }),
                   Set(wörter.compactMap { norm($0, d.art) }).count == wörter.count else { return [:] }
+            if let breite = ziffern(d), !wörter.allSatisfy({ $0.utf8.count == breite }) { return [:] }
             ergebnis[d.abschnitt] = Self(daten: d, titel: bezug.titel, seite: seite)
         }
         return ergebnis

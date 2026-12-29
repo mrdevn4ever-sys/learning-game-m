@@ -13,6 +13,14 @@ public struct Sachweg: Equatable, Codable, Sendable {
             case .erklären: "Ich habe schon eine Idee in Worten"
             }
         }
+        public var einstieg: String {
+            switch self {
+            case .suchen: "Was soll am Schluss bekannt sein? Suche unten die passende Frage."
+            case .zeichnen: "Zeige auf die Teile deines Bildes. Möchtest du etwas dazulegen, wegnehmen oder vergleichen?"
+            case .rechnen: "Decke das Ergebnis kurz zu. Welche Geschichte könnte zu deiner Rechnung passen?"
+            case .erklären: "Erzähle, was sich in deiner Geschichte verändert. Was möchtest du herausfinden?"
+            }
+        }
         public var frage: String {
             switch self {
             case .suchen: "Lies zuerst die Frage am Schluss. Was sollst du herausfinden?"
@@ -229,6 +237,27 @@ public struct Sachweg: Equatable, Codable, Sendable {
     public mutating func zeigen() {
         if schritt == .ergebnis { aufgedeckt = true }
     }
+    /// Alle protokollierten Hilfen, ohne eine unbekannte Reihenfolge oder Nutzung zu ergänzen.
+    public var hilfenAmSchluss: String {
+        var sätze = [String]()
+        if tipps == 1 { sätze.append("Du hast einen Tipp geöffnet.") }
+        if tipps == 2 { sätze.append("Du hast beide Tipps geöffnet.") }
+        if bild { sätze.append("Du hast das Bild geöffnet.") }
+        if rückfrage { sätze.append("Nach einem Versuch gab es eine Rückfrage.") }
+        if rechenhilfe { sätze.append("Du hast die Zahlenhilfe geöffnet. Welche Schritte du dort angeschaut hast, bleibt offen.") }
+        if aufgedeckt { sätze.append("Du hast die Lösung zum Vergleichen geöffnet.") }
+        return sätze.isEmpty ? "Du hast hier keinen Tipp und kein Bild geöffnet." : sätze.joined(separator: " ")
+    }
+
+    public var vergleichZumHören: String? {
+        guard let vergleich, let kontrollfrage, let rechnung else { return nil }
+        var teile = [vergleich + "."]
+        if let geschichte { teile.append("Antworte in einem Satz mit «" + geschichte.einheit + "».") }
+        teile += [kontrollfrage, "Gegenrechnung.", rechnung.kontrolle + ".", hilfenAmSchluss]
+        return teile.joined(separator: " ")
+    }
+
+    /// Kurzfassung für ältere Aufrufer. Das Arbeitsblatt benutzt die vollständige Liste.
     public var hilfetext: String {
         if aufgedeckt { return "Du hast die Lösung zum Vergleichen geöffnet." }
         if rechenhilfe { return "Du hast die Zahlenhilfe geöffnet. Welche Schritte du dort angeschaut hast, bleibt offen." }

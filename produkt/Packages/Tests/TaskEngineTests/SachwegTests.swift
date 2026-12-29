@@ -459,4 +459,29 @@ struct SachwegAblageTests {
             try await queue.hausblatt(ziel, ersetzen: fremdeKlasse, nach: leer)
         }
     }
+
+    @Test func alleHilfenBleibenNachNeustartSichtbarUndHoerbar() throws {
+        for beginn in Sachweg.Beginn.allCases {
+            var w = try #require(Sachweg(klasse: 1, aufgabe: "k1-1a"))
+            w.anfangen(beginn)
+            #expect(beginn.einstieg != beginn.frage)
+            w.helfen()
+            abweichung(w.zuordnen(.weg))
+            try weiter(w.zuordnen(.zusammen))
+            w.helfen()
+            w.darstellen()
+            try weiter(w.einsetzen("5", "4"))
+            try weiter(w.wählen(.plus))
+            w.weiterrechnen()
+            #expect(w.vergleichZumHören == nil)
+            w.zeigen()
+            let neu = try JSONDecoder().decode(Sachweg.self, from: JSONEncoder().encode(w))
+            let lesetext = try #require(neu.vergleichZumHören)
+            for teil in ["beide Tipps", "Bild", "Rückfrage", "Zahlenhilfe", "Lösung zum Vergleichen"] {
+                #expect(neu.hilfenAmSchluss.contains(teil) && lesetext.contains(teil))
+            }
+            #expect(lesetext.contains("5 + 4 = 9") && lesetext.contains("Antworte in einem Satz"))
+            #expect(!neu.fertig && neu.gültig)
+        }
+    }
 }

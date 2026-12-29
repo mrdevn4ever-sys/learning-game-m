@@ -94,8 +94,14 @@ public struct Hausblatt: Codable, Sendable, Equatable {
         }
     }
 
+    public var änderungen: Fassungsvergleich? {
+        guard hinweis == nil else { return nil }
+        return Fassungsvergleich(weg, fassung)
+    }
+
     /// Keine Behauptung zum Inhalt. Verglichen wird ausschliesslich der Wortlaut.
     public var vergleich: String? {
+        guard hinweis == nil else { return nil }
         let a = weg.split(whereSeparator: \.isWhitespace)
         let b = fassung.split(whereSeparator: \.isWhitespace)
         guard !a.isEmpty, !b.isEmpty else { return nil }

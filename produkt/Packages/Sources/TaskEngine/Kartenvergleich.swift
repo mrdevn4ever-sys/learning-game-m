@@ -136,6 +136,7 @@ public struct Kartenvergleich: Equatable, Sendable {
         guard roh.allSatisfy({ $0.isLetter || $0.isNumber || $0.isWhitespace || "«»-,/".contains($0) })
         else { return rückfrage ? leer : nil }
         var paare = [Self]()
+        var teilweise: Self?
         for i in stellen {
             let links = register[ohneArtikel(Array(w[..<i]))] ?? []
             let rechts = register[ohneArtikel(Array(w[(i + 1)...]))] ?? []
@@ -143,10 +144,14 @@ public struct Kartenvergleich: Equatable, Sendable {
             if !links.isEmpty && !rechts.isEmpty {
                 paare.append(treffer)
             } else if rückfrage && stellen.count == 1 {
-                return treffer
+                teilweise = treffer
             }
         }
         if paare.count == 1 { return paare.first }
+        if paare.isEmpty, ausdrücklich, let ganz = register[ohneArtikel(w)], ganz.count == 1 {
+            return Self(ganz, ganz)
+        }
+        if let teilweise { return teilweise }
         return rückfrage ? leer : nil
     }
 }

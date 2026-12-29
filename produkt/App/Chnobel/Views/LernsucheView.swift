@@ -501,6 +501,14 @@ private struct Fundstelle: View {
             }
             Text(fund.erklärung).font(.title3).lineSpacing(5)
                 .accessibilityIdentifier("lernsuche-erklaerung")
+            Zielton(text: fund.erklärung, fach: Fragefaden(fund).lesefach, freigegeben: true, kennung: "lernsuche-fund-ton") {}
+                .buttonStyle(.borderless)
+            if case .wort(let paar) = fund.art {
+                Text(paar.original).font(.headline).environment(\.locale, fund.lektion.fach.sprachort)
+                Zielton(text: paar.original, fach: fund.lektion.fach, freigegeben: true,
+                        kennung: "lernsuche-original-ton", originalsprache: true) {}
+                    .buttonStyle(.borderless)
+            }
             if fund.art == .bruchvergleich { Brotvergleich() }
             if fund.art == .bildTeilen {
                 Text("Zum Beispiel möchte ein Kind auf dem Klassenfoto nicht im Gruppenchat zu sehen sein. Dann schickst du es nicht weiter.")
@@ -513,6 +521,8 @@ private struct Fundstelle: View {
                     Text(paar.original).font(.headline)
                         .environment(\.locale, Locale(identifier: fund.lektion.fach == .englisch ? "en_GB" : "fr_CH"))
                 }
+            } else if let v = fund.vertiefung {
+                DisclosureGroup("Ein Beispiel zum Thema") { Text(v.beispiel).lineSpacing(5) }
             } else if case .kurzantwort = fund.art {
                 DisclosureGroup("Ein Beispiel aus der Lernseite «\(fund.lektion.titel)»") {
                     Text(fund.lektion.beispiel).lineSpacing(5)
@@ -524,6 +534,9 @@ private struct Fundstelle: View {
             }
             DisclosureGroup("Das kannst du selbst probieren") {
                 Text(fund.ziel)
+                if let v = fund.vertiefung {
+                    DisclosureGroup("Meine Idee vergleichen") { Text(v.probe) }
+                }
             }
             NavigationLink {
                 LernlektionView(lektion: fund.lektion)
@@ -600,15 +613,7 @@ private struct Rechenlesart: View {
             }.buttonStyle(.borderless)
         }
         if weg.lesart == nil || division == true {
-            RechnungProbieren(start: weg)
-            if Zahlenhilfe(weg.aufgabe) != nil {
-                NavigationLink {
-                    ZahlenhilfeView(start: weg.aufgabe)
-                } label: {
-                    Label("Andere Rechenwege probieren", systemImage: "arrow.triangle.branch")
-                        .frame(minHeight: 44)
-                }.accessibilityIdentifier("lernsuche-zahlenhilfe")
-            }
+            RechnungProbieren(start: weg).id(weg.aufgabe)
         } else if division == false, let frage = weg.andereFrage, let erklärung = weg.andereErklärung {
             Section {
                 Text(frage).font(.headline).accessibilityIdentifier("lernsuche-andere-frage")
@@ -652,9 +657,20 @@ private struct RechnungProbieren: View {
     let start: Lernsuche.Rechenweg
     @State private var neue: Lernsuche.Rechenweg?
     @State private var tipp = ""
-    @State private var passt: Bool?
+    @State private var befund: Lernsuche.Rechenweg.Antwort?
     @State private var offen = false
+    @FocusState private var schreibt: Bool
+    @Environment(\.scenePhase) private var phase
     private var weg: Lernsuche.Rechenweg { neue ?? start }
+
+    private func wechseln(_ aufgabe: Lernsuche.Rechenweg?) {
+        guard phase == .active, let aufgabe else { return }
+        schreibt = false
+        neue = aufgabe
+        tipp = ""
+        befund = nil
+        offen = false
+    }
 
     var body: some View {
         Section {
@@ -668,15 +684,19 @@ private struct RechnungProbieren: View {
                 TextField("Deine Zahl, bei Bedarf mit Rest", text: $tipp)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
-                    .privacySensitive()
-                    .onChange(of: tipp) { passt = nil; offen = false }
-                Button("Ergebnis prüfen") { passt = weg.passt(tipp) }
-                    .disabled(tipp.isEmpty)
-                if let passt {
-                    Text(passt ? "Das passt. Erkläre, wie du gerechnet hast." : "Schau den Rechenweg noch einmal an.")
-                    if !passt && lösung.contains(" Rest ") {
-                        Text("Schreibe den Rest dazu, zum Beispiel «3 Rest 1».")
-                    }
+                    .privacySensitive().writingToolsBehavior(.disabled)
+                    .focused($schreibt).accessibilityIdentifier("lernsuche-zahlenwert")
+                    .onChange(of: tipp) { befund = nil; offen = false }
+                Button("Ergebnis prüfen") {
+                    guard phase == .active else { return }
+                    schreibt = false
+                    befund = weg.prüfen(tipp)
+                }
+                .disabled(tipp.isEmpty).accessibilityIdentifier("lernsuche-zahlpruefen")
+                if let befund {
+                    Text(befund.text).font(.headline).accessibilityIdentifier("lernsuche-zahlhinweis")
+                    Zielton(text: befund.text, fach: .mathematik, freigegeben: true, kennung: "lernsuche-hinweiston") {}
+                        .buttonStyle(.borderless)
                 }
                 DisclosureGroup("Ein Tipp") { Text(weg.hinweis) }.id("tipp-" + weg.aufgabe)
                 DisclosureGroup("Mit der Probe vergleichen", isExpanded: $offen) {
@@ -684,12 +704,12 @@ private struct RechnungProbieren: View {
                     Text("So kannst du es prüfen")
                     Text(probe)
                 }
-                Button("Eine ähnliche Aufgabe") {
-                    neue = weg.weitere
-                    tipp = ""
-                    passt = nil
-                    offen = false
+                if let mitRest = weg.mitRest {
+                    Button("Noch einmal mit Rest") { wechseln(mitRest) }
+                        .accessibilityIdentifier("lernsuche-mitrest")
                 }
+                Button(weg.mitRest == nil ? "Eine ähnliche Aufgabe" : "Ohne Rest üben") { wechseln(weg.weitere) }
+                    .accessibilityIdentifier("lernsuche-fortsetzen")
             } else {
                 Text(weg.hinweis)
             }
@@ -698,6 +718,14 @@ private struct RechnungProbieren: View {
         } footer: {
             Text("Chnobel · Grundrechenarten mit zwei ganzen Zahlen bis 999 · Bei Divisionen zeige ich den Rest.")
         }
+        if Zahlenhilfe(weg.aufgabe) != nil {
+            NavigationLink {
+                ZahlenhilfeView(start: weg.aufgabe)
+            } label: {
+                Label("Andere Rechenwege probieren", systemImage: "arrow.triangle.branch")
+                    .frame(minHeight: 44)
+            }.accessibilityIdentifier("lernsuche-zahlenhilfe")
+        }
     }
 }
 
@@ -705,7 +733,7 @@ private struct RechnungProbieren: View {
 private struct Rechenschritt: View {
     let schritt: Lernsuche.Rechenweg.Schritt
     @State private var eingabe = ""
-    @State private var passt: Bool?
+    @State private var befund: Lernsuche.Rechenweg.Antwort?
 
     var body: some View {
         DisclosureGroup("Mit einem Schritt anfangen") {
@@ -713,12 +741,13 @@ private struct Rechenschritt: View {
             TextField("Zwischenergebnis", text: $eingabe)
                 .textFieldStyle(.roundedBorder)
                 .autocorrectionDisabled()
-                .privacySensitive()
-                .onChange(of: eingabe) { passt = nil }
-            Button("Schritt prüfen") { passt = schritt.passt(eingabe) }
+                .privacySensitive().writingToolsBehavior(.disabled)
+                .onChange(of: eingabe) { befund = nil }
+            Button("Schritt prüfen") { befund = schritt.prüfen(eingabe) }
                 .disabled(eingabe.isEmpty)
-            if let passt {
-                Text(passt ? schritt.weiter : "Probiere die kleine Rechnung noch einmal.")
+            if let befund {
+                Text(befund == .passt ? schritt.weiter : befund == .nachrechnen ?
+                     "Probiere die kleine Rechnung noch einmal." : befund.text)
             }
         }
     }
@@ -912,7 +941,7 @@ private struct FragekarteView: View {
                 .accessibilityIdentifier("wissen-thema")
             Text(faden.text).font(.title3).lineSpacing(4)
                 .accessibilityIdentifier("wissen-text-" + faden.sicht.rawValue)
-            Lesefenster(text: faden.text, fach: faden.fach, ort: "fragehilfe").buttonStyle(.borderless)
+            Lesefenster(text: faden.text, fach: faden.lesefach, ort: "fragehilfe").buttonStyle(.borderless)
             if faden.seite?.art == .bruchvergleich { Brotvergleich() }
             Text(faden.quelle).font(.footnote)
                 .accessibilityIdentifier("wissen-quelle")
@@ -922,7 +951,7 @@ private struct FragekarteView: View {
                     Text(k.beleg).lineSpacing(4).accessibilityIdentifier("wissen-beleg")
                 }
             }
-            Zielton(text: faden.text, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+            Zielton(text: faden.text, fach: faden.lesefach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
             if faden.sicht == .zeigen {
                 Wissensschalter(titel: "Meine Idee zeichnen", kennung: "wissen-zeichnen", offen: $bildOffen)
                 if bildOffen {
@@ -944,8 +973,12 @@ private struct FragekarteView: View {
             if let vergleich = faden.vergleich {
                 Wissensschalter(titel: "Mit deiner Idee vergleichen", kennung: "wissen-vergleichen", offen: $vergleichOffen)
                 if vergleichOffen {
+                    let sprache = faden.antwortsprache
                     Text(vergleich).lineSpacing(4).accessibilityIdentifier("wissen-probe")
-                    Zielton(text: vergleich, fach: faden.fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+                        .environment(\.locale, sprache.sprachort)
+                    Zielton(text: vergleich, fach: sprache, freigegeben: true, kennung: "wissen-probe-ton",
+                            originalsprache: sprache == .englisch || sprache == .franzoesisch) {}
+                        .buttonStyle(.borderless)
                 }
             }
             if let karte = faden.karte {

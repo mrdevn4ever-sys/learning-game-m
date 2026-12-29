@@ -167,4 +167,13 @@ struct HausblattTests {
         blatt.auftrag = "Warum entsteht ein Schatten auf dem Mars?"
         #expect(blatt.themenvorschläge(in: index).isEmpty)
     }
+
+    @Test func verneinteUndAlternativeAuftraegeFuehrenZuKeinerVorauswahl() {
+        for text in ["Nenne weder Tiere noch Pflanzen.", "Anstatt zu zeichnen, beschreibe den Baum.",
+                     "Erkläre keinesfalls den Schluss.", "Entweder zeichnen, sonst markieren."] {
+            #expect(Auftragswort.ideen(text).isEmpty)
+        }
+        #expect(Auftragswort.ideen("Übersetze «weder rot noch grün».") == [.übersetzen])
+        #expect(Auftragswort.ideen("Nenne zwei Tiere und zeichne eines.") == [.nennen, .zeichnen])
+    }
 }

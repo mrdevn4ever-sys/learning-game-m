@@ -172,4 +172,62 @@ struct LernsucheTests {
             if case .rechnung = Self.suche.frage(falsch) { Issue.record("Falsche Rechnung") }
         }
     }
+
+    @Test func zahlenhilfeUndEigenerVersuchVerstehenDieselbeSchreibweise() throws {
+        for (frage, text) in [("3 + 4", "07"), ("3 − 6", "−03"), ("7 : 2", "03 Rest 01"),
+                              ("6 ÷ 3", "2 Rest 0"), ("999 × 999", "998’001"),
+                              ("999 × 999", "998 001"), ("1 ÷ 2", "00 REST 01")] {
+            guard case .rechnung(let w) = Self.suche.frage(frage) else { Issue.record(frage); continue }
+            let hilfe = try #require(Zahlenhilfe(w.aufgabe))
+            #expect(w.prüfen(text) == .passt)
+            #expect(w.passt(hilfe.ergebnis))
+            let lösung = try #require(w.lösung)
+            #expect(w.passt(lösung))
+            #expect(!w.passt(text + " m"))
+        }
+    }
+
+    @Test func restFehlerWirdOhneVorweggenommeneLoesungErklaert() throws {
+        guard case .rechnung(let w) = Self.suche.frage("7 ÷ 2") else { Issue.record("Keine Division"); return }
+        let fälle: [(String, Lernsuche.Rechenweg.Antwort)] = [
+            ("3", .restFehlt), ("3 Rest 0", .restPrüfen), ("2 Rest 1", .gruppen),
+            ("2 Rest 3", .restZuGross), ("3 Rest -1", .restForm), ("3rest1", .restForm),
+            ("3 Rest 1 Rest 1", .restForm), ("3 Rest 1 kg", .restForm), ("3,5", .restForm)]
+        for (text, art) in fälle {
+            let befund = w.prüfen(text)
+            #expect(befund == art && !befund.text.contains("3 Rest 1"))
+        }
+        guard case .rechnung(let minus) = Self.suche.frage("3 − 6") else { Issue.record("Kein Minus"); return }
+        #expect(minus.prüfen("3") == .vorzeichen)
+        #expect(minus.prüfen("-3 Rest 0") == .format)
+        #expect(minus.prüfen("3.0") == .format)
+        #expect(minus.prüfen("9’99") == .format)
+        #expect(minus.prüfen(String(repeating: "0", count: 1024)) == .format)
+        let s = try #require(w.schritt)
+        #expect(s.prüfen("05") == .passt)
+        #expect(s.prüfen("5 m") == .format)
+        #expect(s.prüfen("-5") == .vorzeichen)
+    }
+
+    @Test func weitereDivisionMitOderOhneRestUndBeiKleinererErsterZahl() throws {
+        for a in [0, 1, 2, 6, 7, 17, 52, 99, 118, 998, 999] {
+            for b in [0, 1, 2, 3, 5, 8, 11, 99, 500, 999] {
+                guard case .rechnung(let w) = Self.suche.frage("\(a) ÷ \(b)") else {
+                    Issue.record("Fehlende Division \(a) ÷ \(b)")
+                    continue
+                }
+                if b == 0 {
+                    #expect(w.prüfen("0") == .durchNull && w.mitRest == nil)
+                    continue
+                }
+                #expect(w.passt("\(a / b) Rest \(a % b)"))
+                #expect(w.weitere?.lösung?.contains("Rest") == false)
+                if a % b != 0 {
+                    let übung = try #require(w.mitRest)
+                    #expect(übung.aufgabe != w.aufgabe && übung.lösung?.contains("Rest") == true)
+                    #expect(übung.lösung?.hasPrefix("0 Rest") == (a < b))
+                } else { #expect(w.mitRest == nil && w.passt(String(a / b))) }
+            }
+        }
+    }
 }
