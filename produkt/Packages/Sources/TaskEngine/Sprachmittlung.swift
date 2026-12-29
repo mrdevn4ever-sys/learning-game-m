@@ -198,6 +198,12 @@ public struct Nachrichtenrunde: Sendable {
         geöffneteBeispiele.insert(nummer)
     }
 
+    public mutating func musterGeöffnet(in spur: Hörspur) {
+        guard letzte != nil, spur.serieID == serie.id, spur.nummer == nummer,
+              spur.muster == aktuell.beispiel else { return }
+        geöffneteBeispiele.insert(nummer)
+    }
+
     /// Derselbe Zweierblock bleibt geöffnet. Nur die zuvor angesehenen
     /// Beispiele begleiten die Wiederholung, getrennt je Nachricht.
     public mutating func wiederholen() {
@@ -327,6 +333,8 @@ public struct Hörspur: Sendable, Equatable {
         ]
     ]
 
+    fileprivate let serieID: String
+    fileprivate let nummer: Int
     private let felder: [Fund]
     private let titel, tipps: [String]
     private let folge: Int
@@ -381,6 +389,8 @@ public struct Hörspur: Sendable, Equatable {
         titel = besuch.map { m.teile[$0].name }
         tipps = besuch.map { m.teile[$0].hilfe }
         sprachfach = sprache
+        serieID = s.id
+        nummer = nr
         nachricht = m.ton
         beispiel = m.beispiel
         self.folge = folge & 7
@@ -421,4 +431,82 @@ public struct Hörspur: Sendable, Equatable {
         geprüft = false
         wahl = nil
     }
+}
+
+/// Zwei neue Mitteilungen zum mündlichen oder schriftlichen Weitergeben.
+/// Die App hört nicht mit. Das Kind vergleicht selbst mit zwei Beispielen.
+public struct Postwechsel: Sendable, Identifiable {
+    public struct Aufgabe: Decodable, Sendable, Equatable {
+        let id: String
+        let nummer: Int
+        public let auftrag, ton, tipp: String
+        fileprivate let erst, auch, grund: String
+    }
+
+    public var id: String { aufgaben[0].id }
+    public let fach: Reisefach
+    public private(set) var nummer = 0
+    public private(set) var lesen = false
+    public private(set) var mitgelesen = false
+    public private(set) var mitTipp = false
+    public private(set) var aufgedeckt = false
+    private let aufgaben: [Aufgabe]
+    public var aktuell: Aufgabe { aufgaben[nummer] }
+    public var lesefassung: String? { lesen ? aktuell.ton : nil }
+    public var hinweis: String? { mitTipp ? aktuell.tipp : nil }
+    public var beispiele: [String] { aufgedeckt ? [aktuell.erst, aktuell.auch] : [] }
+    public var erklärung: String? { aufgedeckt ? aktuell.grund : nil }
+
+    public init?(_ serie: Sprachmittlung) {
+        guard let vorlage = Sprachmittlung.alle.first(where: { $0.id == serie.id }),
+              vorlage.fach == serie.fach, vorlage.stufe == serie.stufe,
+              vorlage.meldungen.map(\.ton) == serie.meldungen.map(\.ton),
+              let fach = Reisefach(rawValue: serie.fach), fach == .englisch || fach == .franzoesisch else { return nil }
+        let paar = Self.katalog.filter { $0.id == serie.id }.sorted { $0.nummer < $1.nummer }
+        guard paar.map(\.nummer) == [0, 1], paar[0].ton != paar[1].ton,
+              paar.allSatisfy({ a in
+                  !vorlage.meldungen.contains(where: { $0.ton == a.ton }) && a.erst != a.auch &&
+                  [a.auftrag, a.ton, a.tipp, a.erst, a.auch, a.grund].allSatisfy { !$0.isEmpty }
+              }) else { return nil }
+        self.fach = fach
+        aufgaben = paar
+    }
+
+    public mutating func mitlesen() {
+        lesen.toggle()
+        if lesen { mitgelesen = true }
+    }
+
+    public mutating func helfen() { mitTipp = true }
+    public mutating func zeigen() { aufgedeckt = true }
+    public mutating func wechseln() {
+        guard aufgedeckt else { return }
+        nummer = 1 - nummer
+        lesen = false
+        mitgelesen = false
+        mitTipp = false
+        aufgedeckt = false
+    }
+
+    private static let katalog = (try? JSONDecoder().decode([Aufgabe].self, from: Data(texte.utf8))) ?? []
+    private static let texte = #"""
+    [
+      {"id":"englisch-3-post-v1","nummer":0,"auftrag":"Welche beiden Sachen habe ich? Sag auch die Farben.","ton":"I have a yellow hat and a blue scarf.","tipp":"Stell dir die beiden Dinge einzeln vor. Welche Farbe hörst du direkt davor?","erst":"Ein gelber Hut und ein blauer Schal.","auch":"Der Schal ist blau, der Hut gelb.","grund":"«Yellow» gehört zu «hat». Beim Schal hörst du «blue scarf»."},
+      {"id":"englisch-3-post-v1","nummer":1,"auftrag":"Was soll in die Tasche? Nenne zwei Dinge mit ihren Farben.","ton":"Pack a green ball and a white shirt, please.","tipp":"Du kannst die Gegenstände zeichnen und erst beim zweiten Hören ausmalen.","erst":"Ein grüner Ball und ein weisses Hemd.","auch":"Pack ein weisses Shirt und einen grünen Ball ein.","grund":"«White» beschreibt das Kleidungsstück. Der Ball ist grün."},
+      {"id":"franzoesisch-3-post-v1","nummer":0,"auftrag":"Was ist in meiner Tasche? Welche Farben haben die beiden Dinge?","ton":"Dans mon sac, il y a une règle rouge et un cahier bleu.","tipp":"Höre nach jedem Gegenstand noch ein Wort weiter.","erst":"Ein rotes Lineal und ein blaues Heft.","auch":"Das Heft ist blau und das Lineal rot.","grund":"Bei «une règle rouge» steht die Farbe nach dem Lineal. Auch beim Heft kommt die Farbe danach."},
+      {"id":"franzoesisch-3-post-v1","nummer":1,"auftrag":"Welche zwei Dinge liegen auf der Bank? Sag auch die Farben.","ton":"Sur le banc, il y a un pull vert et une casquette jaune.","tipp":"Zeige auf deinen Kopf und auf deinen Oberkörper. Was gehört wohin?","erst":"Ein grüner Pullover und eine gelbe Schirmmütze.","auch":"Die Kappe ist gelb und der Pulli grün.","grund":"«Vert» gehört zu «pull». «Jaune» steht bei «casquette»."},
+      {"id":"englisch-4-post-v1","nummer":0,"auftrag":"Was brauchen wir zum Essen? Gib die beiden endgültigen Mengen weiter.","ton":"We need sixty cups. Sorry, I mean sixteen cups and three plates.","tipp":"Wenn sich jemand verbessert, streiche die alte Zahl auf deinem Zettel.","erst":"16 Tassen und 3 Teller.","auch":"Wir brauchen drei Teller und sechzehn Tassen.","grund":"«Sorry, I mean» kündigt die Berichtigung an. Aus «sixty» wird «sixteen». Die Teller bleiben bei drei."},
+      {"id":"englisch-4-post-v1","nummer":1,"auftrag":"Welche Bestellung gilt am Schluss? Nenne Dinge und Mengen.","ton":"Please bring four pens and eighteen cards. Sorry, I mean eighty cards.","tipp":"Bei welchem Gegenstand hörst du zwei verschiedene Zahlen?","erst":"4 Stifte und 80 Karten.","auch":"Nimm achtzig Karten und vier Stifte mit.","grund":"Bei «four pens» bleibt die Zahl gleich. Für die Karten gilt am Ende «eighty» und damit achtzig."},
+      {"id":"franzoesisch-4-post-v1","nummer":0,"auftrag":"Wie viel Obst ist noch da? Nenne beide Früchte mit den Zahlen.","ton":"Il reste cinq bananes et deux oranges.","tipp":"Halte fünf Finger hoch, wenn du «cinq» hörst. Welches Wort folgt?","erst":"5 Bananen und 2 Orangen.","auch":"Wir haben noch zwei Orangen und fünf Bananen.","grund":"«Cinq» steht vor den Bananen und «deux» vor den Orangen."},
+      {"id":"franzoesisch-4-post-v1","nummer":1,"auftrag":"Was ist jetzt noch da? Gib die beiden Gemüsesorten mit den Mengen weiter.","ton":"Il y avait huit tomates. Il en reste trois, et il reste six carottes.","tipp":"Zeichne eine Spalte für früher und eine für jetzt.","erst":"Noch 3 Tomaten und 6 Karotten.","auch":"Sechs Rüebli sind noch da und drei Tomaten.","grund":"«Il y avait» erzählt von früher. Das «en» in «il en reste trois» bezieht sich auf die Tomaten."},
+      {"id":"englisch-5-post-v1","nummer":0,"auftrag":"Nenne zuerst den Ort, an dem du vorbeigehst, und dann das Ziel.","ton":"The playground is closed. Go past the school to reach the pool.","tipp":"Zeichne einen Pfeil vom Ort hinter «past» hin zum Ziel.","erst":"An der Schule vorbei zum Schwimmbad.","auch":"Geh an der Schule vorbei. Dann kommst du zum Schwimmbad.","grund":"Der Spielplatz ist geschlossen. «Past the school» beschreibt den Weg und «the pool» das Ziel."},
+      {"id":"englisch-5-post-v1","nummer":1,"auftrag":"Gib den Weg weiter. Was kommt unterwegs und was am Schluss?","ton":"To get to the zoo, walk past the bakery. The bridge is closed.","tipp":"Am Anfang der Nachricht steht schon, wo du ankommen möchtest.","erst":"An der Bäckerei vorbei zum Zoo.","auch":"Geh zuerst an der Bäckerei vorbei. Dein Ziel ist der Zoo.","grund":"«To get to» kündigt das Ziel an. «Past the bakery» nennt den Ort, den du vorher passierst."},
+      {"id":"franzoesisch-5-post-v1","nummer":0,"auftrag":"Gib den Wochentag, die Uhrzeit und die Zahl der Kinder weiter.","ton":"Mercredi, on se retrouve à quinze heures. Nous serons huit enfants.","tipp":"Schreibe über drei Felder die Wörter Tag, Uhr und Kinder.","erst":"Mittwoch um 15 Uhr. Acht Kinder kommen.","auch":"Wir sind acht Kinder und treffen uns am Mittwoch um drei Uhr nachmittags.","grund":"«Quinze heures» nennt die Uhrzeit. Bei «huit enfants» geht es um die Gruppengrösse."},
+      {"id":"franzoesisch-5-post-v1","nummer":1,"auftrag":"Wie viele Kinder treffen sich an welchem Tag und um welche Zeit?","ton":"Nous serons neuf enfants. On se voit lundi à dix-huit heures.","tipp":"Welche Zahl steht gleich vor «enfants»? Die andere gehört zur Uhr.","erst":"Neun Kinder treffen sich am Montag um 18 Uhr.","auch":"Montag um sechs Uhr abends. Wir sind neun Kinder.","grund":"«Neuf» gehört zu den Kindern. «Dix-huit heures» bedeutet achtzehn Uhr."},
+      {"id":"englisch-6-post-v1","nummer":0,"auftrag":"Die Durchsage gilt für den Vormittag. Gib neue Zeit und Gleis weiter.","ton":"The train leaves at ten thirty instead of ten thirteen. Please go to platform two.","tipp":"«Instead of» heisst «anstatt». Welche Zeit hörst du davor?","erst":"Um 10.30 Uhr auf Gleis 2.","auch":"Der Zug fährt um halb elf ab Gleis zwei.","grund":"Vor «instead of» steht die neue Zeit. Die alte war 10.13 Uhr. «Platform two» nennt das Gleis."},
+      {"id":"englisch-6-post-v1","nummer":1,"auftrag":"Es ist früh am Morgen. Schreibe die neue Abfahrtszeit und das Gleis auf.","ton":"Platform six for the seven fifty train. It will now leave at eight ten.","tipp":"Achte auf «now». Welcher Teil der Ansage bleibt unverändert?","erst":"Gleis 6, Abfahrt um 8.10 Uhr.","auch":"Der Zug fährt um zehn nach acht ab Gleis sechs.","grund":"«Seven fifty» war die ursprüngliche Zeit. Jetzt gilt «eight ten». Das Gleis hat sich nicht geändert."},
+      {"id":"franzoesisch-6-post-v1","nummer":0,"auftrag":"Sag Tag, Uhrzeit und den genauen Treffpunkt weiter.","ton":"Jeudi à quinze heures, on se retrouve devant le musée. La piscine est fermée.","tipp":"Hör auf «devant». Merke dir, vor welchem Gebäude ihr wartet.","erst":"Donnerstag um 15 Uhr vor dem Museum.","auch":"Wir treffen uns vor dem Museum. Am Donnerstag um drei Uhr nachmittags.","grund":"«Devant le musée» bedeutet vor dem Museum. Das Schwimmbad ist geschlossen."},
+      {"id":"franzoesisch-6-post-v1","nummer":1,"auftrag":"Wo und wann ist der Treffpunkt? Nenne den Tag, die Zeit und den genauen Ort.","ton":"Le parc est fermé. Finalement, on se retrouve vendredi à dix-huit heures devant la poste.","tipp":"Die Verabredung kommt nach «finalement». Achte auch auf das Wort vor «la poste».","erst":"Freitag um 18 Uhr vor der Post.","auch":"Wir treffen uns vor der Post, am Freitag um sechs Uhr abends.","grund":"«Vendredi» nennt den Freitag. «Dix-huit heures» meint 18 Uhr. Der Park ist geschlossen."}
+    ]
+    """#
 }

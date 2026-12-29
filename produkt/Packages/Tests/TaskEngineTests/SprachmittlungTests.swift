@@ -2,6 +2,129 @@ import Testing
 import TaskEngine
 
 struct SprachmittlungTests {
+    @Test func gehoertesBeispielZaehltErstNachDemOeffnen() throws {
+        for s in Sprachmittlung.alle {
+            var r = try #require(Nachrichtenrunde(s))
+            for i in 0...1 {
+                r.mitlesen()
+                let text = r.aktuell.beispiel
+                let vergleich = r.prüfen(text)
+                var spur = try #require(r.nachhören(folge: 0))
+                r.musterGeöffnet(in: spur)
+                #expect(!r.beispielVorherGeöffnet && !r.beispiel)
+                for nr in 0..<spur.anzahl {
+                    spur.wählen(0, bei: nr)
+                    spur.prüfen(bei: nr)
+                    spur.weiter(bei: nr)
+                }
+                #expect(spur.muster == text && !r.beispielVorherGeöffnet)
+                r.musterGeöffnet(in: spur)
+                #expect(r.beispielVorherGeöffnet && !r.beispiel && r.erste == vergleich)
+                #expect(vergleich?.nachBeispiel == false)
+                if i == 0 { r.weiter() }
+            }
+            r.wiederholen()
+            #expect(r.beispielVorherGeöffnet && !r.beispiel)
+        }
+    }
+
+    @Test func spaeteOderFremdeHoerprobeKannKeineHilfeErfinden() throws {
+        var r = try französisch()
+        r.mitlesen()
+        _ = r.prüfen("Probe")
+        var spur = try #require(r.nachhören(folge: 0))
+        for nr in 0..<spur.anzahl {
+            spur.wählen(0, bei: nr)
+            spur.prüfen(bei: nr)
+            spur.weiter(bei: nr)
+        }
+        try #require(spur.fertig)
+        r.weiter()
+        r.mitlesen()
+        _ = r.prüfen("Probe")
+        r.musterGeöffnet(in: spur)
+        #expect(!r.beispielVorherGeöffnet && !r.beispiel)
+        r.wiederholen()
+        r.musterGeöffnet(in: spur)
+        #expect(!r.beispielVorherGeöffnet && r.erste == nil)
+        for s in Sprachmittlung.alle where s.id != r.serie.id {
+            var fremd = try #require(Nachrichtenrunde(s))
+            fremd.mitlesen()
+            _ = fremd.prüfen("Probe")
+            fremd.musterGeöffnet(in: spur)
+            #expect(!fremd.beispielVorherGeöffnet)
+        }
+    }
+
+    @Test func sechzehnNeueHoertexteMitEigenenBeispielen() throws {
+        var neu = Set<String>(), deutsch = Set<String>()
+        let original = Set(Sprachmittlung.alle.flatMap { $0.meldungen.map(\.ton) })
+        for s in Sprachmittlung.alle {
+            var p = try #require(Postwechsel(s))
+            #expect(p.fach.rawValue == s.fach && p.id == s.id)
+            for i in 0...1 {
+                #expect(p.nummer == i && !p.aufgedeckt && !p.mitgelesen && !p.mitTipp)
+                #expect(p.beispiele.isEmpty && p.erklärung == nil && p.lesefassung == nil)
+                p.wechseln()
+                #expect(p.nummer == i && !original.contains(p.aktuell.ton))
+                neu.insert(p.aktuell.ton)
+                p.zeigen()
+                #expect(p.beispiele.count == 2 && p.erklärung != nil)
+                deutsch.formUnion(p.beispiele)
+                p.wechseln()
+            }
+            #expect(p.nummer == 0 && p.beispiele.isEmpty && p.hinweis == nil)
+        }
+        #expect(neu.count == 16 && deutsch.count == 32)
+    }
+
+    @Test func lesefassungUndTippDerUebertragungSindUnabhaengig() throws {
+        for s in Sprachmittlung.alle {
+            var p = try #require(Postwechsel(s))
+            p.helfen()
+            #expect(p.hinweis != nil && !p.mitgelesen && p.beispiele.isEmpty)
+            p.mitlesen()
+            #expect(p.lesefassung == p.aktuell.ton)
+            p.mitlesen()
+            #expect(p.lesefassung == nil && p.mitgelesen)
+            p.zeigen()
+            #expect(p.hinweis != nil && p.erklärung != nil)
+            p.wechseln()
+            #expect(p.lesefassung == nil && !p.mitgelesen && p.hinweis == nil && p.erklärung == nil)
+        }
+    }
+
+    @Test func uhrzeitenVorUndNachDerAenderung() throws {
+        let s = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .luzern))
+        var p = try #require(Postwechsel(s))
+        #expect(p.aktuell.auftrag.contains("Vormittag"))
+        p.zeigen()
+        #expect(p.beispiele.first == "Um 10.30 Uhr auf Gleis 2.")
+        #expect(p.erklärung?.contains("10.13 Uhr") == true)
+        p.wechseln()
+        #expect(p.aktuell.auftrag.contains("Morgen"))
+        p.zeigen()
+        #expect(p.beispiele.first == "Gleis 6, Abfahrt um 8.10 Uhr.")
+        #expect(p.erklärung?.contains("seven fifty") == true || p.erklärung?.contains("Seven fifty") == true)
+    }
+
+    @Test func uebungInBeidenKantonenMitPassenderSprache() throws {
+        var paare = Set<String>()
+        var anzahl = 0
+        for ort in [Reisekanton.bern, .luzern] {
+            for klasse in 1...6 {
+                for fach in [Reisefach.englisch, .franzoesisch] {
+                    guard let s = Sprachmittlung.angebot(fach, klasse: klasse, kanton: ort) else { continue }
+                    let r = try #require(Postwechsel(s))
+                    #expect(r.fach == fach && s.stufe == klasse)
+                    paare.insert(r.id)
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(paare.count == 8 && anzahl == 12)
+    }
+
     @Test func wiederholenMerktBeispieleFuerJedeNachrichtGetrennt() throws {
         for s in Sprachmittlung.alle {
             for a in [false, true] {

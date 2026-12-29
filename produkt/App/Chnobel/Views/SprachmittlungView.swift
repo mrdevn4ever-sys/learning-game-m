@@ -20,6 +20,7 @@ struct SprachmittlungView: View {
         let spur: Hörspur
     }
     @State private var übung: Übung?
+    @State private var wechsel: Postwechsel?
     @State private var ende = false
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Feld?
@@ -92,8 +93,12 @@ struct SprachmittlungView: View {
         .sheet(item: $übung, onDismiss: {
             if phase == .active && vergleich != nil { fokus = .antwort }
         }) { wert in
-            HörspurView(spur: wert.spur, mitHeft: eintragen != nil)
+            HörspurView(spur: wert.spur, mitHeft: eintragen != nil) { spur in
+                guard übung?.id == wert.id else { return }
+                runde.musterGeöffnet(in: spur)
+            }
         }
+        .sheet(item: $wechsel) { post in PostwechselView(runde: post) }
         .navigationTitle("Hören und weitergeben")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: runde.serie.id) {
@@ -240,6 +245,10 @@ struct SprachmittlungView: View {
             ersterVergleich("Erste Nachricht", runde.vorher)
             ersterVergleich("Neue Nachricht", runde.erste)
             Text("Hier siehst du den ersten Vergleich dieser Runde. Ob du alles gehört hast oder wie du sprichst, kann Chnobel daraus nicht sagen.")
+            if let post = Postwechsel(runde.serie) {
+                Button("Zwei neue Nachrichten weitergeben") { wechsel = post }
+                    .frame(minHeight: 44).accessibilityIdentifier("post-wechsel")
+            }
             Button("Noch einmal üben") {
                 stoppen()
                 runde.wiederholen()
@@ -283,6 +292,8 @@ struct SprachmittlungView: View {
 private struct HörspurView: View {
     @State var spur: Hörspur
     let mitHeft: Bool
+    let geöffnet: (Hörspur) -> Void
+    @State private var musterOffen = false
     @Environment(\.dismiss) private var zurück
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
@@ -308,11 +319,17 @@ private struct HörspurView: View {
                                 .accessibilityIdentifier("hoerspur-ende")
                             Text("Gib die Nachricht nun in eigenen Worten weiter. Vergleiche danach mit einer Möglichkeit.")
                             if let muster = spur.muster {
-                                DisclosureGroup("Ein möglicher Wortlaut") {
-                                    Text(muster).padding(.top, 8)
+                                DisclosureGroup("Ein möglicher Wortlaut", isExpanded: Binding(
+                                    get: { musterOffen },
+                                    set: { offen in
+                                        musterOffen = offen
+                                        if offen { geöffnet(spur) }
+                                    }
+                                )) {
+                                    Text(muster).padding(.top, 8).accessibilityIdentifier("hoerspur-wortlaut")
                                     Zielton(text: muster, fach: .deutsch, freigegeben: true,
                                             kennung: "hoerspur-muster", bezeichnung: "Beispiel") {}
-                                }
+                                }.accessibilityIdentifier("hoerspur-aufklappen")
                             }
                             Button("Zurück zu deinem Text") { zurück() }.accessibilityIdentifier("hoerspur-text")
                         }
@@ -383,5 +400,88 @@ private struct HörspurView: View {
             Button("Angabe prüfen") { if phase == .active { spur.prüfen(bei: nr) } }
                 .disabled(spur.wahl == nil).buttonStyle(.borderedProminent).accessibilityIdentifier("hoerspur-pruefen")
         }
+    }
+}
+
+@MainActor
+private struct PostwechselView: View {
+    @State var runde: Postwechsel
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { seite in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Neue Nachricht \(runde.nummer + 1) von 2")
+                            .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                            .id("anfang").accessibilityFocused($fokus, equals: "anfang")
+                            .accessibilityIdentifier("wechsel-nummer")
+                        Text(runde.aktuell.auftrag).font(.title3.bold())
+                            .accessibilityIdentifier("wechsel-auftrag")
+                        Zielton(text: runde.aktuell.auftrag, fach: .deutsch, freigegeben: true,
+                                kennung: "wechsel-auftrag-ton", bezeichnung: "Auftrag") {}
+                        Text("Höre oder lies die Nachricht. Sag sie dann auf Deutsch weiter oder schreibe sie auf Papier.")
+                        Zielton(text: runde.aktuell.ton, fach: runde.fach, freigegeben: true,
+                                kennung: "wechsel-ton", originalsprache: true, bezeichnung: "Nachricht") {}
+                        Button(runde.lesen ? "Nachricht verdecken" : "Nachricht lesen") {
+                            runde.mitlesen()
+                        }.accessibilityIdentifier("wechsel-lesen")
+                        if let text = runde.lesefassung {
+                            Text(text).font(.title3).fixedSize(horizontal: false, vertical: true)
+                                .environment(\.locale, runde.fach.sprachort)
+                                .accessibilityIdentifier("wechsel-text")
+                        }
+                        if let tipp = runde.hinweis {
+                            Text(tipp).id("tipp").accessibilityFocused($fokus, equals: "tipp")
+                                .accessibilityIdentifier("wechsel-tipp")
+                            Zielton(text: tipp, fach: .deutsch, freigegeben: true,
+                                    kennung: "wechsel-tipp-ton", bezeichnung: "Tipp") {}
+                        } else if !runde.aufgedeckt {
+                            Button("Worauf achte ich?") { runde.helfen() }.accessibilityIdentifier("wechsel-hilfe")
+                        }
+                        if let grund = runde.erklärung {
+                            Text("Zwei Möglichkeiten").font(.headline).accessibilityAddTraits(.isHeader)
+                                .id("beispiele").accessibilityFocused($fokus, equals: "beispiele")
+                            ForEach(Array(runde.beispiele.enumerated()), id: \.offset) { i, text in
+                                Text(text).font(.title3).accessibilityIdentifier("wechsel-beispiel-\(i)")
+                                Zielton(text: text, fach: .deutsch, freigegeben: true,
+                                        kennung: "wechsel-ton-\(i)", bezeichnung: "Beispiel \(i + 1)") {}
+                            }
+                            Text(grund).accessibilityIdentifier("wechsel-grund")
+                            Zielton(text: grund, fach: .deutsch, freigegeben: true,
+                                    kennung: "wechsel-grund-ton", bezeichnung: "Erklärung") {}
+                            Text("Was hast du anders gesagt? Prüft zusammen, ob alle wichtigen Angaben noch stimmen.")
+                            if runde.mitgelesen { Text("Du hast die Nachricht eingeblendet.") }
+                            Button(runde.nummer == 0 ? "Nächste Nachricht" : "Beide nochmals üben") {
+                                runde.wechseln()
+                            }.accessibilityIdentifier("wechsel-weiter")
+                        } else {
+                            Button("Mit zwei Beispielen vergleichen") { runde.zeigen() }
+                                .buttonStyle(.borderedProminent).accessibilityIdentifier("wechsel-zeigen")
+                        }
+                        Text("Chnobel hört dir nicht zu. Hier vergleichst du selbst. Dein Heft bleibt gleich.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    }.id(runde.nummer)
+                        .buttonStyle(.bordered).controlSize(.large)
+                        .frame(maxWidth: 640, alignment: .leading).padding().frame(maxWidth: .infinity)
+                }.onChange(of: runde.nummer) {
+                    seite.scrollTo("anfang", anchor: .top)
+                    fokus = "anfang"
+                }.onChange(of: runde.mitTipp) {
+                    if runde.mitTipp { seite.scrollTo("tipp", anchor: .center); fokus = "tipp" }
+                }.onChange(of: runde.aufgedeckt) {
+                    if runde.aufgedeckt { seite.scrollTo("beispiele", anchor: .top); fokus = "beispiele" }
+                }
+            }
+            .navigationTitle("Selbst weitergeben").navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }.accessibilityIdentifier("wechsel-zu")
+                }
+            }
+        }.disabled(phase != .active)
     }
 }
