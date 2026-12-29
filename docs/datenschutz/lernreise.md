@@ -297,3 +297,9 @@ Die drei frei gelegten Satzteile, ihre Reihenfolge, die Vergleiche und der Zusta
 Die noch nicht verglichene Wirkung gehört zur Ansicht. Erst der Vergleich übergibt die Wirkung mit dem bekannten Bildschritt. Die Lupe liest die gesetzten Farben. Das Öffnen, Umblättern und Auflösen der Papierideen bleibt in der Ansicht und ergänzt weder Bericht noch Journal. Keine Aufnahme der Papierarbeit. Aus einem später richtigen Raster lässt sich deshalb keine selbständige Gestaltung ableiten.
 
 Kennungen für den Sprung zum Rechenweg und den Fokus der Skizze gelten lokal für die aktuelle Ansicht. Das Speichern eines Hausblatts kann weiterhin die eigene Zeichnung umfassen. Für die Prüfung sind synthetische Profile und künstliche Striche vorgesehen. Tests zu Sicherung, Löschung, Fokus und Unterbrechung auf dem iPad bleiben offen.
+
+## Heft öffnen und Stimmen auswählen · 29. Dezember 2026
+
+Der Heftleser hält keine zweite Kopie eines Profils für die nächste Öffnung bereit. Ein abgebrochener Leseauftrag darf weder Daten noch Fehler in eine neue Ansicht übernehmen. Ein offener Löschauftrag bleibt erhalten. Die Auswahl der Standardstimmen erfolgt lokal. Nur die ausgewählten Kennungen gelangen zurück zur Ansicht. Die Auswahl wird beim Verlassen und bei Inaktivität verworfen.
+
+Die [Betriebsprobe](../lehrplan/betriebsmessung.md) verwendet künstliche Profile. Die Auswertung meldet Startabschnitte, Fortschritt beim Wegwechsel und vorgegebene Fehlergründe. Die Gerätedaten für die Zuordnung einer Speichermessung bleiben im Abgleich. Rohe Fehlermeldungen aus den Testwerkzeugen werden nicht in diesen Messbericht übernommen. Unabhängige Geräte- und Datenschutzprüfung offen.

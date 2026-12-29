@@ -1,0 +1,68 @@
+{
+  "produkt": "5650a4320a36a68f71ccc54ebcd4548d360caf99",
+  "baum": "80317fecce8a934cd2a381d966389b0cf9fde7f1",
+  "werkzeuge": "124297ef6c6b98befeca02c3ec8011a9c546f889",
+  "inventarSha256": "ebba796dc6b57a1b17b99535ffa68784799de25023e9f7b9e79213a56daadcc9",
+  "zeitpunkt": "2026-12-29T18:09:11.470Z",
+  "pakete": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195193",
+    "tests": 2035,
+    "gruppen": 195
+  },
+  "stimmen": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195019",
+    "simuliert": true,
+    "marker": "REISESTIMMEN-V1 3 3 9",
+    "modi": [
+      "-Onone",
+      "-O"
+    ],
+    "gesamterJobBestanden": false,
+    "quellprüfung": {
+      "gruppe": "phase0-ci",
+      "job": "162694195019",
+      "identitätenSha256": "6aa33e2836a787dc046628017a9ed28126a84efb21237a7b29298f1ac2cfd4cb",
+      "erwartet": 554,
+      "ausgeführt": 554,
+      "bestanden": 551,
+      "status": "FAIL",
+      "abweichungen": [
+        "test_phase0_binding.Phase0BindingTests.test_real_snapshot_and_all_qualified_definitions",
+        "test_phase0_preflight.SourceTests.test_actual_candidate_and_current_snapshot",
+        "test_phase0_revision_wiring.RevisionWiringTests.test_positive_current_s_to_c_retains_every_boundary"
+      ]
+    }
+  },
+  "auswertung": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580053802/job/162694325484",
+    "simuliert": true,
+    "grundfälle": 76,
+    "zuordnung": 100,
+    "startversuche": 5,
+    "abweichendeStartfolgen": 14,
+    "abweichendeWechsel": 7,
+    "fehlerMitGrund": 20,
+    "lücke": 1
+  },
+  "änderungsbereiche": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580859097/job/162697108675",
+    "gegenproben": 63
+  },
+  "simulator": {
+    "betrieb": {
+      "auftrag": "ad37d6e389ccb6b11658a269d232b777a83d4d03",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581420402",
+      "statusBeiErfassung": "queued",
+      "alsBestandenGezählt": false
+    },
+    "gruppen": {
+      "auftrag": "72630a33235435a3d4072e4f1b39836a2d018f43",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425",
+      "statusBeiErfassung": "pending",
+      "alsBestandenGezählt": false
+    },
+    "geplanteFälle": 294,
+    "werte": null
+  },
+  "freigabe": false
+}

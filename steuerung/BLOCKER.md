@@ -1,5 +1,23 @@
 # Blocker
 
+## Offene Nachweise zu 5650a43 am 29. Dezember 2026
+
+[Stand 5650a43](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5650a4320a36a68f71ccc54ebcd4548d360caf99) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-5650a43.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425)
+
+- Für die [separate Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581420402) liegen keine bestätigten Zeiten und Speicherwerte vor. Die künstlichen Gegenproben prüfen nur die Auswertung.
+
+- Für die 294 Fälle der [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425) liegt noch kein vollständiges Ergebnis vor. Der unabhängige Abgleich von Bildschirm und Ton sowie die Prüfung mit echten Unterbrüchen bleiben offen.
+
+- [Auf dem früheren Stand ff556d5](../docs/lehrplan/ipad-bildproben-ff556d5.md) scheiterten fünf UI-Fälle und die Speicherprobe beim Wegwechsel. Vier Startzeiten lagen über acht Sekunden. Der Fachlauf meldete Warnungen zur Ausführungspriorität. Aktuelle Wiederholungen und unabhängige Gerätemessungen fehlen.
+
+- Die [geschützte Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195019) meldet zwei historische Quellbindungen und die frühere Änderungsgrenze. Der heutige [Abgleich der geänderten Bereiche](../docs/lehrplan/spannen.md) ersetzt die unabhängige Revisionsbindung von ADR 0011 nicht.
+
+- Für die [13 Kriterien](../docs/lehrplan/abnahme.md) fehlen unter anderem die unabhängige Unterrichtsprüfung, verdeckte Handschriftgruppen, die Beobachtung der praktischen Aufgaben, die Prüfung der Bedienungshilfen, der Elternberichte, der Rechte und des Datenschutzes. Die zusätzlichen Gegenrechnungen und Lesungen sind KI-Durchgänge.
+
+- Für die beiden privaten Projekte zur Prüfung und Archivierung fehlen Belege der getrennten Rollen und der wirksamen Freigaberegeln. Es liegen keine Bestätigungen der geschützten Release-Umgebung, der Apple-Mitgliedschaft, der Signierberechtigung oder des Zugriffs auf App Store Connect für diesen Build vor. Die Diagnosezweige können weder signieren noch hochladen. Ein verarbeiteter interner Build fehlt.
+
+Die folgenden Einträge gehören zu früheren Ständen.
+
 ## Offene Nachweise zu 22a404f am 29. Dezember 2026
 
 [Stand 22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a404f789e86d4bfb61018ab1a8210b6ba51a6e) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-22a404f.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835)

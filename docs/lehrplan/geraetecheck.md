@@ -1165,3 +1165,15 @@ Den [neuen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a4
 4. Die Skizze bei abgeschalteter Erkennung aufklappen. Vor dem ersten Wischen prüfen, wo die Fläche und der VoiceOver-Fokus liegen. Bei kleinem Fenster in allen vier Bereichen bis an den sichtbaren Rand zeichnen. Mit Finger und Pencil getrennt prüfen. Zuklappen, öffnen, entfernen und das leere Blatt prüfen. Nach dem Wegscrollen und der Rückkehr darf kein verspäteter Fokus springen.
 
 5. Den Rechenweg mit 5 und 4 und einem geöffneten Bild auf das Hausblatt übernehmen. «Textaufgabe fortsetzen» muss direkt erreichbar sein. Speichern, beenden und beim gleichen Bildprofil das Blatt öffnen. Vor dem ersten Wischen den Fokus und die Bedienbarkeit prüfen, dann fortsetzen. Das Bild bleibt sichtbar. Die Antwort erscheint erst nach der eigenen Prüfung. Den Weg auch bei Blattwechsel und nach Unterbrechung während des Ladens beobachten.
+
+## Heftstart und Vorlesesprachen · 5650a43
+
+Die [Betriebsprobe](betriebsmessung.md) und den folgenden Bedienversuch auf [demselben Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5650a4320a36a68f71ccc54ebcd4548d360caf99) getrennt protokollieren. Ausschliesslich künstliche Profile und eigene Testablagen verwenden.
+
+1. Das Heft mit leerer Ablage, mit zwei Profilen und mit gespeichertem Zeitlimit öffnen. Während des Ladens die App verlassen und zurückkehren. Bei einem schnellen zweiten Wechsel darf ein älterer Auftrag keine Wahl ändern, eine Sperre aufheben oder ein leeres Heft anlegen. Den Versuch mit einem offenen Löschauftrag wiederholen und dessen Fortsetzung kontrollieren.
+
+2. Eine absichtlich unlesbare Testablage öffnen, den Hinweis und die Erreichbarkeit der Wiederholung mit VoiceOver prüfen. Eine intakte Testablage wieder bereitstellen. Nach der Wiederholung muss der gespeicherte Stand erscheinen. Eine verspätete Meldung aus dem ersten Versuch darf ihn nicht verdecken.
+
+3. Bei gesperrtem Netz die Lernreise mit und ohne passende Systemstimmen öffnen. In Deutsch, Englisch und Französisch jeweils die Hörmöglichkeit mit der tatsächlich vorhandenen Stimme abgleichen. Fehlende Sprache, Wechsel der Lernkarte, Stopp und erneutes Hören einzeln prüfen. Während der Suche in eine andere App wechseln. Bei der Rückkehr darf kein Ton selbsttätig starten.
+
+4. Die Lernreise schliessen und eine vorbereitete andere Stimmkonfiguration verwenden. Bei der nächsten Öffnung müssen Auswahl und Hinweis zum neuen Zustand passen. Die Erwachsenenansicht separat öffnen und auf unerwartete Wiedergabe prüfen. Die [künstliche Stimmenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195019) liefert keinen Hörbefund am Gerät.

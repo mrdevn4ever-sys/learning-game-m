@@ -1,22 +1,22 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
-## Den eigenen Weg wiederfinden · 22a404f
+## Den eigenen Weg wiederfinden · 5650a43
 
 Nach **Aufs Blatt übernehmen** führt die Liste zu **Textaufgabe fortsetzen**. Für den nächsten Start das Blatt speichern und über das gleiche Bildprofil wieder öffnen. Die Skizze öffnet sich beim Entwurf. Ihr Rahmen folgt der Grösse der Zeichenfläche. Wer den Stift nicht nutzen möchte, kann **Mein erster Weg** ausfüllen.
 
 Der Sprung gehört zum aktuellen Blatt, bei der Skizze zusätzlich zur geöffneten Zeichenfläche. Beim Zuklappen verfällt der Sprung. Die geladene Zielzeile übernimmt den Fokus einmal. Die [Geräteprobe](geraetecheck.md) prüft die Erreichbarkeit vor jedem automatischen Suchen. Die tatsächliche VoiceOver-Ausgabe ist gesondert zu beobachten.
 
-## Zur richtigen Stelle zurückkehren · 22a404f
+## Zur richtigen Stelle zurückkehren · 5650a43
 
 Wer eine Kurzaufgabe direkt aus einem gewählten Thema auf dem Hausaufgabenblatt beginnt, sieht **Zum Hausblatt**. Wer sie über die Themenliste öffnet, sieht **Zur Themenliste**. Die Bestätigung beim Verlassen eines offenen Entwurfs bleibt erhalten. Beide Wege haben eine eigene Bedienprobe.
 
 Auf dem Schreibblatt für eine Bruchaufgabe prüft der Test jetzt für jedes Zeichen die Vorschau und anschliessend den bestätigten Feldinhalt. Die Taste für die Übernahme bleibt von der Bestätigung der einzelnen Zeichen getrennt. Die [Geräteprüfung](geraetecheck.md) ist noch offen.
 
-## Aus dem Fragenheft üben · 22a404f
+## Aus dem Fragenheft üben · 5650a43
 
 Im Feld für den Auftrag **Heft 1 Frage 8** eingeben. Unter **Thema zum Auftrag suchen** führt **Ideen prüfen · Deutsch** zur Frage über den Anfangslaut. Eigene Notizen bleiben auf dem Blatt. Bei der Rückkehr kann das Kind seine Erklärung mit eigenen Worten ergänzen. Das Öffnen der Übung reicht für keinen Lernstandseintrag.
 
-Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574261056/job/162674124808) vergleicht für beide Kantone und jede Klassenstufe die Eingabe der Heftnummer mit dem Wortlaut. Bei einer Aussage funktioniert auch die bisherige Kurzfrage. Rückblicke dürfen den Titel einer verdeckten Aufgabe nicht einblenden. Die [Prüfung am Bildschirm](geraetecheck.md) steht aus.
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195193) vergleicht für beide Kantone und jede Klassenstufe die Eingabe der Heftnummer mit dem Wortlaut. Bei einer Aussage funktioniert auch die bisherige Kurzfrage. Rückblicke dürfen den Titel einer verdeckten Aufgabe nicht einblenden. Die [Prüfung am Bildschirm](geraetecheck.md) steht aus.
 
 ## Selbst entscheiden, bevor die Lösung sichtbar wird · b745cf1
 

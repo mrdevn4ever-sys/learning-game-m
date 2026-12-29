@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Reiseheft öffnen und Vorlesesprachen wählen · 29. Dezember 2026
+
+[Stand 5650a43](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5650a4320a36a68f71ccc54ebcd4548d360caf99) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-5650a43.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425)
+
+Der [Heftleser](../docs/lehrplan/heftstart-5650a43.md) lädt das gespeicherte Profil ausserhalb der Oberfläche. Ein abgebrochener Auftrag darf keine alte Meldung anzeigen. Bei der Rückkehr in die Lernreise wird die Auswahl der drei Vorlesesprachen neu geprüft.
+
+Im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195193) bestanden 2’035 Prüfungen in 195 Gruppen. Die simulierte Stimmensuche bestand mit und ohne Optimierung. Die [Messproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580053802/job/162694325484) erkennen Meldungen aus dem falschen Test und eine Lücke in der Tonreihe. Der [Bereichsvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580859097/job/162697108675) bestand nach Korrektur der erwarteten Baumkennung alle 63 Gegenproben. Die [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195019) meldete drei Fehler der historischen Quellbindung.
+
+Die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581420402) erfasst zusätzlich drei Startabschnitte und den Verlauf der Speichermessung. Die [294 Apple-Fälle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425) sind ein separater Auftrag. Die [Messübersicht](../docs/lehrplan/heftmessung-5650a43.json) enthält noch keine neuen Gerätewerte. Start und Wegwechsel, die früheren fünf UI-Fehler und das tatsächliche Vorlesen bleiben zu überprüfen. Die unabhängige Unterrichts- und Geräteprüfung sowie ein verarbeiteter interner TestFlight-Build fehlen.
+
 ## Hell und Dunkel, Skizzen und gespeicherte Textaufgaben · 29. Dezember 2026
 
 [Stand 22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a404f789e86d4bfb61018ab1a8210b6ba51a6e) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-22a404f.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835)

@@ -44,3 +44,11 @@ ChnobelBetrieb1|Ende|COMMIT|geraet
 Mit `node steuerung/werkzeuge/lernreise/betrieb/auswerten.cjs COMMIT geraet DATEI` werden ausschliesslich die sieben Zahlenreihen verglichen. Status 0 bedeutet vollständige Reihen innerhalb der gesetzten Werte, 1 bedeutet Überschreitung und 2 eine fehlende oder unzulässige Auswertung. Keiner dieser Zustände erteilt eine Freigabe.
 
 Den Arbeitsspeicher im Ergebnisbündel des vierten Tests gesondert kontrollieren. Fünf verwertbare Spitzenwerte der Ziel-App und ihre Einheit sind nötig. Ein Durchschnitt oder ein Wachstum allein genügt nicht. Einheiten vor dem Vergleich in Bytes umrechnen. Fehlende oder unklare Angaben bleiben offen. Die Gerätegruppen und Bedingungen sind getrennt zu dokumentieren. Die Betriebsprobe ersetzt weder die gesamte Testsuite noch die Beobachtung auf einem physischen iPad.
+
+## Zusatzangaben zur Fehlersuche
+
+Der Starttest gibt zu jeder vollständigen Startzeit die Zeile `ChnobelStart1|simulator|nr|aufruf|bedienbarkeit|klassenwahl` aus. Die fünf Zeilen gehören in derselben Reihenfolge ausschliesslich zum Starttest. Die Summe der ersten beiden separat aufgerundeten Intervalle in Mikrosekunden muss der aufgerundeten Gesamtdauer entsprechen oder genau eine Mikrosekunde grösser sein. Die Zeit bis zur Klassenwahl bleibt separat. Bei der manuellen Zahlenprüfung mit auswerten.cjs nur die bisherigen Zahlenzeilen mit ChnobelBetrieb1 verwenden.
+
+Der Speichertest gibt `ChnobelWechsel1|bereit` vor der Messung und `ChnobelWechsel1|beendet` nach der letzten Prüfung aus. Nur bei genau einer vollständigen Folge aus dem erwarteten Aufruf gilt der Wechsel als bestätigt. Für die Beurteilung ist zusätzlich der Metrikexport erforderlich.
+
+Das Feld fehler ordnet Einträge nach Fallnummer ab null, Schritt und begrenztem Fehlergrund. Eine Lücke in der gemeinsamen Zahlenreihe kann auch nach vier erfolgreichen Testaufrufen auftreten. In diesem Fall lautet der Eintrag `fall = null`, `schritt = auswertung` und `grund = Zahlenreihen ungültig`. Eine gültige Messung ausserhalb eines Grenzwerts ist separat ausgewiesen. Die [automatischen Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580053802/job/162694325484) verwenden künstliche Ergebnisse.
