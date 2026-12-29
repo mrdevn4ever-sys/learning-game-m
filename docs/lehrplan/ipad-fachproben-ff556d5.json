@@ -1,0 +1,189 @@
+{
+  "produkt": "ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52239891565/job/161546726584",
+  "ergebnis": "failure",
+  "einträge": [
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "ergebnis": "passed",
+      "ms": 240793
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+      "ergebnis": "passed",
+      "ms": 120074
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort",
+      "ergebnis": "passed",
+      "ms": 203893
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMehrteiligeRechnungMitFreiemMalSchritt",
+      "ergebnis": "passed",
+      "ms": 110678
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "ergebnis": "failed",
+      "zeile": 2035,
+      "befund": "Kein Treffer für haus-sach-weiter in der Momentaufnahme",
+      "ms": 153186
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "ergebnis": "failed",
+      "zeile": 737,
+      "befund": "XCTAssertTrue failed",
+      "ms": 70228
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg",
+      "ergebnis": "passed",
+      "ms": 16204
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations",
+      "ergebnis": "passed",
+      "ms": 27784
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0SyntheticCorrectionAndKeypad",
+      "ergebnis": "passed",
+      "ms": 18852
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintCanBeRepeatedOrReadWithoutAVoice",
+      "ergebnis": "passed",
+      "ms": 25053
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts",
+      "ergebnis": "passed",
+      "ms": 18587
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+      "ergebnis": "passed",
+      "ms": 61982
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOpenNumberSheetDoesNotChooseTheStrategy",
+      "ergebnis": "passed",
+      "ms": 40327
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+      "ergebnis": "passed",
+      "ms": 33976
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTwoSevensAndOneRemainDifferentFromTheModel",
+      "ergebnis": "passed",
+      "ms": 26088
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMedienstationDerZweitenKlasseMitEigenemBeleg",
+      "ergebnis": "passed",
+      "ms": 74977
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "ergebnis": "passed",
+      "ms": 98122
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageMitAndererZahlTippUndNeustart",
+      "ergebnis": "passed",
+      "ms": 183247
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageNachWahlMitGetrenntemRueckblick",
+      "ergebnis": "passed",
+      "ms": 118634
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+      "ergebnis": "passed",
+      "ms": 143762
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+      "ergebnis": "failed",
+      "zeile": 943,
+      "befund": "XCTAssertTrue failed",
+      "ms": 154078
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "ergebnis": "passed",
+      "ms": 162004
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+      "ergebnis": "passed",
+      "ms": 129412
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "ergebnis": "passed",
+      "ms": 94474
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFractionExampleOpensAtFirstStepAndCanBeCleared",
+      "ergebnis": "passed",
+      "ms": 63996
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+      "ergebnis": "passed",
+      "ms": 203759
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikOhneRasterBleibtAusfuehrungOffen",
+      "ergebnis": "passed",
+      "ms": 42938
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+      "ergebnis": "passed",
+      "ms": 47214
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading",
+      "ergebnis": "passed",
+      "ms": 53343
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+      "ergebnis": "passed",
+      "ms": 88975
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSachwortMitHerkunftOhneAufgedeckteSpur",
+      "ergebnis": "passed",
+      "ms": 52631
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+      "ergebnis": "passed",
+      "ms": 122555
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportPlanungOhneAngabeOderBewegungsnachweis",
+      "ergebnis": "passed",
+      "ms": 60546
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+      "ergebnis": "passed",
+      "ms": 156235
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiPaketeZuerstVermutenDannVergleichen",
+      "ergebnis": "passed",
+      "ms": 58222
+    }
+  ],
+  "hinweiseZurLaufzeit": 2
+}

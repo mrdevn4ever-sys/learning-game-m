@@ -1,6 +1,6 @@
 # Eigene Antworten im Prüfheft und zu Hause
 
-[Produkt 638f449](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52562615373/job/162633526704) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311)
+[Produkt 4090ceb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4090ceb18c053f0adb9f98740aacad808c3cb2a1) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569105108/job/162656163943) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52570271877)
 
 [Alle sechs Hefte zum Aufklappen](selbst-antworten.md) enthalten die 147 Kurzaufgaben, ihre Tipps und ihre zweiten Anwendungen.
 

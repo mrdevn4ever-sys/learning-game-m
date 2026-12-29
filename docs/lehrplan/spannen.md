@@ -1,18 +1,18 @@
 # Welche Teile der Quellen haben sich geändert?
 
-[Stand 638f449](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [Basis b8580c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2) · [Erhaltungsabgleich](erhaltung-638f449.json) · [Bereichsindex](spannen-638f449.json) · [Ausführung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52563066865/job/162635103307)
+[Stand 4090ceb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4090ceb18c053f0adb9f98740aacad808c3cb2a1) · [Basis b8580c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2) · [Erhaltungsabgleich](erhaltung-4090ceb.json) · [Bereichsindex](spannen-4090ceb.json) · [Ausführung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569573440/job/162657834790)
 
 Die drei roten Prüfungen der historischen Integration verlangen die früheren Quellen und die damals festgelegte Liste von Änderungen. Für die Begutachtung ist jetzt nachvollziehbar, wo ein bestehender Inhalt geändert wurde und welche Pfade neu sind. Die früheren Ergebnisse und Vorgaben bleiben bestehen.
 
 | Vergleich mit b8580c2 | Bestehende Pfade geändert | Pfade neu | Bereiche in geänderten Bestandsdateien |
 |---|---:|---:|---:|
 | App | 15 | 72 | 149 |
-| Pakete | 2 | 454 | 4 |
+| Pakete | 2 | 455 | 4 |
 | Verträge, beide Referenzordner und Steuerungswerkzeuge unter produkt | 0 | 0 | 0 |
-| Ausserhalb der sechs Ordner | 4 | 1’540 | 7 |
-| **Gesamt** | **21** | **2’066** | **160** |
+| Ausserhalb der sechs Ordner | 4 | 1’560 | 7 |
+| **Gesamt** | **21** | **2’087** | **160** |
 
-In den sechs historischen Ordnern sind 207 der 224 damals vorhandenen Dateien unverändert. Zwei der 224 gehörten bereits zur ersten Revision und waren im ursprünglichen Verzeichnis der 222 Rohdateien noch nicht aufgeführt. Die 17 Änderungen beziehen sich auf die erste Revision. Kein Pfad wurde entfernt. Einschliesslich neuer Dateien ergibt die Prüfung 2’226 Bereiche auf 2’087 Pfaden. Der Anteil unter produkt umfasst 714 Pfade. Ein Pfad kann mehrere Änderungen enthalten.
+In den sechs historischen Ordnern sind 207 der 224 damals vorhandenen Dateien unverändert. Zwei der 224 gehörten bereits zur ersten Revision und waren im ursprünglichen Verzeichnis der 222 Rohdateien noch nicht aufgeführt. Die 17 Änderungen beziehen sich auf die erste Revision. Kein Pfad wurde entfernt. Einschliesslich neuer Dateien ergibt die Prüfung 2’247 Bereiche auf 2’108 Pfaden. Der Anteil unter produkt umfasst 715 Pfade. Ein Pfad kann mehrere Änderungen enthalten.
 
 ## So lässt sich der Vergleich wiederholen
 
@@ -20,11 +20,11 @@ Im vollständigen Git-Checkout mit Python 3.14 und den in produkt/werkzeuge/ci/p
 
 ```bash
 set -euo pipefail
-stand=638f4494d791df34169d780bf0fb44c47c634697
+stand=4090ceb18c053f0adb9f98740aacad808c3cb2a1
 ordner=steuerung/werkzeuge/lernreise/quellen
 python -I -B "$ordner/test_erhaltung.py"
 python -I -B "$ordner/test_spannen.py"
-python -I -B "$ordner/spannen.py" "$stand" --vergleichen docs/lehrplan/spannen-638f449.json
+python -I -B "$ordner/spannen.py" "$stand" --vergleichen docs/lehrplan/spannen-4090ceb.json
 tmp="$(mktemp -d)"
 python -I -B "$ordner/spannen.py" "$stand" --details > "$tmp/bereiche.json"
 python -I -B "$ordner/spannen.py" "$stand" --details --vergleichen "$tmp/bereiche.json" > /dev/null

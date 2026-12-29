@@ -361,3 +361,7 @@ Die 390 [Hörnamen](lehrplan/hoerwahl.md) und die kurzen Bedienhinweise wurden f
 ## Mit Bildern und der Uhr reisen · 29. Dezember 2026
 
 Die [36 neuen Geschichten](lehrplan/reiseaufgaben.md), Hinweise, Erklärungen und Bedienhilfen wurden mit KI eigens für das fiktive Reisespiel erstellt. Die Zeiten sind erfunden. Die Zählreihen nutzen Systemsymbole und Emoji. Es wurden keine fremden Fahrpläne, Tonaufnahmen oder Bilddateien übernommen. Die bestehenden Quellen der Wissenskarten bleiben unverändert. Unabhängige Prüfung offen.
+
+## Satz und Bild · 29. Dezember 2026
+
+Die 288 Beschreibungen in Deutsch, Englisch und Französisch, die Hilfen zum Satzbau und die [acht Übungshefte](lehrplan/satzbilder.md) wurden mit KI für die 48 vorhandenen Motive erstellt. Die Gitarre ist eine Überarbeitung der eigenen Vektorzeichnung. Keine fremden Texte, Musikstücke oder Aufnahmen übernommen. Die Stimmen kommen über den bestehenden Vorlesedienst. Unabhängige Prüfung offen.

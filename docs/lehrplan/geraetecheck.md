@@ -1135,3 +1135,19 @@ Die [15 Prüfpunkte aus dem unterbrochenen Lauf](ipad-vergleich-6afaa79.md) sind
 4. In einer offenen Gruppe der Fragehilfe eine Karte wählen, die Erklärung wechseln und über eine verwandte Karte weitergehen. «Warum?» schreiben, den Vergleich öffnen, die Reihenfolge tauschen und zurückgehen. Titel, Quelle, Darstellungsart, Gruppe, Filter und Position des Einstiegs prüfen. Nach «Thema verlassen» darf die alte Folge nicht wieder erscheinen.
 
 5. Für den Mond die Darstellung mit den Kreisen öffnen und vergleichen. Vor jeder weiteren Wischbewegung muss der Anfang des Textes mit dem Halbmond im Lesebereich liegen. Den Schalter erst danach suchen. Bei der freien Deutschaufgabe der ersten Klasse «Fisch» eingeben, offen lassen und selbst vergleichen. Der Anfang der Rückmeldung soll ohne Nachscrollen lesbar sein. Beim Wechsel zum nächsten Thema und zurück muss der neue Versuch leer sein.
+
+## Vom Bild zum Satz und nach der Pause zurück · 4090ceb
+
+[Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4090ceb18c053f0adb9f98740aacad808c3cb2a1) · [Übungshefte](satzbilder.md) · [Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52570271877) · [Ältere Fehler und Startwerte](ipad-bildproben-ff556d5.md). Noch auszuführen mit grosser Schrift und schmalem Fenster, VoiceOver, Schaltersteuerung, externer Tastatur und ohne installierte Fremdstimme.
+
+1. Startzeit gemäss [Messplan](betriebsmessung.md) mit fünf neuen Prozessen und getrennten Ablagen erfassen. Prüfen, ob die Lernreise ohne Scrollen sichtbar ist und sich die Klasse öffnen lässt. Beim Wechsel zwischen Zug und Schiff die fünf Speichermessungen separat erfassen. Keine Werte aus anderen Profilen ergänzen.
+
+2. Auf der dritten Stufe zwischen Luzern und Bern wechseln. Im ersten Fall Englisch, im zweiten Französisch und jeweils Deutsch erwarten. In der fünften Klasse beide Fremdsprachen anbieten. Die gesprochene Anweisung auf Deutsch vom gesuchten Satz in der Zielsprache unterscheiden. Ton stoppen, das Blatt verlassen und auf verspätete Ansagen achten.
+
+3. Einen Bildtipp öffnen und eine Wahl markieren. Ohne Bestätigen beenden, neu öffnen und vor dem ersten Wischen die Oberkante des Hinweises und den Fokus prüfen. Danach die Wahl und das Fehlen einer Auflösung kontrollieren. Einen weiteren Versuch mit bestätigter Wahl beginnen. Beim Rückweg zuerst die Rückmeldung erwarten.
+
+4. Bei «Satz und Bild» ein anderes Bild wählen. Nach dem Bestätigen beide Beschreibungen vergleichen. Das Motiv muss nach den ersten sechs Aufgaben mit einer anderen Beschreibung und anderen Antwortplätzen erscheinen. Ein reiner Vorlesewunsch löst keine Wiederholung aus.
+
+5. «Satz nachbauen» öffnen. Die vollständige Vorlage darf jetzt auch oberhalb der Übung nicht lesbar sein. Aufdecken, zudecken, zwei Teile vertauschen, vergleichen und das letzte Stück zurücknehmen. Ein zweiter abweichender Versuch öffnet die Liste. Zudecken muss auch diese Liste verbergen. Dann korrigieren und neu mischen. Den Bildbericht vor und nach dem Üben vergleichen.
+
+6. Die drei weiteren [Fehler aus den Fachproben](ipad-bildproben-ff556d5.md) getrennt nachstellen. Bei der Hausaufgabe «Perlen» abspeichern, die App beenden, die Aufgabe öffnen und auf «Weiter» tippen. Die Skizze bei ausgeschalteter Erkennung öffnen und wieder entfernen. Bei «Hell und Dunkel» A1 hellgelb und B1 dunkelblau setzen. Die alte Wirkung muss nach dem zweiten Feld verschwinden. Danach «lebhaft» wählen und im Vergleich prüfen.

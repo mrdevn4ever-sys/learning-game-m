@@ -1,5 +1,21 @@
 # Blocker
 
+## Offene Nachweise zu 4090ceb am 29. Dezember 2026
+
+[Stand 4090ceb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4090ceb18c053f0adb9f98740aacad808c3cb2a1) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-4090ceb.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52570271877)
+
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52570271877) liefert bisher kein Ergebnis zum aktuellen Produkt. Die 294 Gerätefälle, der unabhängige Abgleich von Bildschirm und Ton und der Test mit echten Unterbrüchen bleiben offen. Ein Simulatorlauf eines älteren Stands ist dafür kein Nachweis.
+
+- [Auf dem früheren Stand ff556d5](../docs/lehrplan/ipad-bildproben-ff556d5.md) scheiterten fünf UI-Fälle und die Speicherprobe beim Wegwechsel. Vier Startzeiten lagen über acht Sekunden. Der Fachlauf meldete Warnungen zur Ausführungspriorität. Aktuelle Wiederholungen und unabhängige Gerätemessungen fehlen.
+
+- Die [geschützte Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569105108/job/162656163979) meldet zwei historische Quellbindungen und die frühere Änderungsgrenze. Der heutige [Abgleich der geänderten Bereiche](../docs/lehrplan/spannen.md) ersetzt die unabhängige Revisionsbindung von ADR 0011 nicht.
+
+- Für die [13 Kriterien](../docs/lehrplan/abnahme.md) fehlen unter anderem die unabhängige Unterrichtsprüfung, verdeckte Handschriftgruppen, die Beobachtung der praktischen Aufgaben, die Prüfung der Bedienungshilfen, der Elternberichte, der Rechte und des Datenschutzes. Die zusätzlichen Gegenrechnungen und Lesungen der Sachfragen, Medienkarten, Hörnamen, Reiseaufgaben und Satzbilder sind KI-Durchgänge.
+
+- Die GitHub-Suche zeigt beide privaten Projekte für Prüfung und Archiv. Ihre Existenz bestätigt keine getrennten Rollen oder wirksamen Freigaberegeln. Es liegen keine Bestätigungen der geschützten Release-Umgebung, der Apple-Mitgliedschaft, der Signierberechtigung oder des Zugriffs auf App Store Connect für diesen Build vor. Die Diagnosezweige können weder signieren noch hochladen. Ein verarbeiteter interner Build fehlt.
+
+Die folgenden Einträge gehören zu früheren Ständen.
+
 ## Offene Nachweise zu 638f449 am 29. Dezember 2026
 
 [Stand 638f449](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-638f449.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311)

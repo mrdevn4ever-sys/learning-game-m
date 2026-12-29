@@ -285,3 +285,9 @@ Im Hörmenü werden Fach, Position, Themenliste, Kennung der verfügbaren Stimme
 Markierungen, Uhrschritte und Versuche in der zusätzlichen Aufgabe gehören nur zur geöffneten Übung. Sie verändern weder die Antwort am Halt noch den Bericht oder den gespeicherten Bucheintrag. Die bestehenden Regeln für den eigentlichen Ausflug gelten weiter. Für die einzelne Ansage am Halt bekommt der Vorlesedienst den angeforderten Abschnitt. Die Erklärung kann die bestätigte Wahl enthalten. Es gibt kein Aufnahmefeld.
 
 Der Rückweg in der Fragehilfe verwendet die Karten aus dem festen Bestand und ihre Darstellung. Suchtexte werden nicht in diesen Verlauf geschrieben. Die Rückkehr zur Frageliste verwendet die offene Gruppe und den gewählten Einstieg. Das Zurücksetzen verwirft die Folge der Karten. Unabhängig zu prüfen sind ein Unterbruch, ein Gerätewechsel, die Ansage nach dem Verlassen und das Verhalten bei einer privaten Eingabe.
+
+## Sätze und Bilder · 29. Dezember 2026
+
+«Satz und Bild» ist eine weitere Spielart im bestehenden lokalen Bildheft. Die Sprachwahl gehört zum Spiel. Wie bei einer Wortwahl bleiben Gruppennummer, Profilbezug, getätigte Schritte und bestätigte Wahl im selben lokalen Speicher. Die Ansicht für Erwachsene und der Textbericht verwenden die bestätigten Bildwahlen. Der Vorlesewunsch zur Aufgabe bleibt von der tatsächlichen Wiedergabe getrennt. Eine zusätzlich angehörte Erklärung oder ein Tipp wird nicht als Abspielen der Aufgabe protokolliert.
+
+Die drei frei gelegten Satzteile, ihre Reihenfolge, die Vergleiche und der Zustand der Vorlage werden nur in der geöffneten Ansicht verwendet. Die Schaltfläche zum Hören der eigenen Reihenfolge übergibt dem Vorlesedienst ausschliesslich vorgegebene Satzteile. Beim Verlassen gehen sie zurück in die Auswahl. Weder ein Mikrofon noch eine Übertragung an einen eigenen Server ist vorgesehen. Die Geräteprüfung bleibt offen.

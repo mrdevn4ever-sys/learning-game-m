@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Sätze verstehen, Bilder wählen und nach der Pause zurückkehren · 29. Dezember 2026
+
+[Stand 4090ceb](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4090ceb18c053f0adb9f98740aacad808c3cb2a1) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-4090ceb.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52570271877)
+
+Zum [Bildwortschatz](../docs/lehrplan/bildweg.md) gehören 288 neue Beschreibungen für 48 Motive in Deutsch, Englisch und Französisch. Die [acht Hefte](../docs/lehrplan/satzbilder.md) enthalten dieselben Sätze. Eine geöffnete Hilfe oder eine abweichende Wahl bringt das Motiv mit neuer Beschreibung zurück. Eine optionale Satzübung bleibt ausserhalb des Berichts.
+
+Im ersten Versuch scheiterte ein neuer Speichertest an einem unzulässigen Bildprofil. Er prüft jetzt die Ablehnung und zusätzlich das Speichern mit einem gültigen Profil. Auf dem aktuellen Stand bestanden alle 2’018 [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569105108/job/162656163943) in 195 Gruppen. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569540719/job/162657718027) bestätigte auch 288 Satzaufgaben, 1’728 Reihenfolgen und 1’056 erkannte Änderungen in Heftkopien. Die geschützte Quellprüfung meldet drei Fehler.
+
+Die [älteren Geräteproben](../docs/lehrplan/ipad-bildproben-ff556d5.md) zeigen zwei Probleme beim Bildtipp und drei weitere bei den Hausaufgaben und der Bildwirkung. In der damaligen Betriebsprobe überschritten vier von fünf Starts die Grenze. Eine Arbeitsspeicherprobe scheiterte. Als Nächstes die Auswahl der Bildwirkung, die Rückkehr zur Skizze und das Fortsetzen der Textaufgabe mit dem gemeldeten Ablauf abgleichen. Die 13 Kriterien bleiben offen.
+
 ## Am Halt weiterüben und zur Wissenskarte zurückkehren · 29. Dezember 2026
 
 [Stand 638f449](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-638f449.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311)
