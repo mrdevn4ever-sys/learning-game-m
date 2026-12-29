@@ -3100,6 +3100,45 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("deutschpaar-fund", app).exists)
     }
 
+    @MainActor func testDeutschUmlautBeideBeschriftungenUndRueckkehrZurEingabe() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let klasse = app.buttons["6. Klasse"]
+        XCTAssertTrue(klasse.waitForExistence(timeout: 8))
+        klasse.tap()
+        warteAufText("lernreise-klasse", "6. Klasse", app)
+        tippe("lernreise-deutsch", app)
+        eingeben("station-suche", "D.5.E.1.d", app)
+        warteAufText("station-vorschlag", "Ein Wort zeigt den Weg", app)
+        tippe("station-vorschlag", app)
+        tippe("station-weiter", app)
+        warteAufText("station-frage", "Stammregel", app)
+        XCTAssertFalse(element("station-wahl-0", app).exists)
+        XCTAssertFalse(element("station-ton-Erste Antwort", app).exists)
+        tippe("station-optionen", app)
+        // Die Kennung folgt der Schreibweise, auch nach einer zufälligen Vertauschung.
+        warteAufText("station-wahl-0", "A mit zwei Punkten", app)
+        warteAufText("station-wahl-1", "E wie Emil", app)
+        tippe("station-wahl-1", app)
+        tippe("station-selbst-schreiben", app)
+        XCTAssertTrue(finde("station-auswahl-gesehen", app).exists)
+        XCTAssertTrue(element("station-wahl-1", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("station-ton-Zweite Antwort", app).exists)
+        XCTAssertFalse(element("station-ergebnis", app).exists)
+        tippe("station-optionen", app)
+        XCTAssertFalse(finde("station-bestaetigen", app).isEnabled)
+        warteAufText("station-wahl-1", "E wie Emil", app)
+        tippe("station-wahl-1", app)
+        tippe("station-bestaetigen", app)
+        warteAufText("station-grund", "E wie Emil", app)
+        warteAufText("station-grund", "A mit zwei Punkten", app)
+        warteAufText("station-weg-auftrag", "Selbstlaut", app)
+        XCTAssertFalse(element("station-fragehilfe-weg", app).exists)
+        tippe("station-fragehilfe", app)
+        warteAufText("station-fragehilfe-weg", "kreise das a ein", app)
+        XCTAssertFalse(element("station-kontrolle", app).exists)
+    }
+
     @MainActor func testDeutschHoertextBleibtBisZumMitlesenVerdeckt() {
         let app = start()
         tippe("lernreise-deutsch", app)
