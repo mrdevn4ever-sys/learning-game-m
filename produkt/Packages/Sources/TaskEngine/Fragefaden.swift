@@ -292,6 +292,8 @@ public struct Fragefaden: Sendable, Equatable {
     public let seite: Lernsuche.Treffer?
     public let sicht: Sicht
     public var titel: String {
+        // Der Titel der Leseseite kann die Antwort schon nennen.
+        if sicht == .irrtum, let s = seite, aussage != nil { return "Aussage prüfen · " + s.lektion.fach.titel }
         if let seite, case .wort(let paar) = seite.art, sicht == .anders || sicht == .zeigen {
             return seite.lektion.fach.titel + " · " + paar.deutsch
         }
@@ -336,7 +338,7 @@ public struct Fragefaden: Sendable, Equatable {
         return Aussageprobe.für(s.lektion)
     }
     public var quelle: String {
-        if sicht == .irrtum, let s = seite, aussage != nil { return s.quelle + " · Aussageprobe" }
+        if sicht == .irrtum, let s = seite, aussage != nil { return "Chnobel · Aussageprobe · " + s.lektion.id }
         return karte?.herkunft ?? seite?.quelle ?? ""
     }
     public var fach: Reisefach {
@@ -553,7 +555,13 @@ public extension Lernsuche {
             let seiten: Ergebnis = paar == nil && (titelPasst || (karte == nil && ideen.isEmpty))
                 ? Self.lernseiten(antwort.antwort) : .unbekannt
             let faden: Fragefaden?
-            if karte == nil, case .gefunden(let t) = seiten { faden = Fragefaden(t) } else { faden = karte }
+            if karte == nil, case .gefunden(let t) = seiten {
+                let blattseite = Fragefaden(t)
+                // Aus dem Blatt nur den Modus derselben Katalogseite übernehmen.
+                if let a = antwort.faden, a.seite == t, a.sicht == .irrtum, blattseite.aussage != nil {
+                    faden = blattseite.wechseln(.irrtum)
+                } else { faden = blattseite }
+            } else { faden = karte }
             guard seiten != .unbekannt || karte != nil || !ideen.isEmpty || paar != nil || antwort.bild != nil ||
                     !antwort.sprache.isEmpty || !antwort.sachwissen.isEmpty || !antwort.stellen.isEmpty else { return nil }
             ort = blatt.kanton
@@ -580,6 +588,7 @@ public extension Lernsuche {
                 return "Begriffe für den Vergleich wählen"
             }
             if !fund.vorschläge.isEmpty || fund.bild?.istVorschlag == true { return "Vorschläge im Lernmaterial prüfen" }
+            if let f = fund.faden, f.sicht == .irrtum, f.aussage != nil { return f.titel }
             if let k = fund.faden?.karte { return "Nachlesen · " + k.titel }
             if case .nachfragen = fund.antwort { return "Was meinst du genau? Bedeutung wählen" }
             if fund.bild != nil { return "Bild und Wörter anschauen" }

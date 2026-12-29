@@ -4902,7 +4902,9 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("wissen-quelle", "deutsch-1-reim-v1", app)
         warteAufText("wissen-text-irrtum", "Hand", app)
         tippe("lernsuche-lernen", app)
+        warteAufText("lernen-titel", "Reimen sich Haus und Hand", app)
         warteAufText("aussage-frage", "Hand", app)
+        XCTAssertFalse(element("lernen-wissen", app).exists)
         XCTAssertFalse(element("aussage-ergebnis", app).exists)
         XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
     }

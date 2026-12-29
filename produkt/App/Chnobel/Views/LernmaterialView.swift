@@ -219,10 +219,10 @@ struct LernlektionView: View {
     @State private var erwartet: Int?
 
     private let grund: String?
-    private let aussageOffen: Bool
+    @State private var aussageOffen: Bool
     init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, grund: String? = nil,
          aussageOffen: Bool = false) {
-        self.aussageOffen = aussageOffen
+        _aussageOffen = State(initialValue: aussageOffen)
         self.grund = grund
         self.lektion = lektion
         var blatt = Lernseite()
@@ -260,10 +260,23 @@ struct LernlektionView: View {
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    kopf.id("kopf")
-                    abschnitte
-                    inhalt
-                    navigation
+                    if aussageOffen, let probe = Aussageprobe.für(lektion) {
+                        Text(probe.kurzfrage).font(.title.bold()).accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("lernen-titel")
+                        AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: true)
+                            .id("frage-" + lektion.id)
+                        Text("Chnobel · Aussageprobe · " + lektion.id).font(.footnote)
+                        Button("Zur ganzen Lernseite mit Erklärung") {
+                            gelesen.stoppe()
+                            wechseln(.verstehen)
+                            aussageOffen = false
+                        }.frame(minHeight: 44).accessibilityIdentifier("aussage-lesen")
+                    } else {
+                        kopf.id("kopf")
+                        abschnitte
+                        inhalt
+                        navigation
+                    }
                 }
                 .frame(maxWidth: 680, alignment: .leading)
                 .padding(20)
@@ -507,12 +520,11 @@ struct LernlektionView: View {
             }
             hören
         case .mitmachen:
-            if !aussageOffen { block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch") }
+            block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
             if let probe = Aussageprobe.für(lektion) {
-                AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: aussageOffen)
+                AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: false)
                     .id("probe-" + lektion.id)
             }
-            if aussageOffen { block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch") }
             werkzeug
             Lernentwurf(notiz: $zusammen).id("begleitet")
             if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }

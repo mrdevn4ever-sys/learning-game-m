@@ -450,6 +450,47 @@ struct LektionsheftTests {
         }
     }
 
+    @Test func farbfrageVeraetVorDerWahlKeineLoesung() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 2)
+        let f = try #require(index.auskunft("Was passiert, wenn ich weisse Deckfarbe in Blau mische?").faden)
+        let seite = try #require(f.seite)
+        #expect(seite.lektion.id == "gestalten-2-mischung-v1")
+        #expect(f.quelle.contains(seite.lektion.id) && f.titel.contains("Aussage prüfen"))
+        for t in [f.titel, f.text, f.quelle] {
+            #expect(!t.lowercased().contains("heller") && !t.contains(seite.lektion.titel))
+        }
+        #expect(f.wechseln(.kurz).titel == seite.lektion.titel)
+    }
+
+    @Test func hausaufgabeUebernimmtDieAussageOhneEigenenText() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 6)
+        var b = Hausblatt(kanton: .luzern, klasse: 6)
+        b.weg = "Mein eigener Weg bleibt hier."
+        var gefunden = Set<String>()
+        for ort in Reisekanton.allCases {
+            let lokal = Lernsuche(kanton: ort, stufe: 6)
+            var blatt = Hausblatt(kanton: ort, klasse: 6)
+            blatt.weg = b.weg
+            for probe in Aussageprobe.katalog.values {
+                let antwort = lokal.auskunft(probe.kurzfrage)
+                guard antwort.faden?.aussage?.id == probe.id else { continue }
+                blatt.auftrag = probe.kurzfrage
+                let fund = try #require(Lernsuche.Hausfund(blatt, in: lokal), "\(probe.id)")
+                let f = try #require(fund.öffnen(ort, 6)?.faden)
+                #expect(f == antwort.faden && f.sicht == .irrtum && f.titel == fund.titel)
+                #expect(!f.text.contains(blatt.weg) && f.aussage?.wahl == nil)
+                let anderer: Reisekanton = ort == .luzern ? .bern : .luzern
+                #expect(fund.öffnen(anderer, 6) == nil && fund.öffnen(ort, 5) == nil)
+                gefunden.insert(probe.id)
+            }
+        }
+        #expect(gefunden.count == 50)
+        b.auftrag = "Reimen sich Haus und Hand?"
+        #expect(Lernsuche.Hausfund(b, in: index)?.öffnen(.luzern, 6)?.faden?.aussage?.id == "deutsch-1-reim-v1")
+        b.weg = "Meine Adresse ist hier."
+        #expect(Lernsuche.Hausfund(b, in: index) == nil)
+    }
+
     @Test func kurzePrueffragenUndAussagenImAktivenFach() throws {
         var ids = Set<String>()
         for ort in Reisekanton.allCases {
