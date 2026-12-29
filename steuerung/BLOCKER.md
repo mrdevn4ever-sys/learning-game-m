@@ -1,5 +1,16 @@
 # Blocker
 
+## Prüfergebnisse am 29. Dezember 2026
+
+[Produkt abc89d4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/abc89d41d746df349c1bdea489f63b9cb3f4c2c4) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
+
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52478033270) wartet. Der [Auftrag vom 28. Dezember](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) hat noch keinen Mac. Die zuvor [wartende Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52475153502) wurde in der gemeinsamen Warteschlange ohne ausgeführte Prüfungen abgelöst. Die 240 Bedienproben, 40 Speicherproben und zehn Tonfälle sind im [Plan](../docs/lehrplan/ipadfolgen-abc89d4.json) enthalten.
+- [551 von 554 historischen Prüfungen](../docs/lehrplan/betriebsnachweis-abc89d4.md) bestanden. Zwei beanstanden die früheren App-Quellen, eine die Änderungsliste. Die [Bereiche](../docs/lehrplan/spannen.md) betreffen 1’738 Pfade. Die Freigabe erfordert eine unabhängige Bindung und einen gemeinsamen Pflichtlauf.
+- Ausstehend bleiben die fachliche Tiefe in beiden Kantonen, die unabhängigen Belege für Aussagen und Leistungen, Handschrift mit verdeckten Gruppen, Bildschirm, Stimme, Bedienungshilfen, Datenschutz und Rechte.
+- Die geschützte GitHub-Umgebung und App Store Connect sind aus der letzten Zugriffsprüfung weiterhin unbestätigt. Weder das signierte Archiv noch die interne Verarbeitung bei Apple sind belegt. Keine Einladung oder Veröffentlichung.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Entwicklungsstand 153100b am 29. Dezember 2026
 
 [Produkt 153100b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/153100b9dd19bf2e9e3e51fc635afd60117b821d) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)

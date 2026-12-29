@@ -1,6 +1,6 @@
 # Chnobel · Forscherheft
 
-[Produkt 153100b](abnahme.md) · [Vergleich in der App](forschertransfer.md) · [216 kantonale Fundstellen](forschertransfer.tsv)
+[Produkt abc89d4](abnahme.md) · [Vergleich in der App](forschertransfer.md) · [216 kantonale Fundstellen](forschertransfer.tsv)
 
 Hier stehen 108 offene Aufträge für das Gespräch, eine Zeichnung oder einen Versuch auf Papier. Jeder Auftrag gehört zu einer Geschichte in Chnobel und ist eigenständig lösbar. Beim Vorlesen den Auftrag zuerst ohne Hinweis anbieten. Fragen Sie zum Beispiel «Wie bist du darauf gekommen?» oder «Was würdest du ändern, wenn …?». Erst danach gemeinsam die Hinweise ansehen. Andere schlüssige Lösungen sind möglich. Eine einzelne Beobachtung ergibt keine Note.
 
@@ -10,7 +10,7 @@ In **Forscherfälle** den Schalter **Papieraufträge ohne Eintrag** einschalten.
 
 Der Auftrag funktioniert auf Papier, mit der Tastatur, als Skizze oder im Gespräch. Die App nimmt weder Sprache auf noch vergibt sie für diese Arbeit Punkte. **Ich habe es ausprobiert** und **Ich möchte eine Hilfe** leiten unterschiedlich zur selben Rückfrage. Der Hinweis für Erwachsene öffnet sich erst auf Wunsch. Beim Weiterarbeiten wird er wieder verdeckt. Der Entwurf bleibt sichtbar, wenn man sein Feld wieder öffnet. Text und Striche werden beim Wechseln der App gelöscht. Vor dem Schliessen über die Taste fragt Chnobel bei einem vorhandenen Entwurf nach.
 
-[Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474324636/job/162333250927) · [Nummern und Klassen beider Kantone](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474608490/job/162334201408) · [Geräteproben](geraetecheck.md)
+[Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686126) · [Nummern und Klassen beider Kantone](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52477110409/job/162342432243) · [Geräteproben](geraetecheck.md)
 
 ## Aufträge
 
@@ -1370,7 +1370,7 @@ Die Ausgabe beginnt mit `FORSCHERHEFT-V1 108 72 324`. Danach folgt die SHA-256-P
 
 ## Zuordnung und Grenzen
 
-Für jeden der 108 Ausgangsfälle wurde der Stufencode in den vorhandenen Registern von [Luzern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/153100b9dd19bf2e9e3e51fc635afd60117b821d/docs/lehrplan/stufen-LU.tsv) und [Bern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/153100b9dd19bf2e9e3e51fc635afd60117b821d/docs/lehrplan/stufen-BE.tsv) genau einmal gefunden. Bei 36 Fällen wurde die dortige Werkstattkennung verglichen. Für die übrigen 72 Fälle wurden in der [Falltabelle](https://github.com/mrdevn4ever-sys/learning-game-m/blob/153100b9dd19bf2e9e3e51fc635afd60117b821d/docs/lehrplan/forscherfaelle.tsv) je Kanton Kennung, Titel, Klasse, Code, Lernziel, Grenze, Station und Quellenangaben überprüft. Die [neue Tabelle](forschertransfer.tsv) übernimmt die Fundstellen einschliesslich der Blattangaben in der Schreibweise des Registers. Sie bezieht sich auf den Ausgangsfall. Sie ist keine erneute Sichtprüfung der Originale und kein unabhängiges fachliches Urteil über die Zusatzaufgaben.
+Für jeden der 108 Ausgangsfälle wurde der Stufencode in den vorhandenen Registern von [Luzern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/abc89d41d746df349c1bdea489f63b9cb3f4c2c4/docs/lehrplan/stufen-LU.tsv) und [Bern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/abc89d41d746df349c1bdea489f63b9cb3f4c2c4/docs/lehrplan/stufen-BE.tsv) genau einmal gefunden. Bei 36 Fällen wurde die dortige Werkstattkennung verglichen. Für die übrigen 72 Fälle wurden in der [Falltabelle](https://github.com/mrdevn4ever-sys/learning-game-m/blob/abc89d41d746df349c1bdea489f63b9cb3f4c2c4/docs/lehrplan/forscherfaelle.tsv) je Kanton Kennung, Titel, Klasse, Code, Lernziel, Grenze, Station und Quellenangaben überprüft. Die [neue Tabelle](forschertransfer.tsv) übernimmt die Fundstellen einschliesslich der Blattangaben in der Schreibweise des Registers. Sie bezieht sich auf den Ausgangsfall. Sie ist keine erneute Sichtprüfung der Originale und kein unabhängiges fachliches Urteil über die Zusatzaufgaben.
 
 ### Fälle und Stationen mit unterschiedlicher Klasse
 

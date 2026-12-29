@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Zugänglichkeit und Quellenprüfung am 29. Dezember 2026
+
+[Produkt abc89d4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/abc89d41d746df349c1bdea489f63b9cb3f4c2c4) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-abc89d4.md)
+
+- Der Jahresauftrag zeigt beim Nachlesen wieder die ersten Bilder. Vorlesetasten und Bruchregler haben eindeutige Beschriftungen. Die Fragehilfe führt zur Rückmeldung. Das Profilmenü lässt sich scrollen. Bei offener Suche stehen alle Treffer unter dem Feld.
+- [1’839 Paketprüfungen in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686126), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. Der [Vergleich der Aufgabenpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476906936/job/162341747541) umfasst 20’864 Abgaben und 11’736 Zeitvarianten.
+- [34 zusätzliche Quellenprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686054) bestanden. Der historische Pflichtlauf meldete drei Fehler. Die [Geräteprüfung](../docs/lehrplan/geraetecheck.md) beschreibt die automatische und die manuelle Prüfung. Ein Apple-Ergebnis steht aus.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Jahresaufträge und Ideenvergleich am 29. Dezember 2026
 
 [Produkt 153100b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/153100b9dd19bf2e9e3e51fc635afd60117b821d) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-153100b.md)

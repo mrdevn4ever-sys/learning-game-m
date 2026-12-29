@@ -885,3 +885,20 @@ Die [drei Bedienproben](../../produkt/App/ChnobelUITests/LernmaterialUITests.swi
 3. Nach passender Wahl und unsicherer zweiter Einschätzung muss der Tipp sichtbar sein. Beim Abweichen erklärt die App den freien Platz im Korb. Beim Rückweg muss die ursprüngliche Wahl passen. Ein neuer Versuch darf keine Antwort des Vergleichs enthalten.
 
 Zusätzlich am Gerät mit VoiceOver, grosser Schrift und Schaltersteuerung die Sprünge zur Hilfe, zum Grund und zurück zum Rückblick prüfen. In Englisch und Französisch die Aussprache der einzelnen Stücke kontrollieren. Nach Unterbrechungen darf die flüchtige Auswahl nicht als bestätigte Antwort zurückkehren.
+
+## Bedienung bei grosser Schrift und mit Hilfsmitteln · abc89d4
+
+Die [neue Bedienprüfung](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) in Gruppe zehn fordert die vergrösserte Schriftstufe Accessibility XL an. Sie ruft die vollständige automatische Prüfung ohne Ausnahmefilter bei vier sichtbaren Zuständen auf. Das sind die Profilwahl, die Lernreise, der Einstieg in den ersten Jahresauftrag zu Natur, Mensch, Gesellschaft und die Arbeitsansicht. Der [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52478033270) hat noch kein Ergebnis. Schriftstufe und Bedienbarkeit am Gerät sind separat festzustellen.
+
+| Ablauf am Gerät | Erwartete Beobachtung | Automatisierter Anteil |
+|---|---|---|
+| Bei grosser Schrift das Profilmenü öffnen, bis zum letzten Tier navigieren und zurückkehren | Alle Tiere bleiben erreichbar. Nur das aktive Tier wird als ausgewählt angesagt. | Aktives Profil und sichtbarer Ausschnitt |
+| In Natur, Mensch, Gesellschaft 1 beim zweiten Auftrag den ersten aufklappen und wieder schliessen | Beim ersten Auftrag gibt es Falter, Schnecke und Amsel. Der braune Käfer gehört zum zweiten Auftrag. Die Lösung bleibt verdeckt. | Bildbeschreibungen, Trennung der beiden Aufträge und Schliessen |
+| Beim Ideenvergleich beide Hilfen öffnen und die Vorlesetasten mit VoiceOver durchgehen | Frage, Tipp, Teilschritt und beide Ideen sind unterscheidbar. Stopp nennt den Bezug. Beim App-Wechsel verschwindet die flüchtige Wahl. Nach der Rückkehr beginnt die Navigation wieder beim Rückblick. | Beschriftungen bei verfügbarer Stimme und Hinweis bei fehlender Stimme |
+| Ohne englische oder französische Stimme einen Sprachauftrag öffnen | Die fehlende Sprache wird angezeigt. Mitlesen und übrige verfügbare Stimmen bleiben nutzbar. | Manuell |
+| In der Fragehilfe nacheinander eine persönliche Angabe und «Hilfe bitte» eingeben | Die Eingabe wird geleert. Der jeweilige Hinweis ist ohne Wischen sichtbar und wird fokussiert. | Sichtbarer Anfang vor jeder Hilfssuche |
+| Bei 35 geteilt durch 6 die getrennten Felder einschalten und zweimal 5 jeweils mit Eingabetaste eingeben | Der erste Tastendruck führt zum Rest, der zweite zur passenden Rückmeldung. Die Prüftaste führt zum gleichen Ergebnis. | Tastenfolge, Prüftaste und sichtbarer Anfang der Rückmeldung |
+| Die Bruchstreifen in einem schmalen Fenster öffnen, alle vier Regler ändern und die Gesamtzahl senken | Nummer, Bedeutung und Wert des einzelnen Reglers sind eindeutig. Die Zahl der gefärbten Teile überschreitet die Gesamtzahl nie. | Manuell |
+| Bei mindestens sieben offenen Aufgaben erst den jüngsten Titel, dann ein fehlendes Wort suchen und «Alle zeigen» wählen | Die Navigation erreicht alle gefilterten Treffer unter dem Feld. Der jüngste Treffer erscheint einmal. Ohne Treffer ist eine Meldung sichtbar. Nach dem Zurücksetzen steht die jüngste Aufgabe wieder oben. | Manuell |
+
+Bei der unabhängigen Prüfung für jede Zeile Gerät, Systemversion, Ausrichtung, tatsächliche Schriftgrösse, Profil und verwendetes Hilfsmittel festhalten. Die Prüfung auch ohne Ton, mit Hardwaretastatur und mit Schaltersteuerung wiederholen. Nur synthetische Eingaben verwenden.

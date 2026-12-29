@@ -53,3 +53,9 @@ Der Modus mit `--export` liest vollständige Git-Baumexporte und prüft die für
 [Anleitung und Grenzen](../../../../docs/lehrplan/spannen.md) · [Stand 5309ad1](../../../../docs/lehrplan/spannen-5309ad1.json)
 
 Das zusätzliche Werkzeug spannen.py prüft die Erhaltung vor der Berechnung. Es liest nur vollständige, zu einem Git-Commit gehörende Quellen und benötigt dieselbe Python-Umgebung wie erhaltung.py. Die Schalter --details und --vergleichen erlauben den lokalen Vergleich der Einzelbereiche. Das Kurzformat enthält Prüfsummen und Zählungen. Eine externe Bestätigung lässt sich daraus nicht ableiten.
+
+## Kontrollierte Revisionsdatei und Pfadnamen
+
+Die festgelegte Fassung der Revisionsdatei aus [b8580c2](https://github.com/mrdevn4ever-sys/learning-game-m/blob/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2/produkt/werkzeuge/ci/phase0-source-revision-01.json) umfasst 274’071 Bytes. Vor dem Lesen wird die gesamte Datei mit SHA-256 `99648172a3d69854356181f3e4ffdc1d4ad764fd7d92909badd460675464ec28` abgeglichen. Die Bindung gilt für beide Vergleichsprogramme und die Erhaltungsprüfung einschliesslich des Exportwegs. Sie belegt keine Herkunft eines fremden Exports.
+
+Der Git-Vergleich weist auch unterschiedliche Schreibweisen gemeinsamer Ordner und die doppelte Belegung als Datei und Verzeichnis ab. Die [Tests](test_release_pruefen.py) verändern fünf Felder einzeln, prüfen die Startliste getrennt von erfolgreich gemeldeten Fällen und vergleichen beide Mengen geänderter Pfade mit Git ohne Umbenennungserkennung. Im [Durchlauf für abc89d4](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686054) bestanden die zehn Prüfungen des ersten Vergleichs, die 16 des zweiten und die acht zur Erhaltung. Anschliessend schlugen drei der 554 historischen Pflichtprüfungen fehl. Die Vorgaben zur Freigabe bleiben unverändert.

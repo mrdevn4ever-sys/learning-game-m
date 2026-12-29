@@ -1,6 +1,6 @@
 # Nach dem Jahresauftrag zwei Ideen vergleichen
 
-[Produkt 153100b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/153100b9dd19bf2e9e3e51fc635afd60117b821d) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474324636/job/162333250927) · [Lesung und Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474608490/job/162334201408) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52475153502)
+[Produkt abc89d4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/abc89d41d746df349c1bdea489f63b9cb3f4c2c4) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686126) · [Lesung und Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52477110409/job/162342432243) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52478033270)
 
 Unter **Lernchecks und Jahresbilanz** das Fach öffnen. Nach dem ersten Auftrag, der Kontrollfrage, dem Vergleich, einer zweiten Anwendung und der eigenen Einschätzung erscheint **Zwei Ideen vergleichen**. Die Übung ist freiwillig. Sie lässt sich auch beim erneuten Öffnen des Rückblicks wählen.
 
