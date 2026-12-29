@@ -9,7 +9,7 @@ LETZTE_AKTUALISIERUNG: 2026-12-29
 
 [Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](../docs/lehrplan/tonanzeige-8a9d79b.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-8a9d79b.json)
 
-Die Anzeige «Kein Ton» folgt nur dem letzten bestätigten Ausfall. Beim Mondbeispiel werden Tastenart, Auswahl und Bedienbarkeit getrennt geprüft. Die Inhalts- und Zuordnungsprüfung ist bestanden. Beim letzten Abruf lief die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52629592159/job/162864262310) für 2’102 Tests noch. Vollständigen Bericht und beide XML-Auswertungen nach Abschluss prüfen. Keine Apple-Ausführung für 8a9d79b. Am 29. Dezember um 22.43 Uhr UTC waren aus 16 früheren iPad-Läufen vier Jobs aktiv und 14 eingereiht. Acht Läufe hatten noch keine Jobs. Kein zusätzlicher Mac-Auftrag in dieser Runde.
+Die Anzeige «Kein Ton» folgt nur dem letzten bestätigten Ausfall. Beim Mondbeispiel werden Tastenart, Auswahl und Bedienbarkeit getrennt geprüft. Der Paketlauf mit 2’102 Tests sowie die Inhalts- und Zuordnungsprüfung sind bestanden. Keine Apple-Ausführung für 8a9d79b. Am 29. Dezember um 22.43 Uhr UTC waren aus 16 früheren iPad-Läufen vier Jobs aktiv und 14 eingereiht. Acht Läufe hatten noch keine Jobs. Kein zusätzlicher Mac-Auftrag in dieser Runde.
 
 Nächster Schritt ist die Auswertung der ältesten offenen Fehler und der Bildanleitung im [Vorgänger](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225). Bei freier Kapazität die vorbereitete gemeinsame Probe für 8a9d79b mit fünf Bedienfällen und vier Betriebsproben ausführen. Die elf Gruppen bleiben gesondert zu prüfen. Den Vorgänger nie als Nachweis für 8a9d79b zählen.
 

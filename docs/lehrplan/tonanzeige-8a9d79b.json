@@ -4,15 +4,13 @@
   "inventar": "604f3848273d65f8ac4ae80742936f5169a621327cd5aaf0f5c6f2edaee08120",
   "werkzeuge": "e72dbb5c79031149cd6b7eb4d6a8a932f5cfd4a0",
   "freigabe": false,
-  "paketprüfung": {
-    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52629592159/job/162864262310",
-    "standzeit": "2026-12-29T22:49:58.655Z",
-    "status": "in_progress",
-    "vorgesehen": 2102,
-    "bildpaare": 289,
-    "alsBestandenGezählt": false
-  },
   "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52629592159/job/162864262310",
+      "tests": 2102,
+      "suiten": 198,
+      "bildpaare": 289
+    },
     "zuordnung": {
       "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52629959585/job/162865484316",
       "werkzeugtests": 68,
