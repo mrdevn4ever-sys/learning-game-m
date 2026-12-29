@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Wiederholen und Weiterüben am 29. Dezember 2026
+
+[Produkt 0f943f4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f943f48489dfb44f740d759adc3b2ed645d3659) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-0f943f4.md). Keine Freigabe.
+
+- Die Rückmeldung bietet in Luzern und Bern bei je 629 Stationen [direkte Wege zu weiteren Übungen](../docs/lehrplan/stationsplus.md). Offene Arbeiten stehen vorne. Bei einer Hilfe oder Unsicherheit können geführte Aufgaben zuerst erscheinen. Die [Tabelle mit 1’859 Verbindungen](../docs/lehrplan/stationsplus.tsv) enthält die jeweilige Fundstelle. Die [652 übrigen Stationen je Profil](../docs/lehrplan/stationsplus-ohne.tsv) sind getrennt aufgeführt.
+- Bevor ein neuer Versuch die zweite Aufgabe verdrängt, kann das Kind diese nach der Pause noch einmal ohne Lösung versuchen. Auch bei der Suche bleibt der letzte offene Titel erreichbar. Bei einer eigenen Eingabe nach dem Öffnen der Antwortauswahl wird diese Hilfe im Bericht vermerkt.
+- Bei 18 deutschen Kontrollfragen erkennt die App 68 zusätzliche Kurzformen. Bei zwei Fragen zu Anteilen erkennt die App gleichwertige Brüche. Die Anleitung für den Mittelwert in Klasse 6 wurde präzisiert. Die Kapitelaufgaben haben beim Vorlesen und Abspielen eine Stopptaste.
+- Bei fehlender Speicherbestätigung bleibt ein noch offener Entwurf in der Station oder im Aufgabenpaar zum Nachlesen verfügbar. Der [Nachweis am Gerät](../docs/lehrplan/geraetecheck.md) fehlt.
+- [1’696 Pakettests in 193 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190951991), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432027032/job/162193686202) verglich die Stationen und Übungsangebote mit den Registern. Sie verwarf 3’718 falsche Verweise und vier fehlerhafte Listen. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 24’164 Zeichenketten in 338 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432289904) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-0f943f4.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-0f943f4.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die Verarbeitung eines signierten internen Builds bei Apple bleiben offen.
+- Nächste Prüfung beim Eingang eines iPad-Protokolls. Die neun Gruppen einzeln auf Lücken, Unterbrechungen und die 39 früher aufgefallenen Testmethoden prüfen. Beim [Wechsel](../docs/lehrplan/stationsplus.md) die verdeckte Wiederholung, Entwürfe nach Speicherfehlern, Tonende und Rückkehr aus einer Zusatzübung prüfen.
+
 ## Quellenarbeit und Nachschlagen am 29. Dezember 2026
 
 [Produkt 734ac4a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/734ac4a6666489fc7a4953d21ce111cd7f3b4c82) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-734ac4a.md). Keine Freigabe.

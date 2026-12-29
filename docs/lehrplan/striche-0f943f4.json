@@ -1,0 +1,110 @@
+{
+  "art": "Offene Entwicklungsprobe an künstlichen Strichen",
+  "lauf": "52431230556",
+  "job": "162190951991",
+  "diagnose": "169b859a0a5908dd4c90e3164c312dacfdb0245a",
+  "werkzeug": "steuerung/werkzeuge/lernreise/striche/replay.py",
+  "fälleJeStand": 2074,
+  "unabhängigeAbnahme": false,
+  "automatischeBewertung": false,
+  "ergebnisse": [
+    {
+      "befund_offen_gemischt": {
+        "acht_zwei_schleifen": 3,
+        "nicht_zugeordnet": 2,
+        "null_ausserhalb_ovaltoleranz": 5,
+        "querabweichung+strichweg": 7
+      },
+      "fehlvorschlaege": {},
+      "laufwiederholung": "identisch",
+      "stand": "ee5493f7224202cbaa3b8d6a2f025dca44a38fcb",
+      "summen": {
+        "defekt": {
+          "abgelehnt": 7,
+          "n": 7
+        },
+        "folge": {
+          "n": 288,
+          "offen": 22,
+          "richtig": 266
+        },
+        "gemischt": {
+          "n": 720,
+          "offen": 17,
+          "richtig": 703
+        },
+        "gesperrt": {
+          "abgelehnt": 240,
+          "n": 240
+        },
+        "leer": {
+          "abgelehnt": 3,
+          "n": 3
+        },
+        "luecke": {
+          "abgelehnt": 96,
+          "n": 96
+        },
+        "unklar": {
+          "abgelehnt": 240,
+          "n": 240
+        },
+        "ziffer": {
+          "n": 480,
+          "offen": 10,
+          "richtig": 470
+        }
+      },
+      "zeilen_sha256": "6291cbcb4017daab4e552b6d9092d99f5c7483b6f206bc87be18bf05f999d4ba"
+    },
+    {
+      "befund_offen_gemischt": {
+        "acht_zwei_schleifen": 3,
+        "nicht_zugeordnet": 2,
+        "null_ausserhalb_ovaltoleranz": 5,
+        "querabweichung+strichweg": 7
+      },
+      "fehlvorschlaege": {},
+      "laufwiederholung": "identisch",
+      "stand": "0f943f48489dfb44f740d759adc3b2ed645d3659",
+      "summen": {
+        "defekt": {
+          "abgelehnt": 7,
+          "n": 7
+        },
+        "folge": {
+          "n": 288,
+          "offen": 22,
+          "richtig": 266
+        },
+        "gemischt": {
+          "n": 720,
+          "offen": 17,
+          "richtig": 703
+        },
+        "gesperrt": {
+          "abgelehnt": 240,
+          "n": 240
+        },
+        "leer": {
+          "abgelehnt": 3,
+          "n": 3
+        },
+        "luecke": {
+          "abgelehnt": 96,
+          "n": 96
+        },
+        "unklar": {
+          "abgelehnt": 240,
+          "n": 240
+        },
+        "ziffer": {
+          "n": 480,
+          "offen": 10,
+          "richtig": 470
+        }
+      },
+      "zeilen_sha256": "6291cbcb4017daab4e552b6d9092d99f5c7483b6f206bc87be18bf05f999d4ba"
+    }
+  ]
+}

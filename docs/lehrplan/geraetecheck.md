@@ -699,3 +699,21 @@ Die folgenden Bedienproben sind offen. Für jeden Schritt sichtbaren Inhalt, Fok
 | Sprachkarten | In Luzern 3 «touch» und in Bern 3 «un balai» suchen. Wort, deutsche Bedeutung und Beispiel getrennt starten und stoppen. Auch ohne passende Stimme testen. |
 | Zwei Belege und Sachlexikon | Auf jeder Karte den eigenen Beleg starten. Mehrere Sachwörter aufklappen. Kontrollieren, dass die richtige Taste und nur die beabsichtigte Ausgabe reagiert. |
 | Musik | Bei fehlgeschlagenem Ton die automatisch geöffnete Spur ausblenden und wieder einblenden. Bei Erfolg Klang und Vorlesen einzeln stoppen. |
+
+## Wiederholen und Weiterüben · 0f943f4
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f943f48489dfb44f740d759adc3b2ed645d3659) · [Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52432289904) · [Fachliche Beispiele und Register](stationsplus.md)
+
+Für den früheren [Stand a47a998](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a47a9982a988928c6bd3ca2143e2d9eaf85d19cd) ist das Ergebnis des [Mac-Paketjobs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/161786677897) inzwischen verfügbar. Am 28. Dezember bestanden dort der unsignierte iPadOS-Gerätebuild, der Doppeltipp mit verzögerter Tonspur, 1’358 Pakettests in 155 Suites und der unsignierte Simulator-Release-Build. Das ist kein Ergebnis der einzelnen UI- und Speicherfälle und kein Nachweis für 0f943f4. Der Build wurde auf diesem Weg weder für TestFlight signiert noch verteilt.
+
+Alle folgenden Gerätebelege stehen aus. Mit einem synthetischen Bildprofil arbeiten. Die erwarteten Ergebnisse einzeln mit Bild, tatsächlicher Sprachausgabe und den bestätigten Heftschritten vergleichen.
+
+| Bedienprobe | Erwartetes Verhalten |
+|---|---|
+| «Am Teich» nach dem Vergleich vor Ablauf der Pause erneut öffnen, abbrechen und wieder öffnen | Termin sichtbar. Kein zweiter Abruf vor der Zeit. Die alte Wahl und Frist bleiben nach Abbruch erhalten. Ein neuer Versuch beginnt erst nach der ausdrücklichen Wahl. |
+| Fällige Station über «Heute wiederholen» und die Fachliste, mit VoiceOver und grosser Schrift | Die frühere Antwort ist bis zur Wahl weder sichtbar noch zu hören. Zweite Aufgabe beginnen, pausieren und erneut aufrufen. Die erste Frage bleibt nach dem zweiten Vergleich fällig. |
+| Bei «Drei Brücken» die Zahl 7 eingeben, eine Antwort antippen, zweimal zwischen Wahl und Eingabe wechseln | Die unbestätigte Wahl verfällt. Die Zahl bleibt bis zum Weggang im Feld. Bei der Bestätigung erscheint der Vermerk über die vorher sichtbaren Antworten. |
+| Von «Drei Brücken» zum Aufgabenpaar und nach einem Tipp zurück | Der Vorschlag zeigt «Fortsetzen». Die alte Stationsantwort und der Termin bleiben gleich. Beim Wiedereinstieg ist nur die angeforderte Hilfe da. |
+| In Luzern und Bern Klasse 3 die Fremdsprachenkarte und den Satz zum selben Code öffnen | Richtige Sprache und Richtung. Kein verdecktes Beispiel, kein Eintrag bei Abbruch. Nach der ersten Satzabgabe steht das offene Satzpaar vorne. |
+| Speicherung bei einer normalen Eingabe, einer zweiten Aufgabe und einem Aufgabenpaar mit Testmitteln ablehnen | Warnung und noch geöffneter Entwurf bleiben lesbar. Keine Erfolgsmeldung, kein unbestätigter Eintrag. Abbruch des Schliessdialogs behält den Entwurf. Nach Verwerfen und Profilwechsel erscheint er nicht erneut. |
+| Im Kapitel den Auftrag vorlesen, Hörbeispiel oder Musik spielen und stoppen | Der Stopp ist beim Scrollen erreichbar. Vor Start bleibt die Anforderung ungeklärt. Ein bestätigter Start bleibt im Beleg. Nach Tonende verschwindet die Taste, bei erneutem Abspielen beendet ein alter Rückruf keinen neuen Ton. |

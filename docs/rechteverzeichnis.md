@@ -263,3 +263,7 @@ Die [Folgefragen](../produkt/Packages/Sources/TaskEngine/Kapitelfragen.swift) ü
 ## Aussagen zu den Wissenskarten · 734ac4a
 
 Die [Behauptungen und offenen Angaben](../produkt/Packages/Sources/TaskEngine/Quellenaussagen.swift) wurden für Chnobel verfasst. Die [Tabelle](lehrplan/quellenfragen.tsv) ordnet die redaktionellen Zusammenfassungen den Quellen der drei vorhandenen Bände zu. Die kurze Fundstelle ist ein Ausschnitt der Chnobel-Zusammenfassung. Es werden keine zusätzlichen Webseiten, Bilder, Tondateien oder Stimmendaten geladen.
+
+## Eingabehilfen und Stationswechsel · 0f943f4
+
+Eigene Bedien- und Hinweistexte, ergänzende [Kurzformen](../produkt/Packages/Sources/TaskEngine/Stationsantwort.swift) zu den vorhandenen Fragen und eine präzisierte Rechenhilfe. Die [Zusammenstellung](lehrplan/stationsplus.tsv) verweist auf die vorhandenen Stationen und ihre kantonalen Fundstellen. Die Wiedergabe verwendet die bestehenden Systemstimmen und Klangfolgen. Keine zusätzlichen Bild-, Ton- oder Lehrmitteldateien. Die unabhängige Rechteprüfung bleibt offen.

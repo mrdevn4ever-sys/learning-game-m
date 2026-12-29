@@ -173,3 +173,9 @@ Die [Vergleichsansicht](../lehrplan/kartenvergleich.md) verwendet nur lokale, fe
 ## Übung zur Antwortform
 
 Das Reisejournal erfasst die Anforderung der [Formhilfe](../lehrplan/formuebung.md) mit Versuch und Zeitpunkt. Die Auswertung unterscheidet die Anforderung vor der ersten oder vor der zweiten Abgabe. Es gibt keinen zusätzlichen gespeicherten Eingabetext, keine gespeicherte Wahl im Beispiel und keine gespeicherte Vermutung zur Fehlerursache. Die Hausaufgabenfassung schreibt keine Hilfsanforderung in das Reisejournal. Die festen Texte, die dem Kind angezeigt oder vorgelesen werden, stammen aus dem lokalen Katalog. Eine unabhängige Prüfung der Datenflüsse am Gerät steht aus.
+
+## Stationen und eigene Eingabe · 0f943f4
+
+[Aufgabenwechsel](../lehrplan/stationsplus.md). Die beiden neuen Schritte kennzeichnen die Rückkehr von den Antworttasten zum Eingabefeld und das erneute Anzeigen derselben Tasten. Die ursprünglich gewählte Reihenfolge bleibt erhalten. Der lokale Bericht nennt eine vorher geöffnete Auswahl. Die Auswertung speichert die Zuordnung zu einer Antwort, keinen zusätzlichen Rohtext oder Bruch. Die angebotenen Übungen haben keine eigene Verlaufsdatei. Bestätigte Schritte verwenden das jeweilige vorhandene Heft.
+
+Nach einer fehlgeschlagenen Speicherung können noch vorhandene Eingaben bis zum Verlassen des Blatts angezeigt werden. Das ist keine Wiederherstellung nach einem Neustart. Für den Entwurf der zweiten Aufgabe gilt weiterhin das Löschen beim Wechsel in den Hintergrund. Die [Geräteproben](../lehrplan/geraetecheck.md) sind offen.
