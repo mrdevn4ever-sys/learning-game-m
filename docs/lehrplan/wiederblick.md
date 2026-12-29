@@ -45,3 +45,9 @@ Bei unklarer Zeit zeigt die App einen Hinweis. Nach einem Rücksprung der Uhr ka
 [Zwölf Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52317693695/job/161804115086) decken unter anderem 120 Fach- und Klassenwege in beiden Profilen, alle 248 Einstiege zum zweiten Satz, beide Wortkartenrichtungen, einen Neustart, Zeitsprünge und den Wechsel des Kantons ab. Sie prüfen die Auswahl im Lernmodell. Die [vier neuen Prüfungen der Oberfläche](geraetecheck.md) und die Bedienung mit VoiceOver, grosser Schrift und Tastatur sind am iPad zu bestätigen. Die Auswahl eines Termins ist kein Nachweis für einen Lernerfolg.
 
 [Erweiterung 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Prüfung des Wiederaufrufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52346097197/job/161901483807). Das Heft berücksichtigt zur Jahresaufgabe jeweils den letzten Versuch im gewählten Kanton und in der aktuellen Klasse. Ein zurückgestelltes Gerät kann die Terminangabe ungültig machen. Bei einem solchen Rücksprung werden frühere Angaben beibehalten, ohne einen sicheren Abstand auszuweisen.
+
+## Plätze im Zug · a31833f
+
+Nach einem passenden Start mit 8 + 7 erscheint die Geschichte zu 8 + 5 auch bei den Anwendungen, sobald die Voraussetzungen für die [Wiederholung](rechenweg.md) erfüllt sind. Ein früher eigener Versuch beginnt einen neuen Abstand von 86’400 Sekunden. Ein Versuch ab der Frist verbraucht den Termin für diesen Start. Die Geschichte bleibt über die freie Wahl erreichbar.
+
+Öffnen und Schliessen sowie die blosse Abgabe der unveränderten Vorlage ohne Zahl verbrauchen den Termin nicht. Wenn sich im Heft etwas geändert hat, prüft die App das Angebot vor dem Einstieg nochmals. Ein Zeitrücksprung macht die Aussage über den Abstand unsicher. Das Heft trennt die beiden Kantone.

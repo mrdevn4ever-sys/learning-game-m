@@ -38,3 +38,17 @@ bash steuerung/werkzeuge/lernreise/blattprobe.sh
 Die [Strichprobe für den Rechenweg](../../steuerung/werkzeuge/lernreise/Blattprobe.swift) nutzt den echten Ziffernleser mit den offenen synthetischen Formen für 1 und 6. Sie ersetzt bewusst den zweiten Vorschlag durch eine 5, prüft die ausdrückliche Bestätigung, die Kombination mit dem gelegten 7 + 7 + 1 und den Bericht. Bei einer Kontrollprobe wird das ganze zweite Feld entfernt und 7 auf der Tastatur durch 5 ersetzt. Das darf keine Handschriftkorrektur erzeugen. Vier Grössen und beide Kantone ergeben acht vollständige Übungsfälle. Die Probe ist keine Messung von echten Fehllesungen.
 
 Die iPad-Tests im [Lernmaterial](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) prüfen zusätzlich die freie Übernahme der 15 sowie den getrennten Beispielweg bei 7 + 7 + 1. Die Tests mit gezeichneten echten Ziffern am iPad, dynamischer Schrift, Schaltersteuerung und VoiceOver sind separat nachzuweisen.
+
+## Zwischenschritte und Rücknahme · a31833f
+
+Beim Einstieg kann das Kind zuerst nur die fehlenden Plättchen bis zur Zehn ansehen oder zwei gleich grosse Gruppen suchen. «Mit zwei gleichen Gruppen vormachen» zeigt den ganzen zweiten Weg. Jede Hilfe hat ein eigenes Bild und einen Text zum Vorlesen. Die eigene Anordnung bleibt stehen.
+
+| Aufgabe | Eine mögliche Umordnung | Worauf die Rückfrage zielt |
+|---|---|---|
+| 8 + 7 | Einen Kreis danebenlegen | 7 + 7 reicht noch nicht. Wo ist der einzelne Kreis? |
+| 7 + 5 | Einen Kreis nach unten schieben | 6 + 6 ergibt 12. Es bleibt nichts daneben liegen. |
+| 8 + 6 | Einen Kreis nach unten schieben | Wie zeigen zwei Siebenergruppen die 14? |
+| 9 + 6 | Drei Kreise danebenlegen | Wie passen die drei einzelnen Kreise zu den beiden Sechsergruppen? |
+| 8 + 5 | Drei Kreise danebenlegen | Welche Plätze gehören noch zu den beiden Fünfergruppen? |
+
+«Letzten Schritt mit Plättchen zurücknehmen» kann mehrmals betätigt werden. Auch die Rückkehr zu den Ausgangsmengen ist umkehrbar. Angeforderte Hilfen bleiben im Protokoll. Die Angaben zum Zeitpunkt der Bewegung gehören zum zuletzt sichtbaren Bild. Die [Gegenproben](../../produkt/Packages/Tests/TaskEngineTests/LegewegGegenprobenTests.swift) trennen Anordnung und bestätigte Zahl. Die [Zeitproben](../../produkt/Packages/Tests/TaskEngineTests/LegewegZeitTests.swift) enthalten beide Kantone, eine Abgabe mit unveränderter Vorlage, Zeitrückstellungen und einen erneuten Start.

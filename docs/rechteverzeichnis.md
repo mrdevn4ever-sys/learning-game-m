@@ -283,3 +283,7 @@ Im [Fallheft](../produkt/Packages/Sources/TaskEngine/Fallheft.swift) und in der 
 ### Lernsuche, Rechenhinweise und Meinungsentwürfe · 4584ce0
 
 Die [Übungsansicht](../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet vorhandene Stationstexte, Sprachvorlagen und Tonmuster. Die neuen Bedientexte, Beispiele zur Zahlenschreibweise und Prüfaufträge wurden für Chnobel formuliert. Das [Meinungsblatt](../produkt/App/Chnobel/Views/ArgumenthilfeView.swift) verwendet die festen Hinweise des Hausblatts. Dieser Stand fügt keine fremden Lehrbuchseiten, Aufnahmen oder Nutzereingaben als Unterrichtsmaterial ein. Die Zuordnung der einzelnen sichtbaren und gesprochenen Texte zur abschliessenden Prüfung bleibt offen.
+
+### Plättchen und Verbindung zu Denkaufgaben · a31833f
+
+Die [Rechenhilfen](../produkt/Packages/Sources/TaskEngine/Legeweg.swift) enthalten eigene Formulierungen und aus den beiden Ausgangsmengen berechnete Beispiele. Die [Darstellung](../produkt/App/Chnobel/Views/LegewegView.swift) verwendet geometrische SwiftUI-Formen und Systemsymbole. Der [Lernkompass](../produkt/Packages/Sources/TaskEngine/Lernkompass.swift) verknüpft vorhandene Karten und Denkaufgaben durch neue kurze Fragen. Es wurden dafür keine fremden Illustrationen oder Tonaufnahmen übernommen. Das Vorlesen nutzt die bestehende Sprachausgabe des Geräts. Die abschliessende Prüfung der Rechte und der Auslieferung bleibt offen.

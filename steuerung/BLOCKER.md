@@ -1,5 +1,16 @@
 # Blocker
 
+## Entwicklungsstand a31833f am 29. Dezember 2026
+
+[Produkt a31833f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a31833f474a726e7147a114eb225ecb78b19ddd2) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
+
+- Für den [aktuellen iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52453872620) stehen Ergebnisse aus. In dieser Gruppe wartet der [Auftrag vom 28. Dezember](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) noch auf einen Mac. Der [vorher wartende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52450882796) endete ohne Geräteergebnis. Die [Verteilung der 256 Testidentitäten](../docs/lehrplan/ipadfolgen-a31833f.json) belegt keine Ausführung.
+- Die [Prüfung des früheren Quellstands](../docs/lehrplan/betriebsnachweis-a31833f.md) ergibt 551 von 554. Zwei Sperren betreffen den App-Baum, eine die historische Änderungsliste. Der [Bereichsabgleich](../docs/lehrplan/spannen.md) umfasst 1’617 abweichende Pfade. Die Bestätigung durch die unabhängige Stelle und der gemeinsame Pflichtlauf fehlen.
+- Offen sind unter anderem die fachliche Tiefe beider Profile, die unabhängige Prüfung von Rückmeldungen und Aussagen, Handschrift mit verdeckten Gruppen, Bildschirm und Ton, Bedienung ohne Lesen, VoiceOver, Schaltersteuerung, Datenschutz und Rechte am ausgelieferten Stand.
+- Der Zugriff auf die geschützte Signierumgebung release-internal und den passenden App-Eintrag in App Store Connect ist unbestätigt. Für diesen Stand fehlen ein signiertes Archiv und der Nachweis der internen Verarbeitung. Keine Einladung oder Veröffentlichung.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Entwicklungsstand 4584ce0 am 29. Dezember 2026
 
 [Produkt 4584ce0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4584ce0c3a28db52279b750dde7820409344182b) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)

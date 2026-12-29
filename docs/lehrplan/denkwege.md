@@ -58,3 +58,19 @@ Die [Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) f�
 ## Uhrwechsel · 9de93e9
 
 Der Zeitpunkt der nächsten Wiederholung und der Zeitbeleg sind getrennt. Bei einem beobachteten Rücksprung der Gerätezeit gilt der Abstand im bisherigen Durchlauf als unklar. Der Vorschlag in der Übersicht kann erst nach einem Gerätetag ab der letzten höheren Zeit zurückkehren. Frühere gültige Wiederaufnahmen bleiben lesbar. Siehe [Übungstermine](uebungstermine.md).
+
+## Von der Karte zum eigenen Versuch · a31833f
+
+Im Lernkompass kann ein Kind nach einer abweichenden Antwort oder einem geöffneten Tipp eine Folge mit drei Schritten aufrufen. Die Zuordnung hängt von der konkreten Karte ab. Die [neun Zuordnungen](../../produkt/Packages/Sources/TaskEngine/Lernkompass.swift) sind für beide Profile [geprüft](../../produkt/Packages/Tests/TaskEngineTests/LernkompassTests.swift).
+
+| Karte und Klasse | Frage für den Übergang | Aufgabe |
+|---|---|---|
+| Muster 1, Schleifen 3 und 6 | Wo beginnt die Wiederholung? | Ein Befehlspaar ausführen |
+| Versuch 5 | Welche Beobachtung stellt eine Vermutung in Frage? | Schwimmen und Sinken vergleichen |
+| Summe 3 | Wo fehlt ein Stellenwert? | Hunderter, Zehner und Einer legen |
+| Ausgleich 5 und 6 | Was hält die beiden Seiten gleich? | Eine Lücke mit der Waage untersuchen |
+| Anteil 5 und 6 | Wie gross ist ein einzelnes Stück? | Zwei Bruchstreifen vergleichen |
+
+Beim Öffnen und vor der Verarbeitung jedes Schrittes prüft die App Karte, Kanton, Klasse und den Stand der Denkaufgabe. Der getrennte Eintrag bleibt beim Schliessen erhalten. Bei einem freiwilligen Versuch bleibt die ursprüngliche Kartenantwort bestehen. Eine leichtere Vorübung belegt keine sichere Anwendung im schwierigeren Ausgangsfall. Beim Offenlassen der Frage wird keine gewählte Antwort unterstellt.
+
+Wer nach einer Pause ohne Rückblick beginnen möchte, erhält bei einer zwischenzeitlich zurückgestellten Uhr einen Zeithinweis. Die alte Antwort bleibt verdeckt. «Früheren Versuch ansehen» ist eine eigene Entscheidung.

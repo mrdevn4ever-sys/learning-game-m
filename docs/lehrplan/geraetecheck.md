@@ -783,3 +783,28 @@ Alle folgenden Beobachtungen sind offen. In Hoch- und Querformat mit grosser Sch
 | 12:30 mit Fragezeichen eingeben, Uhr und Division abwechseln, dann ½ mit ¾ und mit 1/0 vergleichen | Der Wechsel entfernt die vorherige Antwort. Die Uhr und der Bruchvergleich sind erreichbar. Beim Nenner null folgt ein erklärender Hinweis. |
 | Bei einer gemerkten Meinung «Hilf mir!» ins Beispiel schreiben, Hinweis anhören, Text korrigieren und vergleichen | Es erklingt nur der feste Hinweis. Währenddessen fehlen Vergleich und Merken. Nach der Korrektur steht die frühere Fassung wieder zum Vergleich bereit. |
 | In beiden Kantonen «hilf mir» und die ausdrücklich verlangte Übersetzung mit Französisch als Zielsprache eintippen | Der Hilferuf zeigt die Hilfe. Die Übersetzung ist bei aktivem Französisch über die Wortkarte erreichbar. |
+
+## Vom Plättchen zur Erklärung und von der Spielkarte zum Weiterüben · a31833f
+
+Die drei neuen Abläufe stehen im [Lernmaterial-Test](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) und im [Inventar der neun Gruppen](ipadfolgen-a31833f.json). Die Zuordnung ist separat geprüft. Für die Geräteabnahme sind Ausführung und Beobachtung am selben Stand erforderlich.
+
+1. 8 + 7 bereitstellen, einen Kreis danebenlegen und nur die Starthilfe zur Zehn öffnen. Einen weiteren Kreis danebenlegen und den letzten Schritt zurücknehmen. Nach der Bestätigung müssen 7 + 7 und der einzelne Kreis beschrieben sein. Beim nächsten Versuch sind das Beispiel und die Rücknahme zunächst inaktiv oder verborgen.
+2. 7 + 5 direkt wählen. Beide Hilfen für gleiche Gruppen nacheinander ansehen. Ohne eigene Eingabe darf die Vorlage der Hilfe keine Abgabe erzeugen. Anschliessend die Plättchen bereitstellen und einen Kreis nach unten bewegen. Nach dem Prüfen müssen zwei Sechsergruppen ohne Rest erscheinen.
+3. Bei der ersten Informatikkarte einen Tipp ansehen, die Runde abschliessen und über das Thema zu «Befehle wiederholen» gehen. Einen Versuch mit «Unsicher abgeben» bestätigen. Bei Aufgabe zwei schliessen und über «Weiterüben» zurückkehren. Dort muss Aufgabe zwei wieder sichtbar sein.
+
+Zusätzlich mit VoiceOver, grosser Schrift und Schaltersteuerung prüfen, ob die Umrandungen samt Anzahl angesagt werden, ob der Fokus nach der Rücknahme erreichbar bleibt und ob das Kind Vorlage und eigenes Blatt unterscheiden kann. Beim Start ohne Rückblick die Uhr vor dem Tippen zurückstellen. Die frühere Antwort muss verdeckt bleiben. Eine erneute Gerätezeitänderung darf keine automatische Abgabe auslösen.
+
+### Abgleich mit den sechs Fehlern des früheren Durchlaufs
+
+Im [Simulatorlauf auf 3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099/job/161443483565) gab es sechs fehlgeschlagene Bedienfälle. Der Abgleich mit dem jetzigen [Testcode](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) zeigt bei fünf Fällen geänderte Schritte. Beim Bruchrechnen hat sich die gemeinsam genutzte Eingabe geändert. Alle sechs brauchen einen erneuten Durchlauf.
+
+| Frühere Beobachtung | Im jetzigen Ablauf zu kontrollieren |
+|---|---|
+| Hinweis im Bildwörterbuch nicht gefunden | Nach dem Ausblenden der Hilfe den neuen Hinweis abwarten und dessen Anfang sichtbar machen. |
+| Fehlendes Eingabefeld für die Bruchaddition | Für jeden Schritt das Textfeld identifizieren, die eingegebene Zahl vor dem Prüfen abgleichen und das Schliessen der Erklärung abwarten. |
+| Zeitüberschreitung bei der englischen Nachricht | Vor der Sprachaufgabe die Profilanzeige und das Schliessen der Auswahl prüfen. |
+| Vergleich in der Wissenskarte nicht erreichbar | Vor dem Zugriff auf die Probe die Gruppe zum Vergleichen öffnen und ihren Zustand prüfen. |
+| Freie Hausaufgabe nicht wiedergefunden | Nach dem eigenen Vergleich zurück zur Themenliste gehen und die Aufgabe nochmals öffnen. |
+| Wirkung des Kontrasts nicht auswählbar | Die Kontrastübung öffnen und den geänderten Bildzustand vor der Auswahl prüfen. |
+
+Bei der [älteren Tonprobe auf f2d4718](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100/job/161451752205) scheiterte eine Vorbedingung. Der aktuelle [synthetische Test](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52452829720/job/162262852618) hat in beiden Übersetzungsarten bestanden. Bei zwei aufeinanderfolgenden Aufträgen darf nur der neue Auftrag den Start bestätigen, wenn die erste Synthese noch wartet. Die Prüfung mit AVFoundation auf dem Gerät bleibt offen.
