@@ -6,7 +6,7 @@ Der eingefrorene Plan und die früheren Laufzeiten bleiben unverändert.
 from collections import Counter
 import json
 
-from plan import BERICHTE, TONPROBEN, expected_rows, inventory, verteilen, verlange
+from plan import BERICHTE, TONPROBEN, HEFTSTART, expected_rows, inventory, verteilen, verlange
 
 
 def lesen(datei, stand, job, mengen):
@@ -41,7 +41,7 @@ def nachtrag():
     verlange(alt["zeitgrenzeMinuten"] == 305 and len(vorher["zeitgrenzen"]) == 5, "Zeitgrenzen")
     plan = verteilen(inventory())
     alle = {r["id"]: i for i, f in enumerate(plan, 1) for r in expected_rows(f["ui"])}
-    nativ = [r["name"] for f in plan for r in expected_rows(f["swiftdata"]) if r["id"] not in TONPROBEN]
+    nativ = [r["name"] for f in plan for r in expected_rows(f["swiftdata"]) if r["id"] not in TONPROBEN + HEFTSTART]
     verlange(len(alle) == 240 and len(plan) == 10 and set(a) | set(b) <= set(alle), "UI-Kennungen")
     verlange(len(alt["nativ"]) == 46 and Counter(alt["nativ"]) == Counter(nativ), "Native Kennungen")
     gemeinsam = set(a) & set(b)

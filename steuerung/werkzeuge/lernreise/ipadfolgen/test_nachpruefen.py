@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, NACHRICHTEN, TONPROBEN, inventory, verteilen
+from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, NACHRICHTEN, TONPROBEN, HEFTSTART, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -140,8 +140,8 @@ class Nachpruefung(unittest.TestCase):
 
     def test_praxisproben_nur_in_ihrem_teil(self):
         self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [24])
-        self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13, 5] + [4] * 8)
-        for art, namen in [("ui", NACHRICHTEN), ("swiftdata", TONPROBEN)]:
+        self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13, 5] + [4] * 7 + [8])
+        for art, namen in [("ui", NACHRICHTEN), ("swiftdata", TONPROBEN + HEFTSTART)]:
             self.assertCountEqual([z["id"] for z in self.folgen[9][art]["definitions"]], namen)
             for name in namen:
                 self.assertEqual([j for j, teil in enumerate(self.folgen)

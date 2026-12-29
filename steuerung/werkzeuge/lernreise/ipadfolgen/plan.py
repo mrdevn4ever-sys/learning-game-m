@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "7651b0f2fdb27f549c46d20176b4d9b183fea0ef"
-INVENTAR = "c066a0e25c45ccdad2be773221ca9b7fa104b9896ae9888951c24f8e5240cf29"
-ANZAHL = {"packages": 1912, "swiftdata": 50, "ui": 240}
+STAND = "1c44de71830e24aea8c561cde5f193129b5ef17a"
+INVENTAR = "29fd719f2b6543cef21fb6796bdccffa0257bf5b0134320fcaf06cfd35702d06"
+ANZAHL = {"packages": 1925, "swiftdata": 54, "ui": 240}
 BISHER = 9
 FOLGEN = BISHER + 1
 GRUPPEN = ("swiftdata", "ui")
@@ -62,6 +62,12 @@ NACHRICHTEN = (
     "ChnobelUITests.LernmaterialUITests.testLeeresBildBekommtErstenHandgriff",
     "ChnobelUITests.LernmaterialUITests.testUmschlagMitGeschlossenerOberseite",
     "ChnobelUITests.LernmaterialUITests.testSatzzeichenLassenDirektesNachschauenOffen",
+)
+HEFTSTART = (
+    "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
+    "ChnobelTests.Phase0StoreTests.unterbruchNachErstemCommit",
+    "ChnobelTests.Phase0StoreTests.auswahlUndHinweisBleibenBeimSchreiben",
+    "ChnobelTests.Phase0StoreTests.keineUebernahmeFremderReservierung",
 )
 TONPROBEN = (
     "ChnobelTests.TonpfadTests.englischeBestellungUndBerichtigung",
@@ -190,7 +196,7 @@ def verteilen(daten):
     # Globale Swift-Tests haben keinen Suite-Teil im Namen. Wähle sie gemeinsam
     # über das Modul und nimm die vier benannten Suites nur in den Folgeteilen auf.
     frei = [r for r in soll["swiftdata"] if not r["suite"]]
-    gebunden = [r for r in soll["swiftdata"] if r["suite"] and r["id"] not in TONPROBEN]
+    gebunden = [r for r in soll["swiftdata"] if r["suite"] and r["id"] not in TONPROBEN + HEFTSTART]
     verlange(len(frei) == 13 and {r["suite"] for r in gebunden} == set(SUITES), "Swift-Suiten")
     folgen = [{"swiftdata": frei, "ui": []}]
     folgen.extend({"swiftdata": gebunden[i::BISHER - 1], "ui": []} for i in range(BISHER - 1))
@@ -239,7 +245,11 @@ def verteilen(daten):
     ton = [r for r in soll["swiftdata"] if r["id"] in TONPROBEN]
     verlange(len(ton) == 4 and Counter(r["id"] for r in ton) == Counter(TONPROBEN)
              and len(praxis) == 24, "Unvollständige Ton- oder Praxisproben")
-    folgen.append({"swiftdata": ton, "ui": praxis})
+    # Die vier neuen Speicherfälle verschieben keinen bisherigen Test.
+    start = [r for r in soll["swiftdata"] if r["id"] in HEFTSTART]
+    verlange(len(start) == 4 and Counter(r["id"] for r in start) == Counter(HEFTSTART),
+             "Unvollständige Eröffnungsproben")
+    folgen.append({"swiftdata": ton + start, "ui": praxis})
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])
