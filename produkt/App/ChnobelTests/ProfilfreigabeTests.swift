@@ -19,6 +19,11 @@ struct ProfilfreigabeTests {
             return daten
         }
 
+        func reserve(_ marker: Phase0OpeningReservation, replacing: Data?) throws {
+            // Eine laufende Übernahme darf niemals eine neue Eröffnung beginnen.
+            throw Phase0ArchiveError.foreignCheckpoint
+        }
+
         func publish(_ data: Data) throws {
             übernahmen += 1
             daten = data

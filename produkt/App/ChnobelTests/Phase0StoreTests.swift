@@ -12,7 +12,13 @@ final class MemoryPhase0Checkpoint:Phase0CheckpointStorage {
     var data:Data?
     var failPublish=false
     func read() throws -> Data? { data }
+    private(set) var publications = 0
+    func reserve(_ marker: Phase0OpeningReservation, replacing: Data?) throws {
+        guard data == replacing, !failPublish else { throw Phase0ArchiveError.checkpointUnavailable }
+        data = marker.data
+    }
     func publish(_ data:Data) throws {
+        publications += 1
         if failPublish { throw Phase0ArchiveError.checkpointUnavailable }
         self.data=data
     }
@@ -281,16 +287,22 @@ struct Phase0StoreTests {
             #expect(try initial.context.fetch(FetchDescriptor<Phase0Archive>()).count == 1)
         }
         let pending = try #require(first.data)
-        let expected = try Phase0JCS.parse(pending)["firstOpeningV1"]
-        let bytes = try Phase0JCS.canonical(expected)
+        let expected = try Phase0JCS.parse(pending)
+        #expect(expected.members.count == 1 && expected["firstOpeningV1"].text.count == 64)
+        #expect(first.publications == 1)
         let again = try Phase0ArchiveStore(url: other, candidate: candidate, checkpoints: first)
         #expect(throws: Phase0ArchiveError.self) { try again.load() }
         #expect(first.data == pending)
         first.failPublish = false
         let resumed = try Phase0Session(store: again)
         #expect(resumed.events.count == 1 && resumed.draft.isEmpty && resumed.canEdit)
-        #expect(resumed.events.first?["streamId"] == expected["streamId"])
-        #expect(first.data == bytes)
+        let confirmed = try #require(first.data)
+        let anchor = try Phase0JCS.parse(confirmed)
+        #expect(anchor["firstOpeningV1"] == .null)
+        #expect(resumed.events.first?["streamId"] == anchor["streamId"])
+        let row = try #require(again.context.fetch(FetchDescriptor<Phase0Archive>()).only)
+        let expectedMarker = try Phase0OpeningReservation(id: row.id, payload: row.payload, candidate: candidate)
+        #expect(pending == expectedMarker.data && first.publications == 3)
         #expect(try again.load()?.revision == 1)
         resumed.digit(8)
         let finalAnchor = first.data
@@ -363,7 +375,8 @@ struct Phase0StoreTests {
         #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
         let reservation = try #require(vault.data)
         let start = try Phase0JCS.parse(reservation)
-        #expect(start["firstOpeningV1"]["revision"].integer == 1)
+        #expect(start.members.count == 1 && start["firstOpeningV1"].text.count == 64)
+        #expect(vault.publications == 0)
         #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
         let empty = try store.load()
         #expect(empty == nil)

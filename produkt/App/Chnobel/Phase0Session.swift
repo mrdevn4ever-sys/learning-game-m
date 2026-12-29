@@ -156,7 +156,7 @@ final class Phase0Session {
                 selected.removeAll()
                 visibleHelp = nil
             }
-            snapshot = saved
+            snapshot=saved
             self.draft = draft
             errorText = nil
         } catch Phase0ArchiveError.unconfirmedCommit {
