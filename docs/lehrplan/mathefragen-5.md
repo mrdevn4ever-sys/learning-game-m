@@ -482,7 +482,7 @@ Eine Kiste kostet mit Lieferung 7 Franken. Zwei kosten 10 Franken. Bei proportio
 
 ## Für Erwachsene
 
-[Chnobel 8dc4261](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8dc42617f562a581a672eafc0a20af03e91deb62) · Die Nummer gehört zu diesem Heft. Im Spiel kann die Reihenfolge der beiden Antworten wechseln. Die Klasse ist ein Vorschlag der App. Die Lehrplanseiten zeigen einen fachlichen Bezug der Station. Eine einzelne Kontrollfrage belegt keine Kompetenzstufe.
+[Chnobel 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · Die Nummer gehört zu diesem Heft. Im Spiel kann die Reihenfolge der beiden Antworten wechseln. Die Klasse ist ein Vorschlag der App. Die Lehrplanseiten zeigen einen fachlichen Bezug der Station. Eine einzelne Kontrollfrage belegt keine Kompetenzstufe.
 
 | Nr. | Station | Luzern · PDF-Seite | Bern · PDF-Seite |
 |---|---|---|---|
