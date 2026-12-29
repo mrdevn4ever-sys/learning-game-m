@@ -1,5 +1,13 @@
 # Blocker
 
+## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
+
+[Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](../docs/lehrplan/schreibstart-93e45ca.md)
+
+Die [zweite Gruppe zu 22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343543) endete mit Xcode-Status 65. Bei 19 Fällen verweist der Fehler auf den ersten Aufruf der Lernreise. Zwei weitere Fehler betreffen die Suche nach dem Profilknopf. Zwei betreffen eine allgemeine Tastensuche. Der Auslöser ist offen. Der neue Stand trennt diese Schritte mit eigenen Prüfstellen. Im [Lauf aus der Fehlermail](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) fehlten die erneut geöffnete Deutschaufgabe und die Zeichenfläche. Die gesonderte Laufzeitdiagnose meldete Prioritätswarnungen. Die betroffenen Wege brauchen eine neue Beobachtung auf Apple.
+
+Die Gerätevorlagen sind geprüft. Die Zahlenauswahl liefert weder die Stiftart noch eine gemessene Erkennungsquote. main bleibt mit vier Prüfungen einschliesslich der Sperre zu drei archivierten Fehlbefunden geschützt. Schutzdetails ergaben HTTP 403. Die Schnittstelle unterstützt die beiden Abfragen zu release-internal und den Schlüsselnamen hier nicht (HTTP 400). Der Signierzugriff und die Verarbeitung in TestFlight bleiben unbestätigt. Keine Freigabe, kein Upload.
+
 ## Quellenfragen und Rechenwaage · 30. Dezember 2026
 
 [Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](../docs/lehrplan/rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)

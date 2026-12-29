@@ -1,0 +1,100 @@
+{
+  "produkt": "93e45caf1898090563ce6a43c07a2fe17a315161",
+  "baum": "c642bb57345b21f3b2bc957daaa0f6600debdb23",
+  "inventar": "e5c36e365f54d8c2df673d6c3db32979091eb0ec05cbc750bfd9d635f9f896e5",
+  "werkzeuge": "581ea00a565da36521c04481ca2b8f8b7fd2ef5d",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639004511/job/162895827722",
+      "tests": 2132,
+      "suiten": 198
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639004511/job/162895827922",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639004511/job/162895827722",
+      "korrektur": "16 → 15",
+      "lesart": "vorgegebene Einzelzeichen",
+      "speicher": "im Arbeitsspeicher mit echtem Restore und Evaluator",
+      "gültig": 110,
+      "abgewiesen": 12,
+      "fehlertypen": 3,
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639255413/job/162896660840",
+      "werkzeugtests": 82,
+      "nativ": 54,
+      "ui": 252,
+      "appleGesamtlaufAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639255413/job/162896660460",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639255413/job/162896660840",
+      "bezug": "auftragsabgleich-93e45ca.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343543",
+      "fehlstellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernreiseUITests.swift 31": 2,
+        "ReiseheftUITests.swift 10": 2
+      },
+      "fehler": 23,
+      "erfolgreichLautKonsole": 1,
+      "abnahme": false
+    },
+    {
+      "steuerung": "e82529b12cbcfeb6687dff541b0db7b91b2ca004",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466",
+      "fehler": [
+        "Deutschaufgabe beim zweiten Einstieg",
+        "Skizzenfläche",
+        "Prioritätswarnungen"
+      ],
+      "abnahme": false
+    },
+    {
+      "produkt": "a3546073cb5841b38ef6019608468f7aca304bea",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52638322574/job/162893498342",
+      "abnahme": false
+    },
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162804055498",
+      "fehler": [
+        "Bildhinweis",
+        "Rückmeldung nach Wahl prüfen"
+      ],
+      "erfolgreichLautKonsole": 17,
+      "abnahme": false
+    }
+  ]
+}

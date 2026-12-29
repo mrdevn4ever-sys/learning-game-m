@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
+
+[Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](../docs/lehrplan/schreibstart-93e45ca.md)
+
+Bei 8 + 7 kann das Kind auf dem Rechenblatt schreiben. Jede Lesart bleibt bis zur Änderung der Zeichnung oder zum erneuten Lesen im Feld. Die eigene Zahl erscheint zur Auswahl neben den Tasten. Erst die ausdrückliche Auswahl speichert eine Antwort. Ein Vorschlag allein führt zu keiner Bewertung.
+
+[2’132 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639004511/job/162895827722), [die App-Sitzung mit Speicherdoppel](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639004511/job/162895827922) und [82 Prüfungen der iPad-Werkzeuge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52639255413/job/162896660840) bestanden. Ein früherer iPad-Lauf zeigt 19 Fehler am gemeinsamen Einstieg. Die neue Startprüfung trennt Vordergrund, Profil und Lernreise. Die 306 Apple-Fälle, unabhängigen Prüfungen und TestFlight am selben Stand bleiben offen.
+
 ## Quellenfragen und Rechenwaage · 30. Dezember 2026
 
 [Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](../docs/lehrplan/rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)

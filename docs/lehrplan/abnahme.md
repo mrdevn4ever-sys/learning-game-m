@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
+
+[Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](schreibstart-93e45ca.md)
+
+Die Eingabe zur ersten Rechnung prüft, ob ein ausdrücklich gewählter Wert auch nach einer Berichtigung und einem Neustart richtig bewertet wird. Sie belegt keinen Rechenweg. 110 bestätigte Zahlenfolgen, zwölf abgewiesene Texte und drei nachgebildete Speicherfehler liefen über die App-Sitzung. Das Speicherdoppel führt bei jeder Speicherung und beim erneuten Öffnen die echte Prüfung der Ereignisse aus. Die [elf Gruppen](ipadfolgen-93e45ca.json) enthalten 54 native und 252 Bedienfälle. Die 13 Kriterien und ihre Schwellen bleiben unverändert.
+
 ## Quellenfragen und Rechenwaage · 30. Dezember 2026
 
 [Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)

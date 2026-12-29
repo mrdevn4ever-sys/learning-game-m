@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
+
+[Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Umfang](../lehrplan/schreibstart-93e45ca.md)
+
+Die letzte angezeigte Lesart bleibt pro Feld beim Zeichnen im Arbeitsspeicher. Eine Taste kann diese Lesart berichtigen. Neuzeichnen, Leeren, Entfernen, erneutes Lesen oder das Abschalten der Erkennung lösen die alte Zuordnung. Das Kurzblatt erhält beim Zurückkehren ausschliesslich den bestätigten Zifferntext. Erst wenn das Kind die Zahl als Antwort auswählt, speichert es eine direkte Auswahl. Eine ungewählte Zahl geht beim Wechsel in den Hintergrund verloren. Auf der Startseite gelangen keine Striche, Lesarten, Stiftmerkmale oder geschätzten Wahrscheinlichkeiten in die Antwortspur. Die frühere synthetische Probe bleibt auf den Debugfall beschränkt.
+
+Die neue Startdiagnose prüft Schaltflächen mit festen Kennungen und eigenen Quellzeilen. Keine Auswertung von Profilnamen oder Kindertexten. Die Beobachtung des App-Wechsels und der echten Geräteablage bleibt erforderlich.
+
 ## Quellenfragen und Rechenwaage · 30. Dezember 2026
 
 [Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Umfang](../lehrplan/rechenwaage-da97a36.md)

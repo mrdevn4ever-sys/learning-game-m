@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
+
+[Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Umfang](lehrplan/schreibstart-93e45ca.md)
+
+Der Einstieg zum Schreiben verwendet eigene Anweisungen und vorhandene SwiftUI- und PencilKit-Elemente. Die Systembilder pencil.line und checkmark.circle werden über ihre Namen aufgerufen. Für die Gegenproben dienen konstruierte Ziffernfolgen. Keine Handschriftproben von Kindern und keine neue Mediendatei.
+
 ## Quellenfragen und Rechenwaage · 30. Dezember 2026
 
 [Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Umfang](lehrplan/rechenwaage-da97a36.md)

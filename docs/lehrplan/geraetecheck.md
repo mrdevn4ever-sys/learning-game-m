@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
+
+[Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](schreibstart-93e45ca.md)
+
+1. Auf 8 + 7 zuerst Plättchen markieren und das Schreibblatt öffnen. Mit Finger und Pencil getrennt je eine Ziffer zeichnen. Jedes Feld einzeln lesen, bestätigen und beim zweiten Feld eine abweichende Lesart mit den Tasten korrigieren. Beim Neuzeichnen muss nur das berührte Feld seine Bestätigung verlieren. Mit VoiceOver, grosser Schrift und nach Drehung wiederholen.
+2. Die Zahl zur Auswahl zurückbringen. Vor dem Auswählen darf keine neue Antwort gespeichert sein. Eine alte Antwort und der Plättchenstand bleiben sichtbar. Wahl verwerfen, Blatt schliessen, App in den Hintergrund schicken und in weiteren Durchgängen die Seite wechseln. Keine vorläufige Zahl darf zurückkehren.
+3. Mit 14 starten, auswählen, App beenden und das Blatt erneut öffnen. 15 über die Tasten übernehmen. Erst nach der Abgabe soll die Rückmeldung zur 15 erscheinen. Die Reihenfolge umkehren und mit derselben Eingabeart zweimal arbeiten. Prüfen, dass jeweils nur die letzte Antwort zählt.
+4. Bei ausgeschalteter Erkennung fehlen die Lesetasten. Mit einem getippten Entwurf bleibt der Blattknopf gesperrt. Nach Abbruch und Neustart ist das Eingabefeld leer. Die Seite darf keine neue Leistungsrückmeldung zeigen.
+5. App-Start, Profilknopf, Ladefehler und Einstieg in die Lernreise getrennt beobachten. Den Deutsch-Rückweg und die Zeichenfläche aus [106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) jeweils am selben Stand prüfen. Eine bestandene Startprüfung belegt diese Folgewege nicht.
+6. Den [Bildhinweis und die Reise nach Luzern](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162804055498) an beiden Kantonsprofilen prüfen. Beim Bildwechsel muss der passende Hinweis auffindbar bleiben. Bei Bahn und Schiff an jedem Halt die gewählte Antwort, die Rückmeldung und die Erreichbarkeit des nächsten Halts überprüfen. Den ersten Bahnhalt mit einem Neustart zwischen Wahl und Prüfung wiederholen.
+
 ## Quellenfragen und Rechenwaage · 30. Dezember 2026
 
 [Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)
