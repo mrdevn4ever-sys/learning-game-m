@@ -503,4 +503,4 @@ Für Erwachsene · Warenwege verfolgen, Werbung prüfen und Konsumentscheide beg
 
 Deine Meinung bekommt keine Note. Spielt die Szene auch einmal mit vertauschten Rollen. Welche Lösung würdet ihr dann wählen?
 
-[App-Fassung af0804c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/af0804cfe447c3d7ab6567d0b4c20e9f60e3d271) · [Thematische Zuordnung](primarstufe/bne_matrix.json)
+[App-Fassung 156a4c0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/156a4c0f3dd635f0bbe436054f02584486124c99) · [Thematische Zuordnung](primarstufe/bne_matrix.json)
