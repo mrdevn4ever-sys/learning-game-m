@@ -18,12 +18,18 @@ def prüfen(root):
     def lese(name):
         return json.loads((katalog / (name+"-v1.json")).read_text(encoding="utf-8"))
 
+    def verdeckt(code, ausdruck, auftrag):
+        if re.search(r"(?<!\w)"+re.escape(form(ausdruck))+r"(?!\w)", form(auftrag), re.I):
+            raise ValueError((code, "Ausdruck im Auftrag"))
+
     gezählt = [0, 0]
     texte = set()
     for profil in ("fs1e", "fs1f", "fs2e", "fs2f"):
         for z in lese("satzbau-"+profil):
             code = z["code"]
             wort = form(wörter[code])
+            verdeckt(code, wort, z["deutsch"])
+            verdeckt(code, wort, z["wechsel"])
             for n, feld in enumerate(("erst", "dann")):
                 segmente = z[feld].split("|")
                 satz = form(" ".join(segmente))
@@ -36,6 +42,8 @@ def prüfen(root):
                 raise ValueError("Verneinung im Auftrag prüfen")
     paar = len(texte)
     lücken = {z["code"]: z["satz"] for z in lese("lueckensaetze")}
+    for z in lese("lueckensaetze"):
+        verdeckt(z["code"], wörter[z["code"]], z["deutsch"])
     varianten = {z["code"]: z for z in lese("lueckenvarianten")}
     if wörter.keys() != lücken.keys() or not varianten.keys() <= lücken.keys():
         raise ValueError("Kennungen")
