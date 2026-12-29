@@ -2,6 +2,12 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
+
+Für die [neue Speicherprüfung](../lehrplan/heftschutz-378f42d.md) werden keine zusätzlichen Angaben in das Heft geschrieben. Der erste Frageaufruf bestimmt die Fassung bei der Rückkehr. Die Zuordnung eines nicht lesbaren Hefts wird aus der lokalen Datei abgeleitet. Das Reisebuch zeigt kein Zurücksetzen an, wenn die gespeicherte Figur abweicht oder sich das Format nicht eindeutig als beschädigt erkennen lässt. Das erneute Laden bleibt möglich.
+
+Die vollständige, separat bestätigte Profillöschung darf auch eine unbekannte Fassung des eigenen Hefts entfernen. Eine erkennbare fremde Profilkennung stoppt den Vorgang vor der Vormerkung. Eine zwischenzeitlich ausgetauschte fremde Datei stoppt auch die Durchführung. Dann bleibt die Vormerkung bis zur Klärung bestehen. Eine automatische Zuordnung zu einer anderen Figur findet nicht statt. Geräteprüfung und unabhängige Bewertung stehen aus.
+
 ## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
 
 Die [Übernahmeprobe](../lehrplan/ablagewechsel.md) verwendete getrennte Ordner mit synthetischen Ausgangsdateien und Kopien. Beim erneuten Öffnen zählt für den Wortlaut der erste Aufruf der Frage im jeweiligen Versuch. Der neue Versuch speichert die aktuelle Fragefassung. In den geprüften Antwortschritten stehen Auswahlindex, erkannte Wortposition oder Zahlenkategorie. Die Testdateien und ihre einzelnen Berichte blieben im temporären Lauf. Der gespeicherte Prüfstand im Projekt enthält Summen, Fallzahlen und Verweise.

@@ -1,17 +1,18 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-[Stand 1745ed6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1745ed62fa5bda15cb2a15aaa77a34c627f2604c) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-1745ed6.json) · [Öffentliche Prüfdaten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52608460078/job/162792187373)
+[Stand 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-378f42d.json) · [Öffentliche Prüfdaten](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52613767349/job/162810410853)
 
-Das gebundene Inventar enthält 2’056 Pakettests, 54 native Tests und 244 Bedienungstests. Die Pakettests laufen getrennt. Alle 298 Apple-Fälle müssen am selben Stand vollständig ausgeführt werden. Der Vergleich mit nachgebildeten Xcode-Antworten ist eine Probe der Auswertung.
+Das gebundene Inventar enthält 2’069 Pakettests, 54 native Tests und 244 Bedienungstests. Die Pakettests laufen getrennt. Alle 298 Apple-Fälle müssen am selben Stand vollständig ausgeführt werden. Der Vergleich mit nachgebildeten Xcode-Antworten ist eine Probe der Auswertung.
 
 Die bisherigen Gruppen eins bis neun enthalten weiterhin je 24 Bedienungstests. Die 249 historischen Zuordnungen werden unverändert verglichen. Vier Aufgaben betreffen «Hand», «Insel», «Spiel» und «Stern». Damit die Grenze von 24 gewahrt bleibt, erhalten die beiden letzten Gruppen je 14 Bedienungstests und vier native Tests. Gruppe zehn enthält die ersten 14 Einträge von NACHRICHTEN und die Tonproben. Gruppe elf enthält die übrigen zehn, die vier Schreibweisen und die Eröffnungstests. Der Vergleich weist eine Verschiebung auch dann ab, wenn die Gesamtzahl stimmt.
 
-Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681) für 1745ed6 sind bei GitHub eingereiht. Die elf Gruppen enthalten dieselben 244 Bedienungsfälle und 54 nativen Fälle wie bei 1745ed6. Die Kontrolle mit nachgebildeten Xcode-Antworten prüft die Auswertung. Ein vollständiges Apple-Ergebnis steht aus.
+Bei der Abfrage um 21:07 Uhr UTC waren 19 frühere iPad-Aufträge offen. 3 Mac-Jobs liefen, 20 warteten und 6 Aufträge hatten noch keine Jobs. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614798113) für 378f42d sind bei GitHub eingereiht. Ein vollständiges Ergebnis liegt noch nicht vor.
+
 ## Offene Aufträge
 
 [Die Auskunft](../warteliste.py) liest mit der GitHub-CLI die noch offenen iPad-Diagnosen und ihre Jobs. Der Aufruf aus dem Projektordner lautet `python3 -IB steuerung/werkzeuge/lernreise/warteliste.py`. Leere Joblisten, bereits laufende Jobs innerhalb wartender Aufträge und wechselnde Stände werden getrennt behandelt. Der Aufruf startet und beendet keine Aufträge. Vor einem Zusatzlauf den jüngsten Produktstand und die offenen Aufträge vergleichen. Änderungen für eine gemeinsame Diagnose bündeln. Die Auskunft ist keine Freigabe und keine Sperre gegen gleichzeitige Starts.
 
-[Vorlage der Fachgruppen](vorlagen/ipad-1745ed6.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-1745ed6.yml). Diese Dateien sind inaktiv und an 1745ed6 und den festen Werkzeugstand gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
+[Vorlage der Fachgruppen](vorlagen/ipad-378f42d.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-378f42d.yml). Diese Dateien sind inaktiv und an 378f42d und den festen Werkzeugstand gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
 
 ## Warum elf Gruppen
 

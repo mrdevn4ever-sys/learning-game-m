@@ -1,5 +1,35 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
+
+[Produkt 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) · [Ergebnisse](heftschutz-378f42d.md) · [Messwerte](ablagewechsel-378f42d.json) · [Apple-Prüfplan](ipadfolgen-378f42d.json)
+
+In der [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52613280620/job/162808752666) bestanden 2’069 Tests. Die 13 neuen Tests prüfen unter anderem den Schutz fremder Hefte, den Austausch einer Datei während der Bestätigung und die Rückkehr zur angezeigten Auswahl. Im [Versionsvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52613490124/job/162809460815) konnte das Vorgängerpaket alle 5’124 fortgesetzten Pausen wieder lesen. Frage, Antwort und Bericht des ersten Versuchs blieben erhalten. Es handelt sich um synthetische Dateien unter Linux.
+
+Bei der Abfrage um 21:07 Uhr UTC waren 19 frühere iPad-Aufträge offen. 3 Mac-Jobs liefen, 20 warteten und 6 Aufträge hatten noch keine Jobs. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614798113) für 378f42d sind bei GitHub eingereiht. Ein vollständiges Ergebnis liegt noch nicht vor.
+
+Die [drei Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre bleiben offen. Erforderlich sind die externe Revisionsbindung, die vier geschützten Prüfungen, unabhängige Fach-, Geräte-, Datenschutz- und Rechteprüfungen sowie die bestätigte Signierung und die Verarbeitung des internen Builds in App Store Connect. Kein Upload oder Versand.
+
+## Stand der 13 Kriterien · 378f42d
+
+Für den [Quellstand 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) gibt es folgende Teilnachweise. Jede Zeile enthält mindestens eine offene Prüfung. Aus der Zahl der erfolgreich getesteten Eingaben lässt sich kein prozentualer Fertigstellungsgrad ableiten.
+
+| Kriterium | Was belegt ist | Was offen ist |
+|---|---|---|
+| 1 · Lernangebote | [25 Ersatzkarten, 64 Fach- und Klassenfälle](auftragsabgleich-378f42d.json), davon 62 je Kanton. 1’281 Stationscodes pro Profil. Der Auftrag zur nachhaltigen Entwicklung hat einen Themenverweis. | Unabhängige Beurteilung von Tiefe, Anwendung und Wiederholung für jede geforderte Kompetenzstufe |
+| 2 · Rückmeldung | [35’868 Antworten](antwortbelege-378f42d.json) mit Urteil und Erklärung am Paket verglichen. Die beiden folgenden Hilfestufen wurden je 2’562-mal direkt empfohlen. | Alle tatsächlich angezeigten, ausgegebenen und vorgelesenen Begründungen einschliesslich der offenen praktischen Arbeit |
+| 3 · Aussagegrenzen | In 7’686 Fällen blieb die verfrühte, leere oder unbekannte Eingabe ohne Wertung. | Unabhängige Prüfung mehrdeutiger oder widersprüchlicher Eingaben und fehlender Beobachtungen auf allen Wegen |
+| 4 · Pflichtprüfungen | [Herkunft](erhaltung-378f42d.json), [Dateibereiche](spannen-378f42d.json) und getrennte Entwicklungsprüfungen | Externe Bindung des Kandidaten, alle vier geschützten Prüfungen und Aufhebung der Integrationssperre über das vorgesehene Verfahren |
+| 5 · Fehlerquoten | 7’025 absichtlich veränderte Zuordnungen in Kopien der Druckhefte wurden erkannt. | Positive, negative und nicht entscheidbare Fälle jeder zentralen Aussage, beide Fehlerarten und festgelegte Grenzen |
+| 6 · Darstellung | [Elf Testgruppen](ipadfolgen-378f42d.json) und Auswertung nachgebildeter Ergebnisse geprüft | Unabhängiger Bildschirmabgleich am Kandidaten und Abweisung gezielter Änderungen |
+| 7 · Handschrift | Öffentliche Strichproben mit künstlichen Eingaben in der Entwicklungsprüfung | Verdeckte Testgruppen und statistische Grenzen je Gruppe einschliesslich der nativen Messung |
+| 8 · Zugänglichkeit | Quelltexte und Zuordnung der Sprachstücke im Paket geprüft | [VoiceOver, Fokusfolge, Schriftgrösse, Sprachwechsel und Unterbrechungen](geraetecheck.md) auf allen Lernwegen und ohne offene Auditfehler |
+| 9 · Daten | [10’248 Versionswechsel, 5’124 erhaltene Pausen und 48 Profilprüfungen](heftschutz-378f42d.md) an synthetischen Heften | Offline-Start, Update, Wiederherstellung, Löschung, Schlüsselbund und Schutz bei gesperrtem Gerät am iPad |
+| 10 · Kinderbereich | [Datenwege](../datenschutz/lernreise.md) und [Rechteverzeichnis](../rechteverzeichnis.md) vorhanden | Prüfung der geänderten Texte, der Datenflüsse, des Elternbereichs und der Vorgaben für Kinder |
+| 11 · Unabhängiges Urteil | [Bisherige Befunde](../red-team-register.md) bleiben nachlesbar. | Unabhängiger Abschluss ohne offene hohe oder kritische Befunde für diesen Stand |
+| 12 · Belegstatus | [8’430 Feldbezüge](antwortbelege-378f42d.json) und [27’682 Swift-Textstellen](swifttexte-378f42d.json) mit offenen Eignungsfragen. Die Verzeichnisse überschneiden sich. | Jede sichtbare, gesprochene und exportierte Aussage mit ihrem zulässigen Geltungsbereich abgleichen |
+| 13 · Interner Build | Werkzeugprüfungen mit künstlichen Daten | Signiertes Archiv, Export und bestätigte Verarbeitung mit passender Versions- und Buildnummer in App Store Connect |
+
 ## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
 
 [Prüfverfahren](ablagewechsel.md) · [Messwerte](ablagewechsel-1745ed6.json)

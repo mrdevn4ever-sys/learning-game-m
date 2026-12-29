@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
+
+[Produkt 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) · [Ergebnisse](heftschutz-378f42d.md) · [Messwerte](ablagewechsel-378f42d.json) · [Apple-Prüfplan](ipadfolgen-378f42d.json)
+
+Auf einem Testgerät mit künstlichen Profilen prüfen. Die [frühere Vorprüfung](ablagewechsel.md) spielt zusätzlich den damals gespeicherten Aufruf der dritten Fassung nach. Für den hier geprüften App-Stand ist beim Fortsetzen der alten Frage der ursprüngliche Aufruf zu erwarten.
+
+1. Mit c9b5925 die Musikfrage MU.1.B.1.2b öffnen. Zur Auswahl wechseln, deren Reihenfolge notieren und zum Auftrag zurückgehen. Im zweiten Profil eine Aufgabe als Vergleich abschliessen. Auf 378f42d mit demselben Container aktualisieren.
+2. Offline zum ersten Auftrag zurückkehren. Frage, angezeigte Auswahl und Wortlaut vor und nach dem Wechsel vergleichen. Den ersten Versuch abschliessen und beide Berichte prüfen. Erst ein neuer Versuch erhält den neuen Wortlaut. Für den Lesetest im alten Paket nur eine gesonderte Testkopie vor Beginn des neuen Versuchs verwenden.
+3. Getrennte Testdateien mit vertauschtem Profil, unbekannter Version und unbekannter Aktion einspielen. Im Kinderbereich dürfen keine fremden Daten sichtbar sein. Den gesicherten Erwachsenenbereich öffnen. Jeweils den Hinweis lesen und mit VoiceOver prüfen. Im Reisebuch darf keine Aktion zum Zurücksetzen erscheinen.
+4. Die Bestätigung einer beschädigten Testdatei öffnen. Die Datei im Testaufbau austauschen. Die Bestätigung muss die Ersatzdatei unverändert lassen. Dann bei einem eigenen, weiterhin beschädigten Testheft das Zurücksetzen abbrechen und separat bestätigen.
+5. Bei einer fremden Profilkennung den vollständigen Profilauftrag prüfen. Weder Vormerkung noch Teilverlust sind zulässig. An einem eigenen Testprofil den gesonderten Löschweg nach Elternbestätigung einschliesslich Schlüsselbund und SwiftData prüfen. Nach der Unterbrechung dürfen alte Fenster keine Daten wieder einspielen.
+
 ## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
 
 [Vorprüfung unter Linux](ablagewechsel.md) · [Betroffene Aufgaben](fassungen-1745ed6.md)

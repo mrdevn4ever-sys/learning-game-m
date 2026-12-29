@@ -1,5 +1,15 @@
 # Blocker
 
+## Geschützte Lernstände und Rückkehr zur Aufgabe · 29. Dezember 2026
+
+[Produkt 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/378f42d42b452b196ede0d025714183cbf7c5cb7) · [Ergebnisse](../docs/lehrplan/heftschutz-378f42d.md) · [Messwerte](../docs/lehrplan/ablagewechsel-378f42d.json) · [Apple-Prüfplan](../docs/lehrplan/ipadfolgen-378f42d.json)
+
+Wer eine neue Frage der dritten Fassung beginnt, kann dieses Heft weiterhin nur in einer passenden Version öffnen. Ein altes Programm lässt sich durch die Änderung nicht rückwirkend schützen.
+
+Bei der Abfrage um 21:07 Uhr UTC waren 19 frühere iPad-Aufträge offen. 3 Mac-Jobs liefen, 20 warteten und 6 Aufträge hatten noch keine Jobs. Der [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614798113) für 378f42d sind bei GitHub eingereiht. Ein vollständiges Ergebnis liegt noch nicht vor.
+
+Die [drei Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) und die Integrationssperre bleiben offen. Erforderlich sind die externe Revisionsbindung, die vier geschützten Prüfungen, unabhängige Fach-, Geräte-, Datenschutz- und Rechteprüfungen sowie die bestätigte Signierung und die Verarbeitung des internen Builds in App Store Connect. Kein Upload oder Versand.
+
 ## Wechsel der Fragetexte im gespeicherten Heft · 29. Dezember 2026
 
 [Speicherprüfung für 1745ed6](../docs/lehrplan/ablagewechsel.md)
