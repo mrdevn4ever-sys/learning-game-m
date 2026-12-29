@@ -668,3 +668,18 @@ Die Prüfungen im Hoch- und Querformat mit VoiceOver und vergrösserter Schrift 
 | Division | Bei «1 ÷ 2» erst «0» eintragen, danach mit Rest weiterüben. In der zweiten Rechnung die Zahlenhilfe öffnen. | Hinweis auf den Rest ohne Musterlösung. «2 ÷ 4» erscheint ohne alten Hinweis. Die Hilfe übernimmt die zweite Rechnung. |
 | Folgefrage | «Ist 7 gerade?» fragen, danach «Warum?» und «Zeig es mir» wählen. Vergleich öffnen und schliessen. | Begründung mit Zweierpaaren. Erst neun Punkte, dann ein Punkt mehr. Beim Wechsel verschwindet die vorherige Lösung. |
 | Sprachwechsel | In Klasse 6 «eine Bitte» auf Französisch, «warum» auf Englisch und «der Morgen» in beiden Sprachen abfragen. Mit und ohne installierte Stimme, auch über VoiceOver und bei Sperren testen. | Getrennte Namen für Erklärung, Original und Stopp. Die französische Stimme liest «une demande», die englische «why». Bei fehlender Stimme bleibt der Ausdruck verfügbar. |
+
+## Folgefragen und offene Versuche · 00ff49d
+
+[Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/00ff49d798c1f87f774d6351470902e1851c891d) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52424438262) · [Erwartungen](kapitelhilfe.md)
+
+Die folgenden Beobachtungen stehen aus. Nur erfundene Antworten in Testprofilen verwenden.
+
+| Bedienweg | Am Gerät prüfen |
+|---|---|
+| Deutsch 1 · Reimkiste | Erst «noch unsicher» wählen. Neue Frage öffnen. Die beiden Entwürfe mit verschiedenen Wörtern füllen. Einschätzung wechseln und Bildschirm drehen. Beide Texte bleiben beim richtigen Auftrag. |
+| Hilfen und VoiceOver | Mit grosser Schrift nacheinander Tipp, ersten Schritt und Vergleich aufrufen. Erst jetzt liest VoiceOver «Fisch» und die Prüffrage. Zudecken und in den Hintergrund wechseln. Die Ausgabe endet, der Vergleich bleibt verborgen. |
+| Jahresbilanz | Zuerst ohne Angabe schliessen. Danach mit bestätigter Angabe und wieder zugedecktem Tipp schliessen. Nur im zweiten Fall erscheint ein Eintrag. Nach Neustart die Stufe zur neuen Frage im Elternbericht prüfen. Kein eigener Entwurf darf erscheinen. |
+| Sprachen | In Luzern Englisch 3 und in Bern Französisch 3 aufrufen. Die fremde Passage, die deutsche Anleitung und den Fall ohne installierte Zielstimme getrennt anhören oder lesen. |
+| Offene Aufgaben | Mindestens sieben Versuche öffnen. Den obersten Titel suchen, danach einen anderen. Jeden Treffer genau einmal anzeigen, leere Suche zurücksetzen und zum passenden Versuch wechseln. |
+| Wiederholung | Eine alte Zusatzfrage offen lassen. Nach dem Termin die andere Anwendung beginnen, App neu öffnen und zum selben Blatt zurückkehren. Die Zusatzfrage muss weiter erreichbar sein. |

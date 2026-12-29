@@ -255,3 +255,7 @@ Die [Zusatzvergleiche](../produkt/Packages/Sources/TaskEngine/Klangblick.swift) 
 ## Textvergleich und Folgefragen · 8851142
 
 Die [Beispiele zum Überarbeiten](../produkt/Packages/Sources/TaskEngine/Fassungsvergleich.swift), [Zusatzfragen](../produkt/Packages/Sources/TaskEngine/Kurzvertiefung.swift) und Rückfragen zum Rechenweg sind eigene Texte. Die Ausschnitte im Vergleich stammen aus den Eingaben im jeweiligen Profil. Für die Vorlesetasten verwendet die App die vorhandene Systemausgabe. Es sind keine zusätzlichen Sprachaufnahmen oder externen Textsammlungen eingebunden. Die unabhängige Gesamtprüfung der Rechte steht aus.
+
+## Hilfen zu den zweiten Kapitelaufgaben · 00ff49d
+
+Die [Folgefragen](../produkt/Packages/Sources/TaskEngine/Kapitelfragen.swift) übernehmen die jeweilige zweite Frage der bestehenden [Kapitelaufgaben](../produkt/Packages/Sources/TaskEngine/Transferaufgabe.swift) zum Wortlautvergleich. Tipps, erste Schritte, Lösungsbeispiele und Prüffragen sind für Chnobel verfasst. Die bestehenden Quellenverweise betreffen die Zuordnung zum Unterricht. Für die Vorlesefunktion werden vorhandene Systemstimmen angefragt. Es kommen keine Sprachaufnahmen hinzu.

@@ -1,6 +1,6 @@
 # Von der Antwort zur nächsten Übung
 
-[Produkt 8851142](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8851142b53675afcfc433e07442c0ff13a3075ed) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52418977192/job/162149762646) · [Verweise auf beide Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52420031303/job/162153351153) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52420329676)
+[Produkt 00ff49d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/00ff49d798c1f87f774d6351470902e1851c891d) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52423336787/job/162164568580) · [Verweise auf beide Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52424139770/job/162167272665) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52424438262)
 
 ## Beispiel für die Rückkehr
 
@@ -50,3 +50,7 @@ Die [16 Pakettests](../../produkt/Packages/Tests/TaskEngineTests/DenkangebotTest
 | Frühere Versuche | Gespeicherte Werkabfolge mit zwei Versuchen und anschliessender Wiederaufnahme aus dem Testordner. Sportplan mit und ohne Korrektur sowie Musik mit ausgelassenem, anderem und korrigiertem Raster. |
 
 Die [erweiterte Bedienprobe](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) öffnet nach dem Neustart aus der Station «Am Teich» die Frage mit acht plus vier, kehrt ohne Antwort zur Station zurück und kontrolliert Einschätzung und Termin. Die Ausführung am Gerät steht aus. Die neuen Beispiele und Hilfen brauchen weiterhin eine unabhängige fachliche Prüfung. Die App sieht die bestätigten Eingaben. Sie kann daraus keine bestimmte Denkursache, praktische Ausführung oder langfristige Wirkung ableiten.
+
+## Offene und neu begonnene Versuche · 00ff49d
+
+Bei der Wahl zwischen zwei Anwendungen prüft die App, wann die Arbeit begonnen hat und ob noch eine Rückfrage offen ist. [Entscheidung, Rückblick und Grenzen](kapitelhilfe.md) · [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52423336787/job/162164568580) · [Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52424438262).
