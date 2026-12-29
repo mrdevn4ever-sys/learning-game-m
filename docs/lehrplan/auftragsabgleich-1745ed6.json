@@ -1,0 +1,541 @@
+{
+  "stand": "1745ed62fa5bda15cb2a15aaa77a34c627f2604c",
+  "vorher": "b23fde24c7c371da6f4469df4a14d8676ac5cde6",
+  "quellen": {
+    "docs/lehrplan/ersatz-v2.json": "6cf65d799e74ff88abddc04483c62d676db4d5b7",
+    "docs/lehrplan/primarstufe/kapitel.json": "d15528e889ea16d0306bdacfce4c28ce0bdda07e",
+    "docs/lehrplan/bne-zusatz-lernziele.json": "fad9f98130378e2429bfeb8614a5ba604339a410",
+    "produkt/inhalte/lernreise/jahresaufgaben-v1.json": "3db52861604614cd8bbd13a14930543c9d85e6da",
+    "docs/lehrplan/stufen-LU.tsv": "4b0f03e3949ea798010e185982cfd89e6be515e9",
+    "docs/lehrplan/stufen-BE.tsv": "a339d9ef612497abfc5b1c42dbb478453f459e39"
+  },
+  "art": "Zuordnung von Kennungen und internen Stufenverweisen, keine externe Quellen- oder Fachfreigabe",
+  "freigabe": false,
+  "ersatz": {
+    "nmg-4-vergleich-v1": "nmg-4-vergleich-v2",
+    "informatik-1-muster-v1": "informatik-1-muster-v2",
+    "informatik-3-quelle-v1": "informatik-3-quelle-v2",
+    "informatik-4-pixel-v1": "informatik-4-pixel-v2",
+    "musik-1-paar-v1": "musik-1-paar-v2",
+    "musik-5-begriffe-v1": "musik-5-begriffe-v2",
+    "musik-6-tempozahl-v1": "musik-6-tempozahl-v2",
+    "musik-6-aufnahme-v1": "musik-6-aufnahme-v2",
+    "gestalten-2-bildteil-v1": "gestalten-2-bildteil-v2",
+    "gestalten-6-perspektive-v1": "gestalten-6-perspektive-v2",
+    "gestalten-6-beleg-v1": "gestalten-6-beleg-v2",
+    "technik-3-messen-v1": "technik-3-messen-v2",
+    "technik-3-modell-v1": "technik-3-modell-v2",
+    "technik-5-muster-v1": "technik-5-muster-v2",
+    "technik-5-massstab-v1": "technik-5-massstab-v2",
+    "technik-6-verbrauch-v1": "technik-6-verbrauch-v2",
+    "sport-1-richtung-v1": "sport-1-richtung-v2",
+    "sport-1-punkte-v1": "sport-1-punkte-v2",
+    "sport-2-wechsel-v1": "sport-2-wechsel-v2",
+    "sport-3-staffel-v1": "sport-3-staffel-v2",
+    "sport-3-bogen-v1": "sport-3-bogen-v2",
+    "sport-4-beobachtung-v1": "sport-4-beobachtung-v2",
+    "sport-5-rhythmus-v1": "sport-5-rhythmus-v2",
+    "sport-6-teilung-v1": "sport-6-teilung-v2",
+    "sport-6-plan-v1": "sport-6-plan-v2"
+  },
+  "jahresaufgaben": [
+    {
+      "bezug": "mathematik-1-praxis-v1",
+      "titel": "Post in zwei Farben",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.1.C.1.c",
+      "BE": "MA.1.C.1.c"
+    },
+    {
+      "bezug": "mathematik-1-zug-v1",
+      "titel": "Das volle Punkteheft",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.1.A.3.b",
+      "BE": "MA.1.A.3.b"
+    },
+    {
+      "bezug": "mathematik-2-praxis-v1",
+      "titel": "Die Markenkasse",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.1.C.2.c",
+      "BE": "MA.1.C.2.c"
+    },
+    {
+      "bezug": "mathematik-3-praxis-v1",
+      "titel": "Die beiden Fotowände",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.1.C.2.d",
+      "BE": "MA.1.C.2.d"
+    },
+    {
+      "bezug": "mathematik-4-praxis-v1",
+      "titel": "Zwei Etappen",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.1.C.1.e",
+      "BE": "MA.1.C.1.e"
+    },
+    {
+      "bezug": "mathematik-5-praxis-v1",
+      "titel": "Bunte Mosaike",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.1.C.2.g",
+      "BE": "MA.1.C.2.g"
+    },
+    {
+      "bezug": "mathematik-5-garten-v1",
+      "titel": "Rahmen aus Schnur",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.2.B.2.d",
+      "BE": "MA.2.B.2.d"
+    },
+    {
+      "bezug": "mathematik-6-praxis-v1",
+      "titel": "Wie lange dauert die Runde?",
+      "bezugsart": "Teilbezug",
+      "LU": "MA.3.C.1.f",
+      "BE": "MA.3.C.1.f"
+    },
+    {
+      "bezug": "nmg-1-praxis-v1",
+      "titel": "Wiesenbilder für zwei Alben",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.2.4.b",
+      "BE": "NMG.2.4.b"
+    },
+    {
+      "bezug": "nmg-2-praxis-v1",
+      "titel": "Eine weisse Spur",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.3.3.a",
+      "BE": "NMG.3.3.a"
+    },
+    {
+      "bezug": "nmg-3-praxis-v1",
+      "titel": "Spuren auf dem Pausenplatz",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.4.3.b",
+      "BE": "NMG.4.3.b"
+    },
+    {
+      "bezug": "nmg-4-praxis-v1",
+      "titel": "Kresse am Fenster",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.2.2.e",
+      "BE": "NMG.2.2.e"
+    },
+    {
+      "bezug": "nmg-5-praxis-v1",
+      "titel": "Der Bahnhof auf zwei Plänen",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.8.3.d",
+      "BE": "NMG.8.3.d"
+    },
+    {
+      "bezug": "nmg-6-praxis-v1",
+      "titel": "Die kalten Märzmorgen",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.4.4.1e",
+      "BE": "NMG.4.4.1e"
+    },
+    {
+      "bezug": "informatik-1-praxis-v1",
+      "titel": "Die Maus sucht den Käse",
+      "bezugsart": "Teilbezug",
+      "LU": "MI.2.2.a",
+      "BE": "MI.2.2.a"
+    },
+    {
+      "bezug": "informatik-2-praxis-v1",
+      "titel": "Ein Stift mit Superkräften",
+      "bezugsart": "Teilbezug",
+      "LU": "MI.1.2.a",
+      "BE": "MI.1.2.a"
+    },
+    {
+      "bezug": "informatik-3-praxis-v1",
+      "titel": "Die Post fährt im Zickzack",
+      "bezugsart": "Teilbezug",
+      "LU": "MI.2.2.f",
+      "BE": "MI.2.2.f"
+    },
+    {
+      "bezug": "informatik-4-praxis-v1",
+      "titel": "Eine Fahne aus Kästchen",
+      "bezugsart": "Teilbezug",
+      "LU": "MI.2.1.b",
+      "BE": "MI.2.1.b"
+    },
+    {
+      "bezug": "informatik-5-praxis-v1",
+      "titel": "Letzte freie Plätze",
+      "bezugsart": "Teilbezug",
+      "LU": "MI.2.2.d",
+      "BE": "MI.2.2.d"
+    },
+    {
+      "bezug": "informatik-6-praxis-v1",
+      "titel": "Was sagt das Ferienheft?",
+      "bezugsart": "Teilbezug",
+      "LU": "MI.1.2.e",
+      "BE": "MI.1.2.e"
+    },
+    {
+      "bezug": "bne-1-praxis-v1",
+      "titel": "Vorhang auf für drei Tiere",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.10.1.a",
+      "BE": "NMG.10.1.a"
+    },
+    {
+      "bezug": "bne-2-praxis-v1",
+      "titel": "Ein Tisch für zwei Ideen",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.10.1.c",
+      "BE": "NMG.10.1.c"
+    },
+    {
+      "bezug": "bne-3-praxis-v1",
+      "titel": "Die Karte mit der Papiereule",
+      "bezugsart": "thematisch",
+      "LU": [
+        "LU-BNE"
+      ],
+      "BE": [
+        "BE-BNE"
+      ]
+    },
+    {
+      "bezug": "bne-4-praxis-v1",
+      "titel": "Das Bilderkino im Schulhaus",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.10.1.f",
+      "BE": "NMG.10.1.f"
+    },
+    {
+      "bezug": "bne-5-praxis-v1",
+      "titel": "Die Klassenhefte",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.6.5.g",
+      "BE": "NMG.6.5.g"
+    },
+    {
+      "bezug": "bne-6-praxis-v1",
+      "titel": "Zwei Seiten für die Schulzeitung",
+      "bezugsart": "Teilbezug",
+      "LU": "NMG.10.1.e",
+      "BE": "NMG.10.1.e"
+    },
+    {
+      "bezug": "deutsch-1-praxis-v1",
+      "titel": "Die Lautlok",
+      "bezugsart": "Teilbezug",
+      "LU": "D.5.C.1.b",
+      "BE": "D.5.C.1.b"
+    },
+    {
+      "bezug": "deutsch-2-praxis-v1",
+      "titel": "Die Schachtel vom Basteltisch",
+      "bezugsart": "Teilbezug",
+      "LU": "D.4.B.1.c",
+      "BE": "D.4.B.1.c"
+    },
+    {
+      "bezug": "deutsch-3-praxis-v1",
+      "titel": "Die Spur zum Walskelett",
+      "bezugsart": "Teilbezug",
+      "LU": "D.4.D.1.c",
+      "BE": "D.4.D.1.c"
+    },
+    {
+      "bezug": "deutsch-4-praxis-v1",
+      "titel": "An der Tür klingelt es",
+      "bezugsart": "Teilbezug",
+      "LU": "D.6.A.2.f",
+      "BE": "D.6.A.2.f"
+    },
+    {
+      "bezug": "deutsch-5-praxis-v1",
+      "titel": "Lesenacht unter der Lupe",
+      "bezugsart": "Teilbezug",
+      "LU": "D.2.B.1.e",
+      "BE": "D.2.B.1.e"
+    },
+    {
+      "bezug": "deutsch-6-praxis-v1",
+      "titel": "Eine Sendung für die Pause",
+      "bezugsart": "Teilbezug",
+      "LU": "D.4.E.1.d",
+      "BE": "D.4.E.1.d"
+    },
+    {
+      "bezug": "englisch-3-praxis-v1",
+      "titel": "A kite in the sky",
+      "bezugsart": "Teilbezug",
+      "LU": "FS1E.3.B.1.a",
+      "BE": null
+    },
+    {
+      "bezug": "englisch-4-praxis-v1",
+      "titel": "Seats for the puppet show",
+      "bezugsart": "Teilbezug",
+      "LU": "FS1E.1.A.1.b",
+      "BE": null
+    },
+    {
+      "bezug": "englisch-5-praxis-v1",
+      "titel": "Find the penguins",
+      "bezugsart": "Teilbezug",
+      "LU": "FS1E.3.B.1.c",
+      "BE": "FS2E.3.B.1.c"
+    },
+    {
+      "bezug": "englisch-6-praxis-v1",
+      "titel": "The film starts earlier",
+      "bezugsart": "Teilbezug",
+      "LU": "FS1E.1.A.1.c",
+      "BE": "FS2E.1.A.1.c"
+    },
+    {
+      "bezug": "franzoesisch-3-praxis-v1",
+      "titel": "Le petit cirque",
+      "bezugsart": "Teilbezug",
+      "LU": null,
+      "BE": "FS1F.3.A.1.a"
+    },
+    {
+      "bezug": "franzoesisch-4-praxis-v1",
+      "titel": "Les crayons du club",
+      "bezugsart": "Teilbezug",
+      "LU": null,
+      "BE": "FS1F.3.A.1.c"
+    },
+    {
+      "bezug": "franzoesisch-5-praxis-v1",
+      "titel": "La répétition du chœur",
+      "bezugsart": "Teilbezug",
+      "LU": "FS2F.1.A.1.b",
+      "BE": "FS1F.1.A.1.b"
+    },
+    {
+      "bezug": "franzoesisch-6-praxis-v1",
+      "titel": "Un match au parc",
+      "bezugsart": "Teilbezug",
+      "LU": "FS2F.3.A.1.b",
+      "BE": "FS1F.3.A.1.b"
+    },
+    {
+      "bezug": "musik-1-praxis-v1",
+      "titel": "Die Grille im Gras",
+      "bezugsart": "Teilbezug",
+      "LU": "MU.6.A.1.1a",
+      "BE": "MU.6.A.1.1a"
+    },
+    {
+      "bezug": "musik-2-praxis-v1",
+      "titel": "Die Schritte der Maus",
+      "bezugsart": "Teilbezug",
+      "LU": "MU.6.B.1.a",
+      "BE": "MU.6.B.1.a"
+    },
+    {
+      "bezug": "musik-3-praxis-v1",
+      "titel": "Post von der Eule",
+      "bezugsart": "Teilbezug",
+      "LU": "MU.6.B.1.d",
+      "BE": "MU.6.B.1.d"
+    },
+    {
+      "bezug": "musik-4-praxis-v1",
+      "titel": "Der Takt der Druckerei",
+      "bezugsart": "Teilbezug",
+      "LU": "MU.5.B.1.c",
+      "BE": "MU.5.B.1.c"
+    },
+    {
+      "bezug": "musik-5-praxis-v1",
+      "titel": "Die Pausenplatzband",
+      "bezugsart": "Teilbezug",
+      "LU": "MU.2.A.1.e",
+      "BE": "MU.2.A.1.e"
+    },
+    {
+      "bezug": "musik-6-praxis-v1",
+      "titel": "Ein Motiv auf zwei Wegen",
+      "bezugsart": "Teilbezug",
+      "LU": "MU.2.A.1.d",
+      "BE": "MU.2.A.1.d"
+    },
+    {
+      "bezug": "gestalten-1-praxis-v1",
+      "titel": "Die Spur der Schlittschuhe",
+      "bezugsart": "Teilbezug",
+      "LU": "BG.2.B.1.1a",
+      "BE": "BG.2.B.1.1a"
+    },
+    {
+      "bezug": "gestalten-2-praxis-v1",
+      "titel": "Was steckt im Schnee?",
+      "bezugsart": "Teilbezug",
+      "LU": "BG.3.B.1.2a",
+      "BE": "BG.3.B.1.2a"
+    },
+    {
+      "bezug": "gestalten-3-praxis-v1",
+      "titel": "Zwei Blätter auf dem Teich",
+      "bezugsart": "Teilbezug",
+      "LU": "BG.2.B.1.3b",
+      "BE": "BG.2.B.1.3b"
+    },
+    {
+      "bezug": "gestalten-4-praxis-v1",
+      "titel": "Der Zug am Hügel",
+      "bezugsart": "Teilbezug",
+      "LU": "BG.2.B.1.5b",
+      "BE": "BG.2.B.1.5b"
+    },
+    {
+      "bezug": "gestalten-5-praxis-v1",
+      "titel": "Nachts im Aquarium",
+      "bezugsart": "Teilbezug",
+      "LU": "BG.3.B.1.1b",
+      "BE": "BG.3.B.1.1b"
+    },
+    {
+      "bezug": "gestalten-6-praxis-v1",
+      "titel": "Das Schild am Schulgarten",
+      "bezugsart": "Teilbezug",
+      "LU": "BG.2.A.2.2b",
+      "BE": "BG.2.A.2.2b"
+    },
+    {
+      "bezug": "technik-1-praxis-v1",
+      "titel": "Ein Schild für den Laden",
+      "bezugsart": "Teilbezug",
+      "LU": "TTG.2.B.1.3a",
+      "BE": "TTG.2.B.1.3a"
+    },
+    {
+      "bezug": "technik-2-praxis-v1",
+      "titel": "Das Versteck für den Papiermond",
+      "bezugsart": "Teilbezug",
+      "LU": "TTG.2.B.1.3b",
+      "BE": "TTG.2.B.1.3b"
+    },
+    {
+      "bezug": "technik-3-praxis-v1",
+      "titel": "Das Muster der Picknickdecke",
+      "bezugsart": "Teilbezug",
+      "LU": "TTG.2.D.1.4b",
+      "BE": "TTG.2.D.1.4b"
+    },
+    {
+      "bezug": "technik-4-praxis-v1",
+      "titel": "Die Räder der Turmuhr",
+      "bezugsart": "Teilbezug",
+      "LU": "TTG.2.B.1.4c",
+      "BE": "TTG.2.B.1.4c"
+    },
+    {
+      "bezug": "technik-5-praxis-v1",
+      "titel": "Zwei Fahnen mit Sternschnuppen",
+      "bezugsart": "Teilbezug",
+      "LU": "TTG.2.A.3.b",
+      "BE": "TTG.2.A.3.b"
+    },
+    {
+      "bezug": "technik-6-praxis-v1",
+      "titel": "Der Deckel der Spielschachtel",
+      "bezugsart": "Teilbezug",
+      "LU": "TTG.3.B.1.a",
+      "BE": "TTG.3.B.1.a"
+    },
+    {
+      "bezug": "sport-1-praxis-v1",
+      "titel": "Zum Tor im Schnee",
+      "bezugsart": "Teilbezug",
+      "LU": "BS.1.A.1.3c",
+      "BE": "BS.1.A.1.3c"
+    },
+    {
+      "bezug": "sport-2-praxis-v1",
+      "titel": "Die Karten des Schattenpaars",
+      "bezugsart": "Teilbezug",
+      "LU": "BS.4.A.1.a",
+      "BE": "BS.4.A.1.a"
+    },
+    {
+      "bezug": "sport-3-praxis-v1",
+      "titel": "Der Sternenpass",
+      "bezugsart": "Teilbezug",
+      "LU": "BS.4.B.1.4b",
+      "BE": "BS.4.B.1.4b"
+    },
+    {
+      "bezug": "sport-4-praxis-v1",
+      "titel": "Die freie Bahn für den Puck",
+      "bezugsart": "Teilbezug",
+      "LU": "BS.4.B.1.4c",
+      "BE": "BS.4.B.1.4c"
+    },
+    {
+      "bezug": "sport-5-praxis-v1",
+      "titel": "Ein Schritt aus der Deckung",
+      "bezugsart": "Teilbezug",
+      "LU": "BS.4.B.1.4c",
+      "BE": "BS.4.B.1.4c"
+    },
+    {
+      "bezug": "sport-6-praxis-v1",
+      "titel": "Vier Pässe vor dem Ziel",
+      "bezugsart": "Teilbezug",
+      "LU": "BS.4.B.1.4c",
+      "BE": "BS.4.B.1.4c"
+    }
+  ],
+  "LU": {
+    "stufen": 1281,
+    "nachfolger": 25,
+    "varianten": 50,
+    "fachKlasse": 60,
+    "aufgaben": 62,
+    "themenVerweisOhneStufencode": [
+      "bne-3-praxis-v1"
+    ],
+    "ohneAngebot": [
+      "franzoesisch-3-praxis-v1",
+      "franzoesisch-4-praxis-v1"
+    ],
+    "proKlasse": [
+      10,
+      9,
+      10,
+      10,
+      12,
+      11
+    ],
+    "fehlendeStufenverweise": []
+  },
+  "BE": {
+    "stufen": 1281,
+    "nachfolger": 25,
+    "varianten": 50,
+    "fachKlasse": 60,
+    "aufgaben": 62,
+    "themenVerweisOhneStufencode": [
+      "bne-3-praxis-v1"
+    ],
+    "ohneAngebot": [
+      "englisch-3-praxis-v1",
+      "englisch-4-praxis-v1"
+    ],
+    "proKlasse": [
+      10,
+      9,
+      10,
+      10,
+      12,
+      11
+    ],
+    "fehlendeStufenverweise": []
+  }
+}
