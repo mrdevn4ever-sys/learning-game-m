@@ -1,4 +1,5 @@
 import Foundation
+import Foundation
 import Testing
 @testable import TaskEngine
 
@@ -285,6 +286,128 @@ struct KontrollfrageTests: Stationsprobe {
             #expect(gesehen.count == 1_281)
             let erwartet = ort == .luzern ? [4, 9, 6, 10, 5, 5] : [4, 9, 6, 10, 5, 4]
             #expect(neu == erwartet)
+        }
+    }
+
+    @Test func deutschhilfenFuerJedeFrageUndBeideKantone() throws {
+        let index = Lernstation.deutschhilfen
+        #expect(index.count == 148)
+        var texte = Set<String>()
+        for k in Reisekanton.allCases {
+            var jeKlasse = [Int]()
+            for klasse in 1...6 {
+                let liste = Lernstation.angebot(k, klasse, fach: .deutsch)
+                jeKlasse.append(liste.count)
+                for s in liste {
+                    let t = try #require(index[s.code])
+                    #expect(t.gehört(zu: s, frage: s.kontrollfrage))
+                    #expect(!t.gehört(zu: s, frage: s.kontrollfrage + "!"))
+                    let ersatz = s.denkanstoss(zur: "Neue Frage")
+                    #expect(ersatz.0 != t.impuls && ersatz.1 != t.schritt)
+                    for text in [t.impuls, t.schritt] {
+                        #expect(![s.tipp, s.schritt, s.beispiel, s.pruefen, s.antwortgrund].contains(text))
+                        texte.insert(text)
+                    }
+                    var (h, id) = try start(s, k)
+                    try setze(&h, id, .zurFrageV2)
+                    for tausch in [false, true] {
+                        var wahl = h
+                        try setze(&wahl, id, .auswahlV2(vertauscht: tausch))
+                        for platz in [0, 1] {
+                            var weg = wahl
+                            try setze(&weg, id, .abgeben(.wahl(platz)))
+                            let b = try #require(weg.stationen.letzter(k, s.code))
+                            if b.passt {
+                                #expect(b.fragehilfe == nil)
+                            } else {
+                                let hilfe = try #require(b.fragehilfe)
+                                let plan = try #require(weg.stationen.nächsterSchritt(id))
+                                #expect(plan.auftrag == t.impuls && plan.weitereHilfe(hilfe) == t.schritt)
+                                #expect(hilfe.vergleich == s.antwortgrund)
+                                #expect(b.zweiteHilfe == nil)
+                            }
+                        }
+                    }
+                }
+            }
+            #expect(jeKlasse == [35, 30, 22, 20, 21, 20])
+        }
+        #expect(texte.count == 296)
+    }
+
+    @Test func beschaedigteHilfenLiefernKeinenTeilbestand() {
+        let zeile = #"{"code":"D.1","frage":"Was?","antworten":["ja","nein"],"richtig":1,"impuls":"Woran?","schritt":"Vergleiche."}"#
+        #expect(Lernstation.hinweise("[" + zeile + "]").count == 1)
+        for fehler in [zeile, "null", zeile.replacingOccurrences(of: "D.1", with: "D.2")
+                            .replacingOccurrences(of: "nein", with: "ja"),
+                       zeile.replacingOccurrences(of: "D.1", with: "D.2")
+                            .replacingOccurrences(of: ":1,", with: ":2,")] {
+            #expect(Lernstation.hinweise("[" + zeile + "," + fehler + "]").isEmpty)
+        }
+    }
+
+    @Test func buchstabenHoerbarInBeidenReihenfolgenUndErstBeiAuswahl() throws {
+        let proben = [
+            ("D.5.E.1.d", "A mit zwei Punkten", "E wie Emil"),
+            ("D.4.A.1.e", "vor das ganze Wort", "hinter das ganze Wort"),
+            ("D.5.E.1.b", "S wie Sonne und dann P", "C wie Clown"),
+            ("D.4.F.1.b", "S wie Sonne und T", "C wie Clown")
+        ]
+        for (code, passt, anders) in proben {
+            let s = try #require(Lernstation.finden(code))
+            for k in Reisekanton.allCases {
+                var (h, id) = try start(s, k)
+                try setze(&h, id, .zurFrageV2)
+                let frei = try #require(h.stationen.blatt(k, code))
+                #expect(frei.sprechfassung(.antwort(0)) == nil && frei.sprechfassung(.antwort(1)) == nil)
+                #expect(frei.sprechfassung(.frage) == s.kontrollfrage)
+                for tausch in [false, true] {
+                    var wahl = h
+                    try setze(&wahl, id, .auswahlV2(vertauscht: tausch))
+                    let blatt = try #require(wahl.stationen.blatt(k, code))
+                    #expect(blatt.sprechfassung(.antwort(-1)) == nil && blatt.sprechfassung(.antwort(2)) == nil)
+                    for i in [0, 1] {
+                        let trifft = blatt.antworten[i] == s.antworten[s.richtig]
+                        let text = try #require(blatt.sprechfassung(.antwort(i)))
+                        #expect(text.contains(trifft ? passt : anders))
+                        #expect(!text.contains(trifft ? anders : passt))
+                        #expect(blatt.vorlesetext(.antwort(i)) == blatt.antworten[i])
+                        var weg = wahl
+                        try setze(&weg, id, .anfragen(.antwort(i)))
+                        try setze(&weg, id, .rückmeldung(1, .gestartet))
+                        try setze(&weg, id, .abgeben(.wahl(i)))
+                        let b = try #require(weg.stationen.letzter(k, code))
+                        #expect(b.passt == trifft && b.erklärungZumHören.contains(passt))
+                        #expect(b.erklärungZumHören.contains(anders) == !trifft)
+                        #expect(!b.bericht.contains("C wie Clown") && !b.bericht.contains("E wie Emil"))
+                    }
+                    try setze(&wahl, id, .selbstSchreibenV1)
+                    let zu = try #require(wahl.stationen.blatt(k, code))
+                    #expect(zu.sprechfassung(.antwort(0)) == nil && zu.sprechfassung(.antwort(1)) == nil)
+                    try setze(&wahl, id, .auswahlWiederZeigenV1)
+                    let offen = try #require(wahl.stationen.blatt(k, code))
+                    #expect(offen.sprechfassung(.antwort(0)) == blatt.sprechfassung(.antwort(0)))
+                }
+            }
+        }
+    }
+
+    @Test func schreibweiseNachEigenerAntwortUndImFrueherenHeft() throws {
+        let s = try #require(Lernstation.finden("D.5.E.1.d"))
+        for neu in [false, true] {
+            var (h, id) = try start(s, .bern)
+            try setze(&h, id, neu ? .zurFrageV2 : .zurFrage)
+            try setze(&h, id, .abgeben(.wort(1 - s.richtig)))
+            let b = try #require(h.stationen.letzter(.bern, s.code))
+            #expect(!b.passt && !b.erklärungZumHören.contains("Gewählt wurde"))
+            if neu {
+                #expect(b.andererVorschlag == "Hende")
+                #expect(b.andererVorschlagZumHören?.contains("E wie Emil") == true)
+                #expect(b.erklärungZumHören.contains("A mit zwei Punkten"))
+                #expect(b.fragehilfe?.schritt.contains("kreise das a ein") == true)
+            } else {
+                #expect(b.andererVorschlagZumHören == nil && b.erklärungZumHören == b.erklärung)
+            }
         }
     }
 }

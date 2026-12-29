@@ -133,11 +133,19 @@ public struct Stationsjournal: Equatable, Sendable {
             return "Erkläre, was an der anderen Antwort nicht zur Frage passt. Vergleiche mit dem Beispiel."
         }
 
-        public var erklärung: String {
+        public var erklärung: String { erklärungMit { $0 } }
+
+        public var erklärungZumHören: String { erklärungMit { blatt.mitSchreibweise($0) } }
+
+        public var andererVorschlagZumHören: String? {
+            andererVorschlag.map { blatt.mitSchreibweise($0) }
+        }
+
+        private func erklärungMit(_ text: (String) -> String) -> String {
             let s = blatt.station
             var zeilen = [String]()
-            if case .wahl(let i) = eingabe { zeilen.append("Gewählt wurde «\(blatt.antworten[i])».") }
-            zeilen.append("Hier passt «\(s.antworten[s.richtig])». " + grund)
+            if case .wahl(let i) = eingabe { zeilen.append("Gewählt wurde «\(text(blatt.antworten[i]))».") }
+            zeilen.append("Hier passt «\(text(s.antworten[s.richtig]))». " + grund)
             if let weitere = s.varianten, !weitere.isEmpty {
                 zeilen.append("Auch möglich · " + weitere.joined(separator: " · "))
             }

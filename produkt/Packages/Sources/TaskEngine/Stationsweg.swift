@@ -275,7 +275,12 @@ public extension Stationsjournal.Beleg {
 
 extension Lernstation {
     func denkanstoss(zur wortlaut: String) -> (String, String) {
-        if fach == .mathematik, let h = Self.rechenhilfen[code], h.gehört(zu: self, frage: wortlaut) {
+        let hinweis: Fragenhinweis? = switch fach {
+        case .mathematik: Self.rechenhilfen[code]
+        case .deutsch: Self.deutschhilfen[code]
+        default: nil
+        }
+        if let h = hinweis, h.gehört(zu: self, frage: wortlaut) {
             return (h.impuls, h.schritt)
         }
         switch fach {

@@ -748,8 +748,8 @@ private struct Stationsblatt: View {
         if beleg == nil, let mathe = blatt.mathematischerLesetext { return mathe }
         var teile = [s.titel]
         if let beleg {
-            teile += [blatt.fragestellung, beleg.ergebnis, beleg.erklärung]
-            if let anderer = beleg.andererVorschlag { teile.append("Der andere Vorschlag lautet «" + anderer + "».") }
+            teile += [blatt.fragestellung, beleg.ergebnis, beleg.erklärungZumHören]
+            if let anderer = beleg.andererVorschlagZumHören { teile.append("Der andere Vorschlag lautet «" + anderer + "».") }
             let plan = journal.nächsterSchritt(beleg.id)
             if let plan, let hilfe = beleg.fragehilfe {
                 teile.append(plan.text)
@@ -1123,7 +1123,8 @@ private struct Stationsblatt: View {
                         .frame(minHeight: 44)
                 }
                 .accessibilityAddTraits(wahl == i ? .isSelected : [])
-                .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.antworten[i], fach: s.fach)))
+                .accessibilityLabel(Text(Reisekarte.sprechtext(
+                    blatt.sprechfassung(.antwort(i)) ?? blatt.antworten[i], fach: s.fach)))
                 .accessibilityIdentifier(blatt.antwortkennung(i))
                 if s.fach != .mathematik { hören(.antwort(i)) }
             }
@@ -1296,9 +1297,11 @@ private struct Stationsblatt: View {
         Label(b.ergebnis, systemImage: b.passt ? "checkmark.circle" : "magnifyingglass")
             .font(.title2.bold()).accessibilityIdentifier("station-ergebnis")
         Text(b.erklärung).accessibilityIdentifier("station-grund")
+            .accessibilityLabel(Text(b.erklärungZumHören))
         if let anderer = b.andererVorschlag {
             Text("Der andere Vorschlag lautet «" + anderer + "».")
                 .accessibilityIdentifier("station-andere-antwort")
+                .accessibilityLabel(Text("Der andere Vorschlag lautet «" + (b.andererVorschlagZumHören ?? anderer) + "»."))
         }
         if !b.passt, let plan = journal.nächsterSchritt(b.id) {
             lernschritt(plan, b)
@@ -1602,7 +1605,7 @@ extension Stationsblatt {
     /// führt ein alter Journalstand nie von sich aus zur Tonwiedergabe.
     fileprivate func starteTon() {
         guard let nr = geplant, nr == blatt.stimme.nummer, let ziel = blatt.stimme.wartet,
-              let text = blatt.vorlesetext(ziel), phase == .active, beleg == nil else { return }
+              let text = blatt.sprechfassung(ziel), phase == .active, beleg == nil else { return }
         let fremd = blatt.passage(ziel)?.fach != .deutsch
         guard let id = fremd ? zielspracheID : stimmenID else { tonantwort(nr, .keineStimme); return }
         ton.sprich(text, stimmenID: id, gestartet: { tonantwort(nr, .gestartet) },

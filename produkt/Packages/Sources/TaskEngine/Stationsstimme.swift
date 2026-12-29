@@ -206,6 +206,37 @@ public extension Stationsjournal.Blatt {
     }
 
     func vorlesetext(_ ziel: Stationsstimme.Ziel) -> String? { passage(ziel)?.text }
+
+    /// Erst freigegebene Texte um neutrale Angaben zur Schreibweise ergänzen.
+    /// Im Journal bleibt derselbe Platz mit dem unveränderten Wortlaut.
+    func sprechfassung(_ ziel: Stationsstimme.Ziel) -> String? {
+        guard let text = vorlesetext(ziel) else { return nil }
+        if case .antwort = ziel { return mitSchreibweise(text) }
+        return text
+    }
+
+    internal func mitSchreibweise(_ text: String) -> String {
+        let s = station
+        guard fragtAktuell, s.fach == .deutsch, let h = Lernstation.deutschhilfen[s.code],
+              h.gehört(zu: s, frage: fragestellung), h.antworten.contains(text) else { return text }
+        switch (s.code, text) {
+        case ("D.5.E.1.d", "Hände"): return "Hände, zweiter Buchstabe A mit zwei Punkten"
+        case ("D.5.E.1.d", "Hende"): return "Hende, zweiter Buchstabe E wie Emil"
+        case ("D.4.A.1.e", "Direkt hinter das letzte l von «Insel»."):
+            return "Direkt hinter das letzte L wie Löwe, also hinter das ganze Wort Insel."
+        case ("D.4.A.1.e", "Direkt vor das grosse I von «Insel»."):
+            return "Direkt vor das grosse I wie Igel, also vor das ganze Wort Insel."
+        case ("D.5.E.1.b", "Ich schreibe S und dann p."):
+            return "Ich schreibe S wie Sonne und dann P wie Post."
+        case ("D.5.E.1.b", "Ich schreibe S, c, h und dann p."):
+            return "Ich schreibe S wie Sonne, C wie Clown, H wie Haus und dann P wie Post."
+        case ("D.4.F.1.b", "Ich schreibe die beiden Buchstaben S und t."):
+            return "Ich schreibe die beiden Buchstaben S wie Sonne und T wie Tisch."
+        case ("D.4.F.1.b", "Ich schreibe die vier Buchstaben S, c, h und t."):
+            return "Ich schreibe die vier Buchstaben S wie Sonne, C wie Clown, H wie Haus und T wie Tisch."
+        default: return text
+        }
+    }
 }
 
 public extension Stationsjournal.Beleg {
