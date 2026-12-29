@@ -495,6 +495,12 @@ struct StationenView: View {
                     Schreibknopf()
                 }
             }
+            if !paare, suche.isEmpty, bereich.isEmpty,
+               let karte = Erklärkarte.werkplatz(fach, klasse: heft.stufe, ort: kanton) {
+                Section("Selbst ausprobieren") {
+                    Erklärknopf(karte: karte, kennung: "versuch-werkplatz") { sucht = false }
+                }
+            }
             if fach == .gestalten || fach == .technik { werkangebote }
             if fach == .musik {
                 let archiv = journal.klangarchiv(kanton, klasse: heft.stufe)
@@ -1346,6 +1352,18 @@ private struct Stationsblatt: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Weiterüben").font(.title3.bold()).accessibilityAddTraits(.isHeader)
                 zusatz(erster)
+                if journal.istAktuell(b.id), !nurSichern, !ungesichert,
+                   let karte = Erklärkarte.zurAntwort(s, id: b.id, wege: wege) {
+                    Erklärknopf(karte: karte, kennung: "versuch-erklaeren") {
+                        anhalten()
+                        schreibt = false
+                        schreibtEntwurf = false
+                    }
+                    .id(b.id)
+                    .disabled(schreibtHeft)
+                    Text("Die Karte ist zum Ausprobieren. Dabei bleibt deine Antwort gleich.")
+                        .font(.callout)
+                }
                 if wege.count > 1 {
                     DisclosureGroup("Weitere Übungen") {
                         ForEach(wege.dropFirst()) { weg in zusatz(weg) }
@@ -2437,5 +2455,131 @@ struct Fallseite: View {
             }
         }
         .accessibilityIdentifier("fall-termin")
+    }
+}
+
+@MainActor
+private struct Erklärknopf: View {
+    let karte: Erklärkarte
+    let kennung: String
+    let starten: () -> Void
+    @State private var offen = false
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        Button {
+            guard phase == .active else { return }
+            starten()
+            offen = true
+        } label: {
+            Label((karte.praktisch ? "Ausprobieren · " : "Selbst erklären · ") + karte.titel,
+                  systemImage: karte.praktisch ? "hand.point.up.left" : "bubble.left.and.text.bubble.right")
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+        }
+        .accessibilityIdentifier(kennung)
+        .sheet(isPresented: $offen) { Erklärblatt(karte).id(karte.id) }
+    }
+}
+
+@MainActor
+private struct Erklärblatt: View {
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @State private var versuch: Erklärversuch
+    @State private var ton = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var geprüft = false
+    @State private var status = ""
+    @AccessibilityFocusState private var oben: Bool
+
+    init(_ karte: Erklärkarte) { _versuch = State(initialValue: Erklärversuch(karte)) }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                inhalt
+            }
+            .id(versuch.schritt)
+            .navigationTitle(versuch.karte.praktisch ? "Ausprobieren" : "Selbst erklären")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { stoppen(); schliessen() }
+                        .accessibilityIdentifier("versuch-schliessen")
+                }
+            }
+        }
+        .privacySensitive()
+        .disabled(phase != .active)
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+        .onDisappear { stoppen() }
+        .task {
+            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            geprüft = true
+        }
+    }
+
+    private var inhalt: some View {
+        let stand = versuch.schritt
+        return VStack(alignment: .leading, spacing: 18) {
+            Text(versuch.karte.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            ProgressView(value: Double(stand.rawValue + 1), total: 4)
+                .accessibilityLabel("Schritt")
+                .accessibilityValue("\(stand.rawValue + 1) von 4")
+            Text(versuch.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("versuch-schritt")
+                .accessibilityFocused($oben)
+            if let vorbereitung = versuch.vorbereitung { Text(vorbereitung).font(.callout) }
+            ForEach(Array(versuch.zeilen.enumerated()), id: \.offset) { nr, absatz in
+                Text(absatz)
+                    .font(.body).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("versuch-text-" + String(nr))
+            }
+            if stand == .start && !versuch.mitHilfe {
+                Button("Einen Tipp öffnen") { stoppen(); versuch.helfen() }
+                    .accessibilityIdentifier("versuch-tipp")
+            }
+            if geprüft && stimme == nil {
+                Text("Hier fehlt die deutsche Stimme. Du kannst alle Schritte lesen.")
+            } else {
+                Button("Diesen Schritt hören", action: sprechen)
+                    .disabled(stimme == nil).accessibilityIdentifier("versuch-ton")
+                Button("Ton stoppen", action: stoppen).accessibilityIdentifier("versuch-stopp")
+            }
+            if !status.isEmpty { Text(status).font(.callout) }
+            Button(versuch.taste) {
+                stoppen()
+                versuch.weiter(von: stand)
+            }
+            .buttonStyle(.borderedProminent).accessibilityIdentifier("versuch-weiter")
+            if stand != .start {
+                Button("Einen Schritt zurück") { stoppen(); versuch.zurück() }
+                    .accessibilityIdentifier("versuch-zurueck")
+            }
+            Text("Du vergleichst selbst. Es gibt keine Aufnahme und keinen Eintrag im Heft.")
+                .font(.footnote)
+        }
+        .padding(22).frame(maxWidth: 620, alignment: .leading)
+        .buttonStyle(.bordered).controlSize(.large)
+        .onAppear { oben = true }
+    }
+
+    private func stoppen() {
+        ton.stoppe()
+        status = ""
+    }
+
+    private func sprechen() {
+        guard phase == .active, let stimme else { return }
+        stoppen()
+        status = "Bereite den Ton vor …"
+        ton.sprich(versuch.vorlesen, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
+                   fehlt: { status = "Ton fehlt. Der Schritt steht auf der Karte." })
     }
 }

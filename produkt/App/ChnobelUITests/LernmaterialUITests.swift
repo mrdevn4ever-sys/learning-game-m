@@ -2976,6 +2976,32 @@ final class LernmaterialUITests: XCTestCase {
         app.terminate()
         andereLektionsklasse()
         entwürfeNachZeitpause()
+        praktischeKarte()
+    }
+
+    @MainActor private func praktischeKarte() {
+        let app = start()
+        tippe("lernreise-musik", app)
+        tippe("versuch-werkplatz", app)
+        warteAufText("versuch-schritt", "Probiere", app)
+        XCTAssertTrue(finde("versuch-text-0", app).label.contains("Schüttle"))
+        XCTAssertFalse(element("versuch-text-2", app).exists)
+        tippe("versuch-tipp", app)
+        warteAufText("versuch-text-2", "Ecken", app)
+        tippe("versuch-weiter", app)
+        warteAufText("versuch-text-0", "raschelt", app)
+        tippe("versuch-weiter", app)
+        warteAufText("versuch-text-0", "zerknitterte", app)
+        XCTAssertFalse(element("versuch-text-1", app).exists)
+        tippe("versuch-weiter", app)
+        warteAufText("versuch-text-1", "Falten", app)
+        tippe("versuch-zurueck", app)
+        warteAufText("versuch-schritt", "Ändere", app)
+        XCTAssertFalse(element("versuch-text-1", app).exists)
+        tippe("versuch-schliessen", app)
+        tippe("versuch-werkplatz", app)
+        warteAufText("versuch-schritt", "Probiere", app)
+        XCTAssertFalse(element("versuch-text-2", app).exists)
     }
 
     @MainActor private func entwürfeNachZeitpause() {
@@ -3007,6 +3033,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-lernreise", app)
         tippe("lernreise-hausaufgaben", app)
         XCTAssertTrue(finde("haus-auftrag", app).exists)
+        XCTAssertTrue(finde("haus-ablage-leer", app).exists)
         XCTAssertFalse(element("haus-pause-oeffnen", app).exists)
         XCTAssertFalse(element("haus-oeffnen", app).exists)
         XCTAssertNotEqual(element("haus-auftrag", app).value as? String, "Zeichne zwei Kreise.")
@@ -3014,6 +3041,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernreise-schreibheft", app)
         tippe("schreibheft-laden", app)
         XCTAssertEqual(finde("schreibheft-text-2", app).value as? String, "Das rote Boot")
+        app.terminate()
     }
 
     @MainActor private func andereLektionsklasse() {

@@ -179,6 +179,10 @@ struct HausaufgabenView: View {
     private var ablage: some View {
         Section {
             if beschäftigt { ProgressView("Blatt prüfen …") }
+            if let stand, !beschäftigt, !stand.beschädigt, stand.blatt == nil {
+                Text("Für dieses Profil ist noch kein Hausaufgabenblatt gesichert.")
+                    .accessibilityIdentifier("haus-ablage-leer")
+            }
             if let alt = stand?.blatt, !bildDefekt {
                 Button("Gespeichertes Blatt öffnen · \(alt.kanton.rawValue) · \(alt.klasse). Klasse") {
                     if geändert { aktion = .öffnen } else { laden(öffnen: true) }

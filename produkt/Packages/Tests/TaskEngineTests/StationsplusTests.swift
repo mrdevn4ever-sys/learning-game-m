@@ -318,4 +318,129 @@ struct StationsplusTests {
         #expect(h.forschen.blatt(nr)?.runde.fall.code == spur.von.code)
         #expect(h.stationen == alt && h.forschen.letzter(.luzern, nr.fallID) == nil)
     }
+
+    @Test func vierWerkplaetzeJeKlasseMitDerselbenFundstelleInBeidenKantonen() throws {
+        let karten = Erklärkarte.versuche
+        #expect(karten.count == 24)
+        #expect(Set(karten.map(\.code)).count == 24)
+        #expect(Set(karten.map(\.titel)).count == 24)
+        for klasse in 1...6 {
+            for fach in [Reisefach.gestalten, .technik, .sport, .musik] {
+                let k = try #require(Erklärkarte.werkplatz(fach, klasse: klasse, ort: .bern))
+                #expect(k == Erklärkarte.werkplatz(fach, klasse: klasse, ort: .luzern))
+                let s = try #require(Lernstation.finden(k.code))
+                #expect(s.fach == fach && s.klasse == klasse && k.praktisch)
+                let texte = [k.titel, k.einstieg, k.hilfe, k.frage, k.beispiel, k.weiter, k.vergleich]
+                #expect(Set(texte).count == 7)
+                #expect(texte.allSatisfy { !$0.isEmpty && $0.count <= 200 })
+                #expect(k.frage.contains("?"))
+                #expect(k.weiter != s.wechsel && k.vergleich != s.pruefen)
+            }
+        }
+        #expect(Erklärkarte.werkplatz(.musik, klasse: 0, ort: .luzern) == nil)
+        #expect(Erklärkarte.werkplatz(.sport, klasse: 7, ort: .bern) == nil)
+        #expect(Erklärkarte.werkplatz(.mathematik, klasse: 2, ort: .bern) == nil)
+    }
+
+    @Test func eigenerVersuchNurBeiGenauEinemDirektenWeg() throws {
+        for ort in Reisekanton.allCases {
+            var zähler = 0, praxis = 0, mehrere = 0
+            for klasse in 1...6 {
+                var h = Lernreise()
+                if ort != h.kanton || klasse != h.stufe { try spiel(&h, .profil(ort, klasse)) }
+                for fach in h.fächer {
+                    for s in Lernstation.angebot(ort, klasse, fach: fach) {
+                        let id = ID(s.code, ort, 1)
+                        let wege = h.übungen(s, von: id, führen: false)
+                        let angebot = Erklärkarte.zurAntwort(s, id: id, wege: wege)
+                        if wege.count == 1 {
+                            let k = try #require(angebot, "\(s.code)")
+                            #expect(k.code == s.code && k.klasse == klasse)
+                            if k.praktisch {
+                                praxis += 1
+                                #expect(k == Erklärkarte.werkplatz(fach, klasse: klasse, ort: ort))
+                            } else {
+                                #expect(k.beispiel == s.beispiel && k.vergleich == s.wissen)
+                                #expect(k.hilfe == s.tipp && k.einstieg.contains(s.ziel))
+                            }
+                            zähler += 1
+                        } else {
+                            #expect(wege.count > 1 && angebot == nil)
+                            mehrere += 1
+                        }
+                    }
+                }
+            }
+            #expect(zähler == 1117 && praxis == 24 && mehrere == 164)
+        }
+    }
+
+    @Test func erklaerversuchVerwirftFremdeUndFehlendeZiele() throws {
+        let h = Lernreise()
+        let s = try #require(Lernstation.finden("MU.4.B.1.1a"))
+        let id = ID(s.code, h.kanton, 1)
+        let ziele = h.übungen(s, von: id, führen: true)
+        #expect(Erklärkarte.zurAntwort(s, id: id, wege: ziele) != nil)
+        #expect(Erklärkarte.zurAntwort(s, id: ID(s.code, h.kanton, 2), wege: ziele) == nil)
+        #expect(Erklärkarte.zurAntwort(s, id: ID(s.code, .bern, 1), wege: ziele) == nil)
+        #expect(Erklärkarte.zurAntwort(s, id: id, wege: []) == nil)
+        #expect(Erklärkarte.zurAntwort(s, id: id, wege: ziele + ziele) == nil)
+        let anderes = try #require(Lernstation.finden("BS.3.B.1.1a"))
+        #expect(Erklärkarte.zurAntwort(anderes, id: id, wege: ziele) == nil)
+    }
+
+    @Test func hoertextEnthaeltKeinenVerdecktenVergleich() {
+        for k in Erklärkarte.versuche {
+            var v = Erklärversuch(k)
+            #expect(v.zeilen == [k.einstieg, k.frage])
+            #expect(!v.vorlesen.contains(k.beispiel) && !v.vorlesen.contains(k.hilfe))
+            v.helfen()
+            v.helfen()
+            #expect(v.zeilen == [k.einstieg, k.frage, k.hilfe] && v.vorlesen.contains(k.hilfe))
+            v.weiter(von: .start)
+            #expect(v.zeilen == [k.beispiel, k.frage] && !v.vorlesen.contains(k.vergleich))
+            v.weiter(von: .beispiel)
+            #expect(v.zeilen == [k.weiter] && !v.vorlesen.contains(k.vergleich))
+            #expect(!v.vorlesen.contains(k.beispiel))
+            v.weiter(von: .selbst)
+            #expect(v.zeilen == [k.weiter, k.vergleich] && v.vorlesen.contains(k.vergleich))
+            v.zurück()
+            #expect(!v.vorlesen.contains(k.vergleich))
+            v.weiter(von: .selbst)
+            v.weiter(von: .vergleich)
+            #expect(v == Erklärversuch(k))
+        }
+    }
+
+    @Test func falscheReihenfolgeUndDoppeltippenZeigenKeineLoesung() throws {
+        let k = try #require(Erklärkarte.werkplatz(.technik, klasse: 4, ort: .bern))
+        var v = Erklärversuch(k)
+        v.zurück()
+        v.weiter(von: .selbst)
+        #expect(v == Erklärversuch(k))
+        v.weiter(von: .start)
+        v.weiter(von: .start)
+        v.helfen()
+        #expect(v.schritt == .beispiel && !v.mitHilfe)
+        v.weiter(von: .beispiel)
+        v.weiter(von: .beispiel)
+        #expect(v.schritt == .selbst && !v.vorlesen.contains(k.vergleich))
+    }
+
+    @Test func eigeneErklaerungAendertWederHeftNochTermin() throws {
+        var h = Lernreise()
+        let id = try löse(&h, "MA.1.A.1.b", hilfe: true)
+        let s = try #require(Lernstation.finden(id.code))
+        let vor = h
+        let k = try #require(Erklärkarte.zurAntwort(s, id: id, wege: h.zusatzwege(id)))
+        var v = Erklärversuch(k)
+        #expect(!k.praktisch && !v.vorlesen.contains(s.beispiel))
+        v.weiter(von: .start)
+        #expect(v.vorlesen.contains(s.beispiel))
+        v.weiter(von: .beispiel)
+        #expect(!v.vorlesen.contains(s.beispiel))
+        v.weiter(von: .selbst)
+        #expect(v.vorlesen.contains(s.wissen) && v.vorlesen.contains(s.beispiel))
+        #expect(h == vor && h.stationen.istAktuell(id))
+    }
 }
