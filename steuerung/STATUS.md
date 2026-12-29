@@ -5,6 +5,17 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Hausblatt, Fragehilfe und Antwortform am 29. Dezember 2026
+
+[Produkt 8851142](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8851142b53675afcfc433e07442c0ff13a3075ed) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-8851142.md). Keine Freigabe.
+
+- Im Hausblatt und im Schreibheft zeigt der [Textvergleich](../docs/lehrplan/fassungen.md) die veränderten Stellen beider Fassungen, eine Rückfrage und ein Beispiel. Bei einem Schutzhinweis entfällt der Vergleich. 115’600 Paare kurzer Entwürfe wurden in beide Richtungen rekonstruiert. Die Prüfung besagt nichts über die Richtigkeit eines Kindertexts.
+- Vier Einstiege in eine Sachaufgabe haben unterschiedliche Anleitungen. Am Ende bleiben verwendete Hilfen erkennbar. Die [Prüfung kurzer Antworten](../docs/lehrplan/freifragen.md) berücksichtigt die Stellenzahl bei 18 Einzelziffern und einer Jahreszahl.
+- In der [Fragehilfe](../docs/lehrplan/fragehilfe.md) bleiben acht Alltagsthemen und vier zusätzliche Übersetzungen bei der jeweiligen Seite. Der Originalton ist von der Erklärung getrennt. Bei Divisionen gibt es getrennte Rückmeldungen zu ganzen Gruppen und Rest sowie weitere Aufgaben mit oder ohne Rest.
+- [1’660 Pakettests in 190 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52418977192/job/162149762646), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [separate Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52420031303/job/162153351153) verglich 204’800 simulierte Meldungen und 10’000 Korrekturen der Rappenstelle. 49 Prüfungen zur Aufteilung, Nachprüfung und Auswertung der Gerätefälle bestanden. Der [Textbestand](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 23’791 Zeichenketten in 331 Swift-Dateien. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52420329676) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-8851142.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-8851142.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die Verarbeitung eines signierten internen Builds bei Apple bleiben offen.
+- Nächste Prüfung beim Eingang eines iPad-Protokolls. Die neun Gruppen einzeln auf Lücken, Unterbrechungen und die 39 früher aufgefallenen Testmethoden prüfen. Beim [Textvergleich](../docs/lehrplan/fassungen.md) Positionen, geladene Fassungen und Vorlesegrenzen kontrollieren.
+
 ## Klang, Bewegung und Gestaltung am 29. Dezember 2026
 
 [Produkt aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-aae6cf5.md). Keine Freigabe.

@@ -251,3 +251,7 @@ Die [Lesefassungen](../produkt/Packages/Sources/TaskEngine/Lernansage.swift) und
 ## Eigene Klangvergleiche und Notenwerte · aae6cf5
 
 Die [Zusatzvergleiche](../produkt/Packages/Sources/TaskEngine/Klangblick.swift) verwenden die vorhandenen achtstelligen Motive und die lokale Tonsynthese. Notenköpfe, Balken und Zeitbänder werden aus geometrischen Formen im [Klangraster](../produkt/App/Chnobel/Views/KlangrasterView.swift) gezeichnet. Die deutschen Hinweise zur Variantenbildung, zum Legen von Schichten, zu Papierbrücken und zum Passspiel sind eigene Texte. Es kommen weder fremde Aufnahmen noch ein neuer Notenzeichensatz hinzu. Eine unabhängige Gesamtprüfung der Rechte bleibt offen.
+
+## Textvergleich und Folgefragen · 8851142
+
+Die [Beispiele zum Überarbeiten](../produkt/Packages/Sources/TaskEngine/Fassungsvergleich.swift), [Zusatzfragen](../produkt/Packages/Sources/TaskEngine/Kurzvertiefung.swift) und Rückfragen zum Rechenweg sind eigene Texte. Die Ausschnitte im Vergleich stammen aus den Eingaben im jeweiligen Profil. Für die Vorlesetasten verwendet die App die vorhandene Systemausgabe. Es sind keine zusätzlichen Sprachaufnahmen oder externen Textsammlungen eingebunden. Die unabhängige Gesamtprüfung der Rechte steht aus.

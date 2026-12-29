@@ -653,3 +653,18 @@ Die Prüfungen im Hoch- und Querformat mit VoiceOver und vergrösserter Schrift 
 | Notenwerte | «Acht kleine Schritte» hochkant, quer und mit grösster Schrift öffnen. Mit VoiceOver anhören. | Einsatz auf eins, fünf, sieben und acht. Die Dauer ist ohne Farbe und ohne Ton verständlich. |
 | Bewegung | Kartenauftrag vorlesen, ohne gelegte Karte auslassen und den Plan anhören. In der Frage erneut prüfen. | Verzicht wird vorgelesen. Die Frage gibt den Plan nicht mehr frei. Im Passfeld lässt ein gesperrter Zug den letzten Passhinweis bestehen. |
 | Gestalten | Bei A nur planen, B oben und C unten melden. Zwei überlagerte Bilder mit nur einer passenden Ebene herstellen. | Nur B und C werden verglichen. Beim Bild werden beide Koordinaten, die passende Ebene und die fehlende Änderung genannt. |
+
+## Schreiben, Suchen und Hören · 8851142
+
+[App-Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8851142b53675afcfc433e07442c0ff13a3075ed) · [Geräteauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52420329676) · [Textvergleich](fassungen.md). Die folgenden Bedienproben sind offen. Nur künstliche Eingaben und Testprofile verwenden.
+
+| Bereich | Handlung | Erwartung |
+|---|---|---|
+| Schreibheft | «Das Boot» und «Das rote Boot» eingeben. Beispiel öffnen, speichern, App neu starten und Text laden. | Wort 2, Hinweis auf Ergänzung und neues Wort. Beide Texte bleiben erhalten. Die Beispielansicht ist geschlossen. |
+| Hausblatt | Mit grosser Schrift und VoiceOver mehrere Stellen durchgehen. Eine Fassung nachträglich ändern. | Aktuelle Wörter und Lücken sind vorgelesen unterscheidbar. Bei einer Änderung verschwinden der alte Ausschnitt und das alte Beispiel. Die eigene Tonhilfe spricht nur feste Texte und Positionen. |
+| Schutz | In einem Feld «Jemand tut mir weh.» eingeben und im anderen die Grenze überschreiten. Dann beide Seiten vertauschen. | Gesprächshinweis ohne zusätzliche Aufforderung zum Erklären, Kopieren oder Sichern. |
+| Sachaufgabe | Erste Einstiege wechseln. Bild vor einem Neustart öffnen, nach Wiederaufnahme eine Rückfrage auslösen und lösen. | Die Anleitung passt zum Einstieg. Die Übersicht nennt Bild und Rückfrage. Die Stimme entspricht der Übersicht. |
+| Einzelziffer | In der ersten Musikfrage «12» und danach «008» probieren. Eine vierstellige Jahreszahl mit drei Stellen versuchen. | Keine bewertete Abgabe. Der Hinweis zu zusätzlichen Nullen erscheint nur bei «008» auf Wunsch. |
+| Division | Bei «1 ÷ 2» erst «0» eintragen, danach mit Rest weiterüben. In der zweiten Rechnung die Zahlenhilfe öffnen. | Hinweis auf den Rest ohne Musterlösung. «2 ÷ 4» erscheint ohne alten Hinweis. Die Hilfe übernimmt die zweite Rechnung. |
+| Folgefrage | «Ist 7 gerade?» fragen, danach «Warum?» und «Zeig es mir» wählen. Vergleich öffnen und schliessen. | Begründung mit Zweierpaaren. Erst neun Punkte, dann ein Punkt mehr. Beim Wechsel verschwindet die vorherige Lösung. |
+| Sprachwechsel | In Klasse 6 «eine Bitte» auf Französisch, «warum» auf Englisch und «der Morgen» in beiden Sprachen abfragen. Mit und ohne installierte Stimme, auch über VoiceOver und bei Sperren testen. | Getrennte Namen für Erklärung, Original und Stopp. Die französische Stimme liest «une demande», die englische «why». Bei fehlender Stimme bleibt der Ausdruck verfügbar. |

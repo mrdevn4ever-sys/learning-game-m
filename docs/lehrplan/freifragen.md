@@ -20,7 +20,7 @@ Die [147 eigenen Aufgaben](../../produkt/inhalte/lernreise/freifragen-v1.json) s
 
 | Eingabe | Was der Vergleich leisten kann |
 |---|---|
-| Anzahl | Eine bis vier Ziffern von 0 bis 9. Eine führende Null ändert die Menge nicht. Einheiten, Kommazahlen und Vorzeichen bleiben ohne Wertung. |
+| Anzahl ohne vorgegebene Stellenzahl | Eine bis vier Ziffern von 0 bis 9. Eine führende Null ändert die Menge nicht. Einheiten, Kommazahlen und Vorzeichen bleiben ohne Wertung. |
 | Wort oder kurze Wortgruppe | Gross- und Kleinschreibung, äussere und mehrfache Zwischenräume, das typografische Apostroph und ein abschliessender Punkt, ein Rufzeichen oder Fragezeichen spielen keine Rolle. |
 | Genaue Form | Auch Satzzeichen, Grossschreibung und Stellen zählen. Beim Lampencode gehören die Nullen zum Muster. Äussere Leerräume werden entfernt. |
 | Unbekannte Form | Das Kind kann umformulieren oder selbst vergleichen. Es entsteht kein automatischer Fehler. Der lokale Hinweis zu privaten Eingaben bleibt vor jeder Prüfung aktiv. |
@@ -55,3 +55,23 @@ Die Gegenproben sind technische Prüfungen innerhalb der Entwicklung. Unabhängi
 ## Den ersten Versuch genauer anschauen
 
 Nach einer abweichenden Antwort sind [zwei kurze Rückfragen](rueckfragen.md) möglich. Die erste betrifft den Auftrag, die zweite einen kleinen Schritt. Der automatisch angezeigte Prüfschritt lässt den Tipp auch bei einer unerwarteten Zahl geschlossen. Das Lesefenster bietet eine weitere Darstellung des Auftrags.
+
+## Zahl oder vorgegebene Stellenzahl · 8851142
+
+Die [Gegenprobe](../../steuerung/werkzeuge/lernreise/hausblatt/antwortformen.py) liest die drei Kataloge ohne die App. Sie vergleicht bei allen 147 Einträgen die Kennung, den Auftrag, das Format und die Zuordnung zum Antwortvergleich. Für 74 Zahlfragen kontrolliert sie die Schreibweise von 149 passenden oder abweichenden Werten. Die Antworten der freiwilligen Formbeispiele dürfen keinen dieser Werte derselben Frage vorwegnehmen. Im [Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52420031303/job/162153351153) wurden zehn künstlich veränderte Fassungen zurückgewiesen. Dazu gehören ein vertauschter Auftrag, eine verkürzte Jahreszahl, eine übernommene Lösung und ein Widerspruch zwischen den Antwortlisten. Eine inhaltliche Zweitbewertung ist das nicht.
+
+Eine ununterbrochene Folge von mindestens fünf Ziffern wird vorrangig vom bestehenden Kontaktschutz aufgefangen. Es erscheint kein zusätzlicher Formhinweis. Beim freiwilligen Jahresbeispiel bleibt «08» eine unvollständige Form. «0008» ergibt bei gleichem Zahlenwert einen fachlich anderen Eintrag.
+
+In 18 Kurzfragen verlangt der Auftrag genau eine Ziffer. Ein Auftrag verlangt vier Ziffern für die Jahreszahl. Für die übrigen 55 Fragen vom Typ Zahl sind bis zu vier Ziffern zulässig, auch mit führenden Nullen. «12» ist bei einer Einzelziffer formal offen. «197» ist keine vollständige vierstellige Jahreszahl. In beiden Fällen ist der Hinweis auf die Stellenzahl sofort sichtbar und es gibt keine bewertete Abgabe. Der optionale Formhinweis verweist bei «008» auf die zusätzlichen Nullen, bei «12» auf das Zählen der Stellen. Eine vierstellige Zahl kann trotzdem fachlich falsch sein.
+
+[Prüfung der Antworten](../../produkt/Packages/Sources/TaskEngine/Freifrage.swift) · [Formhilfe](../../produkt/Packages/Sources/TaskEngine/Formuebung.swift) · [Tests](../../produkt/Packages/Tests/TaskEngineTests/FreifrageTests.swift)
+
+## Was die Korrektur verändert hat
+
+Im [ersten Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52417227749/job/162143825551) liess sich die Fehlermeldung eines neuen Rechentests nicht übersetzen. Nach Korrektur der Meldung lief die gesamte Testsammlung. Im [zweiten Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52417902983/job/162146106642) fielen drei Annahmen auf.
+
+- Nicht jede Sprachseite der vierten Klasse ist in beiden Kantonen verfügbar. Die Frage nach «einer Bitte» hat nun auch für die jeweils zweite Fremdsprache eine Quelle im kantonalen Angebot. Die Tests prüfen die Stufe der gefundenen Seite und das Fehlen einer solchen Antwort vor dem Sprachstart.
+- Ein Test verlangte bei fünf aufeinanderfolgenden Ziffern einen zusätzlichen Formhinweis. Hier hat die vorhandene Schutzregel Vorrang. Die Prüfung verlangt nun ausdrücklich den Schutzhinweis und das Ausbleiben zusätzlicher Hilfe. Vier Ziffern werden im selben Test gesondert geprüft.
+- Die absichtlich verkürzte Jahreszahl «08» im Katalog wurde bisher als beliebige Zahl bewertet. Der [Beispieltest](../../produkt/Packages/Tests/TaskEngineTests/FormuebungTests.swift) verlangt für «08» den Hinweis zur Länge. Für den gleichwertigen Zahlenwert «0008» verlangt er weiterhin die abweichende Antwort und den bisherigen Rückmeldetext. Die 285 Profile und 1’140 Wahlentscheidungen der Gegenprobe bleiben erhalten.
+
+Der [dritte Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52418977192/job/162149762646) enthält alle 1’660 Pakettests. Die [historischen Integrationskonflikte](betriebsnachweis-8851142.md) gehören zur gesonderten Prüfung der ursprünglichen CI.

@@ -6,6 +6,10 @@ Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprof
 
 Der [Hördetektiv](../lehrplan/klangvergleich.md) erzeugt beide kurzen Folgen lokal aus dem Motiv. Die Wahl eines der vier Plätze und das Aufklappen der Zeichen liegen im Zustand der Ansicht. Es gibt dafür keinen neuen Journalvorgang, keinen Eintrag im Elternbericht und keine Aufnahme. Die eigentliche Rasterwahl, die Zeichenhilfe der Hauptaufgabe und die gespeicherte Variante bleiben wie unten beschrieben. Hinweise zur Variante werden bei der Anzeige neu abgeleitet. Die Ausgabe über Systemstimme und Lautsprecher muss am Gerät geprüft werden.
 
+## Freie Textänderungen · 8851142
+
+Der [Vergleich](../lehrplan/fassungen.md) ermittelt die geänderten Stellen für die aktuelle Ansicht aus den zwei Texten. Die Ausschnitte und ihre Reihenfolge werden nicht zusätzlich gespeichert. Es entsteht kein neues Lernereignis. Die Vergleichsansicht lässt sich auf Wunsch öffnen. Die eigene Vorlesetaste verwendet keine Ausschnitte. VoiceOver kann die sichtbaren Wörter vorlesen. Ein bestehender Schutzhinweis sperrt den Vergleich. Die Erkennung beruht auf festen Regeln und ist lückenhaft. Der Schutz der freiwillig auf diesem Gerät gespeicherten Fassungen und die Sichtbarkeit innerhalb desselben Bildprofils bleiben unverändert.
+
 ## Was wird gespeichert?
 
 | Daten | Ort | Zweck und Grenzen |
