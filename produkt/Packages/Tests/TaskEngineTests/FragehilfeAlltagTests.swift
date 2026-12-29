@@ -89,12 +89,25 @@ struct FragehilfeAlltagTests {
     }
 
     @Test func auftragBleibtDeutschUndDieLoesungHatDieZielsprache() throws {
+        for ort in [Reisekanton.luzern, .bern] {
+            let suche = Lernsuche(kanton: ort, stufe: 6)
+            for (begriff, sprache, wort) in [("eine Bitte", "Französisch", "une demande"),
+                                            ("die Bitte", "Englisch", "a request"),
+                                            ("der Morgen", "Französisch", "le matin"),
+                                            ("der Morgen", "Englisch", "morning")] {
+                let f = try #require(suche.auskunft("Wie heisst \(begriff) auf \(sprache)?").faden)
+                #expect(f.lesefach == .deutsch && f.seite?.originalton == wort)
+                #expect(f.seite?.vertiefung != nil && f.seite?.lektion.fach.titel == sprache)
+            }
+        }
+        #expect(Lernsuche(kanton: .luzern, stufe: 1).frage("Wie heisst eine Bitte auf Französisch?") == .unbekannt)
         for (frage, wort, fach) in [("Wie heisst warum auf Englisch?", "why", Reisefach.englisch),
                                     ("Was heisst où auf Deutsch?", "où", .franzoesisch)] {
             let erster = try #require(Self.lu.auskunft(frage).faden)
             let f = erster.wechseln(.anders)
             #expect(f.lesefach == .deutsch && f.antwortsprache == fach)
             #expect(f.vergleich == wort && !f.text.contains(wort))
+            #expect(f.seite?.originalton == wort)
             #expect(erster.wechseln(.zeigen).vergleich == nil)
             #expect(erster.quelle == f.quelle)
         }

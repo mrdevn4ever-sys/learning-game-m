@@ -332,7 +332,7 @@ public struct Lernsuche: Sendable {
             guard übersetzung, !alle.contains("deutsch"), alle.intersection(sprachen).count <= 1 else { return .unbekannt }
             let morgen = rest.hasSuffix("morgen")
             let basis = morgen ? "morgen" : "bitte"
-            let paare = (wörter[basis] ?? []).compactMap { fund -> Treffer? in
+            var paare = (wörter[basis] ?? []).compactMap { fund -> Treffer? in
                 guard case .wort(let paar) = fund.art, paar.deutsch == basis,
                       sprache == nil || sprache == fund.lektion.fach else { return nil }
                 let fremd = fund.lektion.fach == .englisch
@@ -341,6 +341,15 @@ public struct Lernsuche: Sendable {
                 let regel = morgen ? "Der Morgen ist die Tageszeit nach der Nacht. «Morgen» im Sinn von «am nächsten Tag» heisst dagegen «" + paar.original + "»." :
                     "Eine Bitte ist ein Wunsch, den du jemandem sagst. Das höfliche Wort «bitte» heisst dagegen «" + paar.original + "»."
                 return Treffer(lektion: fund.lektion, buchtitel: titel, erklärung: titel + ". " + regel)
+            }
+            // Für «bitte» gibt es keine französische Wortkarte. Nur die
+            // feste Zusatzfrage an der passenden Seite für Wünsche anbieten.
+            if !morgen, sprache == nil || sprache == .franzoesisch,
+               !paare.contains(where: { $0.lektion.fach == .franzoesisch }),
+               let seite = seiten.first(where: { $0.lektion.id == "franzoesisch-4-snack-v1" }) {
+                let titel = "une demande — eine Bitte"
+                let regel = "Eine Bitte ist ein Wunsch, den du jemandem sagst. Um eine Freundin höflich zu bitten, kannst du «s’il te plaît» sagen."
+                paare.append(Treffer(lektion: seite.lektion, buchtitel: titel, erklärung: titel + ". " + regel))
             }
             return paare.isEmpty ? .unbekannt : Self.antwort(paare)
         }

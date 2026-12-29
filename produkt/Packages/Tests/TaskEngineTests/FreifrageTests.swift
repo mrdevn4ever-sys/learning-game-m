@@ -140,6 +140,13 @@ struct FreifrageTests {
             "sport-4-vertiefung-freilauf-v1", "sport-4-choreo-v1", "sport-6-teilung-v2", "sport-6-vergleich-v1"]
         for id in fest {
             let f = try #require(Freifrage.finden(id))
+            for z in ["12", "12 3", "12345"] {
+                let hilfe = try #require(f.eingabehinweis(z))
+                #expect(!hilfe.contains("bis zu vier") && !hilfe.contains("Nullen"))
+            }
+            #expect(f.stellenhinweis("12") == "Hier ist genau eine Ziffer gefragt.")
+            #expect(f.stellenhinweis("8") == nil && f.stellenhinweis("1 kg") == nil)
+            #expect(f.eingabehinweis("008")?.contains("Nullen") == true)
             for zahl in 0...9 {
                 if case .erkannt = f.prüfen(String(zahl)) {} else { Issue.record("Einzelziffer fehlt") }
                 guard case .zurück(let text) = f.prüfen("00\(zahl)") else {
@@ -153,6 +160,8 @@ struct FreifrageTests {
         for z in ["1", "19", "197"] {
             guard case .zurück(let t) = jahr.prüfen(z) else { Issue.record("Jahreszahl zu kurz"); continue }
             #expect(t.contains("vier Ziffern") && !t.contains("1970"))
+            #expect(jahr.stellenhinweis(z) == t)
+            #expect(jahr.eingabehinweis(z)?.contains("bis zu vier") == false)
         }
         guard case .erkannt(let befund) = jahr.prüfen("1970") else { Issue.record("Jahr fehlt"); return }
         #expect(befund.passt)

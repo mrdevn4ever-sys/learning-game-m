@@ -5,6 +5,20 @@ public extension Lernsuche.Treffer {
         public let beispiel, grund, auftrag, probe: String
     }
 
+    /// Ausschliesslich ein redaktionell festgelegtes Wort vorlesen.
+    var originalton: String? {
+        guard ausKatalog else { return nil }
+        if case .wort(let paar) = art { return paar.original }
+        guard case .kurzantwort(let name, _) = art else { return nil }
+        switch (lektion.fach, name) {
+        case (.englisch, "morning — der Morgen"): return "morning"
+        case (.franzoesisch, "le matin — der Morgen"): return "le matin"
+        case (.englisch, "a request — eine Bitte"): return "a request"
+        case (.franzoesisch, "une demande — eine Bitte"): return "une demande"
+        default: return nil
+        }
+    }
+
     /// Nur feste Kombinationen aus Lektionskennung und Titel. Eine Zahl
     /// aus der Eingabe gelangt weder in den Katalog noch in die Übung.
     var vertiefung: Vertiefung? {

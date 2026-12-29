@@ -20,7 +20,9 @@ struct FassungsvergleichTests {
             ("Boot", "das Boot", .ergänzt), ("das Boot", "Boot", .entfernt),
             ("Das Velo", "Das Rad", .ausgetauscht), ("Velo", "velo", .grossKlein),
             ("Du kommst.", "Du kommst?", .satzzeichen), ("rot", "nicht rot", .verneinung),
-            ("3 km", "4 km", .zahl)
+            ("3 km", "4 km", .zahl), ("Es sind 3.", "Es sind 3?", .satzzeichen),
+            ("Es sind 3,4.", "Es sind 34.", .zahl), ("3:4", "34", .zahl),
+            ("Es sind 3.5!", "Es sind 35!", .zahl), ("3 < 4", "3 > 4", .zahl)
         ]
         for (a, b, art) in fälle {
             let v = try #require(Fassungsvergleich("Zauberfrosch " + a, "Zauberfrosch " + b))
@@ -46,6 +48,16 @@ struct FassungsvergleichTests {
             blatt.auftrag = text
             #expect(blatt.vergleich == nil && blatt.änderungen == nil)
             blatt.auftrag = ""
+        }
+        var gemischt = blatt
+        gemischt.weg = "Jemand tut mir weh."
+        for anzahl in [601, 3000] {
+            gemischt.fassung = String(repeating: "a", count: anzahl)
+            #expect(gemischt.hinweis == .hilfe)
+            #expect(gemischt.änderungen == nil && gemischt.vergleich == nil)
+            swap(&gemischt.weg, &gemischt.fassung)
+            #expect(gemischt.hinweis == .hilfe)
+            swap(&gemischt.weg, &gemischt.fassung)
         }
         let vor = blatt
         #expect(blatt.änderungen?.stellen.first?.nachher == ["rote"])

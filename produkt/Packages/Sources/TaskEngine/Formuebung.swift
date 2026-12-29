@@ -150,6 +150,13 @@ public extension Freifrage {
             if wert.contains(where: \.isWhitespace) {
                 return "Prüfe die Leerstellen. In dieses Feld gehört eine einzige ganze Zahl."
             }
+            if stellenhinweis(wert) != nil {
+                if geforderteZiffern == 1 && wert.dropLast().allSatisfy({ $0 == "0" }) {
+                    return "Prüfe, ob du vor der letzten Ziffer zusätzliche Nullen geschrieben hast."
+                }
+                return "Zähle die Stellen von links nach rechts. Vergleiche ihre Anzahl mit der Vorgabe im Auftrag."
+            }
+            if geforderteZiffern != nil { return "Prüfe die Anzahl der Ziffern und lass andere Zeichen weg." }
             return "Lies noch einmal, was die Zahl angeben soll. In das Feld gehören bis zu vier Ziffern."
         case .genau:
             switch id {

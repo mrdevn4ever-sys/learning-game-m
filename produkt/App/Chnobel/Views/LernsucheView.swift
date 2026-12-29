@@ -501,12 +501,15 @@ private struct Fundstelle: View {
             }
             Text(fund.erklärung).font(.title3).lineSpacing(5)
                 .accessibilityIdentifier("lernsuche-erklaerung")
-            Zielton(text: fund.erklärung, fach: Fragefaden(fund).lesefach, freigegeben: true, kennung: "lernsuche-fund-ton") {}
+            Zielton(text: fund.erklärung, fach: Fragefaden(fund).lesefach, freigegeben: true,
+                    kennung: "lernsuche-fund-ton", bezeichnung: "Erklärung") {}
                 .buttonStyle(.borderless)
-            if case .wort(let paar) = fund.art {
-                Text(paar.original).font(.headline).environment(\.locale, fund.lektion.fach.sprachort)
-                Zielton(text: paar.original, fach: fund.lektion.fach, freigegeben: true,
-                        kennung: "lernsuche-original-ton", originalsprache: true) {}
+            if let original = fund.originalton {
+                Text(original).font(.headline).environment(\.locale, fund.lektion.fach.sprachort)
+                    .accessibilityIdentifier("lernsuche-original")
+                Zielton(text: original, fach: fund.lektion.fach, freigegeben: true,
+                        kennung: "lernsuche-original-ton", originalsprache: true,
+                        bezeichnung: "Original auf " + fund.lektion.fach.titel) {}
                     .buttonStyle(.borderless)
             }
             if fund.art == .bruchvergleich { Brotvergleich() }
@@ -951,7 +954,8 @@ private struct FragekarteView: View {
                     Text(k.beleg).lineSpacing(4).accessibilityIdentifier("wissen-beleg")
                 }
             }
-            Zielton(text: faden.text, fach: faden.lesefach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+            Zielton(text: faden.text, fach: faden.lesefach, freigegeben: true,
+                    bezeichnung: faden.sicht.titel, anfragen: {}).buttonStyle(.borderless)
             if faden.sicht == .zeigen {
                 Wissensschalter(titel: "Meine Idee zeichnen", kennung: "wissen-zeichnen", offen: $bildOffen)
                 if bildOffen {
@@ -977,7 +981,8 @@ private struct FragekarteView: View {
                     Text(vergleich).lineSpacing(4).accessibilityIdentifier("wissen-probe")
                         .environment(\.locale, sprache.sprachort)
                     Zielton(text: vergleich, fach: sprache, freigegeben: true, kennung: "wissen-probe-ton",
-                            originalsprache: sprache == .englisch || sprache == .franzoesisch) {}
+                            originalsprache: sprache == .englisch || sprache == .franzoesisch,
+                            bezeichnung: "Vergleich auf " + sprache.titel) {}
                         .buttonStyle(.borderless)
                 }
             }

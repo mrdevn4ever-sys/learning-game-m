@@ -98,7 +98,7 @@ private struct SchreibheftView: View {
                         if !s.hörtext, let impuls = s.impuls { Text(impuls).italic() }
                     }
                     feld("Erste Fassung", $text.weg, 1)
-                    if text.hinweis == nil && !text.weg.isEmpty && text.fassung.isEmpty {
+                    if text.hinweis == nil && !text.weg.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && text.fassung.isEmpty {
                         Button("Eine Kopie überarbeiten") {
                             text.fassung = text.weg
                             fokus = 2

@@ -66,7 +66,15 @@ public struct Fassungsvergleich: Equatable, Sendable {
                                  "keinem", "weder", "niemand", "nichts", "not", "never", "no", "pas", "jamais"]
         if teile(a).filter(nein.contains) != teile(b).filter(nein.contains) { return .verneinung }
         func zahlen(_ wörter: [String]) -> [String] {
-            wörter.filter { wort in wort.contains { $0.isNumber || "+−=×÷%".contains($0) } || ["-", "/", "<", ">"].contains(wort) }
+            // Nur Satzschluss am Rand abtrennen. Im Wort können Punkt,
+            // Komma und Doppelpunkt zum Wert oder zur Rechenaufgabe gehören.
+            let rand = CharacterSet(charactersIn: ".!?,;«»„“”()")
+            return wörter.compactMap { wort in
+                let kern = wort.trimmingCharacters(in: rand)
+                guard kern.contains(where: { $0.isNumber || "+−=×÷%".contains($0) })
+                    || ["-", "/", "<", ">"].contains(kern) else { return nil }
+                return kern
+            }
         }
         if zahlen(a) != zahlen(b) { return .zahl }
         if a.isEmpty { return .ergänzt }

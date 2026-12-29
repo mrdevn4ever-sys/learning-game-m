@@ -624,6 +624,7 @@ struct Zielton: View {
     let freigegeben: Bool
     var kennung: String = "ziel-ton"
     var originalsprache = false
+    var bezeichnung: String?
     let anfragen: () -> Void
     @State private var ton = Vorleseauftrag()
     @State private var stimme: String?
@@ -638,14 +639,18 @@ struct Zielton: View {
                     if freigegeben { hören() }
                     else { wartet = true; anfragen() }
                 } label: {
-                    Label("Vorlesen", systemImage: "speaker.wave.2")
+                    Label(bezeichnung.map { $0 + " vorlesen" } ?? "Vorlesen", systemImage: "speaker.wave.2")
                 }.accessibilityIdentifier(kennung)
-                Button("Ton stoppen") { stoppen() }
+                Button(bezeichnung.map { $0 + " stoppen" } ?? "Ton stoppen") { stoppen() }
+                    .accessibilityIdentifier(kennung + "-stopp")
                 if !originalsprache && (fach == .englisch || fach == .franzoesisch) {
                     Text("Die Vorlesestimme spricht Deutsch. Fremde Wörter können anders klingen.").font(.callout)
                 }
             }
-            if fehlt { Text("Kein Ton verfügbar. Du kannst hier lesen oder dir vorlesen lassen.").font(.callout) }
+            if fehlt {
+                Text((bezeichnung.map { $0 + " · " } ?? "") + "Kein Ton verfügbar. Du kannst hier lesen oder dir vorlesen lassen.")
+                    .font(.callout).accessibilityIdentifier(kennung + "-fehlt")
+            }
         }
         .task(id: originalsprache ? fach : .deutsch) {
             stoppen()

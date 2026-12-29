@@ -59,12 +59,19 @@ public struct Hausblatt: Codable, Sendable, Equatable {
     public var hinweis: Hinweis? {
         guard (1...6).contains(klasse), thema == nil || lektion != nil else { return .ungültig }
         if let sachweg, !sachweg.gültig || sachweg.klasse != klasse { return .ungültig }
-        if leer { return .leer }
+        // Ein Hilferuf in einem kurzen Feld hat Vorrang, auch wenn im
+        // anderen Feld zu viel steht. Begrenze den Scan auch beim Einfügen.
+        let felder = [auftrag, weg, fassung]
+        let schutz = Lernsuche.schreibschutz(felder.map {
+            $0.utf8.count <= 2_400 ? $0 : String(decoding: $0.utf8.prefix(2_400), as: UTF8.self)
+        })
+        if schutz == .hilfe { return .hilfe }
         guard auftrag.utf8.count <= 640, auftrag.count <= 160,
               weg.utf8.count <= 2_400, weg.count <= 600,
               fassung.utf8.count <= 2_400, fassung.count <= 600 else { return .zuLang }
+        if leer { return .leer }
         if let skizze, !(1...1_048_576).contains(skizze.count) { return .zuGross }
-        return Lernsuche.schreibschutz([auftrag, weg, fassung])
+        return schutz
     }
 
     public var auftragswörter: [Auftragswort] {

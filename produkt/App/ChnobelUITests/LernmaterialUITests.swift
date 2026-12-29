@@ -1195,7 +1195,17 @@ final class LernmaterialUITests: XCTestCase {
     @MainActor func testWortErstNachDemVergleichenAufdecken() {
         let app = start()
         bildsuche(app, klasse: 6)
+        bildfrage("Wie heisst eine Bitte auf Französisch?", app)
+        XCTAssertEqual(finde("lernsuche-original", app).label, "une demande")
+        let ton = element("lernsuche-original-ton", app)
+        if ton.waitForExistence(timeout: 3) {
+            XCTAssertTrue(ton.label.contains("Original auf Französisch"))
+            XCTAssertTrue(finde("lernsuche-original-ton-stopp", app).label.contains("Französisch"))
+        } else {
+            XCTAssertTrue(finde("lernsuche-original-ton-fehlt", app).label.contains("Französisch"))
+        }
         bildfrage("Wie heisst warum auf Englisch?", app)
+        XCTAssertEqual(finde("lernsuche-original", app).label, "why")
         tippe("wissen-sicht-anders", app)
         XCTAssertEqual(finde("wissen-thema", app).label, "Englisch · warum")
         XCTAssertFalse(finde("wissen-text-anders", app).label.lowercased().contains("why"))
@@ -4839,13 +4849,13 @@ final class LernmaterialUITests: XCTestCase {
         let text = element("lernsuche-erklaerung", app)
         XCTAssertTrue(text.waitForExistence(timeout: 8))
         XCTAssertTrue(text.label.contains("7 ist ungerade."))
+        XCTAssertTrue(text.label.contains("2 × 3 + 1"))
         tippe("wissen-sicht-warum", app)
         warteAufText("wissen-text-warum", "Paar", app)
         tippe("wissen-sicht-zeigen", app)
         warteAufText("wissen-text-zeigen", "neun Punkte", app)
-        tippe("wissen-vergleichen", app)
+        aufklappen("wissen-vergleichen", app)
         warteAufText("wissen-probe", "Zehn ist gerade", app)
-        XCTAssertTrue(text.label.contains("2 × 3 + 1"))
         tippe("lernsuche-neu", app)
         XCTAssertTrue(text.waitForNonExistence(timeout: 8))
         XCTAssertFalse(element("reisebuch-lernziele", app).exists)

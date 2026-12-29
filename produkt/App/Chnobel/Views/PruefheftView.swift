@@ -1669,9 +1669,11 @@ private struct Freiarbeit: View {
         switch f.prüfen(text) {
         case .zurück(let grund):
             let tipp = f.eingabehinweis(text)
-            formhinweis = tipp.map { $0 + " " + grund }
-            // Auch der Rückgabetext kann die Bedeutung oder die Endung verraten.
-            meldung = tipp == nil ? grund : offeneForm
+            // Nur die neutrale Stellenzahl ist sofort sichtbar. Andere
+            // Rückgabetexte können die Bedeutung oder die Endung verraten.
+            let nurStellen = f.stellenhinweis(text) == grund
+            formhinweis = nurStellen ? tipp : tipp.map { $0 + " " + grund }
+            meldung = tipp == nil || nurStellen ? grund : offeneForm
             fokus = .auskunft
         case .offen:
             formhinweis = f.eingabehinweis(text)

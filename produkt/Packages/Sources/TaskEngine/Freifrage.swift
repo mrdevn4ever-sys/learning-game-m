@@ -90,16 +90,27 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         return teile.contains("Ziffer") ? 1 : nil
     }
 
+    var geforderteZiffern: Int? { Self.ziffern(daten) }
+
+    /// Beschreibt nur das Eingabeformat. Verrät keine Ziffer der Lösung.
+    public func stellenhinweis(_ roh: String) -> String? {
+        guard roh.utf8.count <= 320, roh.count <= 80, let breite = Self.ziffern(daten) else { return nil }
+        let wert = roh.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !wert.isEmpty, wert.utf8.allSatisfy({ (48...57).contains($0) }),
+              wert.utf8.count != breite else { return nil }
+        return breite == 4 ? "Hier ist eine Jahreszahl mit genau vier Ziffern gefragt." :
+            "Hier ist genau eine Ziffer gefragt."
+    }
+
     public func prüfen(_ roh: String) -> Prüfung {
         guard roh.utf8.count <= 320, roh.count <= 80 else { return .zurück("Schreibe höchstens 80 Zeichen.") }
         if let schutz = Lernsuche.schreibschutz([roh]) { return .zurück(schutz.text) }
+        if let hinweis = stellenhinweis(roh) { return .zurück(hinweis) }
         guard let n = Self.norm(roh, art) else {
+            if let breite = Self.ziffern(daten) {
+                return .zurück(breite == 4 ? "Schreibe die Jahreszahl mit vier Ziffern." : "Schreibe genau eine Ziffer.")
+            }
             return .zurück(art == .zahl ? "Gib nur eine ganze Zahl mit bis zu vier Ziffern ein." : "Schreibe zuerst deine Antwort.")
-        }
-        if let breite = Self.ziffern(daten),
-           roh.trimmingCharacters(in: .whitespacesAndNewlines).utf8.count != breite {
-            return .zurück(breite == 4 ? "Hier ist eine Jahreszahl mit genau vier Ziffern gefragt." :
-                           "Hier ist genau eine Ziffer gefragt. Lass zusätzliche Nullen weg.")
         }
         if let i = daten.passend.firstIndex(where: { Self.norm($0, art) == n }) {
             return .erkannt(Befund(id, .passend, i))

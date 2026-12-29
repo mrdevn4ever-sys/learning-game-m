@@ -177,7 +177,7 @@ struct LernsucheTests {
         for (frage, text) in [("3 + 4", "07"), ("3 − 6", "−03"), ("7 : 2", "03 Rest 01"),
                               ("6 ÷ 3", "2 Rest 0"), ("999 × 999", "998’001"),
                               ("999 × 999", "998 001"), ("1 ÷ 2", "00 REST 01")] {
-            guard case .rechnung(let w) = Self.suche.frage(frage) else { Issue.record(frage); continue }
+            guard case .rechnung(let w) = Self.suche.frage(frage) else { Issue.record("Kein Rechenweg für \(frage)"); continue }
             let hilfe = try #require(Zahlenhilfe(w.aufgabe))
             #expect(w.prüfen(text) == .passt)
             #expect(w.passt(hilfe.ergebnis))
