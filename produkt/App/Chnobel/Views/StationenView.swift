@@ -751,6 +751,12 @@ private struct Stationsblatt: View {
             meldung = ""
             rasterSpur = nil
         }
+        .onChange(of: übt) {
+            if übt { anhalten(); schreibt = false; schreibtEntwurf = false }
+        }
+        .onChange(of: nurSichern) {
+            if nurSichern { anhalten(); schreibt = false; schreibtEntwurf = false }
+        }
         .onDisappear { anhalten(); neuerEntwurf() }
     }
 
@@ -789,7 +795,11 @@ private struct Stationsblatt: View {
                         .accessibilityIdentifier("station-titel-" + s.code)
                     if nurSichern {
                         Speicherwarnung()
-                        if blatt.prüft && !antwort.isEmpty {
+                        if blatt.auswahl, let wahl, blatt.antworten.indices.contains(wahl) {
+                            Text("Noch nicht bestätigte Wahl").font(.headline)
+                            Text(blatt.antworten[wahl]).accessibilityIdentifier("station-wahl-lesbar")
+                        }
+                        if !antwort.isEmpty {
                             Text("Deine Eingabe").font(.headline)
                             Text(verbatim: antwort).privacySensitive().accessibilityIdentifier("station-entwurf-lesbar")
                         }
@@ -1324,7 +1334,7 @@ private struct Stationsblatt: View {
                         ForEach(wege.dropFirst()) { weg in zusatz(weg) }
                     }.accessibilityIdentifier("station-plus-mehr")
                 }
-                Text("Du kommst danach zu dieser Antwort zurück. Die Übung hat ihren eigenen Eintrag.")
+                Text("Du kommst danach zu dieser Antwort zurück. Schritte aus der Übung stehen getrennt im Heft.")
                     .font(.callout)
             }.padding(14).background(.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
         }
@@ -1689,7 +1699,7 @@ private struct Zusatzblatt: View {
 
     private func eintragen(_ inhalt: Sprachjournal.Inhalt) {
         guard bereit else { return }
-        switch (ziel.weg, inhalt) {
+        switch (aktuellerWeg, inhalt) {
         case (.wort(let r), .karte(let code, let seite, _)) where code == s.code && r == seite: break
         case (.satz, .satzV1(let code, let n, _)) where code == s.code && n == satz?.nummer: break
         default: return
@@ -1731,8 +1741,13 @@ private struct Zusatzblatt: View {
         }
     }
 
+    private var aktuellerWeg: Stationsplus.Weg {
+        if case .wort = ziel.weg, satz != nil { return .satz }
+        return ziel.weg
+    }
+
     @ViewBuilder private var inhalt: some View {
-        switch ziel.weg {
+        switch aktuellerWeg {
         case .paar:
             if let paar = s.aufgabenpaar {
                 AufgabenpaarView(s: s, inhalt: paar, journal: s.fach == .deutsch ? heft.deutschjournal : heft.mathejournal,
@@ -1741,7 +1756,10 @@ private struct Zusatzblatt: View {
             }
         case .wort(let seite):
             Wortblatt(s: s, richtung: seite, journal: heft.sprache, ort: ort, klasse: s.klasse,
-                      bereit: bereit, eintragen: eintragen, zurück: { zurück() }, ausStation: true)
+                      bereit: bereit, eintragen: eintragen, zurück: { zurück() }, weiter: {
+                guard bereit, heft.zusatzwege(ziel.von).contains(where: { $0.weg == .satz }) else { return }
+                satz = heft.sprache.satzbeginn(s)
+            }, ausStation: true)
                 .navigationTitle("Wortkarte")
         case .satz:
             Group {
