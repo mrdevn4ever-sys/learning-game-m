@@ -1,6 +1,6 @@
 # Offline nachfragen und vergleichen
 
-## Von der Kinderfrage zur eigenen Wahl · 91bd752
+## Von der Kinderfrage zur eigenen Wahl · 153100b
 
 Auch im Hausblatt beginnt die Prüfung einer Aussage mit einer neutralen Bezeichnung. Bei «Was passiert, wenn ich weisse Deckfarbe in Blau mische ?» darf der Lektionstitel die Antwort nicht vorwegnehmen. Das gilt auch bei erneuter Wahl und nach einem Zeilenumbruch vor dem Fragezeichen. Beim Wechsel zu einem anderen Auftrag entfällt die bisherige Themenwahl. Die [Prüfung der 50 Lektionen](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verwendet Kurzfrage, Aussage und «Stimmt das?».
 
@@ -21,7 +21,7 @@ Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind 
 
 ### Kurzfragen nach Lektion
 
-Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
+Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/153100b9dd19bf2e9e3e51fc635afd60117b821d/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
 
 | Lektion | Eingabe |
 |---|---|
@@ -324,11 +324,11 @@ Bei ganzen Rechnungen prüft die [Suche](../../produkt/Packages/Sources/TaskEngi
 
 Fremdsprachige Wörter und Beispielsätze aus den Stationen haben eigene Tasten für die Originalsprache. Die deutsche Bedeutung hat eine weitere Taste. Steht eine Stimme nicht zur Verfügung, bleiben der Text und ein Hinweis zugänglich. Die tatsächliche Ausgabe ist auf dem Gerät zu prüfen.
 
-## Vollständige Massstabsfrage und Anführungszeichen · 91bd752
+## Vollständige Massstabsfrage und Anführungszeichen · 153100b
 
 «Ich möchte wissen, was ein Massstab von 1:25000 bedeutet.» führt zur gleichen Karte wie die ausgeschriebene direkte Frage. Der [Abgleich](../../produkt/Packages/Tests/TaskEngineTests/IndirekteFragenTests.swift) verwendet fünf Schreibweisen der Zahl. Bei einer anderen Zahl, Verneinung oder weiteren Angaben wird der Satz nicht durch die Katalogfrage ersetzt. Bei der Blüte und bei der Aufzählung «Hut, Schal und Jacke» werden auch die Zeichen „…“, “…” und gerade doppelte Anführungszeichen akzeptiert. Die Unterscheidung zwischen «Blüte» und «Blute» bleibt bestehen. Ein verändertes Komma darf nicht ungeprüft zum gleichen Beispielsatz führen.
 
-## Hilferufe und Fragen zu einer Zahl · 91bd752
+## Hilferufe und Fragen zu einer Zahl · 153100b
 
 Bei «Ich bin in Gefahr» oder «Wir sind in Not» hat der [lokale Hinweis](../../produkt/Packages/Sources/TaskEngine/Lernsuche.swift) Vorrang vor Kontaktangaben und Fundstellen. Auch die Abfolge «Ich» / «bin in» / «Gefahr» wird in den zusammengehörigen Feldern des Hausblatts geprüft. Das einzelne Wort «Gefahr», eine Verneinung wie «Ich bin nicht in Gefahr» und eine Bitte um Hilfe beim Rechnen lösen diese zusätzliche Regel nicht aus. Andere Schutzregeln bleiben in Kraft. Das Verfahren kann Fehlalarme auslösen und andere Formulierungen übersehen. Die App setzt keinen Notruf ab.
 

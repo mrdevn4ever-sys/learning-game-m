@@ -309,3 +309,7 @@ Die [108 Papieraufträge mit Beobachtungshinweisen](lehrplan/forscherheft.md), d
 ## Papieraufträge im Lernmaterial · 91bd752
 
 Die [108 neuen Rückfragen und 21 Präzisierungen](lehrplan/forscherheft.md) und ihre Darstellungen in der App sind eigens für Chnobel mit KI-Unterstützung formuliert. Die Aufgaben verwenden erfundene Szenen. Die Sprachausgabe nutzt vorhandene Systemstimmen. Fremde Bild- und Tonaufnahmen wurden nicht aufgenommen. Der Stand erfordert weiterhin eine unabhängige Prüfung.
+
+## Ideenvergleich nach der Jahresbilanz · 153100b
+
+Die [64 Aufgaben mit je zwei Ideen, Hilfen und einer weiteren Frage](lehrplan/jahresideen.md) wurden eigens für Chnobel mit KI-Unterstützung verfasst. Die fremdsprachigen Dialoge sind erfunden. Es gibt keine fremden Tonaufnahmen. Die Prüfung von Sprache, Rechten und Darstellung am ausgelieferten Stand bleibt offen.

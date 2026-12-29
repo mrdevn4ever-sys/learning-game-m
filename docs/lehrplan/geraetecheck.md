@@ -875,3 +875,13 @@ Die [drei neuen Methoden](../../produkt/App/ChnobelUITests/LernmaterialUITests.s
 3. Text schreiben, das Feld zuklappen und nach der Rückfrage den Entwurf behalten. Nach bestätigtem Verwerfen muss die nächste Sitzung leer sein. Das Wort «Angst» lässt den Vorsichtshinweis erscheinen. Die feste Rückfrage zum Auftrag bleibt erreichbar.
 
 Zusätzlich auf dem Gerät prüfen, wie sich Skizzen bei einem App-Wechsel, einem Fensterwechsel und einer Unterbrechung verhalten. Mit grosser Schrift, offener Tastatur und VoiceOver die Position des Hinweises und die Erreichbarkeit der Tasten prüfen. Die Eingabe selbst darf nicht an die Sprachausgabe des Lernmaterials übergeben werden. Die Prüfung der Darstellung, der hörbaren Ausgabe und der Bedienungshilfen bleibt offen.
+
+## Drei Wege durch den Ideenvergleich · 153100b
+
+Die [drei Bedienproben](../../produkt/App/ChnobelUITests/LernmaterialUITests.swift) stehen in der zehnten Gruppe. Für den [iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52475153502) liegen keine Ergebnisse vor.
+
+1. Bei «Post in zwei Farben» die abweichende Antwort bestätigen. Den zweiten Auftrag früh öffnen, vergleichen, die eigene Einschätzung abgeben und den Termin festhalten. Im neuen Vergleich muss der Tipp sichtbar sein. Die Wahl von sechs auf fünf Eier ändern, bestätigen und die Perlenfrage aufdecken. Der erste Bericht und der Termin müssen unverändert bleiben.
+2. Nach einer passenden Kontrollwahl beide Hilfen öffnen, eine Idee auswählen und die Lösung ohne Bestätigung anschauen. Die Rückmeldung muss die Wahl offenlassen. Nach der Rückkehr und erneutem Öffnen müssen beide Hinweise und die Wertung verdeckt sein.
+3. Nach passender Wahl und unsicherer zweiter Einschätzung muss der Tipp sichtbar sein. Beim Abweichen erklärt die App den freien Platz im Korb. Beim Rückweg muss die ursprüngliche Wahl passen. Ein neuer Versuch darf keine Antwort des Vergleichs enthalten.
+
+Zusätzlich am Gerät mit VoiceOver, grosser Schrift und Schaltersteuerung die Sprünge zur Hilfe, zum Grund und zurück zum Rückblick prüfen. In Englisch und Französisch die Aussprache der einzelnen Stücke kontrollieren. Nach Unterbrechungen darf die flüchtige Auswahl nicht als bestätigte Antwort zurückkehren.

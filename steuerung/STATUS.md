@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Jahresaufträge und Ideenvergleich am 29. Dezember 2026
+
+[Produkt 153100b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/153100b9dd19bf2e9e3e51fc635afd60117b821d) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-153100b.md)
+
+- [64 neue Auswahlfragen und 64 eigene Folgefragen](../docs/lehrplan/jahresideen.md) in allen elf Lernbereichen. In 496 Durchläufen blieben der Bericht und der bisherige Termin erhalten. Acht Mathematikfragen wurden nachgerechnet. Der [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474608490/job/162334201408) wies alle 384 Gegenproben zurück.
+- [1’839 Paketprüfungen in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474324636/job/162333250927), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. Der [Vergleich der Aufgabenpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474336360/job/162333289172) betrifft denselben Produktstand. [289 Apple-Fälle](../docs/lehrplan/ipadfolgen-153100b.json) sind registriert.
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52475153502) steht aus. Nächste Prüfung für diesen Stand sind die Sprünge im Rückblick und die Verfügbarkeit der mehrsprachigen Ausgabe. Die [offenen Nachweise](BLOCKER.md) bleiben bestehen.
+
 ## Papieraufträge, Entwürfe und Fragehilfe am 29. Dezember 2026
 
 [Produkt 91bd752](https://github.com/mrdevn4ever-sys/learning-game-m/commit/91bd752d4ca5bcfa61bd80074e1c2605d2d1400e) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-91bd752.md)

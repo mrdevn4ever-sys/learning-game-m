@@ -6,6 +6,10 @@ Die Jahresbilanz zeigt die bestätigten Modulwahlen und die Angaben zu den Kapit
 
 [Produkt 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52346097197/job/161901483807) · [Vergleich der 64 Aufträge mit dem Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52347208076/job/161905271740)
 
+## Weiter nach der eigenen Einschätzung
+
+Nach jeder zweiten Einschätzung kann das Kind [zwei Ideen vergleichen](jahresideen.md). Der neue Einstieg berücksichtigt die Kontrollfrage und die eigenen Angaben. An der Wertung und der Frist des Jahresauftrags ändert sich nichts.
+
 ## Ein Durchgang in Mathematik 5
 
 1. Ein Kind legt mit derselben 24 cm langen Schnur nacheinander zwei rechteckige Rahmen. Es zeichnet, beschriftet und begründet, ob gleicher Umfang gleiche Fläche bedeutet.
