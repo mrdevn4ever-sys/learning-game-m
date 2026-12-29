@@ -48,3 +48,5 @@ Das war eine Blindprobe an Aufgabenbeschreibungen. Weder ein Kind noch eine Lehr
 Das [Prüfprogramm](../../steuerung/werkzeuge/lernreise/stationsabgleich/praxis.py) vergleicht die Reihenfolge und den genauen Wortlaut von elf Feldern je Karte mit dem Heft. Es prüft die Zuordnung nach Fach, Klasse und Code, die beiden kantonalen Links sowie die verdeckten Antworten. Der Linkvergleich prüft die Einträge im Heft. Er enthält keine fachliche Neubewertung der Lehrplanseiten.
 
 Im Projektordner lässt sich die Probe mit `python3 -I -B steuerung/werkzeuge/lernreise/stationsabgleich/praxis.py .` wiederholen.
+
+Der [Lauf mit dem geprüften Heft](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521741718/job/162492622968) verglich 264 Felder und erkannte 336 Veränderungen. Dazu gehören 72 Fälle, in denen die Lösung ausserhalb der vorgesehenen Klappe lesbar war.

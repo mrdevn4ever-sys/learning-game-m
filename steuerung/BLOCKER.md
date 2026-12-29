@@ -1,5 +1,19 @@
 # Blocker
 
+## Offene Nachweise zu 601ac62 am 29. Dezember 2026
+
+[Stand 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-601ac62.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889)
+
+- Für die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889) war um 12.36 Uhr UTC keine Gruppe gestartet. Der [vorherige Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52517853010) endete ohne gestarteten Job als abgebrochen. Er und der aktuelle Lauf verwenden dieselbe Warteschlange. Es laufen noch drei ältere Simulatoraufträge. Keine der alten Ausführungen belegt die aktuelle Fassung. Ein neuer Auftrag in derselben Gruppe kann den ausstehenden Lauf verdrängen.
+
+- Der [unveränderte Integrationslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487907608) verlangt zweimal die früheren Quellen und einmal den vorab bestimmten Änderungsumfang. Der [Bereichsvergleich](../docs/lehrplan/spannen.md) und die Pakettests heben diese Anforderungen nicht auf. Die externe Revisionsbindung mit unabhängiger Bestätigung fehlt.
+
+- [Praktische Blindprobe](../docs/lehrplan/praxisvergleich.md) und [Heftabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521741718/job/162492622968) belegen einzelne Lösungswege und die Übereinstimmung der Texte. Die vollständige unabhängige Prüfung von Unterricht und Lehrplanbezug, die Wirksamkeit der Hilfen, Gerätebedienung, Barrierefreiheit, verdeckte Handschriftfälle, Ton, Rechte und Datenschutz bleiben offen.
+
+- Für 601ac62 sind Signierberechtigung, geschützter Apple-Zugang und interne Verarbeitung in App Store Connect nicht nachgewiesen. Der öffentliche Diagnoseauftrag hat keine Signierung und lädt nichts hoch.
+
+Es folgen Befunde der jeweiligen früheren Stände.
+
 ## Offene Nachweise zu d2d4df5 am 29. Dezember 2026
 
 [Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5) · [Prüfumfang](../docs/lehrplan/abnahme.md) · [Speichergrenze](../docs/lehrplan/heftstart-d2d4df5.md)

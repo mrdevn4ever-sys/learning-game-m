@@ -1007,3 +1007,15 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 10. Direkt vor einem Zeitstopp Änderungen ausdrücklich verwerfen. Bei nächster Freigabe dürfen sie nicht mehr zur Wahl stehen. Beim Entfernen des Limits nur schon wartende Blätter abholen. Nach Profilwechsel und Rückkehr, Profillöschung oder Prozessende darf kein Pausenentwurf auftauchen. Den Test jeweils mit und ohne ausdrücklich gesicherte Fassung ausführen. Beim Neustart muss die Meldung zum fehlenden Hausaufgabenblatt nach der erfolgreichen Leseprüfung erscheinen.
 11. In Musik, Klasse 1, «Was erzählt das Papier?» öffnen. Ohne Tipp zunächst nur Auftrag und Frage lesen und anhören. Tipp öffnen, Beispiel ansehen, zur Änderung gehen und zurückblättern. Text und Ton dürfen keine noch geschlossene Kontrolle enthalten. Das Schliessen verändert das Journal nicht. Mit grosser Schrift und VoiceOver an den weiteren [Praxiskarten](praxiskarten.md) wiederholen.
 12. In Mathematik, Klasse 1, nach der ersten Antwort in «Am Teich» die Erklärkarte testen. Das Entenbeispiel muss vor der mündlichen Erklärung ohne Vorlage wieder verschwinden. Prüfen, ob bei der Rückkehr zur Station derselbe Termin und der bisherige Vergleich erhalten sind.
+
+## Ergänzende Fälle zu 601ac62
+
+[Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889) · [Karten](praxiskarten.md) · [Beobachtungen](praxisvergleich.md)
+
+1. Die Papierkarte mit grosser Schrift, Querformat und VoiceOver öffnen. Den Tipp zur Änderung anfordern, die Änderung vergleichen und «Eine neue Idee ausprobieren» wählen. Erst der eigene Vergleich darf die Lösung zeigen und vorlesen. Nach dem Zurückgehen und nach erneutem Öffnen müssen Tipp und Lösung wieder verborgen sein.
+
+2. Nach «Am Teich» den Tipp, dann den ersten Auftrag öffnen. Die Entenaufgabe und der Beginn der Rechnung sind vorlesbar. Die Musterlösung ist erst im Beispiel sichtbar. Nach dem Verdecken zeigt ein erneuter Tipp nur eine Hilfe zum Erklären. Heft und Wiederholungstermin bleiben unverändert.
+
+3. Bei einer Musikstation mit Erklärkarte den ersten Auftrag aufrufen. Acht Stellen ablesen und beide Tempi anhören. Tonhöhen und Einsatzpositionen müssen gleich bleiben. Von Tonfolge zu Vorlesen, dann in den Hintergrund wechseln. Es darf kein Ton weiterlaufen. Ohne deutsche Stimme müssen die Tonfolge und der Stopp weiterhin bedienbar sein.
+
+4. Im Berner Profil Bewegung und Sport der zweiten Klasse wählen. Auf der Fingerkarte die neue Aufgabe mit einer vierten Reihe öffnen. Vor dem Vergleich das Blatt schliessen. Danach ins Luzerner Profil wechseln und die Karte wieder öffnen. Kein vorheriger Tipp und keine vorherige Lösung dürfen erscheinen.

@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Zusatzaufgaben und Lernhilfen am 29. Dezember 2026
+
+[Stand 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-601ac62.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889)
+
+Alle [24 praktischen Karten](../docs/lehrplan/praxiskarten.md) haben einen eigenen Tipp zur Änderung und eine neue Frage mit Hilfe und getrennter Lösung. Die [Blindprobe](../docs/lehrplan/praxisvergleich.md) ergab unter anderem eine zweite Lesart bei den Fingerlandungen. Die App benennt jetzt die Startstelle und einen Finger je Kreis. Bei den übrigen 1’093 Erklärkarten je Kanton ist nach dem Tipp der erste Auftrag mit seinem Kontext und einem Teilschritt abrufbar. Tonvorlagen sind in zwei Tempi verfügbar. Eine geöffnete Hilfe wird beim Wechsel wieder verdeckt.
+
+Der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487908324) bestand mit 1’946 Tests in 195 Gruppen. Der [Abgleich von Karte und Heft](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521741718/job/162492622968) bestätigte 264 Textfelder und erkannte 336 absichtliche Abweichungen. [25 Nachfolger, 50 Varianten und 64 Jahresaufgaben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520651083/job/162488960345) sowie [652 Aufgabenpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520389764/job/162488070366) sind getrennt erfasst. Die Beobachtungen sind keine vollständige Unterrichtsabnahme.
+
+Im [geschützten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487907608) bleiben drei von 554 Prüfungen offen. Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889) hat 240 Oberflächen-, 44 Speicher- und zehn Tonfälle, bei der Abfrage ohne gestartete Gruppe. Es liegt kein bestätigter verarbeiteter interner TestFlight-Build für 601ac62 vor. Keine Einladung, keine Veröffentlichung und keine Freigabe.
+
 ## Praktische Karten, Heftstart und Zeitpause am 29. Dezember 2026
 
 [Produkt d2d4df5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Heftstart und Eingaben](../docs/lehrplan/heftstart-d2d4df5.md)

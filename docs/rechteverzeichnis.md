@@ -329,3 +329,7 @@ Die [vier Hefte](lehrplan/sprachhefte.md) verwenden die bestehenden Wortkarten, 
 ## Weitere Nachrichten · 7651b0f
 
 Die [16 neuen Mitteilungen](lehrplan/nachrichtenwechsel-v1.json), 32 möglichen Antworten, Hilfen und Erklärungen wurden mit KI-Unterstützung für Chnobel erstellt. Die fremdsprachigen Schulbeispiele werden auf Wunsch über Systemstimmen vorgelesen. Sie verwenden keine übernommenen Lehrmitteltexte, Sprachaufnahmen oder eingesandten Antworten. Der [Bezug zu den ursprünglichen Aufgaben](lehrplan/nachrichtenwechsel.md) legt das Klassenangebot fest. Die unabhängige Prüfung der Rechte und des didaktischen Einsatzes ist offen.
+
+## Praktische Versuche und Erklärkarten · 601ac62
+
+Für die [24 Praxiskarten](lehrplan/praxiskarten.md) sind Aufgaben, Vergleiche, Zusatzfragen, Tipps und Beobachtungen mit KI-Unterstützung entstanden. Die Hinweise sind eigene Formulierungen. Die verlinkten Lehrplanseiten benennen den Bezug zur jeweiligen Station. Die [Erklärkarten](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) verwenden die bereits vorhandenen Aufträge und Erklärungen der Stationen. Die Tonvorlage wird aus dem jeweiligen lokalen Motiv in zwei Geschwindigkeiten erzeugt. Es wurden keine fremden Aufnahmen, Lehrmittelbilder oder Kinderantworten ergänzt. Die unabhängige Rechteprüfung bleibt offen.

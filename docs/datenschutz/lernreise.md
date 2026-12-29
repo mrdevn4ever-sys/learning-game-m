@@ -241,3 +241,7 @@ Für Hausaufgaben und Schreibheft gibt es eine begrenzte Ausnahme. Beim Zeitstop
 Beim leeren ersten Start von «8 + 7» enthält die Vormerkung im Schlüsselbund ausschliesslich eine Prüfsumme der vorgesehenen Eröffnung. Sie beruht auf der zufälligen Zeilenkennung, der Fassung und den Bytes des leeren Versuchs. Die Vormerkung enthält weder eine Antwort noch einen bestätigten Zeiger. Erst der Datenbankeintrag und der nachfolgende geschützte Zeiger bestätigen die Eröffnung. Die [Prüfung nach einem Abbruch](../lehrplan/heftstart-d2d4df5.md) verlangt dieselbe erste Zeile und die bestehende fachliche Prüfung. Frühere Zeilen ohne geschützten Bezug werden nicht übernommen.
 
 Im Schreibheft stammt die Klasse einer übernommenen Notiz aus der konkreten Lektion. Das lokale Bildprofil bleibt unverändert. Bei den beiden Sprachmitteilungen wird nur der passende erste Vergleich für die Anzeige berücksichtigt. Der Abgleich im Arbeitsspeicher verwendet die vorhandenen Journaleinträge. Es entsteht kein weiterer Export.
+
+## Freiwillige Hilfen bei der Erklärkarte · 601ac62
+
+Die [Erklärkarten](../lehrplan/weiterwahl.md) halten die Hilfestufe und die Zusatzfrage im Zustand des offenen Blatts. Beim Wechsel der Seite verschwinden die Hilfestufen. Die Karte erzeugt keinen Eintrag im Heft, nimmt keine Stimme auf und liest nur den sichtbaren Ausschnitt vor. Bei der Musikvorlage kommen die Töne aus dem hinterlegten Muster. Der Wechsel in den Hintergrund soll die Wiedergabe beenden und die Ansicht abdecken. Die Prüfung am Gerät steht aus.
