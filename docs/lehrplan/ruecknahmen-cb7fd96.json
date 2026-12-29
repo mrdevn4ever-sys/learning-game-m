@@ -1,0 +1,34 @@
+{
+  "produkt": "cb7fd963ae46824a182ebfef080c58561e84c9b0",
+  "werkzeug": "6a8c29864875e03ee3f7bf9bae35e852273640e0",
+  "workflow": "5fcab0e77e0869c049a9e688811b2eba91a2ed99",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52624366771/job/162846614567",
+  "ende": "2026-12-29T22:09:17Z",
+  "bestandstests": 232,
+  "zusatztests": 15,
+  "vergleich": {
+    "alteFehler": 12,
+    "bestand": 46,
+    "ohneBericht": 4,
+    "umgekehrt": 4,
+    "vorher": 4
+  },
+  "modell": {
+    "abweichungen": 0,
+    "folgen": 261677,
+    "mit_gruppenzug": 208107,
+    "mit_mehreren_luecken": 59046,
+    "moeglich": 90281,
+    "pro_laenge_ab_null": [
+      1,
+      4,
+      19,
+      103,
+      622,
+      4117,
+      29521,
+      227290
+    ],
+    "unmoeglich": 171396
+  }
+}

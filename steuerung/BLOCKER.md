@@ -1,5 +1,13 @@
 # Blocker
 
+## Paketantworten und Rücknahmen bei Lücken · 29. Dezember 2026
+
+[Ergebnisse für cb7fd96](../docs/lehrplan/pruefwege-cb7fd96.md) · [Wortlaut](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52624366771/job/162846614812) · [Rücknahmen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52624366771/job/162846614567) · [Textstellen je Datei](../docs/lehrplan/textstellen-cb7fd96.json)
+
+RT-16 bleibt für die geschützte Referenz offen. Der getrennte Entwicklungsprüfer weist die vier unvereinbaren Abläufe ab. Die Prüfung der 720 Paketantworten deckt zwei Profile und den Vergleich mit der lokalen Textvorlage ab. Die unabhängige fachliche Prüfung und der Nachweis am iPad fehlen.
+
+Die beiden Prüfungen liefen ausserhalb der App. Produkt und geschützte Referenz sind unverändert. Die 298 Apple-Fälle am Stand cb7fd96, die Integrationssperre und die offenen Abnahmen im folgenden Eintrag bleiben bestehen. Keine Freigabe für TestFlight.
+
 ## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
 
 [Produkt cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Lesefragen](../docs/lehrplan/nachfragen-cb7fd96.md) · [Messwerte](../docs/lehrplan/nachfragen-cb7fd96.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-cb7fd96.json)

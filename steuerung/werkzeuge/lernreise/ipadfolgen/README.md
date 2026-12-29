@@ -14,7 +14,7 @@ Um 21:53 Uhr UTC liefen 4 Mac-Jobs und 15 warteten. 8 der 16 offenen iPad-Läufe
 
 [Die Auskunft](../warteliste.py) liest mit der GitHub-CLI die noch offenen iPad-Diagnosen und ihre Jobs. Der Aufruf aus dem Projektordner lautet `python3 -IB steuerung/werkzeuge/lernreise/warteliste.py`. Leere Joblisten, bereits laufende Jobs innerhalb wartender Aufträge und wechselnde Stände werden getrennt behandelt. Der Aufruf startet und beendet keine Aufträge. Vor einem Zusatzlauf den jüngsten Produktstand und die offenen Aufträge vergleichen. Änderungen für eine gemeinsame Diagnose bündeln. Die Auskunft ist keine Freigabe und keine Sperre gegen gleichzeitige Starts.
 
-[Vorlage der Fachgruppen](vorlagen/ipad-c9740dd.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-c9740dd.yml). Diese Dateien sind inaktiv und an c9740dd und die Werkzeugstände 031a69b für die Gruppen und 3cb5d80 für den Betrieb gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
+[Vorlage der Fachgruppen](vorlagen/ipad-cb7fd96.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-cb7fd96.yml). Beide Vorlagen sind inaktiv und an das Produkt cb7fd96 und die Werkzeuge dbcfa5f gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
 
 ## Warum elf Gruppen
 

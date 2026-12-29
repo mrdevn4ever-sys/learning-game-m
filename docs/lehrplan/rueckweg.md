@@ -2,6 +2,10 @@
 
 Beobachtung für das frühere Rechenheft mit 8 + 7 am [Produktstand b3dab44](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b3dab4432992cb484b863e6e6711cfc807868ba2). Die neueren [Rechenwege](rechenweg.md) und der gesonderte Phase-0-Prüfer haben eigene Regeln. Diese Prüfung verwendet nur synthetische Folgen. Sie betrifft die Auswertung in Swift. Eine App-Demonstration wurde dabei nicht am iPad bedient.
 
+## Getrennte Untersuchung von Beobachtungslücken · 29. Dezember 2026
+
+Die [neue Probe zu RT-16](pruefwege-cb7fd96.md) betrifft zwei aufeinanderfolgende Rücknahmen desselben Materials bei lückenhafter Beobachtung. Der unten beschriebene Swift-Fall RT-17 untersucht, ob ein Gegenzug der App als eigene Leistung zählen könnte. Die Ergebnisse sind getrennt zu lesen.
+
 ## Was das Kind tatsächlich gemacht hat
 
 Das Kind legt zwei Plättchen von rechts nach links. Nun liegen zehn links und fünf rechts. Die App bewegt ein linkes Plättchen in die Reserve, dann wieder zurück. Beide folgenden Fälle sehen am Ende gleich aus.

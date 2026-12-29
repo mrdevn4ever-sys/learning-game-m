@@ -4,6 +4,12 @@
 
 Für das Kind ist entscheidend, ob die Aufgabe, die Hilfe und die Auflösung zusammenpassen. Der Vergleich erfasst die Zuordnung in den Quelldateien. Beispielsweise kann «grün» in zwei Aufgaben richtig sein. Wenn eine der Aufgaben fehlt, genügt das Vorkommen des Wortes in der anderen Aufgabe nicht. Der Eintragsvergleich prüft deshalb alle Felder zusammen.
 
+## Dateien des Stands cb7fd96 · 29. Dezember 2026
+
+Für den [Dateiabgleich](textstellen-cb7fd96.json) wurden alle Pfade und Git-Objektkennungen mit dem [Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) verglichen. Im [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621505464/job/162836924735) finden sich 65’224 Textstellen in 101 Dateien. 43 Dokumente stimmen strukturell überein. 62’233 Werte sind auch in einem Swift-Block wortgleich vorhanden. Der [Swift-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52622064545/job/162838826199) meldet 27’966 Zeichenketten in 361 geprüften Dateien, davon 11 Dateien ohne Treffer.
+
+Die Mengen überschneiden sich und enthalten technische Werte. Die [720 geprüften Antworten](pruefwege-cb7fd96.md) werden nicht von diesen Zahlen abgezogen. Protokolliert ist die Übereinstimmung bestimmter Paketantworten. Beide Inventare behalten ihre ursprünglichen offenen Einträge. Der folgende Befund ist das Archiv zum Stand 3a5cb7c.
+
 ## Befund
 
 Die 101 JSON-Dateien unter [lernreise](../../produkt/inhalte/lernreise) enthalten 65’224 nichtleere Textwerte. Gezählt wird jede Stelle, auch bei Wiederholungen. Enthalten sind interne Kennungen, Verweise, Prüfsummen und redaktionelle Hinweise. Daraus lässt sich die Zahl der Ansichten oder Aufgaben für ein Kind nicht ableiten.
