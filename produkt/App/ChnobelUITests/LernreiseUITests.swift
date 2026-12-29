@@ -52,6 +52,16 @@ final class LernreiseUITests: XCTestCase {
             tap("ausflug-fahren-" + weg, app)
             for i in 0..<3 {
                 if weg == "zug" { tap("ausflug-tipp", app) }
+                if weg == "zug" && i == 0 {
+                    XCTAssertFalse(app.buttons["ausflug-neu"].exists)
+                    tap("ausflug-material", app)
+                    tap("fahrt-bild-0", app)
+                    XCTAssertTrue(app.buttons["fahrt-bild-0"].wait(for: \.isSelected, toEqual: true, timeout: 8))
+                    XCTAssertFalse(app.buttons["fahrt-pruefen"].exists)
+                    tap("fahrt-zurueck", app)
+                    XCTAssertTrue(app.buttons["ausflug-pruefen"].waitForExistence(timeout: 8))
+                    XCTAssertFalse(app.buttons["ausflug-pruefen"].isEnabled)
+                }
                 tap("ausflug-wahl-0", app)
                 if weg == "zug" && i == 0 {
                     XCTAssertTrue(app.buttons["ausflug-pruefen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
@@ -65,6 +75,21 @@ final class LernreiseUITests: XCTestCase {
                 }
                 tap("ausflug-pruefen", app)
                 XCTAssertTrue(app.staticTexts["ausflug-antwort"].waitForExistence(timeout: 8))
+                if weg == "zug" && i == 0 {
+                    tap("ausflug-neu", app)
+                    XCTAssertFalse(app.staticTexts["fahrt-weg"].exists)
+                    tap("fahrt-wahl-0", app)
+                    tap("fahrt-pruefen", app)
+                    XCTAssertTrue(app.staticTexts["fahrt-tipp"].waitForExistence(timeout: 8))
+                    XCTAssertFalse(app.staticTexts["fahrt-weg"].exists)
+                    tap("fahrt-wahl-2", app)
+                    tap("fahrt-pruefen", app)
+                    XCTAssertTrue(app.staticTexts["fahrt-weg"].waitForExistence(timeout: 8))
+                    XCTAssertTrue(app.staticTexts["fahrt-weg"].label.contains("fünf Kinder"))
+                    tap("fahrt-zurueck", app)
+                    XCTAssertTrue(app.staticTexts["ausflug-antwort"].waitForExistence(timeout: 8))
+                    XCTAssertTrue(app.buttons["ausflug-wahl-0"].isSelected)
+                }
                 tap("ausflug-weiter", app)
             }
             tap("ausflug-merken-" + weg, app)

@@ -21,6 +21,10 @@ struct LernsucheView: View {
     @State private var frage = ""
     @State private var wissensbereich = Wissensbibliothek.Bereich.alle
     @State private var entdecken = false
+    @State private var gruppen = Set<String>()
+    @State private var gestartetBei: String?
+    @State private var listenanker: String?
+    @State private var rückweg = Wissensrückweg()
     @State private var faden: Fragefaden?
     @State private var vergleich: Kartenvergleich?
     @State private var bild: Bildfund?
@@ -47,6 +51,17 @@ struct LernsucheView: View {
             inhalt
                 .onChange(of: nummer) {
                     guard phase == .active else { return }
+                    if entdecken, let listenanker {
+                        scroll.scrollTo(listenanker, anchor: .center)
+                        textFokus = listenanker
+                        self.listenanker = nil
+                        return
+                    }
+                    if zeigtKarte, faden?.karte != nil, bildseite == .wörter {
+                        scroll.scrollTo("wissen-anfang", anchor: .top)
+                        textFokus = "wissen-anfang"
+                        return
+                    }
                     switch ergebnis {
                     case .hilfe, .persönlich:
                         scroll.scrollTo(nummer, anchor: .top)
@@ -87,15 +102,36 @@ struct LernsucheView: View {
                 .accessibilityIdentifier("lernsuche-frage")
                 .id("suche-start")
             if let faden, bildseite == .wörter {
-                HStack {
+                VStack(alignment: .leading, spacing: 4) {
                     if let eintrag = faden.wahlfrage {
                         Text(eintrag.code).font(.footnote)
                     } else { Text("Zum Thema «\(faden.titel)» kannst du weiterfragen.").font(.footnote) }
-                    Spacer()
+                    if frage.isEmpty, let letzte = rückweg.vorher {
+                        Button {
+                            var pfad = rückweg
+                            guard let ziel = pfad.zurück() else { return }
+                            karteZeigen(ziel)
+                            rückweg = pfad
+                        } label: {
+                            Label("Zurück zu «" + letzte.titel + "»", systemImage: "arrow.backward")
+                                .multilineTextAlignment(.leading).frame(minHeight: 44)
+                        }.accessibilityIdentifier("wissen-zurueck")
+                    }
+                    if frage.isEmpty, let eintrag = gestartetBei {
+                        Button {
+                            let offen = gruppen
+                            zurücksetzen()
+                            gruppen = offen
+                            entdecken = true
+                            listenanker = eintrag
+                        } label: {
+                            Label("Zurück zur Frageliste", systemImage: "list.bullet").frame(minHeight: 44)
+                        }.accessibilityIdentifier("wissen-zur-liste")
+                    }
                     Button("Thema verlassen") { zurücksetzen() }
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("wissen-verlassen")
-                }
+                }.buttonStyle(.borderless)
             }
             Button { suchen(frage) } label: {
                 Label("Im Lernmaterial suchen", systemImage: "magnifyingglass")
@@ -294,12 +330,23 @@ struct LernsucheView: View {
                     .accessibilityIdentifier("wissen-entdecken")
                 if entdecken {
                     Themenwahl(bereich: $wissensbereich, ort: "wissen-filter")
+                        .onChange(of: wissensbereich) { gruppen = [] }
                     ForEach(Wissensbibliothek.themen(wissensbereich)) { thema in
-                        DisclosureGroup {
+                        DisclosureGroup(isExpanded: Binding(
+                            get: { gruppen.contains(thema.id) },
+                            set: { offen in
+                                if offen { gruppen.insert(thema.id) } else { gruppen.remove(thema.id) }
+                            }
+                        )) {
                             ForEach(thema.karten) { karte in
-                                Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
-                                    .multilineTextAlignment(.leading).frame(minHeight: 44)
-                                    .accessibilityIdentifier("wissen-start-" + karte.id)
+                                let anker = "wissen-start-" + karte.id
+                                Button(karte.frage) {
+                                    gestartetBei = anker
+                                    öffnen(Fragefaden(karte, sicht: .warum))
+                                }
+                                .multilineTextAlignment(.leading).frame(minHeight: 44)
+                                .accessibilityIdentifier(anker)
+                                .accessibilityFocused($textFokus, equals: anker).id(anker)
                             }
                         } label: {
                             Text(thema.titel).frame(minHeight: 44)
@@ -461,6 +508,10 @@ struct LernsucheView: View {
     }
 
     private func anzeigen(_ fund: Lernsuche.Auskunft) {
+        gruppen = []
+        gestartetBei = nil
+        listenanker = nil
+        rückweg = Wissensrückweg()
         lesestart = nil
         textFokus = nil
         schreibt = false
@@ -489,8 +540,21 @@ struct LernsucheView: View {
     }
 
     private func öffnen(_ neu: Fragefaden) {
+        var pfad = rückweg
+        pfad.wechseln(von: faden, zu: neu)
+        karteZeigen(neu)
+        rückweg = pfad
+    }
+
+    private func karteZeigen(_ neu: Fragefaden) {
+        let eintrag = gestartetBei
+        let offen = gruppen
         schreibt = false
         zurücksetzen()
+        if neu.karte != nil {
+            gestartetBei = eintrag
+            gruppen = offen
+        }
         faden = neu
         if let seite = neu.seite, neu.sicht == .kurz {
             ergebnis = .gefunden(seite)
@@ -501,6 +565,10 @@ struct LernsucheView: View {
     }
 
     private func zurücksetzen() {
+        gruppen = []
+        gestartetBei = nil
+        listenanker = nil
+        rückweg = Wissensrückweg()
         lesestart = nil
         textFokus = nil
         entdecken = false
@@ -1299,6 +1367,7 @@ private struct FragekarteView: View {
         Section {
             Text(faden.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("wissen-thema")
+                .accessibilityFocused(textFokus, equals: "wissen-anfang").id("wissen-anfang")
             Text(faden.text).font(.title3).lineSpacing(4)
                 .accessibilityIdentifier("wissen-text-" + faden.sicht.rawValue)
             Lesefenster(text: faden.text, fach: faden.lesefach, ort: "fragehilfe").buttonStyle(.borderless)

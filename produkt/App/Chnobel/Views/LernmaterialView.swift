@@ -2201,47 +2201,61 @@ private struct Hörmenü: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 18) {
-                Text(wahl.eintrag == nil ? "\(wahl.stufe). Klasse" : wahl.fach.titel)
-                    .font(.headline).foregroundStyle(.secondary)
-                Fachbild(fach: wahl.fach)
-                Text(wahl.name).font(.title.bold())
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityLabel(Text(voiceOver ? "Auswahl" : wahl.name))
-                    .accessibilityValue(Text(voiceOver ? wahl.name + ". " + wahl.position : wahl.position))
-                    .accessibilityAdjustableAction { richtung in
-                        switch richtung {
-                        case .increment: gehe(.weiter)
-                        case .decrement: gehe(.zurück)
-                        @unknown default: break
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(spacing: 18) {
+                    Text(wahl.eintrag == nil ? "\(wahl.stufe). Klasse" : wahl.fach.titel)
+                        .font(.headline).foregroundStyle(.secondary)
+                        .id("hoerwahl-kopf")
+                    Fachbild(fach: wahl.fach)
+                    Text(wahl.name).font(.title.bold())
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityLabel(Text(voiceOver ? "Auswahl" : wahl.name))
+                        .accessibilityValue(Text(voiceOver ? wahl.name + ". " + wahl.position : wahl.position))
+                        .accessibilityAdjustableAction { richtung in
+                            switch richtung {
+                            case .increment: gehe(.weiter)
+                            case .decrement: gehe(.zurück)
+                            @unknown default: break
+                            }
                         }
+                        .accessibilityFocused($fokus)
+                        .accessibilityIdentifier("hoerwahl-name")
+                    Text(wahl.position).font(.headline).accessibilityHidden(true)
+                    blättern
+                    ziel
+                    if wahl.eintrag != nil {
+                        Button { gehe(.zuDenFächern) } label: {
+                            Label("Zurück zu den Fächern", systemImage: "arrow.uturn.backward")
+                                .frame(minHeight: 44)
+                        }.accessibilityIdentifier("hoerwahl-faecher")
                     }
-                    .accessibilityFocused($fokus)
-                    .accessibilityIdentifier("hoerwahl-name")
-                Text(wahl.position).font(.headline).accessibilityHidden(true)
-                blättern
-                ziel
-                if wahl.eintrag != nil {
-                    Button { gehe(.zuDenFächern) } label: {
-                        Label("Zurück zu den Fächern", systemImage: "arrow.uturn.backward")
-                            .frame(minHeight: 44)
-                    }.accessibilityIdentifier("hoerwahl-faecher")
+                    if !geprüft {
+                        ProgressView("Stimme suchen …")
+                    } else if stimme == nil {
+                        Text("Keine deutsche Stimme verfügbar. Du kannst mit den Pfeilen blättern und die Seite öffnen.")
+                            .accessibilityIdentifier("hoerwahl-stumm")
+                    }
+                    if fehlt { Tonhinweis() }
+                    Text(wahl.eintrag == nil
+                         ? "Mit «Themen» öffnest du das Fach."
+                         : "Mit «Lernseite öffnen» kommst du zur Erklärung. Der Zurückpfeil führt wieder hierher.")
+                        .font(.callout).fixedSize(horizontal: false, vertical: true)
                 }
-                if !geprüft {
-                    ProgressView("Stimme suchen …")
-                } else if stimme == nil {
-                    Text("Keine deutsche Stimme verfügbar. Du kannst mit den Pfeilen blättern und die Seite öffnen.")
-                        .accessibilityIdentifier("hoerwahl-stumm")
-                }
-                if fehlt { Tonhinweis() }
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: 540)
+                .padding().frame(maxWidth: .infinity)
+            }
+            .onChange(of: wahl.position) {
+                scroll.scrollTo("hoerwahl-kopf", anchor: .top)
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
                 Button(action: stoppen) {
-                    Label("Ton stoppen", systemImage: "stop.circle").frame(minHeight: 44)
+                    Label("Ton stoppen", systemImage: "stop.circle").frame(minWidth: 44, minHeight: 44)
                 }.accessibilityIdentifier("hoerwahl-stopp")
             }
-            .multilineTextAlignment(.center)
-            .frame(maxWidth: 540)
-            .padding().frame(maxWidth: .infinity)
         }
         .navigationTitle("Fächer hören")
         .navigationBarTitleDisplayMode(.inline)
@@ -2322,7 +2336,7 @@ private struct Hörmenü: View {
     private func vorlesen(manuell: Bool = false) {
         angefordert = false
         guard phase == .active, !offen, manuell || !voiceOver, let stimme else { return }
-        let text = wahl.ansage
+        let text = wahl.ansage + (wahl.eintrag == nil ? " Die Taste heisst Themen." : " Tippe auf Lernseite öffnen. Der Zurückpfeil führt wieder hierher.")
         guard !ton.bearbeitet(text, stimmenID: stimme) else { return }
         fehlt = false
         ton.sprich(text, stimmenID: stimme) { fehlt = true }

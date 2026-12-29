@@ -2241,7 +2241,7 @@ private struct Luzernfahrt: View {
     private var wege: [Ausflug.Weg] { wunsch == .schiff ? [.schiff, .zug] : [.zug, .schiff] }
 
     @ViewBuilder private var übersicht: some View {
-        let info = "Wähle den Zug oder das Schiff. Drei Halte führen nach Luzern. Jeder Weg zählt, auch mit Tipp. Die Fahrpläne gehören zum Spiel."
+        let info = blatt?.kartenansage ?? "Wähle den Zug oder das Schiff. Drei Halte führen nach Luzern. Jeder Weg zählt, auch mit Tipp. Die Fahrpläne gehören zum Spiel."
         LuzernPanorama(weg: blatt?.vorgemerkt.map { symbol($0) } ?? wunsch)
             .aspectRatio(2.65, contentMode: .fit).clipShape(RoundedRectangle(cornerRadius: 18))
             .accessibilityHidden(true)
@@ -2281,12 +2281,8 @@ private struct Luzernfahrt: View {
     }
 
     @ViewBuilder private func ankunft(_ a: Ausflug) -> some View {
-        let info = a.fahrten.count == 1
-            ? "Willst du diesen Weg eintragen oder zuerst auch den anderen ausprobieren?"
-            : "Beide Wege führen nach Luzern. Welchen nimmst du in dein Buch?"
-        Text(info).font(.headline)
-        ton(info + " " + a.fahrten.map { $0.weg.name }.joined(separator: ", ") +
-            ". " + a.ortswahl.map(\.name).joined(separator: ", ") + ". " + (a.ort?.idee ?? ""))
+        Text(a.kartenansage).font(.headline)
+        ton(a.kartenansage)
         ForEach(a.fahrten, id: \.weg) { f in
             wahl(f.weg == .zug ? "Den Zug ins Buch nehmen" : "Das Schiff ins Buch nehmen",
                  bild: symbol(f.weg).symbol,
@@ -2313,34 +2309,99 @@ private struct Luzernfahrt: View {
         }
     }
 
+    @ViewBuilder private func einzelton(_ text: String?, _ titel: String, _ id: String) -> some View {
+        if stimme, let text {
+            Button {
+                guard phase == .active, !beschäftigt else { return }
+                lesen(text)
+            } label: {
+                Image(systemName: "speaker.wave.2.fill").frame(width: 44, height: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(Text(titel))
+            .accessibilityIdentifier("ausflug-ton-" + id)
+        }
+    }
+
+    @ViewBuilder private func auftrag(_ h: Ausflug.Halt) -> some View {
+        if h.zeilen.count > 1 {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(h.zeilen.indices, id: \.self) { i in
+                    HStack(spacing: 8) {
+                        Text(h.zeilen[i])
+                            .font(i == h.zeilen.count - 1 ? .title3.bold() : .body)
+                            .monospacedDigit()
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityLabel(Text(Lernansage.fahrplan(h.zeilen[i])))
+                            .accessibilityIdentifier(i == h.zeilen.count - 1 ? "ausflug-frage" : "ausflug-zeile-\(i)")
+                        Spacer(minLength: 0)
+                        einzelton(h.ansage(.zeile(i)), "Zeile \(i + 1) hören", "zeile-\(i)")
+                    }
+                    if i < h.zeilen.count - 1 { Divider() }
+                }
+            }
+            .padding().background(.background, in: RoundedRectangle(cornerRadius: 14))
+        } else {
+            Text(h.aufgabe.frage).font(.title3.weight(.medium))
+                .accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.frage)))
+                .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("ausflug-frage")
+        }
+        if stimme {
+            Button { if let frage = h.ansage(.frage) { lesen(frage) } } label: {
+                Label("Nur die Frage hören", systemImage: "speaker.wave.1").frame(minHeight: 44)
+            }.buttonStyle(.bordered).accessibilityIdentifier("ausflug-ton-frage")
+        }
+        ton(Lernansage.fahrplan(h.lesetext))
+    }
+
+    private func werkzeug(_ material: Reisematerial, frage: String, probe: Reiseprobe?, id: String) -> some View {
+        let name = probe == nil ? (material.zeiten.isEmpty ? "Mit Bildern legen" : "Mit der Uhr rechnen") : "Eine neue Aufgabe lösen"
+        return NavigationLink {
+            Reisewerkstatt(material: material, frage: frage, probe: probe,
+                            stimme: stimme, tonfehler: tonfehler, lesen: lesen, stoppen: stoppen)
+        } label: {
+            Label(name, systemImage: probe == nil ? (material.zeiten.isEmpty ? "square.grid.3x3" : "clock") : "ticket")
+                .font(.headline).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .multilineTextAlignment(.leading)
+        }.buttonStyle(.bordered).accessibilityIdentifier(id)
+    }
+
     @ViewBuilder private func unterwegs(_ f: Ausflug.Fahrt, _ h: Ausflug.Halt) -> some View {
         strecke(f)
-        Text(h.aufgabe.frage).font(.title3.weight(.medium))
-            .accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.frage)))
-            .fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("ausflug-frage")
-        ton(Lernansage.fahrplan(h.lesetext))
+        auftrag(h)
         if h.hilfe {
             Label(h.aufgabe.tipp, systemImage: "lightbulb.fill")
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(Text(Lernansage.fahrplan(h.aufgabe.tipp)))
                 .accessibilityIdentifier("ausflug-hilfe").id(Ziel.hilfe)
                 .accessibilityFocused($fokus, equals: .hilfe)
+            einzelton(h.ansage(.tipp), "Tipp hören", "tipp")
+            if !h.bestätigt, let material = Reiseprobe.hilfe(f, klasse: heft.stufe) {
+                werkzeug(material, frage: h.aufgabe.frage, probe: nil, id: "ausflug-material")
+            }
         } else if !h.bestätigt {
             Button("Tipp öffnen") { zug(.tipp) }.buttonStyle(.bordered).controlSize(.large)
                 .accessibilityIdentifier("ausflug-tipp")
         }
         ForEach(h.aufgabe.antworten.indices, id: \.self) { i in
-            wahl(h.aufgabe.antworten[i], bild: "\(i + 1).circle", aktiv: h.wahl == i, id: "ausflug-wahl-\(i)") {
-                zug(.wählen(i))
+            HStack(spacing: 8) {
+                wahl(h.aufgabe.antworten[i], bild: "\(i + 1).circle", aktiv: h.wahl == i, id: "ausflug-wahl-\(i)") {
+                    zug(.wählen(i))
+                }
+                .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
+                .disabled(h.bestätigt)
+                einzelton(h.ansage(.antwort(i)), "Antwort \(i + 1) hören", "antwort-\(i)")
             }
-            .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: [])
-            .disabled(h.bestätigt)
         }
         if let text = h.rückmeldung {
             Text(text).font(.headline).fixedSize(horizontal: false, vertical: true)
                 .accessibilityLabel(Text(Lernansage.fahrplan(text)))
                 .accessibilityIdentifier("ausflug-antwort").id(Ziel.ergebnis)
                 .accessibilityFocused($fokus, equals: .ergebnis)
+            einzelton(h.ansage(.ergebnis), "Eigene Wahl und Erklärung hören", "ergebnis")
+            if let nächste = Reiseprobe.für(f, klasse: heft.stufe, halt: f.position) {
+                werkzeug(nächste.material, frage: nächste.frage, probe: nächste, id: "ausflug-neu")
+            }
             Button(f.position == 2 ? "Fahrt abschliessen" : "Zum nächsten Halt") { zug(.weiter) }
                 .buttonStyle(.borderedProminent).controlSize(.large).keyboardShortcut(.defaultAction)
                 .accessibilityIdentifier("ausflug-weiter")
@@ -2404,9 +2465,292 @@ private struct Luzernfahrt: View {
                         Text(antwort).accessibilityLabel(Text(Lernansage.fahrplan(antwort)))
                         Button("Halt \(i + 1) vorlesen") { stoppen(); lesen(Lernansage.fahrplan(h.lesetext)) }
                             .buttonStyle(.bordered).controlSize(.large).disabled(!stimme)
+                        if let nächste = Reiseprobe.für(f, klasse: a.klasse, halt: i) {
+                            werkzeug(nächste.material, frage: nächste.frage, probe: nächste, id: "ausflug-buch-neu-\(i)")
+                        }
                     }.padding().frame(maxWidth: .infinity, alignment: .leading)
                         .background(.background, in: RoundedRectangle(cornerRadius: 15))
                 }
+            }
+        }
+    }
+}
+
+/// Frei ausprobieren, ohne den ursprünglichen Halt oder das Album zu ändern.
+@MainActor
+private struct Reisewerkstatt: View {
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dismiss) private var zurück
+    @AccessibilityFocusState private var fokus: String?
+    @State private var material: Reisematerial
+    @State private var probe: Reiseprobe?
+    let frage: String
+    let stimme, tonfehler: Bool
+    let lesen: (String) -> Void
+    let stoppen: () -> Void
+
+    init(material: Reisematerial, frage: String, probe: Reiseprobe?,
+         stimme: Bool, tonfehler: Bool, lesen: @escaping (String) -> Void, stoppen: @escaping () -> Void) {
+        _material = State(initialValue: material)
+        _probe = State(initialValue: probe)
+        self.frage = frage
+        self.stimme = stimme
+        self.tonfehler = tonfehler
+        self.lesen = lesen
+        self.stoppen = stoppen
+    }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(frage).font(.title3.bold()).monospacedDigit()
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityLabel(Text(Lernansage.fahrplan(frage)))
+                        .accessibilityIdentifier("fahrt-auftrag")
+                        .id("frage").accessibilityFocused($fokus, equals: "frage")
+                    if stimme {
+                        hören("Frage hören", frage, "frage")
+                    }
+                    if !stimme || tonfehler {
+                        Text("Der Ton ist gerade nicht verfügbar. Du kannst alles mitlesen.")
+                    }
+                    if material.zeiten.isEmpty { zählbild } else { uhr }
+                    Button {
+                        stoppen()
+                        material.leeren()
+                    } label: {
+                        Label("Hilfsmittel zurücksetzen", systemImage: "arrow.counterclockwise")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("fahrt-leeren")
+                    if let probe { versuchen(probe) }
+                    Text("Hier kannst du ausprobieren. Dein Halt und dein Reisebuch bleiben gleich. Beim Zurückgehen wird diese Übung geschlossen.")
+                        .font(.callout).foregroundStyle(.secondary)
+                    Button {
+                        stoppen()
+                        zurück()
+                    } label: {
+                        Label("Zurück zur Reise", systemImage: "arrow.backward").frame(minHeight: 44)
+                    }.buttonStyle(.bordered).accessibilityIdentifier("fahrt-zurueck")
+                }
+                .frame(maxWidth: 680, alignment: .leading).padding()
+                .frame(maxWidth: .infinity)
+                .disabled(phase != .active)
+            }
+            .onChange(of: stand) {
+                guard phase == .active else { return }
+                let ziel = stand == 0 ? "frage" : "ergebnis"
+                scroll.scrollTo(ziel, anchor: .top)
+                fokus = ziel
+            }
+        }
+        .navigationTitle(probe == nil ? "Ausprobieren" : "Neue Aufgabe")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button("Stopp", action: stoppen)
+                    .accessibilityLabel("Vorlesen stoppen").accessibilityIdentifier("fahrt-stopp")
+            }
+        }
+        .onAppear { stoppen() }
+        .onDisappear { stoppen() }
+        .onChange(of: phase) { if phase != .active { stoppen() } }
+    }
+
+    private var stand: Int {
+        if probe?.fertig == true { return 2 }
+        return probe?.hinweis == nil ? 0 : 1
+    }
+
+    private func hören(_ titel: String, _ text: String, _ id: String) -> some View {
+        Button {
+            guard phase == .active else { return }
+            lesen(Lernansage.fahrplan(text))
+        } label: {
+            Label(titel, systemImage: "speaker.wave.2").frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("fahrt-ton-" + id)
+    }
+
+    private var zählbild: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Tippe auf die Bilder. Ein zweites Tippen nimmt das Häkchen weg.").font(.headline)
+            ForEach(material.gruppen.indices, id: \.self) { i in
+                let gruppe = material.gruppen[i]
+                let anfang = material.gruppen.prefix(i).reduce(0) { $0 + $1.zahl }
+                if gruppe.zahl == 1 {
+                    punkt(gruppe, anfang, 0)
+                } else {
+                    Text(gruppe.name).font(.headline)
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 56), spacing: 8)], spacing: 8) {
+                        ForEach(0..<gruppe.zahl, id: \.self) { j in
+                            punkt(gruppe, anfang + j, j)
+                        }
+                    }
+                }
+            }
+            Text("Markiert · \(material.markiert.count)")
+                .font(.headline).accessibilityIdentifier("fahrt-anzahl")
+            if stimme {
+                hören("Bilder hören", bildtext, "bilder")
+            }
+        }
+        .padding(12).background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private var bildtext: String {
+        let reihe = material.gruppen.map { $0.zahl == 1 ? $0.name : "\($0.name). \($0.zahl)" }
+        return "Tippe auf die Bilder. Ein zweites Tippen nimmt das Häkchen weg. " +
+            reihe.joined(separator: ". ") + ". Markiert sind \(material.markiert.count)."
+    }
+
+    private func punkt(_ gruppe: Reisematerial.Gruppe, _ id: Int, _ stelle: Int) -> some View {
+        let an = material.markiert.contains(id)
+        let name = gruppe.zahl == 1 ? "\(id + 1). " + gruppe.name : gruppe.name + ". Bild \(stelle + 1)"
+        return Button {
+            stoppen()
+            material.markieren(id)
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: gruppe.symbol).font(.title2)
+                if gruppe.zahl == 1 {
+                    Text(gruppe.name).font(.headline)
+                    Spacer(minLength: 0)
+                    Image(systemName: an ? "checkmark.circle.fill" : "circle")
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 54)
+            .padding(.horizontal, gruppe.zahl == 1 ? 10 : 0)
+            .background(an ? Color.accentColor.opacity(0.16) : Color.secondary.opacity(0.08),
+                        in: RoundedRectangle(cornerRadius: 12))
+            .overlay(alignment: .topTrailing) {
+                if an && gruppe.zahl > 1 {
+                    Image(systemName: "checkmark.circle.fill").font(.caption.bold())
+                        .background(.background, in: Circle()).padding(2)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(name))
+        .accessibilityAddTraits(an ? .isSelected : [])
+        .accessibilityIdentifier("fahrt-bild-\(id)")
+    }
+
+    private var zeittext: String {
+        let abstand = material.jetzt - material.start
+        let richtung = abstand < 0 ? "früher" : "später"
+        let dauer = abs(abstand) == 1 ? "1 Minute" : "\(abs(abstand)) Minuten"
+        let ort = Reisematerial.uhr(material.jetzt)
+        return abstand == 0 ? "Start bei " + ort : "\(ort) · \(dauer) \(richtung)"
+    }
+
+    private var uhr: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Wähle eine Startzeit aus der Aufgabe. Gehe in Minuten vor und zurück.").font(.headline)
+            ForEach(material.zeiten, id: \.self) { minute in
+                let zeit = Reisematerial.uhr(minute)
+                Button {
+                    stoppen()
+                    material.beginnen(minute)
+                } label: {
+                    Label(zeit, systemImage: material.start == minute ? "checkmark.circle.fill" : "circle")
+                        .font(.headline.monospacedDigit()).frame(minHeight: 44)
+                }
+                .accessibilityLabel(Text(Lernansage.fahrplan(zeit)))
+                .accessibilityHint("Beginnt bei dieser Zeit von vorn.")
+                .accessibilityAddTraits(material.start == minute ? .isSelected : [])
+                .accessibilityIdentifier("fahrt-uhr-\(minute)")
+            }
+            Text(zeittext).font(.title2.bold()).monospacedDigit()
+                .accessibilityLabel(Text(Lernansage.fahrplan(zeittext)))
+                .accessibilityIdentifier("fahrt-zeit")
+            if stimme { hören("Zeit hören", zeittext, "uhr") }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 10)], spacing: 10) {
+                ForEach([1, -1, 5, -5, 10, -10, 60, -60], id: \.self) { sprung in
+                    zeitsprung(sprung)
+                }
+            }
+            Button {
+                stoppen()
+                material.zurück()
+            } label: {
+                Label("Letzten Schritt zurücknehmen", systemImage: "arrow.uturn.backward")
+                    .frame(minHeight: 44)
+            }.disabled(material.schritte.isEmpty).accessibilityIdentifier("fahrt-schritt-zurueck")
+            if material.schritte.count == 120 {
+                Text("Alle Schritte sind belegt. Gehe zurück oder wähle eine neue Startzeit.")
+            }
+        }
+        .padding(12).background(.background, in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func zeitsprung(_ sprung: Int) -> some View {
+        let vor = sprung > 0
+        let wort = abs(sprung) == 1 ? "Minute" : "Minuten"
+        return Button {
+            stoppen()
+            material.gehen(sprung)
+        } label: {
+            Text((vor ? "+" : "−") + String(abs(sprung))).font(.headline.monospacedDigit())
+                .frame(maxWidth: .infinity, minHeight: 46)
+        }
+        .buttonStyle(.bordered)
+        .disabled(material.schritte.count >= 120 || !(0..<1440).contains(material.jetzt + sprung))
+        .accessibilityLabel(Text("\(abs(sprung)) \(wort) " + (vor ? "vorwärts" : "zurück")))
+        .accessibilityIdentifier("fahrt-sprung-\(sprung)")
+    }
+
+    private func ändern(_ aktion: Reiseprobe.Aktion) {
+        guard phase == .active, var aktuell = probe, aktuell.ausführen(aktion) else { return }
+        stoppen()
+        if case .neu = aktion { material = aktuell.material }
+        probe = aktuell
+    }
+
+    @ViewBuilder private func versuchen(_ p: Reiseprobe) -> some View {
+        Divider()
+        Text("Was passt?").font(.title3.bold())
+        ForEach(p.antworten.indices, id: \.self) { i in
+            let gewählt = i == p.wahl
+            let text = Lernansage.fahrplan(p.antworten[i])
+            HStack(spacing: 8) {
+                Button {
+                    ändern(.wählen(i))
+                } label: {
+                    Label(p.antworten[i], systemImage: gewählt ? "checkmark.circle.fill" : "\(i + 1).circle")
+                        .font(.headline).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                }
+                .buttonStyle(.bordered).disabled(p.fertig)
+                .accessibilityLabel(Text(text))
+                .accessibilityAddTraits(gewählt ? .isSelected : [])
+                .accessibilityIdentifier("fahrt-wahl-\(i)")
+                if stimme {
+                    Button { lesen("Antwort \(i + 1). " + text) } label: {
+                        Image(systemName: "speaker.wave.2").frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel("Antwort \(i + 1) hören")
+                    .accessibilityIdentifier("fahrt-ton-antwort-\(i)")
+                }
+            }
+        }
+        if !p.fertig {
+            Button(p.ersterVersuch == nil ? "Wahl prüfen" : "Noch einmal prüfen") { ändern(.prüfen) }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .disabled(p.wahl == nil).accessibilityIdentifier("fahrt-pruefen")
+        }
+        if let text = p.erklärung ?? p.hinweis {
+            Text(text).font(.headline).fixedSize(horizontal: false, vertical: true)
+                .accessibilityLabel(Text(Lernansage.fahrplan(text)))
+                .accessibilityIdentifier(p.fertig ? "fahrt-weg" : "fahrt-tipp")
+                .id("ergebnis").accessibilityFocused($fokus, equals: "ergebnis")
+            if stimme { hören(p.fertig ? "Erklärung hören" : "Hinweis hören", text, "antwort") }
+            if p.fertig {
+                Button("Neu versuchen") { ändern(.neu) }.buttonStyle(.bordered).controlSize(.large)
+                    .accessibilityIdentifier("fahrt-neu")
+            } else {
+                Text("Wähle oben noch einmal eine Antwort.")
             }
         }
     }

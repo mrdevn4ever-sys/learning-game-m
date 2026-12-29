@@ -1613,60 +1613,73 @@ struct FreifrageView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Label("\(frage.fach.titel) · \(frage.klasse). Klasse", systemImage: frage.fach.symbol)
-                    .font(.headline)
-                Text(frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("frei-titel")
-                    .accessibilityFocused($startfokus)
-                if !verfügbar {
-                    Text("Der letzte Schritt ist nicht bestätigt. Du kannst deine Eingaben noch ansehen. Beim Schliessen gehen sie verloren. Öffne danach die Lernreise neu.")
-                        .accessibilityIdentifier("frei-fehler")
-                }
-                if let b = buch.letztes(frage.id, ort: ort) {
-                    if b.fertig && rückblick != b.id {
-                        Text("Du hast diese Aufgabe schon abgeschlossen. Du kannst neu anfangen, ohne die letzte Lösung anzusehen.")
-                            .accessibilityIdentifier("frei-rueckkehr")
-                        Text(buch.hinweis(frage.id, ort: ort))
-                        wiederholen
-                        Button {
-                            rückblick = b.id
-                        } label: {
-                            let offen = b.wechsel && b.eindruck == nil
-                            Label(offen ? "Letzte Lösung und zweite Aufgabe einschätzen" : "Letzten Versuch mit Lösung ansehen",
-                                  systemImage: "book")
-                                .frame(minHeight: 44)
-                        }
-                        .accessibilityIdentifier("frei-rueckblick")
-                    } else {
-                        Freiarbeit(blatt: b, beschäftigt: beschäftigt || !verfügbar, offen: $offen) { senden(b.id, $0) }
-                        if b.fertig {
-                            Divider()
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Label("\(frage.fach.titel) · \(frage.klasse). Klasse", systemImage: frage.fach.symbol)
+                        .font(.headline)
+                    Text(frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("frei-titel")
+                        .accessibilityFocused($startfokus)
+                    if !verfügbar {
+                        Text("Der letzte Schritt ist nicht bestätigt. Du kannst deine Eingaben noch ansehen. Beim Schliessen gehen sie verloren. Öffne danach die Lernreise neu.")
+                            .accessibilityIdentifier("frei-fehler")
+                    }
+                    if let b = buch.letztes(frage.id, ort: ort) {
+                        if b.fertig && rückblick != b.id {
+                            Text("Du hast diese Aufgabe schon abgeschlossen. Du kannst neu anfangen, ohne die letzte Lösung anzusehen.")
+                                .accessibilityIdentifier("frei-rueckkehr")
                             Text(buch.hinweis(frage.id, ort: ort))
                             wiederholen
+                            Button {
+                                rückblick = b.id
+                            } label: {
+                                let offen = b.wechsel && b.eindruck == nil
+                                Label(offen ? "Letzte Lösung und zweite Aufgabe einschätzen" : "Letzten Versuch mit Lösung ansehen",
+                                      systemImage: "book")
+                                    .frame(minHeight: 44)
+                            }
+                            .accessibilityIdentifier("frei-rueckblick")
+                        } else {
+                            Freiarbeit(blatt: b, beschäftigt: beschäftigt || !verfügbar, offen: $offen) { senden(b.id, $0) }
+                            if b.fertig {
+                                Divider()
+                                Text(buch.hinweis(frage.id, ort: ort))
+                                wiederholen
+                            }
                         }
+                    } else if verfügbar {
+                        Text("Schreibe selbst. Du kannst dir einen Tipp holen oder direkt mit einer Lösung vergleichen.")
+                            .accessibilityIdentifier("frei-einstieg")
+                        Text(protokoll == nil
+                             ? "Beim Zurückgehen endet die Übung. Sie bleibt ausserhalb deines Hausblatts und Reisebuchs."
+                             : "Das Heft merkt sich den Beginn, die Hilfen und das Ergebnis. Dein Text und deine Zeichnung verschwinden beim Schliessen.")
+                            .font(.callout)
+                        Button { senden(buch.nächste(frage.id, ort: ort), .beginnen) } label: {
+                            Label("Aufgabe öffnen", systemImage: "pencil")
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .accessibilityIdentifier("frei-start")
+                        .accessibilityHint("Zeigt dir zuerst die Frage. Deine Antwort prüfst du danach selbst mit der Prüftaste.")
                     }
-                } else if verfügbar {
-                    Text("Schreibe selbst. Du kannst dir einen Tipp holen oder direkt mit einer Lösung vergleichen.")
-                        .accessibilityIdentifier("frei-einstieg")
-                    Text(protokoll == nil
-                         ? "Beim Zurückgehen endet die Übung. Sie bleibt ausserhalb deines Hausblatts und Reisebuchs."
-                         : "Das Heft merkt sich den Beginn, die Hilfen und das Ergebnis. Dein Text und deine Zeichnung verschwinden beim Schliessen.")
-                        .font(.callout)
-                    Button { senden(buch.nächste(frage.id, ort: ort), .beginnen) } label: {
-                        Label("Aufgabe öffnen", systemImage: "pencil")
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .accessibilityIdentifier("frei-start")
-                    .accessibilityHint("Zeigt dir zuerst die Frage. Deine Antwort prüfst du danach selbst mit der Prüftaste.")
+                }
+                .disabled(!verfügbar || beschäftigt || phase != .active)
+                .frame(maxWidth: 680, alignment: .leading).padding()
+                .id(buch.letztes(frage.id, ort: ort)?.id)
+            }
+            .onChange(of: buch.letztes(frage.id, ort: ort)?.abgaben.count) {
+                if let b = buch.letztes(frage.id, ort: ort), !b.abgaben.isEmpty,
+                   phase == .active, !b.fertig || rückblick == b.id {
+                    scroll.scrollTo("frei-rückmeldung", anchor: .top)
                 }
             }
-            .disabled(!verfügbar || beschäftigt || phase != .active)
-            .frame(maxWidth: 680, alignment: .leading).padding()
-            .id(buch.letztes(frage.id, ort: ort)?.id)
+            .onChange(of: buch.letztes(frage.id, ort: ort)?.fertig) {
+                if let b = buch.letztes(frage.id, ort: ort), b.fertig, rückblick == b.id, phase == .active {
+                    scroll.scrollTo("frei-rückmeldung", anchor: .top)
+                }
+            }
         }
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("Selbst antworten")
@@ -1754,7 +1767,7 @@ private struct Freiarbeit: View {
             Lesefenster(text: auftrag, fach: f.fach, ort: "kurz")
             if !blatt.fertig && blatt.klärung.offen == nil { vorlesen }
             if !blatt.abgaben.isEmpty || blatt.fertig {
-                Text(blatt.text).accessibilityIdentifier("frei-stand")
+                Text(blatt.text).accessibilityIdentifier("frei-stand").id("frei-rückmeldung")
                     .accessibilityFocused($fokus, equals: .rückblick)
             }
             if blatt.klärung.offen == nil, let a = blatt.abgaben.first, let s = f.prüfschritt(a.befund) {

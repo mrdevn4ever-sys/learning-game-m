@@ -3,6 +3,291 @@ import Testing
 @testable import TaskEngine
 
 struct AusflugTests {
+    private func haltepunkte(_ kanton: Reisekanton = .luzern) throws -> [(Int, Ausflug.Fahrt, Int, Reiseprobe)] {
+        var liste = [(Int, Ausflug.Fahrt, Int, Reiseprobe)]()
+        for klasse in 1...6 {
+            for weg in Ausflug.Weg.allCases {
+                var heft = Lernreise()
+                heft.anwenden(.profil(kanton, klasse), zeit: t)
+                try setze(&heft, .fahren(weg))
+                for i in 0..<3 {
+                    try setze(&heft, .wählen(2))
+                    try setze(&heft, .prüfen)
+                    let f = try #require(heft.album.offen(kanton, klasse)?.fahrt)
+                    let p = try #require(Reiseprobe.für(f, klasse: klasse, halt: i))
+                    liste.append((klasse, f, i, p))
+                    try setze(&heft, .weiter)
+                }
+            }
+        }
+        return liste
+    }
+
+    @Test func ansagenNurZumSichtbarenStandAnAllenHalten() throws {
+        for k in 1...6 {
+            for weg in Ausflug.Weg.allCases {
+                var heft = Lernreise()
+                heft.anwenden(.profil(.bern, k), zeit: t)
+                try setze(&heft, .fahren(weg))
+                for i in 0..<3 {
+                    let f = try #require(heft.album.offen(.bern, k)?.fahrt)
+                    let h = try #require(f.halt)
+                    #expect(h.ansage(.frage) == Lernansage.fahrplan(h.aufgabe.ort + ". " + h.aufgabe.frage))
+                    #expect(h.ansage(.ergebnis) == nil && h.ansage(.tipp) == nil)
+                    #expect(Reiseprobe.für(f, klasse: k, halt: i) == nil)
+                    #expect(Reiseprobe.hilfe(f, klasse: k) == nil)
+                    for (j, zeile) in h.zeilen.enumerated() {
+                        #expect(h.ansage(.zeile(j)) == Lernansage.fahrplan(zeile))
+                    }
+                    for (j, option) in h.aufgabe.antworten.enumerated() {
+                        #expect(h.ansage(.antwort(j)) == Lernansage.fahrplan("Antwort \(j + 1). " + option))
+                    }
+                    try setze(&heft, .tipp)
+                    try setze(&heft, .wählen(0))
+                    let vor = try #require(heft.album.offen(.bern, k)?.fahrt)
+                    #expect(vor.halt?.ansage(.tipp) == Lernansage.fahrplan("Tipp. " + h.aufgabe.tipp))
+                    #expect(vor.halt?.ansage(.ergebnis) == nil)
+                    #expect(Reiseprobe.hilfe(vor, klasse: k) != nil)
+                    #expect(Reiseprobe.für(vor, klasse: k, halt: i) == nil)
+                    try setze(&heft, .prüfen)
+                    let nach = try #require(heft.album.offen(.bern, k)?.fahrt?.halt)
+                    let ton = try #require(nach.ansage(.ergebnis))
+                    #expect(ton.contains(Lernansage.fahrplan(h.aufgabe.erklärung)))
+                    #expect(!ton.contains(":"))
+                    try setze(&heft, .weiter)
+                }
+            }
+        }
+    }
+
+    @Test func einzelfragenSperrenFremdeNummernUndKlassen() throws {
+        for (klasse, f, i, _) in try haltepunkte() {
+            let h = try #require(f.halt)
+            for zahl in [Int.min, -1, h.zeilen.count + 3, Int.max] {
+                #expect(h.ansage(.zeile(zahl)) == nil && h.ansage(.antwort(zahl)) == nil)
+                #expect(Reiseprobe.für(f, klasse: klasse, halt: zahl) == nil)
+            }
+            #expect(h.ansage(.tipp) == nil && h.ansage(.antwort(3)) == nil)
+            for falsch in 0...7 where falsch != klasse {
+                #expect(Reiseprobe.hilfe(f, klasse: falsch) == nil)
+                #expect(Reiseprobe.für(f, klasse: falsch, halt: i) == nil)
+            }
+        }
+    }
+
+    @Test func zweiteSituationenInBeidenKantonen() throws {
+        let soll = [
+            "5 Kinder", "Die Blume", "Ring", "4 Enten", "Der Schwan", "Laut",
+            "4 Plätze", "12", "16 Koffer", "7 Kinder", "5", "15 Personen",
+            "07:40", "25 Minuten", "12:05", "10:35", "35 Minuten", "09:13",
+            "Ahorn", "09:40", "50 Minuten", "Grün", "14:00", "65 Minuten",
+            "17:02", "17:24", "10 Minuten", "12:03", "12:11", "8 Minuten",
+            "17:28", "6 Minuten", "Rot um 3 Minuten", "15:35", "3 Minuten", "Stern um 2 Minuten"
+        ]
+        for ort in Reisekanton.allCases {
+            let liste = try haltepunkte(ort)
+            try #require(liste.count == soll.count)
+            #expect(Set(liste.map { $0.3.frage }).count == 36)
+            for (nr, eintrag) in liste.enumerated() {
+                var p = eintrag.3
+                #expect(eintrag.1.halt?.aufgabe.frage != p.frage)
+                #expect(p.antworten.count == 3 && Set(p.antworten).count == 3)
+                let ziel = try #require(p.antworten.firstIndex(of: soll[nr]))
+                #expect(p.wahl == nil && p.erklärung == nil && p.hinweis == nil)
+                p.ausführen(.wählen(ziel))
+                #expect(p.erklärung == nil && p.hinweis == nil)
+                p.ausführen(.prüfen)
+                #expect(p.fertig && p.erklärung?.hasPrefix("Deine Wahl passt.") == true)
+                #expect(!p.lesetext.contains(":"))
+            }
+        }
+    }
+
+    @Test func jederFehlversuchBekommtEineEigeneHilfeUndJedeZweiteWahlEinEnde() throws {
+        var hilfen = 0, versuche = 0
+        for (_, _, _, basis) in try haltepunkte() {
+            var tipps = Set<String>()
+            for erste in 0..<3 {
+                var p = basis
+                let davor = p.lesetext
+                p.ausführen(.wählen(erste))
+                p.ausführen(.prüfen)
+                if p.fertig { continue }
+                let tipp = try #require(p.hinweis)
+                #expect(!tipp.isEmpty && !davor.contains(Lernansage.fahrplan(tipp)))
+                #expect(p.lesetext.contains(Lernansage.fahrplan(tipp)) && p.erklärung == nil && p.wahl == nil)
+                #expect(tipps.insert(tipp).inserted)
+                hilfen += 1
+                var passend = 0
+                for zweite in 0..<3 {
+                    var weiter = p
+                    weiter.ausführen(.wählen(zweite))
+                    let zwischen = weiter.lesetext
+                    weiter.ausführen(.prüfen)
+                    let ende = try #require(weiter.erklärung)
+                    #expect(weiter.ersterVersuch == erste && weiter.wahl == zweite && weiter.hinweis == nil)
+                    #expect(weiter.fertig && !zwischen.contains(Lernansage.fahrplan(ende)))
+                    #expect(weiter.lesetext.hasSuffix(Lernansage.fahrplan(ende)))
+                    if ende.hasPrefix("Deine Wahl passt.") { passend += 1 }
+                    versuche += 1
+                }
+                #expect(passend == 1)
+            }
+            #expect(tipps.count == 2)
+        }
+        #expect(hilfen == 72 && versuche == 216)
+    }
+
+    @Test func reiseprobeDoppeltePruefungUndNeustart() throws {
+        for (_, _, _, basis) in try haltepunkte() {
+            var p = basis
+            for a in [Reiseprobe.Aktion.prüfen, .neu, .wählen(-1), .wählen(3)] {
+                let ok = p.ausführen(a)
+                #expect(!ok && p.lesetext == basis.lesetext)
+            }
+            p.ausführen(.wählen(0))
+            p.ausführen(.prüfen)
+            let erneut = p.ausführen(.prüfen)
+            #expect(!erneut)
+            if !p.fertig { p.ausführen(.wählen(2)); p.ausführen(.prüfen) }
+            let wechsel = p.ausführen(.wählen(1))
+            #expect(p.fertig && !wechsel)
+            p.ausführen(.neu)
+            #expect(!p.fertig && p.wahl == nil && p.ersterVersuch == nil && p.lesetext == basis.lesetext)
+        }
+    }
+
+    @Test func bildmengenAnAllenZwoelfJungenHalten() throws {
+        let alt = [3,3,4,4,3,3,8,3,13,9,3,13]
+        let neu = [5,3,5,6,3,4,10,3,16,12,3,15]
+        for (i, eintrag) in try haltepunkte().prefix(12).enumerated() {
+            let basis = try #require(Reiseprobe.hilfe(eintrag.1, klasse: eintrag.0))
+            #expect(basis.anzahl == alt[i] && eintrag.3.material.anzahl == neu[i])
+            for var bild in [basis, eintrag.3.material] {
+                #expect(bild.zeiten.isEmpty)
+                for punkt in 0..<bild.anzahl { bild.markieren(punkt) }
+                bild.markieren(-1)
+                bild.markieren(bild.anzahl)
+                #expect(bild.markiert == Set(0..<bild.anzahl))
+                bild.markieren(0)
+                #expect(!bild.markiert.contains(0))
+                let sprung = bild.gehen(5)
+                #expect(!sprung)
+                bild.leeren()
+                #expect(bild.markiert.isEmpty)
+            }
+        }
+    }
+
+    @Test func zeitwerkzeugNurMitUhrenAusDerFrage() throws {
+        var zähler = 0
+        for (k, f, _, p) in try haltepunkte() where k >= 3 {
+            let alt = try #require(Reiseprobe.hilfe(f, klasse: k))
+            let h = try #require(f.halt)
+            for (uhr, frage) in [(alt, h.aufgabe.frage), (p.material, p.frage)] {
+                #expect(uhr.anzahl == 0 && !uhr.zeiten.isEmpty)
+                #expect(uhr.zeiten.first == uhr.start)
+                let soll = (0..<1440).filter { frage.contains(Reisematerial.uhr($0)) }
+                #expect(soll == uhr.zeiten.sorted())
+                var blatt = uhr
+                for minute in uhr.zeiten {
+                    blatt.beginnen(minute)
+                    blatt.gehen(60)
+                    blatt.gehen(-10)
+                    blatt.gehen(5)
+                    blatt.gehen(-1)
+                    #expect(blatt.jetzt == minute + 54)
+                    blatt.zurück()
+                    #expect(blatt.jetzt == minute + 55)
+                    blatt.leeren()
+                    #expect(blatt == uhr)
+                }
+                zähler += 1
+            }
+        }
+        #expect(zähler == 48)
+    }
+
+    @Test func keinUeberlaufOderStillerTageswechsel() throws {
+        let eintrag = try #require(try haltepunkte().last)
+        var uhr = eintrag.3.material
+        for z in [Int.min, -2, 0, 2, Int.max] {
+            let möglich = uhr.gehen(z)
+            #expect(!möglich && uhr.jetzt == uhr.start)
+        }
+        for _ in 0..<25 { uhr.gehen(-60) }
+        #expect((0..<60).contains(uhr.jetzt))
+        uhr.leeren()
+        for _ in 0..<25 { uhr.gehen(60) }
+        #expect((1380..<1440).contains(uhr.jetzt))
+        uhr.leeren()
+        for _ in 0..<61 { uhr.gehen(1); uhr.gehen(-1) }
+        #expect(uhr.schritte.count == 120 && uhr.jetzt == uhr.start)
+        let fremd = uhr.beginnen(0)
+        #expect(!fremd && uhr.schritte.count == 120)
+        #expect(Reisematerial.uhr(0) == "00:00" && Reisematerial.uhr(1439) == "23:59")
+        #expect(Reisematerial.uhr(-1).isEmpty && Reisematerial.uhr(1440).isEmpty)
+    }
+
+    @Test func karteNenntBeideWegeUndJeweilsDenWirklichenStand() throws {
+        for erster in Ausflug.Weg.allCases {
+            var heft = Lernreise()
+            let anderer: Ausflug.Weg = erster == .zug ? .schiff : .zug
+            try setze(&heft, .fahren(erster))
+            try setze(&heft, .wählen(0))
+            try setze(&heft, .zurKarte)
+            let a = try #require(heft.album.offen(heft.kanton, heft.stufe))
+            #expect(a.kartenansage.hasPrefix("Weiter mit dem " + erster.name))
+            #expect(a.kartenansage.contains("Deine Wahl kannst du ändern oder prüfen"))
+            try setze(&heft, .fahren(anderer))
+            try setze(&heft, .wählen(1))
+            try setze(&heft, .prüfen)
+            try setze(&heft, .zurKarte)
+            let b = try #require(heft.album.offen(heft.kanton, heft.stufe))
+            #expect(b.kartenansage.contains("Die Erklärung ist offen.") && !b.kartenansage.contains("starte"))
+            try setze(&heft, .fahren(anderer))
+            try setze(&heft, .weiter)
+            for _ in 0..<2 {
+                try setze(&heft, .wählen(0))
+                try setze(&heft, .prüfen)
+                try setze(&heft, .weiter)
+            }
+            let c = try #require(heft.album.offen(heft.kanton, heft.stufe))
+            #expect(c.kartenansage.contains("Weiter mit dem " + erster.name))
+            #expect(!c.kartenansage.contains("Weiter mit dem " + anderer.name))
+            #expect(c.kartenansage.contains("schon angekommen"))
+        }
+    }
+
+    @Test func alleOrtsansagenUndFreiwilligeAufgabeImAlbum() throws {
+        for ort in Reisekanton.allCases {
+            for weg in Ausflug.Weg.allCases {
+                var h = Lernreise()
+                h.anwenden(.profil(ort, 3), zeit: t)
+                try fertig(&h, weg, tipp: false, falsch: true)
+                try setze(&h, .vormerken(weg))
+                let karte = try #require(h.album.offen(ort, 3))
+                for ortswahl in Ausflug.Ort.allCases {
+                    #expect(karte.kartenansage.contains(ortswahl.name))
+                    var k = h
+                    try setze(&k, .ort(ortswahl))
+                    let seite = try #require(k.album.offen(ort, 3))
+                    #expect(seite.kartenansage.contains(seite.seitentitel))
+                    #expect(seite.kartenansage.contains("Seite ins Reisebuch eintragen"))
+                    try setze(&k, .eintragen)
+                    let vorher = k
+                    let buch = try #require(k.album.seiten(ort, 3).first?.buchfahrt)
+                    for i in 0..<3 {
+                        var p = try #require(Reiseprobe.für(buch, klasse: 3, halt: i))
+                        p.ausführen(.wählen(0))
+                        p.ausführen(.prüfen)
+                        #expect(k == vorher && !k.bericht().contains(p.frage))
+                    }
+                }
+            }
+        }
+    }
+
     private let t: Int64 = 1_800_000_000
 
     private func aktion(_ h: Lernreise, _ s: Ausflug.Schritt) -> Lernreise.Aktion {

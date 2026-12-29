@@ -759,3 +759,29 @@ public extension Lernsuche {
         Lernmaterial.fachthemen(fach: seite.fach, stufe: seite.stufe, kanton: ort).contains(seite)
     }
 }
+
+/// Kurzlebige Navigation ausschliesslich zwischen redaktionellen Karten.
+/// Hält keine Suchanfragen, Antworten oder Zeichnungen fest.
+public struct Wissensrückweg: Sendable {
+    private var pfad = [Fragefaden]()
+    public init() {}
+    public var vorher: Fragefaden? { pfad.last }
+    public var anzahl: Int { pfad.count }
+
+    public mutating func wechseln(von alt: Fragefaden?, zu neu: Fragefaden) {
+        guard let alt, let quelle = alt.karte, let ziel = neu.karte,
+              Wissensbibliothek.nachID[quelle.id] == quelle,
+              Wissensbibliothek.nachID[ziel.id] == ziel else {
+            pfad = []
+            return
+        }
+        guard quelle.id != ziel.id else { return }
+        if let i = pfad.lastIndex(where: { $0.karte?.id == ziel.id }) {
+            pfad.removeSubrange(i...)
+        } else {
+            pfad.append(alt)
+        }
+    }
+
+    public mutating func zurück() -> Fragefaden? { pfad.popLast() }
+}

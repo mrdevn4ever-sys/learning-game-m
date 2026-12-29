@@ -2,6 +2,42 @@ import Testing
 import TaskEngine
 
 struct FragefadenTests {
+    @Test func rueckwegUeberAlleRedaktionellenVerweise() {
+        var anzahl = 0
+        for k in Wissensbibliothek.karten {
+            let erste = Fragefaden(k, sicht: .zeigen)
+            for n in k.verwandte {
+                var p = Wissensrückweg()
+                let nächste = Fragefaden(n, sicht: .warum)
+                p.wechseln(von: erste, zu: nächste)
+                #expect(p.vorher == erste)
+                p.wechseln(von: nächste, zu: Fragefaden(n, sicht: .anders))
+                #expect(p.anzahl == 1)
+                let zurück = p.zurück()
+                #expect(zurück == erste && p.vorher == nil)
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 240)
+    }
+
+    @Test func rueckwegVermeidetKreiseUndVerwirftFruehereZiele() throws {
+        let karten = try #require(Wissensbibliothek.themen(.region).first?.karten)
+        try #require(karten.count >= 3)
+        let a = Fragefaden(karten[0]), b = Fragefaden(karten[1]), c = Fragefaden(karten[2])
+        var p = Wissensrückweg()
+        p.wechseln(von: a, zu: b)
+        p.wechseln(von: b, zu: c)
+        #expect(p.anzahl == 2 && p.vorher == b)
+        p.wechseln(von: c, zu: b)
+        #expect(p.anzahl == 1 && p.vorher == a)
+        p.wechseln(von: b, zu: a)
+        #expect(p.anzahl == 0)
+        p.wechseln(von: a, zu: c)
+        p.wechseln(von: nil, zu: b)
+        #expect(p.vorher == nil)
+    }
+
     private static let lu = Lernsuche(kanton: .luzern, stufe: 6)
     private static let be = Lernsuche(kanton: .bern, stufe: 1)
 
