@@ -196,4 +196,25 @@ extension BildfundTests {
             #expect(suche.auskunft("Schmeterling").bild?.istVorschlag == true)
         }
     }
+
+    @Test func bestaetigungOeffnetDasSachthemaUndBehaeltDieSprache() throws {
+        for ort in Reisekanton.allCases {
+            let p = Profil(ort, 3)
+            let andere = Profil(ort == .bern ? .luzern : .bern, 3)
+            let v = try #require(p.suche.auskunft("Schmeterling").bild)
+            #expect(v.istVorschlag)
+            let genau = try #require(p.suche.bestätigen(v))
+            #expect(genau.bild?.istVorschlag == false && genau.bild?.bild == v.bild)
+            let k = try #require(genau.faden)
+            #expect(k.karte?.id == "natur-falter")
+            let weiter = p.suche.auskunft("Warum?", nach: k)
+            #expect(weiter.fortsetzung && weiter.faden?.karte == k.karte)
+            let exakt = try #require(genau.bild)
+            #expect(p.suche.bestätigen(exakt) == nil && andere.suche.bestätigen(v) == nil)
+            let sprache = ort == .luzern ? "Englisch" : "Französisch"
+            let wunsch = try #require(p.suche.auskunft("Schmeterling auf " + sprache).bild)
+            #expect(wunsch.ziel != nil && p.suche.bestätigen(wunsch)?.bild?.ziel == wunsch.ziel)
+            #expect(andere.suche.bestätigen(wunsch) == nil)
+        }
+    }
 }

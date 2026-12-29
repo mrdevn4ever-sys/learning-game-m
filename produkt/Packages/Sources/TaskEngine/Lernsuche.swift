@@ -780,7 +780,14 @@ extension Lernsuche {
 
         public static func brauchtAuswahl(_ text: String) -> Bool {
             guard text.utf8.count <= 600, text.count <= 160 else { return false }
-            return Self(text.trimmingCharacters(in: .whitespacesAndNewlines))?.lesart != nil
+            return mehrdeutig(text) != nil
+        }
+
+        public static func mehrdeutig(_ text: String) -> Self? {
+            guard text.utf8.count <= 600, text.count <= 160,
+                  let weg = Self(text.trimmingCharacters(in: .whitespacesAndNewlines)),
+                  weg.lesart != nil else { return nil }
+            return weg
         }
 
         public var original: String {

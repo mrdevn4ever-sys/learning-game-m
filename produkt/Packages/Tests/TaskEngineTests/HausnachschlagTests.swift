@@ -138,4 +138,90 @@ struct HausnachschlagTests {
             }
         }
     }
+
+    @Test func werkstaettenUndGeschichtenAusDemProfilBleibenAufrufbar() throws {
+        for k in Reisekanton.allCases {
+            for stufe in 1...6 {
+                let suche = Lernsuche(kanton: k, stufe: stufe)
+                for text in ["Forschen", "Rhythmus üben", "Hörverstehen", "Was ist ein Rollenbild?"] {
+                    let b = blatt(text, suche)
+                    let vorher = suche.auskunft(text)
+                    let fund = Lernsuche.Hausfund(b, in: suche)
+                    switch vorher.antwort {
+                    case .werkstatt(let ids):
+                        let f = try #require(fund)
+                        #expect(!ids.isEmpty && f.titel.contains("Übung"))
+                        #expect(f.öffnen(k, stufe) == vorher)
+                        #expect(f.öffnen(k == .bern ? .luzern : .bern, stufe) == nil)
+                        #expect(f.öffnen(k, stufe % 6 + 1) == nil)
+                        if text == "Hörverstehen" { #expect(stufe >= 3) }
+                    case .geschichte(let g):
+                        #expect(fund?.titel.contains(g.titel) == true)
+                        #expect(fund?.öffnen(k, stufe) == vorher)
+                    default: break
+                    }
+                }
+            }
+        }
+        let lu = Lernsuche(kanton: .luzern, stufe: 3)
+        for text in ["Forschen", "Rhythmus üben", "Hörverstehen", "Was ist ein Rollenbild?"] {
+            var b = blatt(text, lu)
+            let alt = try #require(Lernsuche.Hausfund(b, in: lu))
+            b.weg = "Meine eigene Idee"
+            #expect(Lernsuche.Hausfund(b, in: lu) == alt)
+            b.weg = "Ich habe Angst"
+            #expect(Lernsuche.Hausfund(b, in: lu) == nil)
+        }
+    }
+
+    @Test func bruchvergleichMitAusdruecklichemVerbVerdraengtDieLeereKartenwahl() throws {
+        for index in [Self.lu, Self.be] {
+            for text in ["Vergleiche 1/4 mit 1/3", "Vergleiche 1/3 mit 1/4",
+                         "Vergleiche ein Viertel mit einem Drittel", "Vergleiche ein Drittel mit einem Viertel"] {
+                let a = index.auskunft(text)
+                #expect(a.vergleich == nil && a.faden?.seite?.art == .bruchvergleich)
+                let f = try #require(Lernsuche.Hausfund(blatt(text, index), in: index))
+                #expect(f.öffnen(index.ort, index.klasse)?.faden == a.faden)
+            }
+            #expect(index.auskunft("1/4 + 1/3").faden?.seite?.art != .bruchvergleich)
+            #expect(index.auskunft("Vergleiche Wetter mit Klima").vergleich != nil)
+        }
+    }
+
+    @Test func massstabNurAlsVollstaendigeFrageImAuftrag() throws {
+        for index in [Self.lu, Self.be] {
+            for wert in ["1:25000", "1:25 000", "1:25’000"] {
+                let wortlaut = "Was bedeutet ein Massstab von " + wert + "?"
+                var b = blatt(wortlaut, index)
+                #expect(b.hinweis == nil)
+                let fund = try #require(Lernsuche.Hausfund(b, in: index))
+                #expect(fund.öffnen(index.ort, index.klasse)?.faden?.karte?.id == "karte-massstab")
+                b.weg = "12345"
+                #expect(Lernsuche.Hausfund(b, in: index) == nil)
+                b.fassung = "Ich habe Angst"
+                #expect(b.hinweis == .hilfe)
+            }
+            for text in ["Was bedeutet ein Massstab von 1:25000? 7", "Adresse 1:25000",
+                         "Was bedeutet ein Massstab von 1:26000?", "Was bedeutet ein Massstab von 1:25000? www.test.ch"] {
+                let b = blatt(text, index)
+                #expect(b.hinweis != nil && Lernsuche.Hausfund(b, in: index) == nil)
+            }
+        }
+    }
+
+    @Test func beiUhrzeitUndBruchErstDieLesartWaehlen() throws {
+        for (text, wert) in [("1/2", "0,5"), ("2/4", "1/2"), ("07:05", "55"),
+                             ("12:30", "30"), ("12:00", "60"), ("23:59", "1"), ("0:00", "60")] {
+            var b = blatt(text, Self.lu)
+            let weg = try #require(b.lesart)
+            #expect(weg.lesart == (text.contains(":") ? .zeit : .bruch))
+            #expect(weg.andereAntwort(wert) == true)
+            #expect(Lernsuche.Hausfund(b, in: Self.lu) == nil)
+            b.weg = "Mein Name ist Mond"
+            #expect(b.lesart == nil)
+        }
+        for text in ["12 : 30", "12 ÷ 3", "1/0", "24:00", "07:60", "1/2 + 1/3", "x@y.ch"] {
+            #expect(blatt(text, Self.be).lesart == nil)
+        }
+    }
 }

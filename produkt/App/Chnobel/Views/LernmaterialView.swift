@@ -339,10 +339,13 @@ struct LernlektionView: View {
                     Label("Seite hören", systemImage: "speaker.wave.2.fill").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernen-hoeren")
                 if wiedergabeFehlt { Tonhinweis() }
-            } else if fremdsprache {
+            }
+            if fremdsprache || stimme != nil || Musikbeispiel.beispiel(id: lektion.id) != nil {
                 Button("Ton stoppen") { gelesen.stoppe(); wiedergabeFehlt = false }.frame(minHeight: 44)
-                if wiedergabeFehlt { Tonhinweis() }
-            } else if !fremdsprache && geprüft {
+                    .accessibilityIdentifier("lernen-ton-stopp")
+                if fremdsprache && wiedergabeFehlt { Tonhinweis() }
+            }
+            if !fremdsprache && stimme == nil && geprüft {
                 Text("Keine deutsche Stimme verfügbar. Du kannst die Seite lesen.")
                     .font(.callout).foregroundStyle(.secondary)
             }
@@ -447,16 +450,20 @@ struct LernlektionView: View {
                 Button("Klang abspielen") {
                     guard phase == .active else { return }
                     klangFehlt = false
-                    gelesen.spielen({ klang.wav }) { klangFehlt = true }
+                    gelesen.spielen({ klang.wav }) {
+                        guard phase == .active else { return }
+                        klangFehlt = true
+                        spurOffen = true
+                    }
                 }
                 .frame(minHeight: 44).buttonStyle(.bordered)
                 .accessibilityIdentifier("lernen-klang")
-                if klangFehlt { Text("Gerade ist kein Ton verfügbar. Die Klangspur zeigt dir die Folge.") }
+                if klangFehlt { Text("Gerade ist kein Ton verfügbar. Du kannst die Klangspur lesen.") }
                 Button(spurOffen ? "Klangspur ausblenden" : "Klangspur lesen") {
                     spurOffen.toggle()
                 }
                 .frame(minHeight: 44).accessibilityIdentifier("lernen-spur-oeffnen")
-                if spurOffen || klangFehlt {
+                if spurOffen {
                     Text(klang.spur).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 10)
                         .accessibilityIdentifier("lernen-spur")

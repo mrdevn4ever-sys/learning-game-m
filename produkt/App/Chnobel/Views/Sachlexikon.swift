@@ -15,7 +15,9 @@ struct Sachbeleg: View {
             Text("Chnobel · \(station.klasse). Klasse · " + station.titel + " · " + station.code)
                 .font(.footnote)
             if station.sportplanung { Text(station.planhinweis).font(.callout) }
-            Zielton(text: station.wissen, fach: station.fach, freigegeben: true, anfragen: {})
+            Zielton(text: station.wissen, fach: station.fach, freigegeben: true,
+                    kennung: "sachbeleg-ton-" + station.code, bezeichnung: "Erklärung zu " + station.titel) {}
+                .buttonStyle(.borderless)
         }.padding(.vertical, 6)
     }
 }
@@ -48,6 +50,7 @@ struct Sachlexikon: View {
             Section {
                 TextField("Begriff, Titel oder Code", text: $suche)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
+                    .privacySensitive().writingToolsBehavior(.disabled)
                     .accessibilityIdentifier("nmg-lexikon-suche")
                 if !suche.isEmpty { Button("Suche leeren") { suche = "" } }
                 Toggle("Nur \(klasse). Klasse", isOn: $nurKlasse)

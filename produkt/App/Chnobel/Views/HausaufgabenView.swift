@@ -242,14 +242,25 @@ struct HausaufgabenView: View {
             if let hinweis = blatt.hinweis, hinweis != .leer {
                 Text(hinweis.text).accessibilityIdentifier("haus-schutz")
             }
-            if blatt.auftrag.utf8.count <= 640, Zahlenhilfe(blatt.auftrag) != nil {
+            let lesart = blatt.lesart
+            if let lesart {
+                NavigationLink {
+                    List { Rechenlesart(weg: lesart) }
+                        .navigationTitle("Was meinst du?").navigationBarTitleDisplayMode(.inline)
+                        .privacySensitive().writingToolsBehavior(.disabled)
+                } label: {
+                    Label(lesart.lesart == .zeit ? "Uhrzeit oder Division?" : "Bruch oder Division?",
+                          systemImage: "arrow.triangle.branch").frame(minHeight: 44)
+                }.accessibilityIdentifier("haus-lesart")
+            } else if blatt.hinweis == nil, blatt.auftrag.utf8.count <= 640, Zahlenhilfe(blatt.auftrag) != nil {
                 NavigationLink("Diese Rechnung Schritt für Schritt lösen") {
                     ZahlenhilfeView(start: blatt.auftrag)
                 }.accessibilityIdentifier("haus-direkt")
-            } else if blatt.auftrag.utf8.count <= 640, let bruch = try? Bruchwerkstatt(blatt.auftrag) {
+            } else if blatt.hinweis == nil, blatt.auftrag.utf8.count <= 640, let bruch = try? Bruchwerkstatt(blatt.auftrag) {
                 NavigationLink("Diese Bruchrechnung öffnen") { BruchwerkstattView(start: bruch) }
             }
-            if blatt.auftrag.utf8.count <= 640, Rechenschritte(blatt.auftrag) != nil, Zahlenhilfe(blatt.auftrag) == nil {
+            if lesart == nil, blatt.hinweis == nil, blatt.auftrag.utf8.count <= 640,
+               Rechenschritte(blatt.auftrag) != nil, Zahlenhilfe(blatt.auftrag) == nil {
                 NavigationLink("Mit Klammern oder Dezimalzahlen rechnen") {
                     RechenschritteView(start: blatt.auftrag)
                 }.accessibilityIdentifier("haus-term-direkt")

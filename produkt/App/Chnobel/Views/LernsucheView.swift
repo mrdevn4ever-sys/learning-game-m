@@ -96,7 +96,12 @@ struct LernsucheView: View {
             FragekarteView(faden: faden, wählen: öffnen, vergleichen: vergleichen).id("karte-\(nummer)")
         }
         if let bild {
-            BildfundView(fund: bild, seite: $bildseite).id("bildfund-\(nummer)")
+            BildfundView(fund: bild, seite: $bildseite) {
+                guard phase == .active, geladen == profil, bild == self.bild,
+                      bildseite == .vorschlag, let index else { return }
+                if let genau = index.bestätigen(bild) { anzeigen(genau) }
+                else { bildseite = .wörter }
+            }.id("bildfund-\(nummer)")
         }
         // Beim Raten oder vor der Bestätigung auch die übrigen Antworten
         // verdecken. Der Sachfaden bleibt zum Weiterfragen erhalten.
@@ -124,11 +129,28 @@ struct LernsucheView: View {
             Section("Aus deinem Wortschatz") {
                 ForEach(karten) { s in
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(s.wort ?? "").font(.title2.bold()).environment(\.locale, s.fach.sprachort)
-                            .accessibilityIdentifier("lernsuche-ausdruck-" + s.code)
-                        Text(s.sinn ?? "").font(.title3)
-                        DisclosureGroup("Im Beispiel lesen") {
-                            Text(s.impuls ?? "").environment(\.locale, s.fach.sprachort)
+                        if let wort = s.wort {
+                            Text(wort).font(.title2.bold()).environment(\.locale, s.fach.sprachort)
+                                .accessibilityIdentifier("lernsuche-ausdruck-" + s.code)
+                            Zielton(text: wort, fach: s.fach, freigegeben: true,
+                                    kennung: "wort-ton-" + s.code, originalsprache: true,
+                                    bezeichnung: wort + " auf " + s.fach.titel) {}
+                                .buttonStyle(.borderless)
+                        }
+                        if let sinn = s.sinn {
+                            Text(sinn).font(.title3)
+                            Zielton(text: sinn, fach: .deutsch, freigegeben: true,
+                                    kennung: "sinn-ton-" + s.code, bezeichnung: "Bedeutung von " + (s.wort ?? s.titel)) {}
+                                .buttonStyle(.borderless)
+                        }
+                        if let satz = s.impuls {
+                            DisclosureGroup("Im Beispiel lesen") {
+                                Text(satz).environment(\.locale, s.fach.sprachort)
+                                Zielton(text: satz, fach: s.fach, freigegeben: true,
+                                        kennung: "satz-ton-" + s.code, originalsprache: true,
+                                        bezeichnung: "Beispiel auf " + s.fach.titel + " zu " + (s.wort ?? s.titel)) {}
+                                    .buttonStyle(.borderless)
+                            }.accessibilityIdentifier("lernsuche-satz-" + s.code)
                         }
                         Text("Chnobel · \(s.fach.titel) · \(s.klasse). Klasse · \(s.titel) · \(s.code)").font(.footnote)
                     }.padding(.vertical, 6)
@@ -479,7 +501,8 @@ private struct Lesetreffer: View {
                 Text(fund.quelle).font(.footnote)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lernsuche-quelle-" + fund.code)
-                Zielton(text: fund.text, fach: fund.fach, freigegeben: true, anfragen: {})
+                Zielton(text: fund.text, fach: fund.fach, freigegeben: true,
+                        kennung: "stelle-ton-" + fund.code, bezeichnung: "Fundstelle " + fund.titel) {}
                     .buttonStyle(.borderless)
             }
         }
@@ -592,7 +615,7 @@ private struct Brotvergleich: View {
 }
 
 @MainActor
-private struct Rechenlesart: View {
+struct Rechenlesart: View {
     let weg: Lernsuche.Rechenweg
     @State private var division: Bool?
     @State private var text = ""
@@ -782,6 +805,7 @@ private struct Wissensschalter: View {
 @MainActor
 private struct WissensprobeView: View {
     @State var probe: Wissensprobe
+    @State private var belegOffen = false
     let anwenden: () -> Void
     @Environment(\.dismiss) private var schliessen
 
@@ -800,6 +824,18 @@ private struct WissensprobeView: View {
                             ergebnis(antwort)
                         } else {
                             auswahl
+                        }
+                        Wissensschalter(titel: "Lesetext zur Quelle", kennung: "wissen-fall-herkunft", offen: $belegOffen)
+                            .onChange(of: belegOffen) { if belegOffen { probe.nachlesen() } }
+                        if belegOffen {
+                            Text(probe.karte.beleg).lineSpacing(4).accessibilityIdentifier("wissen-fall-beleg")
+                            Lesefenster(text: probe.karte.beleg, fach: .deutsch, ort: "wissen-fall-beleg")
+                            Zielton(text: probe.karte.beleg, fach: .deutsch, freigegeben: true,
+                                    kennung: "wissen-fall-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
+                        }
+                        if probe.mitBeleg && !probe.fertig {
+                            Text("Der Lesetext war als Hilfe offen.").font(.callout)
+                                .accessibilityIdentifier("wissen-fall-gelesen")
                         }
                         Text("Eigenes Beispiel von Chnobel zur Quelle dieser Karte. Deine Wahl bleibt nur hier und zählt nicht für deinen Lernstand.")
                             .font(.footnote).foregroundStyle(.secondary)
@@ -936,6 +972,7 @@ private struct FragekarteView: View {
     @State private var bildOffen = false
     @State private var vergleichOffen = false
     @State private var probe: Wissensprobe?
+    @State private var quellenweg: Quellenweg?
     @State private var anwenden = false
 
     var body: some View {
@@ -952,6 +989,14 @@ private struct FragekarteView: View {
                 Wissensschalter(titel: "Woher weiss Chnobel das?", kennung: "wissen-herkunft", offen: $quelleOffen)
                 if quelleOffen {
                     Text(k.beleg).lineSpacing(4).accessibilityIdentifier("wissen-beleg")
+                    Lesefenster(text: k.beleg, fach: .deutsch, ort: "wissen-beleg").buttonStyle(.borderless)
+                    Zielton(text: k.beleg, fach: .deutsch, freigegeben: true,
+                            kennung: "wissen-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
+                        .buttonStyle(.borderless)
+                    Button { quellenweg = Quellenweg(k) } label: {
+                        Label("Was belegt der Text? Drei Aussagen prüfen", systemImage: "text.magnifyingglass")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }.buttonStyle(.bordered).accessibilityIdentifier("wissen-beleg-start")
                 }
             }
             Zielton(text: faden.text, fach: faden.lesefach, freigegeben: true,
@@ -1002,6 +1047,7 @@ private struct FragekarteView: View {
         } header: {
             Text(faden.sicht.titel)
         }
+        .sheet(item: $quellenweg) { weg in QuellenwegView(runde: weg) }
         .sheet(item: $probe, onDismiss: {
             guard anwenden, phase == .active else { anwenden = false; return }
             anwenden = false
@@ -1170,7 +1216,9 @@ private struct KartenvergleichView: View {
         let fach = Fragefaden(karte).fach
         Text(text).font(.title3).lineSpacing(4).accessibilityIdentifier(id)
         Lesefenster(text: text, fach: fach, ort: id).buttonStyle(.borderless)
-        Zielton(text: text, fach: fach, freigegeben: true, anfragen: {}).buttonStyle(.borderless)
+        let abschnitt = id == "paar-frage" ? "Frage" : id == "paar-antwort" ? "Antwort" : "Tipp zu " + karte.titel
+        Zielton(text: text, fach: fach, freigegeben: true, kennung: id + "-ton", bezeichnung: abschnitt) {}
+            .buttonStyle(.borderless)
     }
 
     private func nehmen(_ k: Wissenskarte, _ zuerst: Bool, liste: Bool = false) -> some View {
@@ -1221,18 +1269,131 @@ private struct Vergleichskarte: View {
             Text(karte.kurz).font(.title3).lineSpacing(4).accessibilityIdentifier("paar-text-" + platz)
             Lesefenster(text: karte.kurz, fach: Fragefaden(karte).fach, ort: "paar-" + platz)
                 .buttonStyle(.borderless)
-            Zielton(text: karte.kurz, fach: Fragefaden(karte).fach, freigegeben: true, anfragen: {})
+            Zielton(text: karte.kurz, fach: Fragefaden(karte).fach, freigegeben: true,
+                    kennung: "paar-text-ton-" + platz, bezeichnung: "Karte " + karte.titel) {}
                 .buttonStyle(.borderless)
             Text(karte.herkunft).font(.footnote).accessibilityIdentifier("paar-quelle-" + platz)
             Wissensschalter(titel: "Was belegt die Quelle?", kennung: "paar-herkunft-" + platz, offen: $belegt)
             if belegt {
                 Text(karte.beleg).lineSpacing(4).accessibilityIdentifier("paar-beleg-" + platz)
-                Zielton(text: karte.beleg, fach: Fragefaden(karte).fach, freigegeben: true, anfragen: {})
+                Zielton(text: karte.beleg, fach: Fragefaden(karte).fach, freigegeben: true,
+                        kennung: "paar-beleg-ton-" + platz, bezeichnung: "Beleg zu " + karte.titel) {}
                     .buttonStyle(.borderless)
             }
             Button(karte.frage) { öffnen(Fragefaden(karte, sicht: .warum)) }
                 .multilineTextAlignment(.leading).frame(minHeight: 44)
                 .accessibilityIdentifier("paar-weiter-" + platz)
+        }
+    }
+}
+
+@MainActor
+private struct QuellenwegView: View {
+    @State var runde: Quellenweg
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    private enum Ort: Hashable { case aussage, hilfe, ausgang }
+    @AccessibilityFocusState private var fokus: Ort?
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 18) {
+                        Text(runde.karte.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                        Text("Lies zuerst den kurzen Text. Prüfe jede Aussage nur mit dem, was hier steht. Manche Aussagen sind absichtlich falsch.")
+                        VStack(alignment: .leading, spacing: 10) {
+                            Label("Lesetext von Chnobel", systemImage: "book").font(.headline)
+                            Text(runde.karte.beleg).font(.title3).lineSpacing(4)
+                                .accessibilityIdentifier("beleg-lesetext")
+                            Text(runde.karte.herkunft).font(.footnote)
+                                .accessibilityIdentifier("beleg-quelle")
+                            Lesefenster(text: runde.karte.beleg, fach: .deutsch, ort: "beleg")
+                        }
+                        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(.background, in: RoundedRectangle(cornerRadius: 18))
+                        Text(runde.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                            .accessibilityFocused($fokus, equals: .aussage).id(Ort.aussage)
+                            .accessibilityIdentifier("beleg-nummer")
+                        Text(runde.aussage).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("beleg-aussage")
+                        Zielton(text: runde.lesetext, fach: .deutsch, freigegeben: true,
+                                kennung: "beleg-ton", bezeichnung: "Text und Aussage") {}
+                            .id(runde.lesetext)
+                        if let stand = runde.ergebnis, let grund = runde.grund {
+                            ergebnis(stand, grund)
+                        } else {
+                            auswahl
+                        }
+                        Text("Deine Wahl bleibt nur hier. Sie verändert deinen Lernstand nicht.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .padding().frame(maxWidth: 680, alignment: .leading).frame(maxWidth: .infinity)
+                }
+                .onChange(of: runde) { vorher, neu in
+                    let ort: Ort
+                    if vorher.nummer != neu.nummer { ort = .aussage }
+                    else if neu.fertig || (neu.vorher != nil && neu.wahl == nil && vorher.wahl != nil) { ort = .ausgang }
+                    else if vorher.hilfen != neu.hilfen { ort = .hilfe }
+                    else { return }
+                    scroll.scrollTo(ort, anchor: .top)
+                    fokus = ort
+                }
+            }
+            .disabled(phase != .active)
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle("Was belegt der Text?")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") { schliessen() }.accessibilityIdentifier("beleg-zu")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var auswahl: some View {
+        if let rückfrage = runde.rückfrage {
+            Text(rückfrage).font(.headline).accessibilityFocused($fokus, equals: .ausgang)
+                .id(Ort.ausgang).accessibilityIdentifier("beleg-rueckfrage")
+        }
+        if let spur = runde.spur {
+            VStack(alignment: .leading, spacing: 12) {
+                Label(spur, systemImage: "lightbulb")
+                if let schritt = runde.schritt { Text(schritt) }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityFocused($fokus, equals: .hilfe).id(Ort.hilfe)
+            .accessibilityIdentifier("beleg-hinweis")
+        }
+        ForEach(Quellenweg.Urteil.allCases, id: \.rawValue) { urteil in
+            let gewählt = runde.wahl == urteil
+            Button { runde.wählen(urteil) } label: {
+                Label(urteil.titel, systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                    .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered).accessibilityAddTraits(gewählt ? .isSelected : [])
+            .accessibilityIdentifier("beleg-wahl-" + String(urteil.rawValue))
+        }
+        Button("Meine Wahl prüfen") { runde.prüfen() }.disabled(runde.wahl == nil)
+            .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-pruefen")
+        Button(runde.hilfen == 0 ? "Textstelle finden" :
+                runde.hilfen == 1 ? "Mit einem Satz vergleichen" : "Lösung mit Begründung zeigen") {
+            runde.helfen()
+        }.frame(minHeight: 44).accessibilityIdentifier("beleg-hilfe")
+    }
+
+    @ViewBuilder private func ergebnis(_ stand: String, _ grund: String) -> some View {
+        Text(stand).font(.headline).accessibilityFocused($fokus, equals: .ausgang)
+            .id(Ort.ausgang).accessibilityIdentifier("beleg-ergebnis")
+        Text(grund).lineSpacing(4).accessibilityIdentifier("beleg-grund")
+        if runde.weitere {
+            Button("Nächste Aussage") { runde.weiter() }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-weiter")
+        } else {
+            Text("Erfinde selbst eine Frage, die der Lesetext offenlässt. Wo könntest du die fehlende Angabe finden?")
+            Button("Zurück zur Wissenskarte") { schliessen() }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-fertig")
         }
     }
 }

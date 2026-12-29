@@ -8,10 +8,11 @@ struct BildfundView: View {
     enum Seite: Equatable { case vorschlag, wörter, raten(Reisefach), vergleichen(Reisefach) }
     let fund: Bildfund
     @Binding var seite: Seite
+    let bestätigen: () -> Void
 
     var body: some View {
         Section("Bilderwörterbuch") {
-            Bildfundkarte(fund: fund, seite: $seite)
+            Bildfundkarte(fund: fund, seite: $seite, bestätigen: bestätigen)
                 .id([fund.bild.id, fund.stichwort, fund.istVorschlag ? "fragen" : "zeigen",
                      fund.ziel?.rawValue ?? ""] + fund.sprachen.map(\.rawValue))
         }
@@ -22,6 +23,7 @@ struct BildfundView: View {
 private struct Bildfundkarte: View {
     let fund: Bildfund
     @Binding var seite: BildfundView.Seite
+    let bestätigen: () -> Void
     private enum Stelle: Hashable { case merkmal, frage, wort(Reisefach) }
 
     @Environment(\.scenePhase) private var phase
@@ -46,7 +48,8 @@ private struct Bildfundkarte: View {
             } else {
                 Text("Meinst du dieses Wort?").font(.headline)
                 Button {
-                    wechseln(.wörter)
+                    guard phase == .active, !sichtbar else { return }
+                    bestätigen()
                 } label: {
                     Text(fund.stichwort).font(.title3.bold()).frame(minHeight: 44)
                 }

@@ -1113,6 +1113,10 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("bildfund-name-englisch", app).label, "the butterfly")
         XCTAssertEqual(finde("bildfund-name-franzoesisch", app).label, "le papillon")
         XCTAssertFalse(element("bildfund-vorschlag", app).exists)
+        warteAufText("wissen-thema", "Schmetterling", app)
+        bildfrage("Warum?", app)
+        warteAufText("wissen-thema", "Schmetterling", app)
+        XCTAssertTrue(finde("wissen-text-warum", app).exists)
         // Eine erneute Schreibkorrektur braucht wieder eine eigene Bestätigung.
         bildfrage("Schmeterling", app)
         XCTAssertTrue(finde("bildfund-vorschlag", app).exists)
@@ -1154,6 +1158,11 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(herkunft.wait(for: \.label, toEqual: quelle, timeout: 8))
         XCTAssertEqual(herkunft.label, quelle)
         XCTAssertFalse(finde("wissen-fall-pruefen", app).isEnabled)
+        XCTAssertFalse(element("wissen-fall-antwort", app).exists)
+        tippe("wissen-fall-herkunft", app)
+        warteAufText("wissen-fall-beleg", "NASA", app)
+        tippe("wissen-fall-herkunft", app)
+        XCTAssertTrue(finde("wissen-fall-gelesen", app).exists)
         XCTAssertFalse(element("wissen-fall-antwort", app).exists)
         tippe("wissen-fall-hilfe", app)
         XCTAssertTrue(element("wissen-fall-hilfe", app).waitForNonExistence(timeout: 8))
@@ -2026,8 +2035,19 @@ final class LernmaterialUITests: XCTestCase {
         let id = "lernsuche-ausdruck-FS1E.1.A.1.a"
         XCTAssertEqual(finde(id, app).label, "touch")
         XCTAssertTrue(app.staticTexts["berühren"].exists)
+        let code = "FS1E.1.A.1.a"
+        tippe("lernsuche-satz-" + code, app)
+        for art in ["wort", "sinn", "satz"] {
+            let ton = art + "-ton-" + code
+            if element(ton, app).waitForExistence(timeout: 3) {
+                XCTAssertTrue(finde(ton + "-stopp", app).label.contains("stoppen"))
+            } else {
+                XCTAssertTrue(finde(ton + "-fehlt", app).label.contains("Kein Ton"))
+            }
+        }
         XCTAssertFalse(element("lernsuche-offen", app).exists)
         tippe("lernsuche-neu", app)
+        XCTAssertTrue(element("wort-ton-" + code, app).waitForNonExistence(timeout: 5))
         XCTAssertTrue(element(id, app).waitForNonExistence(timeout: 5))
     }
 
@@ -3125,6 +3145,22 @@ final class LernmaterialUITests: XCTestCase {
         let beleg = finde("wissen-beleg", app).label
         XCTAssertTrue(beleg.contains("Mars"))
         XCTAssertFalse(beleg.contains("https"))
+        tippe("wissen-beleg-start", app)
+        warteAufText("beleg-lesetext", "Mars", app)
+        XCTAssertEqual(finde("beleg-lesetext", app).label, beleg)
+        for nummer in 1...3 {
+            warteAufText("beleg-nummer", "Aussage " + String(nummer), app)
+            XCTAssertFalse(finde("beleg-pruefen", app).isEnabled)
+            XCTAssertFalse(element("beleg-grund", app).exists)
+            tippe("beleg-hilfe", app)
+            warteAufText("beleg-hinweis", "Oxidation", app)
+            tippe("beleg-hilfe", app)
+            tippe("beleg-hilfe", app)
+            warteAufText("beleg-ergebnis", "aufgedeckt", app)
+            XCTAssertTrue(finde("beleg-grund", app).exists)
+            tippe(nummer < 3 ? "beleg-weiter" : "beleg-fertig", app)
+        }
+        XCTAssertTrue(element("beleg-lesetext", app).waitForNonExistence(timeout: 8))
         tippe("lesefenster-fragehilfe", app)
         XCTAssertTrue(finde("streifen-teil", app).label.contains("Mars"))
         tippe("streifen-schliessen", app)
@@ -4779,8 +4815,13 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernen-fach-musik", app)
         tippe("lernen-thema-musik-1-klang-v1", app)
         tippe("lernen-klang", app)
-        tippe("lernen-spur-oeffnen", app)
+        tippe("lernen-ton-stopp", app)
+        if !element("lernen-spur", app).exists { tippe("lernen-spur-oeffnen", app) }
         XCTAssertTrue(element("lernen-spur", app).waitForExistence(timeout: 10))
+        tippe("lernen-spur-oeffnen", app)
+        XCTAssertTrue(element("lernen-spur", app).waitForNonExistence(timeout: 8))
+        tippe("lernen-spur-oeffnen", app)
+        XCTAssertTrue(element("lernen-spur", app).waitForExistence(timeout: 8))
         fachprobe(app, "musik", 5, "begriffe")
         XCTAssertTrue(finde("werkstatt-punktfolge", app).exists)
         tippe("lernen-weiter", app)
@@ -4858,6 +4899,17 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lernsuche-neu", app)
         tippe("lernen-schliessen", app)
         XCTAssertTrue(app.buttons["lernreise-material"].waitForExistence(timeout: 8))
+        tippe("lernreise-hausaufgaben", app)
+        eingeben("haus-auftrag", "12:00", app)
+        tippe("haus-tastatur", app)
+        XCTAssertFalse(element("haus-direkt", app).exists)
+        tippe("haus-lesart", app)
+        XCTAssertFalse(element("lernsuche-rechnung", app).exists)
+        tippe("lernsuche-andere-art", app)
+        warteAufText("lernsuche-andere-frage", "Minuten", app)
+        eingeben("lernsuche-andere-zahl", "60", app)
+        tippe("lernsuche-andere-pruefen", app)
+        warteAufText("lernsuche-andere-antwort", "passt", app)
     }
 
     @MainActor func testQuestionCorrectsOddNumberAndClearsAnswer() {

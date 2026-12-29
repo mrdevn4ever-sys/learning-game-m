@@ -12,6 +12,7 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
     public private(set) var wahl: Int?
     public private(set) var stand = Stand.offen
     public private(set) var mitTipp = false
+    public private(set) var mitBeleg = false
     private let lösung: Int
     private let hilfe, grund: String
 
@@ -43,6 +44,15 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
     }
 
     public var meldung: String {
+        let hinweis = mitBeleg ? " Der Lesetext zur Quelle war vor der Lösung offen." : ""
+        return standtext + hinweis
+    }
+
+    public mutating func nachlesen() {
+        if !fertig { mitBeleg = true }
+    }
+
+    private var standtext: String {
         switch stand {
         case .offen: return "Wähle eine Antwort."
         case .nochmals: return "Schau noch einmal hin."

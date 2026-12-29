@@ -501,6 +501,17 @@ public extension Lernsuche {
                 }
             }
             switch antwort.antwort {
+            case .werkstatt(let ids) where !ids.isEmpty:
+                // Die lokale Suche liefert nur Kennungen des aktiven Profils.
+                ort = blatt.kanton
+                stufe = blatt.klasse
+                fund = Auskunft(.werkstatt(ids))
+                return
+            case .geschichte(let g):
+                ort = blatt.kanton
+                stufe = blatt.klasse
+                fund = Auskunft(.geschichte(g))
+                return
             case .gefunden, .nachfragen, .unbekannt, .ähnlich: break
             default: return nil
             }
@@ -531,6 +542,10 @@ public extension Lernsuche {
         }
 
         public var titel: String {
+            if case .werkstatt(let ids) = fund.antwort {
+                return ids.count == 1 ? "Zur passenden Übung" : "Eine von \(ids.count) Übungen wählen"
+            }
+            if case .geschichte(let g) = fund.antwort { return "Geschichte · " + g.titel }
             if let p = fund.vergleich {
                 if p.eindeutig, let a = p.erste.first, let b = p.zweite.first {
                     return a.titel + " und " + b.titel + " vergleichen"
@@ -575,6 +590,21 @@ public extension Lernsuche {
                         stellen: basis.stellen, faden: basis.faden, vorschläge: basis.vorschläge, bild: bild)
     }
 
+    /// Erst nach Antippen das bestätigte Katalogwort wie einen genauen
+    /// Treffer öffnen. Das ursprüngliche Suchfeld bleibt leer.
+    func bestätigen(_ vorschlag: Bildfund) -> Auskunft? {
+        guard vorschlag.istVorschlag, vorschlag.sprachen == Bildwort.sprachen(ort, klasse),
+              vorschlag.ziel.map({ vorschlag.sprachen.contains($0) }) ?? true else { return nil }
+        let neu = auskunft(vorschlag.stichwort)
+        guard let exakt = neu.bild, !exakt.istVorschlag, exakt.bild == vorschlag.bild,
+              exakt.sprachen == vorschlag.sprachen, exakt.stichwort == vorschlag.stichwort else { return nil }
+        let bild = Bildfund(bild: exakt.bild, sprachen: exakt.sprachen, ziel: vorschlag.ziel,
+                            istVorschlag: false, stichwort: exakt.stichwort)
+        return Auskunft(neu.antwort, sprache: neu.sprache, sachwissen: neu.sachwissen,
+                        stellen: neu.stellen, faden: neu.faden, vorschläge: neu.vorschläge,
+                        bild: bild, vergleich: neu.vergleich)
+    }
+
     private func grundauskunft(_ text: String, nach vorher: Fragefaden?) -> Auskunft {
         let fund = nachschlagen(text)
         switch fund.antwort {
@@ -584,6 +614,11 @@ public extension Lernsuche {
         guard (1...6).contains(klasse) else { return Auskunft(.unbekannt) }
         if case .nachfragen(let liste) = fund.antwort, liste.contains(where: { $0.art == .bildTeilen }) {
             return Auskunft(fund.antwort)
+        }
+        // Der Brotvergleich hat beide Brüche bereits vollständig geprüft.
+        // «Vergleiche» allein soll ihn nicht zur freien Kartenauswahl machen.
+        if case .gefunden(let treffer) = fund.antwort, treffer.art == .bruchvergleich {
+            return Auskunft(fund.antwort, faden: Fragefaden(treffer))
         }
         if let vergleich = Kartenvergleich.suchen(text),
            !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
