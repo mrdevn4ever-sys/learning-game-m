@@ -389,6 +389,7 @@ struct EigenwegTests: Stationsprobe {
     }
 
     @Test func kontrollhilfeUndZweitauftragBleibenFuerJedenEintragGetrennt() throws {
+        var andereGründe = 0
         var alle = Set<String>()
         for k in Reisekanton.allCases {
             var hier = Set<String>()
@@ -401,22 +402,33 @@ struct EigenwegTests: Stationsprobe {
                         }
                         let nr = ID(s.code, k, 1)
                         try vorbereiten(&h, nr, s)
-                        for a: Schritt in [.zurFrageV2, .auswahlV2(vertauscht: true), .abgeben(.wahl(s.richtig))] {
-                            try setze(&h, nr, a)
+                        // Derselbe Auftrag vor und nach der Überarbeitung. Der Bericht
+                        // muss zur tatsächlich geöffneten Version gehören.
+                        let start = h
+                        if s.antwortgrundV2 != s.antwortgrund { andereGründe += 1 }
+                        for fassung: Schritt in [.zurFrageV2, .zurFrageV3] {
+                            h = start
+                            let früher = fassung == .zurFrageV2
+                            let grund = früher ? s.antwortgrundV2 : s.antwortgrund
+                            let frage = früher ? s.frageV2 : s.kontrollfrage
+                            for a: Schritt in [fassung, .auswahlV2(vertauscht: true), .abgeben(.wahl(s.richtig))] {
+                                try setze(&h, nr, a)
+                            }
+                            let alt = h
+                            let b = try #require(h.stationen.letzter(k, s.code))
+                            let tipp = try #require(b.fragehilfe)
+                            let plan = try #require(h.stationen.nächsterSchritt(nr))
+                            #expect(!b.passt && b.zweiteHilfe == nil && plan.auftrag == tipp.impuls)
+                            #expect(tipp.impuls.hasSuffix("?") && tipp.schritt != tipp.impuls && !tipp.schritt.isEmpty)
+                            #expect(plan.weitereHilfe(tipp) == tipp.schritt && tipp.vergleich == grund)
+                            #expect(b.blatt.fragestellung == frage && b.erklärung.contains(grund))
+                            #expect(h == alt)
+                            try setze(&h, nr, .zweiteÖffnen)
+                            try setze(&h, nr, .zweiteAngabe(.unsicher))
+                            let jetzt = try #require(h.stationen.letzter(k, s.code))
+                            #expect(jetzt.zweiteHilfe?.contains(s.hilfenZumWechsel[0]) == true)
+                            #expect(jetzt.fragehilfe == tipp && h.stationen.nächsterSchritt(nr) == plan)
                         }
-                        let alt = h
-                        let b = try #require(h.stationen.letzter(k, s.code))
-                        let tipp = try #require(b.fragehilfe)
-                        let plan = try #require(h.stationen.nächsterSchritt(nr))
-                        #expect(!b.passt && b.zweiteHilfe == nil && plan.auftrag == tipp.impuls)
-                        #expect(tipp.impuls.hasSuffix("?") && tipp.schritt != tipp.impuls && !tipp.schritt.isEmpty)
-                        #expect(plan.weitereHilfe(tipp) == tipp.schritt && tipp.vergleich == s.antwortgrund)
-                        #expect(h == alt)
-                        try setze(&h, nr, .zweiteÖffnen)
-                        try setze(&h, nr, .zweiteAngabe(.unsicher))
-                        let jetzt = try #require(h.stationen.letzter(k, s.code))
-                        #expect(jetzt.zweiteHilfe?.contains(s.hilfenZumWechsel[0]) == true)
-                        #expect(jetzt.fragehilfe == tipp && h.stationen.nächsterSchritt(nr) == plan)
                         hier.insert(s.code)
                     }
                 }
@@ -425,6 +437,7 @@ struct EigenwegTests: Stationsprobe {
             alle.formUnion(hier)
         }
         #expect(alle.count == 1_405)
+        #expect(andereGründe == 11)
     }
 
     @Test func eigeneEingabeVergleichtNurVorgabenUndLeererAbrufBleibtOffen() throws {
