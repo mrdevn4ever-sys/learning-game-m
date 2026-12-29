@@ -1,6 +1,6 @@
 # Von der Lernstation zum Üben
 
-[App und Pakete bd7e842](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bd7e842113a07b6822ff6b806bd4b8078ffb89c4) · [Zuordnung im Lernheft](../../produkt/Packages/Sources/TaskEngine/Denkangebot.swift) · [Prüfung der Verweise](../../steuerung/werkzeuge/lernreise/stationsabgleich/anschluss.py)
+[App und Pakete aae6cf5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aae6cf5b59ba94f0fc29879a4b06b7756c3f94b6) · [Zuordnung im Lernheft](../../produkt/Packages/Sources/TaskEngine/Denkangebot.swift) · [Prüfung der Verweise](../../steuerung/werkzeuge/lernreise/stationsabgleich/anschluss.py)
 
 Eine abweichende Antwort, eine geöffnete Hilfe oder die eigene Angabe bei der zweiten Aufgabe kann ein passendes Beispiel anbieten. Das Kind entscheidet, ob es den Vorschlag öffnet. Bei einem offenen Arbeitsblatt oder einer inzwischen begonnenen neuen Station zum selben Code erscheint der Vorschlag zum alten Versuch nicht.
 
