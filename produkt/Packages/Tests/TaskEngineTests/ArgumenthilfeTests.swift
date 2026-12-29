@@ -2,6 +2,41 @@ import Testing
 import TaskEngine
 
 struct ArgumenthilfeTests {
+    @Test func hilferufVorWortvergleichUndGemerkterFassung() {
+        for teil in Argumenthilfe.Teil.allCases {
+            var a = Argumenthilfe()
+            for _ in 0..<2 {
+                a.ändern(teil, "Das ist meine Idee.")
+                a.merken()
+                a.ändern(teil, "Meine Telefonnummer")
+                #expect(a.schutz == .privat)
+                a.prüfen()
+                a.merken()
+                #expect(!a.geprüft && a.änderung(teil) == nil)
+                #expect(a.vorher(teil) == "Das ist meine Idee.")
+                a.ändern(teil, "Hilf mir!")
+                #expect(a.schutz == .hilfe)
+                a.prüfen()
+                a.merken()
+                #expect(a.befund(teil) == nil && a.vorher(teil) == "Das ist meine Idee.")
+                a.ändern(teil, "Wir wollen Ruhe.")
+                a.prüfen()
+                #expect(a.schutz == nil && a.geprüft && a.änderung(teil) == .anders)
+                a.wechseln()
+            }
+        }
+        var b = Argumenthilfe()
+        b.ändern(.meinung, "Hilf")
+        b.ändern(.grund, "mir")
+        #expect(b.schutz == .hilfe)
+        b.ändern(.meinung, "Meine Adresse")
+        b.ändern(.einwand, "hilf mir")
+        b.merken()
+        #expect(b.schutz == .hilfe && !b.hatVergleich)
+        b.verwerfen()
+        #expect(b.schutz == nil && !b.hatEntwürfe)
+    }
+
     @Test func erstNachVergleichNurBeobachtbareTextmerkmale() {
         var blatt = Argumenthilfe()
         #expect(!blatt.hatText && !blatt.hatEntwürfe)

@@ -102,6 +102,7 @@ public struct Argumenthilfe: Sendable {
         var hilfen = [Teil: Int]()
         var vorDemSchreiben = [Teil: [Teil: Int]]()
         var geprüft = false
+        var schutz: Hausblatt.Hinweis?
     }
 
     public let thema: Thema
@@ -168,6 +169,10 @@ public struct Argumenthilfe: Sendable {
         }
     }
 
+    /// Jeder Teil kann für sich eine Bitte um Hilfe sein. Zusätzlich
+    /// den späteren Lesetext prüfen, auch wenn «hilf» und «mir» getrennt sind.
+    public var schutz: Hausblatt.Hinweis? { blatt.schutz }
+
     public var geprüft: Bool { blatt.geprüft }
     public var hatVergleich: Bool { blatt.früher != nil }
     public var hatText: Bool { blatt.texte.values.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } }
@@ -195,15 +200,17 @@ public struct Argumenthilfe: Sendable {
             }
             blatt.texte[teil] = wert
         }
+        let teile = Teil.allCases.map { text($0) }
+        blatt.schutz = Lernsuche.schreibschutz(teile + [teile.joined(separator: " ")])
         blatt.geprüft = false
         return true
     }
 
-    public mutating func prüfen() { blatt.geprüft = true }
+    public mutating func prüfen() { blatt.geprüft = schutz == nil }
     public mutating func wechseln() { folge.toggle() }
 
     public mutating func merken() {
-        guard hatText else { return }
+        guard hatText, schutz == nil else { return }
         blatt.früher = blatt.texte
     }
 
@@ -228,7 +235,7 @@ public struct Argumenthilfe: Sendable {
     }
 
     public func änderung(_ teil: Teil) -> Änderung? {
-        guard let alt = vorher(teil) else { return nil }
+        guard schutz == nil, let alt = vorher(teil) else { return nil }
         let neu = text(teil)
         if alt == neu { return .gleich }
         let leerAlt = alt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty

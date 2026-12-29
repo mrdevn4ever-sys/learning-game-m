@@ -31,9 +31,16 @@ struct ArgumenthilfeView: View {
                         karte(teil, generation)
                     }
                     .id(generation)
-                    lesetext
-                    prüfung(scroll)
-                    vergleich(scroll)
+                    if let schutz = blatt.schutz {
+                        Text(schutz.text)
+                            .font(.headline)
+                            .accessibilityIdentifier("argument-schutz")
+                        hören(nil, hinweis: schutz)
+                    } else {
+                        lesetext
+                        prüfung(scroll)
+                        vergleich(scroll)
+                    }
                     weiter(scroll)
                 }
                 .frame(maxWidth: 680, alignment: .leading)
@@ -101,7 +108,7 @@ struct ArgumenthilfeView: View {
                 if stimme == nil { Text("Eine deutsche Vorlesestimme fehlt. Alle Hilfen kannst du hier lesen.") }
                 else { Tonhinweis() }
             }
-            hören(nil)
+            if blatt.schutz == nil { hören(nil) }
         }
         .alert("Beide Texte und alle Fassungen löschen?", isPresented: $löschen) {
             Button("Abbrechen", role: .cancel) { nächstesThema = nil }
@@ -121,6 +128,10 @@ struct ArgumenthilfeView: View {
                     guard stand == generation else { return }
                     if !blatt.ändern(teil, neu) { zuLang = teil }
                     else if zuLang == teil { zuLang = nil }
+                    if blatt.schutz != nil {
+                        ton.stoppe()
+                        ersetzen = false
+                    }
                 }
             ), axis: .vertical)
             .lineLimit(2...6).textFieldStyle(.roundedBorder)
@@ -130,11 +141,15 @@ struct ArgumenthilfeView: View {
                 Text("Das war zu viel auf einmal. Der bisherige Text bleibt stehen. Versuche es mit höchstens 240 Zeichen.")
                     .font(.callout.bold())
             }
-            if blatt.stufe(teil) > 0 {
+            if let schutz = blatt.schutz, schreibt == teil {
+                Text(schutz.text).font(.headline)
+                    .accessibilityIdentifier("argument-eingabe-schutz")
+            }
+            if blatt.schutz == nil && blatt.stufe(teil) > 0 {
                 Text(blatt.hilfe(teil).joined(separator: "\n"))
                     .accessibilityIdentifier("argument-tipp-" + teil.rawValue)
             }
-            if blatt.stufe(teil) < 3 {
+            if blatt.schutz == nil && blatt.stufe(teil) < 3 {
                 let titel = ["Denktipp", "Satzanfang", "Beispiel zeigen"][blatt.stufe(teil)]
                 Button(titel) {
                     stoppen()
@@ -143,25 +158,25 @@ struct ArgumenthilfeView: View {
                 .accessibilityLabel(titel + " für «" + teil.titel + "»")
                 .accessibilityIdentifier("argument-hilfe-" + teil.rawValue)
             }
-            hören(teil)
+            if blatt.schutz == nil { hören(teil) }
         }
         .buttonStyle(.bordered).controlSize(.large)
         .padding().frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
     }
 
-    @ViewBuilder private func hören(_ teil: Teil?) -> some View {
+    @ViewBuilder private func hören(_ teil: Teil?, hinweis: Hausblatt.Hinweis? = nil) -> some View {
         if let stimme {
             Button {
-                guard phase == .active else { return }
-                let satz = teil.map { ([$0.frage] + blatt.hilfe($0)).joined(separator: "\n") } ?? blatt.auftrag.frage
+                guard phase == .active, hinweis == blatt.schutz else { return }
+                let satz = hinweis?.text ?? teil.map { ([$0.frage] + blatt.hilfe($0)).joined(separator: "\n") } ?? blatt.auftrag.frage
                 tonFehlt = false
                 ton.sprich(satz, stimmenID: stimme) { tonFehlt = true }
             } label: {
-                Label(teil == nil ? "Aufgabe hören" : "Frage und offene Hilfen hören", systemImage: "speaker.wave.2")
+                Label(hinweis != nil ? "Hinweis hören" : (teil == nil ? "Aufgabe hören" : "Frage und offene Hilfen hören"), systemImage: "speaker.wave.2")
                     .frame(minHeight: 44)
             }
-            .accessibilityLabel(teil.map { "Frage und offene Hilfen zu «\($0.titel)» hören" } ?? "Aufgabe hören")
+            .accessibilityLabel(hinweis != nil ? "Hinweis hören" : teil.map { "Frage und offene Hilfen zu «\($0.titel)» hören" } ?? "Aufgabe hören")
         }
     }
 

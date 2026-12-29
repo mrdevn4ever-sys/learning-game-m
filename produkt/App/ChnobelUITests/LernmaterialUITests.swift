@@ -4455,6 +4455,11 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("argument-vergleich-grund", app).exists)
         tippe("argument-zurueck", app)
         XCTAssertEqual(finde("argument-vergleich-grund", app).label, "Neu")
+        eingeben("argument-beispiel", "Hilf mir!", app)
+        XCTAssertTrue(finde("argument-schutz", app).label.contains("vertrauten erwachsenen Person"))
+        XCTAssertFalse(element("argument-merken", app).exists)
+        XCTAssertFalse(element("argument-vergleich-grund", app).exists)
+        XCTAssertFalse(element("argument-pruefen", app).exists)
     }
 
     @MainActor func testRhythmGridSeparatesPatternFromTiming() {
