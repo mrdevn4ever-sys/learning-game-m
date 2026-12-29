@@ -104,6 +104,22 @@ public struct Medienmappe: Equatable, Sendable {
         public var prüfbar: Bool {
             !vergleich && frei == nil && karten.compactMap { $0 } != versuche.last?.wahl
         }
+        public enum Ort: Hashable, Sendable {
+            case titel, hilfe, schritt, platz, prüfen, meldung, wechsel, beispiel, ende
+        }
+
+        /// Bei einem abgeschlossenen Blatt soll «Vergleich öffnen» zur
+        /// Auswertung führen. Das Abschliessen selbst bleibt bei der Angabe.
+        public var einstieg: Ort {
+            if fertig { return .meldung }
+            if beispiel { return .beispiel }
+            if übertragen { return .wechsel }
+            if vergleich { return .meldung }
+            if frei == nil { return prüfbar ? .prüfen : .meldung }
+            if karten.contains(where: { $0 != nil }) || !versuche.isEmpty { return .platz }
+            if hilfen == 2 { return .schritt }
+            return hilfen == 1 ? .hilfe : .titel
+        }
         public var nächsterSchritt: String {
             if fertig { return "Schau dir deinen Vergleich an." }
             if übertragen { return "Probiere die Änderung aus." }

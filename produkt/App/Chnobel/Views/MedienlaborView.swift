@@ -411,7 +411,7 @@ private struct Medienkartenblatt: View {
     let senden: (Medienmappe.Zug) -> Void
     let neu: () -> Void
 
-    private enum Ort: Hashable { case titel, hilfe, schritt, platz, prüfen, meldung, wechsel, beispiel, ende }
+    private typealias Ort = Medienmappe.Blatt.Ort
     @AccessibilityFocusState private var fokus: Ort?
     @Environment(\.scenePhase) private var phase
 
@@ -425,6 +425,11 @@ private struct Medienkartenblatt: View {
                     Text(a.auftrag).font(.headline)
                     Zielton(text: a.lesetext(b) ?? "", fach: .informatik, freigegeben: b.vergleich || b.ton,
                             kennung: "folge-ton", bezeichnung: "Offene Karten und Texte") { senden(.hören) }
+                    if b.einstieg != .titel {
+                        Button(b.vergleich ? "Zum Vergleich und zur Änderung" : "Zur aktuellen Stelle") {
+                            zeigen(b.einstieg, proxy)
+                        }.accessibilityIdentifier("folge-zur-stelle")
+                    }
                     hilfe
                     belegung
                     if b.vergleich {
@@ -432,6 +437,8 @@ private struct Medienkartenblatt: View {
                     } else {
                         wählen
                     }
+                    Button("Zum Auftrag und zum Vorlesen") { zeigen(.titel, proxy) }
+                        .accessibilityIdentifier("folge-zum-auftrag")
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.large)
@@ -446,7 +453,7 @@ private struct Medienkartenblatt: View {
                 else if neu.vergleich != alt.vergleich || neu.versuche != alt.versuche { zeigen(.meldung, proxy) }
                 else if neu.hilfen != alt.hilfen { zeigen(neu.hilfen == 2 ? .schritt : .hilfe, proxy) }
                 else if neu.karten != alt.karten { zeigen(neu.frei == nil ? .prüfen : .platz, proxy) }
-                else if neu == alt { zeigen(.titel, proxy) }
+                else if neu == alt { zeigen(neu.einstieg, proxy) }
             }
         }
     }
