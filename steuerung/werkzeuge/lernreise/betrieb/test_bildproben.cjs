@@ -9,12 +9,12 @@ const status = { result: 'Passed', totalTestCount: 1, passedTests: 1, failedTest
 const baum = (id, children = []) => ({ testNodes: [
     { nodeType: 'Test Case', nodeIdentifier: id, result: 'Passed', children }
 ] });
-assert.equal(new Set(proben).size, 4);
+assert.equal(new Set(proben).size, 5);
 for (const [i, id] of proben.entries()) {
     const t = baum(id);
     assert.equal(prüfen(i, 0, status, t), true);
     assert.equal(untersuchen(id, 0, status, t), false);
-    assert.equal(prüfen((i + 1) % 4, 0, status, t), false);
+    assert.equal(prüfen((i + 1) % 5, 0, status, t), false);
     assert.equal(prüfen(i, 65, status, t), false);
     assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }])), false);
     assert.equal(prüfen(i, 0, status, { testNodes: [] }), false);
@@ -37,6 +37,10 @@ function lauf(störung) {
             nummer++;
             aufrufe.push(args.filter(a => a.startsWith('-only-testing:')));
             assert.equal(args.at(-1), 'test-without-building');
+            if (nummer === 4 && störung === 'Mond') {
+                return { status: 65, stderr: '/Privat/produkt/App/ChnobelUITests/LernmaterialUITests.swift:1665: error: -[ChnobelUITests.LernmaterialUITests ' +
+                    proben[4].split('/')[2] + '] : PRIVAT ' + ziel };
+            }
             if (nummer === 1) {
                 if (störung === 'Abbruch') return { status: null, signal: 'SIGTERM' };
                 if (störung === 'Fehler' || störung === 'Widerspruch') {
@@ -61,8 +65,12 @@ assert.equal(lauf('').bestanden, true);
 for (const grund of ['Abbruch', 'Fehler', 'Widerspruch', 'Daten']) {
     const r = lauf(grund);
     assert.equal(r.bestanden, false);
-    assert.deepEqual(r.resultate.map(e => e.bestanden), [true, false, true, true]);
+    assert.deepEqual(r.resultate.map(e => e.bestanden), [true, false, true, true, true]);
     if (grund === 'Fehler') assert.deepEqual(r.resultate[1].zeilen, [601]);
 }
 assert.throws(() => lauf('Quelle'), /Quelle/);
-console.log('BILDPROBEN-TEST-V1 4 6');
+const mond = lauf('Mond');
+assert.equal(mond.bestanden, false);
+assert.deepEqual(mond.resultate.map(e => e.bestanden), [true, true, true, true, false]);
+assert.deepEqual(mond.resultate[4].zeilen, [1665]);
+console.log('BILDPROBEN-TEST-V2 5 7');

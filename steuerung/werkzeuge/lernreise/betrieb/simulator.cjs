@@ -162,15 +162,17 @@ function bekannteDatei(daten) {
 // 20 Messstellen gemeinsam. Ausschliesslich die bekannte vollständige
 // Dateifassung darf diese Zuordnung verwenden.
 const bildanleitung = Symbol('Bildanleitung');
+const tonanzeige = Symbol('Tonanzeige');
 function bindung(daten) {
     if (bekannteDatei(daten)) return true;
     const hash = require('node:crypto').createHash('sha256').update(daten).digest('hex');
+    if (hash === 'dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613') return tonanzeige;
     return hash === '26509604e408e4e4a174885c601340f9009a79bcee3ecc17eb9b9da3a8e9f370' ? bildanleitung : false;
 }
 
 function fehlerstelle(nr, lauf, gebunden) {
-    if ((gebunden !== true && gebunden !== bildanleitung) || (nr !== 2 && nr !== 3)) return null;
-    const versatz = gebunden === bildanleitung ? 61 : 0;
+    if ((gebunden !== true && gebunden !== bildanleitung && gebunden !== tonanzeige) || (nr !== 2 && nr !== 3)) return null;
+    const versatz = gebunden === tonanzeige ? 84 : (gebunden === bildanleitung ? 61 : 0);
     const stellenImLauf = new Set();
     const methode = faelle[nr].split('/').at(-1);
     for (const log of [lauf.stdout, lauf.stderr]) {

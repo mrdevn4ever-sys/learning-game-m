@@ -4,14 +4,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { bindung, faelle, fehlerstelle } = require('./simulator.cjs');
 const datei = 'produkt/App/ChnobelUITests/ReiseheftUITests.swift';
-const text = process.argv.slice(2).map(p => fs.readFileSync(p, 'utf8'));
+const option = process.argv.slice(4);
+assert.ok(option.length === 0 || (option.length === 1 && option[0] === '--tonanzeige'));
+const text = process.argv.slice(2, 4).map(p => fs.readFileSync(p, 'utf8'));
 assert.equal(text.length, 2);
 const [alt, neu] = text;
 const einstieg = 'final class BetriebUITests: XCTestCase {';
 for (const t of text) assert.equal(t.split(einstieg).length, 2);
 assert.equal(alt.split(einstieg)[1], neu.split(einstieg)[1]);
 const abstand = neu.split(einstieg)[0].split('\n').length - alt.split(einstieg)[0].split('\n').length;
-assert.equal(abstand, 61);
+assert.equal(abstand, option.length === 1 ? 84 : 61);
 const vorher = bindung(alt), nachher = bindung(neu);
 assert.equal(vorher, true);
 assert.ok(nachher && nachher !== vorher);
@@ -34,7 +36,7 @@ for (const [nr, zeilen] of [[2, [596, 598, 601, 605]],
         const wert = fehlerstelle(nr, { stdout: b, stderr: b }, nachher);
         assert.deepEqual(wert, { zeile: jetzt, prüfschritt: basis.prüfschritt });
         assert.doesNotMatch(JSON.stringify(wert), /PRIVAT|UNBEKANNT/);
-        for (const falsch of [true, false, 61, 'Bildanleitung', Symbol('Bildanleitung')]) {
+        for (const falsch of [true, false, 61, 84, 'Bildanleitung', Symbol('Bildanleitung'), 'Tonanzeige', Symbol('Tonanzeige')]) {
             assert.equal(fehlerstelle(nr, { stdout: b }, falsch), null);
         }
         assert.equal(fehlerstelle(nr, { stdout: a }, nachher), null);
