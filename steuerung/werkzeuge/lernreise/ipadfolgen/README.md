@@ -1,8 +1,8 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-Die Ausführung prüft die [unveränderte Produktquelle a31833f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a31833f474a726e7147a114eb225ecb78b19ddd2) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’752 Paketfälle und 256 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 210 UI-Fälle. Die Paketprüfung bleibt separat.
+Die Ausführung prüft die [unveränderte Produktquelle 20b563d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569) mit einem getrennten Stand der Steuerungswerkzeuge. Das Inventar stammt aus dem Swift-Syntaxbaum. Alle 1’775 Paketfälle und 259 iPad-Fälle bilden zusammen die vorab festgelegte Prüfsumme. Der vorliegende Ablauf betrachtet die 46 nativen Fälle und 213 UI-Fälle. Die Paketprüfung bleibt separat.
 
-Die früheren 249 Identitäten und die Fallfrage in Gruppe drei bleiben in ihren bisherigen Gruppen. Die ersten drei Gruppen enthalten je eine neue Prüfung für das Nachlesen, die getrennten Restfelder und den Wechsel zwischen Uhrzeit und Bruchvergleich. In den Gruppen vier, fünf und sechs kommen die Rücknahme von Plättchen, zwei gleiche Gruppen ohne Rest und der Einstieg über den Kartentipp dazu. Diese drei Gruppen enthalten je 24 Bedienprüfungen, die übrigen je 23. Die Zuordnung verlangt alle 256 Methoden genau einmal. Die 57 Werkzeugtests prüfen auch, ob zwei der neuen Methoden unerlaubt die Plätze getauscht haben. Frühere Zeiten und Fehlermeldungen werden ausschliesslich den damals tatsächlich vorhandenen Methoden zugeordnet. Die [aktuelle Aufteilung](../../../../docs/lehrplan/ipadfolgen-a31833f.json) enthält die getrennten Summen und Prüfsummen.
+Die früheren 249 Identitäten und die Fallfrage in Gruppe drei bleiben in ihren bisherigen Gruppen. Die ersten drei Gruppen enthalten je eine neue Prüfung für das Nachlesen, die getrennten Restfelder und den Wechsel zwischen Uhrzeit und Bruchvergleich. In den Gruppen vier, fünf und sechs kommen die Rücknahme von Plättchen, zwei gleiche Gruppen ohne Rest und der Einstieg über den Kartentipp dazu. Die Gruppen sieben bis neun prüfen zusätzlich die Aussageprobe, die eigene Einschätzung im Kompass und den Themenwechsel nach der Vertiefungsrunde. Die ersten drei Gruppen enthalten je 23 Bedienprüfungen, die übrigen je 24. Die Zuordnung verlangt alle 259 Methoden genau einmal. Die 59 Werkzeugtests prüfen auch, ob zwei der neuen Methoden unerlaubt die Plätze getauscht haben. Frühere Zeiten und Fehlermeldungen werden ausschliesslich den damals tatsächlich vorhandenen Methoden zugeordnet. Die [aktuelle Aufteilung](../../../../docs/lehrplan/ipadfolgen-20b563d.json) enthält die getrennten Summen und Prüfsummen.
 
 ## Warum neun Gruppen
 
@@ -32,7 +32,7 @@ Im unveränderten Werkzeugstand kann man das Produkt in ein neues, separates Ver
 set -euo pipefail
 werkzeug="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
-git -C "$werkzeug" worktree add --detach "$ordner/app" a31833f474a726e7147a114eb225ecb78b19ddd2
+git -C "$werkzeug" worktree add --detach "$ordner/app" 20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569
 python3.14 -m venv "$ordner/venv"
 cd "$ordner/app"
 export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"

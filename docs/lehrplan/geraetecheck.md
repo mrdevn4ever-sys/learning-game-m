@@ -808,3 +808,15 @@ Im [Simulatorlauf auf 3abcd4b](https://github.com/mrdevn4ever-sys/learning-game-
 | Wirkung des Kontrasts nicht auswählbar | Die Kontrastübung öffnen und den geänderten Bildzustand vor der Auswahl prüfen. |
 
 Bei der [älteren Tonprobe auf f2d4718](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100/job/161451752205) scheiterte eine Vorbedingung. Der aktuelle [synthetische Test](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52452829720/job/162262852618) hat in beiden Übersetzungsarten bestanden. Bei zwei aufeinanderfolgenden Aufträgen darf nur der neue Auftrag den Start bestätigen, wenn die erste Synthese noch wartet. Die Prüfung mit AVFoundation auf dem Gerät bleibt offen.
+
+## Aussageprobe, Einschätzung und Vertiefung · 20b563d
+
+[Bedienprüfungen im Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/App/ChnobelUITests/LernmaterialUITests.swift) · [Verteilung](ipadfolgen-20b563d.json)
+
+| Fall | Auf dem iPad zu prüfen |
+|---|---|
+| testAussageWahlHinweisUndVerdeckterVergleich | In der Reimlektion der ersten Klasse ist Prüfen anfangs gesperrt. Nach einer Änderung und einem Tipp nennt die Rückmeldung den geöffneten Tipp. Der Vergleich bleibt bis zum Antippen verdeckt. Ein Neustart leert die Auswahl. Über die Fragehilfe dieselbe Kurzfrage eingeben. Die Aussage erscheint ohne Wertung und ohne eine sichtbare Erklärung. |
+| testKompassLektionscheckUndAbschnittBleibenGetrennt | Bei der Informatikkarte zunächst nur nachschlagen. Nach der Runde die Einschätzung anhören, stoppen und «Ich brauche noch einen Schritt» speichern. Im Kompass «Mitmachen» und den Abschnitt getrennt öffnen. |
+| testThemenDirektNachDerVertiefungsrunde | Nach der Vertiefungsrunde Musik mit Tipps die konkrete Lektion im Kompass öffnen und zur Themenliste zurückkehren. |
+
+Auf dem Gerät zusätzlich mit VoiceOver und Schaltersteuerung prüfen, ob die Hörtasten für Aussage, Hinweis, Begründung und Beispielantwort unterscheidbar sind. Die Beispielantwort darf vor dem Öffnen weder vorgelesen noch mit dem Fokus erreicht werden. Ohne verfügbare Stimme muss das Kind den Text weiterhin lesen und die Aufgabe vollständig bedienen können. Die Gerätebefunde stehen aus.

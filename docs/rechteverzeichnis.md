@@ -287,3 +287,7 @@ Die [Übungsansicht](../produkt/App/Chnobel/Views/LernsucheView.swift) verwendet
 ### Plättchen und Verbindung zu Denkaufgaben · a31833f
 
 Die [Rechenhilfen](../produkt/Packages/Sources/TaskEngine/Legeweg.swift) enthalten eigene Formulierungen und aus den beiden Ausgangsmengen berechnete Beispiele. Die [Darstellung](../produkt/App/Chnobel/Views/LegewegView.swift) verwendet geometrische SwiftUI-Formen und Systemsymbole. Der [Lernkompass](../produkt/Packages/Sources/TaskEngine/Lernkompass.swift) verknüpft vorhandene Karten und Denkaufgaben durch neue kurze Fragen. Es wurden dafür keine fremden Illustrationen oder Tonaufnahmen übernommen. Das Vorlesen nutzt die bestehende Sprachausgabe des Geräts. Die abschliessende Prüfung der Rechte und der Auslieferung bleibt offen.
+
+## Lektionswege und Aussageproben · 20b563d
+
+Die 50 Aussagen mit ihren Kurzfragen, Hinweisen, Begründungen, Folgeaufträgen und Musterantworten in [Lektionsheft.swift](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift) sowie die Rückmeldungen und Bedienhinweise im Lernkompass und in den Lernansichten wurden für Chnobel mit KI-Unterstützung formuliert. Sprachausgabe über die vorhandene Systemstimme. Keine zusätzlichen Tondateien, Bilder, Schriften, Lernendenaufnahmen oder externen Dienste. Prüfung von Texten, Nutzung und Rechten im ausgelieferten Stand offen.

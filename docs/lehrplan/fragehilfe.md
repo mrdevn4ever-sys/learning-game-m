@@ -1,5 +1,75 @@
 # Offline nachfragen und vergleichen
 
+## Von der Kinderfrage zur eigenen Wahl · 20b563d
+
+Unter **Im Lernmaterial suchen** zum Beispiel «Reimen sich Haus und Hand?» eingeben. Die Fragehilfe zeigt die zu prüfende Aussage sowie die Kennung der Lernseite. Unter **Aussage prüfen und Tipp holen** kann das Kind die Aussage anhören, zunächst selbst entscheiden, eine Hilfe holen oder seine Wahl ändern. **Meine Wahl prüfen** macht die Erklärung sichtbar. Bei der weiteren Frage bleibt die Beispielantwort verdeckt, bis das Kind sie aufruft.
+
+Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind die Kurzfrage, die vollständige Aussage und dieselbe Aussage mit «Stimmt das?» davor. Alle passen in das Feld mit 160 Zeichen. Leerzeichen, Grossschreibung, Anführungszeichen oder der abschliessende Punkt und das Fragezeichen können variieren. Zusätzliche Wörter und geänderte Zahlen können zu anderen Suchergebnissen führen. Die App beurteilt freie Behauptungen nicht automatisch.
+
+| Weg | Gegenprobe |
+|---|---|
+| «Ist half past six am Morgen halb sieben?» | Die Übung ist bei aktivem Englisch verfügbar. «Wie spät ist es jetzt?» bleibt eine zeitabhängige Frage. |
+| «Was passiert, wenn ich weisse Deckfarbe in Blau mische?» | Vor der eigenen Wahl bleibt der verräterische Titel der Leseseite auch in der Quellenzeile und beim Vorlesen verborgen. |
+| Vom Hausaufgabenblatt zur Suchhilfe | Die Probe bleibt derselben Katalogseite zugeordnet. Entwurf und Skizze werden nicht übernommen. Bei einem Wechsel von Klasse oder Kanton lässt sich dieser Übergang nicht wiederverwenden. |
+| «Gegenbeispiel» nach Wahl einer Lernseite | Nur eine passende Seite bietet die dazu geschriebene Aussage an. Freie Zusatztexte und einzelne Wortübersetzungen werden nicht als geprüfte Aussagen ausgegeben. |
+
+### Kurzfragen nach Lektion
+
+Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
+
+| Lektion | Eingabe |
+|---|---|
+| nmg-4-vergleich-v2 | Wie teste ich, welches Papier mehr Wasser aufnimmt? |
+| informatik-1-muster-v2 | Welches Zeichen kommt nach zwei Stempelabdrücken? |
+| informatik-3-quelle-v2 | Beweist eine Werbung, welcher Stift am längsten schreibt? |
+| informatik-4-pixel-v2 | Welche Kästchen male ich bei 0 1 0 1 1 aus? |
+| musik-1-paar-v2 | Zählt eine Pause beim Klatschen mit? |
+| musik-5-begriffe-v2 | Beginnt ein Ton früher, wenn der Punkt grösser wird? |
+| musik-6-tempozahl-v2 | Was passiert beim Wechsel von 60 auf 120 Schläge pro Minute? |
+| musik-6-aufnahme-v2 | Was passiert mit den Pausen, wenn ich die Töne kürzer spiele? |
+| gestalten-2-bildteil-v2 | Ändert sich mein Bild, wenn ich den Stern verschiebe? |
+| gestalten-6-perspektive-v2 | Welcher Koffer steht im Bild vorne? |
+| gestalten-6-beleg-v2 | Wie belege ich die Änderung auf meinem Plakat? |
+| technik-3-messen-v2 | Wie lang ist die Schlaufe aus einem Streifen von 21 cm? |
+| technik-3-modell-v2 | Wie vergleiche ich zwei Papierbrücken? |
+| technik-5-muster-v2 | Darf ich die Schablone auf dem Stoff umdrehen? |
+| technik-5-massstab-v2 | Was kann ich am Kartonmodell einer Holzkiste testen? |
+| technik-6-verbrauch-v2 | Wie lang wird ein Band aus drei Streifen mit Überlappung? |
+| sport-1-richtung-v2 | Was versperrt den geraden Weg vom Ball zum Tor? |
+| sport-1-punkte-v2 | Gibt es einen Punkt, wenn nur der halbe Ball im Kreis liegt? |
+| sport-2-wechsel-v2 | Wer zeigt nach zweimal Klatschen vor? |
+| sport-3-staffel-v2 | Darf ich den Staffelstab vor dem blauen Feld übergeben? |
+| sport-3-bogen-v2 | Wie richte ich den Plan mit Baum und Brunnen aus? |
+| sport-4-beobachtung-v2 | Wo lande ich nach einem Schritt vor und einem zurück? |
+| sport-5-rhythmus-v2 | Kann ich den dritten Schlag betonen und das Tempo halten? |
+| sport-6-teilung-v2 | Darf ich über eine gedeckte Zone passen? |
+| sport-6-plan-v2 | Wohin darf ich nach der Drehung passen? |
+| deutsch-1-reim-v1 | Reimen sich Haus und Hand? |
+| deutsch-3-wortbau-v1 | Was sagt die Tür in Gartentür? |
+| englisch-4-lage-v1 | Was heisst the bag is under the desk? |
+| englisch-5-uhr-v1 | Ist half past six am Morgen halb sieben? |
+| franzoesisch-4-ort-v1 | Was bedeutet le sac est sous la table? |
+| franzoesisch-6-verneinung-v1 | Fährt der Zug bei le train ne part pas ce soir heute Abend ab? |
+| nmg-3-schatten-v1 | Wo ist der Schatten, wenn die Lampe von links scheint? |
+| gestalten-2-mischung-v1 | Was passiert, wenn ich weisse Deckfarbe in Blau mische? |
+| bne-2-wunsch-v1 | Haben Jo und Kim beide um ein Klettergerüst gebeten? |
+| bne-4-reparatur-v1 | Was bringt es, die Naht meiner Tasche zu flicken? |
+| ma-1-summe | Wie viele Knöpfe sind acht rote und sieben blaue zusammen? |
+| ma-1-doppelt | Sind vier Punkte oben und vier unten das Doppelte von vier? |
+| ma-2-ergänzen | Wie viele Bilder fehlen von 43 bis zum nächsten Zehner? |
+| ma-3-summe | Wie schreibe ich vier Hunderter und sechs Einer als Zahl? |
+| ma-5-ausgleich | Was passiert, wenn ich nur links Würfel auf die Waage lege? |
+| mathematik-5-komma-zusatz | Wie viel länger sind 0,8 Meter als 0,76 Meter? |
+| bne-1-gefuehle-zusatz | Weiss ich allein vom Gähnen, dass Lea sich langweilt? |
+| bne-1-spuren-zusatz | Wie zeige ich den Fundort der Spinne, ohne sie zu stören? |
+| bne-2-ichsatz-zusatz | Wie sage ich, was ich mir wünsche, ohne zu schimpfen? |
+| bne-2-namen-zusatz | Wie begrüsse ich Elena, wenn sie Ela genannt werden möchte? |
+| bne-2-licht-zusatz | Kann ich die einzige Lampe im dunklen Lesezelt ausschalten? |
+| bne-4-nachfragen-zusatz | Wie kann ich nachfragen, ob ich Mira richtig verstanden habe? |
+| bne-4-blueten-zusatz | In welchem Monat fehlen im Modellgarten Blüten? |
+| bne-5-wege-zusatz | Welcher Lieferwagen fährt insgesamt weniger Kilometer? |
+| bne-6-quellen-zusatz | Sagt die Saftumfrage im Fanclub etwas über alle Kinder aus? |
+
 ## Von der Fundstelle zur eigenen Aufgabe · 4584ce0
 
 «Mit Beispiel üben» öffnet die zur Fundstelle gehörende [Station](../../produkt/Packages/Sources/TaskEngine/Textregister.swift). Das Kind kann bei einem Ziel anfangen, den Auftrag lesen oder hören, dann erst einen Tipp, einen Zwischenschritt und ein Beispiel ansehen. «Direkt zur anderen Aufgabe» überspringt die weiteren Hilfen. Der Vergleich kommt erst auf dem nächsten Blatt. Wer zurückblättert, kehrt an die tatsächlich gewählte Stelle zurück.

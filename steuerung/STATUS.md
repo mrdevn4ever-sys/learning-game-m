@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Vom Nachschlagen zur Lektionsübung am 29. Dezember 2026
+
+[Produkt 20b563d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-20b563d.md)
+
+- Über [50 kurze Fragen](../docs/lehrplan/fragehilfe.md) oder die dazugehörigen Aussagen erreicht das Kind eine Übung mit Tipp, Begründung und anschliessendem Transfer. Der [Lernkompass](../docs/lehrplan/lektionschecks.md) verknüpft die Karten und Modulfragen mit ihren konkreten Seiten und berücksichtigt den eigenen Eintrag des Kindes. Bei fehlendem oder rückläufigem Zeitbezug entsteht kein neuer Termin.
+- [1’775 Swift-Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457648923/job/162278654829), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457851035/job/162279314882) und [Fallpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457660197/job/162278693179) sind für denselben Produktstand geprüft. [259 Apple-Fälle](../docs/lehrplan/ipadfolgen-20b563d.json) sind registriert. Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52458498917) wartet auf Ausführung.
+- Die fachliche Einzelprüfung beider Profile und der Hilfen, die Prüfung auf dem iPad und die unabhängige Abnahme bleiben offen. Zu prüfen sind die Bedienung ohne Lesen und der Wechsel zwischen der Aussageprobe, der Hausaufgabe und der ganzen Lernseite auf dem Gerät. [Sperren und fehlende Nachweise](BLOCKER.md).
+
 ## Rechenwege, Aufgabenwechsel und Kartenanschluss am 29. Dezember 2026
 
 [Produkt a31833f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a31833f474a726e7147a114eb225ecb78b19ddd2) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-a31833f.md)

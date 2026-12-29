@@ -45,3 +45,48 @@ Im [Ausgangsstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca1
 Über «Neue Angabe vorbereiten» lässt sich die Auswahl erneut öffnen. Die vorherige Angabe bleibt erhalten. Erst eine weitere Bestätigung schreibt eine neue Zeile. Die Hilfen in «Mitmachen» zählen bis zum jeweiligen Eintrag. Öffnet das Kind danach einen zusätzlichen Schritt, verändert sich der frühere Eintrag nicht. Die Entwürfe bleiben bis zum Schliessen der Seite erhalten.
 
 Die Taste im [Prüfheft](pruefheft.md) nennt den Teil der Lektion, in dem es gemäss der letzten Angabe weitergeht. Nach Ablauf der Frist fordert die Seite das Kind zum Erklären auf, ohne eine weitere Pause zu verlangen. [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529) und [Geräteprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52355104929) haben getrennte Ergebnisse.
+
+## Vom eigenen Versuch zur passenden Seite · 20b563d
+
+Bei «Haus» und «Hand» hört ein Kind denselben Anfang und vermutet einen Reim. Unter **Mitmachen** kann es die Aussage wählen, sich einen Hinweis anhören und seine Wahl vor der Prüfung ändern. Die Rückmeldung lenkt die Aufmerksamkeit auf den Klang am Ende. Danach fragt die App, ob «Maus» oder «Hut» besser zu «Haus» passt. Erst auf Wunsch lässt sich die eigene Erklärung mit einer Beispielantwort vergleichen.
+
+| Beobachtung | Angebot |
+|---|---|
+| Eine unpassende Wahl auf der Karte | «Mitmachen» mit einem eigenen Versuch und einzelnen Hilfen |
+| Zwei unpassende Antworten in Folge | «Verstehen» mit einem Beispiel. Wiederholte gleiche Antworten werden anhand von Frage und Wortlaut erkannt, auch wenn die Tasten die Plätze tauschen. |
+| Passende Wahl mit einem Tipp | «Selbst probieren» mit verdeckter Lösung |
+| Eigener Eintrag nach dem Vergleich | Die letzte Einschätzung des Kindes für diese Lektion hat Vorrang. Ein älterer Vorschlag wird beim Öffnen erneut geprüft. |
+| Wahl in der Modulfrage | Für jede konkrete Seite zählt die jüngste bestätigte Antwort. Nach einem Tipp oder einem Fehler verweist der Kompass auf die Hilfe dieser Variante. |
+| Veränderte Uhr oder unbekannte Öffnungszeit | Aus einer unsicheren Zeit entsteht kein neuer Übungstermin. |
+
+Die [Prüfung der Lektionswege](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verbindet 390 verschiedene aktive Lektionen mit 147 Abschnitten. Über Luzern und den deutschsprachigen Teil von Bern zusammen ergeben sich 756 Zuordnungen. Der Einstieg öffnet die konkrete Seite. Die Taste für den Abschnitt bietet den ganzen Weg an. Beim blossen Nachschlagen während einer Runde bleibt der Eintrag in die eigene Einschätzung gesperrt.
+
+Die [Prüfung des Kompasses](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Tests/TaskEngineTests/LernkompassTests.swift) verfolgt 318 Spielkarten und 441 Modulfragen. Letztere verweisen auf 262 verschiedene Hilfeseiten. In 174 Fällen weicht das Thema der Hilfe von der ersten Seite des Abschnitts ab. Gemeinsam erreichen Karten und Module 363 verschiedene Lektionen. Von den übrigen 27 haben 17 eine Schreibprobe und zehn eine eigene Aussageprobe.
+
+### Wo die 50 Aussageproben liegen
+
+Jede Zeile zählt die Aufgaben pro Klasse und die beiden möglichen Lösungen. Eine Null bedeutet, dass es in dieser Klasse für dieses Fach keine neue Aussageprobe gibt. Weitere Übungsarten bleiben verfügbar.
+
+| Fach | 1 | 2 | 3 | 4 | 5 | 6 | Stimmt | Stimmt nicht |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Natur, Mensch, Gesellschaft | 0 | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| Medien und Informatik | 1 | 0 | 1 | 1 | 0 | 0 | 2 | 1 |
+| Musik | 1 | 0 | 0 | 0 | 1 | 2 | 1 | 3 |
+| Bildnerisches Gestalten | 0 | 2 | 0 | 0 | 0 | 2 | 2 | 2 |
+| Textiles und Technisches Gestalten | 0 | 0 | 2 | 0 | 2 | 1 | 2 | 3 |
+| Bewegung und Sport | 2 | 1 | 2 | 1 | 1 | 2 | 5 | 4 |
+| Deutsch | 1 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+| Englisch | 0 | 0 | 0 | 1 | 1 | 0 | 1 | 1 |
+| Französisch | 0 | 0 | 0 | 1 | 0 | 1 | 1 | 1 |
+| Nachhaltige Entwicklung | 2 | 4 | 0 | 3 | 1 | 1 | 5 | 6 |
+| Mathematik | 2 | 1 | 1 | 0 | 2 | 0 | 4 | 2 |
+
+Im [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift) stehen je Aussage eine Kurzfrage, ein Hinweis, eine Begründung, ein neuer Auftrag und eine mögliche Antwort. 25 Aufgaben betreffen die überarbeiteten Karten. Zehn beziehen sich auf die Zusatzlektionen ohne Karten-, Modul- oder Schreibprobe. Eine Auswahl vor dem Prüfen bleibt änderbar. Weder die Auswahl noch das Aufdecken der Beispielantwort speichert eine Bewertung. Eine fachliche Prüfung aller Aussagen und der Beispiele durch eine unabhängige Stelle steht aus.
+
+### Die Folgeantwort besprechen
+
+Das [Prüfblatt für 50 Folgeaufträge](aussageproben.tsv) enthält pro Auftrag drei Beispiele. Beim nächsten Zehner ist «Bis 60 fehlen vier Perlen» mit dem Zählweg ein passender Beleg. Wenn ein Kind die sechs Einer für die fehlenden Perlen hält, hilft das Weiterzählen von 56 aus. «Der nächste Zehner ist 60» allein lässt offen, ob das Kind die Entfernung bestimmen kann. Die Rückfrage lautet dann «Wie viele Schritte brauchst du von 56 bis 60?».
+
+Die Beispiele dienen der manuellen Prüfung. Eine andere korrekte Lösung ist möglich. Die App vergleicht freie Antworten weder mit dieser Tabelle noch mit Schlüsselwörtern. Die Spalten zu Luzern und Bern bezeichnen ausschliesslich die [25 zugehörigen Stammkarten](ersatz-v2.json). Eine Zusatzfrage kann einen einzelnen Schritt in einer anderen Situation aufgreifen. Sie weist für sich allein keine Kompetenzstufe nach.
+
+Die [Suchfragen](fragehilfe.md) ergeben mit den Aussagen und der Form mit «Stimmt das?» zusammen 150 unterschiedliche Eingaben. Die längste umfasst 159 Zeichen. Der [Test im Paket](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) prüft die Zuordnung und die Profilgrenzen. Die Prüfung der offenen Beispiele durch eine unabhängige Stelle steht aus.

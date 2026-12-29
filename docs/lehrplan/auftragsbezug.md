@@ -1,5 +1,13 @@
 # Die 25 Ersatzkarten und 64 Jahresaufträge
 
+## Anschluss an die Aussageproben · 20b563d
+
+[Register der 25 Ersatzkarten und 64 Jahresaufträge](auftragsabgleich-20b563d.json) · [Prüfung am Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457851035/job/162279314882) · [Arbeitsblatt](aussageproben.tsv)
+
+Für jede der 25 Nachfolgekarten gibt es jetzt eine eigene Aussageprobe. Die Kennungen führen von der früheren Karte über den Nachfolger zur Kurzfrage und zum Folgeauftrag. Bei den 64 Jahresaufträgen stimmen Kennung und Titel mit dem Register überein. Der [Fachüberblick](fachuebersicht.md) führt die beiden Profile getrennt. Der fächerübergreifende Auftrag «Die Karte mit der Papiereule» hat in beiden Profilen einen thematischen Bezug zur nachhaltigen Entwicklung. Ihm ist kein eigener Stufencode zugewiesen.
+
+## Frühere Prüfung
+
 [Produkt 9de93e9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9de93e9902c3e480a0b6608e8c54c24ee4707c9b) · [Ergebnis mit allen Kennungen](auftragsabgleich-9de93e9.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441575801/job/162225655793) · [Abnahme](abnahme.md)
 
 Das Register nennt für jede der 25 früheren Karten genau einen Nachfolger. Alle Nachfolger enthalten je einen begleiteten und einen selbstständigen Teil. Für beide Kantone stimmen die Kennung im Grundregister, der Stufencode und das PDF-Blatt mit der Zuordnung der Karte überein. Die Zuordnung beschreibt die geplante Tätigkeit. Wie selbstständig ein Kind sie tatsächlich bearbeitet und ob es sie beherrscht, bleibt offen.
