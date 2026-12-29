@@ -1,6 +1,6 @@
 # Natur · Sätze und Bilder
 
-[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a)
+[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890)
 
 Welche dieser sechs Möglichkeiten passt? Nenne sie oder zeige auf ihr Bild.
 

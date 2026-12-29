@@ -7,11 +7,11 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "3a5cb7c2f0098e51622f3a7fc97429d29873291a"
-INVENTAR = "f0aeafe06eb726ee25a4b9e560aa43d331c4f43f145121fda7728a96ad31b95d"
-ANZAHL = {"packages": 2043, "swiftdata": 54, "ui": 240}
+STAND = "89340b508cc83db74dfe9b2040b040157f288890"
+INVENTAR = "818707021ff383e2ccf4b964f6c16217c72295b008b5dad62fc6c9d517616245"
+ANZAHL = {"packages": 2047, "swiftdata": 54, "ui": 244}
 BISHER = 9
-FOLGEN = BISHER + 1
+FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
 SUITES = ("AblagemessungTests", "Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
@@ -62,6 +62,12 @@ NACHRICHTEN = (
     "ChnobelUITests.LernmaterialUITests.testLeeresBildBekommtErstenHandgriff",
     "ChnobelUITests.LernmaterialUITests.testUmschlagMitGeschlossenerOberseite",
     "ChnobelUITests.LernmaterialUITests.testSatzzeichenLassenDirektesNachschauenOffen",
+)
+SCHREIBWEISEN = (
+    "ChnobelUITests.LernmaterialUITests.testDeutschEinsetzenVorDemGanzenWort",
+    "ChnobelUITests.LernmaterialUITests.testDeutschSpielZweiterTippBleibtBeiDerFrage",
+    "ChnobelUITests.LernmaterialUITests.testDeutschSternPassendeWahlOhneFehlertipp",
+    "ChnobelUITests.LernmaterialUITests.testDeutschUmlautBeideBeschriftungenUndRueckkehrZurEingabe",
 )
 HEFTSTART = (
     "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
@@ -189,7 +195,10 @@ def verteilen(daten):
     verlange(Counter(r["id"] for r in beispiele) == Counter(VERGLEICHE), "Antwortvergleiche unvollständig")
     praxis = [r for r in soll["ui"] if r["id"] in NACHRICHTEN]
     verlange(Counter(r["id"] for r in praxis) == Counter(NACHRICHTEN), "Praxisproben unvollständig")
-    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + leseproben + rechenproben + lektionen + beispiele + praxis]
+    schreibweisen = [r for r in soll["ui"] if r["id"] in SCHREIBWEISEN]
+    verlange(len(schreibweisen) == 4 and Counter(r["id"] for r in schreibweisen) == Counter(SCHREIBWEISEN),
+             "Schreibweisen unvollständig")
+    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + leseproben + rechenproben + lektionen + beispiele + praxis + schreibweisen]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
@@ -214,7 +223,7 @@ def verteilen(daten):
 
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
-    grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN) + BISHER - 1) // BISHER
+    grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN) - len(SCHREIBWEISEN) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -245,11 +254,16 @@ def verteilen(daten):
     ton = [r for r in soll["swiftdata"] if r["id"] in TONPROBEN]
     verlange(len(ton) == 4 and Counter(r["id"] for r in ton) == Counter(TONPROBEN)
              and len(praxis) == 24, "Unvollständige Ton- oder Praxisproben")
-    # Die vier neuen Speicherfälle verschieben keinen bisherigen Test.
+    # Die neun historischen Gruppen behalten ihre Belegung.
     start = [r for r in soll["swiftdata"] if r["id"] in HEFTSTART]
     verlange(len(start) == 4 and Counter(r["id"] for r in start) == Counter(HEFTSTART),
              "Unvollständige Eröffnungsproben")
-    folgen.append({"swiftdata": ton + start, "ui": praxis})
+    # Zwei genau gebundene Gruppen zu je 14 UI- und vier nativen Fällen.
+    # Die Trennung hängt von den Namen ab, nie von der Reihenfolge im Inventar.
+    folgen.append({"swiftdata": ton, "ui": [r for r in praxis if r["id"] in NACHRICHTEN[:14]]})
+    folgen.append({"swiftdata": start, "ui": [r for r in praxis if r["id"] in NACHRICHTEN[14:]] + schreibweisen})
+    verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
+             "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])

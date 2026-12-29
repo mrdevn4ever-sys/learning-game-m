@@ -42,7 +42,7 @@ def nachtrag():
     plan = verteilen(inventory())
     alle = {r["id"]: i for i, f in enumerate(plan, 1) for r in expected_rows(f["ui"])}
     nativ = [r["name"] for f in plan for r in expected_rows(f["swiftdata"]) if r["id"] not in TONPROBEN + HEFTSTART]
-    verlange(len(alle) == 240 and len(plan) == 10 and set(a) | set(b) <= set(alle), "UI-Kennungen")
+    verlange(len(alle) == 244 and len(plan) == 11 and set(a) | set(b) <= set(alle), "UI-Kennungen")
     verlange(len(alt["nativ"]) == 46 and Counter(alt["nativ"]) == Counter(nativ), "Native Kennungen")
     gemeinsam = set(a) & set(b)
     beide = {k for k in gemeinsam if a[k] == b[k] == "failed"}
@@ -50,7 +50,7 @@ def nachtrag():
         "ChnobelUITests.LernmaterialUITests.test" + name for name in
         ("BildspracheWechseltZwischenLuzernUndBern", "FragefadenZeigtBelegUndWechseltDieDarstellung",
          "HausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen")}, "Wiederholte Abweichungen")
-    for i in range(1, 11):
+    for i in range(1, len(plan) + 1):
         gruppe = {k for k, n in alle.items() if n == i}
         info = {"teil": i, "beideFehler": sorted(beide & gruppe)}
         for kennung, daten in (("4161ac0", a), ("f2d4718", b)):
