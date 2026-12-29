@@ -1,0 +1,265 @@
+name: Chnobel · Angaben und Aufteilung der iPad-Diagnose · ohne Apple-Ergebnis
+on:
+  push:
+    branches: [ci/lernplan-folgen-141b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'f171eba87b5a64b475cd48a60858b7b310b7df7a'
+jobs:
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4191d5238ac816963943a56aca1a6fd14039b6fb'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'f171eba87b5a64b475cd48a60858b7b310b7df7a'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '4191d5238ac816963943a56aca1a6fd14039b6fb'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          echo 'df2f4ca0911dfd356ea35d86775636a4365f7a2f34fbe0414cf00037f518df1f  quelle/steuerung/werkzeuge/lernreise/sprachzeiten/Sprachzeiten.swift' | sha256sum -c -
+          echo '8318716e1128ff09be5ca1eb43050bb2e19cde69d92fcda7dcdb071e016a63b2  quelle/steuerung/werkzeuge/lernreise/uebungszeiten/Uebungszeiten.swift' | sha256sum -c -
+          echo '3d8c2156145c3f8865290123227b685c00d82b38e6b006ff6b232ef0f78981d8  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Jahreszeiten.swift' | sha256sum -c -
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/nachpruefen.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/einzelproben.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/unterbrueche.py
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Beide Lehrplanprofile gegen das Sichtprotokoll prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/marken/pruefen.py "$PWD/app"
+          python -B -m unittest discover -v -s quelle/steuerung/werkzeuge/lernreise/marken
+          python -B quelle/steuerung/werkzeuge/lernreise/mathepaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/deutschpaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/satzbau.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/lueckensaetze.py "$PWD/app"
+          python -B quelle/steuerung/werkzeuge/lernreise/forscherfaelle.py "$PWD/app" --pruefen
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_forscherfaelle.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/auftragsbezug.py "$PWD/app" > "$RUNNER_TEMP/ergebnis.json"
+          python -m json.tool --no-ensure-ascii --indent 2 "$RUNNER_TEMP/ergebnis.json" > "$RUNNER_TEMP/bericht.json"
+          diff -u quelle/docs/lehrplan/auftragsabgleich-4191d52.json "$RUNNER_TEMP/bericht.json"
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/fachuebersicht.py "$PWD/app" "$RUNNER_TEMP/bericht.json" > "$RUNNER_TEMP/vergleich.md"
+          diff -u quelle/docs/lehrplan/fachuebersicht.md "$RUNNER_TEMP/vergleich.md"
+          CHNOBEL_AUFTRAG="$PWD/app" CHNOBEL_BERICHT="$RUNNER_TEMP/bericht.json" python -B quelle/steuerung/werkzeuge/lernreise/test_fachuebersicht.py -v
+          echo "FACHUEBERSICHT-V1 120 390 147 441 64 140"
+          echo "25 Nachfolger, 50 Varianten, 64 Jahresaufgaben und 2 Profile abgeglichen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Zeichenketten der App und Pakete prüfen
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          t="../quelle/steuerung/werkzeuge/lernreise/swifttexte/"
+          python -B -m unittest discover -s "$t" -v
+          python -B "$t/swifttexte.py" "4191d5238ac816963943a56aca1a6fd14039b6fb" | tee "$RUNNER_TEMP/swift.txt"
+          erwartet="$(sed -n 's/^SWIFTTEXTE-V1 //p' "$RUNNER_TEMP/swift.txt" | python -c 'import json, sys; print(json.load(sys.stdin)["zeilenSHA256"])')"
+          test "${#erwartet}" -eq 64
+          kontrollwert="$(python -B "$t/swifttexte.py" "4191d5238ac816963943a56aca1a6fd14039b6fb" --zeilen | sha256sum | cut -d ' ' -f 1)"
+          test "$kontrollwert" = "$erwartet"
+          echo "SWIFTZEILEN-V1 $erwartet"
+          test -z "$(git status --porcelain)"
+      - name: Folgen der Schreibfläche und alle Rappenkorrekturen erneut prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/jahreszeiten
+          echo '10874089d2072ea4bb2dfdafe04ed7a8e26a018c865a2b4b22d8c8628567595e  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Rappenprobe.swift' | sha256sum -c -
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/InputKit:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            for n in Rappenprobe Schreibprobe; do
+              swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name "$n" "/tests/$n.swift" /src/Stellenblatt.swift /src/Bruchschrift.swift -o "$n"
+              "./$n"
+            done
+          ' | tee "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'STRICHWECHSEL-V1 20480 51200 153600' "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'MESSBLATT-V1 6.25' "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'KORREKTUREN-V1 10000' "$RUNNER_TEMP/schreibwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Lesefassungen mit allen Minuten und jedem Rappenbetrag unter hundert Franken prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/lesefassungen
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Leseprobe /tests/Lesefassungen.swift /src/{Lernansage,LerntexteMathe,LerntexteZusatzMathe,ModulfragenSpracheZahl}.swift -o Lesetest
+            ./Lesetest
+          ' | tee "$RUNNER_TEMP/lesewerte"
+          grep -Ex 'LESEFASSUNG-V1 688 [1-9][0-9]* 1440 10000 2000 0' "$RUNNER_TEMP/lesewerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Stationen ab den 2562 kantonalen Registerzeilen prüfen
+        run: |
+          set -euo pipefail
+          ordner=quelle/steuerung/werkzeuge/lernreise/stationsabgleich
+          python -B "$ordner/test_stationen.py" app
+          python -B "$ordner/stationen.py" app
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Sieben Übungsziele mit beiden Profilen und den Blattnummern vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/anschluss.py app quelle/docs/lehrplan/anschluss.md | tee "$RUNNER_TEMP/anschluss"
+          grep -Fx "ANSCHLUSS-V1 22 44 62 4" "$RUNNER_TEMP/anschluss"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Indirekte Fragen mit den drei Originalbänden vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/frageformen.py app | tee "$RUNNER_TEMP/fragen"
+          grep -Fx "NEBENSAETZE-V1 120 240 112 7" "$RUNNER_TEMP/fragen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Übertragungen mit 219 Ausdrücken und gleichwertigen Varianten abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/wortvergleich.py app quelle/docs/lehrplan/wortvergleich.tsv | tee "$RUNNER_TEMP/wortvergleich"
+          grep -Fx "WORTLESUNG-V1 219 [23, 58, 64, 65, 188, 199] [] 18 26" "$RUNNER_TEMP/wortvergleich"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Alle vier Sprachkurse gegen die sechs Stationsquellen und den Satzkatalog prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/wortpaare.py app | tee "$RUNNER_TEMP/paare"
+          grep -Fx "WORTPAARE-V1 248 62 62 62 62 8" "$RUNNER_TEMP/paare"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Getrennte Rechnung für alle 108 Aufgaben und beide Zusatzfelder
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/atelier
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Ateliercheck /tests/Atelierprobe.swift /src/{Lernansage,AtelierEingabe,Matheatelier,Atelierhilfe}.swift -o Atelierprobe
+            ./Atelierprobe
+          ' | tee "$RUNNER_TEMP/atelierwerte"
+          grep -Ex 'ATELIER-V1 108 972 1188 [0-9]+' "$RUNNER_TEMP/atelierwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Acht Terminfolgen je Aufgabe und Kanton an drei Zeitpunkten prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/atelier
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Termincheck /tests/Terminprobe.swift /src/{Lernansage,AtelierEingabe,Matheatelier,Atelierhilfe,Atelierplan,Reisekarte}.swift -o Terminprobe
+            ./Terminprobe
+          ' | tee "$RUNNER_TEMP/terminwerte"
+          grep -Ex 'TERMINPROBE-V1 1728 5184 1728' "$RUNNER_TEMP/terminwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Tonhöhe, Pausen und Antwortpositionen aller 128 Klangraster gegenprüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/klang
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Klangcheck /tests/Klangprobe.swift /src/{Klangraster,Klangblick}.swift -o Klangprobe
+            ./Klangprobe
+          ' | tee "$RUNNER_TEMP/klangwerte"
+          grep -Ex 'KLANGPROBE-V1 128 256 512 1024 5120 115 6 2' "$RUNNER_TEMP/klangwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -B "$ordner/gegenprobe.py" app "$RUNNER_TEMP/klangwerte" | tee "$RUNNER_TEMP/klangregister"
+          grep -Ex 'KLANGREGISTER-V1 128 128 128 2048' "$RUNNER_TEMP/klangregister"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Alle Entwurfspaare mit bis zu vier Wörtern aus vier Bausteinen prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/hausblatt
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Fassungscheck /tests/Fassungsprobe.swift /src/Fassungsvergleich.swift -o Fassungsprobe
+            ./Fassungsprobe
+          ' | tee "$RUNNER_TEMP/textwerte"
+          grep -Ex 'FASSUNGSPROBE-V1 340 115600 115260 7 300' "$RUNNER_TEMP/textwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Kurzfragen, Antwortspuren und Formhilfen mit zehn Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/hausblatt/antwortformen.py app | tee "$RUNNER_TEMP/antwortformen"
+          grep -Ex 'ANTWORTFORM-V1 147 74 18 55 149 10' "$RUNNER_TEMP/antwortformen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Folgefragen und Kapitelhilfen mit zehn Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/kapitel/anschluss.py app | tee "$RUNNER_TEMP/kapitelprobe"
+          grep -Ex 'KAPITELPROBE-V1 64 256 124 5 10 192 5' "$RUNNER_TEMP/kapitelprobe"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Quelltexte der drei Bände und 360 Aussagen mit 1324 Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/lesen/belege.py app | tee "$RUNNER_TEMP/leseprobe"
+          grep -Ex 'LESETEXT-V1 120 360 600 720 4' "$RUNNER_TEMP/leseprobe"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Direkte Übungen beider Profile mit den Registern vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/stationsplus.py app | tee "$RUNNER_TEMP/stationsplus"
+          grep -Ex 'STATIONSPLUS-V1 1258 1859 3718 4' "$RUNNER_TEMP/stationsplus"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Falltexte und beide Kantone mit allen Stationswegen vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/fallproben.py app | tee "$RUNNER_TEMP/fallproben"
+          grep -Ex 'FALLTEXTE-V1 652 652 652 131 134 99 101 102 85' "$RUNNER_TEMP/fallproben"
+          grep -Ex 'FALLPROBEN-V1 652 1304 2562 3163 6520' "$RUNNER_TEMP/fallproben"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Wechsel der Fälle und beider Lösungspaare mit den Registern vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/fallwechsel.py app | tee "$RUNNER_TEMP/fallwechsel"
+          grep -Ex 'FALLWECHSEL-V1 652 1304 1304 5219' "$RUNNER_TEMP/fallwechsel"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: 75 fehlende Angaben und 37 falsche Zuordnungen abweisen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/angaben.py app | tee "$RUNNER_TEMP/angaben"
+          grep -Fx 'ANGABEN-V1 37 75 37' "$RUNNER_TEMP/angaben"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
