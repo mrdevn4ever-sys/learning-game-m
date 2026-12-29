@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
+
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](rechenstart-bb55d41.md) · [iPad-Prüfplan](ipadfolgen-bb55d41.json)
+
+Die Pakettests prüfen den Aufgabenvorschlag, bestätigte und offene Versuche, den zeitlichen Abstand und die Trennung der Profile. Die beiden neuen Bedienfälle sind Gruppen 10 und 11 zugeordnet. Das Prüfen der Zuordnung mit nachgebildeten Xcode-Antworten liefert keinen Gerätebefund. Für diesen Stand fehlen die Apple-Ausführung, die unabhängigen Prüfungen und ein verarbeiteter, signierter interner TestFlight-Build. Die Integrationssperre bleibt bestehen. Alle 13 Kriterien behalten ihre bisherigen Schwellen.
+
 ## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
 
 [Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](tonanzeige-8a9d79b.md) · [iPad-Prüfplan](ipadfolgen-8a9d79b.json)

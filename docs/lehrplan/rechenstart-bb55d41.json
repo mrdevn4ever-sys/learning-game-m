@@ -1,0 +1,53 @@
+{
+  "produkt": "bb55d4176ee76b7115a055bcf7b7fd3322b1db19",
+  "baum": "95f7b28b22e0677bc45b49e4c7acbacd12da57d4",
+  "inventar": "f6d0481cd86b309c5caef11173e0763d2dfc8bc9b9467a7ff54ce7453d75d13d",
+  "werkzeuge": "751035f2fa46b58f5d2e4d9c6069955aa8390793",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52632794786/job/162875100130",
+      "tests": 2110,
+      "suiten": 198
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52633381963/job/162877044361",
+      "werkzeugtests": 71,
+      "nativ": 54,
+      "ui": 248,
+      "appleAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52633381963/job/162877043814",
+      "gegenproben": 63
+    }
+  },
+  "andereStände": [
+    {
+      "produkt": "2fb2d14f5cf3fc5590b746ff48b9cf9d373f269d",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52632408098/job/162873849239",
+      "pakettests": 2108,
+      "alsNachweisFürZielGezählt": false
+    },
+    {
+      "produkt": "f0a13e11d528fad11d28a81840f2bf79734f8515",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833/job/161595582543",
+      "fehler": [
+        {
+          "test": "testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+          "zeileDamals": 2154
+        },
+        {
+          "test": "testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          "zeileDamals": 775
+        },
+        {
+          "test": "testKontrastUrteilErstZumGeaendertenBild",
+          "zeileDamals": 973
+        }
+      ],
+      "erfolgreichWiederholt": false,
+      "alsNachweisFürZielGezählt": false
+    }
+  ]
+}

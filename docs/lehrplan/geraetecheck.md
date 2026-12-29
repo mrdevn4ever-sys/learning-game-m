@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
+
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](rechenstart-bb55d41.md) · [iPad-Prüfplan](ipadfolgen-bb55d41.json)
+
+1. Im ersten Testprofil das Beispiel zu 8 + 7 öffnen, 15 abgeben und erst nach dem Abschluss zur Lernreise wechseln. Das neue Blatt ablehnen, erneut anbieten lassen und 9 + 6 bestätigen. Vor dem Legen dürfen weder Antwort noch Ergebnis vorhanden sein.
+2. Einen Kreis nach unten schieben und einen zur Seite legen. Zweimal sieben und der einzelne Kreis sollen auch nach Neustart sichtbar bleiben. Ein anderes Profil darf dieses Ergebnis nicht zeigen.
+3. Mit einer offenen Aufgabe zurückkehren und auf Weiterarbeiten achten. Ohne eigenen Klassenwechsel darf ein Profil der zweiten Klasse nicht in die erste wechseln. Eine getippte, unbestätigte Zahl vor dem Verlassen prüfen.
+4. Mit VoiceOver und grosser Schrift Zahl 14 einmal ohne Bild und einmal mit zwei Siebenergruppen prüfen. Die Frage muss zum Bild passen und darf die gesuchte Restmenge nicht vorgeben. Bei stummem Gerät Sichtbarkeit der Hilfe prüfen.
+5. Die Zuggeschichte mit 8 + 5 nach einer echten Pause von mindestens einem Tag prüfen. Nach einer abweichenden Menge ohne Zahl auch nach Neustart auf die erneute Wiedervorlage achten. Zurückgestellte Gerätezeit separat prüfen.
+6. [Frühere Fehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833/job/161595582543) erneut prüfen. Nach Übernahme einer Textaufgabe die Weiter-Taste erreichen, eine freie Skizze anlegen und entfernen, nach einer Änderung an Feld A1 den gewählten Bildeindruck samt Auswahlzustand prüfen.
+
 ## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
 
 [Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](tonanzeige-8a9d79b.md) · [iPad-Prüfplan](ipadfolgen-8a9d79b.json)

@@ -1,5 +1,13 @@
 # Blocker
 
+## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
+
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](../docs/lehrplan/rechenstart-bb55d41.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-bb55d41.json)
+
+Für diesen Stand fehlen die Apple-Ausführung, die unabhängigen Prüfungen und ein verarbeiteter, signierter interner TestFlight-Build. Die Integrationssperre bleibt bestehen. Bei der Abfrage um 23:05 UTC waren noch 16 ältere Diagnoseläufe offen. Beide Vorlagen für bb55d41 wurden lokal auf Syntax geprüft. Die Zuordnung lief in der Inhaltsprüfung. Die Apple-Diagnosen für diesen Stand wurden wegen der offenen Läufe noch nicht gestartet. Der [ältere Lauf zu f0a13e1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52255214833/job/161595582543) meldet Fehler bei Textaufgabe, Skizze und Bildwirkung. Die betroffenen Prüfungen bleiben im aktuellen Plan.
+
+Die Abfrage der geschützten Hauptlinie bestätigt weiter die Integrationssperre. Für die Detailregeln und die Umgebung release-internal lieferte der verwendete GitHub-Zugang keine auswertbare Bestätigung. Der Bestand an Signiermitteln bleibt ungeklärt.
+
 ## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
 
 [Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Ergebnisse](../docs/lehrplan/tonanzeige-8a9d79b.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-8a9d79b.json)

@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
+
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](lehrplan/rechenstart-bb55d41.md)
+
+Aufgabenwahl, Fragen zu den Gruppen und Rückmeldung zur Zuggeschichte sind eigene deutsche App-Texte. Das Symbol `square.on.circle` wird als Systembild über SwiftUI geladen. Die Änderung liefert keine separate Symboldatei, Aufnahme oder fremde Abbildung mit.
+
 ## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
 
 [Produkt 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4). Eigene kurze Bedienhinweise «Kein Ton» und «Tippe für einen neuen Versuch.». Die Systemzeichen speaker.slash.fill und arrow.clockwise werden als Image(systemName:) innerhalb der iPad-Oberfläche aufgerufen. Keine kopierten Grafikdateien, Audiodateien oder zusätzlichen Schriften.

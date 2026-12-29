@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Plan](../../../../docs/lehrplan/ipadfolgen-bb55d41.json) · [Betrieb und sieben Bedienfälle](vorlagen/mess-bb55d41.yml) · [Elf Gruppen](vorlagen/ipad-bb55d41.yml)
+
+Gruppen 10 und 11 erhalten je einen zusätzlichen Bedienfall zum Rechenblatt. Alle bisherigen Fälle bleiben zugeordnet. Die beiden Vorlagen enthalten fest gebundene Stände für Produkt, Inventar und Werkzeuge. Die kürzere Probe enthält die beiden Rechenfälle zusätzlich zu Bildhilfe, Deutsch, Skizze und Mondbeispiel. Beide Vorlagen sind ungestartet.
+
 [Stand 8a9d79b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a9d79b1e0f9c135f4d4d2415eed03051d9317f4) · [Plan](../../../../docs/lehrplan/ipadfolgen-8a9d79b.json) · [Betrieb und fünf Bedienfälle](vorlagen/mess-8a9d79b.yml) · [Elf Gruppen](vorlagen/ipad-8a9d79b.yml)
 
 Beide Vorlagen sind für den neuen Stand vorbereitet und nicht gestartet. Die fünf Zusatzfälle verwenden nach erfolgreichem Build dasselbe Testprodukt wie die vier Betriebsproben. Der Vergleich der Zeilen prüft die unveränderten 20 Stellen der Betriebsproben separat für die Fassungen mit 61 und 84 zusätzlichen Zeilen. Keine Eingaben oder Geräteprotokolle in den Kurzbericht übernehmen.

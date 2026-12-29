@@ -3,7 +3,15 @@
 ZUSTAND: IN_ARBEIT
 BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
-LETZTE_AKTUALISIERUNG: 2026-12-29
+LETZTE_AKTUALISIERUNG: 2026-12-30
+
+## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
+
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](../docs/lehrplan/rechenstart-bb55d41.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-bb55d41.json)
+
+Nach 8 + 7 kann das Kind die Mengen nochmals legen oder mit 9 + 6 weiterrechnen. Ein leeres Blatt verhindert, dass die alte Antwort als neue Leistung zählt. Die Zuggeschichte fragt nach einer Pause mit anderen Zahlen nach. Ein falsches Mengenbild öffnet den Termin auch ohne eingegebene Zahl erneut.
+
+[2’110 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52632794786/job/162875100130) und [71 Prüfungen der iPad-Werkzeuge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52633381963/job/162877044361) bestanden. Die Zuordnung umfasst 54 native Fälle und 248 Bedienfälle. Für diesen Stand fehlen die Apple-Ausführung, die unabhängigen Prüfungen und ein verarbeiteter, signierter interner TestFlight-Build. Die Integrationssperre bleibt bestehen.
 
 ## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
 

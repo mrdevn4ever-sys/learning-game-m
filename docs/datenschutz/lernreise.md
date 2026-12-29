@@ -1,6 +1,12 @@
 # Datenfluss der Lernreise
 
-Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
+Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
+
+## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
+
+[Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Prüfung des Übergangs](../lehrplan/rechenstart-bb55d41.md)
+
+Die Auswahl vom Startblatt enthält nur die gewünschte Aufgabe. Zahl, Bearbeitungsschritte und Beurteilung des Startblatts werden nicht in einen neuen Versuch kopiert. Beim Profilwechsel verfällt die Auswahl. Ein bereits gespeicherter offener Versuch im gewählten Profil hat Vorrang. Für die Wiedervorlage liest die App die bereits gespeicherten lokalen Bestätigungszeiten und den Kanton. Diese Änderung führt keinen neuen Empfänger, Speicherort oder Hintergrunddienst ein. Die Prüfung am Gerät bleibt offen.
 
 ## Tonrückmeldung und Antwortwahl · 29. Dezember 2026
 
