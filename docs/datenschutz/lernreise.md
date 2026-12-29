@@ -2,6 +2,10 @@
 
 Stand 29. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
+
+Die [Bildanleitung](../lehrplan/bildanleitung-e823ddf.md) erhält zwei Angaben zum Einstieg. Sie unterscheidet das Vorhandensein eines Lesezeichens und einen geschützten Profilwechsel. Sie erhält weder die Kennung der letzten Station noch die Leistung des Kindes. Nur feste Sätze gehen an die vorhandene lokale Vorlesefunktion. Auftragskennungen liegen flüchtig im Speicher. Kein eigener Datei-, Export- oder Netzwerkpfad. Die isolierte Prüfung ohne Stimme verwendet ausschliesslich einen Schalter im Debug-Build. Das Verhalten der Systemstimme und der Sitzungswechsel am Gerät bleiben zu prüfen.
+
 ## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
 
 Die [Lesefragen](../lehrplan/nachfragen-cb7fd96.md) und Antworten sind im Paket enthalten. Ein Treffer hält die vorformulierte Frage, das zugeordnete Urteil und den Text der Karte. Die Suche speichert dabei keinen Verlauf und ruft die angegebene Internetadresse nicht ab. Wer eine Frage selbst in den Auftrag schreibt und das Hausblatt speichert, speichert diesen Auftrag weiterhin mit dem Blatt. Die Leistung des Kindes wird aus dem Aufruf der Karte nicht abgeleitet.

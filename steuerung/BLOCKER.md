@@ -1,5 +1,13 @@
 # Blocker
 
+## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
+
+[Änderung und Grenzen](../docs/lehrplan/bildanleitung-e823ddf.md) · [Messwerte](../docs/lehrplan/bildanleitung-e823ddf.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-e823ddf.json)
+
+Bei der [Betriebsprüfung für c9b5925](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825/job/162826003226) scheiterten Start und Wegwechsel. Eine ältere [Mondaufgabe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162434114889) ist ebenfalls fehlgeschlagen. Keine dieser Beobachtungen belegt den Zustand von e823ddf. Die [erste Inhaltsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627544905/job/162857402618) hatte vier neue Ansichtsdeklarationen nicht mitgezählt. Der [vollständige Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627710964/job/162857978366) mit allen 904 Deklarationen bestand.
+
+Um 22.33 Uhr UTC liefen vier Mac-Jobs, 14 warteten und acht der 16 offenen iPad-Aufträge hatten noch keinen Job. Der [gezielte Simulatorauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225) war vorgemerkt. Die vollständigen 300 Apple-Tests für e823ddf sind offen. Der nächste Abgleich betrifft den Start, die beiden neuen Bildhilfen, die Rückkehr zur Deutschaufgabe und das Zeichnen. Die unabhängige Prüfung, die Integrationssperre und die Apple-Freigabe bleiben offen. Die Abfrage der Schutzdetails auf main ergab HTTP 403, die der Umgebung für interne Builds und ihrer Secret-Namen HTTP 400. Die vier Pflichtprüfungen sind auf main eingetragen. Über das Vorhandensein der Schlüssel ist keine Aussage möglich.
+
 ## Paketantworten und Rücknahmen bei Lücken · 29. Dezember 2026
 
 [Ergebnisse für cb7fd96](../docs/lehrplan/pruefwege-cb7fd96.md) · [Wortlaut](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52624366771/job/162846614812) · [Rücknahmen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52624366771/job/162846614567) · [Textstellen je Datei](../docs/lehrplan/textstellen-cb7fd96.json)

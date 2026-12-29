@@ -1,20 +1,16 @@
 # Getrennte iPad-Diagnose für Chnobel
 
-[Stand cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-cb7fd96.json) · [Prüfung der Zuordnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52622064545/job/162838826199)
+[Stand e823ddf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e823ddf291b6cd7a433598bc924f45077ec034b2) · [Prüfplan](../../../../docs/lehrplan/ipadfolgen-e823ddf.json) · [Prüfung der Zuordnung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627710964/job/162857978366)
 
-Das Inventar enthält 2’096 Pakettests, 54 native Tests und 244 Bedienungstests. Die 298 Apple-Fälle sind an diesem Stand noch auszuführen. Die Prüfung der elf Gruppen benutzt nachgebildete Ergebnisse.
+Das Inventar enthält 2’101 Pakettests sowie 54 native und 246 UI-Tests. In den ersten neun Gruppen bleiben die Testnamen und Prüfsummen des Stands cb7fd96 erhalten. Die Gruppen zehn und elf enthalten jeweils eine zusätzliche Bildhilfe und damit je 15 UI-Tests und vier native Tests. Die Prüfung mit nachgebildeten Ergebnissen sichert auch die ursprünglichen 249 Zuordnungen. Aus den beiden neuen Fällen folgt keine nachträgliche Änderung früherer Messergebnisse.
 
-Die bisherigen Gruppen eins bis neun enthalten weiterhin je 24 Bedienungstests. Die 249 historischen Zuordnungen werden unverändert verglichen. Vier Aufgaben betreffen «Hand», «Insel», «Spiel» und «Stern». Damit die Grenze von 24 gewahrt bleibt, erhalten die beiden letzten Gruppen je 14 Bedienungstests und vier native Tests. Gruppe zehn enthält die ersten 14 Einträge von NACHRICHTEN und die Tonproben. Gruppe elf enthält die übrigen zehn, die vier Schreibweisen und die Eröffnungstests. Der Vergleich weist eine Verschiebung auch dann ab, wenn die Gesamtzahl stimmt.
-
-Der Mars-Test in Gruppe neun wählt jetzt eine Frage zur Reisedauer, prüft den fehlenden Beleg und kehrt zum Thema zurück. Die Prüfsumme der Gruppe hat sich geändert. Bei den zehn anderen Gruppen entspricht sie weiterhin dem Stand c9740dd.
-
-Um 21:53 Uhr UTC liefen 4 Mac-Jobs und 15 warteten. 8 der 16 offenen iPad-Läufe hatten noch keine Jobs. Für cb7fd96 sind die beiden [Diagnosevorlagen](../../../../docs/lehrplan/ipadfolgen-cb7fd96.json) auf feste Quellen, Leserechte und Befehle geprüft. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die [genauere Betriebsprobe für c9740dd](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815) ist einem älteren Stand zugeordnet.
+Um 22.33 Uhr UTC liefen vier Mac-Jobs, 14 warteten und acht der 16 offenen iPad-Aufträge hatten noch keinen Job. Der [gezielte Simulatorauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225) war vorgemerkt. Die vollständigen 300 Apple-Tests für e823ddf sind offen.
 
 ## Offene Aufträge
 
 [Die Auskunft](../warteliste.py) liest mit der GitHub-CLI die noch offenen iPad-Diagnosen und ihre Jobs. Der Aufruf aus dem Projektordner lautet `python3 -IB steuerung/werkzeuge/lernreise/warteliste.py`. Leere Joblisten, bereits laufende Jobs innerhalb wartender Aufträge und wechselnde Stände werden getrennt behandelt. Der Aufruf startet und beendet keine Aufträge. Vor einem Zusatzlauf den jüngsten Produktstand und die offenen Aufträge vergleichen. Änderungen für eine gemeinsame Diagnose bündeln. Die Auskunft ist keine Freigabe und keine Sperre gegen gleichzeitige Starts.
 
-[Vorlage der Fachgruppen](vorlagen/ipad-cb7fd96.yml) · [Vorlage der Betriebsprobe](vorlagen/mess-cb7fd96.yml). Beide Vorlagen sind inaktiv und an das Produkt cb7fd96 und die Werkzeuge dbcfa5f gebunden. Die Ausführung gehört gemäss ADR 0012 nur auf den jeweiligen separaten Diagnosezweig. Das Prüfinventar muss zum tatsächlich gewählten Stand passen.
+[Vorlage der Fachgruppen](vorlagen/ipad-e823ddf.yml) mit Werkzeugen c0b0fa6 · [Betriebsprobe und vier Einzelfälle](vorlagen/mess-e823ddf.yml) mit Werkzeugen 8105b19. Die Vorlagen sind an e823ddf gebunden. Nur die zweite Vorlage wurde auf dem eigenen Diagnosezweig gestartet. Die Zuordnung von 300 Testnamen belegt keine Ausführung dieser 300 Tests.
 
 ## Warum elf Gruppen
 

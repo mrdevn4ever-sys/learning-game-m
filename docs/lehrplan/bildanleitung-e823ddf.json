@@ -1,0 +1,77 @@
+{
+  "produkt": "e823ddf291b6cd7a433598bc924f45077ec034b2",
+  "baum": "42ffd9ce41ce0d5f027c15b2991583744fe541ba",
+  "inventar": "c9bee22689174eff24140692b20b673172eccc72c68f790a93aa516a6b392f0e",
+  "freigabe": false,
+  "ausgeführt": {
+    "swift": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627132715/job/162855986978",
+      "tests": 2101,
+      "suiten": 198,
+      "bilder": {
+        "start": 8,
+        "rechnen": 9
+      }
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627710964/job/162857978366",
+      "oberflächen": 246,
+      "nativ": 54,
+      "werkzeugtests": 68
+    },
+    "sollbestand": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627544905/job/162857402618",
+      "versuch": "failure",
+      "vorher": 900,
+      "jetzt": 904
+    }
+  },
+  "andereStände": [
+    {
+      "produkt": "c9b592598ed822718c3f5cb14006d948d3906296",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825/job/162826003226",
+      "status": "failure",
+      "ergebnis": {
+        "fehlgeschlagen": [
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeStartBisLernreise",
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel"
+        ],
+        "messung": null,
+        "arbeitsspeicher": null,
+        "fehler": [
+          {
+            "fall": 2,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen"
+          },
+          {
+            "fall": 3,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen"
+          }
+        ],
+        "startzeiten": null,
+        "wechselBegonnen": false,
+        "wechselBeendet": false,
+        "wechsel": false,
+        "diagnoseOK": false,
+        "freigabe": false
+      }
+    },
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162434114889",
+      "status": "failure",
+      "fall": "testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+      "assertionVorher": 650,
+      "entsprechendeZeileJetzt": 1668,
+      "ursache": "offen"
+    }
+  ],
+  "apple": {
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225",
+    "stand": "2026-12-29T22:33:25.301Z",
+    "status": "pending",
+    "ausgeführt": false
+  }
+}

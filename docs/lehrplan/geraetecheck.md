@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
+
+[Prüfauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225) · [Stand und Bedienbilder](bildanleitung-e823ddf.md)
+
+1. Mit leerem Profil den Lautsprecher neben dem Tier öffnen. Die erste Bildzeile zeigt den Einstieg ins Rechnen. Nach der Rückkehr von einer geöffneten Seite verweist sie auf das Weiterlernen. Eine andere Figur muss ihr eigenes Lesezeichen behalten.
+2. Ein Plättchen markieren und eine Zahl tippen. In der Bildhilfe die Erklärung zur Glühbirne und zum Auge öffnen. Nach dem Schliessen müssen Auswahl, Entwurf und Brett unverändert sein. Erst der tatsächliche Hinweis erhöht den Zähler.
+3. Bei laufender Stimmensuche stoppen, dieselbe Zeile erneut wählen und VoiceOver umschalten. Die alte Wiedergabe darf nicht nachstarten. Bei Sperren oder Ablauf des Zeitlimits darf die Anleitung nicht sichtbar bleiben. Den Weg mit fehlender Stimme, ausschliesslicher Schaltersteuerung und maximaler Schrift im schmalen Fenster wiederholen.
+4. Am selben Build wie die Betriebsprobe die beiden [Fehler aus 106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) nachprüfen. Die [Mondaufgabe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162434114889) gesondert auf Sucherfolg und Zustand vor der Auswahl untersuchen.
+
 ## Lesefragen und der eigene Rechenweg · 29. Dezember 2026
 
 [Produkt cb7fd96](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cb7fd963ae46824a182ebfef080c58561e84c9b0) · [Lesefragen](nachfragen-cb7fd96.md) · [Messwerte](nachfragen-cb7fd96.json) · [Prüfplan](ipadfolgen-cb7fd96.json)

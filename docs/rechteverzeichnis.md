@@ -2,6 +2,10 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Bilder und Ansagen zum selbstständigen Einstieg · 29. Dezember 2026
+
+[Produkt e823ddf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e823ddf291b6cd7a433598bc924f45077ec034b2) verwendet für die [Bedienbilder](lehrplan/bildanleitung-e823ddf.md) eigene Schweizer Standardtexte, die bestehenden Systemschriften und Symbolnamen aus der Plattform. Die Ansagen verwenden die verfügbare deutsche Systemstimme. Keine kopierten Symbol- oder Sprachdateien. Die abschliessende unabhängige Prüfung bleibt offen.
+
 ## Enges Entwicklungsinventar, keine Rechtsfreigabe
 
 Herkunftsuebernahme aus `produkt/App/RECHTE.md` des unveraenderten Quellcommits
