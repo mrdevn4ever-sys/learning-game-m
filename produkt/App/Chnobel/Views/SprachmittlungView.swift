@@ -85,7 +85,11 @@ struct SprachmittlungView: View {
         .privacySensitive()
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
-        .sheet(item: $übung) { wert in HörspurView(spur: wert.spur) }
+        .sheet(item: $übung, onDismiss: {
+            if phase == .active && vergleich != nil { fokus = .antwort }
+        }) { wert in
+            HörspurView(spur: wert.spur, mitHeft: eintragen != nil)
+        }
         .navigationTitle("Hören und weitergeben")
         .navigationBarTitleDisplayMode(.inline)
         .task(id: runde.serie.id) {
@@ -100,7 +104,11 @@ struct SprachmittlungView: View {
             await ton.bisTonende()
             if !Task.isCancelled && id == wiedergabe { wiedergabe = nil }
         }
-        .onDisappear { stoppen(); entwurf = "" }
+        .onDisappear {
+            stoppen()
+            // Eine bildschirmfüllende Hörprobe verdeckt das Formular nur vorübergehend.
+            if übung == nil { entwurf = "" }
+        }
         .onChange(of: phase) { if phase != .active { stoppen(); schreibt = false } }
     }
 
@@ -271,6 +279,7 @@ struct SprachmittlungView: View {
 @MainActor
 private struct HörspurView: View {
     @State var spur: Hörspur
+    let mitHeft: Bool
     @Environment(\.dismiss) private var zurück
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
@@ -286,6 +295,8 @@ private struct HörspurView: View {
                                 .id("anfang").accessibilityFocused($fokus, equals: "anfang")
                                 .accessibilityIdentifier("hoerspur-angabe")
                             Text(spur.start)
+                            Zielton(text: name + ". " + spur.start, fach: .deutsch, freigegeben: true,
+                                    kennung: "hoerspur-ton-auftrag", bezeichnung: "Auftrag") {}
                             original(spur.nachricht, "Nachricht", "nachricht")
                             auswahl(spur.platz).id(spur.platz)
                         } else {
@@ -302,8 +313,10 @@ private struct HörspurView: View {
                             }
                             Button("Zurück zu deinem Text") { zurück() }.accessibilityIdentifier("hoerspur-text")
                         }
-                        Text("Diese Übung ändert deinen ersten Vergleich im Heft nicht.")
+                        Text(mitHeft ? "Diese Übung ändert deinen ersten Vergleich im Heft nicht."
+                                     : "Du übst hier ohne Eintrag ins Heft. Dein Text bleibt auf der Nachrichtenseite.")
                             .font(.footnote).foregroundStyle(.secondary)
+                            .accessibilityIdentifier("hoerspur-heft")
                     }.buttonStyle(.bordered).controlSize(.large)
                         .frame(maxWidth: 620, alignment: .leading)
                         .padding().frame(maxWidth: .infinity)
@@ -320,6 +333,9 @@ private struct HörspurView: View {
                     }
                 }
         }
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
     }
 
     @ViewBuilder private func original(_ text: String, _ titel: String, _ id: String) -> some View {

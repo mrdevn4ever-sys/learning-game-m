@@ -4996,6 +4996,7 @@ final class LernmaterialUITests: XCTestCase {
             tippe("hoerspur-weiter", app)
         }
         warteAufText("hoerspur-ende", "Alle Angaben", app)
+        warteAufText("hoerspur-heft", "ohne Eintrag", app)
         tippe("hoerspur-text", app)
         XCTAssertTrue(finde("post-einzeln", app).isEnabled)
     }
@@ -5040,6 +5041,8 @@ final class LernmaterialUITests: XCTestCase {
         eingeben("post-eingabe", "rote Tasche", app)
         tippe("post-vergleichen", app)
         warteAufText("post-antwort", "Buch", app)
+        let textVorProbe = finde("post-eingabe", app).value as? String
+        XCTAssertEqual(textVorProbe?.lowercased(), "rote tasche")
         tippe("post-einzeln", app)
         warteAufText("hoerspur-angabe", "Buch", app)
         XCTAssertFalse(finde("hoerspur-pruefen", app).isEnabled)
@@ -5057,7 +5060,7 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("hoerspur-angabe", "Tasche", app)
         tippe("hoerspur-zu", app)
         warteAufText("post-antwort", "Buch", app)
-        XCTAssertEqual(finde("post-eingabe", app).value as? String, "rote Tasche")
+        XCTAssertEqual(finde("post-eingabe", app).value as? String, textVorProbe)
     }
 
     @MainActor func testBildRadiererNachRueckgaengigWiederStempeln() {
