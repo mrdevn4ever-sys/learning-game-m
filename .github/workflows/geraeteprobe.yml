@@ -1,0 +1,85 @@
+name: Chnobel · Abgleich der geänderten Bereiche ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-spannen-143d]
+permissions:
+  contents: read
+env:
+  PRODUKT: '6d256fcabf348563596cccff0897fa39abfa6993'
+  WERKZEUGE: 'a4beb75eec06029721af90439631e4678f1221af'
+jobs:
+  bereiche:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'a4beb75eec06029721af90439631e4678f1221af'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Quellen und offene Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$WERKZEUGE"
+          git diff --exit-code "$PRODUKT" HEAD -- produkt
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_erhaltung.py -v
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_spannen.py -v
+      - name: Bereiche ermitteln, gegen Git prüfen und Manipulationen verwerfen
+        run: |
+          set -euo pipefail
+          q=steuerung/werkzeuge/lernreise/quellen
+          python -I -B "$q/spannen.py" "9de93e9902c3e480a0b6608e8c54c24ee4707c9b" --vergleichen docs/lehrplan/spannen-9de93e9.json > /dev/null
+          python -I -B "$q/spannen.py" "$PRODUKT" > "$RUNNER_TEMP/kurz.json"
+          python -I -B "$q/spannen.py" "$PRODUKT" --vergleichen "$RUNNER_TEMP/kurz.json" > "$RUNNER_TEMP/zweit.json"
+          cmp "$RUNNER_TEMP/kurz.json" "$RUNNER_TEMP/zweit.json"
+          python -I -B "$q/spannen.py" "$PRODUKT" --details > "$RUNNER_TEMP/lang.json"
+          python -I -B - "$q" "$RUNNER_TEMP" <<'PY'
+          import sys, json, hashlib, os
+          from pathlib import Path
+          from copy import deepcopy
+          sys.path.insert(0, str(Path(sys.argv[1]).resolve()))
+          import spannen as s
+          def sha(w):
+              return hashlib.sha256(json.dumps(w, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+          kurz, lang = [json.loads((Path(sys.argv[2]) / name).read_bytes()) for name in ["kurz.json", "lang.json"]]
+          liste = lang.pop("dateien")
+          bestand = kurz.pop("bestand")
+          s.abgleich(kurz, lang)
+          assert kurz["stand"] == os.environ["PRODUKT"] and kurz["baum"] == "43aca7620c012270ed1001f17dd611c3a118e4a8"
+          assert len(liste) == 1633 and len(bestand) == 21 and kurz["indexSha256"] == sha(liste)
+          assert sum(1 for z in liste if z["pfad"].startswith("produkt/")) == 708
+          gruppen = kurz["gruppen"]
+          soll = {"produkt/App": (15, 72), "produkt/Packages": (2, 448), "ausserhalb": (4, 1092)}
+          assert len(gruppen) == 7 and soll.keys() <= gruppen.keys()
+          for w, g in gruppen.items():
+              assert (g["geändert"], g["neu"]) == soll.get(w, (0, 0))
+              assert sha([z for z in liste if z["wurzel"] == w]) == g["indexSha256"]
+          alt = [z for z in liste if z["vor"] is not None]
+          blobs = s.p.lesen(z[k]["blob"] for z in alt for k in ("vor", "nach"))
+          anzahl = 0
+          for z, b in zip(alt, bestand, strict=True):
+              teile = z["bereiche"]
+              assert b == dict(pfad=z["pfad"], indexSha256=sha(z), bereiche=len(teile))
+              a, n = (blobs[z[k]["blob"]] for k in ("vor", "nach"))
+              assert len(teile) > 0
+              for falsch in [teile[1:], teile[:-1], [teile[0] | {"nachSha256": "0"*64}] + teile[1:]]:
+                  try:
+                      s.rekonstruieren(a, n, falsch)
+                  except ValueError:
+                      anzahl += 1
+                  else:
+                      raise ValueError("Fehlende oder veränderte Spanne akzeptiert")
+          assert anzahl == 63
+          print("BEREICH-V1", json.dumps(kurz, ensure_ascii=False, sort_keys=True))
+          for b in bestand:
+              print("BEREICHPFAD-V1", json.dumps(b, ensure_ascii=False, sort_keys=True))
+          print("GEGENPROBEN-V1", anzahl)
+          PY
+          test -z "$(git status --porcelain)"
