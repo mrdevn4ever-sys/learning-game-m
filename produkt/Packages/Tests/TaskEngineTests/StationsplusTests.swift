@@ -23,6 +23,432 @@ struct StationsplusTests {
         return nr
     }
 
+    // Die Zahlen stammen aus drei getrennten Durchgängen ohne Schlüssel.
+    // Die zwölf präzisierten Fragen wurden in einem vierten Durchgang erneut gelöst.
+    private var zahlentabelle: [String: Int] {
+        let paare = """
+        MA.1.A.1.a|2
+        MA.1.A.1.b|5
+        MA.1.A.1.c|64
+        MA.1.A.1.d|6
+        MA.1.A.1.e|804
+        MA.1.A.1.f|9
+        MA.1.A.1.g|7
+        MA.1.A.1.h|65
+        MA.1.A.2.a|5
+        MA.1.A.2.b|9
+        MA.1.A.2.c|53
+        MA.1.A.2.d|31
+        MA.1.A.2.e|377
+        MA.1.A.2.f|4000
+        MA.1.A.2.g|6
+        MA.1.A.2.h|29
+        MA.1.A.3.a|5
+        MA.1.A.3.b|4
+        MA.1.A.3.c|10
+        MA.1.A.3.d|515
+        MA.1.A.3.e|52
+        MA.1.A.3.f|7
+        MA.1.A.3.g|24
+        MA.1.A.4.a|2
+        MA.1.A.4.b|5
+        MA.1.A.4.c|24
+        MA.1.A.4.d|63
+        MA.1.A.4.e|4
+        MA.1.A.4.f|96
+        MA.1.A.4.g|88
+        MA.1.A.4.h|17
+        MA.1.B.1.a|2
+        MA.1.B.1.b|3
+        MA.1.B.1.c|13
+        MA.1.B.1.d|14
+        MA.1.B.1.e|5
+        MA.1.B.1.f|5
+        MA.1.B.1.g|73
+        MA.1.B.1.h|48
+        MA.1.B.1.i|4
+        MA.1.B.2.a|2
+        MA.1.B.2.b|5
+        MA.1.B.2.c|24
+        MA.1.B.2.d|7
+        MA.1.B.2.e|5
+        MA.1.B.2.f|4
+        MA.1.B.2.g|424
+        MA.1.B.2.h|2
+        MA.1.B.3.a|10
+        MA.1.B.3.b|64
+        MA.1.B.3.c|357
+        MA.1.B.3.d|10
+        MA.1.B.3.e|31
+        MA.1.B.3.f|12
+        MA.1.C.1.a|8
+        MA.1.C.1.b|9
+        MA.1.C.1.c|12
+        MA.1.C.1.d|42
+        MA.1.C.1.e|247
+        MA.1.C.1.f|6
+        MA.1.C.1.g|6
+        MA.1.C.2.a|6
+        MA.1.C.2.b|6
+        MA.1.C.2.c|60
+        MA.1.C.2.d|12
+        MA.1.C.2.e|630
+        MA.1.C.2.f|368
+        MA.1.C.2.g|2
+        MA.1.C.2.h|18
+        MA.2.A.1.a|3
+        MA.2.A.1.b|3
+        MA.2.A.1.c|3
+        MA.2.A.1.d|7
+        MA.2.A.1.e|8
+        MA.2.A.1.f|4
+        MA.2.A.1.g|6
+        MA.2.A.1.h|35
+        MA.2.A.2.a|2
+        MA.2.A.2.b|3
+        MA.2.A.2.c|6
+        MA.2.A.2.d|20
+        MA.2.A.2.e|22
+        MA.2.A.2.f|3
+        MA.2.A.2.g|9
+        MA.2.A.3.a|2
+        MA.2.A.3.b|6
+        MA.2.A.3.c|2
+        MA.2.A.3.d|26
+        MA.2.A.3.e|24
+        MA.2.A.3.f|240
+        MA.2.B.1.a|2
+        MA.2.B.1.b|4
+        MA.2.B.1.c|2
+        MA.2.B.1.d|2
+        MA.2.B.1.e|5
+        MA.2.B.1.f|5
+        MA.2.B.1.g|12
+        MA.2.B.1.h|12
+        MA.2.B.2.a|4
+        MA.2.B.2.b|3
+        MA.2.B.2.c|2
+        MA.2.B.2.d|2
+        MA.2.C.1.a|3
+        MA.2.C.1.b|3
+        MA.2.C.1.c|10
+        MA.2.C.1.d|6
+        MA.2.C.1.e|7
+        MA.2.C.1.f|16
+        MA.2.C.1.g|22
+        MA.2.C.1.h|2
+        MA.2.C.2.a|4
+        MA.2.C.2.b|2
+        MA.2.C.2.c|8
+        MA.2.C.2.d|3
+        MA.2.C.2.e|9
+        MA.2.C.2.f|6
+        MA.2.C.2.g|62
+        MA.2.C.3.a|2
+        MA.2.C.3.b|2
+        MA.2.C.3.c|3
+        MA.2.C.3.d|4
+        MA.2.C.3.e|6
+        MA.2.C.4.a|5
+        MA.2.C.4.b|4
+        MA.2.C.4.c|3
+        MA.2.C.4.d|5
+        MA.2.C.4.e|3
+        MA.2.C.4.f|5
+        MA.2.C.4.g|4
+        MA.3.A.1.a|4
+        MA.3.A.1.b|5
+        MA.3.A.1.c|22
+        MA.3.A.1.d|1
+        MA.3.A.1.e|30
+        MA.3.A.1.f|250
+        MA.3.A.1.g|2
+        MA.3.A.1.h|14
+        MA.3.A.1.i|700
+        MA.3.A.2.a|4
+        MA.3.A.2.b|6
+        MA.3.A.2.c|28
+        MA.3.A.2.d|6
+        MA.3.A.2.e|72
+        MA.3.A.2.f|45
+        MA.3.A.2.g|210
+        MA.3.A.2.h|5
+        MA.3.A.3.a|6
+        MA.3.A.3.b|15
+        MA.3.A.3.c|38
+        MA.3.A.3.d|1100
+        MA.3.A.3.e|1500
+        MA.3.A.3.f|3
+        MA.3.B.1.a|3
+        MA.3.B.1.b|5
+        MA.3.B.1.c|30
+        MA.3.B.1.d|6
+        MA.3.B.1.e|24
+        MA.3.B.1.f|3
+        MA.3.B.1.g|7
+        MA.3.B.2.a|3
+        MA.3.B.2.b|6
+        MA.3.B.2.c|12
+        MA.3.B.2.d|6
+        MA.3.C.1.a|4
+        MA.3.C.1.b|2
+        MA.3.C.1.c|2
+        MA.3.C.1.d|3
+        MA.3.C.1.e|2
+        MA.3.C.1.f|25
+        MA.3.C.1.g|2
+        MA.3.C.2.a|3
+        MA.3.C.2.b|18
+        MA.3.C.2.c|19
+        MA.3.C.2.d|9
+        MA.3.C.2.e|18
+        MA.3.C.3.a|7
+        MA.3.C.3.b|6
+        MA.3.C.3.c|20
+        MA.3.C.3.d|43
+        MA.3.C.3.e|29
+        MA.3.C.3.f|12
+        """
+        var ergebnis = [String: Int]()
+        for zeile in paare.split(separator: "\n") {
+            let teile = zeile.split(separator: "|")
+            if teile.count == 2 { ergebnis[String(teile[0])] = Int(teile[1]) }
+        }
+        return ergebnis
+    }
+
+    @Test func zahlenaufgabenAnAllenMathematikstationenBeiderProfile() throws {
+        let blind = zahlentabelle
+        #expect(blind.count == 181 && Zahlenauftrag.aufträge.count == 181)
+        for ort in Reisekanton.allCases {
+            var gelesen = Set<String>()
+            for klasse in 1...6 {
+                let liste = Lernstation.angebot(ort, klasse)
+                #expect(liste.count == [42, 30, 27, 24, 29, 29][klasse - 1])
+                for s in liste {
+                    let q = try #require(Zahlenauftrag.finden(s.code))
+                    let ziel = try #require(blind[s.code])
+                    #expect(q.klasse == klasse && q.titel == s.titel && q.code == s.code)
+                    let neu = gelesen.insert(q.code).inserted
+                    #expect(neu && q.frage != s.frage && q.frage != s.wechsel)
+                    #expect(q.prüfen(String(ziel)) == .gleich)
+                    #expect(q.prüfen(String(ziel - 1)) == .kleiner)
+                    #expect(q.prüfen(String(ziel + 1)) == .grösser)
+                    #expect(q.lösung.contains(String(ziel)))
+                    #expect(!q.frage.contains(q.lösung) && !q.tipp.contains(q.lösung))
+                }
+            }
+            #expect(gelesen == Set(blind.keys))
+        }
+    }
+
+    @Test func zahlentabelleVerwirftFalscheZuordnungUndAbgeschnitteneZeilen() {
+        let quelle = Zahlenauftrag.inhalt
+        let erste = String(quelle.prefix { $0 != "\n" })
+        let teile = erste.components(separatedBy: "|")
+        guard teile.count == 9 else { Issue.record("Unvollständiger Eintrag"); return }
+        for (i, defekt) in [(0, "MA.9.Z.9.x"), (1, "7"), (2, "Andere Aufgabe"), (3, "Keine Frage"),
+                            (4, "10000"), (4, "03"), (4, "-1"), (5, ""), (6, teile[5]), (7, ""), (8, "")] {
+            var verändert = teile
+            verändert[i] = defekt
+            let falsch = quelle.replacingOccurrences(of: erste, with: verändert.joined(separator: "|"))
+            #expect(Zahlenauftrag.lesen(falsch).isEmpty)
+        }
+        #expect(Zahlenauftrag.lesen(quelle + "\n" + erste).isEmpty)
+        #expect(Zahlenauftrag.lesen(quelle.replacingOccurrences(of: erste, with: "")).isEmpty)
+    }
+
+    @Test func zahlenfeldVergleichtNurDenWertUndSchreibtKeineEingabeInsEreignis() throws {
+        let q = try #require(Zahlenauftrag.finden("MA.1.A.1.a"))
+        #expect(q.prüfen(" 0002\n") == .gleich)
+        for text in ["", " ", "zwei", "-2", "+2", "2.0", "2,0", "2 cm", "12345", "2 2",
+                     "②", "2\n4", "2x", "2?", "０２", String(repeating: " ", count: 300) + "2"] {
+            #expect(q.prüfen(text) == nil)
+        }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let eins = try #require(q.prüfen("3981"))
+        let zwei = try #require(q.prüfen("7305"))
+        let a = try encoder.encode(Zahlenheft.Zug.prüfen(1, eins))
+        let b = try encoder.encode(Zahlenheft.Zug.prüfen(1, zwei))
+        #expect(a == b)
+        let text = String(decoding: a, as: UTF8.self)
+        #expect(!text.contains("3981") && !text.contains("7305"))
+    }
+
+    @Test func alleZahlenauftraegeDurchKorrekturUndErstDannSichtbareErklaerung() throws {
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            for q in Zahlenauftrag.aufträge.values {
+                for mitTon in [false, true] {
+                    var heft = Zahlenheft()
+                    let id = heft.nächste(ort, q.code)
+                    func zug(_ z: Zahlenheft.Zug) -> Bool {
+                        heft.anwenden(id, z, ort: ort, klasse: q.klasse, zeit: 100)
+                    }
+                    func text() throws -> String {
+                        let b = try #require(heft.letztes(ort, q.code))
+                        return try #require(q.lesetext(b))
+                    }
+                    try #require(zug(.starten) == true)
+                    let anfang = try text()
+                    #expect(anfang.contains(q.frage) && !anfang.contains(q.lösung) && !anfang.contains(q.zeigen))
+                    #expect(!anfang.contains(q.schritt) && !anfang.contains(q.tipp))
+                    if mitTon { try #require(zug(.hören) == true) }
+                    try #require(zug(.prüfen(1, .kleiner)) == true)
+                    let erst = try text()
+                    #expect(erst.contains("kleiner") && !erst.contains(q.lösung))
+                    try #require(zug(.hilfe(1)) == true)
+                    let tipp = try text()
+                    #expect(tipp.contains(q.tipp) && !tipp.contains(q.schritt) && !tipp.contains(q.lösung))
+                    try #require(zug(.hilfe(2)) == true)
+                    let hilfe = try text()
+                    #expect(hilfe.contains(q.schritt) && !hilfe.contains(q.lösung) && !hilfe.contains(q.zeigen))
+                    try #require(zug(.prüfen(2, .gleich)) == true)
+                    let vergleich = try text()
+                    #expect(vergleich.contains(q.lösung) && vergleich.contains(q.zeigen))
+                    try #require(zug(.einschätzen(.gezeigt)) == true)
+                    let b = try #require(heft.letztes(ort, q.code))
+                    #expect(b.abgaben.map(\.hilfen) == [0, 2])
+                    #expect(b.abgaben.map(\.vorlesen) == [mitTon, mitTon])
+                    #expect(heft.termin(id, jetzt: 100) == 86500)
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 724)
+    }
+
+    @Test func zahlenschrittePruefenReihenfolgeHerkunftUndZeit() throws {
+        var h = Zahlenheft()
+        let id = h.nächste(.luzern, "MA.1.A.1.a")
+        func zug(_ s: Zahlenheft.Zug, _ soll: Bool) throws {
+            let alt = h
+            let ok = h.anwenden(id, s, ort: .luzern, klasse: 1, zeit: 101)
+            try #require(ok == soll)
+            if !soll { #expect(alt == h) }
+        }
+        for (k, ort, klasse, zeit) in [(id, Reisekanton.bern, 1, Int64(101)), (id, .luzern, 2, 101),
+             (id, .luzern, 1, -1), (id, .luzern, 1, 253_402_300_800),
+             (h.nächste(.luzern, "D.1.A.1.a"), .luzern, 1, 101),
+             (h.nächste(.luzern, "unbekannt"), .luzern, 1, 101)] {
+            let ok = h.anwenden(k, .starten, ort: ort, klasse: klasse, zeit: zeit)
+            #expect(!ok && h.blätter.isEmpty)
+        }
+        try zug(.prüfen(1, .gleich), false)
+        try zug(.starten, true)
+        try zug(.starten, false)
+        try zug(.einschätzen(.üben), false)
+        try zug(.hilfe(2), false)
+        try zug(.prüfen(2, .gleich), false)
+        try zug(.hören, true)
+        try zug(.hören, false)
+        try zug(.hilfe(1), true)
+        try zug(.hilfe(1), false)
+        try zug(.prüfen(1, .grösser), true)
+        try zug(.prüfen(1, .gleich), false)
+        try zug(.prüfen(2, .kleiner), true)
+        try zug(.auflösen, false)
+        try zug(.hilfe(2), false)
+        try zug(.prüfen(3, .gleich), false)
+        try zug(.einschätzen(.üben), true)
+        try zug(.einschätzen(.gezeigt), false)
+        let b = try #require(h.blätter.last)
+        #expect(b.rückmeldung?.contains("zwischen") == true)
+        let anders = try #require(Zahlenauftrag.finden("MA.1.A.1.b"))
+        #expect(anders.lesetext(b) == nil)
+    }
+
+    @Test func zahlentermineBehaltenFruehereFristUndWertenUhrsprungNichtAlsPause() throws {
+        var h = Zahlenheft()
+        let code = "MA.1.A.1.a"
+        func runde(_ zeit: Int64, _ art: Zahlenheft.Angabe, ton: Bool) throws -> Zahlenheft.Kennung {
+            let id = h.nächste(.luzern, code)
+            var züge: [Zahlenheft.Zug] = [.starten]
+            if ton { züge.append(.hören) }
+            züge += [.prüfen(1, .gleich), .einschätzen(art)]
+            for s in züge {
+                let ok = h.anwenden(id, s, ort: .luzern, klasse: 1, zeit: zeit)
+                try #require(ok)
+            }
+            return id
+        }
+        let a = try runde(100, .gezeigt, ton: true)
+        #expect(h.termin(a, jetzt: 100) == 86500)
+        let b = try runde(200, .gezeigt, ton: false)
+        #expect(h.termin(a, jetzt: 200) == nil && h.termin(b, jetzt: 200) == 86500)
+        #expect(h.blätter.last?.schonGeübt == true)
+        let c = try runde(86500, .gezeigt, ton: false)
+        #expect(h.termin(c, jetzt: 86500) == 345700)
+        #expect(h.termin(c, jetzt: 86499) == nil)
+        h.gerätezeit(4)
+        #expect(h.termin(c, jetzt: 500000) == nil)
+        let d = try runde(500000, .offen, ton: false)
+        #expect(h.termin(d, jetzt: 500000) == 586400)
+        let e = try runde(0, .gezeigt, ton: false)
+        #expect(h.termin(e, jetzt: 900000) == nil)
+        let f = try runde(253_402_300_799, .gezeigt, ton: false)
+        #expect(h.termin(f, jetzt: 253_402_300_799) == nil)
+    }
+
+    @Test func zahlenspielstandNachNeustartUndProfilwechselOhneRohwert() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: basis, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        func speicher(_ profil: String) throws -> Reisespeicher {
+            try Reisespeicher(basis: basis, profileID: profil) { $0.base64EncodedString() }
+        }
+        let archiv = try speicher("hase")
+        var h = Lernreise()
+        let id = h.zahlenheft.nächste(.luzern, "MA.1.A.1.a")
+        func speichern(_ schritt: Lernreise.Aktion) throws {
+            let alt = h
+            try spiel(&h, schritt, Int64(h.schritte.count + 1))
+            try archiv.speichern(h, nach: alt)
+            let neu = try speicher("hase").laden()
+            #expect(neu == h)
+            h = neu
+        }
+        try speichern(.zahlenaufgabeV1(id, .starten))
+        try speichern(.zahlenaufgabeV1(id, .prüfen(1, .grösser)))
+        try speichern(.zahlenaufgabeV1(id, .hilfe(1)))
+        #expect(h.weiterlernen.first?.weg == .zahlenaufgabe(id))
+        #expect(h.weiterlernen.first?.hinweis.contains("zweites Mal") == true)
+        try speichern(.profil(.bern, 1))
+        #expect(h.weiterlernen.isEmpty && h.zahlenheft.letztes(.bern, id.code) == nil)
+        let fremd = h.anwenden(.zahlenaufgabeV1(id, .auflösen), zeit: 5)
+        #expect(!fremd)
+        try speichern(.profil(.luzern, 1))
+        #expect(h.weiterlernen.first?.weg == .zahlenaufgabe(id))
+        try speichern(.zahlenaufgabeV1(id, .prüfen(2, .gleich)))
+        #expect(h.weiterlernen.first?.hinweis.contains("Zeige") == true)
+        try speichern(.zahlenaufgabeV1(id, .einschätzen(.gezeigt)))
+        #expect(h.weiterlernen.isEmpty)
+        let fremdesHeft = try speicher("vogel").laden()
+        #expect(fremdesHeft.zahlenheft.blätter.isEmpty)
+        let bericht = try #require(h.bericht(teile: [.stationen]))
+        #expect(bericht.contains("Abgabe 1 · Zahl grösser") && bericht.contains("Abgabe 2 · Zahl passt"))
+        #expect(bericht.contains("Hilfen 0 von 2") && bericht.contains("Hilfen 1 von 2"))
+        #expect(h.bericht(teile: [.kurz]) == nil)
+        try archiv.löschen(h)
+        let leer = try speicher("hase").laden()
+        #expect(leer == Lernreise())
+    }
+
+    @Test func zahlenselbstvergleichBleibtVonDerStationUndVonAbgabenGetrennt() throws {
+        var h = Lernreise()
+        let alt = try löse(&h, "MA.1.A.1.a")
+        let station = try #require(h.stationen.letzter(.luzern, alt.code))
+        let id = h.zahlenheft.nächste(.luzern, alt.code)
+        try spiel(&h, .zahlenaufgabeV1(id, .starten))
+        try spiel(&h, .zahlenaufgabeV1(id, .auflösen))
+        try spiel(&h, .zahlenaufgabeV1(id, .einschätzen(.offen)))
+        let b = try #require(h.zahlenheft.blätter.last)
+        #expect(b.abgaben.isEmpty && b.selbstVerglichen && b.bericht.contains("Keine Zahl abgegeben"))
+        #expect(h.stationen.letzter(.luzern, alt.code) == station)
+        #expect(h.zahlenheft.termin(id, jetzt: 100) == 86500)
+    }
+
     @Test func ersteFrageOderZweiteArbeitIstEineWahlOhneEintrag() throws {
         for ort in Reisekanton.allCases {
             var h = Lernreise()

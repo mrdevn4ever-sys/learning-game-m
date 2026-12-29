@@ -64,6 +64,7 @@ public struct Lernreise: Equatable, Sendable {
         case spracheV1(Reisekanton, Int, Int, Sprachjournal.Inhalt)
         case deutschpaarV1(Paarjournal.Kennung, Paarjournal.Schritt)
         case mathepaarV1(Mathejournal.Kennung, Mathejournal.Schritt)
+        case zahlenaufgabeV1(Zahlenheft.Kennung, Zahlenheft.Zug)
         case atelierV1(Atelierplan.Ziel, Atelierplan.Zug)
         case denkV1(Denkkennung, Denkaktion)
         case fallprobeV1(Fallheft.ID, Fallheft.Zug)
@@ -112,6 +113,7 @@ public struct Lernreise: Equatable, Sendable {
     public private(set) var sprache = Sprachjournal()
     public private(set) var deutschjournal = Paarjournal(fach: .deutsch)
     public private(set) var mathejournal = Mathejournal()
+    public private(set) var zahlenheft = Zahlenheft()
     public private(set) var atelier = Atelierplan()
     public private(set) var denkbuch = Denkbuch()
     public private(set) var fallheft = Fallheft()
@@ -227,6 +229,9 @@ public struct Lernreise: Equatable, Sendable {
                   sprache.eintragen(inhalt, ort: ort, klasse: klasse, nummer: nummer, zeit: zeit) else { return false }
         case .deutschpaarV1(let id, let schritt):
             guard runde == nil, deutschjournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
+                else { return false }
+        case .zahlenaufgabeV1(let id, let zug):
+            guard runde == nil, zahlenheft.anwenden(id, zug, ort: kanton, klasse: stufe, zeit: zeit)
                 else { return false }
         case .mathepaarV1(let id, let schritt):
             guard runde == nil, mathejournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, zeit: zeit)
@@ -433,6 +438,7 @@ public struct Lernreise: Equatable, Sendable {
         zieljournal.gerätezeit(zeit)
         deutschjournal.gerätezeit(zeit)
         mathejournal.gerätezeit(zeit)
+        if case .zahlenaufgabeV1 = aktion { } else { zahlenheft.gerätezeit(zeit) }
         fallheft.gerätezeit(zeit)
         stationen.gerätezeit(zeit)
         forschen.gerätezeit(zeit)

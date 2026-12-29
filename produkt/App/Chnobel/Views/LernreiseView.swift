@@ -416,7 +416,7 @@ struct LernreiseView: View {
         case .ausflug: ausflug = true
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
         case .frei(let id): freifrage = Freifrage.finden(id.ziel)
-        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .labor: einstieg = stelle
+        case .fallprobe, .denk, .ziel, .station, .forschen, .deutschpaar, .mathepaar, .zahlenaufgabe, .labor: einstieg = stelle
         }
     }
 
@@ -472,6 +472,15 @@ struct LernreiseView: View {
         case .deutschpaar(let id):
             StationenView(fach: .deutsch, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startpaar: id) { senden($0, aus: stelle) }
+        case .zahlenaufgabe(let id):
+            if let auftrag = Zahlenauftrag.finden(id.code), id.kanton == heft.kanton, auftrag.klasse == heft.stufe {
+                Zahlenblatt(auftrag: auftrag, heft: heft.zahlenheft, ort: heft.kanton,
+                            beschäftigt: beschäftigt, verfügbar: status == .bereit) { aktion in
+                    senden(aktion, aus: stelle)
+                }
+            } else {
+                ContentUnavailableView("Zahlenaufgabe nicht verfügbar", systemImage: "questionmark.circle")
+            }
         case .mathepaar(let id):
             StationenView(fach: .mathematik, heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           startpaar: id) { senden($0, aus: stelle) }
@@ -1167,6 +1176,19 @@ struct LernreiseView: View {
                         }
                     }
                 }.accessibilityIdentifier("eltern-deutschpaar")
+            }
+            if !heft.zahlenheft.blätter.isEmpty {
+                DisclosureGroup("Zahlenaufgaben · \(heft.zahlenheft.blätter.count) Versuche") {
+                    Text("Die letzten 20 begonnenen Versuche. Der Bericht unter «Lernstationen» enthält alle Versuche. Das Heft speichert den Vergleich, die benutzten Hilfen und die eigene Einschätzung. Aus einem Treffer kann man den gesuchten Wert ableiten.")
+                    ForEach(Array(heft.zahlenheft.blätter.suffix(20).reversed())) { b in
+                        if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }
+                        if let q = Zahlenauftrag.finden(b.id.code) {
+                            Text(q.titel).font(.headline)
+                            Text(q.frage)
+                        }
+                        Text(b.bericht)
+                    }
+                }.accessibilityIdentifier("eltern-zahlenaufgaben")
             }
             if !heft.mathejournal.einträge.isEmpty {
                 DisclosureGroup("Mathe vertiefen · \(heft.mathejournal.einträge.count) Aufgabenpaare") {

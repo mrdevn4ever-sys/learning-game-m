@@ -1,3 +1,5 @@
+import AVFoundation
+import Combine
 import SwiftUI
 import TaskEngine
 
@@ -23,6 +25,7 @@ struct StationenView: View {
     }
     @State private var übung: Denkangebot?
     @State private var abstecher: Stationsplus?
+    @State private var zahlenauswahl: Zahlenauftrag?
     @State private var lesen: Stationsjournal.Kennung?
     let senden: (Lernreise.Aktion) -> Void
     @State private var seite: Stationsjournal.Kennung?
@@ -137,6 +140,20 @@ struct StationenView: View {
             .disabled(beschäftigt)
             .accessibilityHidden(phase != .active)
             .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        }
+        .sheet(item: $zahlenauswahl) { q in
+            if fach == .mathematik, q.klasse == heft.stufe {
+                Zahlenblatt(auftrag: q, heft: heft.zahlenheft, ort: kanton,
+                            beschäftigt: beschäftigt, verfügbar: verfügbar) { aktion in
+                    guard phase == .active, verfügbar, !beschäftigt, !schreibtHeft, !ungesichert,
+                          zahlenauswahl?.id == q.id, übung == nil, abstecher == nil,
+                          case .zahlenaufgabeV1(let id, _) = aktion,
+                          id.kanton == kanton, id.code == q.code else { return }
+                    senden(aktion)
+                }.id(kanton.rawValue + q.code)
+            } else {
+                ContentUnavailableView("Die Auswahl hat sich geändert", systemImage: "arrow.clockwise")
+            }
         }
         .sheet(item: $abstecher) { ziel in
             if seite == ziel.von, heft.erreichbar(ziel), let s = Lernstation.finden(ziel.von.code) {
@@ -322,7 +339,11 @@ struct StationenView: View {
                           journal: journal, fortsetzung: startkennung == nr || (beleg == nil && b.musik?.wahl != nil),
                           nurSichern: !verfügbar, bewusstLesen: lesen == nr, angebot: heft.denkangebot(nr),
                           übt: übung != nil || abstecher != nil || umstieg != nil,
-                          wege: heft.zusatzwege(nr), besuchen: { ziel in
+                          wege: heft.zusatzwege(nr), zahlen: { q in
+                guard verfügbar, !beschäftigt, phase == .active, !schreibtHeft, !ungesichert,
+                      seite == nr, nr.code == q.code, abstecher == nil, übung == nil else { return }
+                zahlenauswahl = q
+            }, besuchen: { ziel in
                 guard verfügbar, !beschäftigt, phase == .active, !schreibtHeft,
                       seite == nr, nr == ziel.von, abstecher == nil, übung == nil, heft.erreichbar(ziel) else { return }
                 abstecher = ziel
@@ -471,6 +492,9 @@ struct StationenView: View {
                     sucht = false
                     paarcode = $0
                 }
+            }
+            if !paare, fach == .mathematik, !liste.isEmpty {
+                zahlenbereich(liste, jetzt)
             }
             if !paare && !fällig.isEmpty {
                 Section("Jetzt wiederholen · \(fällig.count)") {
@@ -680,6 +704,7 @@ private struct Stationsblatt: View {
     let angebot: Denkangebot?
     let übt: Bool
     let wege: [Stationsplus]
+    let zahlen: (Zahlenauftrag) -> Void
     let besuchen: (Stationsplus) -> Void
     let ausprobieren: (Denkangebot) -> Void
     let senden: (Stationsjournal.Schritt) -> Void
@@ -1372,6 +1397,20 @@ private struct Stationsblatt: View {
                 Text("Du kommst danach zu dieser Antwort zurück. Schritte aus der Übung stehen getrennt im Heft.")
                     .font(.callout)
             }.padding(14).background(.blue.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+        }
+        if s.fach == .mathematik, !nurSichern, !ungesichert, let q = Zahlenauftrag.finden(s.code) {
+            Button {
+                anhalten()
+                schreibt = false
+                schreibtEntwurf = false
+                zahlen(q)
+            } label: {
+                Label("Neue Frage · Zahl selbst finden", systemImage: "number.square")
+                    .multilineTextAlignment(.leading).frame(minHeight: 48)
+            }
+            .disabled(schreibtHeft)
+            .accessibilityIdentifier("station-zahlenaufgabe")
+            Text("Diese Aufgabe hat einen eigenen Eintrag im Heft. Die erste Antwort bleibt bestehen.").font(.callout)
         }
         let idee = journal.rückblick(b.id)
         if let idee {
@@ -2607,5 +2646,304 @@ private struct Erklärblatt: View {
         status = "Bereite den Ton vor …"
         ton.sprich(versuch.vorlesen, stimmenID: stimme, gestartet: { status = "Ton gestartet" },
                    fehlt: { status = "Ton fehlt. Der Schritt steht auf der Karte." })
+    }
+}
+
+extension StationenView {
+    @ViewBuilder private func zahlenbereich(_ stationen: [Lernstation], _ jetzt: Int64) -> some View {
+        let daten = stationen.compactMap { Zahlenauftrag.finden($0.code) }
+        let fällig = daten.filter { q in
+            guard let b = heft.zahlenheft.letztes(kanton, q.code),
+                  let ab = heft.zahlenheft.termin(b.id, jetzt: jetzt) else { return false }
+            return ab <= jetzt
+        }
+        if !daten.isEmpty {
+            Section("Zahl selbst finden") {
+                if let q = fällig.first {
+                    Button {
+                        sucht = false
+                        zahlenauswahl = q
+                    } label: {
+                        Label("Wiederholen · " + q.titel, systemImage: "arrow.clockwise")
+                            .frame(minHeight: 44)
+                    }.accessibilityIdentifier("zahlenaufgabe-faellig")
+                }
+                DisclosureGroup("Zahlenaufgaben · \(daten.count)") {
+                    Text("Jede Aufgabe hat zwei Hilfen und einen eigenen Lösungsweg. Die Eingabe bleibt auf dem Blatt. Dein Heft merkt sich das Ergebnis des Vergleichs.").font(.callout)
+                    ForEach(daten) { q in
+                        Button {
+                            sucht = false
+                            zahlenauswahl = q
+                        } label: {
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(q.titel).font(.headline)
+                                Text(q.code).font(.caption)
+                                if let b = heft.zahlenheft.letztes(kanton, q.code) {
+                                    if !b.fertig {
+                                        Text("Fortsetzen")
+                                    } else if let ab = heft.zahlenheft.termin(b.id, jetzt: jetzt) {
+                                        Text(ab <= jetzt ? "Wiederholen" : "Wieder ab " +
+                                            Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened))
+                                    } else { Text("Zeitpunkt offen") }
+                                }
+                            }.multilineTextAlignment(.leading).frame(minHeight: 44)
+                        }.accessibilityIdentifier("zahlenaufgabe-" + q.code)
+                    }
+                }.accessibilityIdentifier("zahlenaufgabe-liste")
+            }
+        }
+    }
+}
+
+@MainActor
+struct Zahlenblatt: View {
+    let auftrag: Zahlenauftrag
+    let heft: Zahlenheft
+    let ort: Reisekanton
+    let beschäftigt: Bool
+    let verfügbar: Bool
+    let senden: (Lernreise.Aktion) -> Void
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @State private var eingabe = ""
+    @State private var meldung = ""
+    @State private var ton = Vorleseauftrag()
+    @State private var stimme: String?
+    @State private var tonfehler = false
+    @State private var wunsch: Zahlenheft.Kennung?
+    @State private var letzteLösung = false
+    @State private var verwerfen = false
+    @FocusState private var schreibt: Bool
+    @AccessibilityFocusState private var fokus: Stelle?
+    private enum Stelle: Hashable { case oben, tipp, ergebnis, fehler, ende }
+    private var blatt: Zahlenheft.Blatt? { heft.letztes(ort, auftrag.code) }
+    private var bereit: Bool { verfügbar && !beschäftigt && phase == .active }
+    private var entwurf: Bool { !eingabe.isEmpty && blatt?.sichtbar == false }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(auftrag.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                        .accessibilityFocused($fokus, equals: .oben)
+                    if !verfügbar {
+                        Text("Schritt nicht bestätigt. Schliesse die Aufgabe und prüfe dein Heft.").font(.headline)
+                    }
+                    if let b = blatt, !b.fertig || letzteLösung {
+                        arbeit(b)
+                    } else {
+                        einstieg
+                    }
+                }
+                .frame(maxWidth: 680, alignment: .leading).padding(20)
+                .buttonStyle(.bordered).controlSize(.large)
+                .disabled(!bereit)
+            }
+            .id(blatt?.id)
+            .navigationTitle("Zahl selbst finden")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") {
+                        stoppen()
+                        if entwurf { verwerfen = true } else { schliessen() }
+                    }.disabled(beschäftigt).accessibilityIdentifier("zahlenaufgabe-zu")
+                }
+            }
+        }
+        .interactiveDismissDisabled(beschäftigt || entwurf)
+        .alert("Eingabe verwerfen?", isPresented: $verwerfen) {
+            Button("Weiterarbeiten", role: .cancel) {}
+            Button("Verwerfen", role: .destructive) { eingabe = ""; schliessen() }
+        } message: { Text("Nur die unbestätigte Zahl verschwindet. Gesicherte Schritte bleiben im Heft.") }
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .task(id: phase) {
+            guard phase == .active else { return }
+            let id = await ton.stimme(für: ["de-CH", "de-DE"])
+            guard !Task.isCancelled else { return }
+            stimme = id
+            tonfehler = id == nil
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: RunLoop.main)) { _ in stoppen() }
+        .onChange(of: phase) {
+            if phase != .active { stoppen(); schreibt = false; stimme = nil }
+        }
+        .onDisappear { stoppen() }
+        .onChange(of: blatt) {
+            guard let b = blatt else { return }
+            if let wunsch, wunsch == b.id, b.vorlesen, !b.sichtbar {
+                self.wunsch = nil
+                sprechen(b)
+            } else {
+                stoppen()
+            }
+        }
+        .onChange(of: blatt?.id) {
+            letzteLösung = true
+            eingabe = ""
+            meldung = ""
+            fokus = .oben
+        }
+        .onChange(of: blatt?.hilfen) { fokus = .tipp }
+        .onChange(of: blatt?.abgaben.count) {
+            eingabe = ""
+            meldung = ""
+            if blatt?.abgaben.isEmpty == false { fokus = .ergebnis }
+        }
+        .onChange(of: blatt?.sichtbar) {
+            if blatt?.sichtbar == true {
+                letzteLösung = true
+                eingabe = ""
+                meldung = ""
+                fokus = .ergebnis
+            }
+        }
+        .onChange(of: blatt?.fertig) {
+            if blatt?.fertig == true { letzteLösung = true; fokus = .ende }
+        }
+    }
+
+    @ViewBuilder private var einstieg: some View {
+        Text("Schreibe eine Zahl. Du hast zwei Versuche. Danach kannst du deinen Weg zeigen.")
+        if let b = blatt {
+            termin(b)
+            Button("Letzte Lösung ansehen") { letzteLösung = true }
+        }
+        Text("Deine Zahl wird nicht ins Heft geschrieben. Es merkt sich den Vergleich, Hilfen und deine Einschätzung.").font(.callout)
+        starttaste
+    }
+
+    private var starttaste: some View {
+        Button {
+            guard bereit, blatt?.fertig != false else { return }
+            stoppen()
+            senden(.zahlenaufgabeV1(heft.nächste(ort, auftrag.code), .starten))
+        } label: {
+            Label(blatt == nil ? "Aufgabe starten" : "Erneut ohne Lösung beginnen", systemImage: "pencil")
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier("zahlenaufgabe-start")
+    }
+
+    @ViewBuilder private func arbeit(_ b: Zahlenheft.Blatt) -> some View {
+        Text(auftrag.frage).font(.title3.weight(.medium)).lineSpacing(4)
+            .accessibilityIdentifier("zahlenaufgabe-frage")
+        if b.hilfen > 0 {
+            Text("Tipp · " + auftrag.tipp)
+                .accessibilityFocused($fokus, equals: .tipp)
+            if b.hilfen == 2 { Text("Zweiter Schritt · " + auftrag.schritt) }
+        }
+        if let text = b.rückmeldung {
+            Text(text).font(.headline).accessibilityIdentifier("zahlenaufgabe-ergebnis")
+                .accessibilityFocused($fokus, equals: .ergebnis)
+        }
+        if b.sichtbar {
+            vergleich(b)
+        } else {
+            antwort(b)
+        }
+        Button {
+            guard bereit, stimme != nil else { return }
+            schreibt = false
+            if b.vorlesen || b.sichtbar {
+                sprechen(b)
+            } else {
+                wunsch = b.id
+                senden(.zahlenaufgabeV1(b.id, .hören))
+            }
+        } label: {
+            Label("Geöffneten Text hören", systemImage: "speaker.wave.2")
+        }.disabled(stimme == nil).accessibilityIdentifier("zahlenaufgabe-ton")
+        if tonfehler { Text("Der Ton ist nicht verfügbar. Du kannst den Text mitlesen.") }
+        Button("Ton stoppen") { stoppen() }.accessibilityIdentifier("zahlenaufgabe-stopp")
+    }
+
+    @ViewBuilder private func antwort(_ b: Zahlenheft.Blatt) -> some View {
+        if b.hilfen < 2 {
+            Button(b.hilfen == 0 ? "Tipp holen" : "Einen Schritt zeigen") {
+                eintragen(.hilfe(b.hilfen + 1), in: b)
+            }.accessibilityIdentifier("zahlenaufgabe-hilfe")
+        }
+        Text("Gib nur die ganze Zahl mit bis zu vier Ziffern ein. Vorlesen und Tipps zählen als Hilfe.").font(.callout)
+        TextField("Deine Zahl", text: $eingabe)
+            .keyboardType(.numberPad).textFieldStyle(.roundedBorder)
+            .focused($schreibt).autocorrectionDisabled()
+            .accessibilityIdentifier("zahlenaufgabe-feld")
+            .onChange(of: eingabe) { meldung = "" }
+        WertblattTaste(art: .ganz, titel: "Deine Zahl", kennung: "zahlenaufgabe-stift", wert: $eingabe) {
+            schreibt = false
+            stoppen()
+        }
+        if !meldung.isEmpty {
+            Text(meldung).accessibilityFocused($fokus, equals: .fehler)
+        }
+        Button(b.abgaben.isEmpty ? "Zahl prüfen" : "Korrektur prüfen") {
+            guard bereit, blatt == b else { return }
+            schreibt = false
+            stoppen()
+            guard let wert = auftrag.prüfen(eingabe) else {
+                meldung = "Schreibe eine bis vier Ziffern ohne Einheit. Dein Versuch bleibt offen."
+                fokus = .fehler
+                return
+            }
+            eintragen(.prüfen(b.abgaben.count + 1, wert), in: b)
+        }.buttonStyle(.borderedProminent).accessibilityIdentifier("zahlenaufgabe-pruefen")
+        Text("Beim Selbstvergleich siehst du die Lösung. Der Eintrag im Feld wird dann verworfen.").font(.callout)
+        Button("Ohne weitere Abgabe selbst vergleichen") {
+            eintragen(.auflösen, in: b)
+        }.accessibilityIdentifier("zahlenaufgabe-vergleichen")
+    }
+
+    @ViewBuilder private func vergleich(_ b: Zahlenheft.Blatt) -> some View {
+        if b.abgaben.isEmpty {
+            Text("Du vergleichst selbst.").font(.headline).accessibilityFocused($fokus, equals: .ergebnis)
+        }
+        Text(auftrag.lösung).padding().frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.indigo.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+            .accessibilityIdentifier("zahlenaufgabe-loesung")
+        Text("Zeige deinen Weg").font(.headline).accessibilityAddTraits(.isHeader)
+        Text(auftrag.zeigen).accessibilityIdentifier("zahlenaufgabe-zeigen")
+        if b.fertig {
+            if let a = b.angabe {
+                Text("Deine Angabe · " + a.text).accessibilityFocused($fokus, equals: .ende)
+            }
+            termin(b)
+            starttaste
+        } else {
+            Text("Wie ist es dir gelungen? Die App kann deine Erklärung nicht prüfen.").font(.callout)
+            ForEach(Zahlenheft.Angabe.allCases, id: \.rawValue) { a in
+                Button(a.text) { eintragen(.einschätzen(a), in: b) }
+                    .accessibilityIdentifier("zahlenaufgabe-" + a.rawValue)
+            }
+        }
+    }
+
+    private func termin(_ b: Zahlenheft.Blatt) -> some View {
+        TimelineView(.periodic(from: .now, by: 60)) { takt in
+            let jetzt = Int64(takt.date.timeIntervalSince1970)
+            if let ab = heft.termin(b.id, jetzt: jetzt) {
+                Text(ab <= jetzt ? "Bereit zum Wiederholen." : "Versuche dieselbe Aufgabe wieder ab " +
+                    Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened) + ". Du kannst auch jetzt üben.")
+            } else { Text("Der Zeitpunkt ist offen. Du kannst die Aufgabe wiederholen.") }
+        }
+    }
+
+    private func eintragen(_ zug: Zahlenheft.Zug, in b: Zahlenheft.Blatt) {
+        guard bereit, blatt == b else { return }
+        schreibt = false
+        stoppen()
+        senden(.zahlenaufgabeV1(b.id, zug))
+    }
+
+    private func sprechen(_ b: Zahlenheft.Blatt) {
+        guard phase == .active, blatt == b, let stimme, let text = auftrag.lesetext(b) else { return }
+        tonfehler = false
+        ton.sprich(Reisekarte.sprechtext(text, fach: .mathematik), stimmenID: stimme) { tonfehler = true }
+    }
+
+    private func stoppen() {
+        wunsch = nil
+        ton.stoppe()
     }
 }

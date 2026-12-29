@@ -16,6 +16,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case forschen(Forscherjournal.Kennung)
         case deutschpaar(Paarjournal.Kennung)
         case mathepaar(Mathejournal.Kennung)
+        case zahlenaufgabe(Zahlenheft.Kennung)
         case fallprobe(Fallheft.ID)
         case station(Stationsjournal.Kennung, Reisefach)
         case labor(String, Int)
@@ -50,6 +51,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         case .jahr(let k): "jahr-" + k.id
         case .forschen(let k): "forschen-\(kanton.rawValue)-\(k.fallID)-\(k.nummer)"
         case .deutschpaar(let k): "deutschpaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
+        case .zahlenaufgabe(let k): "zahlenaufgabe-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .mathepaar(let k): "mathepaar-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .fallprobe(let k): "fallprobe-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
         case .station(let k, _): "station-\(kanton.rawValue)-\(k.code)-\(k.nummer)"
@@ -68,6 +70,7 @@ enum Unterbruch: Hashable, Sendable {
     case forschen(Reisekanton, String)
     case deutschpaar(Reisekanton, String)
     case mathepaar(Reisekanton, String)
+    case zahlenaufgabe(Reisekanton, String)
     case fallprobe(Reisekanton, String)
     case station(Reisekanton, String), labor(Reisekanton, String)
 }
@@ -129,6 +132,14 @@ extension Lernreise {
             unterbrüche[.deutschpaar(kanton, id.code)] = deutschjournal.blatt(kanton, id.code).map {
                 let art = Deutschvertiefung.finden(id.code)?.bereich ?? "Deutsch"
                 return stelle(.deutschpaar($0.id), art + " · " + id.code, $0.hinweis)
+            }
+        case .zahlenaufgabeV1(let id, _):
+            let key = Unterbruch.zahlenaufgabe(kanton, id.code)
+            if let b = zahlenheft.letztes(kanton, id.code), !b.fertig {
+                let titel = Lernstation.finden(id.code)?.titel ?? id.code
+                unterbrüche[key] = stelle(.zahlenaufgabe(id), "Zahlenaufgabe · " + titel, b.fortsetzung)
+            } else {
+                unterbrüche[key] = nil
             }
         case .mathepaarV1(let id, _):
             unterbrüche[.mathepaar(kanton, id.code)] = mathejournal.blatt(kanton, id.code).map {
