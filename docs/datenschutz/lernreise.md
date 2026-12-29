@@ -303,3 +303,11 @@ Kennungen für den Sprung zum Rechenweg und den Fokus der Skizze gelten lokal f�
 Der Heftleser hält keine zweite Kopie eines Profils für die nächste Öffnung bereit. Ein abgebrochener Leseauftrag darf weder Daten noch Fehler in eine neue Ansicht übernehmen. Ein offener Löschauftrag bleibt erhalten. Die Auswahl der Standardstimmen erfolgt lokal. Nur die ausgewählten Kennungen gelangen zurück zur Ansicht. Die Auswahl wird beim Verlassen und bei Inaktivität verworfen.
 
 Die [Betriebsprobe](../lehrplan/betriebsmessung.md) verwendet künstliche Profile. Die Auswertung meldet Startabschnitte, Fortschritt beim Wegwechsel und vorgegebene Fehlergründe. Die Gerätedaten für die Zuordnung einer Speichermessung bleiben im Abgleich. Rohe Fehlermeldungen aus den Testwerkzeugen werden nicht in diesen Messbericht übernommen. Unabhängige Geräte- und Datenschutzprüfung offen.
+
+## Rückmeldung und Reihenfolge der Lernhinweise · 29. Dezember 2026
+
+Die Anzahl der vor einer Kartenabgabe bestätigten Lektionschecks ergibt sich beim Einlesen der bestehenden Schritte. Dafür erhält das gespeicherte Journal keine zusätzliche Eingabe. Bei einer Wiederaufnahme bleibt der Zeitpunkt der ersten Anzeige von der Reihenfolge der Bestätigungen getrennt. Der Aufruf einer älteren eigenen Angabe bleibt möglich.
+
+Beim [Vergleich nach einer abweichenden Antwort](../lehrplan/kontrollfragen.md) stammen die beiden vorgelesenen und eingeblendeten Vorschläge aus der Station. Der andere Vorschlag ist kein Zitat der Eingabe. Bei einem unbekannten Zahlenwert lässt sich aus dem Ergebnis auch nach mehreren Versuchen kein einzelner Wert ablesen. Der Bericht zählt die nachträglich geöffnete Hilfe nicht als vor der Abgabe genutzte Hilfe. Das Aufklappen der zusätzlichen Erklärung gilt nur in der aktiven Ansicht. Zwei gleiche gewählte Antworttexte belegen keine Fehlerursache.
+
+Beim Abruf der zweiten Aufgabe bleiben die früheren Vorschläge bis zur Rückkehr aus dem eigenen Blatt verborgen. Die neue Einschätzung betrifft nur die zweite Aufgabe. Für die [Geräteprüfung](../lehrplan/geraetecheck.md) sind synthetische Profile vorgesehen. Das Verhalten bei Unterbruch, fokussierten Elementen und tatsächlich hörbarer Sprache ist gesondert zu beobachten.

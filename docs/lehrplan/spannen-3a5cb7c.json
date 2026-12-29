@@ -1,0 +1,170 @@
+{
+  "authenticated": false,
+  "basis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "baum": "6b285d5c9d88e70798129ee7126c447623cfd692",
+  "bereiche": 2325,
+  "candidateApproved": false,
+  "erhaltungSha256": "4dbe4fb9e299e692148d9e07b0746765912dba3fe27234aabd7ebedd232658e0",
+  "geändert": 21,
+  "gruppen": {
+    "ausserhalb": {
+      "bereiche": 1645,
+      "geändert": 4,
+      "indexSha256": "afc9eb7b66c34681f8a659d423f0036402c08519b3eef53aeedfbdfca8754525",
+      "neu": 1638
+    },
+    "produkt/App": {
+      "bereiche": 221,
+      "geändert": 15,
+      "indexSha256": "aa98a028df86056a6447c0d71867cf6810e03cb5c055c2afc2ccf9a769dd0117",
+      "neu": 72
+    },
+    "produkt/Packages": {
+      "bereiche": 459,
+      "geändert": 2,
+      "indexSha256": "526187e2543c28874f951a0605742e5cec8b605cb1e41c1cbb0dd21d297d94d2",
+      "neu": 455
+    },
+    "produkt/vertraege": {
+      "bereiche": 0,
+      "geändert": 0,
+      "indexSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "neu": 0
+    },
+    "produkt/werkzeuge/referenz": {
+      "bereiche": 0,
+      "geändert": 0,
+      "indexSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "neu": 0
+    },
+    "produkt/werkzeuge/referenz_phase0": {
+      "bereiche": 0,
+      "geändert": 0,
+      "indexSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "neu": 0
+    },
+    "produkt/werkzeuge/steuerung": {
+      "bereiche": 0,
+      "geändert": 0,
+      "indexSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "neu": 0
+    }
+  },
+  "indexSha256": "c122769cf46d2efb6af0790bff8821934b7a202f06992c57f4189dceebc38a8b",
+  "integrationBlocked": true,
+  "inventarSha256": "f0aeafe06eb726ee25a4b9e560aa43d331c4f43f145121fda7728a96ad31b95d",
+  "mergeAuthorized": false,
+  "neu": 2165,
+  "pfade": 2186,
+  "releaseAuthorized": false,
+  "stand": "3a5cb7c2f0098e51622f3a7fc97429d29873291a",
+  "uploadAuthorized": false,
+  "version": 1,
+  "bestand": [
+    {
+      "bereiche": 2,
+      "indexSha256": "ca30769786049ce07bfcf68a5b90dcb0619fecdf4fb753d8c15a7d749b542b12",
+      "pfad": "README.md"
+    },
+    {
+      "bereiche": 1,
+      "indexSha256": "48f6eac43e21689e4d0b3b90d8d278ba092c76f526977a3cc385974606908632",
+      "pfad": "docs/rechteverzeichnis.md"
+    },
+    {
+      "bereiche": 36,
+      "indexSha256": "c4317e3cf66d0ac2cdc40a1d617754f0521bc55bbf67c83aeca48c3cbf03cafa",
+      "pfad": "produkt/App/Chnobel.xcodeproj/project.pbxproj"
+    },
+    {
+      "bereiche": 4,
+      "indexSha256": "b6d7cc9dea278bc416a049133dc63558115ad481bc4e00617d88a04ef268a08b",
+      "pfad": "produkt/App/Chnobel/ChnobelApp.swift"
+    },
+    {
+      "bereiche": 2,
+      "indexSha256": "521617c1b69b157eb8f2e78d08a9d6eaf9dc993fd023caf9838eefdbcd6c6923",
+      "pfad": "produkt/App/Chnobel/Info.plist"
+    },
+    {
+      "bereiche": 23,
+      "indexSha256": "0f1cd31a7f4b5f0d35989043e0128452dc0b4adad8ad4ae85c41a22952db79c8",
+      "pfad": "produkt/App/Chnobel/Persistence/Phase0ArchiveStore.swift"
+    },
+    {
+      "bereiche": 5,
+      "indexSha256": "ffdab5aeba390447dfc659e7988c22f972aa704f363e6016d616a83adc52150b",
+      "pfad": "produkt/App/Chnobel/Phase0Session.swift"
+    },
+    {
+      "bereiche": 4,
+      "indexSha256": "669af5f8dea7a8f476e999fc68279c98d02d5c92caa151c69d38dd92d26ea749",
+      "pfad": "produkt/App/Chnobel/Views/NotebookView.swift"
+    },
+    {
+      "bereiche": 7,
+      "indexSha256": "9f046f68372b15a73219635f657a84222891fa5b350e16a96c70aff386e2ec32",
+      "pfad": "produkt/App/Chnobel/Views/NumberPadView.swift"
+    },
+    {
+      "bereiche": 26,
+      "indexSha256": "058f262b6701058c015904e0fb6486d7949607ae7aa1915a6bac7b291ea845c2",
+      "pfad": "produkt/App/Chnobel/Views/Phase0NotebookView.swift"
+    },
+    {
+      "bereiche": 4,
+      "indexSha256": "d84d080ca17db29c4eb5278f1b19dc0fe530e3552007e08b93dfcc9c2ad6c08b",
+      "pfad": "produkt/App/Chnobel/Views/ReportView.swift"
+    },
+    {
+      "bereiche": 9,
+      "indexSha256": "aa6c1e245895fb6b6506cd37c97b76fe915433f3a0928c84de4370e262d55847",
+      "pfad": "produkt/App/ChnobelTests/Phase0StoreTests.swift"
+    },
+    {
+      "bereiche": 2,
+      "indexSha256": "7df6372b9fcf9031a0be5c453f9110ed7bec39b56a4f7d0b4261abc35d7b45d3",
+      "pfad": "produkt/App/ChnobelUITests/Phase0UITests.swift"
+    },
+    {
+      "bereiche": 14,
+      "indexSha256": "e08f9c2b2f558cd6328ba58c58110594980ee5f08fd38f2ca27df5ce7b0fdaa0",
+      "pfad": "produkt/App/README.md"
+    },
+    {
+      "bereiche": 2,
+      "indexSha256": "bf5b85f1f6c009669acb9426bb4e71469573c0e4d9c605066a6f526dfe9b8610",
+      "pfad": "produkt/App/RECHTE.md"
+    },
+    {
+      "bereiche": 4,
+      "indexSha256": "03323119689ab968f70bc31db8059b00b221b1968b19e23359f97232c5835594",
+      "pfad": "produkt/App/Tools/generate_project.py"
+    },
+    {
+      "bereiche": 7,
+      "indexSha256": "8dbead67df13dbd248c85baacd8e3376b868366ccffc56eca786565506e6854a",
+      "pfad": "produkt/App/Tools/verify_static.py"
+    },
+    {
+      "bereiche": 1,
+      "indexSha256": "570a2762a818b812b9612cd757305bb6c61f8e705359e65463db8c3d5c0da7da",
+      "pfad": "produkt/Packages/Sources/LearningEngine/LearningEngine.swift"
+    },
+    {
+      "bereiche": 3,
+      "indexSha256": "3e37cc4b5e58fdad0db82019d5893e2da54a0b4d2963ec3ff3f1a308f35fff73",
+      "pfad": "produkt/Packages/Sources/TaskEngine/TaskEngine.swift"
+    },
+    {
+      "bereiche": 2,
+      "indexSha256": "d12ce7bac880a4f4af986d456fc7dcd1e26c706957af1bd5e8e146e22bb323e3",
+      "pfad": "steuerung/BLOCKER.md"
+    },
+    {
+      "bereiche": 2,
+      "indexSha256": "29d9a4fc4366113a4336f8d3851f3a43dc94cb17406c96c238d7d551bd6ae68b",
+      "pfad": "steuerung/STATUS.md"
+    }
+  ]
+}

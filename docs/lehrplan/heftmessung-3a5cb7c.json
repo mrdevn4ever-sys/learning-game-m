@@ -1,0 +1,120 @@
+{
+  "produkt": "3a5cb7c2f0098e51622f3a7fc97429d29873291a",
+  "baum": "6b285d5c9d88e70798129ee7126c447623cfd692",
+  "werkzeuge": "bd0c6e62e215fe133f5321a6747ea279a4a7dc06",
+  "inventarSha256": "f0aeafe06eb726ee25a4b9e560aa43d331c4f43f145121fda7728a96ad31b95d",
+  "zeitpunkt": "2026-12-29T18:49:17.634Z",
+  "pakete": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392",
+    "tests": 2043,
+    "gruppen": 195
+  },
+  "stimmen": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417",
+    "simuliert": true,
+    "marker": "REISESTIMMEN-V1 3 3 9",
+    "modi": [
+      "-Onone",
+      "-O"
+    ],
+    "gesamterJobBestanden": false,
+    "quellprüfung": {
+      "gruppe": "phase0-ci",
+      "job": "162722717417",
+      "identitätenSha256": "6aa33e2836a787dc046628017a9ed28126a84efb21237a7b29298f1ac2cfd4cb",
+      "erwartet": 554,
+      "ausgeführt": 554,
+      "bestanden": 551,
+      "status": "FAIL",
+      "abweichungen": [
+        "test_phase0_binding.Phase0BindingTests.test_real_snapshot_and_all_qualified_definitions",
+        "test_phase0_preflight.SourceTests.test_actual_candidate_and_current_snapshot",
+        "test_phase0_revision_wiring.RevisionWiringTests.test_positive_current_s_to_c_retains_every_boundary"
+      ]
+    }
+  },
+  "auswertung": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588302309/job/162722857569",
+    "simuliert": true,
+    "grundfälle": 76,
+    "zuordnung": 100,
+    "startversuche": 5,
+    "abweichendeStartfolgen": 14,
+    "abweichendeWechsel": 7,
+    "fehlerMitGrund": 20,
+    "lücke": 1
+  },
+  "änderungsbereiche": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588699091/job/162724227174",
+    "gegenproben": 63
+  },
+  "simulator": {
+    "betrieb": {
+      "auftrag": "1be9281b8adb0fbb48d231eef4656994b9d9350a",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726",
+      "statusBeiErfassung": "queued",
+      "alsBestandenGezählt": false
+    },
+    "gruppen": {
+      "auftrag": "159f20db329a1f4ce356914cfe4d40e9e16e5c66",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008",
+      "statusBeiErfassung": "pending",
+      "alsBestandenGezählt": false
+    },
+    "geplanteFälle": 294,
+    "werte": null
+  },
+  "freigabe": false,
+  "kontrollfragen": {
+    "pakete": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392",
+    "kontrolle": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510",
+    "klassen": [
+      {
+        "klasse": 1,
+        "anzahl": 42,
+        "heft": "mathefragen-1.md"
+      },
+      {
+        "klasse": 2,
+        "anzahl": 30,
+        "heft": "mathefragen-2.md"
+      },
+      {
+        "klasse": 3,
+        "anzahl": 27,
+        "heft": "mathefragen-3.md"
+      },
+      {
+        "klasse": 4,
+        "anzahl": 24,
+        "heft": "mathefragen-4.md"
+      },
+      {
+        "klasse": 5,
+        "anzahl": 29,
+        "heft": "mathefragen-5.md"
+      },
+      {
+        "klasse": 6,
+        "anzahl": 29,
+        "heft": "mathefragen-6.md"
+      }
+    ],
+    "fehlerInKopien": 905,
+    "register": {
+      "LU": {
+        "stationen": 1281,
+        "mathematik": 181,
+        "fremdsprachen": 124
+      },
+      "BE": {
+        "stationen": 1281,
+        "mathematik": 181,
+        "fremdsprachen": 124
+      }
+    },
+    "hinweise": 362,
+    "quellenprüfung": false,
+    "unterrichtsprüfung": false
+  }
+}

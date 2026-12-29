@@ -4,7 +4,7 @@
 
 ## 73 Wortaufgaben neu gelöst
 
-[Produkt 5650a43](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5650a4320a36a68f71ccc54ebcd4548d360caf99) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195193) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425)
+[Produkt 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392) · [iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)
 
 Drei getrennte KI-Durchgänge erhielten je 25, 24 und 24 Fragen samt Eingabeformat ohne Lösungsschlüssel. Sie lieferten je eine Lösung und eine Gegenprobe. Die [73 Paare](../../produkt/Packages/Tests/TaskEngineTests/FreifrageTests.swift) sind im Pakettest nachvollziehbar. Alle Erstlösungen passen. Drei der Gegenproben treffen den Inhalt ebenfalls. Bei «vermutlich», «Mittwochs» und «Di.» erscheint nach der bestätigten Abgabe ein kurzer Schreibvergleich. Die übrigen Gegenproben verteilen sich auf 49 bekannte Abweichungen, eine Wortendung mit Rückfrage und 20 offene Eingaben. Diese Auswahl liefert keine Fehlerquote für den Unterricht.
 

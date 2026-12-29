@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Hilfe zur Kontrollfrage und Reihenfolge im Lernkompass · 29. Dezember 2026
+
+[Stand 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3a5cb7c.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008)
+
+Die [sechs Hefte](../docs/lehrplan/mathefragen.md) enthalten 181 Mathefragen mit je zwei Hilfen. Bei einer abweichenden Eingabe nennt die App die beiden vorgegebenen Antworten. Die [Hilfe zur zweiten Aufgabe](../docs/lehrplan/kontrollfragen.md) bleibt davon getrennt. Der [Lernkompass](../docs/lehrplan/lektionschecks.md) unterscheidet bei der Empfehlung die erste Anzeige einer Karte von der bestätigten Abgabe.
+
+Die [2’043 Swift-Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392) in 195 Gruppen prüfen unter anderem 2’562 Registerzuordnungen, die Vorlesetexte von 248 Sprachstationen und einen Wiedereinstieg nach einer Pause. Der [Heftabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) erkannte alle 905 Änderungen an Kopien. Die [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) meldet die drei historischen Konflikte. Die [Übersicht](../docs/lehrplan/heftmessung-3a5cb7c.json) trennt die Aufträge und ihre Aussagegrenzen.
+
+Als Nächstes die Ergebnisse von [Start, Ton, Ablage und Arbeitsspeicher](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726) und den Apple-Gruppen prüfen. Für [die Bedienprobe](../docs/lehrplan/geraetecheck.md) sind die neue Hilfe, Vorlesesprache und Rückkehr nach dem Zuklappen zu beobachten. Die fachliche Tiefe ausserhalb der Mathefragen, die offenen Unterrichts- und Geräteproben und der interne TestFlight-Build bleiben in Arbeit.
+
 ## Reiseheft öffnen und Vorlesesprachen wählen · 29. Dezember 2026
 
 [Stand 5650a43](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5650a4320a36a68f71ccc54ebcd4548d360caf99) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-5650a43.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425)

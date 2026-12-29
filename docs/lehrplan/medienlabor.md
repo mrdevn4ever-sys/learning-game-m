@@ -35,7 +35,7 @@ Das Heft öffnet die angefangene Runde beim nächsten freien Platz, bei der Prü
 
 Eine Wiederholung ist nach 72 Stunden vorgesehen, wenn die erste Zuordnung ohne inhaltliche Hilfe passte, das Beispiel zur Änderung geschlossen blieb und das Kind angibt, seinen Weg gezeigt zu haben. Sonst sind es 24 Stunden. Vorlesen ändert diese Frist nicht. Eine frühe Wiederholung kann den nächsten Termin vorziehen. Eine unbekannte oder rückwärts laufende Uhr lässt den Termin offen. Weiterüben ist jederzeit möglich.
 
-Der Bericht unterscheidet den ersten Versuch von einer Korrektur, die in der App genutzten Hilfen, das eigene Öffnen der Lösung und die Selbstauskunft zur praktischen Änderung. Die Karteikennungen erlauben die Rekonstruktion der Auswahl. Weitere Hilfen und der tatsächliche Ablauf am Tisch bleiben offen. [Geräteprüfung](geraetecheck.md) · [Daten und Löschung](../datenschutz/lernreise.md) · [Prüfnachweise](betriebsnachweis-5650a43.md).
+Der Bericht unterscheidet den ersten Versuch von einer Korrektur, die in der App genutzten Hilfen, das eigene Öffnen der Lösung und die Selbstauskunft zur praktischen Änderung. Die Karteikennungen erlauben die Rekonstruktion der Auswahl. Weitere Hilfen und der tatsächliche Ablauf am Tisch bleiben offen. [Geräteprüfung](geraetecheck.md) · [Daten und Löschung](../datenschutz/lernreise.md) · [Prüfnachweise](betriebsnachweis-3a5cb7c.md).
 
 ## Die 21 Verständnisfragen und ihre Übungsgeräte
 

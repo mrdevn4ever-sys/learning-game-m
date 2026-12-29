@@ -1,0 +1,2151 @@
+{
+  "info": {
+    "dateien": 354,
+    "nachArt": {
+      "line_string_literal": 27301,
+      "multi_line_string_literal": 16,
+      "raw_string_literal": 165
+    },
+    "nachOrdner": {
+      "produkt/App/Chnobel/": 9444,
+      "produkt/Packages/Sources/": 18038
+    },
+    "offen": 27482,
+    "schema": "c5671dc3525e50f305a5c04341f27a17bcdcbae4",
+    "stand": "3a5cb7c2f0098e51622f3a7fc97429d29873291a",
+    "standzeit": "2026-12-29T19:40:50+01:00",
+    "zeilenSHA256": "0a5fb6bbca12b847882179afcad0838082e9e0537bac31aa154f83a499b8ab1a"
+  },
+  "werkzeuge": "bd0c6e62e215fe133f5321a6747ea279a4a7dc06",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510",
+  "quellen": {
+    "steuerung/werkzeuge/lernreise/swifttexte/swifttexte.py": "bcb80aea39f4f261986e152dd52a8e0b93a5b9be",
+    "steuerung/werkzeuge/lernreise/swifttexte/test_swifttexte.py": "405f0af690cb72bcb0af2f1c6379d8117df25602"
+  },
+  "dateien": [
+    {
+      "blob": "ab22225573db58f7fd40e6081e814b1a1a7f3a06",
+      "datei": "produkt/App/Chnobel/ChnobelApp.swift",
+      "stellen": 14,
+      "zeilenSHA256": "a8537e785a4b4322a0319a30a485533bacf7d62c365f533c7a44c6d0fac25001"
+    },
+    {
+      "blob": "6b5929b487e4f132954e5f9d68069686cdcbbb17",
+      "datei": "produkt/App/Chnobel/NotebookSession.swift",
+      "stellen": 2,
+      "zeilenSHA256": "a576db698e44119dd9303c77996cfb80fdd5787008d029751081f69ac70aedb3"
+    },
+    {
+      "blob": "b1e2bd1d66c83d17e7ce3becce84d58f567146af",
+      "datei": "produkt/App/Chnobel/Persistence/NotebookStore.swift",
+      "stellen": 7,
+      "zeilenSHA256": "4dcebe3c13dce9190b365605e246603da327a704ee20618d5c793e09655d81f2"
+    },
+    {
+      "blob": "a02b4ac33ef3fb3097741dc2f115bf39533037e5",
+      "datei": "produkt/App/Chnobel/Persistence/Phase0ArchiveStore.swift",
+      "stellen": 47,
+      "zeilenSHA256": "bbd16ad9368098ea22452a33c8defb96a9237e7a6c1d59d5c896e67c0ba9f1db"
+    },
+    {
+      "blob": "89575e18db76f8ed7706b860beb4252c09499368",
+      "datei": "produkt/App/Chnobel/Persistence/Profilverwaltung.swift",
+      "stellen": 1,
+      "zeilenSHA256": "ed7dcbe880616dd9f996f977626f5679d804731d6430b248105f1af12f259afb"
+    },
+    {
+      "blob": "5bdc70ffe4aec0559fa5c48d7df10632edfbac17",
+      "datei": "produkt/App/Chnobel/Phase0Session.swift",
+      "stellen": 241,
+      "zeilenSHA256": "b22d3a6c7ca3d6ce0f9ba1d03e66383edae52238fa8b849d4dc5feb67b933525"
+    },
+    {
+      "blob": "da83f1614c935c1750b202d7a153a5d6c0aeafad",
+      "datei": "produkt/App/Chnobel/Views/ArgumenthilfeView.swift",
+      "stellen": 68,
+      "zeilenSHA256": "ccce47d898446eb7fae093a2cb6c628e60cfbd6285335eccacc18f18c512fd2f"
+    },
+    {
+      "blob": "1e22a59ac9aa5242b4b0c5edd0b24cf488b86d96",
+      "datei": "produkt/App/Chnobel/Views/AuftragsprobeView.swift",
+      "stellen": 42,
+      "zeilenSHA256": "d1da047ad6acfab6c4595a06420fe57e9676ce499509aba5355421a27f3f5caa"
+    },
+    {
+      "blob": "c98439e60d9e11155ba567b5c38d1a447671b10b",
+      "datei": "produkt/App/Chnobel/Views/BauatelierView.swift",
+      "stellen": 119,
+      "zeilenSHA256": "6726b582efdc4f3b07ab3c274ad066ec777d917cfaef968ee88d832ad2493c48"
+    },
+    {
+      "blob": "8563c6e663ca86fcd26a32261ba766ad0c079630",
+      "datei": "produkt/App/Chnobel/Views/BewegungsfolgeView.swift",
+      "stellen": 29,
+      "zeilenSHA256": "9819b5c368064d4854b0d0807371fdfcbd80116787ae0afdf022cd9e4e0c0cf8"
+    },
+    {
+      "blob": "7c7c2ee5faef4817292d1e92cbdd48239359c7b4",
+      "datei": "produkt/App/Chnobel/Views/BildatelierView.swift",
+      "stellen": 80,
+      "zeilenSHA256": "d62b114a67b2502d0b44686ea01f1a51c07d231d2a508b8dacb6b8569cb92ec1"
+    },
+    {
+      "blob": "7c73dba100deaeeb7c28b1d0a71a7a9e1d743f83",
+      "datei": "produkt/App/Chnobel/Views/BildfundView.swift",
+      "stellen": 49,
+      "zeilenSHA256": "d723bb3350bf420bbbfd9b59187ebe04618b69909beda2fbc9dacb979d8a0413"
+    },
+    {
+      "blob": "a2ab0535f7a118e0a65dcb834a2d5ec64f314f6f",
+      "datei": "produkt/App/Chnobel/Views/Bildmotiv.swift",
+      "stellen": 45,
+      "zeilenSHA256": "790c953f49dfbdface002eefd20cb2993ee06f6a7bb9d33e9cbe014b1cce73eb"
+    },
+    {
+      "blob": "8e3cf2ca3e9d113ad5ceea06682c287ec2acaf9a",
+      "datei": "produkt/App/Chnobel/Views/BildwegView.swift",
+      "stellen": 165,
+      "zeilenSHA256": "041cc5ad0c29d513ce25a73da3ef9c59abd387ebfe2105d6010440018bc641c5"
+    },
+    {
+      "blob": "12fd971cc42da47cfa59880cc9192bd1531c6429",
+      "datei": "produkt/App/Chnobel/Views/BildweltAlltag.swift",
+      "stellen": 24,
+      "zeilenSHA256": "f1eb4527e1510cc3ba659d82e669955ba9e33d93cf5bdee963d4143b9da2c849"
+    },
+    {
+      "blob": "5a9b857c5b8e171cd98513edd0baf1033b572015",
+      "datei": "produkt/App/Chnobel/Views/BildweltNatur.swift",
+      "stellen": 24,
+      "zeilenSHA256": "b19a720c22712e0d4665ae374edccd9f5b0c9c599004b3d4093ce1204d35446b"
+    },
+    {
+      "blob": "6926420c36a713279419a8861b7016e5a60f5f68",
+      "datei": "produkt/App/Chnobel/Views/BruchEingabe.swift",
+      "stellen": 8,
+      "zeilenSHA256": "250ab76a431d7dacd6e56dad28b1ce62e05101ace8ea808b19ec0e61662b3260"
+    },
+    {
+      "blob": "959ae8163693bd05b48424d34f9358757b6d630e",
+      "datei": "produkt/App/Chnobel/Views/BruchwerkstattView.swift",
+      "stellen": 136,
+      "zeilenSHA256": "16148706ea6d82ed9ae3015de3220c2328c6c86b810d661b9adfc7d8ef7f7410"
+    },
+    {
+      "blob": "57a5038260e6e8cba338e7768bd6bf91850e1c4e",
+      "datei": "produkt/App/Chnobel/Views/FachwerkstattView.swift",
+      "stellen": 105,
+      "zeilenSHA256": "a6dcc02b7b7c8b0dcde6da8fd03c6ee579f158f179c965339f4e16e613a0b596"
+    },
+    {
+      "blob": "0b4d4ad2d9d714d293aec617647ba405aeabb77e",
+      "datei": "produkt/App/Chnobel/Views/FaltprobeView.swift",
+      "stellen": 38,
+      "zeilenSHA256": "514cac889510b7496a5edb7bc3d6761bcc36a759fce49e730d3394746e051e47"
+    },
+    {
+      "blob": "99c72c51aec12ac9ba2b65ba95ee7d367dace8b1",
+      "datei": "produkt/App/Chnobel/Views/ForscherView.swift",
+      "stellen": 256,
+      "zeilenSHA256": "3d905f3aca9bc6f8a4789392cb9088f4c945bbcf9c3f14588665fe4f7eb7aad3"
+    },
+    {
+      "blob": "049f6a5139b8f5f9ee596d0f8fd2b3048e985211",
+      "datei": "produkt/App/Chnobel/Views/Forschertisch.swift",
+      "stellen": 95,
+      "zeilenSHA256": "0ed25116913f6e4b9b946e4e90747884c60e19d9311e0e9c6f965d9733cdaacc"
+    },
+    {
+      "blob": "a7f76a8712f5cee70ac56e6b0d8736c577c7deef",
+      "datei": "produkt/App/Chnobel/Views/GrundkursView.swift",
+      "stellen": 32,
+      "zeilenSHA256": "7afb5f01f61f7fbabd1ed0efcab529f9edca3c0bf90daf50bdb4f89991f9c6ce"
+    },
+    {
+      "blob": "9eb154bbaa906de37a07f783f3400c62524e06a9",
+      "datei": "produkt/App/Chnobel/Views/HausaufgabenView.swift",
+      "stellen": 308,
+      "zeilenSHA256": "a9e72cefa75dcf0c4917563092b5ff4acb0a3486c1a727485f82c7cd62aa5d5a"
+    },
+    {
+      "blob": "48298220e6dac1888048e549264622ce008ed27d",
+      "datei": "produkt/App/Chnobel/Views/KlangrasterView.swift",
+      "stellen": 103,
+      "zeilenSHA256": "5605b650baa9b34d0f3b2b201c85c4f5eff2f2f957b8e43d17558256314eb307"
+    },
+    {
+      "blob": "aa97eeff2d438e9fcbc71d33330341b9db062639",
+      "datei": "produkt/App/Chnobel/Views/KontrasttafelView.swift",
+      "stellen": 72,
+      "zeilenSHA256": "31cc329c1b8dc76c09808d5042f6779f0053d64f9e93c72c3f3efdbf971e8b13"
+    },
+    {
+      "blob": "30947643cb25e91a594c00a6db68c774c49fe368",
+      "datei": "produkt/App/Chnobel/Views/LegeprobeView.swift",
+      "stellen": 31,
+      "zeilenSHA256": "360b637f558e99616f078acb7ae7460c88367361f9ff45e683953f55f0bb9f5c"
+    },
+    {
+      "blob": "5bb20bf58ead2d5b82ca10d450cb57ea0190cf05",
+      "datei": "produkt/App/Chnobel/Views/LegewegView.swift",
+      "stellen": 79,
+      "zeilenSHA256": "c5c1c618c011a16e3eb75046f14a9a0117ab4b1f8920bc095b5167574d2700ea"
+    },
+    {
+      "blob": "3691d2f561f7bb8d409f132809b0289d73f824fa",
+      "datei": "produkt/App/Chnobel/Views/LernkompassView.swift",
+      "stellen": 371,
+      "zeilenSHA256": "8b25b3bc1243dc15483bf0c42daafe367dcc74625c6ce5805b76e1c26ec40d95"
+    },
+    {
+      "blob": "8eadab7fc873bbb5706ae65997fd2a643c602b38",
+      "datei": "produkt/App/Chnobel/Views/LernmaterialView.swift",
+      "stellen": 642,
+      "zeilenSHA256": "7a1dea034270252a740ec19a27f9cb3c92179ab4471a2b972830bd848141eebc"
+    },
+    {
+      "blob": "1a6f8f51d30d739c78ac72cc458c7d177d6ce042",
+      "datei": "produkt/App/Chnobel/Views/LernpfadView.swift",
+      "stellen": 43,
+      "zeilenSHA256": "4512bb4759c130a6abb903f045e7b66b90cda60b349a10e3c1ca023ab610bc97"
+    },
+    {
+      "blob": "07a7325fdd8aec3748640a9259a10a2578958d86",
+      "datei": "produkt/App/Chnobel/Views/LernreiseView.swift",
+      "stellen": 637,
+      "zeilenSHA256": "5d81b8f39dcdd2b1975179ec55b441f2845097397c642cd9f7f99032c67fed96"
+    },
+    {
+      "blob": "b2999b7f99a0af1aecb45d4d373807ab5c649f96",
+      "datei": "produkt/App/Chnobel/Views/LernsucheView.swift",
+      "stellen": 536,
+      "zeilenSHA256": "48a3aca33403a63e14499f8ce67e6eb772e6d6d1860abeb26c56bccc7b83c10e"
+    },
+    {
+      "blob": "e6721a0b68b04a6e7b2b72b2ad939c96aa098f3b",
+      "datei": "produkt/App/Chnobel/Views/LernzielregisterView.swift",
+      "stellen": 17,
+      "zeilenSHA256": "d4c75d6780e579f27564901113d564d775fc7282f1db4d3b64efabc791d84be7"
+    },
+    {
+      "blob": "5fc9843fcc290f2f1c470fa675de73a6cb752f23",
+      "datei": "produkt/App/Chnobel/Views/LeseprobeView.swift",
+      "stellen": 110,
+      "zeilenSHA256": "1fad2a018e32f9e21208d203f78e3d2f8ba12d3fca6efcb164ade0854b4e9c1b"
+    },
+    {
+      "blob": "f381f6b4586420a33c5e56a048a3a49a8aa1efee",
+      "datei": "produkt/App/Chnobel/Views/LesespurView.swift",
+      "stellen": 36,
+      "zeilenSHA256": "8a7dfc2579871e4c5994561344dfef124b08054540b8e313bd0915ccdd3dd215"
+    },
+    {
+      "blob": "398e0bf6e3454d06b9eefad321b7c3a8d4fdf617",
+      "datei": "produkt/App/Chnobel/Views/LuzernPanorama.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "ad925d9728be5ea5c0e47f71d94a629fe611c768",
+      "datei": "produkt/App/Chnobel/Views/MaterialBoardView.swift",
+      "stellen": 21,
+      "zeilenSHA256": "97361412a68207efac9ad97c67a8477d7fe9942eea27d5d7674781e80f9f8f91"
+    },
+    {
+      "blob": "5fa2bbfd1627f2c6268df059f5313e98d6b01d6d",
+      "datei": "produkt/App/Chnobel/Views/MatheatelierView.swift",
+      "stellen": 165,
+      "zeilenSHA256": "e7a59bc93bc1675635a8785ac2dfcc476783acc9720856de255556207e7f5d6f"
+    },
+    {
+      "blob": "ddb884fb5f14a10a19bca5adef22550e3e75a55b",
+      "datei": "produkt/App/Chnobel/Views/MathematerialView.swift",
+      "stellen": 129,
+      "zeilenSHA256": "b56e2c73f93896b9905c8f106c3f54c6d319ad30a1b17c8f4f906ecf21e5ffc1"
+    },
+    {
+      "blob": "957e3ee837fe398d36ca47cb2010c09472734e43",
+      "datei": "produkt/App/Chnobel/Views/MedienlaborView.swift",
+      "stellen": 135,
+      "zeilenSHA256": "65dd1c1cd2abd1e7f8e39aa94d45b7b93644bbf6d532101461545e87a50dc3b7"
+    },
+    {
+      "blob": "56f7d0f9f2817ba6110cd310c7403eaef0445a33",
+      "datei": "produkt/App/Chnobel/Views/MesshilfeView.swift",
+      "stellen": 144,
+      "zeilenSHA256": "43553976fb015d1e8b74a4d61adb840bc7d471ad8ff01166f329eaa9b382b6e5"
+    },
+    {
+      "blob": "dadfe9862f26b79ca1d7aa552e60824cca302884",
+      "datei": "produkt/App/Chnobel/Views/NotebookView.swift",
+      "stellen": 42,
+      "zeilenSHA256": "a82e53271670ace7a30d1d7bc3c21a3c667c28623478d95757546de94b0689f1"
+    },
+    {
+      "blob": "038166caca088161e360684a4b9a408467b282d6",
+      "datei": "produkt/App/Chnobel/Views/NumberPadView.swift",
+      "stellen": 20,
+      "zeilenSHA256": "375ffa677d2a0bbf97249f4a5622506f50c0eb90d434a5c0e88a1493243dd41f"
+    },
+    {
+      "blob": "7ba8894dded6ddce8d55100d071ac9a5e1eca6f9",
+      "datei": "produkt/App/Chnobel/Views/PerspektivenspielView.swift",
+      "stellen": 108,
+      "zeilenSHA256": "0aa29eb3602c6c0ca6af2cef22e12686eddb743749cb081bb7e32ea8efc172f1"
+    },
+    {
+      "blob": "41b99eac27c85b9ebdb5727d617ff364cb7469e7",
+      "datei": "produkt/App/Chnobel/Views/Phase0NotebookView.swift",
+      "stellen": 107,
+      "zeilenSHA256": "8a1adeaffe6c8d61e53ba876c15eda4e2b49e09b2cb630ffbef052bc6ff0fb44"
+    },
+    {
+      "blob": "db0960f4aaf8a71f6939b9b06f5fb31032241399",
+      "datei": "produkt/App/Chnobel/Views/Praxislink.swift",
+      "stellen": 7,
+      "zeilenSHA256": "f2704128a5629a1683dae331a13f682be3b66ea53249b765bae157aa9e0f3413"
+    },
+    {
+      "blob": "ab0f417f3f1b5ef0c4702d307deda0c5cd736c54",
+      "datei": "produkt/App/Chnobel/Views/PraxisprobeView.swift",
+      "stellen": 55,
+      "zeilenSHA256": "71ca58e0331a92f00cac9f3a120fdabdb9c7e2909c4cc49c433bad0fa44f1b87"
+    },
+    {
+      "blob": "0bcb4edab02e419cdb0736dcb74d6edd909479de",
+      "datei": "produkt/App/Chnobel/Views/PrimarstufenView.swift",
+      "stellen": 137,
+      "zeilenSHA256": "9efade50c8b55020910936b3e2f475e26ff660bb8146425782df5e3b3178c228"
+    },
+    {
+      "blob": "c6ae23c1526b37a4a47c87731bd292e1a43a04bb",
+      "datei": "produkt/App/Chnobel/Views/PruefheftView.swift",
+      "stellen": 654,
+      "zeilenSHA256": "94cd93d2d8a2b209eebf079219ee3658161e3889ea6c50d569f856231a5e33bb"
+    },
+    {
+      "blob": "54a408d5615601e0827f2c88c87db97ac8d2d893",
+      "datei": "produkt/App/Chnobel/Views/PulswerkstattView.swift",
+      "stellen": 75,
+      "zeilenSHA256": "5ffec78150e9c34110052133767b92bd997d8198aa1daaff0f889415f26ae38d"
+    },
+    {
+      "blob": "7a1ebb8f9680b450c8dfcdfbfe7d61c41856ad91",
+      "datei": "produkt/App/Chnobel/Views/ReiseheftView.swift",
+      "stellen": 139,
+      "zeilenSHA256": "6cb780f5481651d87ab107d3d2f8a88c91f33c942ab317c8b9cedc93b5770ea7"
+    },
+    {
+      "blob": "193295fa4f4854175219dc0ebae237f077b6410c",
+      "datei": "produkt/App/Chnobel/Views/ReportView.swift",
+      "stellen": 24,
+      "zeilenSHA256": "34c4be56814cbed29cbd5c3ea442f717fd3b216bccf43f9ca3e8df56defb2dfd"
+    },
+    {
+      "blob": "d39d857a54555b1e4fbd15c2de804e1b855b740a",
+      "datei": "produkt/App/Chnobel/Views/Sachlexikon.swift",
+      "stellen": 28,
+      "zeilenSHA256": "3ad979fc388fec9e8a92edfa18e124e93fcac59182d81cf63d42ced2bcad6c3a"
+    },
+    {
+      "blob": "17a532f96aae6e694cea1bf3b7aef95485264e71",
+      "datei": "produkt/App/Chnobel/Views/SchreibblattView.swift",
+      "stellen": 203,
+      "zeilenSHA256": "5de2d22453a0f0be443f5a603b460b16a4cc08d499f552234d96bd5e3ca4743a"
+    },
+    {
+      "blob": "538c3668b96275f487fdae56c03922d7aa0be932",
+      "datei": "produkt/App/Chnobel/Views/SchreibheftView.swift",
+      "stellen": 117,
+      "zeilenSHA256": "c5095168d0de764471050fbbca10d4a2e3f154d317ca9c2c423407e575a9445e"
+    },
+    {
+      "blob": "0f39723532adcda20ab04ee5776e3ef974f0a175",
+      "datei": "produkt/App/Chnobel/Views/SchreibprobeView.swift",
+      "stellen": 26,
+      "zeilenSHA256": "125caf5566de138113418d8e56ee7928362437617b9b8bee704c3389bbef0ce9"
+    },
+    {
+      "blob": "073e64f62468ef603b80c462580aa0e42da0dcf2",
+      "datei": "produkt/App/Chnobel/Views/SportplanView.swift",
+      "stellen": 106,
+      "zeilenSHA256": "c2251ab049033b3cceee27d73028b7756adb6d13c9e1bc5e96a17ddcbfb7d575"
+    },
+    {
+      "blob": "ed7cbc918bdf0189a83a1983f565a39c7fae1e17",
+      "datei": "produkt/App/Chnobel/Views/Sprachbilder.swift",
+      "stellen": 17,
+      "zeilenSHA256": "dced05ba8a9050897d7991df205782327086bf8464616799a57f79e5c7dac89d"
+    },
+    {
+      "blob": "0c6584a73a9d352f80e0d169ecffbf6cc41450f5",
+      "datei": "produkt/App/Chnobel/Views/SprachmittlungView.swift",
+      "stellen": 177,
+      "zeilenSHA256": "d753f21c42b9d42acae3641178ae712254f88c5b23c103e812b54142103b2e12"
+    },
+    {
+      "blob": "b4ec00dffc8edfc64650011bb7c6e901499f238a",
+      "datei": "produkt/App/Chnobel/Views/StationenView.swift",
+      "stellen": 767,
+      "zeilenSHA256": "4d0d17ceb4a4dc83ec873c13df8cc139036f47e01d124cc147db9666222ea6c5"
+    },
+    {
+      "blob": "87622d808950848b46daf9dad34d6ede16471447",
+      "datei": "produkt/App/Chnobel/Views/TaktikfeldView.swift",
+      "stellen": 63,
+      "zeilenSHA256": "e5ed4ac838b50426c774caf69ff8f2aa9402ab15b6dd2d26974f3bdbdb354498"
+    },
+    {
+      "blob": "f1c89d6f4535f9834df9723377bc7f6e9ad3bb2a",
+      "datei": "produkt/App/Chnobel/Views/TransferView.swift",
+      "stellen": 129,
+      "zeilenSHA256": "530564140681ceba3e17699f269e7344d1a1d7363126bbd96e381fa783c098c7"
+    },
+    {
+      "blob": "e7c734514f411fb2d26577556b1c2888d32b7010",
+      "datei": "produkt/App/Chnobel/Views/WasserprobeView.swift",
+      "stellen": 58,
+      "zeilenSHA256": "b5baf6a80fe446d54aecc0d3fc4519241fc60ff6cf07feca432c0813b46ede78"
+    },
+    {
+      "blob": "0227b1bf88f6ab9aacfc57307462108a788621d8",
+      "datei": "produkt/App/Chnobel/Views/WerkspurView.swift",
+      "stellen": 46,
+      "zeilenSHA256": "4db013dfc2196fa5d667732305273bdada5eeb4a722d90eafc54f623fd7fe9a2"
+    },
+    {
+      "blob": "79476f4395dfbad01de36b72feb737b1e6dd18af",
+      "datei": "produkt/App/Chnobel/Views/Werkstattliste.swift",
+      "stellen": 39,
+      "zeilenSHA256": "c0bf9bdc29b20ed06ebf05fbd126a4d0f9e73cd1d1b35c9e3d876c75e0c7c17d"
+    },
+    {
+      "blob": "ce5d8c9eb91445fb76bd32d3b1ffc98d0528a4f8",
+      "datei": "produkt/App/Chnobel/Views/Wertblatt.swift",
+      "stellen": 142,
+      "zeilenSHA256": "de22af158f0dc0159c0f9a52842020f0f41246c4622b2aad3634d786ab9a9e0c"
+    },
+    {
+      "blob": "aa89b675a9fa562a0824bb021f7a33fe7703bc25",
+      "datei": "produkt/App/Chnobel/Views/WortkartenView.swift",
+      "stellen": 406,
+      "zeilenSHA256": "0dae24a9bea5fcbca369551ed7a095f44f6382357345b5e51ef97864d07b4ca9"
+    },
+    {
+      "blob": "20fabfd17ca2ea7fa28417c693541d1449d11fe6",
+      "datei": "produkt/App/Chnobel/Views/ZahlenhilfeView.swift",
+      "stellen": 266,
+      "zeilenSHA256": "2580665f09b2b8b1534ccf7e5ed2ba95574c8b9285c5a5368125ca530b1107a3"
+    },
+    {
+      "blob": "8b416101188b58db6ac7b0ea6913cffca6a6c6c3",
+      "datei": "produkt/App/Chnobel/Views/ZielwegeView.swift",
+      "stellen": 280,
+      "zeilenSHA256": "9faed4debf75d8cbafb3ef7a007e80efec4096545865d95217861828776cd1a2"
+    },
+    {
+      "blob": "edd6817ada5feb586ba47f277e3d51006b3c54bb",
+      "datei": "produkt/Packages/Sources/CoreDomain/Domain.swift",
+      "stellen": 3,
+      "zeilenSHA256": "b4939c3467137618fe8b97770f14fe67114bd12b0cbe8762eca08b2fc4040dd7"
+    },
+    {
+      "blob": "3cadd697c4867f4458307ba5a27a8c97ed8ad38c",
+      "datei": "produkt/Packages/Sources/EvidenceKit/Evidence.swift",
+      "stellen": 4,
+      "zeilenSHA256": "64ef5c666c5b9f4500a91ba84245df86178756753b2784bf6d544e71d38befab"
+    },
+    {
+      "blob": "6e3e87ca3d5ea7dacf8e08c5b45b75fb4e747f38",
+      "datei": "produkt/Packages/Sources/EvidenceKit/Phase0Contract.swift",
+      "stellen": 305,
+      "zeilenSHA256": "d757bf4bc21f0fb21d6107eda72a3fc798df21a6b6e5327c4e2381d9eda491d9"
+    },
+    {
+      "blob": "0e03f70f4b7474a1db2c9175e2db8736f5b01711",
+      "datei": "produkt/Packages/Sources/EvidenceKit/Phase0Evaluator.swift",
+      "stellen": 437,
+      "zeilenSHA256": "4016756f6f3cf8568c8594f2365918ee32cc4f8bc04415d6b82be1cc4724018b"
+    },
+    {
+      "blob": "f18b503d3b7b873550e93fbec56c23a815bae6f3",
+      "datei": "produkt/Packages/Sources/EvidenceKit/Phase0EventSchema.swift",
+      "stellen": 1,
+      "zeilenSHA256": "40642c15c1a474d444cd8c814238aea1808d8abd6248222b0cdc01d691be77f1"
+    },
+    {
+      "blob": "0741838d06897e8722af1a1f1fb6f9a00d53714b",
+      "datei": "produkt/Packages/Sources/EvidenceKit/Phase0Evidence.swift",
+      "stellen": 161,
+      "zeilenSHA256": "f23830cd124b40f1594d3d259b15fab5598df8b4171dd19aab311b04fd5249db"
+    },
+    {
+      "blob": "b4f82ca7e7f9d14e5431c0d56a744dbd5d48c7a5",
+      "datei": "produkt/Packages/Sources/EvidenceKit/Phase0JSON.swift",
+      "stellen": 84,
+      "zeilenSHA256": "57d7334aacc439ddb499607c3c828fb57d230db2fab4650576d91b0e7f4d44e7"
+    },
+    {
+      "blob": "b1d4e06a41ad01975cb2456383228e5c66c76bba",
+      "datei": "produkt/Packages/Sources/InputKit/Bruchschrift.swift",
+      "stellen": 20,
+      "zeilenSHA256": "bb25126b11fd752ffcc0ddde31b4e54c3b74ab95dc85e17c50c66b478340da3f"
+    },
+    {
+      "blob": "1b5fdec99563daa071376aee34aa647b1bc74a27",
+      "datei": "produkt/Packages/Sources/InputKit/DigitSheet.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "75ac46e92eb7086f9fefb2fe4c7081b179eb5917",
+      "datei": "produkt/Packages/Sources/InputKit/FreieSkizze.swift",
+      "stellen": 3,
+      "zeilenSHA256": "7b8610e533269632e83fbb08d2aa81b9adfe5ee2113278b11c841cc6312b08b7"
+    },
+    {
+      "blob": "4b56b48cc5f9d7d87018b9343cbbb4f3fc818284",
+      "datei": "produkt/Packages/Sources/InputKit/Input.swift",
+      "stellen": 2,
+      "zeilenSHA256": "c54a0d66cd28873bede45d6a04beeb9f9c61f176f67726cbf483157249808685"
+    },
+    {
+      "blob": "6748752d82f8d5a711d5329a071386819db501a3",
+      "datei": "produkt/Packages/Sources/InputKit/Stellenblatt.swift",
+      "stellen": 39,
+      "zeilenSHA256": "f88d1094b116eec5b93174a23180e3e81dba07376a089d121646cf73e4c9061e"
+    },
+    {
+      "blob": "80c82cbdd8994c1ea25f9f3266f090167056c3bb",
+      "datei": "produkt/Packages/Sources/InputKit/SymbolSheet.swift",
+      "stellen": 16,
+      "zeilenSHA256": "5e28c290878c95a5952ef139cf0ca2d2bde73a398654247a73c50e4c5cc8d89e"
+    },
+    {
+      "blob": "45fff256ac814c7237cf9d9d218de083966bfca8",
+      "datei": "produkt/Packages/Sources/LearningEngine/LearningEngine.swift",
+      "stellen": 16,
+      "zeilenSHA256": "099188daa1f07516d5e5acc8fc344d8e34814c0091b5d1bb7912911fa3f2308d"
+    },
+    {
+      "blob": "48ddff368f10d4a59b18201bca8f464c097be2a9",
+      "datei": "produkt/Packages/Sources/ObservationLog/Event.swift",
+      "stellen": 21,
+      "zeilenSHA256": "13624573950288b381fc00703460ee218b87532dfda537697a39804b288c4725"
+    },
+    {
+      "blob": "9903f6189283f92dc3ffc75a7aac8c9c785191e8",
+      "datei": "produkt/Packages/Sources/ObservationLog/EventLedger.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "fbfa8a05e1f0615079409e74fdf8521f3ef061e4",
+      "datei": "produkt/Packages/Sources/Phase0Export/Phase0Export.swift",
+      "stellen": 18,
+      "zeilenSHA256": "498b2479cb4ba9183af1a25e11ed5d3ed05f926b10ea45d0c0d29b7a10997f24"
+    },
+    {
+      "blob": "827128f9ced496fbd02fc90c39d44f16b10aff6f",
+      "datei": "produkt/Packages/Sources/RecognitionKit/DigitReader.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "5d775463da1b22cf460ef9b539989f0a7e671552",
+      "datei": "produkt/Packages/Sources/RecognitionKit/Recognition.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "8c1e78bd5c87611188768c0039b2cfb70d4806e6",
+      "datei": "produkt/Packages/Sources/RecognitionKit/Schreibformen.swift",
+      "stellen": 10,
+      "zeilenSHA256": "f673065dbcabd2fa91e8c4fb6751332daf36c9ff976bff510a2758290cfcecd3"
+    },
+    {
+      "blob": "2d66b83cfb34b2ce0a5f66091773895a9cacaf6d",
+      "datei": "produkt/Packages/Sources/RecognitionKit/Schreibunterbruch.swift",
+      "stellen": 13,
+      "zeilenSHA256": "558712b8db86317830f7108feb5083d42be68437be70cc65c021f9a492b00ad9"
+    },
+    {
+      "blob": "4dbb6d51ee1037de6d5962188f35cb1637687cd5",
+      "datei": "produkt/Packages/Sources/RecognitionKit/Schriftleser.swift",
+      "stellen": 7,
+      "zeilenSHA256": "d0df8a4527cd6206af05d3cb89eb77c22a294d194e8345f17eaef1a4f3340796"
+    },
+    {
+      "blob": "fbdb849c7c633cdd0727d08e29a56a6a81c8c61c",
+      "datei": "produkt/Packages/Sources/RecognitionKit/Schriftraster.swift",
+      "stellen": 9,
+      "zeilenSHA256": "4a1d2771d25b18a801a9f181a735cbd08c10932ccd1ae026247a37f80179f318"
+    },
+    {
+      "blob": "a23b1a774e0d719f667c3540dcf4036500a2efd7",
+      "datei": "produkt/Packages/Sources/RecognitionKit/SymbolReader.swift",
+      "stellen": 10,
+      "zeilenSHA256": "ce099e7afebd6e935b094772ec73e5df65017cf3ebedcf0fbce0655b899139dc"
+    },
+    {
+      "blob": "84fdf3dff7f4169f8c31dc0c3dc6e5fa0e598b7d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Antwortgruende.swift",
+      "stellen": 640,
+      "zeilenSHA256": "0d176ca9a065843a682f64857223ec279a4764f3ac16256372fab919100bcb95"
+    },
+    {
+      "blob": "0b9498ed9c002c21f1e2253d0deb475beb37312d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Antwortspur.swift",
+      "stellen": 114,
+      "zeilenSHA256": "96f75ef468359cbb47468b199b4eb3c01eedcbd19b5de2e9a2366fa98cfc1e5b"
+    },
+    {
+      "blob": "e041f7a2ed103db2a03ece9616d5fe1835938cd3",
+      "datei": "produkt/Packages/Sources/TaskEngine/Argumenthilfe.swift",
+      "stellen": 106,
+      "zeilenSHA256": "5e1ef6bee97323c0ee2f6e848f5004374fd4f05417e91d50a9acd8974ac7d4e7"
+    },
+    {
+      "blob": "9d5ff65f6727031f6745cb9be29a3d2363970245",
+      "datei": "produkt/Packages/Sources/TaskEngine/AtelierEingabe.swift",
+      "stellen": 78,
+      "zeilenSHA256": "14f38cf45f3055f839db4bcf6b9d1d8aaebf850a4ddb9e97e18b1b6cf682f857"
+    },
+    {
+      "blob": "4696900992c91272485a6ef1e4bcb5b317c3ea37",
+      "datei": "produkt/Packages/Sources/TaskEngine/Atelierhilfe.swift",
+      "stellen": 228,
+      "zeilenSHA256": "a2842c725ba243b8c3a749bed1bf6dbe5d185cbfe78d78e78a89f3d705656f2f"
+    },
+    {
+      "blob": "e86d24b7a18189595787a7ec007e0ada582a3f33",
+      "datei": "produkt/Packages/Sources/TaskEngine/Atelierplan.swift",
+      "stellen": 25,
+      "zeilenSHA256": "5c1c06ae8194a1da9c90ff33f5c0e41ce752de9f353483ff3e6ee25b0a8f41c4"
+    },
+    {
+      "blob": "8dab6b218d0f04cd7cda72f21a4dba1f13b9c8fc",
+      "datei": "produkt/Packages/Sources/TaskEngine/Auftragswort.swift",
+      "stellen": 55,
+      "zeilenSHA256": "696d6d287ad9951c9572861aea22715aeba252ff4c408e2191f358398ef04bbe"
+    },
+    {
+      "blob": "80293cb1cc6689ce42a77018fb48b2c296b6b47b",
+      "datei": "produkt/Packages/Sources/TaskEngine/Ausflug.swift",
+      "stellen": 33,
+      "zeilenSHA256": "c3634f3314d279783291674416a2f45f4cf1886322fca3e35d3ccadf52885121"
+    },
+    {
+      "blob": "e16c081e70af2799ea0fa0714da06be9485ad73f",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bauatelier.swift",
+      "stellen": 158,
+      "zeilenSHA256": "72554417980f6312a05d3ab4012605e7029920d6c783e6804d89ada84b6aa93a"
+    },
+    {
+      "blob": "b2b58b20d2d3bef879787636fd1bbac190fc1ba9",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bewegungsfolge.swift",
+      "stellen": 28,
+      "zeilenSHA256": "178c8948a633056e18530265b86c49e4b7e684969cf2c4049914dc7764a92044"
+    },
+    {
+      "blob": "247b5800500113cbd3c993fdf22f7262c5743323",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bildatelier.swift",
+      "stellen": 125,
+      "zeilenSHA256": "7f111a1f5a36eb1b4b5ab8c36b6c48651154b9917f81dd12f0bbe8cdf052651d"
+    },
+    {
+      "blob": "51821d545f9be1a6c160c0f403799eed4296b325",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bildfund.swift",
+      "stellen": 77,
+      "zeilenSHA256": "5eed6dc66551e7c96241c8cb9fa4fae224c8b961527df3b5326e65ce5dd0914a"
+    },
+    {
+      "blob": "fba1e9d13f613e0fc7d008a394db96c7ef21a427",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bildheft.swift",
+      "stellen": 151,
+      "zeilenSHA256": "ac986c9cb9562038435e5594093b81818d257d88778c69108ae132ee2875006c"
+    },
+    {
+      "blob": "202e59416ea34192ff15c66d861457f9a4f4d9a8",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bildsatz.swift",
+      "stellen": 10,
+      "zeilenSHA256": "dd2b7fb4bbf70d38b4fe28d6b9a968c154a60a5157699e42dd0da6d80e668b17"
+    },
+    {
+      "blob": "adfb143b8de7e293f5e9b46b28eabdcff584b97f",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bildwort.swift",
+      "stellen": 440,
+      "zeilenSHA256": "56478598d9e80827b44d21596acc87f12372edf4bbc3ef36a21ad4070b718aee"
+    },
+    {
+      "blob": "ff6b20e1bd1354b5acf62938a8b80e494691bea5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Blattzahl.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "6c639a7059276a54f3165554aa7a3be920943383",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bruchfolge.swift",
+      "stellen": 2,
+      "zeilenSHA256": "d2c7b0d6696b8a74e808f31baa5826a8f23d85a4d012d4f57c326e19564c317b"
+    },
+    {
+      "blob": "0da245f286ced073446bb340eeea574e4099cddc",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bruchhinweis.swift",
+      "stellen": 40,
+      "zeilenSHA256": "20f4d700db3022b1a6e5e7be1ca5fd93acbf8f6527238cfb865c7b1374c9f965"
+    },
+    {
+      "blob": "e3fe119fbabfd339924abdd8d21f07dce04647b0",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bruchspur.swift",
+      "stellen": 19,
+      "zeilenSHA256": "9b0bb06bd296442d331c262d3ce924aa5db69be02ca8e65e9d89bd9afd214d59"
+    },
+    {
+      "blob": "fdd5706be8ff05d56216677d09ee4aecf58bf331",
+      "datei": "produkt/Packages/Sources/TaskEngine/Bruchwerkstatt.swift",
+      "stellen": 123,
+      "zeilenSHA256": "1fc697a37f0c47cf56b0e8034b0b5d783330ac6bd588183a49df3e65d96bab7a"
+    },
+    {
+      "blob": "e3c0eae67186ad8e069842bc0abef2462cf95be2",
+      "datei": "produkt/Packages/Sources/TaskEngine/Buchauftrag.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "a6b17c1333b5430abcfd325ed00fe3299c2c2c1a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Buchfreigabe.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "80af0c45e64c3d99015a315fab7e7c77f393fd11",
+      "datei": "produkt/Packages/Sources/TaskEngine/Denkangebot.swift",
+      "stellen": 195,
+      "zeilenSHA256": "b98395259ceb0ade228f259365180b24c12ffd7edeb227290faea52cf1cf1bd3"
+    },
+    {
+      "blob": "942a07a99e2540dd1428d94ce6cebac0285838ec",
+      "datei": "produkt/Packages/Sources/TaskEngine/Denkansage.swift",
+      "stellen": 37,
+      "zeilenSHA256": "0be55ed0d3f388af354c955499e94f4790718661914c5e1aadfb04b2a5d1f51c"
+    },
+    {
+      "blob": "fb7901b7fad70358502a630ec4566054dc6aa670",
+      "datei": "produkt/Packages/Sources/TaskEngine/Denkaufgaben.swift",
+      "stellen": 238,
+      "zeilenSHA256": "a5404f786657b178eaa218f91a5710ff06447e2ea8d2b1d1cb599dc0d8309c15"
+    },
+    {
+      "blob": "4417cf67aec8846726f5736b6a32aca1c6600440",
+      "datei": "produkt/Packages/Sources/TaskEngine/Denkspur.swift",
+      "stellen": 60,
+      "zeilenSHA256": "76116d0ce7f6202d5511e4d36b18bcd280e8181ae7dd73e65855d6caf925c4bf"
+    },
+    {
+      "blob": "5f37d6d389d3a73f8d3c31516c786a45d4657dfc",
+      "datei": "produkt/Packages/Sources/TaskEngine/Deutschinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "d8c543af380db62faf24043ea45e081d00057d85be411d66956cf8ecce049b85"
+    },
+    {
+      "blob": "087b8aae30bda6b71a5803583fff63fc689517ed",
+      "datei": "produkt/Packages/Sources/TaskEngine/DeutschpaarAusdruck.swift",
+      "stellen": 1,
+      "zeilenSHA256": "adc0642c8d75be12609652664eef6dc4e567c5a6cdc934be9c61831945d63bb7"
+    },
+    {
+      "blob": "649a241e3812d9922d77e8f22a8011fc2c104dce",
+      "datei": "produkt/Packages/Sources/TaskEngine/DeutschpaarSprache.swift",
+      "stellen": 1,
+      "zeilenSHA256": "3bf2d717ac46a297d73c66d1024a1aec4965de0cc4ef47d5cc1bd8e813800596"
+    },
+    {
+      "blob": "7001560defe317d38d9b94ddbf38392ccebd0ec9",
+      "datei": "produkt/Packages/Sources/TaskEngine/DeutschpaarVerstehen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "9c6f88e78e5fe8cea4bf478af375be2ffe51b8356470ad88fceae81c90ed11df"
+    },
+    {
+      "blob": "329228bde404b2d44821da98728adf41d107324f",
+      "datei": "produkt/Packages/Sources/TaskEngine/Deutschvertiefung.swift",
+      "stellen": 47,
+      "zeilenSHA256": "5dc523b67d7a5fc26817c7072ec366474d2086dbecc37426daf395be887b1554"
+    },
+    {
+      "blob": "028a7f3b0d260188466343efd701fab8db60f802",
+      "datei": "produkt/Packages/Sources/TaskEngine/Eigenweg.swift",
+      "stellen": 47,
+      "zeilenSHA256": "011d3eb85fbc4150b163f67494aaf68834d47ec73a5880eb250e760d81521d3c"
+    },
+    {
+      "blob": "3d7932a3abb5e3096e3f0d32fb285632b0b91070",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fachaufgaben.swift",
+      "stellen": 450,
+      "zeilenSHA256": "d242c71d6264d8dc7756be584e81e702d5983d1440feb0e234cdadd9046afa52"
+    },
+    {
+      "blob": "ff4032652be328c2ed4bb68e3ab2b156a55e6989",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fachversuch.swift",
+      "stellen": 514,
+      "zeilenSHA256": "be04d6bfff381414816191c16c3003dfbba29a14ec47371f35d3c52ba1fc6653"
+    },
+    {
+      "blob": "e4e49519e62d9b9a174d875037ccd9fe21f8d2a4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fachvorschau.swift",
+      "stellen": 35,
+      "zeilenSHA256": "932bb2001d1d91e5904e65635c2c9fe7aa272e05fda33ff621a7f6b061018b4f"
+    },
+    {
+      "blob": "56b70878e72e06f0c7de5f1665e10bb789533e1a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fahrplan.swift",
+      "stellen": 360,
+      "zeilenSHA256": "5c8eb0ec8e398b0c7910d94cba1ed707b1280eb58794aa137cfae6ff3b2e243b"
+    },
+    {
+      "blob": "3042dca873b7f70b7a8d800d284be1e4becf6a16",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fallheft.swift",
+      "stellen": 64,
+      "zeilenSHA256": "d15cdbb8fc7c3df979d558187ccd470427a7eb61e9b2df654525f2c950f26ddf"
+    },
+    {
+      "blob": "7eec41354054cca5c42d79ba91ba35a8b21546c8",
+      "datei": "produkt/Packages/Sources/TaskEngine/FalltexteKunst.swift",
+      "stellen": 1,
+      "zeilenSHA256": "90f2464bdedf46e4273f5dc2d64590cf85af3821063d95473bcedc32bc731702"
+    },
+    {
+      "blob": "1dff0b96ad66cba33f6da75861f87b88d9289374",
+      "datei": "produkt/Packages/Sources/TaskEngine/FalltexteMusik.swift",
+      "stellen": 1,
+      "zeilenSHA256": "391ec30abb804e3be9ed787c19baeab5b533a4bd8feb060715f3527c1c5bdc4a"
+    },
+    {
+      "blob": "5a167ca24c054cef9b7b32bdbd27d0880ee3a5e7",
+      "datei": "produkt/Packages/Sources/TaskEngine/FalltexteNatur.swift",
+      "stellen": 1,
+      "zeilenSHA256": "c64221265a67e4803411bc77837ca5c9c8597fb14c3b9e331abf9199df96273e"
+    },
+    {
+      "blob": "acebd82232b0aeb91e3236d48ff45de8c52aa3df",
+      "datei": "produkt/Packages/Sources/TaskEngine/FalltexteSport.swift",
+      "stellen": 1,
+      "zeilenSHA256": "84c74fad01ef77939ef4ceb17bd2a71f2ba61c2fc4003a533317b98aa4c6a399"
+    },
+    {
+      "blob": "dc922eada5502495e241e7d1689cba2424dd2b36",
+      "datei": "produkt/Packages/Sources/TaskEngine/FallwechselKunst.swift",
+      "stellen": 1,
+      "zeilenSHA256": "5271eebefb6ffe6535c2edb776b06a0db11c4b91406d673dcc308f56a39ac99d"
+    },
+    {
+      "blob": "c6eb0d88f30bf2c8621a784956846e12b8c92562",
+      "datei": "produkt/Packages/Sources/TaskEngine/FallwechselMusik.swift",
+      "stellen": 1,
+      "zeilenSHA256": "a47cf3ca8ca546c22c785801e771b85c16e4e60a5307bf88185acf8273af5f83"
+    },
+    {
+      "blob": "d7bdad15bb9ce31c88689983ea1e57a3c7456271",
+      "datei": "produkt/Packages/Sources/TaskEngine/FallwechselNatur.swift",
+      "stellen": 1,
+      "zeilenSHA256": "54aaf520f9c6ea6301fe81dc0444a14808951cf6c1c965df52abf1e314b0bd8b"
+    },
+    {
+      "blob": "244c496067c8fc073a2a1db36d5fdb13003c3f2e",
+      "datei": "produkt/Packages/Sources/TaskEngine/FallwechselSport.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b75ff4627a8628eac02600f3d472324c331b60198b27ef85cbb4009a8e183201"
+    },
+    {
+      "blob": "f6d6d1126d299149377447c86001ffa988095d24",
+      "datei": "produkt/Packages/Sources/TaskEngine/Faltprobe.swift",
+      "stellen": 58,
+      "zeilenSHA256": "ff787cc8d7488985d140f13eae57c2bb633736323558cd0dcbb2edad311b45eb"
+    },
+    {
+      "blob": "680fa367af082fdb2d769428b49c277867e8b196",
+      "datei": "produkt/Packages/Sources/TaskEngine/Familienuebungen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "d9531791f825261c23c1e0e57848e737d6b570048ab6bfcc35b00695d24030bf"
+    },
+    {
+      "blob": "af88c74fa738001d3773445abad7cef6cf563580",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fassungsvergleich.swift",
+      "stellen": 52,
+      "zeilenSHA256": "162bd01baed821e8f0641c38a4b4d3d8c6fcc27806d830f70632b107b861c36d"
+    },
+    {
+      "blob": "25a297e5d81c48fed1ebce65d9ee732ff82383bf",
+      "datei": "produkt/Packages/Sources/TaskEngine/Formbeispiele.swift",
+      "stellen": 1,
+      "zeilenSHA256": "7a62414a7522aea4ae94ac9b3b1da3b1a84e2f935b3ddd9766e6bb4d3105e3d5"
+    },
+    {
+      "blob": "c2169748e24d23e6477737ce2c8874f4cacc50e5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Formschreibprobe.swift",
+      "stellen": 136,
+      "zeilenSHA256": "773b941dee28ba54a76b3c435fb7c486606f04f50da46ab439d358b79cf69782"
+    },
+    {
+      "blob": "9b7b52bf3df51ef65fc75e6af757418909c537f5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Formuebung.swift",
+      "stellen": 53,
+      "zeilenSHA256": "a968aa3907c82a216ac86ea3ff47bedf058152808cd8d1b959696f0ebabaad5a"
+    },
+    {
+      "blob": "7b19563334a678331dfb04adb73dc789461a7dca",
+      "datei": "produkt/Packages/Sources/TaskEngine/ForscherAlltag.swift",
+      "stellen": 1,
+      "zeilenSHA256": "1032ff62f529fda5064ef2ccb049b45309d33e03f279ea9699d8d2b67f08a131"
+    },
+    {
+      "blob": "1bcde319ba79a2f5ce03d90ae4ce52b9f9aa2bab",
+      "datei": "produkt/Packages/Sources/TaskEngine/ForscherMiteinander.swift",
+      "stellen": 1,
+      "zeilenSHA256": "bd34c739ca686bc3d2adba8b7820dab0729e302de877498cabda7e5b60840210"
+    },
+    {
+      "blob": "d507bf49311abb397233aa67f57b47bd093e3b1d",
+      "datei": "produkt/Packages/Sources/TaskEngine/ForscherUmwelt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "999677df1838b6a9b4a3017084f0c2eab47760316d9ba03694f0ab40bc98567e"
+    },
+    {
+      "blob": "aebd6d93a50c731ac98ad7b7a34032421766c6b4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Forscherfall.swift",
+      "stellen": 29,
+      "zeilenSHA256": "aa732da19dd5db05a726e695080c507e7159022df29a26a554c9e373f02cbc8c"
+    },
+    {
+      "blob": "3a4b01158db47914648e038d2c89c2d2fa1b8cda",
+      "datei": "produkt/Packages/Sources/TaskEngine/ForscherfallInhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "9e6fbf610de8d2ddc4067b8b606b4d47bf3fb4ace7ba73c052ec94f102ecdf3b"
+    },
+    {
+      "blob": "b0eb13dccf3cadf4f3d32cc872e419fc8c5357f7",
+      "datei": "produkt/Packages/Sources/TaskEngine/Forscherjournal.swift",
+      "stellen": 50,
+      "zeilenSHA256": "86ce338461592d29784eb16b1cf6773075fea58cf3c20a640c4209de8ecada8d"
+    },
+    {
+      "blob": "67d47257a42f69688ac3dcca93b38908750f5761",
+      "datei": "produkt/Packages/Sources/TaskEngine/Forschernotiz.swift",
+      "stellen": 24,
+      "zeilenSHA256": "c3c0df46eb6c1fb1f6316ad5bd907feea64fd0b86a90f49b6bd53df2422b9942"
+    },
+    {
+      "blob": "e0610b6a94a97f33e1b4bfb1c73f99ca771dadd4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Fragefaden.swift",
+      "stellen": 322,
+      "zeilenSHA256": "2751b8f1cd53cebbb993b7fcfc70f711acd76b24b63df2123e214d1c1af60dce"
+    },
+    {
+      "blob": "0676afdec3e138025d3cbdefcb25d4b0cdba57e5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Freifrage.swift",
+      "stellen": 77,
+      "zeilenSHA256": "ad42c86f37d2d3b57ca9f19893162fdc5bdc925cc5f44ba841bff3127ef93eb5"
+    },
+    {
+      "blob": "683ce1a933996e78722134490dae5838515c6f6d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Freiheft.swift",
+      "stellen": 58,
+      "zeilenSHA256": "55b2efc3394cd67f1739f257f8f77355013c2973a25ed659e7c018795a490fa8"
+    },
+    {
+      "blob": "02bc77bf1839b670a02015cfd5f96c66fe7a1540",
+      "datei": "produkt/Packages/Sources/TaskEngine/Freitextinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "1d74dbe68c33a08a1d974e9b95ee2b41f2f95d54e34c1a9c6306fd0a6717f570"
+    },
+    {
+      "blob": "160f2046929406d1078c227985492d9f8937ace6",
+      "datei": "produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "a643057d9c475b118c83704d53a85d67037b3be59d11ecf51798237dbf986dbf"
+    },
+    {
+      "blob": "acb2dae961f429b0fdab390414db5677443a98a4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b810e9cf1f7da9cf5a9f1043ea350d9085174c8891b82535905872794fe48878"
+    },
+    {
+      "blob": "051c464a62ad98569605c4b1658155d489b2e984",
+      "datei": "produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "a5a91672ef5b5f908bd82feafd9b9bf9c785926f3c089ede3bdd151c7b5680cf"
+    },
+    {
+      "blob": "480197d3744348cac2163b204e7dd89864d4987a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Grundkurs.swift",
+      "stellen": 9,
+      "zeilenSHA256": "851e41afb931119b9ea7cea8e729716d7037851b0518ade36f591b6afc888970"
+    },
+    {
+      "blob": "ed8ae49f6d4df20606fbd7c2fc862900d9dfaf14",
+      "datei": "produkt/Packages/Sources/TaskEngine/GrundkursPraxis.swift",
+      "stellen": 1,
+      "zeilenSHA256": "0d06e5efe3dd03472149ce25c7299daaa4e840f5a8aa0856a3ba3867d2e2e14a"
+    },
+    {
+      "blob": "ba4c94035fff1bdb304e67512d67664a5833743b",
+      "datei": "produkt/Packages/Sources/TaskEngine/GrundkursSprache.swift",
+      "stellen": 1,
+      "zeilenSHA256": "0e6f1cdb3ffb9c41f80a6c12ba0d1e6ff2751fd48c9e8aebab86182576c55e35"
+    },
+    {
+      "blob": "94eabbb994f3e5327531dcfd6b6450f735037544",
+      "datei": "produkt/Packages/Sources/TaskEngine/GrundkursWelt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "1f1b3ddf1490bde0f834d0d1a3a4fdfb0ae80e962358354f44a6f688ce180f0d"
+    },
+    {
+      "blob": "952243344f1aaee4bf09f97a0d8d8154090ea404",
+      "datei": "produkt/Packages/Sources/TaskEngine/Hausblatt.swift",
+      "stellen": 18,
+      "zeilenSHA256": "649cd59760ba222d130bbf186bf2634c9f7effd91b9fb61beb5d55c44b6fc549"
+    },
+    {
+      "blob": "85b5ede8d45abcad3c0aedfbb02729d7671d632d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Hoerwahl.swift",
+      "stellen": 8,
+      "zeilenSHA256": "6fdbcac2a3ed58a002ac0e2fd9e2ce2e6084b63ad00f36872f845c87ef9c29dd"
+    },
+    {
+      "blob": "e1c392ab793a532611584b968728fb862a36d189",
+      "datei": "produkt/Packages/Sources/TaskEngine/IndirekteFragen.swift",
+      "stellen": 380,
+      "zeilenSHA256": "6364fc4565d367657f210cf1186ace7ae192f56aa6ee300ca1ab4a548d3c1298"
+    },
+    {
+      "blob": "65021f9fd277e084c9c307feb6cd21edb16b743c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresbezug.swift",
+      "stellen": 11,
+      "zeilenSHA256": "34315535f3ec9425dbd0465bc6c47a0a3468081dbf742bc0fe56f39516e7545f"
+    },
+    {
+      "blob": "102749c2295f9427793bedf407955aaecc981c17",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresbilanz.swift",
+      "stellen": 17,
+      "zeilenSHA256": "101b04fc075c1e5fc21d6fc925e8f237af3386e6fcc21db9e62636ff34ac2545"
+    },
+    {
+      "blob": "a86a157015c31f6249af6af9de084b7ccf9a27dc",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresbild.swift",
+      "stellen": 27,
+      "zeilenSHA256": "c9de74e734f5dc3be8b07957b515754785e8f644c690bb39b603eaf6fa5d04cb"
+    },
+    {
+      "blob": "2bac32f9a4921c6ade279d8fad3106340d621dda",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresfrage.swift",
+      "stellen": 371,
+      "zeilenSHA256": "d2815850d4f82eb408de8d9276e866a85f05c523508db205e109cc1eaa0d5c60"
+    },
+    {
+      "blob": "33623d191866dcef6746f10afdfc90d1e0471481",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "dc8f9d31eb90afe057d1aac59053d5f66f2dd16de2bd4ddabe3b50acffc80578"
+    },
+    {
+      "blob": "f7f0783efee0f2827638cb8453e8c7dda9b86441",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift",
+      "stellen": 49,
+      "zeilenSHA256": "c8eb6c30c5452a78ab65c19e221d06f1fcd3f5263dd17da29fc7ee3f15515541"
+    },
+    {
+      "blob": "f82578d876b9dd92f107e703f8f7cf30e5b62e56",
+      "datei": "produkt/Packages/Sources/TaskEngine/Jahresplan.swift",
+      "stellen": 26,
+      "zeilenSHA256": "88f41b52206b56b18bb04733b5eb6fe7db6d049763c013761eb2bb3c2506cdec"
+    },
+    {
+      "blob": "ee67c6fa9cd72158bfcb79b75a83b2382ea7f6fe",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kapitelbezug.swift",
+      "stellen": 7,
+      "zeilenSHA256": "448655a384f9954cc709b37cf540c3106d819a7c54c0be7d1d5f1859a0e95bb4"
+    },
+    {
+      "blob": "2912988f229120fc890a77920903de6829b666e5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kapitelfragen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b15d9d0ce2b85ba52c44c5bc0084e7244274f5fc905ed6e3d9921f8f349611df"
+    },
+    {
+      "blob": "6b328a8b7f9335ad31d07a4b741e49575427af25",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kapitelregister.swift",
+      "stellen": 1,
+      "zeilenSHA256": "85b4b04ea1e8b4d480092a24ee60d9e3cb1eaf483c2bf4580700c17aac7bd20a"
+    },
+    {
+      "blob": "497ae307cbb1d12b93e3776bc98863e068d61447",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kapitelschritt.swift",
+      "stellen": 4,
+      "zeilenSHA256": "2d07153104e637f5057600900a5937846f86f118931d7778b8abddbf97bd9630"
+    },
+    {
+      "blob": "1b2bd78030e154a3cca65322ea2a5e30b14500fd",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kapitelton.swift",
+      "stellen": 17,
+      "zeilenSHA256": "eea2f04283c5e47d4727e5f1e6273a343c93cf9bdc8600171009cda4139e222d"
+    },
+    {
+      "blob": "9c3718d03fde4f9faf6c6773d32ad7fa83e625ed",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kartenstimme.swift",
+      "stellen": 27,
+      "zeilenSHA256": "05fa83743f6eea10c7cbfbc3de123f89e1967a954afd4f64c00449748007cbc4"
+    },
+    {
+      "blob": "5b0d5f3e663a1b6ae21aacab2ab5112e7e586f1d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kartentexte.swift",
+      "stellen": 1,
+      "zeilenSHA256": "434efebd76b264823e7a3bf5cbdaecbbe4783a89b5bf7a86bb266ae233860e43"
+    },
+    {
+      "blob": "98ed9a0351970c424fb3e8338f5a70442df88797",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kartenvergleich.swift",
+      "stellen": 104,
+      "zeilenSHA256": "b0e539fdaba7536592ed99f26f6a2cfcc7b66b0515a82d2cb9f66e375829eb02"
+    },
+    {
+      "blob": "89c00424240ea74fff42ae45be5cd923a90b36e5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Klaerinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "da12df7c0b0b730cdf7b393a170e7e2b4dac3754c06b6459cb8147223f19f045"
+    },
+    {
+      "blob": "4a57ef3b34b84045b219db4de3eff01fce7a4968",
+      "datei": "produkt/Packages/Sources/TaskEngine/Klaerung.swift",
+      "stellen": 39,
+      "zeilenSHA256": "5366a68cdb356623c49614bb9a57ce976f7b64e7e34ec6d346f7e8e23877416f"
+    },
+    {
+      "blob": "593913c7e0dce416afc856e94576d029e1296678",
+      "datei": "produkt/Packages/Sources/TaskEngine/Klangblick.swift",
+      "stellen": 61,
+      "zeilenSHA256": "0666484a325e970d16b1c646818040cda54eb5348523e4627b73deabf9f29d92"
+    },
+    {
+      "blob": "bdd6d0a02acac1e8c844307c653e952903e10804",
+      "datei": "produkt/Packages/Sources/TaskEngine/Klangraster.swift",
+      "stellen": 53,
+      "zeilenSHA256": "55aec53f71371ca66328a268ddf6a87c6bdb719ea1aa3a40cdb2b6b64e859c0f"
+    },
+    {
+      "blob": "1ec89229d04511c260e69c340c839899062eb926",
+      "datei": "produkt/Packages/Sources/TaskEngine/Klassenrat.swift",
+      "stellen": 55,
+      "zeilenSHA256": "5b9876de432877ff624d5d771fd241cac585c366a819b5c11e11107b029820bc"
+    },
+    {
+      "blob": "c666998d79dbd054e274c55114afa0c0dfbd2707",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kontrasttafel.swift",
+      "stellen": 104,
+      "zeilenSHA256": "c45a9242048f0aa11a53e2fe27916e3d0267b4a2b637f95340cad5e6519fda78"
+    },
+    {
+      "blob": "e6709066902e8463e269627c49a10e6a04c0c13e",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kontrollfrage.swift",
+      "stellen": 121,
+      "zeilenSHA256": "6cf087df157c156768161a7a666a98b703414274534578ced0cb25f47e52d79d"
+    },
+    {
+      "blob": "afccb5e4655b1fba157b1f077eb05ff7808d46cc",
+      "datei": "produkt/Packages/Sources/TaskEngine/Kurzvertiefung.swift",
+      "stellen": 68,
+      "zeilenSHA256": "f9627f7b127f80f4853744c8613e0d4cacd5e4269070536af5eaf88298c3b7eb"
+    },
+    {
+      "blob": "027cbcc5c115fec83563dd07b6581142db1b0230",
+      "datei": "produkt/Packages/Sources/TaskEngine/Legeprobe.swift",
+      "stellen": 16,
+      "zeilenSHA256": "0c1fc3d81119d33955391d5d6c19d4aaa61f56c05ac7fb6c0fb1215fa0a79978"
+    },
+    {
+      "blob": "c3f4dc142ad280352081d50a0a4208ab242b6a94",
+      "datei": "produkt/Packages/Sources/TaskEngine/Legeweg.swift",
+      "stellen": 85,
+      "zeilenSHA256": "8e399aeb7d257025cd718a7cf2ceb592c76f720f9cb3208cad3546d77a9a6ab8"
+    },
+    {
+      "blob": "10769ccb85c186d1d2cb2eb13f516e944a7e5243",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lehrplanbezug.swift",
+      "stellen": 1,
+      "zeilenSHA256": "dea29215923cceee426aaec5dad0606c43789dd26d2f021f5d7ea10367d1f036"
+    },
+    {
+      "blob": "bf808a40f8a0afdfff6158c0abbafa504d4dfe87",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lehrplanregister.swift",
+      "stellen": 1,
+      "zeilenSHA256": "48619377cbe69c872b4a3bc67b8f01fce5ff24cbde11b44608c960ebbaa09529"
+    },
+    {
+      "blob": "8261997a5c398ac21e9434ae120ce8d2b7f1e0ae",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lektionsheft.swift",
+      "stellen": 73,
+      "zeilenSHA256": "1760d1b41d07109d1fe018d2acde435813d7eb3bc7cf41fe20fd00a4f84efea0"
+    },
+    {
+      "blob": "56dd8e6c3e4692691837f3a4ef497d62b4c3e0e4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lektionswahl.swift",
+      "stellen": 31,
+      "zeilenSHA256": "67e0133ab7e3337790669d43c09461322abedd45a44b9cecbef2a974eef374b1"
+    },
+    {
+      "blob": "3c014e68c48c5c70d524d42d6811818f3a6c6dbd",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernansage.swift",
+      "stellen": 173,
+      "zeilenSHA256": "680ebbf7a45d0abf91c8e582c898981cf5865b6bd264fb04340b49372358e331"
+    },
+    {
+      "blob": "943b3c714219452fc9ab61dfb1d89bb353819368",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernkompass.swift",
+      "stellen": 38,
+      "zeilenSHA256": "6d25143dff1745cd6c45dbea2e3274a811e52655f45ea4aa30bbef175a7543d9"
+    },
+    {
+      "blob": "ea64da8556061cfeb4182cdec114258074ba8b10",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernmaterial.swift",
+      "stellen": 12,
+      "zeilenSHA256": "a2e3659f6a41951ad50da5495f1bd6a3dd9c4ae913589b08439bc80603f81915"
+    },
+    {
+      "blob": "e6ab335462addd7587283c6dd9df82b194a4790e",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernpfad.swift",
+      "stellen": 928,
+      "zeilenSHA256": "abfe3b334f429b6e3a0ec35ff1951081098cc462178d7c41bbc2cf3a8189e949"
+    },
+    {
+      "blob": "9a80ed1c357cca44a21d347f39fd4e7672da28e4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernreise.swift",
+      "stellen": 3,
+      "zeilenSHA256": "b5d4cacb629981262f27dcd6f13a58a999c4af2bf9d0ed38ddd541e7adbc8e52"
+    },
+    {
+      "blob": "ba911741f93b96bbe5c5e5b46de2fd5fa0534a19",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernstation.swift",
+      "stellen": 142,
+      "zeilenSHA256": "33e7b05bc1b7144a317f92ae8aaf96b3b51a04c8e43ae4bc8e5d0013ffcada0d"
+    },
+    {
+      "blob": "ef5fcb404ca3e42d149fe707a6650bc56abd5c60",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lernsuche.swift",
+      "stellen": 842,
+      "zeilenSHA256": "11aa613a73e3969cdb9ad7d40251abef51df4302258ff8d2cd34f664de54c1f8"
+    },
+    {
+      "blob": "ef301e39f897678cb63e936e0e46b2c0c4de12c0",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteAufbauKunst.swift",
+      "stellen": 1,
+      "zeilenSHA256": "2333e602d6399abbd33eca685cf195d1f325a08c03647068bbb4ce95d81219f7"
+    },
+    {
+      "blob": "7b91ab331bee44fc12a1ee677ebc38205822a140",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteAufbauPraxis.swift",
+      "stellen": 1,
+      "zeilenSHA256": "2eb449ebae988d89b4eb7459b6cfd131bf72b26df066e8f18ffe3cae2df6c96d"
+    },
+    {
+      "blob": "baa9b18244a0553d1fe898624cbcab3938d8a9eb",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteAufbauWelt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "c5fbdfb59ebe5406d0bb8c7ad97e22e1af7b8feae27cd0b58774e74e4e22fab4"
+    },
+    {
+      "blob": "a460972839bb861deb5f26a15a15d41d8d61ad65",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteMathe.swift",
+      "stellen": 1,
+      "zeilenSHA256": "6be49bd895fe52e9e6a4b902f1b8cefab2b4f0628e0af37deae3c79a66970c07"
+    },
+    {
+      "blob": "1303e8f02ff98b5c9d618ac416eb60b538dd1112",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntextePraxis.swift",
+      "stellen": 1,
+      "zeilenSHA256": "3fb06df4254eae0b22887c5cdcffb483273f65bdab9b90eef7ac07987495a7b7"
+    },
+    {
+      "blob": "204e4bc0827cc1719fdaeeb8ed026da569df3ad6",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteSprachen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "613f6150a8caf260303fd548c6b7292d84d738c3c9410790e56c557db1f185cd"
+    },
+    {
+      "blob": "cde8fa7a3f8f07631aac244dbdcf415019d7fee0",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteUmwelt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "bb6b5dd5da17fa1f813fbb7f4fefc7af048cf87bfd40be54764e87e18a5668fa"
+    },
+    {
+      "blob": "1ed2fe3e38adbe057a2e83c54f334e3fd45586ec",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzBNE.swift",
+      "stellen": 1,
+      "zeilenSHA256": "f08a51453a08823be7fd8092ed6f1040d8a889576bba2ae91ceea474b473be9e"
+    },
+    {
+      "blob": "aa730f646b497ae55e77b0dc5b1ff02d71d6730c",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzMathe.swift",
+      "stellen": 1,
+      "zeilenSHA256": "7411c56df6ae91b9fb13595282dca47bd2f11b93828b771146e4ff4b7b194de1"
+    },
+    {
+      "blob": "42cee7b8ef5194c8fb6def4c6fdd1dfbbb907ff7",
+      "datei": "produkt/Packages/Sources/TaskEngine/LerntexteZusatzSprache.swift",
+      "stellen": 1,
+      "zeilenSHA256": "a792db2cfb13bed7d8caf9c026da2e327990adcc6a183b24620be277ef4b00ae"
+    },
+    {
+      "blob": "6f218ccd8006a941905e0ec85187ffbad58c3577",
+      "datei": "produkt/Packages/Sources/TaskEngine/Leseprobe.swift",
+      "stellen": 56,
+      "zeilenSHA256": "d728b990a7a4173eb7345ffdae4a6d5d229fdd1df1227a5a7c24a5f0ef307667"
+    },
+    {
+      "blob": "12791e1a8001bcf37551572c40e009a32164c19d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lesespur.swift",
+      "stellen": 70,
+      "zeilenSHA256": "97a7b3d6ca42264a30a908b2a9dd95afddb770d80b90e5d4e7c1409fa8959dcc"
+    },
+    {
+      "blob": "c6d972f1c98edb90c89ecc8a0bae2599a7e37e78",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lesestreifen.swift",
+      "stellen": 76,
+      "zeilenSHA256": "b8efdb33a99c3c0b7d2d8ba20051ae43fbc009a7b888d2f2b97f3e53ea50ba9d"
+    },
+    {
+      "blob": "958a59115cb80256e3fb93eb549d5e63b848d64c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lesestueck.swift",
+      "stellen": 85,
+      "zeilenSHA256": "49ebef782e286964f11d484f2e3b57e6799681c8bf012c0274fc9286bc355948"
+    },
+    {
+      "blob": "4749c0b35419dad7f4e925d6d801e6c640a93233",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lueckensatz.swift",
+      "stellen": 81,
+      "zeilenSHA256": "2a304934d322b3cf54e8a751cbc295a52b69bacc8810e76072c2f5bcc919183b"
+    },
+    {
+      "blob": "32976ff05e00375e05818237d853d39d3111fed8",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lueckentexte.swift",
+      "stellen": 1,
+      "zeilenSHA256": "346674e0ad98a2ab7ddd7cd4ef1731b0b7cc58771e823deb8228057c3f1cab97"
+    },
+    {
+      "blob": "a1421b9e3c0751ce397776b913afe76c22365ef1",
+      "datei": "produkt/Packages/Sources/TaskEngine/Lueckenvarianten.swift",
+      "stellen": 5,
+      "zeilenSHA256": "9c18139f5771f17d17b6aadc94c745f4e77a76406c3eb0eb7c1ffda3abc08806"
+    },
+    {
+      "blob": "b102303ec369be00628cc8948265bb0725167ed5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Matheatelier.swift",
+      "stellen": 116,
+      "zeilenSHA256": "0463c79e0ff9b87e3001302317b8f5c6ab66b8995f4864aaca9d8480b046204f"
+    },
+    {
+      "blob": "c7f51c640fd49091a103cdea65562b98c2684870",
+      "datei": "produkt/Packages/Sources/TaskEngine/Mathejournal.swift",
+      "stellen": 43,
+      "zeilenSHA256": "32d619cdfb3c4a6f88f6ff171a0ab2c747b15c12d47a451345a4f788dacd41d2"
+    },
+    {
+      "blob": "daa32025d01d743b19831560edfb61efc5769065",
+      "datei": "produkt/Packages/Sources/TaskEngine/Mathematerial.swift",
+      "stellen": 15,
+      "zeilenSHA256": "3abf6b10e1a3a2285bd2ad94b6665a202ddda9c35b73140a803b2bd147f3726e"
+    },
+    {
+      "blob": "c32e5fc0eb2e018db16eca955ecf09c4f1e8dec0",
+      "datei": "produkt/Packages/Sources/TaskEngine/MathepaarDaten.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b90c249a70ac69d502e86a6ef228d960091cdd3391778600584e5e5e58d8610d"
+    },
+    {
+      "blob": "6fd96e3e831fa5c6b0093146e3e78fc41985b05c",
+      "datei": "produkt/Packages/Sources/TaskEngine/MathepaarFormen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "ac30e5927d9fde0c993df4f44f7deb278f865d41f548e6ed21cf1380328a2350"
+    },
+    {
+      "blob": "31605e749160ec9420a1b47f467f6d235e532899",
+      "datei": "produkt/Packages/Sources/TaskEngine/MathepaarZahlen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "da45a9d78628d50ef7e8ec3abf4f3cd166a8af9cba6a9b6dfa125d8fbdaaa2ca"
+    },
+    {
+      "blob": "fdd6af6d5763be276e97f9aed77f84d559529aed",
+      "datei": "produkt/Packages/Sources/TaskEngine/Mathevertiefung.swift",
+      "stellen": 18,
+      "zeilenSHA256": "0bcd070daf6d1077be23ccfc34574157cb7e8a0c0003600c528c88aa40b6584a"
+    },
+    {
+      "blob": "22c5ba5a6bd4641611144cddc7dd5890228b869c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Mathewahl.swift",
+      "stellen": 61,
+      "zeilenSHA256": "54602d6b863529316a1d84997781c52f5f9d90511778090bd837489cb8f5b05e"
+    },
+    {
+      "blob": "07507acf116ef87ecbb7b0fe4072d931df938b5c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Medienauftrag.swift",
+      "stellen": 14,
+      "zeilenSHA256": "990ad0888b0e826adafb3576666ae081df351738bc87693234794441ad2b7187"
+    },
+    {
+      "blob": "5ef86313396d606879c3e031297da6b66bf49c8d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Medienfolge.swift",
+      "stellen": 51,
+      "zeilenSHA256": "d306c28695e4c57b9acd15bb66fcabb0185ff89f01dc96a05edbc54abbf143cb"
+    },
+    {
+      "blob": "52f2744d362801a77653ccf098a6764b4a424ac7",
+      "datei": "produkt/Packages/Sources/TaskEngine/Medieninhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "abfd92404ba383fe00ba444cb40d0795cbf4a08a006003c8e1ef84c315ada7d2"
+    },
+    {
+      "blob": "287bc5a4f1ee756ebfa8d233148075fbcd021515",
+      "datei": "produkt/Packages/Sources/TaskEngine/Messhilfe.swift",
+      "stellen": 223,
+      "zeilenSHA256": "3500b68ef45f7cc04ce62385107f3004274b3afaaf76deb376be299a6e048524"
+    },
+    {
+      "blob": "65b9a4ca21346e4375d4c25297c2d47252e6eea5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulbeispiele.swift",
+      "stellen": 1,
+      "zeilenSHA256": "e57dee770668119a7b9fbbb9291b9066d0caa6b4baa442cf6982b480a117290f"
+    },
+    {
+      "blob": "1e1c013f5509988eab20876916b39b8a5e393128",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulfrage.swift",
+      "stellen": 25,
+      "zeilenSHA256": "5c5d02a136282039301a52a823f35462d06bbecfd9c5e6c589d9a5821c75e8ae"
+    },
+    {
+      "blob": "ef55278551bb7cc9a619a6beadc7493561fd4f36",
+      "datei": "produkt/Packages/Sources/TaskEngine/ModulfragenPraxis.swift",
+      "stellen": 1,
+      "zeilenSHA256": "5e80d6e16e7f993c6525e7f9d1cae67c6e625d31cbbf5c1c4bfa546f04f92291"
+    },
+    {
+      "blob": "bda21bb71d178d08b914650d0e3541efe436eabe",
+      "datei": "produkt/Packages/Sources/TaskEngine/ModulfragenSpracheZahl.swift",
+      "stellen": 1,
+      "zeilenSHA256": "16b72eea7059357e2237a213da2b78a391a23cf72d8ad15009e959bc6739244b"
+    },
+    {
+      "blob": "d5155b4b68ddf35e6fc93300caeacc289dcf022c",
+      "datei": "produkt/Packages/Sources/TaskEngine/ModulfragenWelt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "6e5de506e2ef798b7f6d52caffecaed5f1d04a96eed1255c5a4719e1419230fe"
+    },
+    {
+      "blob": "9549170a0e9b9e258ded75aad69d688ada1cf556",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulhilfe.swift",
+      "stellen": 2,
+      "zeilenSHA256": "4b0348ae961021604883894c4a81dd980039f844d39144464f978aa89fb03402"
+    },
+    {
+      "blob": "5de2a2764e49e7275758692eae8fc3090a714473",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulhinweis.swift",
+      "stellen": 2,
+      "zeilenSHA256": "e7c4dad940e8456a8897d6f8b7ee54b8b5c73681edc4f7e98034afcc91d8cce3"
+    },
+    {
+      "blob": "fc5904eab72ca2f7186b7635f57c232e27679e40",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulhinweistext.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b46d3541913e4da5834cbaa3910d349bef98b3be96bdb55011d782cf335bc805"
+    },
+    {
+      "blob": "8d72e0ce5ccb5a134da237c42413d21bf644b0f5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "325fd830f2d7630c0a3a214dc800cd2d3680f075d562cbcd916fe254b6f3871f"
+    },
+    {
+      "blob": "5c5f91f53e232a3b7c38b0e106bb8f147b2496d8",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulplan.swift",
+      "stellen": 9,
+      "zeilenSHA256": "38ed1807f51f72e321bb9fbe847a183adf216f597964c1c7dcab9e00ae7a0871"
+    },
+    {
+      "blob": "4aabea0037dcce36e51b1c949a433cfd9eb92bbf",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modulrueckblick.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "8c455d03cc2695b19f78ffc7d1df84be69bcbaa0",
+      "datei": "produkt/Packages/Sources/TaskEngine/Modultransfer.swift",
+      "stellen": 11,
+      "zeilenSHA256": "e11ced17fa52c6facaa5ac46cc22082fdc1576d64d6af5e33781b9c6b023172c"
+    },
+    {
+      "blob": "72e66d161f1f3992c6648839468fad36eef10661",
+      "datei": "produkt/Packages/Sources/TaskEngine/Musikbeispiel.swift",
+      "stellen": 144,
+      "zeilenSHA256": "fb6ad17fd9ad87bafb1f2a45af543d709cd4925a8fee83ef801aad01fd3139c8"
+    },
+    {
+      "blob": "e629bca575b518a9adf9af7a79421a8072fda608",
+      "datei": "produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "d2cb36f00ec8ec886a51413858a5d600cbaf371d65699e43f218eab1e979378c"
+    },
+    {
+      "blob": "b4c5ffe0d1a02054910a31116ff2cf5beb719a3d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "228eef24ac1775025c9cadbeb2efa64d71d8aa4017f881ce4193278ccd34f546"
+    },
+    {
+      "blob": "d9299462a9ee9c869b3d5bb68d3889c689a17bdf",
+      "datei": "produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "22bedcd84d865255fcc40502ea3b9cd19b21d80a1a19cd35bd884a66b4e1c028"
+    },
+    {
+      "blob": "2422d89bf9dae80fd3285d23df17ea72a4c330f9",
+      "datei": "produkt/Packages/Sources/TaskEngine/Naturinhalt1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "19d7a13b5476575eed568a9c2c8365b08f436c9abdc59e7302079d50b02e7872"
+    },
+    {
+      "blob": "920a3c3fa5aa1598df85397adeb09eb987758b79",
+      "datei": "produkt/Packages/Sources/TaskEngine/Naturinhalt2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "2fe00b98a8495ff07cb6c44f6401d84503934e53ddf9076fa8372af1afa4aad4"
+    },
+    {
+      "blob": "f34d02c0e108269062f9977fd319c5ee45afb316",
+      "datei": "produkt/Packages/Sources/TaskEngine/Naturinhalt3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "75c060bf1d9cd2e86292ee6b11f551dd1353b0cd0bec9e0fa4ece2d15db46275"
+    },
+    {
+      "blob": "84be23088deaece389194a6b6b92245632b4205b",
+      "datei": "produkt/Packages/Sources/TaskEngine/Naturinhalt4.swift",
+      "stellen": 1,
+      "zeilenSHA256": "51eb69a8eb27162a7c8d3965853dd86fa7509fbe53bb0ace1f5e791ef727c96b"
+    },
+    {
+      "blob": "b20cbfd2677f6c9a95cf25c3d12ec242bc549948",
+      "datei": "produkt/Packages/Sources/TaskEngine/NeueVertiefung.swift",
+      "stellen": 92,
+      "zeilenSHA256": "1f2cca430bb971e782552acab24fc63a26bdf8995fb7cd1c96c5f9064348b4a8"
+    },
+    {
+      "blob": "9b01c9155345c640e2e9a4729c9a2e0263c7fdd2",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b1007681b0b2205539b518e09cd81ae0ecae989bc30015fd8e94e654d76c23f5"
+    },
+    {
+      "blob": "9b4b36ce6d744ea4870ecb877110d20eee3f5e23",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b8c8838ce11b1654525be65b80a90728ac48500e80ad240bb64f08e23f99ca14"
+    },
+    {
+      "blob": "9d36c88860e42010053c11c4f9b054a7fa7eafee",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "760b3fd6d1d4f4ab284e023b6737ac8ae08c994267778ea7075f24b8cfd82e1b"
+    },
+    {
+      "blob": "d03f81dd5d710a4367ee116648bcd66732f6e6f4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot4.swift",
+      "stellen": 1,
+      "zeilenSHA256": "967cfa51781335433d33f063f69263da533589576b655725f85a831a2c080fa3"
+    },
+    {
+      "blob": "fb96c551d99347f01e61d806f08201a6cc579327",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot5.swift",
+      "stellen": 1,
+      "zeilenSHA256": "7b71eb9ad0fa448b7d990d89d9f45f73327f48037db5a054e3d2ee9896c16e5d"
+    },
+    {
+      "blob": "ae331866f3752ed7bec191954c454981dd7591f2",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot6.swift",
+      "stellen": 1,
+      "zeilenSHA256": "92964f01b919991e03a116b4ba8aaed4b5c598093e372b8dd31dc2e3b4928f50"
+    },
+    {
+      "blob": "df784dd99fe60eec4cce0f4b40d7918a2fc474c2",
+      "datei": "produkt/Packages/Sources/TaskEngine/Parallelangebot7.swift",
+      "stellen": 1,
+      "zeilenSHA256": "da037cfbcd069f67f552119f0888e09fadabe478db2e76f8304574ef5caf2fa5"
+    },
+    {
+      "blob": "8aeb35b683db4425ebac9c9d102b3d62226d768c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Perspektivenspiel.swift",
+      "stellen": 5,
+      "zeilenSHA256": "1e042ecca567a0934315aafb4399cb623d0aa6699e4554abaa3aad12bd4c44b4"
+    },
+    {
+      "blob": "39ada1471c1c9118975d010d17a954f3a4306fdd",
+      "datei": "produkt/Packages/Sources/TaskEngine/Praxisangebot.swift",
+      "stellen": 1,
+      "zeilenSHA256": "94402f84f73f3c40bfd3a00a02df1b30616d2060418435235f47cac28bbde978"
+    },
+    {
+      "blob": "ce557e9526db1acb8e1b0c8ee83b3f74881674af",
+      "datei": "produkt/Packages/Sources/TaskEngine/Praxisprobe.swift",
+      "stellen": 4,
+      "zeilenSHA256": "d85d2c627a7f16716ada8ea00231ab0d83df1bca44e1af3a42f7ccb264762719"
+    },
+    {
+      "blob": "5d50f4d4c4ba1f36f7efc079c3e0f939b9697b2f",
+      "datei": "produkt/Packages/Sources/TaskEngine/Primarstufen.swift",
+      "stellen": 39,
+      "zeilenSHA256": "502b8eb91c744487e4d8de54b89ec7b84bafe2ce3e0cbf8a4029342075316692"
+    },
+    {
+      "blob": "a5df1b25a9febd6a635d1db8c371a6ce7b98abb9",
+      "datei": "produkt/Packages/Sources/TaskEngine/Primarstufenregister.swift",
+      "stellen": 1,
+      "zeilenSHA256": "1314c7241590af9ebe1aae99c7d04bf4e729c7613beb887b9b6561b191ceb548"
+    },
+    {
+      "blob": "513778ca376f77bb01e4134d8345298ec60f75cf",
+      "datei": "produkt/Packages/Sources/TaskEngine/Probegeraet.swift",
+      "stellen": 54,
+      "zeilenSHA256": "b680d953801120318ef9ea6ee4de0750623ee5bbfd298a498101a5d6fde78351"
+    },
+    {
+      "blob": "b7d7fdb0ea6a0e1cd969f033f9b0a5be5e44f4cb",
+      "datei": "produkt/Packages/Sources/TaskEngine/Profilverwaltung.swift",
+      "stellen": 19,
+      "zeilenSHA256": "f4ac68c4e1545de57581213601d5cc60982487f1ef2bdce0f97b3375015c7057"
+    },
+    {
+      "blob": "90e26117fff60e93bab4a980ccb0cd2119d20dad",
+      "datei": "produkt/Packages/Sources/TaskEngine/Pulswerkstatt.swift",
+      "stellen": 123,
+      "zeilenSHA256": "210ddaf431fd3b135a440bd254e99144bf8f807d6ab9dc55e9f94ee25b46e295"
+    },
+    {
+      "blob": "4faeef3b9758b18740547e211af8cfcee898860b",
+      "datei": "produkt/Packages/Sources/TaskEngine/Punktefeld.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "210ddc67936f53389ae5e0a6471da42a33de7a07",
+      "datei": "produkt/Packages/Sources/TaskEngine/Quellenaussagen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "0bee1d95d58791f3f2eb5aed9fdab8005a28f12e740548752dcb7a66b7ef38cd"
+    },
+    {
+      "blob": "029a85c1c227361d604f0bdf405d7bfe219311b1",
+      "datei": "produkt/Packages/Sources/TaskEngine/Quellenweg.swift",
+      "stellen": 32,
+      "zeilenSHA256": "2e3fec3d1c121b3f4c9e3c789010ded1d7436a866f93454836680cec03175282"
+    },
+    {
+      "blob": "b2053a3112d44c95b30f10c07c99c3b788ea6251",
+      "datei": "produkt/Packages/Sources/TaskEngine/Rechenschritte.swift",
+      "stellen": 71,
+      "zeilenSHA256": "4ead164ff389540cfb11c049102db7269df81bf1d0ba22c4b8f5c2a7c2b83895"
+    },
+    {
+      "blob": "011ae97e2c44e3a4efcdc92246cffeaa1b16d1f0",
+      "datei": "produkt/Packages/Sources/TaskEngine/Rechenwahl.swift",
+      "stellen": 18,
+      "zeilenSHA256": "16690f1f1217f7fb31242b637827cb19e0dbfa1132b6dcdf034fec8fcd76c576"
+    },
+    {
+      "blob": "fd0ae44b24febcf2718a2d0f2ab9b96174588b8b",
+      "datei": "produkt/Packages/Sources/TaskEngine/ReiseKarten.swift",
+      "stellen": 1176,
+      "zeilenSHA256": "36399c1fe297c1d9ed3acd4a431b1d96a3cbd89d5b28c67199a3201b2ecfb4d8"
+    },
+    {
+      "blob": "f525f303524b6791dc92e4e4e5089c6d5be4ee2e",
+      "datei": "produkt/Packages/Sources/TaskEngine/ReiseMathe.swift",
+      "stellen": 60,
+      "zeilenSHA256": "08f2890c74f1cfb73915a38608e427dccbcdf6b38baafdb875a4857a4c30762b"
+    },
+    {
+      "blob": "86c855d2a8f62fbe15bd624d0dfcf8e9847d2a2e",
+      "datei": "produkt/Packages/Sources/TaskEngine/ReiseVertiefung.swift",
+      "stellen": 756,
+      "zeilenSHA256": "8488c001d464ec731ec7c263e7d41a9fbff3159e56b0d21b754d877cf479c0eb"
+    },
+    {
+      "blob": "817bda29a7e391d333998e76bd3a8a86493cebdb",
+      "datei": "produkt/Packages/Sources/TaskEngine/Reisebericht.swift",
+      "stellen": 150,
+      "zeilenSHA256": "2addc31710fa7294306aaab710d6f6d37a9779c4deae9c305335945c6a4edb61"
+    },
+    {
+      "blob": "6794a2224c78f1aef635e5d27cdca5ec1750274d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Reisekarte.swift",
+      "stellen": 13,
+      "zeilenSHA256": "a455b37c57bf71db01c7e4878d4d03043e55d33f8fd0fa698f62a777c2ac262d"
+    },
+    {
+      "blob": "18b3e3e20a5965b00d4a36e57609391f5c78c75a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Reisespeicher.swift",
+      "stellen": 6,
+      "zeilenSHA256": "2f8806b9a8c25643033868f57f7e1c2f7649c365a6f2980e0d306104db3b17a3"
+    },
+    {
+      "blob": "a6354f0237e6b8c88e45cd2cd20ab37b36c6e709",
+      "datei": "produkt/Packages/Sources/TaskEngine/Reisewerkstatt.swift",
+      "stellen": 118,
+      "zeilenSHA256": "39bfde3f7402f73052ee9407c0e4012b5881ddf46bd85062584ce3158b879fc6"
+    },
+    {
+      "blob": "2be6039d3e543a529045f30a5ce35b44b7771083",
+      "datei": "produkt/Packages/Sources/TaskEngine/Reisezeit.swift",
+      "stellen": 2,
+      "zeilenSHA256": "3688a92d1a67a2007744a101415507e29b24518751ada04b5ecd1129472c7b51"
+    },
+    {
+      "blob": "3f0241508974c0f00a602706ad11784e7b83752a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sachfrage.swift",
+      "stellen": 45,
+      "zeilenSHA256": "ee1683c272fa274902a1cb7b3796b7b3bbc5c04173f906f159304d2aff186809"
+    },
+    {
+      "blob": "57a27b52a8f2efa5e2a054b2bd19a816634a0ce6",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sachinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "5fac335ec38272daea17ec6649257b6c06fc2639609bb688ad9d6b67e33458be"
+    },
+    {
+      "blob": "872e57054c4b524ce586ca8f2202cc7c0633c43d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sachweg.swift",
+      "stellen": 53,
+      "zeilenSHA256": "3a1ad68d435c0bb7fe91ac7427d34d6be6d9703fb712189fcc6e98c282d612ac"
+    },
+    {
+      "blob": "31094ede737ec505f6dea201e53dbef19b1c08fe",
+      "datei": "produkt/Packages/Sources/TaskEngine/Satzbau.swift",
+      "stellen": 73,
+      "zeilenSHA256": "7608be7f0ea5fc1c3e42b721ae2608e52b017970271ea12eb1c47f0632d347da"
+    },
+    {
+      "blob": "4ce42e4da4303bdc1e34b916dd10c71108a05a43",
+      "datei": "produkt/Packages/Sources/TaskEngine/SatzbauFS1E.swift",
+      "stellen": 1,
+      "zeilenSHA256": "237672dd8a51da5aac7420493951c8e1dec802bf81813db69e4406f1d9636f43"
+    },
+    {
+      "blob": "f3bc8d94c542bf13769df8cfb207c487490d0671",
+      "datei": "produkt/Packages/Sources/TaskEngine/SatzbauFS1F.swift",
+      "stellen": 1,
+      "zeilenSHA256": "9383874f0a57d7db95b7922c712c9d15f78ec73e167d22e91953acfaf154dea6"
+    },
+    {
+      "blob": "96286d4a96e4b3fd028b55037e606b2748a3e1ee",
+      "datei": "produkt/Packages/Sources/TaskEngine/SatzbauFS2E.swift",
+      "stellen": 1,
+      "zeilenSHA256": "d82a3a30e9aa095f5bdce7e47188101c5af7927bbc4b1f5c2131b9f906f44eb9"
+    },
+    {
+      "blob": "13a96aceb33761bb4ca0605a6f5356fb4ac235c8",
+      "datei": "produkt/Packages/Sources/TaskEngine/SatzbauFS2F.swift",
+      "stellen": 1,
+      "zeilenSHA256": "f9fa36f82c5a6abbf164e9bab5e969ddd70642ea2fe30bf65bb9f42f61525194"
+    },
+    {
+      "blob": "be6fb9add5fd9419a654a956cf667b623cd4d48b",
+      "datei": "produkt/Packages/Sources/TaskEngine/Schreibanweisung.swift",
+      "stellen": 84,
+      "zeilenSHA256": "69e2a7f52e1a208d20907327a52d7a54540bcd787e65b796195ef45e47894116"
+    },
+    {
+      "blob": "92c14716edceb26319e8646ad73a01855c279418",
+      "datei": "produkt/Packages/Sources/TaskEngine/Schreibauftraege.swift",
+      "stellen": 1,
+      "zeilenSHA256": "6dcff8cbdac00f0f80f97ac3868791597e17778534b858a139afba2e55d84959"
+    },
+    {
+      "blob": "c1d3bef9aec6d4faa88c82b9d4cd529c46d21cd9",
+      "datei": "produkt/Packages/Sources/TaskEngine/Schreibfragen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "acbc9ad261714ad9922263f1b574a28e8bde584cf29dc838c46d167219652b68"
+    },
+    {
+      "blob": "cbb61190a2dc99e021daa35b4164498c0e5d7bdc",
+      "datei": "produkt/Packages/Sources/TaskEngine/Schreibprobe.swift",
+      "stellen": 28,
+      "zeilenSHA256": "c97ac14209fb15417312557a45c7bdfc7b143e9cc5741367c6e70cc8c1c5089f"
+    },
+    {
+      "blob": "b016ca3d455e189bd5ce3ea4d47fa5527222d71a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b9621914d998bfa9c2e04eb069151df730b9f1619d36a7ec9a5c920351207b40"
+    },
+    {
+      "blob": "bc574e03385cbb5259b16f5b0ccd49d59faeb2e2",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "51d8b8689a93e0b0e5a5c0a67757505cd2f99aaf8354b9d20703fd1bfde6cb1b"
+    },
+    {
+      "blob": "1301b5698202e52109bdeaaad85b9072ac4ab59d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sportinhalt3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "b1fb0b0c09a9683b1ebf4ab09b7d272d4abbdc55472ec7547db1a06906153fa1"
+    },
+    {
+      "blob": "ff79ba5c5e979b1baaa5acf48cb1d0cb6b14bd9f",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sportplan.swift",
+      "stellen": 168,
+      "zeilenSHA256": "47a4c6f7e91fd380b8e298b6087d54eff145c07f48ca15865de876871c2edb5b"
+    },
+    {
+      "blob": "ca579494f8c217150438f866175de9d129d38ffa",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sprachbeispiel.swift",
+      "stellen": 2,
+      "zeilenSHA256": "9495db8af919f4fc6adb194e1dc45e13d91f80184ca0cab374491d7c25d48bf9"
+    },
+    {
+      "blob": "1c7bd3e622ddfa32fea655e8a04a626ecf4e06d9",
+      "datei": "produkt/Packages/Sources/TaskEngine/SprachinhaltE.swift",
+      "stellen": 1,
+      "zeilenSHA256": "3a5acbd11504ad931d20e04cb22dfb16f9140a841711daf703dc2329703f2a5d"
+    },
+    {
+      "blob": "8a8a1f517cda333a2ba90e4e5f253fcff24e7e24",
+      "datei": "produkt/Packages/Sources/TaskEngine/SprachinhaltF.swift",
+      "stellen": 1,
+      "zeilenSHA256": "d0db13f46afd6a09b69c727ab825449913cf26df229c262c3f5eec7fec6278d0"
+    },
+    {
+      "blob": "842342bc26bbd1989c649ef6dd7791a434314631",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sprachjournal.swift",
+      "stellen": 31,
+      "zeilenSHA256": "dedecb5e09d9fd18e0380ce72044b9740f056679ab003ae50aff387466ab7b34"
+    },
+    {
+      "blob": "d33c8f1fb28d69ec060ce600733141365bb1d65d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Sprachmittlung.swift",
+      "stellen": 205,
+      "zeilenSHA256": "a8095da77526c48ecc0852ba2c0eeb30836c4462ebcf3294439efe532a050f69"
+    },
+    {
+      "blob": "d8bbec19b6c930dac9534b554becabcc4eb6b283",
+      "datei": "produkt/Packages/Sources/TaskEngine/SprachmittlungInhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "108bf355667b7da67bf3cda9986c415c447c2ae3956e9e400e04d4753ff6134f"
+    },
+    {
+      "blob": "e5dcd11ec92bd48a320a6298af052d192cdff804",
+      "datei": "produkt/Packages/Sources/TaskEngine/Spurinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "6c132a32d50dc570096476f496b1bff9d813960f7224675b90d475a48b3ba1ad"
+    },
+    {
+      "blob": "70333a30438fa407a910dc79902e6c7e6418e951",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationsantwort.swift",
+      "stellen": 129,
+      "zeilenSHA256": "3e5bf6f87f41eb0c468532abbd07e51d0f2e26fab69654e868ed501fe2943bd2"
+    },
+    {
+      "blob": "77eb936c848fcfd1744113c44adf2ed8305f50bd",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationsinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "4078c647c805419d4305521a5f954cb97f7d0dff8637715e23611cbaa30c801a"
+    },
+    {
+      "blob": "d1dd098644858b855992e9f6b86491f87a0aa74c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationsjournal.swift",
+      "stellen": 51,
+      "zeilenSHA256": "9951e7ed10ebe3029d758048705435e5277d4d9d667816cb70d2e5d5c9c58761"
+    },
+    {
+      "blob": "c3d0c42b3a09fd47caaf7bc385517c77993faf80",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationsplus.swift",
+      "stellen": 199,
+      "zeilenSHA256": "7085e3e7d15e9bd88f3e7b65290d0223f7ce554f15523f6caf5fce8ba4ce5996"
+    },
+    {
+      "blob": "acadbe131b69f11069de4ef610ac42c292406a0a",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationsstimme.swift",
+      "stellen": 56,
+      "zeilenSHA256": "05d6196fc207081c6e7aed79d1a83b89b569ab647513eba417b3727acf28c6e7"
+    },
+    {
+      "blob": "17cdcbe6dbba2b8c33c62802419e1ddac6a5a187",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationswechsel.swift",
+      "stellen": 0,
+      "zeilenSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "blob": "0d3094072be5f34f6b97ba7f46e37d1f7c47ea53",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stationsweg.swift",
+      "stellen": 66,
+      "zeilenSHA256": "e0ec1403d80e7244901d0f8289495fa27939f0e51f29a1ee6660b5ef1080fede"
+    },
+    {
+      "blob": "2355f879d0a5ad86c7b3e58cee218d34665b6fb9",
+      "datei": "produkt/Packages/Sources/TaskEngine/Stufenblick.swift",
+      "stellen": 75,
+      "zeilenSHA256": "b2daa25c1e765ea891eb8ffd73784c235ac885f8bfae1253d1813abce05d659a"
+    },
+    {
+      "blob": "f6d8b1fbc6bbd8187a6766922e9888c378e2aa6c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Tagesheft.swift",
+      "stellen": 14,
+      "zeilenSHA256": "4ba615ac5dbf1ee8f321da375520b95345e84d2ff6c1f90adf46588b978fa83c"
+    },
+    {
+      "blob": "982b6fa3680aa44240f9069f8101c6a54edfdddb",
+      "datei": "produkt/Packages/Sources/TaskEngine/Tagesidee.swift",
+      "stellen": 60,
+      "zeilenSHA256": "5ebe952ef18e37d9f14e421b0a3c84b29a15856c633ad6616f7906e9da0f7a08"
+    },
+    {
+      "blob": "59662e8a46b17b7e66517ddd13cab6ea6144f875",
+      "datei": "produkt/Packages/Sources/TaskEngine/Tagesinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "593fd3704adb4cdde4f1fdfb2bb3839bf0f2fe4eab931e0f7d1ffcb4efe189f2"
+    },
+    {
+      "blob": "a56f0e7631ffa6213bb8aafb1466e3ba79ea313e",
+      "datei": "produkt/Packages/Sources/TaskEngine/Tagesweg.swift",
+      "stellen": 5,
+      "zeilenSHA256": "b0b4a641119682a8e47370fa45becc8316bc20344e6ff71c637d63f306bc6f88"
+    },
+    {
+      "blob": "d2c39af515d999c0b91a2ee978afe5a9189d9bf1",
+      "datei": "produkt/Packages/Sources/TaskEngine/Taktikfeld.swift",
+      "stellen": 47,
+      "zeilenSHA256": "85217af2d2821f8f5757aceffc27201017114dac4dc30c806f295cd1f2a64bc6"
+    },
+    {
+      "blob": "448a8848b87781be9f5294bb14c680b9bec1ccf4",
+      "datei": "produkt/Packages/Sources/TaskEngine/TaskEngine.swift",
+      "stellen": 7,
+      "zeilenSHA256": "8d8ea8fe0e9ebbe7ec79e443a3c0e96b9d74c39e7cba362e9d2a02f1251ef54e"
+    },
+    {
+      "blob": "60f9fb3641c2e4a77cf50c85737827cf0aab34d2",
+      "datei": "produkt/Packages/Sources/TaskEngine/Textregister.swift",
+      "stellen": 42,
+      "zeilenSHA256": "9a61ba86dc339f707defe66ca3b5abc8687e222f7d589e9f96e5e83c366cdee5"
+    },
+    {
+      "blob": "4f6510428b297842e304046e0e08d2581d7e5362",
+      "datei": "produkt/Packages/Sources/TaskEngine/Transferaufgabe.swift",
+      "stellen": 465,
+      "zeilenSHA256": "ac62f580fa452182c1a7de98036366d77f8ba0d65438a057e10a46e2bd4f460a"
+    },
+    {
+      "blob": "e5254600420d868695ad69b40afac62cc3336107",
+      "datei": "produkt/Packages/Sources/TaskEngine/Vergleichsfragen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "bba468b34363dbb1d6ec01a0d12d3fed31cae5ff952b5269eafdb34788dc53c4"
+    },
+    {
+      "blob": "3ba838bac50f07c99e1f0c73f3acf64fbbbb67b5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wasserprobe.swift",
+      "stellen": 35,
+      "zeilenSHA256": "8392c6a161bdb7dc4a643f0695f7e12a4bdba8b587249a4d14546ae37c1f36c6"
+    },
+    {
+      "blob": "98ce0b32276356723e79c0fd3e7db2d4d8ef93af",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wechselhilfen.swift",
+      "stellen": 1,
+      "zeilenSHA256": "d2b6e80069b84ce9b11895994d0ebf3bbdd5be5d7f66f950a0e934f9c84de8d0"
+    },
+    {
+      "blob": "acb7d5d049590e160ae5ec824c289c6d265f708b",
+      "datei": "produkt/Packages/Sources/TaskEngine/Weiterlernen.swift",
+      "stellen": 91,
+      "zeilenSHA256": "109518471668f120d1b46f611f24f26c44bf3409fd2f25ef551dc69a9a141e2e"
+    },
+    {
+      "blob": "c36b81dfbd13b746a21ab1319efe2b951a2ef8cf",
+      "datei": "produkt/Packages/Sources/TaskEngine/Werkspur.swift",
+      "stellen": 29,
+      "zeilenSHA256": "c0305f6b7f050608caa06e2cae11d3c837e479e62cb2dbd636c3cc237f84addc"
+    },
+    {
+      "blob": "b6d4f873e78d49595568877767af910d516ba782",
+      "datei": "produkt/Packages/Sources/TaskEngine/Werkstattpraxis.swift",
+      "stellen": 181,
+      "zeilenSHA256": "a958ddbaf23152534e3d6b92acfc6a97174bd20c62c4440e9a8ff0acb3c3109c"
+    },
+    {
+      "blob": "ea79aba2ba8a344b4ec1fdd1dd2221fa938f3334",
+      "datei": "produkt/Packages/Sources/TaskEngine/Werkstattregister.swift",
+      "stellen": 4,
+      "zeilenSHA256": "80536921c50e660627bc998615ea64c31443686745c35d1aaf81be40b6dc8c64"
+    },
+    {
+      "blob": "4d2f43cd3963268b745371f218dcdc55faa245cf",
+      "datei": "produkt/Packages/Sources/TaskEngine/Werkstatttermin.swift",
+      "stellen": 48,
+      "zeilenSHA256": "f982ec81ad1767208da57edb56d279ccd1e56d7ad1b0bac43dc2b43feeaa23c4"
+    },
+    {
+      "blob": "9181d1a6e7e95cf8b218efbc74bfa0cc31b6680c",
+      "datei": "produkt/Packages/Sources/TaskEngine/Werkstattvergleich.swift",
+      "stellen": 34,
+      "zeilenSHA256": "15696594a8e26ceabacfb5415191409c77b643e4c9e0f5ed308c224adb3cbd48"
+    },
+    {
+      "blob": "5fce9ac93c0c5d1e44062d70274c8f1f973162e4",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wiederblick.swift",
+      "stellen": 74,
+      "zeilenSHA256": "c6c943427d12216e630d97625950f93e186b29fe295591b4d92979725f594b5e"
+    },
+    {
+      "blob": "88026a99a9c89578b71d85c5a073a1ecde6624b1",
+      "datei": "produkt/Packages/Sources/TaskEngine/WissenDrei.swift",
+      "stellen": 1,
+      "zeilenSHA256": "c261644748c3dcc35e1722c8ee01e790b1b281d0ff9b7fea12ee0109029244ad"
+    },
+    {
+      "blob": "ad71110b0556984c55b79ce91cdcb0e72529edf7",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wissensband.swift",
+      "stellen": 1,
+      "zeilenSHA256": "9866dc847bf79212bdd57955e9f55ab0a10c7df327d7a74e27ac60d9adbfbee2"
+    },
+    {
+      "blob": "c70ffc840c2136f9851da4fe3897253ab4708cc5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wissensbibliothek.swift",
+      "stellen": 31,
+      "zeilenSHA256": "e3d95952bad5629924fcd13192afd3e8876aa5140fdeeb55ca03fc4086716cec"
+    },
+    {
+      "blob": "00362761cbd65401b9bbbccbce7792960fdbcd28",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wissensinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "92b4d1cb032dcbf455d945f128b7a2482234e31a2ed6a547056a537a0ca4b8e7"
+    },
+    {
+      "blob": "00ef72b86868d069b3c598221a0a3daa28800d41",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wissensprobe.swift",
+      "stellen": 373,
+      "zeilenSHA256": "1e3919b7296b4b16e5064ff5cca7cdc4a91a0d1b0fcbacb68e7499e81026c192"
+    },
+    {
+      "blob": "947e68f559c4d647999cc8861d861d980d63c726",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wortrunde.swift",
+      "stellen": 10,
+      "zeilenSHA256": "3c1d1209491f65bac6ebb8c4175528bc3afd035f12355414daab56deae1ddacf"
+    },
+    {
+      "blob": "d9b1fc6283c9e7f507ab23520b39eed82243c98f",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wortschatz.swift",
+      "stellen": 103,
+      "zeilenSHA256": "5441bee8be071e829adad8ea974a31a4029ff2d97247af224108340b1855a886"
+    },
+    {
+      "blob": "e061f69a66b94bfa53dc22dac772d51c68c3e767",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wortunterschiede.swift",
+      "stellen": 1,
+      "zeilenSHA256": "a700385105829002d854a03de522f054b4de871fb0bb7a2dc43ac8a33490ee58"
+    },
+    {
+      "blob": "69f75aba4c463ed58e1ffd2dcc358834135e86f3",
+      "datei": "produkt/Packages/Sources/TaskEngine/Wortvergleich.swift",
+      "stellen": 64,
+      "zeilenSHA256": "6ca437d935851f1660da205c856853b8887d2bb44d90226325a9f5b19b5bb304"
+    },
+    {
+      "blob": "446cde9bb2bb815186aa71a061270698d429b6f3",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zahlenheft.swift",
+      "stellen": 41,
+      "zeilenSHA256": "c0a0c20687db03d430d0b3f68183621c6f1b2eb556514a6059adc1ec697e69dc"
+    },
+    {
+      "blob": "150dcfe4ba2829f2cc1085d0f4b11cdae7f248fe",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zahlenhilfe.swift",
+      "stellen": 188,
+      "zeilenSHA256": "6c8f799947d9355678f56c2baaffaa4f72ef3eae1e5e6ad794d4f4052e771b25"
+    },
+    {
+      "blob": "818afd666aaba515973de4b8ba0d9bd23424e776",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zahlenspur.swift",
+      "stellen": 218,
+      "zeilenSHA256": "f3eed4b166943a7e9f799f6b324b1433c4813bec51ad7917447f67b76e9859ed"
+    },
+    {
+      "blob": "9e961dd9cd070e92ea4e0e03f0b4b0ed015c918d",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zielblick.swift",
+      "stellen": 22,
+      "zeilenSHA256": "dd30d23fbddda3b63f907bec9a51fb580aab4ada3d329e87d11097b1c395feea"
+    },
+    {
+      "blob": "b2bc756857d16f50b1faf7cde4031297faf1b402",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zielentwurf.swift",
+      "stellen": 3,
+      "zeilenSHA256": "4da2175a5f94f486c5f97a5c7e85f82f25ccc429f9b2f09b6d773d454d8b8fc1"
+    },
+    {
+      "blob": "76d53066952e375bbdc063e2b8593dff55868f28",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zielinhalt.swift",
+      "stellen": 1,
+      "zeilenSHA256": "51b517da77e8669afc74f61ccebc94384c718dbd3d0bcc8572547a55a9a13c71"
+    },
+    {
+      "blob": "6776791552fcc62165144d346a5bc2686420cb49",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zielprobe.swift",
+      "stellen": 58,
+      "zeilenSHA256": "bc167bd660651677991f9431d2e6fefe6e8c7ce4ad3b424546647c7f2a764286"
+    },
+    {
+      "blob": "ab682fb48e57b3243dfa1b4b882f352ba9dbd550",
+      "datei": "produkt/Packages/Sources/TaskEngine/ZielprobeInhalt1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "f32e1d484f0eabd19eefd3a990d98cdc4069b00675bd83f466c221d832a2341e"
+    },
+    {
+      "blob": "ef7224b6727c69f469937da08a30b306f1951c9a",
+      "datei": "produkt/Packages/Sources/TaskEngine/ZielprobeInhalt2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "5ffdac4bd99aaf6f450f59607a37efec4933a1e37fad36e1f5d6398b77258503"
+    },
+    {
+      "blob": "940e279f53ed54285a47c83cd31c87853ac88876",
+      "datei": "produkt/Packages/Sources/TaskEngine/ZielprobeInhalt3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "71c8acf535d8576a70cded27713abb002483600292b5c66381cb9daf7adfbce9"
+    },
+    {
+      "blob": "bc06d0e6407a57c6a0bbf478c7bfbce6727334a7",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zielverlauf.swift",
+      "stellen": 59,
+      "zeilenSHA256": "88502fe9b9bdb8412b2df9e274c4492c5fdb30d069bc4313a571e99a4ac4a160"
+    },
+    {
+      "blob": "fdf0fa09301ada0160e31ee287cbcbb641b43ea5",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zielweg.swift",
+      "stellen": 66,
+      "zeilenSHA256": "73a7cfad7ee50219749d5a209bbb219e6d922830eb5d01e0c67b41049174062b"
+    },
+    {
+      "blob": "bf98ca569321955fbf0ebd798b5bf01428847985",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zusatzinhalt1.swift",
+      "stellen": 1,
+      "zeilenSHA256": "283a1e692c12b5ae6385c36e208c746e4327c7b4ca0eba63648e7970264ff696"
+    },
+    {
+      "blob": "f0101cd8a0496080d53e3c75b5ec1b165fc50593",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zusatzinhalt2.swift",
+      "stellen": 1,
+      "zeilenSHA256": "26fc624e7c0c6d67ea5871907c9e79117767f56d8dc8f7410a6342ce04104ea3"
+    },
+    {
+      "blob": "c91644f744d592268b7869a685455b3efa0e3cae",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zusatzinhalt3.swift",
+      "stellen": 1,
+      "zeilenSHA256": "f91abc23c82c2553a745dfeb710adc09c87ccf524f77c5fa9741f4c39dbed1ff"
+    },
+    {
+      "blob": "70c2aaaf963697b28824afd78b71e5f08df1516e",
+      "datei": "produkt/Packages/Sources/TaskEngine/Zusatzinhalt4.swift",
+      "stellen": 1,
+      "zeilenSHA256": "09e4d9673e263f8fd9c178f654d5cc04dfb69e162f476628356e494b4deac9a1"
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Was möchtest du noch einmal üben?
 
+## Was bei zwei verschiedenen Rückmeldungen zählt · 3a5cb7c
+
+Bei einem Einstieg über den Lernkompass oder eine Modulfrage zählt die Reihenfolge der Bestätigungen im gleichen Profil und auf derselben Lernseite. Eine ältere Angabe bleibt im Heft sichtbar. Hat das Kind seither dieselbe unpassende Antwort zweimal gewählt, führt der Einstieg über die Karte zu «Verstehen». Bei einer einzelnen abweichenden Wahl führt er zu «Mitmachen». Eine alte Angabe öffnet dabei auch an der Zusatzfrage keinen Tipp mehr.
+
+Eine danach bestätigte eigene Einschätzung bestimmt wieder den Einstieg. Die Prüfung vergleicht die bis zur Abgabe gespeicherte Anzahl von Lektionschecks mit der laufenden Nummer des Eintrags. Wird eine Frage vor der Angabe angezeigt und erst nach der Pause beantwortet, gilt die bestätigte Antwort als neuer. Gleiche Sekunden und eine zurückgestellte Uhr ändern diese Reihenfolge nicht. Die Zeit für eine Wiederholung ist davon getrennt.
+
+Der direkte Aufruf eines eigenen Eintrags bleibt möglich. Der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392) prüft die Reihenfolge, das erneute Einlesen, eine inzwischen ersetzte Wahl sowie den Fall einer Modulfrage mit anderer Hilfeseite. Der Ablauf auf dem iPad ist [separat zu prüfen](geraetecheck.md).
+
 [Geprüfter Paketstand 323deec](https://github.com/mrdevn4ever-sys/learning-game-m/commit/323deecb0348aaf1f95732f82c43cc8fc09c13cd) · [Swift-Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52250940156/job/161581821423) · [Xcode-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266)
 
 ## Ein Beispiel aus der ersten Klasse
@@ -55,7 +63,7 @@ Bei «Haus» und «Hand» hört ein Kind denselben Anfang und vermutet einen Rei
 | Eine unpassende Wahl auf der Karte | «Mitmachen» mit einem eigenen Versuch und einzelnen Hilfen |
 | Zwei unpassende Antworten in Folge | «Verstehen» mit einem Beispiel. Wiederholte gleiche Antworten werden anhand von Frage und Wortlaut erkannt, auch wenn die Tasten die Plätze tauschen. |
 | Passende Wahl mit einem Tipp | «Selbst probieren» mit verdeckter Lösung |
-| Eigener Eintrag nach dem Vergleich | Die letzte Einschätzung des Kindes für diese Lektion hat Vorrang. Ein älterer Vorschlag wird beim Öffnen erneut geprüft. |
+| Eigener Eintrag nach dem Vergleich | Beim direkten Aufruf zählt die letzte Einschätzung dieser Lektion. Über die Karte zählt die jüngere Bestätigung. Ein älterer Vorschlag wird beim Öffnen erneut geprüft. |
 | Wahl in der Modulfrage | Für jede konkrete Seite zählt die jüngste bestätigte Antwort. Nach einem Tipp oder einem Fehler verweist der Kompass auf die Hilfe dieser Variante. |
 | Veränderte Uhr oder unbekannte Öffnungszeit | Aus einer unsicheren Zeit entsteht kein neuer Übungstermin. |
 

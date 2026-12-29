@@ -369,3 +369,7 @@ Die 288 Beschreibungen in Deutsch, Englisch und Französisch, die Hilfen zum Sat
 ## Fensterbilder · 29. Dezember 2026
 
 Die sechs [Papieraufgaben](lehrplan/fensterbilder.md), die Bildbeschreibungen, zusätzlichen Fragen, Lösungen und Raster wurden mit KI für [diesen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/22a404f789e86d4bfb61018ab1a8210b6ba51a6e) erstellt. Eigene geometrische Anordnungen und die vorhandene Farbpalette. Die Lupe verwendet das Systemsymbol magnifyingglass. Keine Fremdvorlage oder Aufnahme importiert. Die abschliessende Prüfung ist offen.
+
+## Mathematische Kontrollfragen · 29. Dezember 2026
+
+Die 362 Denkanstösse und Schritte zu 181 Fragen wurden mit KI aus den eigenen Kontrollfragen für [diesen Stand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a5cb7c2f0098e51622f3a7fc97429d29873291a) erstellt und nochmals auf erkennbare Missverständnisse gelesen. Die [sechs Rechenhefte](lehrplan/mathefragen.md) verwenden die bereits im Projekt enthaltenen Aufgabentexte, Lösungen und Hinweise. Die Tabellen verweisen auf die bestehenden kantonalen PDF-Fundstellen. Es wurden keine fremden Bilder, Lehrbuchseiten oder Tonaufnahmen aufgenommen. Die abschliessende unabhängige Quellen-, Fach- und Rechteprüfung steht aus.

@@ -1,5 +1,19 @@
 # Kontrollfragen ohne den vorherigen Auftrag
 
+## Beim Ergebnis die passende Hilfe finden · 3a5cb7c
+
+**Ein Beispiel aus Klasse 3.** Die erste Aufgabe vergleicht 408 und 480. In der Kontrollfrage ist siebenhundertfünf gesucht. Bei der Eingabe 750 hilft der Unterschied zwischen «fünf» und «fünfzig». Mit **Noch eine Hilfe zur Frage** folgt die Arbeit an der Hunderter-, Zehner- und Einerspalte. Die weitere Aufgabe zu 903 und 930 hat eigene Hinweise. Das [Heft für Klasse 3](mathefragen-3.md) enthält die Kontrollfrage und die beiden Hilfen.
+
+Die [181 Hilfepaare](mathefragen.md) gehören jeweils zu Code, Wortlaut, beiden Antworten und Lösungsschlüssel. Stimmen diese nicht überein, fällt die App auf eine allgemeine Frage zu den Angaben zurück. Das Zusatzblatt im Heft und eine alte Aufgabenfassung geben keine neuen Zahlen für die Kontrollfrage vor.
+
+Bei einer abweichenden Antwort ist der erste Impuls direkt zu sehen. Beim nächsten abweichenden Versuch zur gleichen Frage steht der konkrete Schritt zuerst. Erst wenn zweimal derselbe Antworttext ausgewählt wurde, spricht die App von derselben Wahl. Bei zwei unbekannten Zahlen bleibt offen, ob es dieselbe Zahl war. Beim dritten abweichenden Versuch soll das Kind die Begründung in eigenen Worten erklären. Der aufklappbare Teil enthält dann beide Hilfen. Gespeicherte Erstfassungen behalten den ursprünglichen Rückblick.
+
+Bei einer erkannten abweichenden Eingabe ohne Antwortliste zeigt die App zusätzlich den anderen vorgegebenen Vorschlag. Sie zeigt keine nachträglich rekonstruierte Eingabe. Für die Sprachstationen gehört der Vorschlag je nach Aufgabe zur deutschen oder fremdsprachigen Stimme. Die [Prüfung der Textfolge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717392) belegt keine hörbare Ausgabe.
+
+Die Antwort zur Kontrollfrage und das eigene Urteil zur zweiten Aufgabe können gleichzeitig offen sein. Wer bei der zweiten Aufgabe «unsicher» wählt, bekommt dort einen Denkanstoss. Wer üben möchte, bekommt einen Schritt dazu. Bei «Noch kein Versuch» bleibt der Auftrag auch ohne anschliessende Einschätzung offen. Nach dem erneuten Versuch zählt die letzte Angabe. Bis zum Vergleich auf dem eigenen Blatt bleibt die frühere Antwort ausgeblendet.
+
+[Aktueller Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) · [Geräteprüfung](geraetecheck.md) · [Bisherige Nachweise](betriebsnachweis-3a5cb7c.md)
+
 [Quellstand ff556d5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff556d5a5cd9c0adf62a0ac41ed2255e833a4d8a) · [Wahl und Hinweise je Frage](kontrollfragen-ff556d5.json) · [Beide Register](stationsabgleich-ff556d5.json) · [Ablaufprüfungen](../../produkt/Packages/Tests/TaskEngineTests/KontrollfrageTests.swift)
 
 ## Was ein Kind jetzt auf dem Blatt sieht
