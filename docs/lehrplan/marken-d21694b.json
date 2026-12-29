@@ -1,0 +1,55 @@
+{
+  "produkt": "d21694b43dc2416e5252d224eec330d49b4504c4",
+  "werkzeuge": "373bd949d50795bc2a7c9e68b1db34d3edb38077",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502169582/job/162426580379",
+  "workflow": "75b8a74c4d7ba549585c021f1696b0ebc2d81c11",
+  "sichtdatum": "2026-12-28",
+  "methode": "Modellgestützte Sichtung der kantonalen Ausgaben mit gesondertem Vergleich der Markierungen und der Stationslisten",
+  "prüfungen": 7,
+  "fachlicheAbnahme": false,
+  "profile": {
+    "BE": {
+      "aufbauten": 298,
+      "klassen": [
+        237,
+        222,
+        197,
+        198,
+        226,
+        201
+      ],
+      "marken": {
+        "Grund1": 216,
+        "Grund2": 281,
+        "Orientierung": 192
+      },
+      "sichtung": {
+        "alternativeFundstelle": 30,
+        "registerFundstelle": 268
+      },
+      "stufen": 1281
+    },
+    "LU": {
+      "aufbauten": 298,
+      "klassen": [
+        237,
+        222,
+        198,
+        197,
+        226,
+        201
+      ],
+      "marken": {
+        "Grund1": 216,
+        "Grund2": 281,
+        "Orientierung": 192
+      },
+      "sichtung": {
+        "alternativeFundstelle": 6,
+        "registerFundstelle": 292
+      },
+      "stufen": 1281
+    }
+  },
+  "sichtungSha256": "80ff7936f47472bcd799fcc18b12ed0686b68f82ee022cb1ec6972d9ecff6cda"
+}

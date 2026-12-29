@@ -215,3 +215,11 @@ Die [Fach- und Nummernauswahl](../../produkt/Packages/Sources/TaskEngine/Lektion
 Die [Rechenübung](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) verarbeitet höchstens vier Ziffern pro Eingabe, die erste geprüfte Zahl der offenen Aufgabe, den Stand der Hilfe und die zweite Aufgabe im Arbeitsspeicher. Die Auswahl einer Rückfrage vergleicht die eingegebene Zahl mit einer hinterlegten Zahl. Daraus entsteht keine Aussage über eine Fehlerursache oder persönliche Fähigkeit. Der nächste Fall setzt die Eingabe, die erste Abgabe und die Hilfe zurück. Das Ausblenden des Beispiels und das Verlassen der aktiven App entfernen die Zusatzrunde.
 
 Die [Lernansicht](../../produkt/App/Chnobel/Views/LernmaterialView.swift) trennt beide Freitextentwürfe der Aussageprobe vom Ziffernfeld. Beim Zuklappen einer Aussage mit Entwürfen besteht die Wahl zwischen Behalten und Löschen. Beim Wechsel in den Hintergrund bleiben die bisherigen Löschregeln wirksam. Der Bericht nennt den Umfang der Hilfen zur Hauptaufgabe. Die Rechenrunde legt weder Berichtseintrag noch Wiederholungstermin an. Die Prüfung auf dem iPad bleibt offen.
+
+## Hören, Mitlesen und Schreiben · d21694b
+
+Das [Diktat](../../produkt/Packages/Sources/TaskEngine/Lueckensatz.swift) verwendet nur Vorlagen aus dem lokalen Katalog. Für die Wiedergabe wird die ganze Vorlage oder ein fester Teil ausgewählt. Bei den Lücken wird vor dem Vergleich lediglich der Satzrahmen mit einer gesprochenen Lückenmarke verwendet. Die eigene Eingabe gelangt weder in den Vorleseauftrag noch in das Heft. Die Übung fordert kein Mikrofon an und trifft keine Aussage über die Aussprache.
+
+Das Schreibfeld hält den Entwurf lokal in der [Ansicht](../../produkt/App/Chnobel/Views/WortkartenView.swift). Beim kontrollierten Rückweg aus einer offenen Eingabe kann das Kind sie behalten oder löschen. Beim Neustart der Übung, beim Verlassen und wenn die App inaktiv wird, setzt die Ansicht den Diktatentwurf und den Stand der Lesehilfe zurück. Die Einblendung eines Textteils beeinflusst nur die Rückmeldung dieser Runde. Eine Speicherung durch Tastaturen, der Inhalt realer Bildschirmvorschauen und die Offline-Bedingungen der Systemstimme sind separat am Gerät zu prüfen.
+
+Die [Sprachhefte](../lehrplan/sprachhefte.md) enthalten feste Beispiele zum gemeinsamen Üben. Sie erfordern keine Übermittlung von Antworten.

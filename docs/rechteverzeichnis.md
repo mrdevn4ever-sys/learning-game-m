@@ -321,3 +321,7 @@ Die [sechs Fragenhefte](lehrplan/lektionswahl.md) nutzen die bisherigen 50 Aussa
 ## Rechenpaare und überarbeitete Fragenhefte · 107eff2
 
 Die 108 [Rechenaufgaben](lehrplan/rechenpaare.md), Vergleichszahlen, Hinweise, Rechenwege und Bedientexte in [Lektionswahl.swift](https://github.com/mrdevn4ever-sys/learning-game-m/blob/107eff290d095195b64821282c5d7fe9ddb74286/produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) wurden mit KI-Unterstützung für Chnobel formuliert. Gleiches gilt für die acht überarbeiteten Stellen der Fragenhefte und die Texte zum Umgang mit Entwürfen. Es wurden keine eingesandten Lösungen oder externen Tonaufnahmen verwendet. Rechte und fachliche Eignung sind noch unabhängig zu prüfen.
+
+## Sprachhefte und Diktat · d21694b
+
+Die [vier Hefte](lehrplan/sprachhefte.md) verwenden die bestehenden Wortkarten, Sätze und Lücken aus Chnobel sowie die dazugehörigen Verweise auf die Lehrpläne. Die Hinweise zur gemeinsamen Übung, Korrekturen an einzelnen Aufträgen, Diktattexte zur Bedienung und Fehlerrückmeldungen wurden mit KI-Unterstützung für dieses Projekt formuliert. Die Aussprache erfolgt über die vorhandene Systemstimme. Für diese Ergänzung wurden keine eingesandten Arbeiten oder fremden Tonaufnahmen eingebunden. Die unabhängige Prüfung bleibt offen.

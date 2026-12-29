@@ -2,6 +2,17 @@
 
 ## Offene Nachweise am 29. Dezember 2026
 
+[Produkt d21694b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d21694b43dc2416e5252d224eec330d49b4504c4) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
+
+- Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502546318) wartet. Der [vorangehende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304) läuft inzwischen auf einem Mac mit macOS 26. Sein Ergebnis gehört zur früheren Fassung. Bei der [Diagnose vom 28. Dezember](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) wurde der Paketjob ohne Runner und ohne ausgeführte Schritte abgebrochen. Beim [Zusammenführen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419/job/162410297106) fehlten die Ergebnisse. Die [Zwischenfassung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52500986492) wurde ohne Apple-Prüfung abgelöst. Die 240 Bedienproben, 40 Speicherproben und zehn Tonfälle sind im [Plan](../docs/lehrplan/ipadfolgen-d21694b.json) enthalten.
+- [551 von 554 historischen Prüfungen](../docs/lehrplan/betriebsnachweis-d21694b.md) bestanden. Zwei beanstanden den App-Stand, eine die Änderungsliste. Die [Bereiche](../docs/lehrplan/spannen.md) betreffen 1’830 Pfade. Die Freigabe erfordert eine unabhängige Bindung und einen gemeinsamen Pflichtlauf.
+- Die fachliche Tiefe, die Sprache, die Unterstützung bei Fehlern und die selbstständige Übertragung auf neue Aufgaben sind unabhängig zu beurteilen. Offen sind auch die Prüfung der Handschrift mit verdeckten Gruppen, Bildschirm, Stimme, Bedienungshilfen, Datenschutz und Rechte.
+- Die geschützte GitHub-Umgebung und App Store Connect sind aus der letzten Zugriffsprüfung weiterhin unbestätigt. Die lokale Ausführungsumgebung war während der Auswertung offline. Die GitHub-Nachweise wurden über das Repository geprüft. Weder das signierte Archiv noch die interne Verarbeitung bei Apple sind belegt. Keine Einladung oder Veröffentlichung.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
+## Offene Nachweise am 29. Dezember 2026
+
 [Produkt 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/107eff290d095195b64821282c5d7fe9ddb74286) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
 
 - Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304) wartet. Der [Auftrag vom 28. Dezember](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) hat noch keinen Mac. Die zuvor [wartende Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52491239904) wurde ohne ausgeführte Prüfungen abgelöst. Die 240 Bedienproben, 40 Speicherproben und zehn Tonfälle sind im [Plan](../docs/lehrplan/ipadfolgen-107eff2.json) enthalten.

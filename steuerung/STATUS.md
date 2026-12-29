@@ -5,6 +5,17 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Satzdiktat und Schreibhinweise am 29. Dezember 2026
+
+[Produkt d21694b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d21694b43dc2416e5252d224eec330d49b4504c4) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-d21694b.md)
+
+- Auf den Vergleich von Wortlücken und Satzpaaren folgt auf Wunsch das [Diktat](../docs/lehrplan/satzbau.md). Die Kinder können den ganzen Satz oder Teile anhören und auf Wunsch sehen. Ein aufgedeckter Satz, die Hilfe durch Lesen und ein passender Wortlaut bleiben getrennt. Beim Fortsetzen eines Satzpaares verbirgt die Liste das gesuchte Wort.
+- Die [vier Hefte](../docs/lehrplan/sprachhefte.md) ordnen je 62 Aufgaben nach Klasse und Sprachprofil. Der [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502169582/job/162426580379) prüfte 794 Fassungen und den Vergleich mit den ursprünglichen Lückentexten. Der [erste Versuch](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52501535080/job/162424412436) meldete die zusätzlich geänderte Vorgabe. Die [Tabelle der damaligen Eingaben](../docs/lehrplan/wortlaut-8ed4869.tsv) ist unverändert.
+- [1’900 Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52501215864/job/162423354759) bestanden. Darunter sind 19 zusätzliche Fälle zum Sprechen, Schreiben, Vergleichen und zur Trennung von Ergebnis und Hilfe. Die tatsächliche Anzeige, Tonqualität und Bedienung der [Vorlesefunktionen](../docs/lehrplan/geraetecheck.md) am iPad sind offen.
+- Bei der Sprachmittlung gilt der erste Vergleich für die aktuelle Runde. Wer nach dem Lesen eines Beispiels ohne Abgabe neu beginnt, kann dasselbe Beispiel bereits kennen. Das muss im Bericht kenntlich sein. Eine Aussage über das selbstständige Übersetzen lässt sich daraus nicht ableiten.
+
+Die [offenen Nachweise](BLOCKER.md) bleiben bestehen. Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Zwei Rechenfragen pro Mathelektion am 29. Dezember 2026
 
 [Produkt 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/107eff290d095195b64821282c5d7fe9ddb74286) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-107eff2.md)

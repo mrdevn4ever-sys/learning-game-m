@@ -1,5 +1,22 @@
 # Englisch und Französisch · Sätze bauen
 
+[Zu zweit üben mit den vier Sprachheften](sprachhefte.md)
+
+## Den Satz hören, schreiben und vergleichen
+
+Nach dem Vergleich kannst du **Als Diktat üben** wählen. Das geht nach beiden Sätzen und auch nach einer [Lücke](lueckensaetze.md). Dein Ergebnis im Heft bleibt gleich.
+
+1. Wähle **Ganzer Satz** oder einen Teil und drücke auf **Satz hören** oder **Diesen Teil hören**. Du kannst die Stelle mehrmals abspielen. Bei **Ton stoppen** wird es wieder still.
+2. Ohne Ton oder wenn du nachsehen möchtest, drücke auf **Text einblenden**. Beim Wechsel des Teils verschwindet der Text wieder. Auch wenn du nur einen Teil gelesen hast, erfährst du das am Schluss.
+3. Schreibe den ganzen Satz mit Satzzeichen. Bei **Satz vergleichen** kannst du zum Beispiel einen Hinweis zum Satzende, zur Reihenfolge oder zur Verneinung bekommen. Ändere deinen Text und probiere es noch einmal. Eine andere Formulierung kann ebenfalls passen. Chnobel kann hier nur mit dem Satz vergleichen, den du gehört hast.
+4. **Auflösen** zeigt dir das Beispiel. Wenn du nochmals von vorn beginnen möchtest, wähle **Noch einmal verdeckt üben**. Zurück im Satzpaar kannst du beim ersten Vergleich weitermachen.
+
+**Beispiel.** Du hörst «Can you touch your toes?» und schreibst am Ende einen Punkt. Der Hinweis fragt nach dem Satzzeichen. Sprich den Satz einmal als Frage und einmal als Aussage. Welches Zeichen passt?
+
+Beim Fortsetzen des zweiten Satzes bleiben Wort und Titel in der Liste verborgen. Suche nach Fachbereich oder Stationscode. Beim ersten Tipp kann das Wort erscheinen. Seine Schreibweise richtet sich dann nach der Stelle im aktuellen Satz. Wer nach dem Vergleich nochmal schreibt, bekommt Hilfe zum letzten Versuch.
+
+[Programmstand d21694b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d21694b43dc2416e5252d224eec330d49b4504c4) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52501215864/job/162423354759) · [Abgleich der Sätze](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502169582/job/162426580379) · [Prüfung am iPad](geraetecheck.md)
+
 [Alle 248 Wortkarten mit Beispielen und Quellen](satzbau.tsv) · [Wortschatz und Nachrichten](sprachen-entdecken.md) · [Datenfluss](../datenschutz/lernreise.md) · [Abnahme](abnahme.md)
 
 [Ergänzung auf af94d4f](lueckensaetze.md) mit Rückmeldung zur Schreibstelle, Nachversuch, zusätzlichen Lücken und Übergang von der Wortkarte.
@@ -8,7 +25,7 @@
 
 ## So funktioniert eine Runde
 
-In der Lernreise Kanton und Klasse wählen. Unter «Englisch entdecken» oder «Französisch entdecken» das Angebot «Sätze bauen» öffnen. In der Liste nach dem Ausdruck, seiner Bedeutung, dem Stationstitel oder der Kennung suchen. Die Liste enthält auch Wortkarten aus früheren Klassen desselben Profils.
+In der Lernreise Kanton und Klasse wählen. Unter «Englisch entdecken» oder «Französisch entdecken» das Angebot «Sätze bauen» öffnen. In der Liste nach dem Ausdruck, seiner Bedeutung, dem Stationstitel oder der Kennung suchen. Bei einem offenen zweiten Satz funktioniert nur die Suche nach Bereich oder Kennung. Die Liste enthält auch Wortkarten aus früheren Klassen desselben Profils.
 
 **Ein Beispiel für Luzern ab der 3. Klasse.** Auf «Kannst du deine Zehen berühren?» folgen drei Teile in gemischter Reihenfolge. Das Kind tippt sie nacheinander an und kann die letzte Wahl zurücknehmen. Der erste Tipp erklärt die Stellung von «can» in der Frage. Der zweite zeigt den Satzanfang. Beim Vergleich erscheint «Can you touch your toes?». Jetzt lässt sich der Satz auch anhören.
 
