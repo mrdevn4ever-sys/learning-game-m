@@ -146,7 +146,8 @@ public struct Ratsbuch: Equatable, Sendable {
         }
 
         fileprivate var pause: Int64 {
-            if versuche.count == 1 && versuche[0].passt && !vorlesen && hilfen == 0 &&
+            // Die Stimme gibt Zugang zum Text. Späteres Nachlesen ändert den ersten Versuch nicht.
+            if versuche.count == 1 && versuche[0].passt && versuche[0].hilfen == 0 &&
                 !beispiel && angabe == .begründet { return 3 * 86400 }
             return 86400
         }

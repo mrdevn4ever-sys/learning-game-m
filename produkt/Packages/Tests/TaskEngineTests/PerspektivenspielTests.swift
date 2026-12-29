@@ -306,18 +306,20 @@ extension PerspektivenspielTests {
     @Test func ratsbuchBehaeltFristBeiFrueherWiederholungUndUhrsprungBleibtOffen() throws {
         var h = Ratsbuch()
         let r = try #require(Ratsfall.finden(1, .kauf))
-        func runde(_ t: Int64, _ angabe: Ratsbuch.Angabe, mit: [Ratsbuch.Zug] = []) throws -> Ratsbuch.Kennung {
+        func runde(_ t: Int64, _ angabe: Ratsbuch.Angabe, mit: [Ratsbuch.Zug] = [], nachlesen: Bool = false) throws -> Ratsbuch.Kennung {
             let id = h.nächste(.luzern, r)
             let i = try #require(r.auswahl(id.nr).firstIndex(of: r.lösung))
             var züge: [Ratsbuch.Zug] = [.anfangen]
-            züge += mit + [.prüfen(1, i), .anschauen(0), .anschauen(1), .wechseln, .abschliessen(angabe)]
+            züge += mit + [.prüfen(1, i)]
+            if nachlesen { züge.append(.hilfe(1)) }
+            züge += [.anschauen(0), .anschauen(1), .wechseln, .abschliessen(angabe)]
             for zug in züge {
                 let ok = h.anwenden(id, zug, ort: .luzern, klasse: 1, zeit: t)
                 try #require(ok)
             }
             return id
         }
-        let a = try runde(10, .begründet, mit: [.hören])
+        let a = try runde(10, .begründet, mit: [.hören, .hilfe(1)])
         #expect(h.termin(a, jetzt: 10) == 86410)
         let b = try runde(11, .begründet)
         #expect(h.termin(a, jetzt: 11) == nil && h.termin(b, jetzt: 11) == 86410)
@@ -328,6 +330,12 @@ extension PerspektivenspielTests {
         #expect(h.termin(c, jetzt: 400000) == nil)
         let d = try runde(500000, .offen)
         #expect(h.termin(d, jetzt: 500000) == 586400)
+        let ton = try runde(600000, .begründet, mit: [.hören])
+        #expect(h.termin(ton, jetzt: 600000) == 859200)
+        #expect(h.blätter.last?.versuche.first?.vorlesen == true)
+        let nachher = try runde(900000, .begründet, nachlesen: true)
+        #expect(h.termin(nachher, jetzt: 900000) == 1159200)
+        #expect(h.blätter.last?.bericht.contains("Weitere Hilfe nach der letzten Sachantwort") == true)
         let e = try runde(253402300799, .begründet)
         #expect(h.termin(e, jetzt: 253402300799) == nil)
     }
@@ -357,14 +365,15 @@ extension PerspektivenspielTests {
             try Reisespeicher(basis: basis, profileID: profil) { $0.base64EncodedString() }
         }
         let r = try #require(Ratsfall.finden(1, .rat))
+        #expect(throws: Reisespeicher.Fehler.profil) { try speicher("rat") }
         var h = Lernreise()
         let id = h.ratsbuch.nächste(.luzern, r)
         func anwenden(_ a: Lernreise.Aktion) throws {
             let alt = h
             let ok = h.anwenden(a, zeit: Int64(h.schritte.count + 1))
             try #require(ok)
-            try speicher("rat").speichern(h, nach: alt)
-            let neu = try speicher("rat").laden()
+            try speicher("hase").speichern(h, nach: alt)
+            let neu = try speicher("hase").laden()
             #expect(h == neu)
             h = neu
         }
@@ -381,10 +390,10 @@ extension PerspektivenspielTests {
         let bericht = try #require(h.bericht(teile: [.stationen]))
         #expect(bericht.contains("Keine Sachantwort") && bericht.contains("Beispiel vor der eigenen Angabe"))
         #expect(h.bericht(teile: [.kurz]) == nil && h.weiterlernen.isEmpty)
-        let fremd = try speicher("stern").laden()
+        let fremd = try speicher("vogel").laden()
         #expect(fremd.ratsbuch.blätter.isEmpty)
-        try speicher("rat").löschen(h)
-        let leer = try speicher("rat").laden()
+        try speicher("hase").löschen(h)
+        let leer = try speicher("hase").laden()
         #expect(leer == Lernreise())
     }
 
