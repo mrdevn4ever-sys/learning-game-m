@@ -279,3 +279,9 @@ Die geschützte Ansicht zeigt die letzten 20 begonnenen Kartenrunden. Die Berich
 ## Fächer hören · 29. Dezember 2026
 
 Im Hörmenü werden Fach, Position, Themenliste, Kennung der verfügbaren Stimme und der aktuelle Vorleseauftrag nur für die Ansicht verwendet. Die Auswahl übergibt der Sprachfunktion den Fach- oder Themennamen, die Position und eine Bedienhilfe. Im Menü werden keine Antworten, Fragen aus dem Heft, Mikrofonaufnahmen oder Angaben zum Fortschritt abgefragt. Der Wechsel ins Lernmaterial, das Verlassen des Menüs und ein Wechsel aus dem aktiven App-Zustand lösen einen Stoppauftrag aus. Die geöffnete Lernseite behält ihre eigenen Regeln für Speicherung und Rückmeldung. Der Nachweis am Gerät einschliesslich Unterbrüchen steht aus.
+
+## Ausprobieren am Halt und zwischen Wissenskarten wechseln · 29. Dezember 2026
+
+Markierungen, Uhrschritte und Versuche in der zusätzlichen Aufgabe gehören nur zur geöffneten Übung. Sie verändern weder die Antwort am Halt noch den Bericht oder den gespeicherten Bucheintrag. Die bestehenden Regeln für den eigentlichen Ausflug gelten weiter. Für die einzelne Ansage am Halt bekommt der Vorlesedienst den angeforderten Abschnitt. Die Erklärung kann die bestätigte Wahl enthalten. Es gibt kein Aufnahmefeld.
+
+Der Rückweg in der Fragehilfe verwendet die Karten aus dem festen Bestand und ihre Darstellung. Suchtexte werden nicht in diesen Verlauf geschrieben. Die Rückkehr zur Frageliste verwendet die offene Gruppe und den gewählten Einstieg. Das Zurücksetzen verwirft die Folge der Karten. Unabhängig zu prüfen sind ein Unterbruch, ein Gerätewechsel, die Ansage nach dem Verlassen und das Verhalten bei einer privaten Eingabe.

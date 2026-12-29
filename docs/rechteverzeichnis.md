@@ -357,3 +357,7 @@ Die [zusätzliche Schulfunkübung](lehrplan/medienredaktion-3.md) und die 20 neu
 ## Fächer hören · 29. Dezember 2026
 
 Die 390 [Hörnamen](lehrplan/hoerwahl.md) und die kurzen Bedienhinweise wurden für Chnobel aus den vorhandenen Lernseiten mit KI formuliert. Die Ansage nutzt die vorhandene Gerätefunktion der App. Die Auswahl enthält weder Sprachaufnahmen noch neue fremde Medien. Unabhängige Prüfung offen.
+
+## Mit Bildern und der Uhr reisen · 29. Dezember 2026
+
+Die [36 neuen Geschichten](lehrplan/reiseaufgaben.md), Hinweise, Erklärungen und Bedienhilfen wurden mit KI eigens für das fiktive Reisespiel erstellt. Die Zeiten sind erfunden. Die Zählreihen nutzen Systemsymbole und Emoji. Es wurden keine fremden Fahrpläne, Tonaufnahmen oder Bilddateien übernommen. Die bestehenden Quellen der Wissenskarten bleiben unverändert. Unabhängige Prüfung offen.

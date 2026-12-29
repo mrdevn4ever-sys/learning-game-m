@@ -1,6 +1,6 @@
 # Zwei Hinweise vergleichen
 
-[Produktstand 18cccaa](abnahme.md) · [108 Ausgangsfälle](forscherfaelle.md) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610222020) · [Zusätzliche Kontrollen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52556304730/job/162611542652) · [Offene Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52557122177)
+[Produktstand 638f449](abnahme.md) · [108 Ausgangsfälle](forscherfaelle.md) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52562615373/job/162633526704) · [Zusätzliche Kontrollen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52563030048/job/162634975120) · [Offene Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311)
 
 [108 offene Aufträge und Beobachtungen](forscherheft.md) ergänzen die Wahlaufgaben in der App und auf Papier. Für jeden Auftrag gibt es eine eigene Rückfrage. Die [Fundstellen für beide Kantone](forschertransfer.tsv) trennen die Klasse der Geschichte von derjenigen der Lernstation.
 

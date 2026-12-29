@@ -1121,3 +1121,17 @@ Ausstehende Beobachtungen. Den Gerätetyp, die Systemversion, die Schriftgrösse
 ## Frühere Fehler wiederholen · 18cccaa
 
 Die [15 Prüfpunkte aus dem unterbrochenen Lauf](ipad-vergleich-6afaa79.md) sind im aktuellen Plan enthalten. Die beiden in vier Auszügen auffälligen Fälle gesondert beobachten. Für jede Wiederholung mit dem eingesetzten Stand und der Testkennung festhalten, ob die Ansicht erreicht, das Ziel sichtbar, der richtige Inhalt erkennbar und die Aktion bedienbar war. Bei Abbruch keinen Erfolg annehmen.
+
+## Bilder und Uhr am Halt sowie Rückweg aus der Fragehilfe · 638f449
+
+[Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [zugeordnete frühere Fälle](ipad-vergleich-c70145f.md) · [Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311). Die folgenden Beobachtungen fehlen. Für beide Kantone mit neuem Profil und mit einem bestehenden Heft, im Hoch- und Querformat, mit grosser Schrift, mit und ohne VoiceOver prüfen. Festhalten, was sichtbar und hörbar ist, wo der Fokus steht und welche Daten nach dem Wechsel erhalten sind.
+
+1. Klasse 1, Zug, erster Halt. Zuerst nur die Frage und dann die erste Antwort anhören. Vor der Bestätigung keine Erklärung. Tipp öffnen und zwei Bilder markieren. Eine Markierung zurücknehmen, schliessen und prüfen, dass noch keine Antwort gewählt ist. Antwort wählen, App neu starten und über die letzte Stelle zurückkehren. Erst jetzt prüfen.
+
+2. Neue Aufgabe öffnen. «3 Kinder» wählen und prüfen. Der Tipp soll die Ausgangsmenge erklären. «5 Kinder» wählen und prüfen. Auf dem Rückweg bleibt die ursprüngliche Wahl erhalten. Später von der Buchseite neu öffnen. Markierungen und Lösungsweg der Zusatzaufgabe müssen wieder geschlossen sein.
+
+3. Klasse 6, Schiff. Die Startzeit wechseln, eine Stunde zurückgehen, fünf Minuten vorgehen, die letzte Änderung zurücknehmen. Beim Zurücksetzen müssen Abstand und Schritte verschwinden. Eine Fahrplanzeile hören. Beim Schliessen, Unterbrechen oder Wechseln der Seite auf einen verspäteten Ton achten.
+
+4. In einer offenen Gruppe der Fragehilfe eine Karte wählen, die Erklärung wechseln und über eine verwandte Karte weitergehen. «Warum?» schreiben, den Vergleich öffnen, die Reihenfolge tauschen und zurückgehen. Titel, Quelle, Darstellungsart, Gruppe, Filter und Position des Einstiegs prüfen. Nach «Thema verlassen» darf die alte Folge nicht wieder erscheinen.
+
+5. Für den Mond die Darstellung mit den Kreisen öffnen und vergleichen. Vor jeder weiteren Wischbewegung muss der Anfang des Textes mit dem Halbmond im Lesebereich liegen. Den Schalter erst danach suchen. Bei der freien Deutschaufgabe der ersten Klasse «Fisch» eingeben, offen lassen und selbst vergleichen. Der Anfang der Rückmeldung soll ohne Nachscrollen lesbar sein. Beim Wechsel zum nächsten Thema und zurück muss der neue Versuch leer sein.

@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Am Halt weiterüben und zur Wissenskarte zurückkehren · 29. Dezember 2026
+
+[Stand 638f449](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-638f449.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311)
+
+Zu den 36 Halten der Klassen 1 bis 6 gibt es [36 weitere Aufgaben](../docs/lehrplan/reiseaufgaben.md). Ein Kind kann Bilder legen, mit der Uhr rechnen und nach einem Tipp einen zweiten Versuch machen. Die zusätzliche Übung lässt den Reisebucheintrag unverändert. Die [Fragehilfe](../docs/lehrplan/fragehilfe.md) bewahrt den Weg zum Einstieg auch über verwandte Karten und den Vergleich.
+
+Alle 2’008 [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52562615373/job/162633526704) in 195 Gruppen bestanden. Im [Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52563030048/job/162634975120) wurden auch 72 Hinweise und 216 Zweitwahlen geprüft. 324 gezielte Änderungen an Kopien der Heftseiten wurden erkannt. Der [Rückblick auf fünf Apple-Protokolle](../docs/lehrplan/ipad-vergleich-c70145f.md) unterscheidet die früheren Fehler von den offenen Geräteprüfungen. Die geschützte Quellprüfung meldet drei Fehler. Die 13 Freigabekriterien sind offen.
+
 ## Fächer hören und zur Lernseite wechseln · 29. Dezember 2026
 
 [Stand 18cccaa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/18cccaa97e37eb7383f0f6ea3e25df5d4ac30a39) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-18cccaa.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52557122177)

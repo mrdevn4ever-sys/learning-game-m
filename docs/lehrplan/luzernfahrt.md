@@ -1,5 +1,19 @@
 # Mit dem Zug oder dem Schiff nach Luzern
 
+## Am gleichen Halt weiterüben
+
+Drei Kinder sind im Zug. Zwei steigen ein. Wie viele sind es jetzt? Hast du nur die drei Kinder gezählt, die schon dort waren? Dann kannst du drei Bilder markieren und die zwei neuen dazunehmen. Zähle noch einmal. In der [zweiten Reiseaufgabe](reiseaufgaben.md) darfst du ganz neu versuchen. Dein Eintrag im Reisebuch bleibt gleich.
+
+Öffne an einem Halt den Tipp. Über «Mit Bildern legen» kannst du Dinge markieren und wieder freigeben. Ab Klasse 3 steht «Mit der Uhr rechnen» bereit. Suche eine Zeit aus der Frage aus. Gehe eine Minute, fünf Minuten, zehn Minuten oder eine Stunde vor oder zurück. Am Abstand siehst du, wie weit du gegangen bist. Prüfe dabei, ob du vor der Abfahrt dort wärst.
+
+Bestätige deine Antwort am Halt. «Eine neue Aufgabe lösen» öffnet eine weitere Geschichte zum gleichen Thema. Stimmt deine erste Wahl, kannst du den Lösungsweg direkt lesen. Sonst bekommst du einen passenden Hinweis. Prüfe noch einmal. Nun kannst du deinen Weg mit der Erklärung vergleichen. Du kannst auch von einer früheren Reiseseite aus neu üben.
+
+Du kannst dir am Halt die Frage, eine einzelne Fahrplanzeile oder eine Antwort anhören. Ein Tipp muss zuerst geöffnet sein. Die Erklärung kannst du nach dem Prüfen hören. «Stopp» beendet das Vorlesen.
+
+[Stand 638f449](https://github.com/mrdevn4ever-sys/learning-game-m/commit/638f4494d791df34169d780bf0fb44c47c634697) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52562615373/job/162633526704) · [Vergleich mit dem Aufgabenheft](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52563030048/job/162634975120) · [Offene Geräteprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52564358311)
+
+## Grundregeln und bisheriger Stand
+
 [Entwicklungsstand ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca10299af3fb08d078a3a271890c3bb161841e20) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52248201768/job/161573093534) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870)
 
 Im Reiseheft **Lernreise** öffnen, Kanton und Klasse wählen und auf **Mit Zug oder Schiff nach Luzern** tippen. Die Wahl im Startbild bestimmt, welcher Knopf zuerst erscheint. Sie setzt kein Ticket ins Buch. Beide Wege bleiben offen.
