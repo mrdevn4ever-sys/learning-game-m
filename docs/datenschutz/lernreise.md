@@ -245,3 +245,7 @@ Im Schreibheft stammt die Klasse einer übernommenen Notiz aus der konkreten Lek
 ## Freiwillige Hilfen bei der Erklärkarte · 601ac62
 
 Die [Erklärkarten](../lehrplan/weiterwahl.md) halten die Hilfestufe und die Zusatzfrage im Zustand des offenen Blatts. Beim Wechsel der Seite verschwinden die Hilfestufen. Die Karte erzeugt keinen Eintrag im Heft, nimmt keine Stimme auf und liest nur den sichtbaren Ausschnitt vor. Bei der Musikvorlage kommen die Töne aus dem hinterlegten Muster. Der Wechsel in den Hintergrund soll die Wiedergabe beenden und die Ansicht abdecken. Die Prüfung am Gerät steht aus.
+
+## Hilfen beim zweiten Jahresauftrag · 3bd6fff
+
+Das bestehende lokale Reisejournal erfasst neu je bestätigter Hilfe im zweiten Auftrag die Schrittart und die Nummer 1 oder 2. Das Ereignis ist wie die anderen Schritte an das Profil, den Kanton, die Aufgabenkennung, die Versuchsnummer und den Zeitpunkt gebunden. Die erste Wahl bleibt separat. Im Bericht steht, ob ein Tipp oder auch der Teilschritt geöffnet wurde. Eine Wirkungs- oder Leistungsaussage folgt daraus nicht. Die neue Aktion speichert keine Aufnahme, Zeichnung oder freie Antwort. Eine ältere Version ohne diese Schrittart ist mit neu angelegten Ereignissen nicht als rückwärtskompatibel belegt.

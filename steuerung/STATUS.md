@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Hilfen und Lösungsvergleiche für die zweite Jahresaufgabe am 29. Dezember 2026
+
+[Stand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3bd6fff.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644)
+
+Für die [64 zweiten Jahresaufträge](../docs/lehrplan/jahreswechsel.md) gibt es je einen konkreten Tipp, einen Teilschritt und nach dem Öffnen des Beispiels einen weiteren Vergleich. Geöffnete Hilfen zum zweiten Auftrag bleiben bei Bildprofil, Kanton und Versuch. Der Rückblick trennt diese Hilfe vom ersten Auftrag. Nach einer zweiten Hilfe wird aus einer positiven Selbsteinschätzung kein Beleg für selbstständige Arbeit. Abgabe und Termin bleiben unverändert.
+
+Der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888) bestand mit 1’954 Prüfungen in 195 Gruppen. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759) prüfte die 64 Antworten aus den Blindlesungen, 192 neue Texte und 320 Gegenproben. Die 124 kantonalen Angebote ergaben 744 Kombinationen mit den beiden Optionen und drei Hilfeständen. Die [separate Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524836986/job/162503167354) umfasst 20’864 Abgaben bei 652 Aufgabenpaaren.
+
+Der [historische Integrationslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503066215) hat dieselben drei Fehler bei 554 Prüfungen. Die beiden Diagnosen für 601ac62 und 3bd6fff blieben nach dem Einreihen des neuen Stands um 13 Uhr UTC erhalten. Kein iPad-Ergebnis für 3bd6fff, keine Freigabe, keine externe Einladung und kein bestätigter interner TestFlight-Build. Die nächsten offenen Gerätefälle betreffen insbesondere das erneute Öffnen nach dem ersten Tipp, die Sprachwahl und die Darstellung des Vergleichs.
+
 ## Zusatzaufgaben und Lernhilfen am 29. Dezember 2026
 
 [Stand 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-601ac62.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889)

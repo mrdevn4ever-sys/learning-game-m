@@ -1,6 +1,6 @@
 # Welche Lerntexte gehören zu diesem Stand?
 
-[Quellstand 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [Ergebnis je Datei](textinventar-601ac62.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487908324) · [Abnahme](abnahme.md)
+[Quellstand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [Ergebnis je Datei](textinventar-3bd6fff.json) · [Prüflauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888) · [Abnahme](abnahme.md)
 
 Für das Kind ist entscheidend, ob die Aufgabe, die Hilfe und die Auflösung zusammenpassen. Der Vergleich erfasst die Zuordnung in den Quelldateien. Beispielsweise kann «grün» in zwei Aufgaben richtig sein. Wenn eine der Aufgaben fehlt, genügt das Vorkommen des Wortes in der anderen Aufgabe nicht. Der Eintragsvergleich prüft deshalb alle Felder zusammen.
 
@@ -53,39 +53,39 @@ Der Vergleich der Auswahl in «familien» mit den Klassen aller zugehörigen Tei
 Aus einem Git-Arbeitsverzeichnis mit dem angegebenen Commit. Für eine identische Ausgabe den gespeicherten Zeitpunkt der Erhebung verwenden.
 
 ```bash
-stand=601ac621647d2047b4292f608b622982c99e1d48
-zeit=2026-12-29T12:33:05Z
+stand=3bd6fff26d08e8c52edf434b0baad2ae7aadb380
+zeit=2026-12-29T12:59:04Z
 python3 -B -m unittest discover -s produkt/werkzeuge/lernreise -p test_textinventar.py -v
 python3 -B produkt/werkzeuge/lernreise/textinventar.py "$stand" "$zeit"
 python3 -B produkt/werkzeuge/lernreise/textinventar.py "$stand" "$zeit" --zeilen | sha256sum
 ```
 
-Das [Werkzeug](../../produkt/werkzeuge/lernreise/textinventar.py) liest die Git-Objekte des angegebenen Commits. Die [sieben Gegenproben](../../produkt/werkzeuge/lernreise/test_textinventar.py) verwenden die Dateien des ausgecheckten Stands. Mit dem letzten Befehl lässt sich die Prüfsumme der Zusammenfassung kontrollieren. Der Lauf protokollierte für die Zeilen den SHA-256-Wert `d080dfbbf9608c37f0c139e0b4e48d0b365e2bd6cc25460602650ddeab3d4e5d`.
+Das [Werkzeug](../../produkt/werkzeuge/lernreise/textinventar.py) liest die Git-Objekte des angegebenen Commits. Die [sieben Gegenproben](../../produkt/werkzeuge/lernreise/test_textinventar.py) verwenden die Dateien des ausgecheckten Stands. Mit dem letzten Befehl lässt sich die Prüfsumme der Zusammenfassung kontrollieren. Der Lauf protokollierte für die Zeilen den SHA-256-Wert `2e1fbc04aee5105e811d2e16f83637d7b02ca9577a3f9b2439b2c09c5311b6e0`.
 
 ## Texte im Swift-Code
 
-Der [separate Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520651083/job/162488960345) erfasst auch Meldungen direkt im Code sowie die Bezeichnungen der Bedienelemente. Der [Nachweis je Datei](swifttexte-601ac62.json) enthält den Git-Eintrag, die Anzahl und eine Prüfsumme für die offenen Einträge. Auch die 12 Dateien ohne Zeichenkette sind enthalten.
+Der [separate Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759) erfasst auch Meldungen direkt im Code sowie die Bezeichnungen der Bedienelemente. Der [Nachweis je Datei](swifttexte-3bd6fff.json) enthält den Git-Eintrag, die Anzahl und eine Prüfsumme für die offenen Einträge. Auch die 12 Dateien ohne Zeichenkette sind enthalten.
 
 | Fundort | Dateien | Zeichenketten |
 |---|---:|---:|
-| App unter Chnobel | 70 | 8’897 |
-| Pakete unter Sources | 278 | 17’365 |
-| Zusammen | 348 | 26’262 |
+| App unter Chnobel | 70 | 8’912 |
+| Pakete unter Sources | 278 | 17’461 |
+| Zusammen | 348 | 26’373 |
 
-Das [Werkzeug](../../steuerung/werkzeuge/lernreise/swifttexte/swifttexte.py) liest den Syntaxbaum und behält die genaue Schreibweise einschliesslich Platzhaltern bei. Erfasst sind 26’088 einzeilige, 16 mehrzeilige und 158 Swift-Rohstrings. Die Zeile und die Spalte in UTF-8-Bytes beginnen bei eins. Die beiden folgenden Zahlen bezeichnen Beginn und Ende im Quelltext in Bytes, ab null und ohne das Ende. Bei einer Einfügung können zusätzliche Zeichenketten im inneren Ausdruck stehen. Jede bekommt eine eigene Position.
+Das [Werkzeug](../../steuerung/werkzeuge/lernreise/swifttexte/swifttexte.py) liest den Syntaxbaum und behält die genaue Schreibweise einschliesslich Platzhaltern bei. Erfasst sind 26’199 einzeilige, 16 mehrzeilige und 158 Swift-Rohstrings. Die Zeile und die Spalte in UTF-8-Bytes beginnen bei eins. Die beiden folgenden Zahlen bezeichnen Beginn und Ende im Quelltext in Bytes, ab null und ohne das Ende. Bei einer Einfügung können zusätzliche Zeichenketten im inneren Ausdruck stehen. Jede bekommt eine eigene Position.
 
-In der [Wortkartenansicht](../../produkt/App/Chnobel/Views/WortkartenView.swift) gibt es 406 solche Stellen. Dazu gehören die Aufschrift «In einem neuen Satz üben» und die technische Kennung «nachversuch-luecke». Die [248 Sätze](../../produkt/Packages/Sources/TaskEngine/Lueckentexte.swift) stehen dagegen zusammen in einem einzigen Rohstring. Auch die [248 Wortvergleiche](wortvergleich.md) sind gemeinsam in einem Rohstring erfasst. Die 26’262 Stellen und die 65’224 Katalogfelder überschneiden sich. Sie lassen sich nicht zu einer Anzahl verschiedener Texte addieren.
+In der [Wortkartenansicht](../../produkt/App/Chnobel/Views/WortkartenView.swift) gibt es 406 solche Stellen. Dazu gehören die Aufschrift «In einem neuen Satz üben» und die technische Kennung «nachversuch-luecke». Die [248 Sätze](../../produkt/Packages/Sources/TaskEngine/Lueckentexte.swift) stehen dagegen zusammen in einem einzigen Rohstring. Auch die [248 Wortvergleiche](wortvergleich.md) sind gemeinsam in einem Rohstring erfasst. Die 26’373 Stellen und die 65’224 Katalogfelder überschneiden sich. Sie lassen sich nicht zu einer Anzahl verschiedener Texte addieren.
 
 Die [sieben Gegenproben](../../steuerung/werkzeuge/lernreise/swifttexte/test_swifttexte.py) prüfen Wiederholungen, Kommentare, Rohstrings, Einfügungen, unvollständige Eingaben und die Zuordnung zum echten Wortkartenquelltext. Leerstrings und technische Werte bleiben enthalten. Der Quellvergleich belegt weder die Verwendung zur Laufzeit noch die sprachliche Qualität. Die Meldungen aus einer konkreten Kombination von Eingaben, Gerät, Einstellungen und Sprachfassung bleiben zu prüfen.
 
 ### Einträge nachlesen
 
-In einem Checkout mit beiden Commits und einer Python-3.14-Umgebung mit den gebundenen Abhängigkeiten aus dem Produkt. Die beiden Quellstände lassen sich getrennt lesen. Die Zusammenfassung und die erneute Ausgabe aller Zeilen ergaben dieselbe SHA-256-Prüfsumme `aa347d31915ac0c4f7cbed26596867e9e6f90805dd00a4fa4087894e7790328e`. Der Zeitbezug der Einträge ist die Commitzeit des Produkts.
+In einem Checkout mit beiden Commits und einer Python-3.14-Umgebung mit den gebundenen Abhängigkeiten aus dem Produkt. Die beiden Quellstände lassen sich getrennt lesen. Die Zusammenfassung und die erneute Ausgabe aller Zeilen ergaben dieselbe SHA-256-Prüfsumme `c6fb2e43446ec1a83e1772b6ed70b33c7ed20d154fdb51a31ffdabb067f5da05`. Der Zeitbezug der Einträge ist die Commitzeit des Produkts.
 
 ```bash
 set -euo pipefail
-stand=601ac621647d2047b4292f608b622982c99e1d48
-werkzeug=bf7a40f7efa935280caddff76ec8ff2f448114e9
+stand=3bd6fff26d08e8c52edf434b0baad2ae7aadb380
+werkzeug=dc5ba4713052f00e865611c599958fe711a63cad
 root="$(git rev-parse --show-toplevel)"
 ordner="$(mktemp -d)"
 git -C "$root" worktree add --detach "$ordner/app" "$stand"

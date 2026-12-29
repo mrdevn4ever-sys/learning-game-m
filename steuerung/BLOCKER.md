@@ -1,5 +1,19 @@
 # Blocker
 
+## Offene Nachweise zu 3bd6fff am 29. Dezember 2026
+
+[Stand 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-3bd6fff.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644)
+
+- Der [aktuelle Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644) und [601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889) waren um 13 Uhr UTC gleichzeitig vorgemerkt. Der neue Diagnosezweig verwendet für dieselbe Gruppe die Option für mehrere wartende Aufträge. Der frühere Lauf wurde beim Einreihen erhalten. Ein tatsächlicher Build, die 294 Gerätefälle und ein unabhängiger Bildschirmabgleich für 3bd6fff stehen aus.
+
+- Die [Originalprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503066215) meldet zwei nicht mehr passende historische Quellstände und eine Abweichung vom ursprünglich zugelassenen Änderungsumfang. Der [gesonderte Abgleich](../docs/lehrplan/spannen.md) ersetzt die externe Revisionsbindung und deren unabhängige Prüfung nicht.
+
+- Die getrennten KI-Lesungen ohne Schlüssel und die [Prüfung der Jahresaufträge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759) beziehen sich auf die vorgelegten Aufgaben. Für die vollständige Beurteilung fehlen unter anderem die unabhängige Unterrichtsabnahme, die Beobachtung praktischer Aufgaben, der Barrierefreiheitsnachweis, verdeckte Handschriftgruppen, der Abgleich aller Ausgaben und die Datenschutz- und Rechteprüfung.
+
+- Die öffentlichen Diagnosen haben keinen Zugriff auf eine Signieridentität oder den Upload. Apple-Entwicklerstatus, Signierberechtigung, geschützter Zugang zu App Store Connect, separater privater Prüfbereich und verarbeiteter interner Build für diesen Produktstand sind nicht bestätigt.
+
+Die folgenden Einträge beziehen sich auf frühere Stände.
+
 ## Offene Nachweise zu 601ac62 am 29. Dezember 2026
 
 [Stand 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb](../docs/lehrplan/betriebsnachweis-601ac62.md) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889)

@@ -1,6 +1,6 @@
 # Nach dem Jahresauftrag zwei Ideen vergleichen
 
-[Produkt 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487908324) · [Lesung und Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520651083/job/162488960345) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889)
+[Produkt 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888) · [Lesung und Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759) · [Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644)
 
 Unter **Lernchecks und Jahresbilanz** das Fach öffnen. Nach dem ersten Auftrag, der Kontrollfrage, dem Vergleich, einer zweiten Anwendung und der eigenen Einschätzung erscheint **Zwei Ideen vergleichen**. Die Übung ist freiwillig. Sie lässt sich auch beim erneuten Öffnen des Rückblicks wählen.
 
@@ -10,7 +10,7 @@ Unter **Lernchecks und Jahresbilanz** das Fach öffnen. Nach dem ersten Auftrag,
 |---|---|
 | Bestätigte Wahl weicht ab | Der Tipp ist bereits offen. Die App nennt die abweichende Wahl und lässt die Ursache offen. |
 | Wahl passt, Kind war bei mindestens einer der beiden Tätigkeiten unsicher oder wollte üben | Der Tipp ist offen und die Erklärung bezieht sich auf die Selbsteinschätzung. |
-| Wahl passt, aber es gab Hilfe, die Antwort blieb offen, der Text wurde mitgelesen oder ein Tonstart ist unbelegt | Die App lädt zum eigenen Versuch ein. Sie leitet daraus keine Leistung ohne Hilfe ab. |
+| Wahl passt, aber es gab Hilfe beim ersten oder [zweiten Auftrag](jahreswechsel.md), die Antwort blieb offen, der Text wurde mitgelesen oder ein Tonstart ist unbelegt | Die App lädt zum eigenen Versuch ein. Sie leitet daraus keine Leistung ohne Hilfe ab. |
 | Passende Wahl, zwei positive eigene Angaben und keine dieser Einschränkungen | Das Kind kann sofort einen Grund für die Wahl suchen. Ein Tipp bleibt verfügbar. |
 
 In der Mathematikaufgabe in Klasse 1 gibt es neun braune und sechs weisse Eier. Zehn passen in den Korb. Alle braunen werden eingepackt. Im Nest bleiben fünf weisse Eier. Wer sechs wählt, kann am freien Platz im Korb nachprüfen, warum diese Antwort nicht passt. In der anschliessenden Frage sind es acht blaue und drei rote Perlen. Beim Auffädeln von zehn Perlen bleibt eine übrig.

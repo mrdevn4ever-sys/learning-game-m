@@ -1019,3 +1019,15 @@ Der [Apple-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/r
 3. Bei einer Musikstation mit Erklärkarte den ersten Auftrag aufrufen. Acht Stellen ablesen und beide Tempi anhören. Tonhöhen und Einsatzpositionen müssen gleich bleiben. Von Tonfolge zu Vorlesen, dann in den Hintergrund wechseln. Es darf kein Ton weiterlaufen. Ohne deutsche Stimme müssen die Tonfolge und der Stopp weiterhin bedienbar sein.
 
 4. Im Berner Profil Bewegung und Sport der zweiten Klasse wählen. Auf der Fingerkarte die neue Aufgabe mit einer vierten Reihe öffnen. Vor dem Vergleich das Blatt schliessen. Danach ins Luzerner Profil wechseln und die Karte wieder öffnen. Kein vorheriger Tipp und keine vorherige Lösung dürfen erscheinen.
+
+## Zweite Jahresaufträge · 3bd6fff
+
+[Gerätelauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525788644) · [Aufträge und Vergleich](jahreswechsel.md)
+
+1. Bei der Briefaufgabe in Mathematik 1 die unpassende Kontrollantwort bestätigen. Nach der Pause die Steine öffnen und den ersten Tipp wählen. Die App beenden und das Heft erneut laden. Nur der erste Tipp darf sichtbar sein. Nach dem Teilschritt bleibt der gemischte Rest bis zum Vergleich verdeckt.
+
+2. Die eigene Einschätzung abgeben. Im Rückblick die ursprüngliche Wahl und die beiden geöffneten Hilfen prüfen. Auf dem anderen Kantonsprofil einen neuen Versuch beginnen. Er darf keine der beiden Hilfen übernehmen.
+
+3. Die Telefonaufgabe in Englisch und die französische Probe jeweils mit und ohne passende Stimme öffnen. Hinweise, Teilschritte und Vergleich mit grosser Schrift und VoiceOver nutzen. Nur der jeweilige Sprachabschnitt darf gesprochen werden. Das Öffnen einer Hilfe muss den vorherigen Ton anhalten.
+
+4. Die Schritte zurück und vor nach einem Zeitstopp, Gerätewechsel der Ausrichtung und Unterbruch im Hintergrund prüfen. Die Hilfe muss beim richtigen Blatt bleiben. Es darf keine Aussage über selbstständiges Lösen aus dem Aufklappen abgeleitet werden.

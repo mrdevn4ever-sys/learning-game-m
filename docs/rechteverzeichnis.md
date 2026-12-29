@@ -333,3 +333,7 @@ Die [16 neuen Mitteilungen](lehrplan/nachrichtenwechsel-v1.json), 32 möglichen 
 ## Praktische Versuche und Erklärkarten · 601ac62
 
 Für die [24 Praxiskarten](lehrplan/praxiskarten.md) sind Aufgaben, Vergleiche, Zusatzfragen, Tipps und Beobachtungen mit KI-Unterstützung entstanden. Die Hinweise sind eigene Formulierungen. Die verlinkten Lehrplanseiten benennen den Bezug zur jeweiligen Station. Die [Erklärkarten](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) verwenden die bereits vorhandenen Aufträge und Erklärungen der Stationen. Die Tonvorlage wird aus dem jeweiligen lokalen Motiv in zwei Geschwindigkeiten erzeugt. Es wurden keine fremden Aufnahmen, Lehrmittelbilder oder Kinderantworten ergänzt. Die unabhängige Rechteprüfung bleibt offen.
+
+## Hilfen zu den zweiten Jahresaufträgen · 3bd6fff
+
+Die [192 zusätzlichen Texte](lehrplan/jahreswechsel.md) und die kurzen Präzisierungen in den Jahresaufträgen wurden mit KI-Unterstützung für Chnobel formuliert. Die Ausgangsaufgaben und Beispiele stammen aus dem [bisherigen Katalog](../produkt/inhalte/lernreise/jahresaufgaben-v1.json). Die Verweise auf die Lehrpläne von Luzern und Bern beziehen sich auf die verwandten Kapitel. Es wurden keine eingesandten Kinderantworten, fremden Aufnahmen oder Lehrmittelbilder verwendet. Die unabhängige Beurteilung bleibt offen.

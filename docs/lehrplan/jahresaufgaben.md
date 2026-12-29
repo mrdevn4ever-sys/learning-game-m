@@ -4,7 +4,13 @@ Im Reiseheft unter Lernreise → Lernchecks und Jahresbilanz ein Fach wählen. U
 
 Die Jahresbilanz zeigt die bestätigten Modulwahlen und die Angaben zu den Kapitelaufgaben weiterhin getrennt. Die neue praktische Arbeit, ihre Kontrollfrage und die zweite Anwendung haben [eigene Texte](../../produkt/inhalte/lernreise/jahresaufgaben-v1.json). Keine Schulnote und kein Gesamtwert.
 
-[Produkt 9c62e00](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9c62e00584de418a39fae0d0fd03484315e19a24) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52346097197/job/161901483807) · [Vergleich der 64 Aufträge mit dem Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52347208076/job/161905271740)
+[Produkt 3bd6fff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3bd6fff26d08e8c52edf434b0baad2ae7aadb380) · [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503065888) · [Vergleich der 64 Aufträge mit dem Register](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52525218899/job/162504472759)
+
+## Beim zweiten Versuch eine Hilfe holen
+
+Im [Begleitheft für alle sechs Klassen](jahreswechsel.md) und in der App hat jeder zweite Auftrag einen eigenen Tipp, einen Teilschritt und nach dem Öffnen einen weiteren Vergleich. Zum Beispiel können beim Legen eines Zehners beide übrig gebliebenen Steine dieselbe Farbe haben. Auch ein heller und ein dunkler Stein passen. Das Kind kann das Beispiel jederzeit direkt öffnen.
+
+Der Rückblick nennt geöffnete Hilfen zum zweiten Versuch getrennt. Die Kontrollwahl und der geplante Abstand aus dem ersten Versuch bleiben erhalten. Wer beim zweiten Auftrag eine Hilfe geöffnet hat und beide Male mit dem Ergebnis zufrieden war, bekommt beim nächsten Ideenpaar Gelegenheit für einen eigenen Versuch. Eine vorherige abweichende Wahl oder gemeldete Unsicherheit hat Vorrang.
 
 ## Weiter nach der eigenen Einschätzung
 
