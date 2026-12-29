@@ -154,6 +154,11 @@ struct TonpfadTests {
             let id: String = try #require(kennung, "Systemstimme für \(fach.titel) fehlt.")
             stimmen[fach] = id
         }
+        let auswahl = await dienst.reisestimmen()
+        try Task.checkCancellation()
+        #expect(auswahl.deutsch == stimmen[.deutsch])
+        #expect(auswahl.englisch == stimmen[.englisch])
+        #expect(auswahl.französisch == stimmen[.franzoesisch])
         let aufgaben: [(String, [Kartenstimme.Teil])] = [
             ("deutsch-1-spur-v1", [.auftrag, .lesetext, .erste, .zweite, .dritte]),
             ("englisch-3-farbe-v1", [.lesetext]), ("franzoesisch-5-menge-v1", [.lesetext])

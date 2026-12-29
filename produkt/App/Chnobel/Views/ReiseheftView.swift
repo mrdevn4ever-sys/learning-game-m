@@ -118,6 +118,10 @@ struct ReiseheftView: View {
     @State private var path: [Station] = []
     @State private var profiles = false
     @State private var loaded = false
+    @State private var ladeID = UUID()
+    private var ladeauftrag: UUID? {
+        !loaded && warning == nil && phase == .active ? ladeID : nil
+    }
     @Environment(\.scenePhase) private var phase
     @State private var anfrage: LAContext?
     @State private var frist: Einstellungszeit?
@@ -168,7 +172,10 @@ struct ReiseheftView: View {
                         if warning == nil {
                             ProgressView("Reiseheft öffnen …")
                         } else {
-                            Button("Erneut laden", action: laden).buttonStyle(.bordered)
+                            Button("Erneut laden") {
+                                ladeID = UUID()
+                                warning = nil
+                            }.buttonStyle(.bordered).accessibilityIdentifier("reise-erneut-laden")
                         }
                     } else if entfernen {
                         ProgressView("Profildaten werden entfernt …")
@@ -227,7 +234,9 @@ struct ReiseheftView: View {
             }
         }
         .reiseheftVerdecken(phase != .active)
-        .task { if !loaded { laden() } }
+        .task(id: ladeauftrag) { [auftrag = ladeauftrag] in
+            if let auftrag { await laden(auftrag) }
+        }
         .task(id: beginn) {
             guard let start = beginn, let abschnitt else { return }
             let ziel = start.advanced(by: .seconds(abschnitt.dauer))
@@ -239,6 +248,7 @@ struct ReiseheftView: View {
             starten()
         }
         .onChange(of: phase) { _, neu in
+            if neu != .active && !loaded { ladeID = UUID() }
             if neu == .background {
                 zugang.abbrechen()
                 abgewiesen = false
@@ -380,6 +390,7 @@ struct ReiseheftView: View {
         ForEach(Reiseweg.allCases, id: \.self) { weg in
             let selected = bookmark.weg == weg
             Button {
+                guard bereit, phase == .active, bookmark.weg != weg else { return }
                 bookmark.weg = weg
                 persist()
             } label: {
@@ -510,17 +521,23 @@ struct ReiseheftView: View {
     }
     #endif
 
-    private func laden() {
+    private func laden(_ auftrag: UUID) async {
+        guard !Task.isCancelled, ladeauftrag == auftrag else { return }
         do {
-            let basis = try Profilverwaltung.basis()
+            let basis = try NotebookStore.applicationURL().deletingLastPathComponent()
+            let stand = try await Heftleser.gemeinsam.öffnen(in: basis) { url in
+                try Profilverwaltung.vorbereiten(url)
+            }
+            guard !Task.isCancelled, ladeauftrag == auftrag, phase == .active else { return }
             #if DEBUG
             try pausenprobe(basis)
             #endif
-            bookmark = try Reisezeichen.laden(in: basis)
+            bookmark = stand
             loaded = true
             warning = nil
             starten()
         } catch {
+            guard !Task.isCancelled, ladeauftrag == auftrag, phase == .active else { return }
             sperren("Das Lesezeichen ist nicht lesbar. Es bleibt unverändert.")
         }
     }

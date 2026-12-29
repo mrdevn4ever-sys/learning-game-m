@@ -281,18 +281,16 @@ struct LernreiseView: View {
                 if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
                 if status == .start { laden() }
             }
-            .task {
-                guard sitzung == nil else { return }
-                let id = await vortrag.stimme(für: ["de-CH", "de-DE"])
-                guard !Task.isCancelled else { return }
-                stimmenID = id
-                kartenstimmen[.deutsch] = id
-                let e = await vortrag.stimme(für: ["en-GB", "en-US"])
-                guard !Task.isCancelled else { return }
-                kartenstimmen[.englisch] = e
-                let f = await vortrag.stimme(für: ["fr-CH", "fr-FR"])
-                guard !Task.isCancelled else { return }
-                kartenstimmen[.franzoesisch] = f
+            .task(id: sichtbar) {
+                guard sichtbar, sitzung == nil else { return }
+                let stimmen = await vortrag.reisestimmen()
+                guard !Task.isCancelled, sichtbar, sitzung == nil else { return }
+                stimmenID = stimmen.deutsch
+                var neu = [Reisefach: String]()
+                neu[.deutsch] = stimmen.deutsch
+                neu[.englisch] = stimmen.englisch
+                neu[.franzoesisch] = stimmen.französisch
+                kartenstimmen = neu
                 geprüft = true
             }
             .onDisappear {

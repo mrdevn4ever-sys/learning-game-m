@@ -48,10 +48,12 @@ function spitzen(daten, regel, ziel) {
         throw new Error('Metrik mehrdeutig');
     }
     const m = spitze[0];
-    if (m.identifier !== appMetrik + 'physical_peak' || m.displayName !== 'Memory Peak Physical (Chnobel)' ||
-        m.unitOfMeasurement !== 'kB' || m.polarity !== 'prefers smaller' ||
-        !Array.isArray(m.measurements) || m.measurements.length !== regel.anzahl) {
-        throw new Error('Spitzenwerte der App fehlen');
+    if (m.identifier !== appMetrik + 'physical_peak') throw new Error('Spitzenkennung');
+    if (m.displayName !== 'Memory Peak Physical (Chnobel)') throw new Error('Spitzenname');
+    if (m.unitOfMeasurement !== 'kB') throw new Error('Spitzeneinheit');
+    if (m.polarity !== 'prefers smaller') throw new Error('Spitzenrichtung');
+    if (!Array.isArray(m.measurements) || m.measurements.length !== regel.anzahl) {
+        throw new Error('Spitzenanzahl');
     }
     const werte = Array.from(m.measurements, inByte);
     const maximum = Math.max(...werte);
@@ -78,30 +80,110 @@ function untersuchen(fall, code, status, baum) {
     return passtZumFall(fall, tests[0].nodeIdentifier);
 }
 
+// Nur feste Bezeichnungen und Zahlen, niemals Meldungen oder Gerätekennungen.
+function fehlergrund(fehler) {
+    const bekannt = [
+        'Speicherplan', 'Testzuordnung', 'Falsches Zielgerät', 'Messung fehlt',
+        'Metrik mehrdeutig', 'Spitzenwerte der App fehlen', 'Speicherwert', 'Speicherbereich',
+        'Andere Testquelle', 'Ergebnisdatei', 'Startabschnitte', 'Wechselmarken',
+        'Spitzenkennung', 'Spitzenname', 'Spitzeneinheit', 'Spitzenrichtung', 'Spitzenanzahl',
+        'Zeitüberschreitung', 'Werkzeugfehler', 'Laufzeitwarnung', 'Test fehlgeschlagen',
+        'Testbaum oder Zuordnung', 'Zusammenfassung', 'Bündel nicht lesbar'
+    ];
+    return bekannt.find(k => k === fehler?.message) || 'Unbekannter Fehler';
+}
+
+function marken(text, name) {
+    return text.split(/\r?\n/).flatMap(zeile => {
+        const i = zeile.indexOf(name);
+        return i < 0 ? [] : [zeile.slice(i)];
+    });
+}
+
+function startabschnitte(text) {
+    const gesamt = marken(text, 'ChnobelBetrieb1');
+    const teile = marken(text, 'ChnobelStart1');
+    if (gesamt.length !== 5 || teile.length !== 5) throw new Error('Startabschnitte');
+    return teile.map((zeile, i) => {
+        const g = /^ChnobelBetrieb1\|simulator\|start\|([1-5])\|([1-9]\d{0,14})$/.exec(gesamt[i]);
+        const t = /^ChnobelStart1\|simulator\|([1-5])\|([1-9]\d{0,14})\|([1-9]\d{0,14})\|([1-9]\d{0,14})$/.exec(zeile);
+        if (!g || !t || g[1] !== String(i + 1) || t[1] !== g[1]) throw new Error('Startabschnitte');
+        const [aufruf, bedienbarkeit, klassenwahl] = t.slice(2).map(Number);
+        // Zwei separat aufgerundete Teilzeiten können zusammen um 1 µs grösser sein.
+        const rest = aufruf + bedienbarkeit - Number(g[2]);
+        if (rest !== 0 && rest !== 1) throw new Error('Startabschnitte');
+        return { aufruf, bedienbarkeit, klassenwahl };
+    });
+}
+
+function wechselmarken(text) {
+    const w = marken(text, 'ChnobelWechsel1');
+    if (w.length !== 2 || w[0] !== 'ChnobelWechsel1|bereit' || w[1] !== 'ChnobelWechsel1|beendet') {
+        throw new Error('Wechselmarken');
+    }
+    return true;
+}
+
+function hinweis(baum) {
+    const liste = Array.isArray(baum?.testNodes) ? [...baum.testNodes] : [];
+    while (liste.length) {
+        const e = liste.pop();
+        if (e?.nodeType === 'Runtime Warning') return true;
+        if (Array.isArray(e?.children)) liste.push(...e.children);
+    }
+    return false;
+}
+
 function messen(sha, temp, ziel, starten) {
     if (!/^[a-f0-9]{40}$/.test(sha) || !simulatorID.test(ziel) ||
         !temp || !temp.startsWith('/')) throw new Error('Konfiguration');
     const zeilen = ['ChnobelBetrieb1|Anfang|' + sha + '|simulator'];
     const fehlgeschlagen = [];
     let arbeitsspeicher = null;
+    const fehler = [];
+    let startzeiten = null;
+    let wechsel = false;
+    let wechselBegonnen = false;
+    let wechselBeendet = false;
     for (const [nr, test] of faelle.entries()) {
         const pfad = temp + '/betriebsprobe-' + nr + '.xcresult';
+        let schritt = 'xcodebuild';
         try {
             const lauf = starten('xcodebuild', ['-project', 'produkt/App/Chnobel.xcodeproj',
                 '-scheme', 'Chnobel', '-destination', 'platform=iOS Simulator,id=' + ziel,
                 '-derivedDataPath', temp + '/DerivedData', '-resultBundlePath', pfad,
                 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', '-parallel-testing-enabled', 'NO',
                 '-only-testing:' + test, 'test-without-building']);
+            if (nr === 3 && typeof lauf.stdout === 'string') {
+                const w = marken(lauf.stdout, 'ChnobelWechsel1');
+                wechselBegonnen = w.includes('ChnobelWechsel1|bereit');
+                wechselBeendet = w.includes('ChnobelWechsel1|beendet');
+            }
+            if (lauf.error?.code === 'ETIMEDOUT') throw new Error('Zeitüberschreitung');
+            if (lauf.error || lauf.signal || lauf.status == null) throw new Error('Werkzeugfehler');
             function lesen(art) {
+                schritt = art;
                 const r = starten('xcrun', ['xcresulttool', 'get', 'test-results', art, '--path', pfad]);
-                if (r.status !== 0) throw new Error('Ergebnisdatei');
-                return JSON.parse(r.stdout);
+                if (r.error?.code === 'ETIMEDOUT') throw new Error('Zeitüberschreitung');
+                if (r.status !== 0 || r.error || r.signal) throw new Error('Ergebnisdatei');
+                try { return JSON.parse(r.stdout); } catch { throw new Error('Bündel nicht lesbar'); }
             }
-            if (!untersuchen(test, lauf.status, lesen('summary'), lesen('tests'))) {
-                fehlgeschlagen.push(test);
-                continue;
+            const status = lesen('summary');
+            const baum = lesen('tests');
+            schritt = 'abgleich';
+            if (!untersuchen(test, lauf.status, status, baum)) {
+                if (hinweis(baum)) throw new Error('Laufzeitwarnung');
+                if (lauf.status !== 0 || status?.failedTests > 0) throw new Error('Test fehlgeschlagen');
+                if (status?.result !== 'Passed' || status?.totalTestCount !== 1 ||
+                    status?.passedTests !== 1) throw new Error('Zusammenfassung');
+                throw new Error('Testbaum oder Zuordnung');
             }
-            if (nr === 3) arbeitsspeicher = spitzen(lesen('metrics'), plan.arbeitsspeicher, ziel);
+            if (nr === 3) {
+                const daten = lesen('metrics');
+                schritt = 'spitzen';
+                arbeitsspeicher = spitzen(daten, plan.arbeitsspeicher, ziel);
+            }
+            schritt = 'messzeilen';
             const art = [['sichern', 'lesen', 'datei'], ['stimme', 'wiederholen', 'musik'], ['start'], []][nr];
             for (const s of lauf.stdout.split(/\r?\n/)) {
                 const pos = s.indexOf('ChnobelBetrieb1');
@@ -110,20 +192,26 @@ function messen(sha, temp, ziel, starten) {
                 if (!art.includes(zeile.split('|')[2])) throw new Error('Andere Testquelle');
                 zeilen.push(zeile);
             }
-        } catch {
+            // Die Gesamtzeiten bleiben für die getrennte Prüfung erhalten.
+            if (nr === 2) startzeiten = startabschnitte(lauf.stdout);
+            if (nr === 3) wechsel = wechselmarken(lauf.stdout);
+        } catch (err) {
+            fehler.push({ fall: nr, schritt, grund: fehlergrund(err) });
             if (!fehlgeschlagen.includes(test)) fehlgeschlagen.push(test);
         }
     }
     zeilen.push('ChnobelBetrieb1|Ende|' + sha + '|simulator');
     let messung = null;
     try { messung = auswerten(plan, sha, 'simulator', zeilen.join('\n')); } catch { /* bleibt offen */ }
-    return { fehlgeschlagen, messung, arbeitsspeicher,
-        diagnoseOK: fehlgeschlagen.length === 0 && messung !== null && !messung.auffällig &&
+    return { fehlgeschlagen, messung, arbeitsspeicher, fehler, startzeiten,
+        wechselBegonnen, wechselBeendet, wechsel,
+        diagnoseOK: fehlgeschlagen.length === 0 && startzeiten !== null && wechsel &&
+            messung !== null && !messung.auffällig &&
             arbeitsspeicher !== null && !arbeitsspeicher.ausserhalb,
         freigabe: false };
 }
 
-module.exports = { messen, untersuchen, faelle, spitzen };
+module.exports = { messen, untersuchen, faelle, spitzen, startabschnitte, wechselmarken };
 if (require.main === module) {
     const { spawnSync } = require('node:child_process');
     const sha = process.argv[2];

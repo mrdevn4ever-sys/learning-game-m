@@ -11,6 +11,94 @@ struct ProfilverwaltungTests {
         return url
     }
 
+    @Test func heftleserBereitetZuerstVorUndBleibtOhneSchreibzugriff() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let unterordner = basis.appendingPathComponent("Test")
+        let neu = try await Heftleser.gemeinsam.öffnen(in: unterordner) { url in
+            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
+        }
+        #expect(neu == Reisezeichen())
+        let dateien = try FileManager.default.contentsOfDirectory(atPath: unterordner.path)
+        #expect(dateien.isEmpty)
+    }
+
+    @Test func heftleserLiestNeuUndSchuetztAlteStaende() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        var a = Reisezeichen()
+        a.profil = .vogel
+        a.zeit.grenze = .fünf
+        a.weg = .schiff
+        a.seiten[.vogel] = .schreiben
+        try a.speichern(in: basis)
+        var alt = try await Heftleser.gemeinsam.öffnen(in: basis) { _ in }
+        #expect(alt == a && alt.wechselGeschützt)
+        a.weg = .zug
+        try a.speichern(in: basis)
+        let neu = try await Heftleser.gemeinsam.öffnen(in: basis) { _ in }
+        #expect(neu == a && neu.weg == .zug && alt.weg == .schiff)
+        #expect(throws: Reisezeichen.Fehler.self) { try alt.speichern(in: basis) }
+        #expect(try Reisezeichen.laden(in: basis) == neu)
+    }
+
+    @Test func heftleserZeigtKeinLeeresProfilBeiFehler() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = basis.appendingPathComponent("lesezeichen-v1.json")
+        let roh = Data("{".utf8)
+        try roh.write(to: ort)
+        do {
+            _ = try await Heftleser.gemeinsam.öffnen(in: basis) { _ in throw Reisezeichen.Fehler.auftrag }
+            Issue.record("Vorbereitung wurde übergangen")
+        } catch Reisezeichen.Fehler.auftrag {}
+        do {
+            _ = try await Heftleser.gemeinsam.öffnen(in: basis) { _ in }
+            Issue.record("Defektes Lesezeichen angenommen")
+        } catch is DecodingError {}
+        #expect(try Data(contentsOf: ort) == roh)
+        // Ein gültiges Lesezeichen nach einer Reparatur muss neu gelesen werden.
+        try FileManager.default.removeItem(at: ort)
+        var gerettet = Reisezeichen()
+        gerettet.profil = .hase
+        try gerettet.speichern(in: basis)
+        let neu = try await Heftleser.gemeinsam.öffnen(in: basis) { _ in }
+        #expect(neu == gerettet)
+    }
+
+    @Test func heftleserBrichtVorDemZugriffUndVorDemDekodierenAb() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = basis.appendingPathComponent("lesezeichen-v1.json")
+        try Data("{".utf8).write(to: ort)
+        for vorher in [true, false] {
+            let abbruch = Task {
+                if vorher { withUnsafeCurrentTask { $0?.cancel() } }
+                return try await Heftleser.gemeinsam.öffnen(in: basis) { _ in
+                    if vorher { throw Reisezeichen.Fehler.konflikt }
+                    withUnsafeCurrentTask { $0?.cancel() }
+                }
+            }
+            do {
+                _ = try await abbruch.value
+                Issue.record("Abgebrochener Leseauftrag lieferte einen Stand")
+            } catch is CancellationError {}
+        }
+        #expect(try Data(contentsOf: ort) == Data("{".utf8))
+    }
+
+    @Test func heftleserErhaeltUnterbrochenenLoeschauftrag() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        var a = Reisezeichen()
+        a.profil = .hase
+        try a.speichern(in: basis)
+        try a.zumLöschenVormerken(in: basis, erwartet: .hase)
+        var b = try await Heftleser.gemeinsam.öffnen(in: basis) { _ in }
+        #expect(b == a && b.löschauftrag == .hase)
+        #expect(throws: Reisezeichen.Fehler.self) { try b.speichern(in: basis) }
+    }
+
     @Test func altesLesezeichenBleibtLesbarUndVeralteteAnsichtVerliert() throws {
         let basis = try ordner()
         defer { try? FileManager.default.removeItem(at: basis) }

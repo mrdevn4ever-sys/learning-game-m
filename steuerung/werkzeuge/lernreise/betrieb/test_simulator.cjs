@@ -84,13 +84,33 @@ function fall(fehler) {
                 }
             }
             if (fehler === 'Quelle' && nummer === 3) werte.push('ChnobelBetrieb1|simulator|start|1|2');
+            if (nummer === 2) {
+                for (let i = 1; i <= 5; i++) werte.push('ChnobelStart1|simulator|' + i + '|7|3|19');
+                if (fehler === 'Startfolge') werte.pop();
+            }
+            if (nummer === 3) {
+                werte.push('ChnobelWechsel1|bereit');
+                if (fehler !== 'Wechselfolge') werte.push('ChnobelWechsel1|beendet');
+                if (fehler === 'Zeitgrenze') return { status: null, error: { code: 'ETIMEDOUT' } };
+                if (fehler === 'Privat') throw new Error('Privat-' + ziel);
+            }
             return { stdout: werte.join('\n'), status: fehler === 'Exit' && nummer === 0 ? 1 : 0 };
         }
         if (args[3] === 'metrics') {
             if (nummer !== 3 || !args.at(-1).endsWith('/betriebsprobe-3.xcresult')) throw new Error('Falsches Bündel');
             const werte = fehler === 'OhneSpitzen' ? [] : fehler === 'Doppelt' ? [normal, normal]
                 : [fehler === 'Speicher' ? zuViel : normal];
-            return { stdout: JSON.stringify(daten(werte)), status: fehler === 'Export' ? 1 : 0 };
+            if (fehler === 'Einheit') werte[0] = { ...normal, unitOfMeasurement: 'KiB' };
+            if (fehler === 'Fremd') werte[0] = { ...normal, identifier: 'Privat-' + ziel };
+            if (fehler === 'Zahl') werte[0] = { ...normal, measurements: [1, 2, 3] };
+            if (fehler === 'Typ') werte[0] = { ...normal, measurements: [1, 2, 3, '4', 5] };
+            if (fehler === 'Richtung') werte[0] = { ...normal, polarity: 'other' };
+            if (fehler === 'Name') werte[0] = { ...normal, displayName: 'Privat-' + ziel };
+            if (fehler === 'Unlesbar') return { stdout: 'Privat-' + ziel, status: 0 };
+            if (fehler === 'Zuordnung') return { stdout: '[]', status: 0 };
+            const quelle = daten(werte);
+            if (fehler === 'Gerät') quelle[0].testRuns[0].device.deviceId = 'Privat-' + ziel;
+            return { stdout: JSON.stringify(quelle), status: fehler === 'Export' ? 1 : 0 };
         }
         const inhalt = args[3] === 'summary' ? status : baum(aktuell,
             fehler === 'Warnung' && nummer === 1 ? [{ nodeType: 'Runtime Warning' }] : []);
@@ -110,3 +130,46 @@ const spitze = fall('Speicher');
 check(!spitze.diagnoseOK && spitze.arbeitsspeicher.ausserhalb && !spitze.messung.auffällig);
 for (const fehler of ['Timeout', 'Fehlt', 'Langsam', 'Quelle', 'Exit', 'Warnung', 'Export']) check(!fall(fehler).diagnoseOK);
 console.log(n + ' Gegenproben zur Simulatorzuordnung bestanden.');
+
+const assert = require('node:assert/strict');
+const { startabschnitte, wechselmarken } = require('./simulator.cjs');
+const protokoll = Array.from({ length: 5 }, (_, i) => [
+    'log ChnobelBetrieb1|simulator|start|' + (i+1) + '|1000',
+    'log ChnobelStart1|simulator|' + (i+1) + '|700|301|20'
+].join('\n')).join('\n');
+assert.equal(startabschnitte(protokoll).length, 5);
+assert.deepEqual(startabschnitte(protokoll)[4], { aufruf: 700, bedienbarkeit: 301, klassenwahl: 20 });
+assert.equal(startabschnitte(protokoll.replaceAll('|301|', '|300|'))[0].bedienbarkeit, 300);
+const fehlerwerte = ['|299|', '|302|', '|-1|', '|0|', '|3.1|', '|0301|', '|301|4|', '|NaN|'];
+for (const w of fehlerwerte) assert.throws(() => startabschnitte(protokoll.replace('|301|', w)));
+for (const falsch of [protokoll.replace('simulator', 'geraet'), protokoll.replace('start|1', 'start|2'),
+    protokoll.replace('simulator|1|', 'simulator|3|'), protokoll.split('\n').slice(0, -1).join('\n'),
+    protokoll + '\nChnobelStart1|simulator|5|700|300|20', protokoll.replace('|20\n', '|0\n')]) {
+    assert.throws(() => startabschnitte(falsch));
+}
+const an = 'ChnobelWechsel1|bereit', aus = 'ChnobelWechsel1|beendet';
+for (const falsch of [[], [an], [aus], [aus, an], [an, an, aus], [an, aus, aus], [an, aus + '|X']]) {
+    assert.throws(() => wechselmarken(falsch.join('\n')));
+}
+assert.equal(passt.fehler.length, 0);
+assert.equal(passt.startzeiten.length, 5);
+assert.ok(passt.wechsel && passt.wechselBegonnen && passt.wechselBeendet);
+const faelleMitFehler = [
+    ['Startfolge', 2, 'messzeilen', 'Startabschnitte'], ['Wechselfolge', 3, 'messzeilen', 'Wechselmarken'],
+    ['Zeitgrenze', 3, 'xcodebuild', 'Zeitüberschreitung'], ['Privat', 3, 'xcodebuild', 'Unbekannter Fehler'],
+    ['Einheit', 3, 'spitzen', 'Spitzeneinheit'], ['Fremd', 3, 'spitzen', 'Spitzenkennung'],
+    ['Name', 3, 'spitzen', 'Spitzenname'], ['Richtung', 3, 'spitzen', 'Spitzenrichtung'],
+    ['Zahl', 3, 'spitzen', 'Spitzenanzahl'], ['Typ', 3, 'spitzen', 'Speicherwert'],
+    ['Unlesbar', 3, 'metrics', 'Bündel nicht lesbar'], ['Zuordnung', 3, 'spitzen', 'Testzuordnung'],
+    ['Gerät', 3, 'spitzen', 'Falsches Zielgerät'], ['Export', 3, 'metrics', 'Ergebnisdatei'],
+    ['Warnung', 1, 'abgleich', 'Laufzeitwarnung'], ['Exit', 0, 'abgleich', 'Test fehlgeschlagen'],
+    ['Doppelt', 3, 'spitzen', 'Metrik mehrdeutig'], ['Quelle', 3, 'messzeilen', 'Andere Testquelle']
+];
+for (const [name, nr, schritt, grund] of faelleMitFehler) {
+    const r = fall(name);
+    assert.equal(r.diagnoseOK, false);
+    assert.deepEqual(r.fehlgeschlagen, [faelle[nr]]);
+    assert.deepEqual(r.fehler, [{ fall: nr, schritt, grund }]);
+    assert.ok(!JSON.stringify(r).includes('Privat-') && !JSON.stringify(r).toLowerCase().includes(ziel));
+}
+console.log('BETRIEBSWEGE-V1 5 14 7 ' + faelleMitFehler.length);

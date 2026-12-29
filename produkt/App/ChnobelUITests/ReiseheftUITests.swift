@@ -573,6 +573,11 @@ final class BetriebUITests: XCTestCase {
             && app.state == .runningForeground
     }
 
+    private func mikrosekunden(_ dauer: Duration) -> Int64 {
+        let (s, a) = dauer.components
+        return s * 1_000_000 + (a + 999_999_999_999) / 1_000_000_000_000
+    }
+
     @MainActor func testBetriebsprobeStartBisLernreise() {
         continueAfterFailure = false
         let uhr = ContinuousClock()
@@ -586,16 +591,22 @@ final class BetriebUITests: XCTestCase {
             app.terminate()
             let beginn = uhr.now
             app.launch()
+            let gestartet = uhr.now
             guard bereit(app) else { return XCTFail("Lernreise beim Start nicht bedienbar") }
-            let (s, a) = beginn.duration(to: uhr.now).components
-            let us = s * 1_000_000 + (a + 999_999_999_999) / 1_000_000_000_000
+            let bedienbar = uhr.now
+            let us = mikrosekunden(beginn.duration(to: bedienbar))
             app.buttons["station-lernreise"].tap()
             let klasse = app.buttons["lernreise-klasse"]
             guard klasse.waitForExistence(timeout: 15),
                   klasse.wait(for: \.isEnabled, toEqual: true, timeout: 3) else {
                 return XCTFail("Die Lernreise hat sich nicht geöffnet")
             }
+            let offen = uhr.now
+            let prozess = mikrosekunden(beginn.duration(to: gestartet))
+            let prüfen = mikrosekunden(gestartet.duration(to: bedienbar))
+            let klasseÖffnen = mikrosekunden(bedienbar.duration(to: offen))
             print("ChnobelBetrieb1|\(plattform)|start|\(nr)|\(us)")
+            print("ChnobelStart1|\(plattform)|\(nr)|\(prozess)|\(prüfen)|\(klasseÖffnen)")
             app.terminate()
         }
     }
@@ -609,8 +620,14 @@ final class BetriebUITests: XCTestCase {
         let schiff = app.buttons["reiseweg-schiff"]
         XCTAssertTrue(zug.waitForExistence(timeout: 8))
         XCTAssertTrue(schiff.waitForExistence(timeout: 8))
+        for id in ["reiseweg-zug", "reiseweg-schiff"] {
+            XCTAssertEqual(app.buttons.matching(identifier: id).count, 1)
+            XCTAssertTrue(app.buttons[id].wait(for: \.isEnabled, toEqual: true, timeout: 5))
+            XCTAssertTrue(app.buttons[id].wait(for: \.isHittable, toEqual: true, timeout: 5))
+        }
         XCTAssertFalse(zug.isSelected)
         XCTAssertFalse(schiff.isSelected)
+        print("ChnobelWechsel1|bereit")
         let optionen = XCTMeasureOptions()
         optionen.iterationCount = 5
         measure(metrics: [XCTMemoryMetric(application: app)], options: optionen) {
@@ -621,6 +638,7 @@ final class BetriebUITests: XCTestCase {
             XCTAssertFalse(zug.isSelected)
         }
         XCTAssertTrue(schiff.isSelected)
+        print("ChnobelWechsel1|beendet")
         app.terminate()
     }
 }

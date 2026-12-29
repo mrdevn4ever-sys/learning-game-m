@@ -4,12 +4,17 @@ import TaskEngine
 
 enum Profilverwaltung {
     @MainActor static func basis() throws -> URL {
-        var ordner = try NotebookStore.applicationURL().deletingLastPathComponent()
+        let ordner = try NotebookStore.applicationURL().deletingLastPathComponent()
+        try vorbereiten(ordner)
+        return ordner
+    }
+
+    nonisolated static func vorbereiten(_ url: URL) throws {
+        var ordner = url
         try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
         var flags = URLResourceValues()
         flags.isExcludedFromBackup = true
         try ordner.setResourceValues(flags)
-        return ordner
     }
 
     /// Keine Suche nach Präfix und keine Sammellöschung. Das Konto stammt

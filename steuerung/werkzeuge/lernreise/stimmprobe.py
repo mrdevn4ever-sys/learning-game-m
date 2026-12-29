@@ -30,8 +30,11 @@ final class AVSpeechSynthesisVoice {
     var language: String { String(identifier.prefix(5)) }
     var voiceTraits: [Int] { identifier.hasSuffix("-privat") ? [1] : [] }
     var quality: Quality { identifier.hasSuffix("-extra") ? .enhanced : .default }
+    static let abrufe = Mutex(0)
+    static let angebot = Mutex(["de-DE", "de-CH-privat", "de-CH-extra", "de-CH", "en-US", "fr-FR"])
     static func speechVoices() -> [AVSpeechSynthesisVoice] {
-        ["de-DE", "de-CH-privat", "de-CH-extra", "de-CH", "en-US", "fr-FR"].compactMap {
+        abrufe.withLock { $0 += 1 }
+        return angebot.withLock { $0 }.compactMap {
             AVSpeechSynthesisVoice(identifier: $0)
         }
     }
@@ -217,6 +220,20 @@ extension Lesestimme {
         let englisch = stimme(für: ["en-GB", "en-US"])
         prüfen(deutsch == "de-CH" && franzoesisch == "fr-FR" && englisch == "en-US")
         prüfen(stimme(für: []) == nil && stimme(für: ["it-CH"]) == nil)
+        let bestand = AVSpeechSynthesisVoice.angebot.withLock { $0 }
+        let anfang = AVSpeechSynthesisVoice.abrufe.withLock { $0 }
+        let reise = reisestimmen()
+        prüfen(reise.deutsch == deutsch && reise.englisch == englisch && reise.französisch == franzoesisch)
+        prüfen(AVSpeechSynthesisVoice.abrufe.withLock { $0 } == anfang + 1)
+        AVSpeechSynthesisVoice.angebot.withLock { $0 = ["fr-FR", "de-DE", "en-US", "en-GB", "fr-CH"] }
+        let neu = reisestimmen()
+        prüfen(neu.deutsch == "de-DE" && neu.englisch == "en-GB" && neu.französisch == "fr-CH")
+        AVSpeechSynthesisVoice.angebot.withLock { $0 = ["de-CH-privat", "en-GB-extra", "it-CH"] }
+        let keine = reisestimmen()
+        prüfen(keine.deutsch == nil && keine.englisch == nil && keine.französisch == nil)
+        prüfen(AVSpeechSynthesisVoice.abrufe.withLock { $0 } == anfang + 3)
+        AVSpeechSynthesisVoice.angebot.withLock { $0 = bestand }
+        print("REISESTIMMEN-V1 3 3 9")
         let leer = await sprich("nichts", stimmenID: "")
         prüfen(!leer)
         prüfen(sprecher == nil)

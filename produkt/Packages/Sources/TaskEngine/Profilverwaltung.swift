@@ -84,6 +84,21 @@ fileprivate struct Löschanker: Codable, Equatable, Sendable {
     let id: UUID?
 }
 
+/// Führt die Ordnerprüfung und den ersten Lesezugriff ausserhalb der
+/// Oberfläche aus. Kein Cache und keine Schreibberechtigung für alte Stände.
+public actor Heftleser {
+    public static let gemeinsam = Heftleser()
+
+    public func öffnen(in ordner: URL, vorbereiten: @Sendable (URL) throws -> Void) throws -> Reisezeichen {
+        try Task.checkCancellation()
+        try vorbereiten(ordner)
+        try Task.checkCancellation()
+        let stand = try Reisezeichen.laden(in: ordner)
+        try Task.checkCancellation()
+        return stand
+    }
+}
+
 public struct Reisezeichen: Codable, Equatable, Sendable {
     public enum Fehler: Error { case konflikt, profil, auftrag, dateityp, anker, prüfung }
 

@@ -463,18 +463,37 @@ actor Lesestimme {
     // Auch die Abfrage der installierten Stimmen kann synchron warten.
     // Nur die ausgewählte Kennung verlässt die serielle Audio-Queue.
     func stimme(für sprachen: [String]) -> String? {
-        guard !Task.isCancelled, !sprachen.isEmpty else { return nil }
+        guard !sprachen.isEmpty else { return nil }
+        return wahl(aus: standardstimmen(), für: sprachen)
+    }
+
+    /// Ein Schnappschuss pro Eintritt. Nachinstallierte Stimmen werden
+    /// beim nächsten Öffnen neu abgefragt. Keine Stimme verlässt den Actor.
+    func reisestimmen() -> (deutsch: String?, englisch: String?, französisch: String?) {
+        let lokal = standardstimmen()
+        guard !Task.isCancelled else { return (nil, nil, nil) }
+        return (wahl(aus: lokal, für: ["de-CH", "de-DE"]),
+                wahl(aus: lokal, für: ["en-GB", "en-US"]),
+                wahl(aus: lokal, für: ["fr-CH", "fr-FR"]))
+    }
+
+    private func standardstimmen() -> [AVSpeechSynthesisVoice] {
+        guard !Task.isCancelled else { return [] }
         // Schon beim Laden der Stimmen die Referenz auf die Audiositzung
         // auf der Ton-Queue holen. Damit wird weder Ton gestartet noch
         // die Kategorie verändert. Die Aktivierung erfolgt erst beim Hören.
         Self.probe("Sitzung")
         _ = AVAudioSession.sharedInstance()
-        guard !Task.isCancelled else { return nil }
+        guard !Task.isCancelled else { return [] }
         Self.probe("Suche")
         defer { Self.probe("SucheBeendet") }
-        let lokal = AVSpeechSynthesisVoice.speechVoices().filter {
+        return AVSpeechSynthesisVoice.speechVoices().filter {
             $0.quality == .default && $0.voiceTraits.isEmpty
         }
+    }
+
+    private func wahl(aus lokal: [AVSpeechSynthesisVoice], für sprachen: [String]) -> String? {
+        guard !Task.isCancelled else { return nil }
         for code in sprachen {
             if let gefunden = lokal.first(where: { $0.language == code }) {
                 return gefunden.identifier
@@ -823,6 +842,10 @@ final class Vorleseauftrag {
     private let dienst = Lesestimme()
     private var auftrag: Task<Void, Never>?
     private var inArbeit: [String] = []
+
+    func reisestimmen() async -> (deutsch: String?, englisch: String?, französisch: String?) {
+        await dienst.reisestimmen()
+    }
 
     func stimme(für sprachen: [String]) async -> String? {
         await dienst.stimme(für: sprachen)
