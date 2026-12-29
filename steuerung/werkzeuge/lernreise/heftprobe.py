@@ -60,6 +60,11 @@ def prüfen(app, hefte):
     alle = dict(wahl + aussagen)
     if (len(wahl), len(aussagen), len(alle)) != (340, 50, 390):
         raise ValueError("Katalogumfang")
+    # Die Formulierungen auch im engen Eingabefeld beider Einstiege prüfen.
+    # NFC-Text aus dem Katalog. Die endgültige Suche prüft Swift selbst.
+    for kennung, (frage, *_) in alle.items():
+        if len(frage) > 160 or len(frage.encode("utf-8")) > 600:
+            raise ValueError(f"Frage zu lang für Fragehilfe und Hausblatt {kennung}")
     typen = set(dict(aussagen))
     geprüft = set()
     gegenproben = 0

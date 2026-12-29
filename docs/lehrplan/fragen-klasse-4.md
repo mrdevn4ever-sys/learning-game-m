@@ -1486,7 +1486,7 @@ Ich schaue, ob die Naht hält und ob durch die Stelle noch etwas herausfällt.
 
 ### 41 · Welche Idee passt?
 
-Vier Gruppen haben zusammen 52 Minuten im Tonstudio. Die Einführung für alle dauert vier Minuten. Wie lange darf jede Gruppe aufnehmen, wenn alle gleich viel Zeit bekommen?
+Das Tonstudio ist für 52 Minuten gebucht. Nach vier Minuten Einführung teilen vier Gruppen die übrige Zeit gleich auf. Wie lange nimmt jede Gruppe auf?
 
 - **A**  12 Minuten.
 - **B**  13 Minuten.
