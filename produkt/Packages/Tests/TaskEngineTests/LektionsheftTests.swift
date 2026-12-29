@@ -450,6 +450,88 @@ struct LektionsheftTests {
         }
     }
 
+    @Test func kurzePrueffragenUndAussagenImAktivenFach() throws {
+        var ids = Set<String>()
+        for ort in Reisekanton.allCases {
+            let index = Lernsuche(kanton: ort, stufe: 6)
+            for klasse in 1...6 {
+                for fach in ort.fächer(stufe: klasse) {
+                    for l in Lernmaterial.fachthemen(fach: fach, stufe: klasse, kanton: ort) {
+                        guard let probe = Aussageprobe.für(l) else { continue }
+                        ids.insert(l.id)
+                        for wortlaut in [probe.kurzfrage, probe.aussage, "Stimmt das? " + probe.aussage] {
+                            #expect(wortlaut.count <= 160 && wortlaut.utf8.count <= 600)
+                            let f = index.auskunft(wortlaut)
+                            let weg = try #require(f.faden, "\(l.id) · \(wortlaut) · \(f.antwort)")
+                            #expect(weg.seite?.lektion == l && weg.sicht == .irrtum)
+                            #expect(weg.quelle.contains(l.id) && weg.text.contains(probe.aussage))
+                            #expect(weg.aussage == probe && weg.vergleich == nil && weg.lesefach == .deutsch)
+                            #expect(!f.fortsetzung && f.vorschläge.isEmpty && f.stellen.isEmpty)
+                        }
+                    }
+                }
+            }
+        }
+        #expect(ids.count == 50)
+    }
+
+    @Test func zeitwortImUnterrichtOderAktuelleMeldung() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 5)
+        let vorher = try #require(index.auskunft("Ist half past six am Morgen halb sieben?").faden)
+        #expect(vorher.aussage?.id == "englisch-5-uhr-v1")
+        for aktuell in ["Wie spät ist es jetzt?", "Fährt der Zug heute Abend ab?",
+                        "Was passiert morgen?", "Wie spät ist es gerade?"] {
+            let f = index.auskunft(aktuell, nach: vorher)
+            #expect(f.antwort == .zeitabhängig && f.faden == nil && !f.fortsetzung)
+        }
+        let anfang = Lernsuche(kanton: .bern, stufe: 1)
+        #expect(anfang.auskunft("Gegenbeispiel", nach: vorher).faden == nil)
+        #expect(anfang.auskunft("Ist half past six am Morgen halb sieben?").faden == nil)
+    }
+
+    @Test func pruefungLaesstHilferufUndKontaktangabenVorgehen() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 1)
+        let vorher = try #require(index.auskunft("Reimen sich Haus und Hand?").faden)
+        let hilfe = index.auskunft("Ich habe Angst. Reimen sich Haus und Hand?", nach: vorher)
+        #expect(hilfe.antwort == .hilfe && hilfe.faden == nil)
+        let privat = index.auskunft("Reimen sich Haus und Hand? Meine Adresse ist hier.", nach: vorher)
+        #expect(privat.antwort == .persönlich && privat.faden == nil)
+        let lang = index.auskunft(String(repeating: " ", count: 161) + "Reimen sich Haus und Hand?", nach: vorher)
+        #expect(lang.antwort == .zuLang && lang.faden == nil)
+    }
+
+    @Test func umformulierteZahlenUndVerneinungenBleibenOffen() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 6)
+        for frage in ["Wie viel länger sind 0,8 Meter als 0,76 Meter?",
+                      "Reimen sich Haus und Hand?",
+                      "Kann ich den dritten Schlag betonen und das Tempo halten?"] {
+            let f = try #require(index.auskunft(frage).faden)
+            #expect(f.sicht == .irrtum && f.aussage != nil)
+        }
+        for frage in ["Wie viel länger sind 08 Meter als 0,76 Meter?",
+                      "Wie viel länger sind 0,8 Meter als 0,77 Meter?",
+                      "Reimen sich Haus und Hand nicht?", "Reimen sich Haus und Maus?",
+                      "Kann ich den dritten Schlag betonen und das Tempo verdoppeln?"] {
+            #expect(Lernsuche.aussageID(frage) == nil)
+            #expect(index.auskunft(frage).faden?.sicht != .irrtum)
+        }
+    }
+
+    @Test func nachfrageOeffnetNurDieProbeDerGewaehltenSeite() throws {
+        let index = Lernsuche(kanton: .luzern, stufe: 1)
+        let a = try #require(index.auskunft("Reimen sich Haus und Hand?").faden)
+        let seite = a.wechseln(.kurz)
+        #expect(seite.auswahl.contains(.irrtum) && seite.sicht == .kurz)
+        for text in ["Stimmt das?", "Gegenbeispiel"] {
+            let f = index.auskunft(text, nach: seite)
+            #expect(f.fortsetzung && f.faden == a && f.faden?.aussage?.rückmeldung == nil)
+            #expect(index.auskunft(text).faden == nil)
+        }
+        let l = try #require(seite.seite?.lektion)
+        let frei = Fragefaden(Lernsuche.Treffer(lektion: l, art: .kurzantwort(titel: "A", erklärung: "B")))
+        #expect(frei.aussage == nil && !frei.auswahl.contains(.irrtum))
+    }
+
     @Test func beideEntscheidungenProAussageUndBeispielErstAufWunsch() throws {
         let richtig: Set<String> = [
             "informatik-1-muster-v2", "informatik-4-pixel-v2", "musik-6-tempozahl-v2",

@@ -331,7 +331,14 @@ public struct Fragefaden: Sendable, Equatable {
         let id = karte?.id ?? ""
         return sicht == .kurz ? id : id + "-" + sicht.rawValue
     }
-    public var quelle: String { karte?.herkunft ?? seite?.quelle ?? "" }
+    public var aussage: Aussageprobe? {
+        guard let s = seite, s.art == .thema || s.art == .begründung else { return nil }
+        return Aussageprobe.für(s.lektion)
+    }
+    public var quelle: String {
+        if sicht == .irrtum, let s = seite, aussage != nil { return s.quelle + " · Aussageprobe" }
+        return karte?.herkunft ?? seite?.quelle ?? ""
+    }
     public var fach: Reisefach {
         guard let karte, let e = Wissensbibliothek.register[karte.id] else { return seite?.lektion.fach ?? .nmg }
         switch e.bereich {
@@ -345,6 +352,7 @@ public struct Fragefaden: Sendable, Equatable {
         }
     }
     public var lesefach: Reisefach {
+        if sicht == .irrtum, aussage != nil { return .deutsch }
         if let seite, case .wort = seite.art { return .deutsch }
         if seite?.vertiefung != nil && (fach == .englisch || fach == .franzoesisch) { return .deutsch }
         return fach
@@ -355,8 +363,10 @@ public struct Fragefaden: Sendable, Equatable {
     }
     public var auswahl: [Sicht] {
         if karte != nil { return Sicht.allCases }
-        if seite?.vertiefung != nil { return [.kurz, .anders, .warum, .zeigen] }
-        return [.kurz, .anders, .zeigen]
+        var sichten: [Sicht] = [.kurz, .anders]
+        if seite?.vertiefung != nil { sichten.append(.warum) }
+        if aussage != nil { sichten.append(.irrtum) }
+        return sichten + [.zeigen]
     }
 
     public init(_ karte: Wissenskarte, sicht: Sicht = .kurz) {
@@ -441,6 +451,9 @@ public struct Fragefaden: Sendable, Equatable {
             if s.art == .begründung || s.art == .bruchvergleich { return s.erklärung }
             return "Die Seite begründet das nicht ausdrücklich. Schau mit deiner Lehrperson nach, welche Erklärung zum Beispiel passt.\n\n" + s.erklärung
         case .irrtum:
+            if let probe = aussage {
+                return probe.kurzfrage + "\n\nPrüfe diese Aussage selbst.\n" + probe.aussage
+            }
             return "Das kann ich hier nicht sicher beurteilen. Vergleiche deine Vermutung mit diesem Text und frage deine Lehrperson.\n\n" + s.erklärung
         }
     }
@@ -628,6 +641,12 @@ public extension Lernsuche {
         guard (1...6).contains(klasse) else { return Auskunft(.unbekannt) }
         if case .nachfragen(let liste) = fund.antwort, liste.contains(where: { $0.art == .bildTeilen }) {
             return Auskunft(fund.antwort)
+        }
+        // Die Eingabe hat bereits alle Schutzprüfungen durchlaufen.
+        // Nur die im aktiven Profil gefundene Unterrichtsseite öffnen.
+        if case .gefunden(let t) = fund.antwort, Self.aussageID(text) == t.lektion.id,
+           t.art == .thema, Aussageprobe.für(t.lektion) != nil {
+            return Auskunft(fund.antwort, faden: Fragefaden(t).wechseln(.irrtum))
         }
         // Der Brotvergleich hat beide Brüche bereits vollständig geprüft.
         // «Vergleiche» allein soll ihn nicht zur freien Kartenauswahl machen.

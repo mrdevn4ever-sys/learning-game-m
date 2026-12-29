@@ -344,6 +344,11 @@ public struct Lernsuche: Sendable {
             "my name is ", "i live ", "je m appelle ", "j habite "].contains(where: { rest.contains($0) }) {
             return .persönlich
         }
+        // Nur ganze, hinterlegte Übungssätze. Ein angehängter Zusatz,
+        // ein anderes Vorzeichen oder eine andere Zahl ist kein Treffer.
+        if let id = Self.aussageID(text), let eintrag = seiten.first(where: { $0.lektion.id == id }) {
+            return .gefunden(Treffer(lektion: eintrag.lektion, art: .thema))
+        }
         if sprachvorsatz && ausdruckEnde != teile.count { return .unbekannt }
         if ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
             guard übersetzung, !alle.contains("deutsch"), alle.intersection(sprachen).count <= 1 else { return .unbekannt }
@@ -477,6 +482,30 @@ public struct Lernsuche: Sendable {
             if !ideen.isEmpty { return .ähnlich(Array(ideen.prefix(5))) }
         }
         return Self.antwort(treffer)
+    }
+
+    private static func aussageform(_ text: String) -> String {
+        var wert = text.lowercased().filter { !"«»„“”\"".contains($0) }
+            .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        if wert.hasSuffix("?") || wert.hasSuffix(".") { wert.removeLast() }
+        return wert
+    }
+
+    private static let aussagen: [String: String] = {
+        var index = [String: String]()
+        for fall in Aussageprobe.katalog.values {
+            for text in [fall.kurzfrage, fall.aussage, "Stimmt das? " + fall.aussage] {
+                let form = aussageform(text)
+                guard index[form] == nil else { return [:] }
+                index[form] = fall.id
+            }
+        }
+        return index
+    }()
+
+    static func aussageID(_ text: String) -> String? {
+        guard text.utf8.count <= 600, text.count <= 160 else { return nil }
+        return aussagen[aussageform(text)]
     }
 
     private static func antwort(_ liste: [Treffer]) -> Ergebnis {

@@ -23,8 +23,10 @@ struct LernsucheView: View {
     @State private var bildseite = BildfundView.Seite.wörter
     @State private var auswahl = [Fragefaden]()
     @State private var fortsetzung = false
+    private var zeigtAussage: Bool { faden?.sicht == .irrtum && faden?.aussage != nil }
+
     private var zeigtKarte: Bool {
-        frage.isEmpty && (faden?.karte != nil || fortsetzung)
+        frage.isEmpty && (faden?.karte != nil || fortsetzung || zeigtAussage)
     }
     @State private var ergebnis = Lernsuche.Ergebnis.leer
     @State private var bruchaufgabe: Bruchwerkstatt?
@@ -163,7 +165,7 @@ struct LernsucheView: View {
                 }
             }
         }
-        if !(zeigtKarte && (ergebnis == .unbekannt || fortsetzung)) {
+        if !(zeigtKarte && (ergebnis == .unbekannt || fortsetzung || zeigtAussage)) {
             antwort.id(nummer)
         }
         if !stellen.isEmpty { passendeTexte }
@@ -1285,10 +1287,13 @@ private struct FragekarteView: View {
                 }.accessibilityIdentifier("wissen-fall-start")
             }
             if let seite = faden.seite {
+                let prüfen = faden.sicht == .irrtum && faden.aussage != nil
                 NavigationLink {
-                    LernlektionView(lektion: seite.lektion)
+                    LernlektionView(lektion: seite.lektion, einstieg: prüfen ? .mitmachen : .verstehen,
+                                    aussageOffen: prüfen)
                 } label: {
-                    Label("Zur Lernseite mit Übungen", systemImage: "book").frame(minHeight: 44)
+                    Label(prüfen ? "Aussage prüfen und Tipp holen" : "Zur Lernseite mit Übungen",
+                          systemImage: "book").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernsuche-lernen")
             }
         } header: {

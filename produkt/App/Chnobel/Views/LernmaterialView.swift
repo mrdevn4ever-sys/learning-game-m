@@ -219,7 +219,10 @@ struct LernlektionView: View {
     @State private var erwartet: Int?
 
     private let grund: String?
-    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, grund: String? = nil) {
+    private let aussageOffen: Bool
+    init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, grund: String? = nil,
+         aussageOffen: Bool = false) {
+        self.aussageOffen = aussageOffen
         self.grund = grund
         self.lektion = lektion
         var blatt = Lernseite()
@@ -504,11 +507,12 @@ struct LernlektionView: View {
             }
             hören
         case .mitmachen:
-            block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch")
+            if !aussageOffen { block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch") }
             if let probe = Aussageprobe.für(lektion) {
-                AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen)
+                AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: aussageOffen)
                     .id("probe-" + lektion.id)
             }
+            if aussageOffen { block("Du bist dran", lektion.versuchen, "hand.tap.fill", "versuch") }
             werkzeug
             Lernentwurf(notiz: $zusammen).id("begleitet")
             if seite.hilfen >= 1 { block("Tipp", lektion.tipp, "lightbulb", "hilfe-1") }
@@ -1328,7 +1332,8 @@ private struct AussageprobeView: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
-    init(anfang: Aussageprobe, fach: Reisefach, ton: Lernstimmen) {
+    init(anfang: Aussageprobe, fach: Reisefach, ton: Lernstimmen, offen: Bool) {
+        _offen = State(initialValue: offen)
         self.anfang = anfang
         self.fach = fach
         self.ton = ton

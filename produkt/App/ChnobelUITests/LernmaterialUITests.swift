@@ -4897,6 +4897,14 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
         tippe("lernen-schliessen", app)
         XCTAssertFalse(element("lektionscheck-liste", app).exists)
+        tippe("lernreise-suche", app)
+        bildfrage("Reimen sich Haus und Hand?", app)
+        warteAufText("wissen-quelle", "deutsch-1-reim-v1", app)
+        warteAufText("wissen-text-irrtum", "Hand", app)
+        tippe("lernsuche-lernen", app)
+        warteAufText("aussage-frage", "Hand", app)
+        XCTAssertFalse(element("aussage-ergebnis", app).exists)
+        XCTAssertFalse(finde("aussage-pruefen", app).isEnabled)
     }
 
     @MainActor func testKompassLektionscheckUndAbschnittBleibenGetrennt() {
