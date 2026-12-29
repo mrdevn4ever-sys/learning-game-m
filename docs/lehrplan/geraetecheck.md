@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Sprachhilfen und Aussprache · f27d4c6
+
+[Prüfplan](ipadfolgen-f27d4c6.json) · [Zwölf Hefte](sprachfragen.md) · [Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075)
+
+1. Im deutschsprachigen Berner Profil FS1F.5.E.1.b öffnen. Vor der Auswahl darf keine Antwort vorgelesen werden. Beide Angebote mit VoiceOver und separat über die Abspieltasten anhören. Bei «On part demain» muss das Fragezeichen als «point d’interrogation» und das Ausrufezeichen als «point d’exclamation» hörbar sein. Die Stimme darf keine Lösung vorwegnehmen. Die Vergleichsansage muss die Zeichen wiederholen.
+2. Dasselbe mit vertauschten Plätzen, der Rückkehr zum Eingabefeld und einer Eingabe ohne Leerzeichen vor dem Fragezeichen prüfen. Im Bericht dürfen die gesprochenen Zusatztexte nicht stehen. Bei fehlender Stimme und nach einer Unterbrechung prüfen, ob das Kind weiterarbeiten kann.
+3. In Bern «vélo» und «bébé» sowie «They’ve» und «They’re» vergleichen. In Luzern «façade» und «leçon», «A red belt.» und «A red bell.» hören. Bei geteiltem Bildschirm, grosser Schrift und ohne Blick auf die Tasten beobachten, ob Reihenfolge und Aussprache eindeutig sind. Eine falsche Antwort mit vertauschten Plätzen wiederholen und den Wechsel vom ersten Hinweis zum zweiten Schritt kontrollieren.
+4. Den [ursprünglichen Bericht zur Rückkehr](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) mit der heutigen [gezielten Rückkehr](https://github.com/mrdevn4ever-sys/learning-game-m/blob/f27d4c6f7fe191e190b79ac3ce49cb37065e0075/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3974) vergleichen. Der frühere Test wählte den ersten Navigationsknopf und Xcode berechnete einen Treffpunkt bei (−1, −1). Heute wird «Zur Themenliste» geprüft. Die [Skizzenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/blob/f27d4c6f7fe191e190b79ac3ce49cb37065e0075/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1947) verlangt ausdrücklich eine erreichbare Zeichenfläche. Beide Abläufe am selben Build ausführen und Laufzeitwarnungen gesondert auswerten.
+
 ## Vier Schreibweisen bei der Auswahl · 89340b5
 
 Für jede Zeile ein leeres Testprofil verwenden. Die Antworten zuerst ohne Sicht auf den Bildschirm mit VoiceOver unterscheiden. Die beiden Tasten zum Vorlesen gesondert ausprobieren. Bei einem erneuten Aufruf die Positionen mit den sichtbaren Wörtern abgleichen. Die Beschreibung darf den Buchstaben erklären und vor der Bestätigung keine Bewertung verraten.

@@ -1,0 +1,83 @@
+{
+  "produkt": "f27d4c6f7fe191e190b79ac3ce49cb37065e0075",
+  "baum": "7635577cbe260825ca4e856e5025f6e4187a6b0c",
+  "werkzeuge": "96057a550c13d6477975d3b96d164c5a6cd3c7e2",
+  "inventar": "3f78000486dbfd9cc1cb6b2bae4ee0c065169ed97c70ade0715c934569b69928",
+  "pakete": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52597471003/job/162754434087",
+    "tests": 2051,
+    "gruppen": 195
+  },
+  "inhalt": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52598131563/job/162756709433",
+    "hefte": 12,
+    "fragen": 248,
+    "hilfen": 496,
+    "gegenproben": 1240,
+    "registerzeilen": 248,
+    "sprachzusätze": 26,
+    "deutsch": {
+      "fragen": 148,
+      "hilfen": 296,
+      "gegenproben": 740
+    },
+    "mathematik": {
+      "fragen": 181,
+      "hilfen": 362,
+      "gegenproben": 905
+    },
+    "swifttexte": {
+      "dateien": 354,
+      "nachArt": {
+        "line_string_literal": 27413,
+        "multi_line_string_literal": 16,
+        "raw_string_literal": 167
+      },
+      "nachOrdner": {
+        "produkt/App/Chnobel/": 9446,
+        "produkt/Packages/Sources/": 18150
+      },
+      "offen": 27596,
+      "schema": "c5671dc3525e50f305a5c04341f27a17bcdcbae4",
+      "stand": "f27d4c6f7fe191e190b79ac3ce49cb37065e0075",
+      "standzeit": "2026-12-29T20:32:49+01:00",
+      "zeilenSHA256": "0c7907aa0b0b57baa7c04d9240ca3deb3d9af5f6b4524fda508db42406f47d66"
+    },
+    "katalog": {
+      "dateien": 101,
+      "offen": 65224,
+      "schema": "c5671dc3525e50f305a5c04341f27a17bcdcbae4",
+      "stand": "f27d4c6f7fe191e190b79ac3ce49cb37065e0075",
+      "strukturidentisch": 43,
+      "textstellen": 65224,
+      "wortgleich": 62233,
+      "zeilenSHA256": "17eb79f996592da4c2cb3f7545ec20a8c5ebeffc2defcc45238cf50991d2b2ca",
+      "zeitpunkt": "2026-12-29T19:41:45Z"
+    }
+  },
+  "spannen": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52598131563/job/162756709989",
+    "gegenproben": 63
+  },
+  "geräte": {
+    "bedienung": 244,
+    "ton": 10,
+    "speicher": 44,
+    "ausgeführt": false,
+    "standDerWarteliste": "2026-12-29T19:34:27.887Z",
+    "offeneDiagnosen": 17,
+    "aktiveMacJobs": 4,
+    "wartendeMacJobs": 27,
+    "ohneJobs": 2
+  },
+  "pflichtlauf": false,
+  "freigabe": false,
+  "werkzeugeZurApp": {
+    "job": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52597471003/job/162754434087",
+    "app": 112,
+    "uiRegistrierung": 5,
+    "material": 260,
+    "gerät": 11,
+    "testflight": 26
+  }
+}

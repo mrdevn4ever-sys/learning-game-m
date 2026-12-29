@@ -1,5 +1,39 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Englisch und Französisch · 29. Dezember 2026
+
+[Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) · [Zwölf Hefte](sprachfragen.md) · [Messwerte](sprachvergleich-f27d4c6.json) · [Prüfplan](ipadfolgen-f27d4c6.json)
+
+Alle 248 Kontrollfragen der vier Sprachkurse haben eine erste Frage zum Nachdenken und eine zweite, konkrete Hilfe. Nach wiederholter falscher Wahl zeigt die App den nächsten Schritt auch dann, wenn die Antworten die Plätze getauscht haben. Für 13 Aufgaben sind gesprochene Beschreibungen beider Schreibweisen hinterlegt. Die [Prüfrunden am Gerät](geraetecheck.md) umfassen unter anderem «On part demain» mit zwei verschiedenen Satzzeichen.
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52597471003/job/162754434087) bestand mit 2’051 Tests in 195 Gruppen. Die vier zusätzlichen Prüfungen betreffen Zuordnung und Vorlesesprache, Fehlerfolgen mit eigener Antwort, die hörbare Schreibweise sowie den Vergleich mit der älteren Fragefassung. Der [Heftabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52598131563/job/162756709433) prüfte 248 Stationsverweise und erkannte 1’240 Änderungen an Testkopien der Sprachhefte. Auch 740 Änderungen an Deutschheften und 905 Änderungen an Rechenheften wurden erkannt. Der [Dateivergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52598131563/job/162756709989) umfasste 2’221 betroffene Pfade einschliesslich 715 im Produkt. Alle 63 manipulierten Änderungsnachweise wurden abgewiesen.
+
+Alle elf Gruppen des iPad-Prüfplans enthalten dieselben Fälle wie bei [89340b5](ipadfolgen-89340b5.json). 65 Werkzeugtests einschliesslich nachgebildeter Xcode-Ergebnisse bestanden. Die 244 Bedienungstests, 44 Speichertests und zehn Tonprüfungen für f27d4c6 sind offen. Der [frühere iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) sowie die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726) gehören zu 3a5cb7c. Die Fehlermeldung [106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) betrifft nochmals eine ältere Version.
+
+Für die Kriterien 1 bis 3 und 8 sind die Inhalte und Abläufe oben überprüfbar. Die Entwicklungsprüfungen zu 4 und 5 decken einen Teil der Anforderungen ab. Die [Pflichtprüfung mit historischen Abweichungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417), die unabhängige Revisionsbindung, die verdeckten Prüfungen, die Bedienbarkeit am Gerät sowie die unabhängige Prüfung von Rechten, Kinderschutz und Datenschutz bleiben offen. Weder die Zuordnung zur Lehrplanseite noch der Vergleich mit den Antwortschlüsseln belegt die Lernwirkung. Für Kriterium 12 weist die [Textauswertung](sprachvergleich-f27d4c6.json) 27'596 offene Swift-Textstellen und separat 65'224 offene Katalogeinträge aus. Die beiden Bestände werden nicht addiert. Kein verarbeiteter interner TestFlight-Build. Keine Freigabe.
+
+## Stand der 13 Kriterien · f27d4c6
+
+Die Spalte «Noch zu prüfen» bezieht sich ausschliesslich auf den oben verlinkten Produktstand. Frühere Läufe zählen nicht als bestandene Prüfungen dieses Stands.
+
+| Kriterium | Vorliegender Nachweis | Noch zu prüfen |
+|---|---|---|
+| 1 · Unterricht | [64 Fach- und Klassenfälle](fachuebersicht.md), für die Sprachhefte je 124 Stationsverweise pro Kanton | Eignung und Tiefe je Kompetenz, Übungsvielfalt, selbstständige Anwendung und Wiederholung |
+| 2 · Rückmeldung | Wahl, Wiederholung und eigene Eingabe bei 248 Sprachfragen verglichen | Alle sichtbaren und gesprochenen Begründungen am Gerät sowie offene Arbeiten |
+| 3 · Unsicherheit | Eine geänderte Frage löst den allgemeinen Hinweis aus. Eine frühere Fragefassung behält ihren Wortlaut. | Unabhängige Gegenproben für unklare, widersprüchliche und unterbrochene Eingaben |
+| 4 · Pflichtläufe | [Inventar und Herkunft](erhaltung-f27d4c6.json) sowie [Dateiabgleich](spannen-f27d4c6.json) | Extern bereitgestellte Revisionsbindung, alle geschützten Prüfungen und Freigabe |
+| 5 · Gegenproben | [Prüfprogramm](../../steuerung/werkzeuge/lernreise/sprachhilfen.py) für Aufgaben, beide Hinweise, Vergleich und Quellen | Positive, negative und unentscheidbare Beispiele je Kernaussage sowie beide Fehlerquoten |
+| 6 · Bildschirme | [Elf Gruppen](ipadfolgen-f27d4c6.json) und nachgebildete Laufprotokolle geprüft | Sichtprüfung, reale Interaktionen, unabhängiger Abgleich und manipulierte Kandidaten |
+| 7 · Handschrift | Öffentliche Prüfungen mit künstlichen Strichen im Paketlauf | Verdeckte Gruppen, native Messung, statistische Obergrenzen je Gruppe |
+| 8 · Zugang | 26 Antwortfassungen in zwei Reihenfolgen und bei eingeklappter Wahl geprüft | [VoiceOver, grosse Schrift, Fokus, Sprachwechsel und Unterbrechungen](geraetecheck.md) an sämtlichen Lernwegen |
+| 9 · Daten | Sprachhinweise und gesprochene Zusätze erfordern keine neuen Journalfelder | Offline-Start, Migration, Schlüsselbund, Wiederherstellung und Löschen je Profil |
+| 10 · Kinderbereich | [Ergänzung zum Datenschutz](../datenschutz/lernreise.md) und [Herkunft der Hefttexte](../rechteverzeichnis.md) | Unabhängige Prüfung von Kinderbereich, Elternzugang, Datenschutz und Rechten |
+| 11 · Unabhängige Prüfung | [Register der bisherigen Prüfbefunde](../red-team-register.md) | Bestätigung, dass für diesen Kandidaten keine hohen oder kritischen Befunde offen sind |
+| 12 · Belegstatus | [Textauszüge mit Prüfsumme](sprachvergleich-f27d4c6.json) | Jede sichtbare, gesprochene und ausgegebene Aussage auf ihren Beleg prüfen |
+| 13 · TestFlight | Öffentliche Werkzeugtests mit künstlichen Daten | Signierung, Export, Zuordnung des Builds und Verarbeitung durch Apple für interne Tests |
+
+Die nachfolgenden Berichte betreffen ältere Stände.
+
 ## Deutschfragen und hörbare Schreibweisen · 29. Dezember 2026
 
 [Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Arbeitshefte](deutschfragen.md) · [Ergebnisse](deutschvergleich-89340b5.json)

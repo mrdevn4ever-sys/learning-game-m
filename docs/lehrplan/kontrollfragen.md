@@ -1,5 +1,13 @@
 # Kontrollfragen ohne den vorherigen Auftrag
 
+## Englisch und Französisch · f27d4c6
+
+Bei «Départ au village, arrivée au lac» fragt Chnobel nach dem Ziel. Wer den Startort wählt, bekommt zuerst die Frage «Wo stehen die Wandernden bei der ‹arrivée›?» und kann einen zweiten Hinweis öffnen. Der führt durch eine Skizze mit Start und Ziel. Beim erneuten Fehler steht die Skizze an erster Stelle. Beim dritten Fehlversuch folgt der Vergleich mit dem Antwortgrund. Der Verlauf zeigt, was gewählt wurde. Er beweist keine bestimmte Fehlvorstellung.
+
+Die Zuordnung verlangt denselben Code, denselben Fragetext, beide ursprünglichen Antworttexte und dieselbe Lösung. Ein getauschter Anzeigeplatz ändert die Zuordnung nicht. Bei einer veränderten Frage greift die allgemeine Hilfe. Die Auswahl nach einer eigenen Antwort, ein eigener Versuch ohne Wahl und der alte Heftstand bleiben unterscheidbar.
+
+[Je Kanton 124 Kontrollfragen](sprachfragen.md) · [Prüfprogramm](../../steuerung/werkzeuge/lernreise/sprachhilfen.py) · [Geräteaufgaben](geraetecheck.md)
+
 ## Deutsch · 89340b5
 
 Was reimt sich auf «Tisch»? Wer «Tuch» wählt, wird zuerst auf den Klang nach dem T aufmerksam. Eine weitere Hilfe lädt dazu ein, beide Wortpaare langsam auszusprechen. Nach einem erneuten Fehlversuch steht dieser Schritt zuerst. Die Lösung und die zweite Anwendung behalten ihre eigenen Texte.

@@ -315,3 +315,7 @@ Beim Abruf der zweiten Aufgabe bleiben die früheren Vorschläge bis zur Rückke
 ## Schreibweisen in der Deutschaufgabe · 89340b5
 
 Die [gesprochenen Ergänzungen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/89340b508cc83db74dfe9b2040b040157f288890/produkt/Packages/Sources/TaskEngine/Stationsstimme.swift) hängen vom hinterlegten Wortlaut und von der Ansicht ab. Vor der Auswahl ist die einzelne Antwort als Vorleseziel gesperrt. Nach dem Zuklappen bleibt der bisherige Vermerk zur gesehenen Auswahl. Der Vergleich nach einer eigenen Eingabe nennt nur die hinterlegten Muster. Die lokale Stimme bekommt dafür keinen Eingabetext. Die Änderung fügt dem Journal keine Felder hinzu. Der Klartext im Bericht bleibt bei der sichtbaren Schreibweise.
+
+## Vorlesehilfen auf Englisch und Französisch · f27d4c6
+
+Die Zusätze für Buchstaben und Satzzeichen kommen aus einer festen Liste. Eine Antwort wird erst als Hörziel freigegeben, wenn die Auswahl sichtbar ist. Beim Wechsel zur eigenen Eingabe wird sie gesperrt. Zur Auflösung verwendet die App hinterlegte Antworten, nie den vom Kind eingetippten Wortlaut. Die Auswahl im Bericht enthält nur den ursprünglichen Wortlaut. Für die Sprachhilfen kommt kein neues Speicherfeld und keine Verbindung zu einem externen Dienst hinzu. Die Hefte verlinken kantonale PDF-Seiten ausserhalb der App.

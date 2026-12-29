@@ -1,5 +1,16 @@
 # Blocker
 
+## Offene Nachweise zu f27d4c6 · 29. Dezember 2026
+
+[Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) · [Prüfplan](../docs/lehrplan/ipadfolgen-f27d4c6.json) · [Messwerte](../docs/lehrplan/sprachvergleich-f27d4c6.json)
+
+- Die Abfrage um 19:34 Uhr UTC erfasste 17 offene iPad-Diagnosen. 4 Mac-Jobs liefen und 27 warteten. 2 Diagnosen hatten noch keine Jobs. Der [frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) und die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726) gehören zu 3a5cb7c. Bei f27d4c6 fehlen die 298 Apple-Ergebnisse sowie die Beobachtung der Sprachwechsel, Startzeit, Laufzeitwarnungen und des Speicherverbrauchs. Es wurde kein weiterer Mac-Lauf eingereiht.
+- GitHub meldete für main vier verpflichtende Statusprüfungen und für den Entwicklungszweig keinen aktiven Branchschutz. Die Detailabfrage der Schutzregeln für main endete mit HTTP 403. Umgebungen und Secret-Namen waren über die Verbindung nicht abfragbar. Damit sind Rollentrennung, unabhängige Archivierung, vollständige Schutzregeln und die geschützte Release-Umgebung nicht bestätigt. Die [früheren drei Bindungsfehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) bleiben dokumentiert. Der Dateivergleich erteilt keine Integrationsfreigabe.
+- Die [13 Kriterien](../docs/lehrplan/abnahme.md) erfordern unter anderem unabhängige Fachurteile, verdeckte Handschriftgruppen, Bildschirmabgleich, Zugänglichkeit, Datenschutz und Belegprüfung. Das Gegenlesen durch KI ist eine redaktionelle Probe.
+- Eine gültige Apple-Developer-Mitgliedschaft, App-Datensatz und Bundle-ID, Signierung und die Berechtigung für App Store Connect sind für diesen Lauf nicht nachgewiesen. Kein verarbeiteter interner TestFlight-Build. Es wurden keine Einladungen versandt.
+
+Die folgenden Einträge dokumentieren frühere Stände.
+
 ## Prüfstand 89340b5 · 29. Dezember 2026
 
 [Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Messwerte und Abgrenzung](../docs/lehrplan/deutschvergleich-89340b5.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-89340b5.json)

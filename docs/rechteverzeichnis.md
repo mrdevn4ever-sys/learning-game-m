@@ -377,3 +377,7 @@ Die 362 Denkanstösse und Schritte zu 181 Fragen wurden mit KI aus den eigenen K
 ## Deutschfragen · 29. Dezember 2026
 
 Die 296 Hilfetexte und acht Beschreibungen der Schreibweise in [Stand 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) sind eigene, mit KI erstellte Ergänzungen der Deutschstationen. Die [sechs Hefte](lehrplan/deutschfragen.md) verwenden die bestehenden 148 Fragen und Lösungen. Die beiden kantonalen Register verweisen auf die Lehrplanseiten. Es wurden keine Sprachaufnahmen, Bilder oder Lehrbuchseiten übernommen. Die Verbindung von Laut, Schrift und Aufgabenstellung bleibt unabhängig zu prüfen.
+
+## Englisch und Französisch · 29. Dezember 2026
+
+[Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) verwendet 496 mit KI verfasste Hinweise, zwei präzisierte Erklärungen und 26 eigene Vorlesezusätze zu bereits enthaltenen Fragen. Die [zwölf Hefte](lehrplan/sprachfragen.md) übernehmen Fragen, Antworten und Stationsnamen aus Chnobel. Die Verweise auf kantonale Lehrplanseiten stammen aus den bestehenden Registern. Es wurden keine Aufnahmen, Lehrbuchseiten oder neuen Sprachmodelle eingebunden. Die unabhängige fachliche und rechtliche Prüfung ist offen.

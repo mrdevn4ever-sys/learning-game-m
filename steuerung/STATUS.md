@@ -5,6 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Englisch und Französisch · 29. Dezember 2026
+
+[Produkt f27d4c6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f27d4c6f7fe191e190b79ac3ce49cb37065e0075) · [Zwölf Hefte](../docs/lehrplan/sprachfragen.md) · [Messwerte](../docs/lehrplan/sprachvergleich-f27d4c6.json) · [Prüfplan](../docs/lehrplan/ipadfolgen-f27d4c6.json) · [13 Kriterien](../docs/lehrplan/abnahme.md)
+
+Alle 248 Kontrollfragen der vier Sprachkurse haben eine erste Frage zum Nachdenken und eine zweite, konkrete Hilfe. Nach wiederholter falscher Wahl zeigt die App den nächsten Schritt auch dann, wenn die Antworten die Plätze getauscht haben. Für 13 Aufgaben sind gesprochene Beschreibungen beider Schreibweisen hinterlegt. Die [Prüfrunden am Gerät](../docs/lehrplan/geraetecheck.md) umfassen unter anderem «On part demain» mit zwei verschiedenen Satzzeichen.
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52597471003/job/162754434087) bestand mit 2’051 Tests in 195 Gruppen. Die vier zusätzlichen Prüfungen betreffen Zuordnung und Vorlesesprache, Fehlerfolgen mit eigener Antwort, die hörbare Schreibweise sowie den Vergleich mit der älteren Fragefassung. Der [Heftabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52598131563/job/162756709433) prüfte 248 Stationsverweise und erkannte 1’240 Änderungen an Testkopien der Sprachhefte. Auch 740 Änderungen an Deutschheften und 905 Änderungen an Rechenheften wurden erkannt. Der [Dateivergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52598131563/job/162756709989) umfasste 2’221 betroffene Pfade einschliesslich 715 im Produkt. Alle 63 manipulierten Änderungsnachweise wurden abgewiesen.
+
+Alle elf Gruppen des iPad-Prüfplans enthalten dieselben Fälle wie bei [89340b5](../docs/lehrplan/ipadfolgen-89340b5.json). 65 Werkzeugtests einschliesslich nachgebildeter Xcode-Ergebnisse bestanden. Die 244 Bedienungstests, 44 Speichertests und zehn Tonprüfungen für f27d4c6 sind offen. Der [frühere iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) sowie die [Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726) gehören zu 3a5cb7c. Die Fehlermeldung [106c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) betrifft nochmals eine ältere Version.
+
+Für die Kriterien 1 bis 3 und 8 sind die Inhalte und Abläufe oben überprüfbar. Die Entwicklungsprüfungen zu 4 und 5 decken einen Teil der Anforderungen ab. Die [Pflichtprüfung mit historischen Abweichungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417), die unabhängige Revisionsbindung, die verdeckten Prüfungen, die Bedienbarkeit am Gerät sowie die unabhängige Prüfung von Rechten, Kinderschutz und Datenschutz bleiben offen. Weder die Zuordnung zur Lehrplanseite noch der Vergleich mit den Antwortschlüsseln belegt die Lernwirkung. Für Kriterium 12 weist die [Textauswertung](../docs/lehrplan/sprachvergleich-f27d4c6.json) 27'596 offene Swift-Textstellen und separat 65'224 offene Katalogeinträge aus. Die beiden Bestände werden nicht addiert. Kein verarbeiteter interner TestFlight-Build. Keine Freigabe.
+
+[Offene Nachweise](BLOCKER.md) · Die folgenden Einträge dokumentieren frühere Stände.
+
 ## Deutschfragen und hörbare Schreibweisen · 29. Dezember 2026
 
 [Produkt 89340b5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/89340b508cc83db74dfe9b2040b040157f288890) · [Arbeitshefte](../docs/lehrplan/deutschfragen.md) · [Ergebnisse](../docs/lehrplan/deutschvergleich-89340b5.json) · [13 Kriterien](../docs/lehrplan/abnahme.md)
