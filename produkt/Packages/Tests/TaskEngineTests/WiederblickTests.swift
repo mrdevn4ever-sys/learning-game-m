@@ -24,6 +24,7 @@ struct WiederblickTests {
         var h = Lernreise()
         let sport = "sport-1-praxisweg-v1", musik = "musik-1-praxisweg-v1"
         try schritt(&h, .werkstattV1(sport, .tag), 10)
+        try schritt(&h, .profil(.bern, 2), 99_999)
         try schritt(&h, .profil(.luzern, 1), 100_000)
         try schritt(&h, .werkstattzeitNeuV1, 1_000)
         try schritt(&h, .werkstattV1(musik, .tag), 1_001)

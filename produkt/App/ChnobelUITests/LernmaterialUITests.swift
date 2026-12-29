@@ -379,6 +379,8 @@ final class LernmaterialUITests: XCTestCase {
         tippe("forschen-weiter", app)
         tippe("folgen-0", app)
         warteAufText("forschen-abstand", "drei Tagen", app)
+        let termin = finde("forschen-termin", app).label
+        XCTAssertFalse(termin.isEmpty)
         tippe("forschen-belege", app)
         warteAufText("beleg-frage", "Frosch", app)
         XCTAssertFalse(finde("beleg-pruefen", app).isEnabled)
@@ -392,8 +394,12 @@ final class LernmaterialUITests: XCTestCase {
         tippe("beleg-wahl-\(1 - nr)", app)
         tippe("beleg-pruefen", app)
         warteAufText("beleg-ergebnis", "Jetzt passt es", app)
+        warteAufText("beleg-anderer", "zweimal", app)
+        XCTAssertFalse(element("beleg-auftrag", app).exists)
+        warteAufText("beleg-heft", "Plan bleiben gleich", app)
         tippe("beleg-fertig", app)
         warteAufText("forschen-abstand", "drei Tagen", app)
+        XCTAssertEqual(finde("forschen-termin", app).label, termin)
     }
 
     @MainActor func testMaerchenMitZweiHilfenUndFreiemHinweisvergleich() {
@@ -414,10 +420,13 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("beleg-auftrag", "Vermute erst selbst", app)
         tippe("beleg-hilfe", app)
         warteAufText("beleg-tipp", "Katze", app)
+        XCTAssertFalse(element("beleg-auftrag", app).exists)
         let nr = finde("beleg-wahl-0", app).label.contains("Königssohn") ? 0 : 1
         tippe("beleg-wahl-\(nr)", app)
         tippe("beleg-pruefen", app)
         warteAufText("beleg-ergebnis", "gewöhnliche Katze", app)
+        warteAufText("beleg-anderer", "trinkt", app)
+        warteAufText("beleg-heft", "ohne Eintrag", app)
         tippe("beleg-zu", app)
         XCTAssertTrue(finde("forschen-neu", app).isEnabled)
         XCTAssertFalse(element("forschen-abstand", app).exists)

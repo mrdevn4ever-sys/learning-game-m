@@ -15,6 +15,17 @@ struct ForscherfristTests {
         #expect(j.auswahl([], .luzern, jetzt: 109, nurFällige: true).hinweis?.contains("Suchbegriff") == true)
         #expect(j.auswahl([f], .luzern, jetzt: 109, nurFällige: false).fälle == [f])
         let zeit = try #require(j.termin(.luzern, f.id, jetzt: 110))
+        let blatt = try #require(j.letzter(.luzern, f.id))
+        let alt = h
+        var probe = try #require(Forscherprobe(blatt.runde, vertauscht: true))
+        probe.wählen(0)
+        probe.prüfen()
+        probe.erneut()
+        probe.wählen(1)
+        probe.prüfen()
+        #expect(probe.stimmt && h == alt)
+        #expect(h.forschen.letzter(.luzern, f.id) == blatt)
+        #expect(h.forschen.termin(.luzern, f.id, jetzt: 110) == zeit)
         let bereit = j.auswahl([f], .luzern, jetzt: zeit.ab, nurFällige: true)
         #expect(bereit.fälle == [f] && bereit.hinweis == nil)
     }

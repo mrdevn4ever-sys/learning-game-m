@@ -90,7 +90,10 @@ public struct Wiederblick: Equatable, Sendable {
         var text = ["Heute wiederholen.", fach.map { "Du hörst die Übersicht für " + $0.titel + "." } ?? "Alle Fächer."]
         if zeitUnklar { text.append("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür gibt es keinen Termin.") }
         if werkstattUhr { text.append("Öffne Meine Werkstätten und prüfe die Uhr mit einer erwachsenen Person.") }
-        if werkstattNeu > 0 { text.append("In Meine Werkstätten kannst du frühere Termine neu wählen. Anzahl " + String(werkstattNeu) + ".") }
+        if werkstattNeu > 0 {
+            text.append(werkstattNeu == 1 ? "Unter «Meine Werkstätten» kannst du einen Termin neu wählen."
+                        : "Unter «Meine Werkstätten» kannst du \(werkstattNeu) Termine neu wählen.")
+        }
         if kartenpause { text.append("Eine Kartenrunde ist pausiert. Du kannst sie fortsetzen.") }
         if werkstätten > 0 { text.append("Werkstätten zum Wiederholen: \(werkstätten).") }
         if wahl.isEmpty && andere == 0 {

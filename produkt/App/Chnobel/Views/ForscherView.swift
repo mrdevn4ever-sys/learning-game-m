@@ -124,7 +124,7 @@ struct ForscherView: View {
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .sheet(item: $beleg) { eintrag in
-            ForscherprobeView(probe: eintrag.wert)
+            ForscherprobeView(probe: eintrag.wert, mitHeft: blatt != nil)
         }
         .navigationTitle(fall.titel)
         .navigationBarTitleDisplayMode(.inline)
@@ -486,6 +486,7 @@ struct Forscherliste: View {
 @MainActor
 private struct ForscherprobeView: View {
     @State var probe: Forscherprobe
+    let mitHeft: Bool
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
@@ -498,14 +499,20 @@ private struct ForscherprobeView: View {
                         Text(probe.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                             .id("frage").accessibilityFocused($fokus, equals: "frage")
                             .accessibilityIdentifier("beleg-frage")
-                        Text(probe.auftrag).accessibilityIdentifier("beleg-auftrag")
-                        ton(probe.frage + " " + probe.auftrag, "Frage", "frage")
+                        if !probe.tippOffen && !probe.geprüft {
+                            Text(probe.auftrag).accessibilityIdentifier("beleg-auftrag")
+                            ton(probe.frage + " " + probe.auftrag, "Frage", "frage")
+                        } else {
+                            ton(probe.frage, "Frage", "frage")
+                        }
                         if let text = probe.hinweis {
                             ergebnis(text)
                         } else {
                             auswahl
                         }
-                        Text("Nur zum Üben. Dein erster Vergleich und der Termin bleiben gleich.").font(.footnote)
+                        Text(mitHeft ? "Nur zum Üben. Dein erster Vergleich und dein Plan bleiben gleich."
+                                     : "Nur zum Üben. Diese Aufgabe bleibt ohne Eintrag im Heft.")
+                            .font(.footnote).accessibilityIdentifier("beleg-heft")
                     }
                     .buttonStyle(.bordered).controlSize(.large).frame(maxWidth: 640, alignment: .leading)
                     .padding().frame(maxWidth: .infinity)
@@ -562,12 +569,17 @@ private struct ForscherprobeView: View {
 
     @ViewBuilder private func ergebnis(_ text: String) -> some View {
         if let i = probe.wahl {
-            Text("Deine Wahl · " + probe.angebote[i])
-                .id("antwort").accessibilityFocused($fokus, equals: "antwort")
             Text(text).font(.headline).accessibilityIdentifier("beleg-ergebnis")
-            ton("Deine Wahl. " + probe.angebote[i] + " " + text, "Erklärung", "ergebnis")
+                .id("antwort").accessibilityFocused($fokus, equals: "antwort")
+            Text("Deine Wahl · " + probe.angebote[i])
+            let beide = "Deine Wahl. " + probe.angebote[i] + " Der andere Hinweis. " + probe.angebote[1 - i]
+            Text("Der andere Hinweis · " + probe.angebote[1 - i]).accessibilityIdentifier("beleg-anderer")
+            ton(beide, "Beide Hinweise", "vergleich")
+            ton(text, "Erklärung", "ergebnis")
             if probe.stimmt {
-                Text("Erklär jemandem in einem Satz, warum der andere Hinweis weniger hilft.")
+                let auftrag = "Erkläre in einem Satz, warum der andere Hinweis weniger hilft."
+                Text(auftrag)
+                ton(auftrag, "Auftrag", "begründen")
                 Button("Zurück zum Fall") { schliessen() }.accessibilityIdentifier("beleg-fertig")
             } else {
                 Button("Beide noch einmal vergleichen") { if phase == .active { probe.erneut() } }
