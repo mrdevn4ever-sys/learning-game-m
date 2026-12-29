@@ -75,7 +75,7 @@ public struct Hörwahl: Sendable {
     private static let inhalt = #"""
     ma-1-differenz|Kleine Minusaufgaben
     ma-1-doppelt|Mengen zum Verdoppeln
-    ma-1-enten|Enten am Wasser
+    ma-1-enten|Tiere zählen
     ma-1-ergänzen|Lücken beim Zählen
     ma-1-summe|Kleine Plusaufgaben
     mathematik-1-paare-zusatz|Plätze und Paare
@@ -212,7 +212,7 @@ public struct Hörwahl: Sendable {
     informatik-2-vertiefung-plakat-v1|Werbung im Schaufenster
     informatik-2-zeichen-v1|Eine Zeichensprache
     informatik-3-filter-v1|Sortieren nach zwei Regeln
-    informatik-3-quelle-v2|Eine Nachricht teilen
+    informatik-3-quelle-v2|Werbung untersuchen
     informatik-3-schleife-v1|Muster aus Befehlen
     informatik-3-vertiefung-datei-v1|Eine Datei auswählen
     informatik-3-vertiefung-regel-v2|Eine Drehung planen
@@ -224,7 +224,7 @@ public struct Hörwahl: Sendable {
     informatik-4-vertiefung-weiche-v1|Zahlen an der Grenze
     informatik-4-verzweigung-v1|Wenn etwas passiert
     informatik-5-beleg-v1|Eine Zahl überprüfen
-    informatik-5-fehler-v1|Ein Schritt zu viel
+    informatik-5-fehler-v1|Befehle zählen
     informatik-5-testfall-v1|Programme vergleichen
     informatik-5-vertiefung-fehler-v1|Fehler im Ablauf
     informatik-5-vertiefung-quelle-v1|Zwei Meldungen
@@ -295,7 +295,7 @@ public struct Hörwahl: Sendable {
     musik-4-vertiefung-takt-v1|Den Taktanfang hören
     musik-4-vertiefung-wald-v1|Nähe und Ferne im Klang
     musik-4-vertiefung-zeichen-v1|Eine Tonzeichnung lesen
-    musik-5-begriffe-v2|Lautstärke verändern
+    musik-5-begriffe-v2|Zwei Tonfolgen vergleichen
     musik-5-gruppe-v1|Betonte Schläge
     musik-5-vertiefung-dynamik-v1|Den Puls hören
     musik-5-vertiefung-noten-v1|Rhythmus auf Zeit
@@ -313,7 +313,7 @@ public struct Hörwahl: Sendable {
     gestalten-1-vertiefung-schaf-v1|Geschwungene Linien
     gestalten-1-vertiefung-schnee-v1|Punkte im Bild
     gestalten-1-vertiefung-stempel-v2|Ein Stempelbild
-    gestalten-2-bildteil-v2|Sonne und Schatten
+    gestalten-2-bildteil-v2|Die Stelle im Bild
     gestalten-2-mischung-v1|Blautöne mischen
     gestalten-2-spur-v1|Spuren entdecken
     gestalten-2-vertiefung-blatt-v1|Ein verstecktes Muster
@@ -351,7 +351,7 @@ public struct Hörwahl: Sendable {
     technik-1-vertiefung-turm-v1|Ein sicherer Stand
     technik-2-faden-v1|Muster im Band
     technik-2-plan-v1|Ein Bauplan
-    technik-2-verbinden-v1|Ein Verschluss
+    technik-2-verbinden-v1|Zwei Stoffteile verbinden
     technik-2-vertiefung-bahn-v1|Eine Bahn bauen
     technik-2-vertiefung-dach-v1|Ein Wassertropfen
     technik-2-vertiefung-tasche-v1|Eine Tasche für die Karte
@@ -399,7 +399,7 @@ public struct Hörwahl: Sendable {
     sport-3-vertiefung-stab-v1|Die Übergabe
     sport-4-beobachtung-v2|Eine Schrittfolge ändern
     sport-4-choreo-v1|Auf einer Linie tanzen
-    sport-4-vertiefung-duett-v1|Der gemeinsame Start
+    sport-4-vertiefung-duett-v1|Zwei Gruppen tanzen
     sport-4-vertiefung-freilauf-v1|Frei werden im Spiel
     sport-4-vertiefung-gleichmass-v2|Zeit im Spiel
     sport-4-zeit-v1|Laufzeiten vergleichen
@@ -449,7 +449,7 @@ public struct Hörwahl: Sendable {
     franzoesisch-4-gout-zusatz|Was ich gerne esse
     franzoesisch-4-monat-v1|Die Monate
     franzoesisch-4-ort-v1|Rund um die Tür
-    franzoesisch-4-semaine-zusatz|Ein Datum verstehen
+    franzoesisch-4-semaine-zusatz|Die Wochentage
     franzoesisch-4-snack-v1|Auf dem Markt
     franzoesisch-5-aide-zusatz|Um Hilfe bitten
     franzoesisch-5-einladung-v1|Eine Einladung
@@ -461,7 +461,7 @@ public struct Hörwahl: Sendable {
     franzoesisch-6-meteo-zusatz|Das Wetter erraten
     franzoesisch-6-projet-zusatz|Meine Pläne
     franzoesisch-6-raison-zusatz|Einen Grund nennen
-    franzoesisch-6-verneinung-v1|Etwas verneinen
+    franzoesisch-6-verneinung-v1|Eine Zugmeldung verstehen
     franzoesisch-6-verschoben-v1|Einen Termin verschieben
     """#
 }

@@ -2208,7 +2208,15 @@ private struct Hörmenü: View {
                 Fachbild(fach: wahl.fach)
                 Text(wahl.name).font(.title.bold())
                     .accessibilityAddTraits(.isHeader)
-                    .accessibilityValue(Text(wahl.position))
+                    .accessibilityLabel(Text(voiceOver ? "Auswahl" : wahl.name))
+                    .accessibilityValue(Text(voiceOver ? wahl.name + ". " + wahl.position : wahl.position))
+                    .accessibilityAdjustableAction { richtung in
+                        switch richtung {
+                        case .increment: gehe(.weiter)
+                        case .decrement: gehe(.zurück)
+                        @unknown default: break
+                        }
+                    }
                     .accessibilityFocused($fokus)
                     .accessibilityIdentifier("hoerwahl-name")
                 Text(wahl.position).font(.headline).accessibilityHidden(true)
@@ -2250,7 +2258,11 @@ private struct Hörmenü: View {
             if angefordert { vorlesen() }
         }
         .onChange(of: phase) { if phase != .active { stoppen() } }
-        .onChange(of: voiceOver) { stoppen() }
+        .onAppear { if voiceOver { fokus = true } }
+        .onChange(of: voiceOver) {
+            stoppen()
+            if voiceOver && !offen && phase == .active { fokus = true }
+        }
         .onDisappear { stoppen() }
     }
 

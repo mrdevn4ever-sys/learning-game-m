@@ -49,6 +49,17 @@ struct LernmaterialTests {
     }
 
     @Test func hoerwahlKurznamenOhneAufgaben() throws {
+        let geschützt = [
+            "informatik-5-fehler-v1": "Befehle zählen",
+            "musik-5-begriffe-v2": "Zwei Tonfolgen vergleichen",
+            "technik-2-verbinden-v1": "Zwei Stoffteile verbinden",
+            "sport-4-vertiefung-duett-v1": "Zwei Gruppen tanzen",
+            "franzoesisch-6-verneinung-v1": "Eine Zugmeldung verstehen",
+            "musik-1-klang-v1": "Ein Ton verklingt",
+            "nmg-2-vertiefung-wind-v1": "Das Windrad",
+            "bne-2-tausch-v1": "Das ausgeliehene Buch"
+        ]
+        var geprüft = Set<String>()
         for klasse in 1...6 {
             for ort in Reisekanton.allCases {
                 var wahl = try #require(Hörwahl(kanton: ort, stufe: klasse))
@@ -57,6 +68,10 @@ struct LernmaterialTests {
                     var namen: Set<String> = []
                     for _ in 0..<wahl.anzahl {
                         let e = try #require(wahl.eintrag)
+                        if let neutral = geschützt[e.id] {
+                            #expect(wahl.name == neutral)
+                            geprüft.insert(e.id)
+                        }
                         #expect(namen.insert(wahl.name).inserted)
                         #expect(wahl.name != e.code && (5...38).contains(wahl.name.count))
                         #expect(wahl.name.allSatisfy { $0.isLetter || $0 == " " })
@@ -69,6 +84,7 @@ struct LernmaterialTests {
                 }
             }
         }
+        #expect(geprüft == Set(geschützt.keys))
     }
 
     @Test func hoerwahlErklaertDenEinstieg() throws {
