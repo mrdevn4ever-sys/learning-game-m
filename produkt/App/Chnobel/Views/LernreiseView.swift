@@ -68,6 +68,7 @@ struct LernreiseView: View {
     private enum Freigabe { case exportieren, löschen }
     @State private var vertiefung = false
     @State private var schreiben = false
+    @State private var nurRechnung = false
     @State private var lernstart: Lernstart?
     @State private var hausaufgaben = false
     @State private var tagesziel = false
@@ -314,15 +315,36 @@ struct LernreiseView: View {
             }
             .fullScreenCover(isPresented: $schreiben) {
                 if let karte = heft.runde?.karte, karte.fach == .mathematik {
-                    Rechenblatt(frage: karte.frage, frageGesprochen: karte.sprechtext(karte.frage),
-                                 auswahl: karte.antworten) { index in
-                        guard heft.runde?.karte?.id == karte.id, heft.runde?.abgabe == nil else { return }
-                        ändern(.wählen(index))
-                    }
+                    rechenblatt(karte)
                 } else {
                     Button("Zurück zur Lernreise") { schreiben = false }
                 }
             }
+    }
+
+    @ViewBuilder private func rechenblatt(_ karte: Reisekarte) -> some View {
+        let auswahl = karte.antworten
+        let frage = karte.sprechtext(karte.frage)
+        if !nurRechnung, let art = Rechenwahl.stellen(unter: auswahl) {
+            Wertblatt(art == .uhr ? .uhr : .geld, titel: karte.frage, titelGesprochen: frage,
+                      vorschau: { text in
+                guard let i = Rechenwahl.index(für: text, als: art, unter: auswahl) else { return nil }
+                return auswahl[i]
+            }) { text in
+                guard let i = Rechenwahl.index(für: text, als: art, unter: auswahl) else { return }
+                vomBlatt(i, für: karte)
+            }
+        } else {
+            Rechenblatt(frage: karte.frage, frageGesprochen: frage, auswahl: auswahl) { index in
+                vomBlatt(index, für: karte)
+            }
+        }
+    }
+
+    private func vomBlatt(_ index: Int, für karte: Reisekarte) {
+        guard schreiben, phase == .active, heft.runde?.karte == karte,
+              heft.runde?.abgabe == nil, karte.antworten.indices.contains(index) else { return }
+        ändern(.wählen(index))
     }
 
     private var lektionszugang: Lektionszugang? {
@@ -1397,13 +1419,26 @@ struct LernreiseView: View {
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-weiter")
         } else {
             if karte.fach == .mathematik {
+                let art = Rechenwahl.stellen(unter: karte.antworten)
                 Button {
                     stoppen()
+                    nurRechnung = false
                     schreiben = true
                 } label: {
-                    Label("Auf dem Blatt rechnen", systemImage: "pencil.and.scribble").frame(minHeight: 44)
+                    Label(art == .uhr ? "Uhrzeit schreiben" : (art == .geld ? "Franken und Rappen schreiben" : "Auf dem Blatt rechnen"),
+                          systemImage: "pencil.and.scribble").frame(minHeight: 44)
                 }
                 .accessibilityIdentifier("lernreise-schreiben")
+                if art != nil {
+                    Button {
+                        stoppen()
+                        nurRechnung = true
+                        schreiben = true
+                    } label: {
+                        Label("Rechnung ausprobieren", systemImage: "plus.forwardslash.minus").frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("lernreise-rechnung")
+                }
 
             }
             if !runde.tipp {

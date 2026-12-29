@@ -3,6 +3,61 @@ import Testing
 @testable import TaskEngine
 
 struct SprachjournalTests {
+    @Test func erstvergleicheMuessenInDerLaufendenRundeBestaetigtSein() throws {
+        let s = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 6, kanton: .luzern))
+        for maske in 0...3 {
+            var r = try #require(Nachrichtenrunde(s))
+            var j = Sprachjournal()
+            var anfang: Int?
+            for nr in 0...1 {
+                #expect(j.bestätigt(r, ab: anfang, ort: .luzern, klasse: 6))
+                r.mitlesen()
+                if maske & (1 << nr) == 0 {
+                    r.zeigen()
+                } else {
+                    let text = r.aktuell.beispiel
+                    let wert = r.prüfen(text)
+                    let v = try #require(wert)
+                    if anfang == nil { anfang = j.einträge.count }
+                    #expect(!j.bestätigt(r, ab: nil, ort: .luzern, klasse: 6))
+                    #expect(!j.bestätigt(r, ab: anfang, ort: .luzern, klasse: 6))
+                    let k = j.einträge.count + 1
+                    let ok = j.eintragen(.nachricht(s.id, nr, v), ort: .luzern, klasse: 6, nummer: k, zeit: 100)
+                    try #require(ok)
+                    #expect(j.bestätigt(r, ab: anfang, ort: .luzern, klasse: 6))
+                    #expect(!j.bestätigt(r, ab: anfang, ort: .bern, klasse: 6))
+                    #expect(!j.bestätigt(r, ab: anfang, ort: .luzern, klasse: 5))
+                    _ = r.prüfen("Andere Worte")
+                }
+                #expect(j.bestätigt(r, ab: anfang, ort: .luzern, klasse: 6))
+                if nr == 0 { r.weiter() }
+            }
+            #expect(j.einträge.count == maske.nonzeroBitCount)
+            r.wiederholen()
+            #expect(j.bestätigt(r, ab: nil, ort: .luzern, klasse: 6))
+            #expect(!j.bestätigt(r, ab: 0, ort: .luzern, klasse: 6))
+        }
+    }
+
+    @Test func andererEintragOderFruehererTrefferGiltNichtAlsBestaetigung() throws {
+        let s = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .luzern))
+        var r = try #require(Nachrichtenrunde(s))
+        r.mitlesen()
+        let text = r.aktuell.beispiel
+        let wert = r.prüfen(text)
+        let v = try #require(wert)
+        var j = Sprachjournal()
+        for (i, nr) in [0, 1, 0].enumerated() {
+            let ok = j.eintragen(.nachricht(s.id, nr, v), ort: .luzern, klasse: 6, nummer: i + 1, zeit: 100)
+            try #require(ok)
+            #expect(j.bestätigt(r, ab: i, ort: .luzern, klasse: 6) == (nr == 0))
+            #expect(j.bestätigt(r, ab: 0, ort: .luzern, klasse: 6) == (i == 0))
+            for start in [Int.min, -1, i + 1, Int.max] {
+                #expect(!j.bestätigt(r, ab: start, ort: .luzern, klasse: 6))
+            }
+        }
+    }
+
     @Test func wiederholungNachOeffnenOhneAbgabeBleibtImBerichtErkennbar() throws {
         let s = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 6, kanton: .luzern))
         var r = try #require(Nachrichtenrunde(s))

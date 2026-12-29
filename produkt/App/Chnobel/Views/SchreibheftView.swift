@@ -93,6 +93,7 @@ private struct SchreibheftView: View {
                         Text("Das gespeicherte Blatt ist nicht lesbar. Es lässt sich nur löschen.")
                     }
                     Text(bezeichnung(text)).font(.headline)
+                        .accessibilityIdentifier("schreibheft-klasse")
                     if let s = Lernstation.finden(text.auftrag) {
                         Text(s.auftrag)
                         if !s.hörtext, let impuls = s.impuls { Text(impuls).italic() }
@@ -154,7 +155,13 @@ private struct SchreibheftView: View {
         }
         .onChange(of: text) { if stand != nil && geändert { hinweis = "" } }
         .task { await prüfen() }
-        .disabled(arbeitet)
+        .disabled(arbeitet || phase != .active)
+        .onChange(of: phase) {
+            if phase != .active {
+                fokus = nil
+                wunsch = nil
+            }
+        }
         .interactiveDismissDisabled(arbeitet || geändert)
         .writingToolsBehavior(.disabled)
         .privacySensitive()
@@ -170,7 +177,10 @@ private struct SchreibheftView: View {
     private func feld(_ titel: String, _ wert: Binding<String>, _ id: Int) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(titel).font(.headline)
-            TextEditor(text: wert)
+            TextEditor(text: Binding(get: { wert.wrappedValue }, set: { neu in
+                guard phase == .active, !arbeitet, wunsch == nil else { return }
+                wert.wrappedValue = neu
+            }))
                 .focused($fokus, equals: id).frame(minHeight: 125).padding(6)
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
                 .overlay(RoundedRectangle(cornerRadius: 12).stroke(.secondary))

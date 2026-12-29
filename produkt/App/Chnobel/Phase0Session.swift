@@ -74,7 +74,15 @@ final class Phase0Session {
     }
     func digit(_ digit:Int) { guard canEdit, (0...9).contains(digit), draft.count < 3 else { return }; save(request:request,draft:draft + String(digit)) }
     func clear() { guard canEdit else { return }; save(request:request,draft:"") }
-    func select(_ id:String) { guard canEdit else { return }; if !selected.insert(id).inserted { selected.remove(id) } }
+    func select(_ id: String) {
+        guard canEdit else { return }
+        let board = positions
+        guard let zone = board[id] else { return }
+        if selected.remove(id) != nil { return }
+        // Ein Zug hat genau ein Ausgangsfeld. Ein Feldwechsel beginnt eine neue Auswahl.
+        if let first = selected.first, board[first] != zone { selected.removeAll() }
+        selected.insert(id)
+    }
     func place(_ zone:String) {
         guard canEdit, !selected.isEmpty else { return }
         let names=selected.sorted(), current=positions
@@ -143,7 +151,14 @@ final class Phase0Session {
     private func save(request:Phase0JSON,draft:String) {
         do {
             let saved=try store.save(request:request,draft:draft)
-            snapshot=saved; self.draft=draft; selected=[]; errorText=nil; visibleHelp=nil
+            // Eine reine Entwurfsänderung lässt das Brett und den angezeigten Hinweis bestehen.
+            if request != self.request {
+                selected.removeAll()
+                visibleHelp = nil
+            }
+            snapshot = saved
+            self.draft = draft
+            errorText = nil
         } catch Phase0ArchiveError.unconfirmedCommit {
             markUnconfirmed()
         } catch Phase0ArchiveError.keychainWrite {

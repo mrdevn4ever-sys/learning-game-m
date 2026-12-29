@@ -198,5 +198,42 @@ final class LernreiseUITests: XCTestCase {
         let text = app.staticTexts["lernreise-feedback"]
         XCTAssertTrue(text.waitForExistence(timeout: 8))
         XCTAssertEqual(text.label, "Deine Auswahl passt.")
+        app.terminate()
+        uhrzeitAufDerKarte()
+    }
+
+    @MainActor private func uhrzeitAufDerKarte() {
+        let app = start()
+        tap("lernreise-klasse", app)
+        tap("5. Klasse", app)
+        tap("lernreise-fach-mathematik", app)
+        tap("lernreise-wahl-0", app)
+        tap("lernreise-pruefen", app)
+        tap("lernreise-weiter", app)
+        XCTAssertTrue(app.staticTexts["lernreise-feedback"].waitForNonExistence(timeout: 8))
+        tap("lernreise-rechnung", app)
+        tap("zeichen-schliessen", app)
+        tap("lernreise-schreiben", app)
+        tap("wert-taste-9", app)
+        tap("wert-bestaetigen", app)
+        tap("wert-trennen", app)
+        tap("wert-taste-2", app)
+        tap("wert-bestaetigen", app)
+        XCTAssertFalse(app.buttons["wert-uebernehmen"].exists)
+        tap("wert-weiter", app)
+        tap("wert-taste-8", app)
+        tap("wert-bestaetigen", app)
+        XCTAssertTrue(app.staticTexts["wert-keine-wahl"].waitForExistence(timeout: 6))
+        XCTAssertFalse(app.buttons["wert-uebernehmen"].exists)
+        tap("wert-taste-0", app)
+        XCTAssertFalse(app.buttons["wert-uebernehmen"].exists)
+        tap("wert-bestaetigen", app)
+        let taste = app.buttons["wert-uebernehmen"]
+        XCTAssertTrue(taste.waitForExistence(timeout: 6))
+        XCTAssertTrue(taste.label.contains("09:20 Uhr"))
+        tap("wert-uebernehmen", app)
+        XCTAssertTrue(app.buttons["lernreise-pruefen"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
+        XCTAssertFalse(app.staticTexts["lernreise-feedback"].exists)
+        XCTAssertEqual((0..<3).filter { app.buttons["lernreise-wahl-\($0)"].isSelected }.count, 1)
     }
 }

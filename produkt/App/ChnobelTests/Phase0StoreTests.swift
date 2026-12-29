@@ -155,13 +155,24 @@ struct Phase0StoreTests {
         defer { try? FileManager.default.removeItem(at:root) }
         let url=root.appendingPathComponent("store"), vault=MemoryPhase0Checkpoint()
         let store=try Phase0ArchiveStore(url:url,candidate:Phase0Session.candidate,checkpoints:vault)
+        // Fehler noch vor der allerersten Reservierung.
+        vault.failPublish = true
+        #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
+        #expect(vault.data == nil)
+        vault.failPublish = false
         let session=try Phase0Session(store:store)
+        session.help()
+        let item = try #require(session.material.first)
+        session.select(item["itemId"].text)
         session.digit(1)
+        #expect(!session.selected.isEmpty && session.visibleHelp != nil)
         let prior=session.snapshot
         vault.failPublish=true
         session.digit(5)
         #expect(session.snapshot == prior); #expect(session.errorText != nil)
         #expect(session.requiresNewContext && !session.canEdit)
+        #expect(session.selected.isEmpty && session.visibleHelp == nil)
         vault.failPublish=false
         session.digit(6)
         session.submit()
@@ -196,6 +207,39 @@ struct Phase0StoreTests {
         _ = try Phase0Session(store:store)
         vault.data=nil
         #expect(throws:Phase0ArchiveError.self) { try store.load() }
+        #expect(throws:Phase0ArchiveError.self) { try store.save(request: Phase0Session.newRequest(), draft: "") }
+
+        // Nach dem ersten SwiftData-Commit darf ausschliesslich der zuvor
+        // im Schlüsselbund gebundene leere Start wieder aufgenommen werden.
+        let other = root.appendingPathComponent("first-start")
+        let first = MemoryPhase0Checkpoint()
+        let candidate = Phase0Session.candidate
+        do {
+            let initial = try Phase0ArchiveStore(url: other, candidate: candidate, checkpoints: first) {
+                first.failPublish = true
+            }
+            #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: initial) }
+            #expect(try initial.context.fetch(FetchDescriptor<Phase0Archive>()).count == 1)
+        }
+        let pending = try #require(first.data)
+        let expected = try Phase0JCS.parse(pending)["firstOpeningV1"]
+        let bytes = try Phase0JCS.canonical(expected)
+        let again = try Phase0ArchiveStore(url: other, candidate: candidate, checkpoints: first)
+        #expect(throws: Phase0ArchiveError.self) { try again.load() }
+        #expect(first.data == pending)
+        first.failPublish = false
+        let resumed = try Phase0Session(store: again)
+        #expect(resumed.events.count == 1 && resumed.draft.isEmpty && resumed.canEdit)
+        #expect(resumed.events.first?["streamId"] == expected["streamId"])
+        #expect(first.data == bytes)
+        #expect(try again.load()?.revision == 1)
+        resumed.digit(8)
+        let finalAnchor = first.data
+        first.data = pending
+        #expect(throws: Phase0ArchiveError.self) { try again.load() }
+        #expect(first.data == pending)
+        first.data = finalAnchor
+        #expect(try again.load()?.snapshot.draft == "8")
     }
     @Test func failureBeforeCommitRollsBackDraftAndDatabase() throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)
@@ -205,11 +249,42 @@ struct Phase0StoreTests {
         let store=try Phase0ArchiveStore(url:root.appendingPathComponent("store"),candidate:Phase0Session.candidate,checkpoints:vault,beforeSave: {
             if fail { throw Phase0ArchiveError.checkpointUnavailable }
         })
+        fail = true
+        #expect(throws: Phase0ArchiveError.self) { try Phase0Session(store: store) }
+        let reservation = try #require(vault.data)
+        let start = try Phase0JCS.parse(reservation)
+        #expect(start["firstOpeningV1"]["revision"].integer == 1)
+        #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).isEmpty)
+        let empty = try store.load()
+        #expect(empty == nil)
+        fail = false
         let session=try Phase0Session(store:store)
+        let confirmed = vault.data
+        // Die alte Reservierung passt nicht zur tatsächlich geschriebenen Zeile.
+        vault.data = reservation
+        #expect(throws: Phase0ArchiveError.self) { try store.load() }
+        #expect(vault.data == reservation)
+        vault.data = confirmed
+        session.help()
+        let hint = try #require(session.visibleHelp)
+        let request = session.request
+        let left = try #require(session.material.first { $0["zone"].text == "left" })
+        let right = session.material.filter { $0["zone"].text == "right" }
+        let first = try #require(right.first?["itemId"].text)
+        let second = try #require(right.dropFirst().first?["itemId"].text)
+        session.select(left["itemId"].text)
+        session.select(first)
+        #expect(session.selected == Set([first]))
+        session.select(second)
+        #expect(session.selected == Set([first, second]))
+        session.select(first)
+        session.select("unbekannt")
+        #expect(session.selected == Set([second]))
         let before=try store.context.fetch(FetchDescriptor<Phase0Archive>()).count
         let checkpoint=vault.data
         fail=true; session.digit(1)
         #expect(session.draft.isEmpty); #expect(session.errorText != nil)
+        #expect(session.selected == Set([second]) && session.visibleHelp == hint)
         #expect(vault.data == checkpoint)
         #expect(try store.context.fetch(FetchDescriptor<Phase0Archive>()).count == before)
         #expect(try store.load()?.uncertainNewerCommit == false)
@@ -218,6 +293,16 @@ struct Phase0StoreTests {
         session.digit(2)
         #expect(session.draft == "2")
         #expect(session.errorText == nil)
+        #expect(session.selected == Set([second]) && session.visibleHelp == hint)
+        session.clear()
+        #expect(session.draft.isEmpty)
+        #expect(session.selected == Set([second]) && session.visibleHelp == hint)
+        #expect(session.request == request)
+        #expect(session.events.filter { $0["type"].text == "support.presented" }.count == 1)
+        session.place("left")
+        #expect(session.positions[second] == "left")
+        #expect(session.positions[first] == "right")
+        #expect(session.selected.isEmpty && session.visibleHelp == nil)
     }
     @Test func changedDraftCannotBorrowTheOldRequestBinding() throws {
         let root=FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString,isDirectory:true)

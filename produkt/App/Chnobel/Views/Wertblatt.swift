@@ -56,6 +56,8 @@ struct Wertblatt: View {
 
     private enum Ziel: Hashable { case folge, block, stift, vorschau }
     private let titel: String
+    private let titelGesprochen: String
+    private let vorschau: ((String) -> String?)?
     private let abgeben: (String) -> Void
     @State private var blatt: Stellenblatt
     @State private var spuren = [Spur()]
@@ -69,8 +71,11 @@ struct Wertblatt: View {
     @Environment(\.dynamicTypeSize) private var grösse
     @Environment(\.horizontalSizeClass) private var breite
 
-    init(_ art: Stellenblatt.Art, titel: String, abgeben: @escaping (String) -> Void) {
+    init(_ art: Stellenblatt.Art, titel: String, titelGesprochen: String? = nil,
+         vorschau: ((String) -> String?)? = nil, abgeben: @escaping (String) -> Void) {
         self.titel = titel
+        self.titelGesprochen = titelGesprochen ?? titel
+        self.vorschau = vorschau
         self.abgeben = abgeben
         _blatt = State(initialValue: Stellenblatt(art))
     }
@@ -114,7 +119,8 @@ struct Wertblatt: View {
             ScrollViewReader { scroll in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        Text(titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                        Text(titel).font(.title3.bold()).accessibilityLabel(Text(titelGesprochen))
+                            .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("wert-ziel")
                         Text(anleitung)
                         übersicht
@@ -128,7 +134,9 @@ struct Wertblatt: View {
                             links.toggle()
                             zeige(.stift)
                         }.frame(minHeight: 44)
-                        Text("Deine Zeichnungen bleiben hier, bis du schliesst oder die App verlässt. Beim Übernehmen ersetzt du das ganze Feld. Prüfen kannst du danach.")
+                        Text(vorschau == nil
+                             ? "Deine Zeichnungen bleiben hier, bis du schliesst oder die App verlässt. Beim Übernehmen ersetzt du das ganze Feld. Prüfen kannst du danach."
+                             : "Beim Schliessen oder Verlassen der App verschwinden die Zeichnungen. Du wählst eine Antwort. Ändern und prüfen kannst du sie auf der Karte.")
                             .font(.callout)
                     }.fontDesign(.rounded).padding(18)
                 }
@@ -199,14 +207,16 @@ struct Wertblatt: View {
                     .accessibilityLabel(folge.map { wort(String($0)) }.joined(separator: ", "))
                     .accessibilityIdentifier("wert-folge")
                     .accessibilityFocused($fokus, equals: .folge)
-                Button("Ins Feld übernehmen") {
-                    guard phase == .active, let text = blatt.confirmedText, text == folge,
-                          handschrift || !blatt.fields.contains(where: \.previewed) else { return }
-                    abgeben(text)
-                    schliessen()
+                if let vorschau {
+                    if let wahl = vorschau(folge) {
+                        übernahme(folge, titel: "«" + wahl + "» auswählen")
+                    } else {
+                        Text("Diesen Wert gibt es auf der Karte nicht. Du kannst die Ziffern ändern oder zur Karte zurückgehen.")
+                            .accessibilityIdentifier("wert-keine-wahl")
+                    }
+                } else {
+                    übernahme(folge, titel: "Ins Feld übernehmen")
                 }
-                .buttonStyle(.borderedProminent).controlSize(.large)
-                .accessibilityIdentifier("wert-uebernehmen")
             } else if let hinweis = blatt.hinweis {
                 Text(hinweis).font(.headline)
                     .accessibilityFocused($fokus, equals: .folge)
@@ -218,6 +228,18 @@ struct Wertblatt: View {
             }
         }
         .id(Ziel.folge)
+    }
+
+    private func übernahme(_ folge: String, titel: String) -> some View {
+        Button(titel) {
+            guard phase == .active, let text = blatt.confirmedText, text == folge,
+                  handschrift || !blatt.fields.contains(where: \.previewed) else { return }
+            if let vorschau, vorschau(text) == nil { return }
+            abgeben(text)
+            schliessen()
+        }
+        .buttonStyle(.borderedProminent).controlSize(.large)
+        .accessibilityIdentifier("wert-uebernehmen")
     }
 
     private func feld(_ i: Int) -> some View {

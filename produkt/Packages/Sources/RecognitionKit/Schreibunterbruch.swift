@@ -98,7 +98,80 @@ extension Schriftleser {
             if art == .digits && SymbolReader().suggest(eingabe, expected: .digits) != ziel { return nil }
             gefunden = true
         }
-        return gefunden ? ziel : nil
+        if gefunden { return ziel }
+        return geteilteSpitze(linien, ziel, oben: minY, höhe: maxY - minY) ? ziel : nil
+    }
+
+    // An der Spitze der Eins und am Knick der Sieben ändert sich die
+    // Richtung absichtlich. Nur bei eindeutigem Raster die einzelnen
+    // Geraden prüfen. Die Striche bleiben getrennt, auch an der Ecke.
+    private static func geteilteSpitze(_ linien: [[StrokePoint]], _ ziel: String,
+                                       oben: Double, höhe: Double) -> Bool {
+        guard ziel == "1" || ziel == "7", (2...3).contains(linien.count), höhe >= 30 else { return false }
+        var kopf: (links: StrokePoint, rechts: StrokePoint)?
+        var stab: (oben: StrokePoint, unten: StrokePoint)?
+        var balken: (links: StrokePoint, rechts: StrokePoint)?
+        let nähe = min(5, 0.05 * höhe)
+        for linie in linien {
+            guard linie.count >= 10, let a = linie.first, let b = linie.last,
+                  b.elapsed > a.elapsed else { return false }
+            let dx = b.x - a.x, dy = b.y - a.y
+            let länge = (dx * dx + dy * dy).squareRoot()
+            guard länge >= 0.20 * höhe else { return false }
+            var weit = 0.0
+            for p in linie {
+                let x = p.x - a.x, y = p.y - a.y
+                let ort = (x * dx + y * dy) / länge
+                guard abs(x * dy - y * dx) <= 0.04 * höhe * länge,
+                      ort >= weit - 0.04 * höhe, ort <= weit + 0.32 * länge else { return false }
+                weit = max(weit, ort)
+            }
+            if abs(dy) >= 0.90 * höhe {
+                guard stab == nil else { return false }
+                stab = dy > 0 ? (a, b) : (b, a)
+            } else {
+                let (l, r) = dx > 0 ? (a, b) : (b, a)
+                if r.y <= oben + nähe {
+                    guard kopf == nil else { return false }
+                    kopf = (l, r)
+                } else {
+                    guard balken == nil, abs(dy) <= 0.08 * höhe else { return false }
+                    balken = (l, r)
+                }
+            }
+        }
+        guard let kopf, let stab, stab.oben.y <= oben + nähe else { return false }
+        let x = kopf.rechts.x - stab.oben.x, y = kopf.rechts.y - stab.oben.y
+        guard x * x + y * y <= nähe * nähe else { return false }
+        let breite = (kopf.rechts.x - kopf.links.x) / höhe
+        let anstieg = (kopf.links.y - kopf.rechts.y) / höhe
+        let versatz = (stab.oben.x - stab.unten.x) / höhe
+        if ziel == "1" {
+            guard (0.20...0.55).contains(breite), (0.18...0.48).contains(anstieg),
+                  abs(versatz) <= 0.15 else { return false }
+        } else {
+            guard (0.45...0.90).contains(breite), abs(anstieg) <= 0.10,
+                  (0.30...0.70).contains(versatz) else { return false }
+        }
+        guard let balken else { return true }
+
+        // Ein dritter Strich muss den Abstrich am Fuss der Eins oder
+        // in der Mitte der Sieben von beiden Seiten erreichen.
+        let lage = ziel == "1" ? 0.90...1.0 : 0.37...0.63
+        let dy = stab.unten.y - stab.oben.y
+        func abstand(_ p: StrokePoint) -> Double {
+            let anteil = (p.y - stab.oben.y) / dy
+            return p.x - (stab.oben.x + anteil * (stab.unten.x - stab.oben.x))
+        }
+        guard lage.contains((balken.links.y - oben) / höhe),
+              lage.contains((balken.rechts.y - oben) / höhe),
+              abstand(balken.links) <= -0.08 * höhe, abstand(balken.rechts) >= 0.08 * höhe else { return false }
+        if ziel == "1" {
+            let anteil = (stab.unten.x - balken.links.x) / (balken.rechts.x - balken.links.x)
+            let fuss = balken.links.y + anteil * (balken.rechts.y - balken.links.y)
+            return abs(fuss - stab.unten.y) <= nähe
+        }
+        return true
     }
 
     // Ausschliesslich aufeinanderfolgende Linien in Schreibrichtung.

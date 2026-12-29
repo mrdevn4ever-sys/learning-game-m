@@ -65,15 +65,16 @@ struct Phase0NotebookView:View {
     @State private var confirmRestart = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
+    @ScaledMetric(relativeTo: .title) private var tokenSize: CGFloat = 48
     private var row: AnyLayout {
-        width == .compact || typeSize.isAccessibilitySize
+        width == .compact || typeSize >= .xxLarge
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
     }
     // Bei der Drehung bleiben alle zehn Tasten im Ansichtsbaum, auch
     // wenn die neue Scrollposition gerade eine Zeile verdeckt.
     private var ziffernblock: some View {
-        let spalten = typeSize.isAccessibilitySize ? 2 : 5
+        let spalten = typeSize >= .xxLarge ? 2 : 5
         return VStack(spacing: 8) {
             ForEach(0..<(10 / spalten), id: \.self) { zeile in
                 HStack(spacing: 8) {
@@ -114,10 +115,13 @@ struct Phase0NotebookView:View {
         #endif
     }
     var body:some View {
+        let board = session.positions
+        let material = Array(session.material.enumerated())
+        let cellSize = max(48, tokenSize)
         ScrollView {
             VStack(alignment:.leading,spacing:18) {
                 Text("Wie viel ist 8 + 7?").font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
-                Text("Tippe Plättchen an und wähle «Hier ablegen». Du kannst auch direkt eine Zahl eingeben.")
+                Text("Wähle Plättchen aus einem Feld. Tippe dann auf den Knopf im Zielfeld. Du kannst auch direkt eine Zahl eingeben.")
                     .font(.title3)
                 Text("Die Handschrifterkennung ist ausgeschaltet.").font(.footnote).foregroundStyle(.secondary)
                 if session.requiresNewContext {
@@ -126,26 +130,35 @@ struct Phase0NotebookView:View {
                 row {
                     ForEach(["left","right","spare"],id:\.self) { zone in
                         VStack {
-                            let count=session.positions.values.filter { $0 == zone }.count
-                            Text("\(zone == "left" ? "A" : zone == "right" ? "B" : "Ablage"): \(count) Plättchen")
+                            let field = zone == "left" ? "A" : zone == "right" ? "B" : "Ablage"
+                            let destination = zone == "spare" ? "In die Ablage legen" : "In Feld \(field) ablegen"
+                            let count = board.values.filter { $0 == zone }.count
+                            Text("\(field): \(count) Plättchen")
                                 .font(.headline).accessibilityIdentifier("phase0-count-" + zone)
-                            LazyVGrid(columns:[GridItem(.adaptive(minimum:48))]) {
-                                ForEach(Array(session.material.enumerated()),id:\.offset) { index,item in
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: cellSize), spacing: 8)], spacing: 8) {
+                                ForEach(material, id: \.offset) { index, item in
                                     let id=item["itemId"].text
-                                    if session.positions[id] == zone {
+                                    if board[id] == zone {
                                         Button { session.select(id) } label: {
                                             Image(systemName:session.selected.contains(id) ? "checkmark.circle.fill":"circle.fill")
-                                                .font(.title).frame(minWidth:44,minHeight:44)
+                                                .font(.title)
+                                                .frame(minWidth: cellSize, minHeight: cellSize)
+                                                .contentShape(Rectangle())
                                         }
-                                        .accessibilityLabel("Plättchen \(index + 1), \(zone == "left" ? "A" : zone == "right" ? "B" : "Ablage")")
+                                        .accessibilityLabel("Plättchen \(index + 1), \(field)")
                                         .accessibilityAddTraits(session.selected.contains(id) ? .isSelected : [])
                                         .accessibilityIdentifier("phase0-item-\(index)")
                                         .disabled(!session.canEdit)
                                     }
                                 }
                             }
-                            Button("Hier ablegen") { session.place(zone) }
-                                .accessibilityIdentifier("phase0-place-" + zone).disabled(!canPlace(in: zone))
+                            Button { session.place(zone) } label: {
+                                Text(destination)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(maxWidth: .infinity, minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .accessibilityIdentifier("phase0-place-" + zone).disabled(!canPlace(in: zone))
                         }
                         .padding(12).frame(maxWidth: .infinity)
                         .background(.background, in: RoundedRectangle(cornerRadius: 22))

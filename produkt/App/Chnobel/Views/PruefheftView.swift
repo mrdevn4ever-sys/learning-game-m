@@ -1566,9 +1566,10 @@ struct FreifrageView: View {
                     .accessibilityIdentifier("frei-titel")
                     .accessibilityFocused($startfokus)
                 if !verfügbar {
-                    Text("Das Heft ist gesperrt. Schliesse diese Aufgabe und öffne die Lernreise neu. Der letzte Schritt ist nicht bestätigt.")
+                    Text("Der letzte Schritt ist nicht bestätigt. Du kannst deine Eingaben noch ansehen. Beim Schliessen gehen sie verloren. Öffne danach die Lernreise neu.")
                         .accessibilityIdentifier("frei-fehler")
-                } else if let b = buch.letztes(frage.id, ort: ort) {
+                }
+                if let b = buch.letztes(frage.id, ort: ort) {
                     if b.fertig && rückblick != b.id {
                         Text("Du hast diese Aufgabe schon abgeschlossen. Du kannst neu anfangen, ohne die letzte Lösung anzusehen.")
                             .accessibilityIdentifier("frei-rueckkehr")
@@ -1584,14 +1585,14 @@ struct FreifrageView: View {
                         }
                         .accessibilityIdentifier("frei-rueckblick")
                     } else {
-                        Freiarbeit(blatt: b, beschäftigt: beschäftigt, offen: $offen) { senden(b.id, $0) }
+                        Freiarbeit(blatt: b, beschäftigt: beschäftigt || !verfügbar, offen: $offen) { senden(b.id, $0) }
                         if b.fertig {
                             Divider()
                             Text(buch.hinweis(frage.id, ort: ort))
                             wiederholen
                         }
                     }
-                } else {
+                } else if verfügbar {
                     Text("Schreibe selbst. Du kannst dir einen Tipp holen oder direkt mit einer Lösung vergleichen.")
                         .accessibilityIdentifier("frei-einstieg")
                     Text(protokoll == nil
@@ -1608,7 +1609,7 @@ struct FreifrageView: View {
                     .accessibilityHint("Zeigt dir zuerst die Frage. Deine Antwort prüfst du danach selbst mit der Prüftaste.")
                 }
             }
-            .disabled(beschäftigt || phase != .active)
+            .disabled(!verfügbar || beschäftigt || phase != .active)
             .frame(maxWidth: 680, alignment: .leading).padding()
             .id(buch.letztes(frage.id, ort: ort)?.id)
         }
@@ -1776,8 +1777,9 @@ private struct Freiarbeit: View {
                 beispiel = nil
                 angefragt = false
                 formhinweis = nil
+                // Die Antwort bleibt wie die Notiz nur im offenen, verdeckten
+                // Blatt. Abgabe, ausdrückliches Verwerfen oder Schliessen leeren sie.
                 meldung = ""
-                if phase == .background { text = "" }
             }
         }
         .onDisappear {

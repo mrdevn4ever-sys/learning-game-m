@@ -28,6 +28,102 @@ struct UnterbruchTests {
         #expect(blatt.confirmedText == "1")
     }
 
+    @Test func absetzenAnDerSpitzeInBeidenSchreibrichtungen() {
+        let formen: [(String, [[StrokePoint]])] = [
+            ("1", [linie(81, 52, 119, 20), linie(119, 20, 119, 120)]),
+            ("7", [linie(66, 20, 134, 20), linie(134, 20, 84, 120)]),
+            ("1", [linie(32, 57, 69, 23), linie(71, 24, 67, 123)]),
+            ("7", [linie(23, 15, 91, 17), linie(90, 15, 41, 116)])
+        ]
+        for (ziffer, linien) in formen {
+            let rückwärts = linien.map { spur in
+                spur.reversed().enumerated().map { i, p in
+                    StrokePoint(x: p.x, y: p.y, elapsed: Double(i) / 120)
+                }
+            }
+            for form in [linien, Array(linien.reversed()), rückwärts, Array(rückwärts.reversed())] {
+                let bild = StrokeInput(strokes: form)
+                for art in [ExpectedSymbols.digits, .digitsAndOperators] {
+                    #expect(Schriftleser.vorschlag(bild, expected: art) == nil)
+                    #expect(Schriftleser.lesen(bild, expected: art) == ziffer)
+                }
+                #expect(bild.strokes == form)
+            }
+        }
+    }
+
+    @Test func eigenerFussUndQuerstrich() {
+        let eins = [linie(67, 53, 100, 20), linie(100, 20, 100, 120), linie(67, 120, 133, 120)]
+        let sieben = [linie(66, 20, 134, 20), linie(134, 20, 84, 120), linie(84, 70, 131, 70)]
+        for (ziffer, linien) in [("1", eins), ("7", sieben)] {
+            for form in [linien, Array(linien.reversed())] {
+                let bild = StrokeInput(strokes: form)
+                for art in [ExpectedSymbols.digits, .digitsAndOperators] {
+                    #expect(Schriftleser.lesen(bild, expected: art) == ziffer)
+                }
+            }
+        }
+    }
+
+    @Test func einAehnlichesRasterErsetztKeinenKontakt() {
+        let kopf = linie(81, 52, 119, 20), dach = linie(66, 20, 134, 20)
+        let stab = linie(119, 20, 119, 120), schräg = linie(134, 20, 84, 120)
+        for form in [[kopf, linie(127, 20, 127, 120)],
+                     [dach, linie(130, 27, 84, 120)],
+                     [kopf, stab, linie(86, 111, 145, 111)],
+                     [dach, schräg, linie(66, 70, 96, 70)],
+                     [dach, schräg, linie(84, 100, 131, 100)]] {
+            let bild = StrokeInput(strokes: form)
+            #expect(Schriftleser.lesen(bild, expected: .digits) == nil)
+            #expect(Schriftleser.lesen(bild, expected: .digitsAndOperators) == nil)
+        }
+    }
+
+    @Test func kurzeOderUnvollstaendigeSpurenAnDerEcke() {
+        let dach = linie(66, 20, 134, 20)
+        let stab = linie(134, 20, 84, 120)
+        let ohneZeit = dach.map { StrokePoint(x: $0.x, y: $0.y, elapsed: 0) }
+        let sprung = Array(dach.prefix(8)) + Array(dach.suffix(8))
+        for teil in [linie(66, 20, 134, 20, punkte: 2), ohneZeit, sprung] {
+            let bild = StrokeInput(strokes: [teil, stab])
+            #expect(Schriftleser.lesen(bild, expected: .digits) == nil)
+            #expect(Schriftleser.lesen(bild, expected: .digitsAndOperators) == nil)
+        }
+    }
+
+    @Test func winkelAlleinErgibtKeineZiffer() {
+        let v = [linie(20, 20, 60, 120), linie(60, 120, 100, 20)]
+        let ecke = [linie(66, 20, 134, 20), linie(134, 20, 134, 120)]
+        let parallel = [linie(80, 20, 80, 120), linie(119, 20, 119, 120)]
+        for form in [v, ecke, parallel] {
+            let bild = StrokeInput(strokes: form)
+            #expect(Schriftleser.lesen(bild, expected: .digits) == nil)
+            #expect(Schriftleser.lesen(bild, expected: .digitsAndOperators) == nil)
+        }
+    }
+
+    @Test func geteilteZifferKorrigierenUndNeuSchreiben() {
+        let eins = StrokeInput(strokes: [linie(81, 52, 119, 20), linie(119, 20, 119, 120)])
+        let sieben = StrokeInput(strokes: [linie(66, 20, 134, 20), linie(134, 20, 84, 120)])
+        var blatt = SymbolSheet()
+        blatt.preview(Schriftleser.lesen(eins, expected: .digits))
+        #expect(blatt.current.choice == "1" && blatt.confirmedText == nil)
+        blatt.confirm()
+        blatt.add()
+        blatt.preview(Schriftleser.lesen(sieben, expected: .digits))
+        #expect(blatt.current.choice == "7" && blatt.confirmedText == nil)
+        blatt.choose("2")
+        #expect(!blatt.current.previewed && blatt.confirmedText == nil)
+        blatt.confirm()
+        #expect(blatt.confirmedText == "12")
+        blatt.drawingChanged(at: 1)
+        #expect(blatt.current.choice == nil && blatt.confirmedText == nil)
+        blatt.preview(Schriftleser.lesen(eins, expected: .digits))
+        #expect(blatt.confirmedText == nil)
+        blatt.confirm()
+        #expect(blatt.confirmedText == "11")
+    }
+
     @Test func minusNurBeiRechenzeichen() {
         let spur = StrokeInput(strokes: [linie(0, 50, 49, 50), linie(51, 50, 100, 50)])
         #expect(Schriftleser.vorschlag(spur, expected: .digitsAndOperators) == nil)

@@ -10,6 +10,24 @@ typealias Reiseprofil = Bildprofil
 typealias Reiseweg = Heftroute
 private typealias Station = Heftseite
 
+private extension View {
+    /// Auch die Navigationsleiste und die Profilwahl verdecken, ohne die
+    /// geöffnete Seite oder ihren Entwurf aus dem Ansichtsbaum zu entfernen.
+    func reiseheftVerdecken(_ verdeckt: Bool) -> some View {
+        privacySensitive()
+            .accessibilityHidden(verdeckt)
+            .allowsHitTesting(!verdeckt)
+            .overlay {
+                if verdeckt {
+                    Color(uiColor: .systemBackground)
+                        .ignoresSafeArea()
+                        .accessibilityHidden(true)
+                        .transition(.identity)
+                }
+            }
+    }
+}
+
 extension Bildprofil {
 
     var name: String {
@@ -181,6 +199,7 @@ struct ReiseheftView: View {
                 .toolbar(.visible, for: .navigationBar)
             }
         }
+        .reiseheftVerdecken(phase != .active)
         .task { if !loaded { laden() } }
         .task(id: beginn) {
             guard let start = beginn, let abschnitt else { return }
@@ -318,6 +337,7 @@ struct ReiseheftView: View {
                 }
                 .frame(idealWidth: typeSize.isAccessibilitySize ? 380 : 300, idealHeight: 480)
                 .foregroundStyle(.primary).background(.background)
+                .reiseheftVerdecken(phase != .active)
             }
         }
         .buttonStyle(.plain)

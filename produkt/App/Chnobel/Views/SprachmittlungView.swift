@@ -27,18 +27,40 @@ struct SprachmittlungView: View {
     @Environment(\.scenePhase) private var phase
     private enum Feld: Hashable { case start, antwort, ende }
 
-    private let eintragen: ((Sprachjournal.Inhalt) -> Void)?
+    struct Heft {
+        let journal: Sprachjournal
+        let ort: Reisekanton
+        let klasse: Int
+        let beschäftigt: Bool
+        let verfügbar: Bool
+        let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void
+    }
 
-    init(_ start: Nachrichtenrunde, eintragen: ((Sprachjournal.Inhalt) -> Void)? = nil) {
-        self.eintragen = eintragen
+    private let heft: Heft?
+    @State private var anfang: Int?
+
+    init(_ start: Nachrichtenrunde, heft: Heft? = nil) {
+        self.heft = heft
         _runde = State(initialValue: start)
+    }
+
+    /// Nur eingereichte Erstvergleiche belegen einen Platz im Journal.
+    /// Auch bei übersprungenem Erstvergleich behält die zweite ihre Nummer.
+    private var heftPasst: Bool {
+        guard let heft else { return true }
+        return heft.verfügbar && !heft.beschäftigt &&
+            heft.journal.bestätigt(runde, ab: anfang, ort: heft.ort, klasse: heft.klasse)
+    }
+
+    private var weiterErlaubt: Bool {
+        heftPasst && (runde.letzte != nil || runde.beispiel)
     }
 
     var body: some View {
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    if ende {
+                    if ende && heftPasst {
                         rückblick(scroll)
                     } else {
                         Text(runde.serie.titel).font(.largeTitle.bold())
@@ -64,8 +86,9 @@ struct SprachmittlungView: View {
                         hören
                         eingabe(scroll)
                         hilfen
-                        if runde.letzte != nil || runde.beispiel {
+                        if weiterErlaubt {
                             Button(runde.nummer == 0 ? "Eine neue Nachricht" : "Runde beenden") {
+                                guard phase == .active, !ende, weiterErlaubt else { return }
                                 stoppen()
                                 schreibt = false
                                 entwurf = ""
@@ -80,10 +103,14 @@ struct SprachmittlungView: View {
                         }
                     }
                 }
+                .disabled(!heftPasst)
                 .frame(maxWidth: 640, alignment: .leading)
                 .padding(20).frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
+            .onChange(of: heftPasst) { _, passt in
+                if passt && vergleich != nil { bewegen(.antwort, scroll) }
+            }
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .writingToolsBehavior(.disabled)
@@ -93,7 +120,7 @@ struct SprachmittlungView: View {
         .sheet(item: $übung, onDismiss: {
             if phase == .active && vergleich != nil { fokus = .antwort }
         }) { wert in
-            HörspurView(spur: wert.spur, mitHeft: eintragen != nil) { spur in
+            HörspurView(spur: wert.spur, mitHeft: heft != nil) { spur in
                 guard übung?.id == wert.id else { return }
                 runde.musterGeöffnet(in: spur)
             }
@@ -182,8 +209,9 @@ struct SprachmittlungView: View {
         Text("Deine kurze Nachricht auf Deutsch").font(.headline)
         Text("Schreibe nur die Angaben aus der Aufgabe. Lass persönliche Daten weg. Dein Text bleibt auf dieser Seite.")
             .font(.callout)
-        if eintragen != nil {
+        if heft != nil {
             Text("Das Heft merkt sich pro Nachricht den ersten Vergleich dieser Runde, Hilfen, Tonstart und Mitlesen. Ein schon geöffnetes Beispiel zählt auch bei «Noch einmal üben».").font(.callout)
+            Text("Du kannst auch nur das Beispiel lesen. Wenn du deinen Text vergleichst, warte kurz, bis der Eintrag gesichert ist.").font(.callout)
         }
         TextField("Deine Nachricht", text: $entwurf, axis: .vertical)
             .focused($schreibt).lineLimit(2...5)
@@ -192,26 +220,37 @@ struct SprachmittlungView: View {
             .onChange(of: entwurf) { vergleich = nil }
             .accessibilityIdentifier("post-eingabe")
         Button("Mit der Nachricht vergleichen") {
+            guard phase == .active, !ende, heftPasst, runde.zugang != .ohneTon else { return }
             schreibt = false
             stoppen()
             let vergleichswert = runde.prüfen(entwurf)
             vergleich = vergleichswert?.stand ?? runde.aktuell.vergleichen(entwurf)
-            if let v = vergleichswert, !v.nachRückmeldung {
-                eintragen?(.nachricht(runde.serie.id, runde.nummer, v))
+            if let heft, let v = vergleichswert, !v.nachRückmeldung {
+                if anfang == nil { anfang = heft.journal.einträge.count }
+                heft.eintragen(.nachricht(runde.serie.id, runde.nummer, v))
+            } else {
+                bewegen(.antwort, scroll)
             }
-            bewegen(.antwort, scroll)
         }
         .buttonStyle(.borderedProminent).controlSize(.large)
         .disabled(runde.zugang == .ohneTon)
         .accessibilityIdentifier("post-vergleichen")
-        if let vergleich {
+        if !heftPasst {
+            if heft?.beschäftigt == true {
+                ProgressView("Vergleich sichern …").accessibilityIdentifier("post-sichern")
+            } else {
+                Label("Der Eintrag ist nicht bestätigt. Schliesse die Stationen und lade die Lernreise erneut.",
+                      systemImage: "exclamationmark.triangle")
+                    .accessibilityIdentifier("post-ausstehend")
+            }
+        } else if let vergleich {
             Text(runde.aktuell.erkläre(vergleich))
                 .font(.headline).accessibilityIdentifier("post-antwort")
                 .accessibilityFocused($fokus, equals: .antwort).id(Feld.antwort)
             if vergleich != .leer && vergleich != .zuLang, let gezeigt = runde.letzte {
                 Text(gezeigt.hilfetext).font(.subheadline).accessibilityIdentifier("post-hilfen")
                 Button {
-                    guard phase == .active, übung == nil, let spur = runde.nachhören(folge: .random(in: 0..<8)) else { return }
+                    guard phase == .active, heftPasst, übung == nil, let spur = runde.nachhören(folge: .random(in: 0..<8)) else { return }
                     stoppen()
                     schreibt = false
                     übung = Übung(spur: spur)
@@ -250,8 +289,10 @@ struct SprachmittlungView: View {
                     .frame(minHeight: 44).accessibilityIdentifier("post-wechsel")
             }
             Button("Noch einmal üben") {
+                guard phase == .active, ende, heftPasst else { return }
                 stoppen()
                 runde.wiederholen()
+                anfang = nil
                 vorwissen = false
                 ende = false
                 bewegen(.start, scroll)

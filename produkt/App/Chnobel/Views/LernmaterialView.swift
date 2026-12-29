@@ -3,6 +3,17 @@ import PencilKit
 import SwiftUI
 import TaskEngine
 
+private extension View {
+    /// Nur ein bereits freigegebenes Schreibheft übernimmt die Klasse des
+    /// Materials. Bildprofil, Kanton und Zugang zum Lektionscheck bleiben gleich.
+    func schreibklasse(_ klasse: Int) -> some View {
+        transformEnvironment(\.schreibrahmen) { rahmen in
+            guard let bisher = rahmen, bisher.klasse != klasse else { return }
+            rahmen = Schreibrahmen(kanton: bisher.kanton, klasse: klasse, profil: bisher.profil)
+        }
+    }
+}
+
 enum Lernstart: Identifiable {
     case bibliothek, suche, zusammenleben
     case atelier(Atelierplan.Ziel)
@@ -56,6 +67,7 @@ struct LernmaterialView: View {
                 LernlektionView(lektion: e.lektion, einstieg: e.angabe.einstieg)
             }
         }
+        .schreibklasse(stufe)
         .fontDesign(.rounded)
         .accessibilityHidden(phase != .active)
         .overlay {
@@ -72,7 +84,7 @@ struct LernmaterialView: View {
                     ForEach(1...6, id: \.self) { zahl in
                         Text("\(zahl). Klasse").tag(zahl)
                     }
-                }.accessibilityIdentifier("lernen-klasse")
+                }.pickerStyle(.menu).accessibilityIdentifier("lernen-klasse")
             } header: {
                 Text("Lernmaterial · \(kanton.rawValue)")
             } footer: {
@@ -383,6 +395,8 @@ struct LernlektionView: View {
             }
         }
         .background(Color(uiColor: .systemGroupedBackground))
+        // Der Rückblick im Jahresweg kann zu einer früheren Klasse führen.
+        .schreibklasse(lektion.stufe)
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { gelesen.stoppe() }
@@ -784,7 +798,7 @@ struct Lernentwurf: View {
                     : "Tippe deine Idee ein, zeichne sie oder erzähle sie laut. Dieser Entwurf wird nicht automatisch gespeichert.")
                     .font(.callout).foregroundStyle(.secondary)
                 TextField(wahlaufgabe ? "Deine Idee zur neuen Frage" : "Deine Idee",
-                          text: anschluss || wahlaufgabe ? kurztext : $notiz.text, axis: .vertical)
+                          text: entwurfstext, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
@@ -837,10 +851,11 @@ struct Lernentwurf: View {
         }
     }
 
-    private var kurztext: Binding<String> {
-        Binding(get: { notiz.text }, set: { wert in
-            guard schreibbar, löschen == nil else { return }
-            zuLang = !Aussageprobe.entwurfZulässig(wert)
+    private var entwurfstext: Binding<String> {
+        let id = notiz.skizze.fassung
+        return Binding(get: { notiz.text }, set: { wert in
+            guard schreibbar, löschen == nil, notiz.skizze.fassung == id else { return }
+            zuLang = (anschluss || wahlaufgabe) && !Aussageprobe.entwurfZulässig(wert)
             if !zuLang { notiz.text = wert }
         })
     }

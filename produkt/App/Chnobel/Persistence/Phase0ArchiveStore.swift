@@ -153,6 +153,33 @@ final class Phase0ArchiveStore {
         let revision:Int
         let uncertainNewerCommit:Bool
     }
+    // Ausschliesslich für eine erste, leere Eröffnung. Der Schlüsselbund
+    // enthält vor dem ersten SwiftData-Commit eine Reservierung der exakten
+    // Bindung. Sie ist noch keine Bestätigung und enthält keinen Kindertext.
+    private func reservierung(_ wert: Phase0JSON) throws -> Phase0JSON? {
+        guard wert.members.contains(where: { $0.key == "firstOpeningV1" }) else { return nil }
+        let start = wert["firstOpeningV1"]
+        let binding = start["binding"]
+        guard wert.members.count == 1, start.members.count == 5, start["revision"].integer == 1,
+              binding.members.count == 4, binding["candidate"] == candidate,
+              binding["contractSha256"] == .string(Phase0Contract.contractSha256) else {
+            throw Phase0ArchiveError.foreignCheckpoint
+        }
+        for key in ["archiveId", "profileId", "streamId"] {
+            let id = start[key].text
+            guard UUID(uuidString: id)?.uuidString.lowercased() == id else {
+                throw Phase0ArchiveError.ambiguous
+            }
+        }
+        for key in ["inputSha256", "transportSha256"] {
+            let hex = binding[key].text.utf8
+            guard hex.count == 64, hex.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+                throw Phase0ArchiveError.ambiguous
+            }
+        }
+        return start
+    }
+
     func load() throws -> Loaded? {
         try prüfeBindung()
         let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
@@ -161,7 +188,15 @@ final class Phase0ArchiveStore {
             guard rows.isEmpty else { throw Phase0ArchiveError.unboundArchive }
             return nil
         }
-        let checkpoint=try Phase0JCS.parse(raw)
+        let eintrag = try Phase0JCS.parse(raw)
+        let reserviert = try reservierung(eintrag)
+        if reserviert != nil {
+            guard rows.count <= 1 else { throw Phase0ArchiveError.ambiguous }
+            // Abbruch noch vor dem ersten Schreiben. Nur bei tatsächlich
+            // leerer Ablage darf eine neue Eröffnung reserviert werden.
+            if rows.isEmpty { return nil }
+        }
+        let checkpoint = reserviert ?? eintrag
         let matches=rows.filter { $0.id == checkpoint["archiveId"].text }
         guard matches.count == 1, let row=matches.first, row.revision == checkpoint["revision"].integer else { throw Phase0ArchiveError.ambiguous }
         let binding=checkpoint["binding"]
@@ -169,6 +204,16 @@ final class Phase0ArchiveStore {
         let snapshot=try Phase0Store.restore(data:row.payload,binding:.init(value:binding))
         let opening=try opening(snapshot.request.value)
         guard opening["streamId"] == checkpoint["streamId"], opening["payload"]["profileId"] == checkpoint["profileId"] else { throw Phase0ArchiveError.foreignCheckpoint }
+        if let reserviert {
+            guard snapshot.draft.isEmpty, snapshot.request.value["events"].elements.count == 1,
+                  try checkpoints.read() == raw else { throw Phase0ArchiveError.ambiguous }
+            try prüfeBindung()
+            // Nur bereits geschützte Werte publizieren. Bei einem Schreibfehler
+            // bleibt die Reservierung für den nächsten Öffnungsversuch erhalten.
+            let bytes = try Phase0JCS.canonical(reserviert)
+            try checkpoints.publish(bytes)
+            guard try checkpoints.read() == bytes else { throw Phase0ArchiveError.checkpointUnavailable }
+        }
         return .init(snapshot:snapshot,revision:row.revision,uncertainNewerCommit:rows.contains { $0.revision > row.revision })
     }
     private func opening(_ request:Phase0JSON) throws -> Phase0JSON {
@@ -185,13 +230,29 @@ final class Phase0ArchiveStore {
         let bytes=try Phase0JCS.canonical(snapshot)
         let valid=try Phase0Store.restore(data:bytes,binding:.init(value:binding))
         let rows=try context.fetch(FetchDescriptor<Phase0Archive>())
-        _ = try checkpoints.read().map { try Phase0JCS.parse($0) }
+        let vorher = try checkpoints.read().map { try Phase0JCS.parse($0) }
+        if let vorher {
+            let vorgemerkt = try reservierung(vorher) != nil
+            guard vorgemerkt == rows.isEmpty else { throw Phase0ArchiveError.ambiguous }
+        } else if !rows.isEmpty {
+            throw Phase0ArchiveError.unboundArchive
+        }
         // Nur die neue, vom aktiven Controller erzeugte Transaktion wird publiziert.
         let last=rows.map(\.revision).max() ?? 0
         guard last >= 0 && last < 9_007_199_254_740_991 else { throw Phase0ArchiveError.ambiguous }
         let revision=last + 1
         let id=UUID().uuidString.lowercased(), first=try opening(request)
         let checkpoint=Phase0JSON.obj(["archiveId":.string(id),"revision":.number(Double(revision)),"profileId":first["payload"]["profileId"],"streamId":first["streamId"],"binding":binding])
+        if rows.isEmpty {
+            guard draft.isEmpty, request["events"].elements.count == 1 else {
+                throw Phase0ArchiveError.unboundArchive
+            }
+            let start = Phase0JSON.obj(["firstOpeningV1": checkpoint])
+            _ = try reservierung(start)
+            let reserviert = try Phase0JCS.canonical(start)
+            try checkpoints.publish(reserviert)
+            guard try checkpoints.read() == reserviert else { throw Phase0ArchiveError.checkpointUnavailable }
+        }
         do {
             context.insert(Phase0Archive(id:id,revision:revision,payload:bytes))
             try beforeSave?(); try context.save()

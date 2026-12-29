@@ -16,6 +16,11 @@ struct StationenView: View {
     @State private var paarcode: String?
     @State private var paare = false
     @State private var forscherliste = false
+    private struct Nachrichtenziel: Hashable {
+        let serie: String
+        let kanton: Reisekanton
+        let klasse: Int
+    }
     @State private var übung: Denkangebot?
     @State private var abstecher: Stationsplus?
     @State private var lesen: Stationsjournal.Kennung?
@@ -85,6 +90,20 @@ struct StationenView: View {
             }
             .navigationTitle(fach == .mathematik ? "Mathe entdecken" : fach.titel + " entdecken")
             .navigationBarTitleDisplayMode(.inline)
+            // Der Eintrag wird ausserhalb der periodisch erneuerten Liste
+            // am jeweils bestätigten Sprachjournal geprüft.
+            .navigationDestination(for: Nachrichtenziel.self) { ziel in
+                if ziel.kanton == kanton, ziel.klasse == heft.stufe,
+                   let serie = Sprachmittlung.angebot(fach, klasse: heft.stufe, kanton: kanton),
+                   serie.id == ziel.serie, let start = Nachrichtenrunde(serie) {
+                    SprachmittlungView(start, heft: SprachmittlungView.Heft(
+                        journal: heft.sprache, ort: kanton, klasse: heft.stufe,
+                        beschäftigt: beschäftigt, verfügbar: verfügbar, eintragen: eintragen
+                    )).id(ziel)
+                } else {
+                    Text("Die Nachrichten haben sich geändert. Gehe zur Liste zurück.")
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") { verlassen(.schliessen) }.disabled(schreibtHeft).accessibilityIdentifier("station-schliessen")
@@ -592,10 +611,8 @@ struct StationenView: View {
                         Label("Sätze bauen", systemImage: "text.alignleft")
                     }.accessibilityIdentifier("sprache-satzbau")
                     if let serie = Sprachmittlung.angebot(fach, klasse: heft.stufe, kanton: kanton),
-                       let start = Nachrichtenrunde(serie) {
-                        NavigationLink {
-                            SprachmittlungView(start, eintragen: eintragen)
-                        } label: {
+                       Nachrichtenrunde(serie) != nil {
+                        NavigationLink(value: Nachrichtenziel(serie: serie.id, kanton: kanton, klasse: heft.stufe)) {
                             Label("Zwei Nachrichten · " + serie.titel, systemImage: "envelope")
                         }.accessibilityIdentifier("sprache-nachrichten")
                     }

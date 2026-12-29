@@ -2968,6 +2968,44 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(finde("schreibheft-text-2", app).value as? String, "Das rote Boot")
         XCTAssertTrue(finde("schreibheft-vergleich", app).label.contains("Wort 2"))
         XCTAssertFalse(element("schreibheft-muster", app).exists)
+        app.terminate()
+        andereLektionsklasse()
+    }
+
+    @MainActor private func andereLektionsklasse() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        let zweite = app.buttons["2. Klasse"]
+        XCTAssertTrue(zweite.waitForExistence(timeout: 8))
+        zweite.tap()
+        warteAufText("lernreise-klasse", "2. Klasse", app)
+        tippe("lernreise-material", app)
+        tippe("lernen-klasse", app)
+        let fünfte = app.buttons["5. Klasse"]
+        XCTAssertTrue(fünfte.waitForExistence(timeout: 8))
+        fünfte.tap()
+        tippe("lernen-fach-deutsch", app)
+        tippe("lernen-thema-deutsch-5-bezug-v1", app)
+        tippe("lernen-teil-2", app)
+        aufklappen("lernen-entwurf-oeffnen", app)
+        eingeben("lernen-entwurf", "Der Ball rollt.", app)
+        tippe("lernen-entwurf-fertig", app)
+        tippe("schreibheft-oeffnen", app)
+        XCTAssertEqual(finde("schreibheft-text-1", app).value as? String, "Der Ball rollt.")
+        warteAufText("schreibheft-klasse", "5. Klasse", app)
+        tippe("schreibheft-sichern", app)
+        warteAufText("schreibheft-status", "gesichert", app)
+        app.terminate()
+        app.launch()
+        tippe("station-lernreise", app)
+        warteAufText("lernreise-klasse", "2. Klasse", app)
+        tippe("lernreise-deutsch", app)
+        tippe("schreibheft-oeffnen", app)
+        warteAufText("schreibheft-klasse", "2. Klasse", app)
+        warteAufText("schreibheft-laden", "5. Klasse", app)
+        tippe("schreibheft-laden", app)
+        warteAufText("schreibheft-klasse", "5. Klasse", app)
+        XCTAssertEqual(finde("schreibheft-text-1", app).value as? String, "Der Ball rollt.")
     }
 
     @MainActor func testZweiLesartenUndErneuteWahlEntferntVorigenHinweis() {
@@ -3828,6 +3866,12 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("frei-frage", "Billette", app)
         XCTAssertTrue(element("frei-start", app).waitForNonExistence(timeout: 8))
         eingeben("frei-antwort", "5", app)
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended)
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 8))
+        XCTAssertEqual(finde("frei-antwort", app).value as? String, "5")
+        XCTAssertFalse(element("frei-stand", app).exists)
         tippe("frei-schliessen", app)
         let bleiben = app.alerts.buttons["Weiterarbeiten"]
         XCTAssertTrue(bleiben.waitForExistence(timeout: 8))

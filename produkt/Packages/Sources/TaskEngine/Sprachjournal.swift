@@ -51,6 +51,25 @@ public struct Sprachjournal: Equatable, Sendable {
     }
 
     public private(set) var einträge = [Eintrag]()
+
+    /// Nur die ersten Vergleiche der laufenden Runde müssen in dieser
+    /// Reihenfolge am Journalende stehen. Ein Beispiel belegt keine Position.
+    public func bestätigt(_ runde: Nachrichtenrunde, ab anfang: Int?, ort: Reisekanton, klasse: Int) -> Bool {
+        guard klasse == runde.serie.stufe, runde.serie.code(ort) != nil else { return false }
+        guard let anfang else { return runde.vorher == nil && runde.erste == nil }
+        let versuche = runde.nummer == 0 ? [runde.erste] : [runde.vorher, runde.erste]
+        var position = anfang
+        for (nummer, versuch) in versuche.enumerated() {
+            guard let versuch else { continue }
+            guard einträge.indices.contains(position) else { return false }
+            let eintrag = einträge[position]
+            guard eintrag.kanton == ort, eintrag.klasse == klasse,
+                  eintrag.inhalt == .nachricht(runde.serie.id, nummer, versuch) else { return false }
+            position += 1
+        }
+        return position > anfang && position == einträge.count
+    }
+
     private struct Schlüssel: Hashable, Sendable {
         let code: String
         let richtung: Richtung
