@@ -224,4 +224,191 @@ struct FallwechselTests: Stationsprobe {
         try zug(&h, 2, .prüfen(0), t)
         #expect(h.fallheft.belege.last?.ergebnis == .passend)
     }
+
+    @Test func neueVorschauUndHilfenBeiAllenFragen() throws {
+        var anzahl = 0, geteilt = 0
+        for c in Fallprobe.alle.keys {
+            for k in Reisekanton.allCases {
+                let tausch = k == .bern
+                var j = Fallheft()
+                for nr in 1...2 {
+                    let zeit = Int64(nr) * tag, id = ID(c, k, nr)
+                    let form: Fallprobe.Form = nr == 1 ? .ausgang : .wechsel
+                    let f = try #require(Fallprobe.finden(c, form: form))
+                    let start = j.anwenden(id, .frageV3(form, vertauscht: tausch), zeit: zeit)
+                    try #require(start)
+                    let b = try #require(j.blatt(k, c))
+                    try #require(b.verdeckt && b.hinweise.isEmpty && b.fallbezogen)
+                    #expect(b.vorlesen.contains(f.frage))
+                    #expect(!b.vorlesen.contains("\nA. ") && !b.vorlesen.contains("\nB. "))
+                    #expect(f.abschnitte.joined(separator: " ") == f.frage)
+                    #expect(f.abschnitte.last?.hasSuffix("?") == true)
+                    if f.abschnitte.count == 2 {
+                        let ok = j.anwenden(id, .gliedernV3, zeit: zeit)
+                        try #require(ok)
+                        let v = try #require(j.blatt(k, c))
+                        #expect(v.vorlesen.contains(f.aufgeteilt) && v.verdeckt)
+                        geteilt += 1
+                    } else {
+                        let ok = j.anwenden(id, .gliedernV3, zeit: zeit)
+                        #expect(!ok && f.abschnitte == [f.frage])
+                    }
+                    let zeigen = j.anwenden(id, .ideenV3, zeit: zeit)
+                    try #require(zeigen)
+                    for n in 1...3 {
+                        let ok = j.anwenden(id, .hilfe(n), zeit: zeit)
+                        try #require(ok)
+                        let v = try #require(j.blatt(k, c))
+                        try #require(!v.verdeckt && v.hinweise.count == n)
+                        #expect(v.hinweise[0] == f.tipp)
+                        if n >= 2 {
+                            #expect(v.hinweise[1].contains("A. " + v.antworten[0]))
+                            #expect(v.hinweise[1].contains("B. " + v.antworten[1]))
+                        }
+                        #expect(v.vorlesen.contains(f.erklärung) == (n == 3))
+                        #expect(v.vorlesen.contains(v.hinweise.joined(separator: "\n")))
+                    }
+                    let abgabe = j.anwenden(id, .prüfen(tausch ? 1 : 0), zeit: zeit)
+                    try #require(abgabe)
+                    let e = try #require(j.letzter(k, c))
+                    #expect(e.passt && e.ergebnis == .mitHilfe && e.serie == 0 && e.ab == zeit + tag)
+                    #expect(e.lesetext == f.frage + "\n" + e.vergleich)
+                    #expect(e.denkauftrag.contains(f.tipp) && e.denkauftrag.contains(f.aufgeteilt))
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 2608 && geteilt == 2600)
+    }
+
+    @Test func keineAbgabeOderHinweiseVorDenIdeen() throws {
+        var h = try verlauf()
+        try zug(&h, 1, .frageV3(.wechsel, vertauscht: true), ok: false)
+        try zug(&h, 1, .frageV3(.ausgang, vertauscht: true))
+        for schritt: Fallheft.Zug in [.hilfe(1), .prüfen(0), .unsicherV2, .rückblickV3,
+                                      .frageV3(.ausgang, vertauscht: true), .öffnenV2(.ausgang, vertauscht: false)] {
+            try zug(&h, 1, schritt, ok: false)
+        }
+        try zug(&h, 2, .ideenV3, ok: false)
+        try zug(&h, 1, .gliedernV3)
+        try zug(&h, 1, .gliedernV3, ok: false)
+        try zug(&h, 1, .ideenV3)
+        for schritt: Fallheft.Zug in [.gliedernV3, .rückblickV3, .ideenV3] {
+            try zug(&h, 1, schritt, ok: false)
+        }
+        try zug(&h, 1, .prüfen(1))
+        let e = try #require(h.fallheft.belege.last)
+        #expect(e.passt && e.blatt.gegliedert && e.ergebnis == .mitHilfe && e.ab == 100 + tag)
+    }
+
+    @Test func rueckblickBeiFehlenderOderRuecklaeufigerZeit() throws {
+        for zeit: Int64 in [0, 100, 199_999] {
+            var h = try verlauf()
+            try beginn(&h, 1, 200_000)
+            try zug(&h, 1, .unsicherV2, 200_000)
+            try zug(&h, 1, .vergleichenV2, zeit)
+            let t: Int64 = 200_000 + tag
+            try beginn(&h, 2, t)
+            try zug(&h, 2, .prüfen(0), t)
+            let e = try #require(h.fallheft.belege.last)
+            #expect(e.passt && !e.selbständig && e.serie == 0 && e.ab == t + tag)
+            #expect(e.blatt.lesezeitOffen && !e.blatt.vergleichGesehen)
+            #expect(e.vergleich.contains("Abstand dazu ist unklar") && !e.vergleich.contains("frisch"))
+            try beginn(&h, 3, t + tag)
+            try zug(&h, 3, .prüfen(0), t + tag)
+            #expect(h.fallheft.belege.last?.selbständig == true)
+        }
+    }
+
+    @Test func frueheVorschauUndSpaetesZeigenBleibenUebung() throws {
+        var h = try verlauf()
+        try beginn(&h, 1)
+        try zug(&h, 1, .prüfen(1))
+        let ab = 100 + tag
+        try zug(&h, 2, .frageV3(.wechsel, vertauscht: false), ab - 1)
+        #expect(h.fallheft.stand(k, c, jetzt: ab) == .offen)
+        #expect(h.fallheft.terminstand(k, c, jetzt: ab) == .fällig)
+        try zug(&h, 2, .ideenV3, ab + 1)
+        try zug(&h, 2, .prüfen(0), ab + 1)
+        let e = try #require(h.fallheft.belege.last)
+        #expect(e.ergebnis == .geübt && e.ab == ab && e.blatt.beginn == ab - 1)
+    }
+
+    @Test func frischerFehlerBeiVerstrichenemTermin() throws {
+        var h = try verlauf()
+        try beginn(&h, 1)
+        try zug(&h, 1, .prüfen(1))
+        let ab = 100 + tag
+        try beginn(&h, 2, ab - 1)
+        try zug(&h, 2, .prüfen(1), ab + 1)
+        #expect(h.fallheft.belege.last?.ab == ab)
+        try beginn(&h, 3, ab + 1)
+        try zug(&h, 3, .prüfen(0), ab + 1)
+        let e = try #require(h.fallheft.belege.last)
+        #expect(e.ergebnis == .geübt && e.serie == 0 && e.ab == ab + 1 + tag)
+        #expect(e.blatt.kurzePause && !e.blatt.direkt)
+    }
+
+    @Test func neueZeitbasisOhneFremdeFrist() throws {
+        var h = try verlauf()
+        try beginn(&h, 1, 2_000_000_000)
+        try zug(&h, 1, .prüfen(0), 2_000_000_000)
+        #expect(h.fallheft.terminstand(k, c, jetzt: 300) == .zeitUnklar)
+        let weg = h.anwenden(.profil(.bern, 1), zeit: 300)
+        let heim = h.anwenden(.profil(k, 1), zeit: 301)
+        try #require(weg && heim)
+        #expect(h.fallheft.stand(k, c, jetzt: 2_001_000_000) == .zeitUnklar)
+        try beginn(&h, 2, 302)
+        try zug(&h, 2, .prüfen(0), 302)
+        let e = try #require(h.fallheft.belege.last)
+        #expect(e.blatt.letztePauseOffen && !e.selbständig && e.serie == 0)
+        #expect(h.fallheft.stand(k, c, jetzt: 302) == .warten(302 + tag))
+        try beginn(&h, 3, 302 + tag)
+        try zug(&h, 3, .prüfen(0), 302 + tag)
+        #expect(h.fallheft.belege.last?.ab == 302 + 4 * tag)
+    }
+
+    @Test func unterbruchBeiOffenerVorschau() throws {
+        var h = try verlauf()
+        try zug(&h, 1, .frageV3(.ausgang, vertauscht: false), 200)
+        let a = h.anwenden(.profil(.bern, 1), zeit: 150)
+        let b = h.anwenden(.profil(k, 1), zeit: 201)
+        try #require(a && b)
+        try zug(&h, 1, .ideenV3, 201)
+        try zug(&h, 1, .prüfen(0), 201)
+        let e = try #require(h.fallheft.belege.last)
+        #expect(e.zeitUnklar && e.ab == nil && !e.selbständig && e.passt)
+    }
+
+    @Test func nachlesenInVorschauUeberlebtNeustart() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        var h = try verlauf()
+        try zug(&h, 1, .frageV3(.ausgang, vertauscht: false))
+        try zug(&h, 1, .ideenV3)
+        try zug(&h, 1, .unsicherV2)
+        let ab = 100 + tag
+        try zug(&h, 2, .frageV3(.wechsel, vertauscht: true), ab)
+        try zug(&h, 2, .rückblickV3, ab)
+        try zug(&h, 1, .vergleichenV2, ab, ok: false)
+        try zug(&h, 2, .rückblickV3, ab + 1)
+        #expect(h.weiterlernen.first?.weg == .fallprobe(ID(c, k, 2)))
+        try zug(&h, 2, .ideenV3, ab + tag + 2)
+        try zug(&h, 2, .prüfen(1), ab + tag + 2)
+        let e = try #require(h.fallheft.belege.last)
+        #expect(e.blatt.vergleichGesehen && e.ergebnis == .mitHilfe && e.passt)
+        #expect(h.fallheft.vergleichsnummer == 2)
+        var gelesen = Lernreise()
+        for schritt in h.schritte {
+            let alt = gelesen
+            let ok = gelesen.anwenden(schritt.aktion, zeit: schritt.zeit)
+            try #require(ok)
+            let ort = try Reisespeicher(basis: basis, profileID: "hase", prüfsumme: { String($0.count) })
+            try ort.speichern(gelesen, nach: alt)
+            let neu = try ort.laden()
+            try #require(neu == gelesen)
+            gelesen = neu
+        }
+        #expect(gelesen == h)
+    }
 }

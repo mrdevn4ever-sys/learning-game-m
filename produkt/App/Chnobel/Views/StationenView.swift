@@ -2131,8 +2131,10 @@ struct Fallseite: View {
     @State private var abgabe: Fallheft.ID?
     @State private var angefordert: Int?
     @State private var unsicher = false
+    @State private var angezeigteFrage: Fallheft.ID?
+    @State private var nacharbeit = false
     private var nachlesen: Bool {
-        angefordert == heft.fallheft.vergleichsnummer && beleg != nil && blatt == nil
+        angefordert == heft.fallheft.vergleichsnummer && beleg != nil && blatt?.verdeckt == true
     }
     @AccessibilityFocusState private var fokus: Bereich?
     private enum Bereich: Hashable { case frage, hinweis, vergleich }
@@ -2146,22 +2148,30 @@ struct Fallseite: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     Label(s.titel, systemImage: "lightbulb").font(.headline)
-                    if let b = blatt {
-                        lösen(b)
-                    } else if let f = heft.fallheft.vorschau(k, s.code) {
-                        if let e = beleg, abgabe == e.blatt.id || nachlesen {
-                            vergleich(e)
-                            Button {
-                                guard bereit else { return }
-                                angefordert = nil
-                                abgabe = nil
-                            } label: {
-                                Label("Anderen Fall ansehen", systemImage: "arrow.right.circle")
-                                    .frame(maxWidth: .infinity, minHeight: 44)
-                            }.buttonStyle(.borderedProminent).accessibilityIdentifier("fall-anderer")
-                        } else {
-                            start(f)
-                        }
+                    if let e = beleg, (blatt == nil && abgabe == e.blatt.id) || nachlesen {
+                        vergleich(e)
+                        Button {
+                            guard bereit else { return }
+                            angefordert = nil
+                            abgabe = nil
+                            nacharbeit = false
+                        } label: {
+                            Label("Anderen Fall ansehen", systemImage: "arrow.right.circle")
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }.buttonStyle(.borderedProminent).accessibilityIdentifier("fall-anderer")
+                    } else if let b = blatt {
+                        if b.verdeckt { start(b) }
+                        else { lösen(b) }
+                    } else {
+                        // Die Uhr zählt ab der ersten bestätigten Anzeige.
+                        // Bei einer fehlenden Schreibbestätigung keine Frage verraten.
+                        let id = heft.fallheft.nächste(k, s.code)
+                        Button("Frage öffnen") { anfordern(id) }
+                            .frame(minHeight: 44).accessibilityIdentifier("fall-oeffnen")
+                            .task(id: bereit) {
+                                guard bereit, angezeigteFrage != id, !Task.isCancelled else { return }
+                                anfordern(id)
+                            }
                     }
                 }
                 .frame(maxWidth: 660, alignment: .leading).padding().frame(maxWidth: .infinity)
@@ -2182,6 +2192,11 @@ struct Fallseite: View {
                 sprung.scrollTo(ziel, anchor: .top)
                 fokus = ziel
             }
+            .onChange(of: blatt?.verdeckt) { _, neu in
+                guard neu != nil else { return }
+                sprung.scrollTo(Bereich.frage, anchor: .top)
+                fokus = .frage
+            }
             .onChange(of: blatt?.hilfen) { _, n in
                 guard let n, n > 0 else { return }
                 sprung.scrollTo(Bereich.hinweis, anchor: .center)
@@ -2192,32 +2207,71 @@ struct Fallseite: View {
         .privacySensitive()
     }
 
-    @ViewBuilder private func start(_ f: Fallprobe) -> some View {
-        Text(f.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+    private func anfordern(_ id: Fallheft.ID) {
+        guard bereit, blatt == nil, id == heft.fallheft.nächste(k, s.code) else { return }
+        angezeigteFrage = id
+        auswahl = nil
+        unsicher = false
+        nacharbeit = false
+        let form = heft.fallheft.nächsteForm(k, s.code)
+        senden(.fallprobeV1(id, .frageV3(form, vertauscht: Bool.random())))
+    }
+
+    @ViewBuilder private func frage(_ b: Fallheft.Blatt, ort: String) -> some View {
+        let f = b.aufgabe
+        if b.gegliedert, f.abschnitte.count == 2 {
+            VStack(alignment: .leading, spacing: 12) {
+                Label("Das weisst du schon", systemImage: "text.alignleft").font(.headline)
+                Text(f.abschnitte[0]).fixedSize(horizontal: false, vertical: true)
+                Label("Das ist gefragt", systemImage: "questionmark.circle").font(.headline)
+                Text(f.abschnitte[1]).font(.title2.bold()).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding().frame(maxWidth: .infinity, alignment: .leading)
+            .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+            .accessibilityElement(children: .combine).accessibilityAddTraits(.isHeader)
             .accessibilityFocused($fokus, equals: .frage).id(Bereich.frage)
             .accessibilityIdentifier("fall-frage")
-        Lesefenster(text: f.frage, fach: .deutsch, ort: "fall-vorschau")
-        Zielton(text: f.frage, fach: .deutsch, freigegeben: true, kennung: "fall-startton") {}
+        } else {
+            Text(f.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($fokus, equals: .frage).id(Bereich.frage)
+                .accessibilityIdentifier("fall-frage")
+        }
+        Lesefenster(text: b.gegliedert ? f.aufgeteilt : f.frage, fach: .deutsch, ort: ort)
+    }
+
+    @ViewBuilder private func start(_ b: Fallheft.Blatt) -> some View {
+        if let text = b.orientierung {
+            Label(text, systemImage: "signpost.right").font(.callout)
+        }
+        frage(b, ort: "fall-vorschau")
+        Zielton(text: b.vorlesen, fach: .deutsch, freigegeben: true, kennung: "fall-startton") {}
+            .id(b.gegliedert)
         Text("Überlege zuerst selbst. Dann kannst du zwei Ideen vergleichen.")
         Button {
-            guard bereit, blatt == nil else { return }
+            guard bereit, blatt?.id == b.id else { return }
             auswahl = nil
             unsicher = false
             angefordert = nil
             abgabe = nil
-            let form = heft.fallheft.nächsteForm(k, s.code)
-            senden(.fallprobeV1(heft.fallheft.nächste(k, s.code), .öffnenV2(form, vertauscht: Bool.random())))
+            senden(.fallprobeV1(b.id, .ideenV3))
         } label: {
             Label("Ideen zeigen", systemImage: "arrow.right.circle")
                 .frame(maxWidth: .infinity, minHeight: 44)
         }.buttonStyle(.borderedProminent).accessibilityIdentifier("fall-start")
-        if let e = beleg {
-            Text("Wenn du die letzte Erklärung öffnest, zählt das 24 Stunden lang als Hilfe.")
+        if !b.gegliedert && b.aufgabe.abschnitte.count == 2 {
+            Button("Hilfe · Situation und Frage trennen") {
+                guard bereit, blatt?.id == b.id else { return }
+                senden(.fallprobeV1(b.id, .gliedernV3))
+            }.frame(minHeight: 44).accessibilityIdentifier("fall-gliedern")
+        }
+        if beleg != nil {
+            Text("Wenn du die letzte Erklärung jetzt öffnest, zählt das bei diesem Versuch als Hilfe.")
                 .font(.callout)
             Button("Letzten Vergleich lesen") {
-                guard bereit else { return }
+                guard bereit, blatt?.id == b.id else { return }
+                nacharbeit = false
                 angefordert = heft.fallheft.vergleichsnummer + 1
-                senden(.fallprobeV1(e.blatt.id, .vergleichenV2))
+                senden(.fallprobeV1(b.id, .rückblickV3))
             }.frame(minHeight: 44).accessibilityIdentifier("fall-nachlesen")
         }
     }
@@ -2227,10 +2281,7 @@ struct Fallseite: View {
             Label(text, systemImage: "signpost.right").font(.callout)
                 .accessibilityIdentifier("fall-orientierung")
         }
-        Text(b.aufgabe.frage).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            .accessibilityFocused($fokus, equals: .frage).id(Bereich.frage)
-            .accessibilityIdentifier("fall-frage")
-        Lesefenster(text: b.aufgabe.frage, fach: .deutsch, ort: "fall-lesen")
+        frage(b, ort: "fall-lesen")
         Zielton(text: b.vorlesen, fach: .deutsch, freigegeben: true, kennung: "fall-ton") {}
             .id("fall-audio-\(b.hilfen)")
         ForEach(0..<2, id: \.self) { i in
@@ -2276,8 +2327,13 @@ struct Fallseite: View {
                 .accessibilityFocused($fokus, equals: .hinweis).id(Bereich.hinweis)
                 .accessibilityIdentifier("fall-hinweis")
         }
+        if b.hilfen > 0 {
+            Lesefenster(text: b.hinweise.joined(separator: "\n"), fach: .deutsch, ort: "fall-hilfen")
+        }
         if b.hilfen < b.hilfezahl {
-            let hilfe = ["Gib mir einen Tipp", "Zeig mir das Wissen dazu", "Zeig mir das Beispiel aus der Station"]
+            let hilfe = b.fallbezogen
+                ? ["Gib mir einen Tipp", "Beide Ideen mit der Frage prüfen", "Lösung mit Erklärung zeigen"]
+                : ["Gib mir einen Tipp", "Wissen aus der Station lesen", "Anderes Beispiel aus der Station lesen"]
             Button(hilfe[b.hilfen]) {
                 guard bereit else { return }
                 senden(.fallprobeV1(b.id, .hilfe(b.hilfen + 1)))
@@ -2325,21 +2381,38 @@ struct Fallseite: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 16))
             .accessibilityIdentifier("fall-erklaerung")
-        Zielton(text: e.blatt.aufgabe.frage + "\n" + e.vergleich, fach: .deutsch,
+        Zielton(text: e.lesetext, fach: .deutsch,
                 freigegeben: true, kennung: "fall-vergleichston") {}
-        Lesefenster(text: e.vergleich, fach: .deutsch, ort: "fall-grund")
+        Lesefenster(text: e.lesetext, fach: .deutsch, ort: "fall-grund")
         if let einordnung = e.einordnung {
             Text(einordnung).accessibilityIdentifier("fall-einordnung")
         }
         if !e.selbständig {
-            Text("Probiere es aus").font(.headline)
-            Text(s.auftrag)
-            Lesefenster(text: s.auftrag, fach: .deutsch, ort: "fall-auftrag")
+            Button(nacharbeit ? "Denkauftrag schliessen" : "So kannst du weiterdenken") {
+                nacharbeit.toggle()
+            }.frame(minHeight: 44).accessibilityIdentifier("fall-denken")
+            if nacharbeit {
+                Text(e.denkauftrag).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("fall-denkauftrag")
+                Zielton(text: e.denkauftrag, fach: .deutsch, freigegeben: true,
+                        kennung: "fall-auftragston", bezeichnung: "Denkauftrag") {}
+                Lesefenster(text: e.denkauftrag, fach: .deutsch, ort: "fall-auftrag")
+            }
         }
-        if let ab = e.ab {
-            Text("Wiederholen ab \(Date(timeIntervalSince1970: TimeInterval(ab)), style: .date)")
-        } else {
-            Text("Die Gerätezeit ist unklar. Du kannst auch ohne Termin weiterüben.")
+        TimelineView(.periodic(from: .now, by: 30)) { zeit in
+            let jetzt = Int64(zeit.date.timeIntervalSince1970)
+            switch heft.fallheft.terminstand(k, s.code, jetzt: jetzt) {
+            case .warten(let ab):
+                Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab))
+                    .formatted(date: .abbreviated, time: .shortened))
+            case .fällig:
+                Text("Du kannst den Fall jetzt wiederholen.")
+            case .zeitUnklar:
+                Text("Die Gerätezeit ist unklar. Du kannst auch ohne Termin weiterüben.")
+            case .neu, .offen:
+                EmptyView()
+            }
         }
+        .accessibilityIdentifier("fall-termin")
     }
 }
