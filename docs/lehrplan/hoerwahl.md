@@ -20,7 +20,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 |---:|---|---|
 | 1 | Kleine Minusaufgaben | [Heft 1 Frage 1](fragen-klasse-1.md#1--welche-idee-passt) |
 | 2 | Mengen zum Verdoppeln | [Heft 1 Frage 2](fragen-klasse-1.md#2--stimmt-das) |
-| 3 | Enten am Wasser | [Heft 1 Frage 3](fragen-klasse-1.md#3--welche-idee-passt) |
+| 3 | Tiere zählen | [Heft 1 Frage 3](fragen-klasse-1.md#3--welche-idee-passt) |
 | 4 | Lücken beim Zählen | [Heft 1 Frage 4](fragen-klasse-1.md#4--welche-idee-passt) |
 | 5 | Kleine Plusaufgaben | [Heft 1 Frage 5](fragen-klasse-1.md#5--stimmt-das) |
 | 6 | Plätze und Paare | [Heft 1 Frage 6](fragen-klasse-1.md#6--welche-idee-passt) |
@@ -179,7 +179,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 
 | Thema | Hörname | Fragenheft |
 |---:|---|---|
-| 1 | Sonne und Schatten | [Heft 2 Frage 39](fragen-klasse-2.md#39--stimmt-das) |
+| 1 | Die Stelle im Bild | [Heft 2 Frage 39](fragen-klasse-2.md#39--stimmt-das) |
 | 2 | Blautöne mischen | [Heft 2 Frage 40](fragen-klasse-2.md#40--stimmt-das) |
 | 3 | Spuren entdecken | [Heft 2 Frage 41](fragen-klasse-2.md#41--welche-idee-passt) |
 | 4 | Ein verstecktes Muster | [Heft 2 Frage 42](fragen-klasse-2.md#42--welche-idee-passt) |
@@ -192,7 +192,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 |---:|---|---|
 | 1 | Muster im Band | [Heft 2 Frage 45](fragen-klasse-2.md#45--welche-idee-passt) |
 | 2 | Ein Bauplan | [Heft 2 Frage 46](fragen-klasse-2.md#46--welche-idee-passt) |
-| 3 | Ein Verschluss | [Heft 2 Frage 47](fragen-klasse-2.md#47--welche-idee-passt) |
+| 3 | Zwei Stoffteile verbinden | [Heft 2 Frage 47](fragen-klasse-2.md#47--welche-idee-passt) |
 | 4 | Eine Bahn bauen | [Heft 2 Frage 48](fragen-klasse-2.md#48--welche-idee-passt) |
 | 5 | Ein Wassertropfen | [Heft 2 Frage 49](fragen-klasse-2.md#49--welche-idee-passt) |
 | 6 | Eine Tasche für die Karte | [Heft 2 Frage 50](fragen-klasse-2.md#50--welche-idee-passt) |
@@ -285,7 +285,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 | Thema | Hörname | Fragenheft |
 |---:|---|---|
 | 1 | Sortieren nach zwei Regeln | [Heft 3 Frage 33](fragen-klasse-3.md#33--welche-idee-passt) |
-| 2 | Eine Nachricht teilen | [Heft 3 Frage 34](fragen-klasse-3.md#34--stimmt-das) |
+| 2 | Werbung untersuchen | [Heft 3 Frage 34](fragen-klasse-3.md#34--stimmt-das) |
 | 3 | Muster aus Befehlen | [Heft 3 Frage 35](fragen-klasse-3.md#35--welche-idee-passt) |
 | 4 | Eine Datei auswählen | [Heft 3 Frage 36](fragen-klasse-3.md#36--welche-idee-passt) |
 | 5 | Eine Drehung planen | [Heft 3 Frage 37](fragen-klasse-3.md#37--welche-idee-passt) |
@@ -392,7 +392,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 | 2 | Was ich gerne esse | [Heft 4 Frage 21](fragen-klasse-4.md#21--welche-idee-passt) |
 | 3 | Die Monate | [Heft 4 Frage 22](fragen-klasse-4.md#22--welche-idee-passt) |
 | 4 | Rund um die Tür | [Heft 4 Frage 23](fragen-klasse-4.md#23--stimmt-das) |
-| 5 | Ein Datum verstehen | [Heft 4 Frage 24](fragen-klasse-4.md#24--welche-idee-passt) |
+| 5 | Die Wochentage | [Heft 4 Frage 24](fragen-klasse-4.md#24--welche-idee-passt) |
 | 6 | Auf dem Markt | [Heft 4 Frage 25](fragen-klasse-4.md#25--welche-idee-passt) |
 
 ### Natur, Mensch, Gesellschaft · Luzern und Bern
@@ -456,7 +456,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 |---:|---|---|
 | 1 | Eine Schrittfolge ändern | [Heft 4 Frage 62](fragen-klasse-4.md#62--stimmt-das) |
 | 2 | Auf einer Linie tanzen | [Heft 4 Frage 63](fragen-klasse-4.md#63--welche-idee-passt) |
-| 3 | Der gemeinsame Start | [Heft 4 Frage 64](fragen-klasse-4.md#64--welche-idee-passt) |
+| 3 | Zwei Gruppen tanzen | [Heft 4 Frage 64](fragen-klasse-4.md#64--welche-idee-passt) |
 | 4 | Frei werden im Spiel | [Heft 4 Frage 65](fragen-klasse-4.md#65--welche-idee-passt) |
 | 5 | Zeit im Spiel | [Heft 4 Frage 66](fragen-klasse-4.md#66--welche-idee-passt) |
 | 6 | Laufzeiten vergleichen | [Heft 4 Frage 67](fragen-klasse-4.md#67--welche-idee-passt) |
@@ -542,7 +542,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 | Thema | Hörname | Fragenheft |
 |---:|---|---|
 | 1 | Eine Zahl überprüfen | [Heft 5 Frage 37](fragen-klasse-5.md#37--welche-idee-passt) |
-| 2 | Ein Schritt zu viel | [Heft 5 Frage 38](fragen-klasse-5.md#38--welche-idee-passt) |
+| 2 | Befehle zählen | [Heft 5 Frage 38](fragen-klasse-5.md#38--welche-idee-passt) |
 | 3 | Programme vergleichen | [Heft 5 Frage 39](fragen-klasse-5.md#39--welche-idee-passt) |
 | 4 | Fehler im Ablauf | [Heft 5 Frage 40](fragen-klasse-5.md#40--welche-idee-passt) |
 | 5 | Zwei Meldungen | [Heft 5 Frage 41](fragen-klasse-5.md#41--welche-idee-passt) |
@@ -552,7 +552,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 
 | Thema | Hörname | Fragenheft |
 |---:|---|---|
-| 1 | Lautstärke verändern | [Heft 5 Frage 49](fragen-klasse-5.md#49--stimmt-das) |
+| 1 | Zwei Tonfolgen vergleichen | [Heft 5 Frage 49](fragen-klasse-5.md#49--stimmt-das) |
 | 2 | Betonte Schläge | [Heft 5 Frage 50](fragen-klasse-5.md#50--welche-idee-passt) |
 | 3 | Den Puls hören | [Heft 5 Frage 51](fragen-klasse-5.md#51--welche-idee-passt) |
 | 4 | Rhythmus auf Zeit | [Heft 5 Frage 52](fragen-klasse-5.md#52--welche-idee-passt) |
@@ -654,7 +654,7 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 | 2 | Das Wetter erraten | [Heft 6 Frage 26](fragen-klasse-6.md#26--welche-idee-passt) |
 | 3 | Meine Pläne | [Heft 6 Frage 27](fragen-klasse-6.md#27--welche-idee-passt) |
 | 4 | Einen Grund nennen | [Heft 6 Frage 28](fragen-klasse-6.md#28--welche-idee-passt) |
-| 5 | Etwas verneinen | [Heft 6 Frage 29](fragen-klasse-6.md#29--stimmt-das) |
+| 5 | Eine Zugmeldung verstehen | [Heft 6 Frage 29](fragen-klasse-6.md#29--stimmt-das) |
 | 6 | Einen Termin verschieben | [Heft 6 Frage 30](fragen-klasse-6.md#30--welche-idee-passt) |
 
 ### Natur, Mensch, Gesellschaft · Luzern und Bern
@@ -736,4 +736,4 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 
 ## Zuordnung
 
-Die Hörnamen gehören zu den 390 aktiven Lernseiten im Produktstand 36080c38e3546098a10bb5784ecc6e12ef664f0a. Jedes Kantonsprofil bietet 378 davon an. Die Position im Fach zählt ab eins. Der Heftcode bleibt in beiden Profilen gleich. Die Zuordnung belegt keine Prüfung der Aussprache oder des Verstehens mit Kindern.
+Die Hörnamen gehören zu den 390 aktiven Lernseiten im Produktstand ff9de99f4f6fe350f978d1805510904044316ed3. Jedes Kantonsprofil bietet 378 davon an. Die Position im Fach zählt ab eins. Der Heftcode bleibt in beiden Profilen gleich. Die Zuordnung belegt keine Prüfung der Aussprache oder des Verstehens mit Kindern.
