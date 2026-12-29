@@ -1,12 +1,12 @@
 # Selber ausprobieren · 24 Karten für die Klassen 1 bis 6
 
-[App d2d4df5](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5) · [Fach und Klasse](weiterwahl.md) · [Aufgaben in der App](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) · [Bedienung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/App/Chnobel/Views/StationenView.swift)
+[App 601ac62](https://github.com/mrdevn4ever-sys/learning-game-m/commit/601ac621647d2047b4292f608b622982c99e1d48) · [Fach und Klasse](weiterwahl.md) · [Aufgaben in der App](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Stationsplus.swift) · [Bedienung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/App/Chnobel/Views/StationenView.swift)
 
 Öffne ein Fach und wähle «Selbst ausprobieren». Schau dir das Beispiel erst an, wenn du eine eigene Idee hast. Versuche danach die kleine Änderung. Dein Ergebnis kann anders aussehen oder klingen. Halte fest, woran du den Unterschied merkst.
 
 Für die Gestaltung genügen einfache Materialien. Besprich die Auswahl mit einer erwachsenen Person. Plane die Sportideen im Sitzen mit den Fingern oder auf Papier. Bei Musik kannst du die Bewegung mit den Augen verfolgen oder einen Takt mit dem Finger zeigen.
 
-Der Abschnitt für Begleitpersonen ergänzt jede Karte um eine weitere Frage für das Gespräch. Die App zeigt die Kinderaufgabe. Die Verweise LU und BE führen jeweils zur ersten hinterlegten Seite der zugehörigen Station. Die Karten greifen einen Teil der Tätigkeit auf. Ihre Zuordnung ist im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628933) geprüft. Ein Nachweis der praktischen Ausführung durch ein Kind ist damit nicht verbunden.
+Nach dem zweiten Vergleich kannst du «Eine neue Idee ausprobieren» wählen. Zeige oder erkläre deine Idee, bevor du die mögliche Lösung öffnest. Für beide Versuche gibt es einen eigenen Tipp. [Was beim Gegenlesen auffiel](praxisvergleich.md) steht in den Hinweisen für Erwachsene. Die Verweise LU und BE führen jeweils zur ersten hinterlegten Seite der zugehörigen Station. Die Karten greifen einen Teil der Tätigkeit auf. Ihre Zuordnung ist im [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487908324) geprüft. Ein Nachweis der praktischen Ausführung durch ein Kind ist damit nicht verbunden.
 
 ## 1. Klasse
 
@@ -37,9 +37,34 @@ Mein Blatt raschelt, wenn es flattert. In der Hand knistert es. Beim Drücken en
 Öffne die Kugel. Schüttle das zerknitterte Blatt so wie das glatte Blatt am Anfang.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Halte das Blatt wieder an derselben Stelle. Schüttle es gleich stark. Was hörst du jetzt?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Schau und höre. Mein Blatt hat jetzt Falten. Beim gleichen Schütteln raschelt es bei mir leiser.
+
+</details>
+
+**Eine neue Idee**
+
+Wie machst du mit diesem Blatt noch einen anderen Klang? Zeige, wo sich das Papier bewegt.
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Halte das Blatt an einer Seite fest. Was kann die andere Hand tun?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich schnippe gegen eine Ecke. Es macht kurz «paff». Die Ecke zittert.
 
 </details>
 
@@ -48,11 +73,7 @@ Schau und höre. Mein Blatt hat jetzt Falten. Beim gleichen Schütteln raschelt 
 
 **Worauf achten?** Den Klang mit der Bewegung des Blatts verbinden.
 
-**Zusatzfrage**
-
-Wie bekommst du mit demselben Blatt einen dritten Klang? Zeig auf die Stelle, die sich bewegt.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L31)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L31)
 
 </details>
 
@@ -83,9 +104,34 @@ Bei mir folgt auf zwei Punkte ein Strich. Er ist lang, weil der Stift beim Gleit
 Sprich im gleichen Takt. Lass den Stift bei «hui» nur halb so weit gleiten.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Zeige mit dem Finger, wo der erste Strich beginnt und wo seine Mitte liegt. Sprich «hui» wieder gleich lang.
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Zeige auf beide Spuren. Bei mir blieben die zwei Punkte gleich. Jetzt ist der Strich kürzer.
+
+</details>
+
+**Eine neue Idee**
+
+Zeige auf eine Stelle und sprich den passenden Klang. Wie kann jemand die Spur weiterzeichnen?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Fahre ein ganzes «Hopp, hopp, hui» mit dem Finger nach. Wo fängt es wieder an?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Zum Strich sage ich «hui». Danach kommen wieder zwei Punkte für «Hopp, hopp» und ein Strich für «hui».
 
 </details>
 
@@ -94,11 +140,7 @@ Zeige auf beide Spuren. Bei mir blieben die zwei Punkte gleich. Jetzt ist der St
 
 **Worauf achten?** Kurze und lange Handbewegungen an der Spur erkennen.
 
-**Zusatzfrage**
-
-Zeige auf eine Stelle deiner Zeichnung und sprich dazu den passenden Klang. Kann ein anderes Kind die Spur weiterführen?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L24)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L24)
 
 </details>
 
@@ -129,9 +171,34 @@ Ich wähle das Frotteetuch. Die kleinen Schlingen fühlen sich weich an wie ein 
 Lass die Tücher liegen. Lege nur ein Blatt Papier über den Schlafplatz. Lass die Maus wieder dorthin laufen.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Streich über das Papier. Hebe eine Ecke und fühle gleich darunter. Was spürst du nur mit dem Finger direkt auf dem Tuch?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Spüre den Platz noch einmal. Bei mir ist er jetzt glatt. Die Schlingen liegen unter dem Papier.
+
+</details>
+
+**Eine neue Idee**
+
+Beschreibe dein Tuch so, dass jemand es mit geschlossenen Augen finden kann. Was fühlt die Hand?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Fahre einmal langsam und einmal schnell über das Tuch. Bleibt die Fingerkuppe irgendwo hängen?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Mein Tuch hat viele winzige weiche Schlaufen. Wenn ich darüberstreiche, kitzeln sie ein wenig.
 
 </details>
 
@@ -140,11 +207,7 @@ Spüre den Platz noch einmal. Bei mir ist er jetzt glatt. Die Schlingen liegen u
 
 **Worauf achten?** Eine Tastbeobachtung mit einer erkennbaren Eigenschaft des Stoffs verbinden.
 
-**Zusatzfrage**
-
-Wie beschreibst du den Stoff einer Person, die das Tuch nicht sehen kann?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L21)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L21)
 
 </details>
 
@@ -175,9 +238,34 @@ Meine Finger wachsen aus der Faust. Erst oben wippen sie. So sehe ich, wie der W
 Spiele die drei Wörter noch einmal. Nur der Wind ist jetzt ganz schwach.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Stell dir vor, nur ein paar Blätter spüren den Wind. Was kannst du an deiner Bewegung kleiner machen?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Bleibt der Baum gleich gross? Bei mir zittern nur die Fingerspitzen.
+
+</details>
+
+**Eine neue Idee**
+
+Füge nach dem Wind das Wort «Ruhe» an. Woran erkennt jemand den letzten Teil?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Spiele Wind und Ruhe direkt nacheinander. Was ändert sich an den Zweigen?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Bei «Wind» wackeln meine Fingerspitzen. Bei «Ruhe» bleibt die Hand als Baum ganz still.
 
 </details>
 
@@ -186,11 +274,7 @@ Bleibt der Baum gleich gross? Bei mir zittern nur die Fingerspitzen.
 
 **Worauf achten?** Zu jedem Liedbild eine erkennbare Bewegung finden.
 
-**Zusatzfrage**
-
-Füge nach dem Wind noch das Wort «Ruhe» an. Woran erkennt jemand den letzten Teil?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L11)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L11)
 
 </details>
 
@@ -223,9 +307,34 @@ Ich beginne auf 1, 5, 7 und 8. Die halbe Note dauert hier vier Schläge. Darum b
 Drehe nur die Reihenfolge um. Summe zu 1 1 2 4. Tippe gleich schnell weiter.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Zeichne acht Kästchen. Ziehe für jeden Ton einen Bogen über so viele Kästchen, wie er dauert. Wo beginnt jeder Bogen?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Zähle die Anfänge mit. Ich starte auf 1, 2, 3 und 5. Der letzte Ton reicht von 5 bis 8.
+
+</details>
+
+**Eine neue Idee**
+
+Ein Schlag zählt als Achtelnote. Ohne Pausen beginnen Töne auf 1, 2, 3 und 5. Der letzte dauert bis zum Ende der 8. Wie heissen die vier Notenwerte?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Zähle die Kästchen unter jedem Bogen. Zwei Achtelnoten dauern zusammen eine Viertelnote. Wie viele ergeben eine halbe Note?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Die ersten beiden Töne dauern je einen Schlag, dann folgen zwei und vier Schläge. Das sind zwei Achtelnoten, eine Viertelnote und eine halbe Note.
 
 </details>
 
@@ -234,11 +343,7 @@ Zähle die Anfänge mit. Ich starte auf 1, 2, 3 und 5. Der letzte Ton reicht von
 
 **Worauf achten?** Vier Einsätze von acht gleichmässigen Schlägen unterscheiden. Ein Schlag steht hier für eine Achtelnote.
 
-**Zusatzfrage**
-
-Lege acht Fingerplätze fest. Zeige an den Plätzen 1, 5, 7 und 8, wo ein neuer Ton beginnt. Kannst du das Muster nun mit den Notenwerten benennen?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L24)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L24)
 
 </details>
 
@@ -269,9 +374,34 @@ Am Rand sehe ich die Linie gut. Im Busch kreuzen so viele Striche die Spur, dass
 Zeichne die Szene noch einmal. Ändere nur den Weg. Lass die Spur in einem Bogen am Busch vorbeilaufen.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Fahre die neue Spur rückwärts ab. Achte auf die Stelle, die dem Busch am nächsten ist. Wo musst du raten?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Folge der Spur wieder rückwärts. Bei mir komme ich ohne Raten zur Schnecke. Jetzt kreuzt kein Zweig den Weg.
+
+</details>
+
+**Eine neue Idee**
+
+Wie machst du die Spur im Busch sichtbar, wenn sie weiter mitten hindurch führen muss?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Vergleiche die Breite der Spur mit den dünnen Strichen der Zweige.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich zeichne die Spur als dicke Linie zwischen all den feinen Zweigen. So sehe ich auch an Kreuzungen, wo sie weitergeht.
 
 </details>
 
@@ -280,11 +410,7 @@ Folge der Spur wieder rückwärts. Bei mir komme ich ohne Raten zur Schnecke. Je
 
 **Worauf achten?** Eine gezielte Linie in einer gekritzelten Fläche verfolgen.
 
-**Zusatzfrage**
-
-Wie könntest du die Spur im Busch sichtbar machen, wenn sie weiter durch den Busch führen muss?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L25)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L25)
 
 </details>
 
@@ -315,9 +441,34 @@ Mein Finger sinkt im lockeren Knäuel tiefer ein. Zwischen den Falten ist Platz 
 Knete nur den Papierknäuel zu einer festeren Kugel. Drücke dann wieder gleich sanft auf beide Kissen.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Drücke wieder mit nur einem Finger. Wie tief sinkt er jetzt in die Kugel ein?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche mit dem flachen Papier. Mein Knäuel gibt jetzt weniger nach als vorher. Die Falten liegen dichter beieinander.
+
+</details>
+
+**Eine neue Idee**
+
+Wo brauchst du im Nest das weiche Kissen? Wofür nimmst du das festere?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Denk an den Platz für die Eier und an den Rand. Was soll dort jeweils passieren?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Das weiche Kissen polstert die Mitte. Das festere stützt den Rand, damit die Eier im Nest bleiben.
 
 </details>
 
@@ -326,11 +477,7 @@ Vergleiche mit dem flachen Papier. Mein Knäuel gibt jetzt weniger nach als vorh
 
 **Worauf achten?** Nachgiebigkeit an Papierproben vergleichen. Das eigene Nest ist eine weitere Gestaltungsaufgabe.
 
-**Zusatzfrage**
-
-Wo würdest du die weiche Probe in einem Nest verwenden? Wozu könnte sich die festere Probe eignen?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L6)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L6)
 
 </details>
 
@@ -338,14 +485,14 @@ Wo würdest du die weiche Probe in einem Nest verwenden? Wozu könnte sich die f
 
 Bewegung und Sport · Station «Reifen auf der Blumenwiese» · BS.1.B.1.1b · [LU](https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=14) · [BE](https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=14)
 
-Setz dich an den Tisch. Male unten einen Kreis links, in der Mitte zwei nebeneinander und oben einen rechts. Hüpfe mit den Zeigefingern von unten nach oben. Pro Reihe gilt ein Hüpfer.
+Male im Sitzen unten einen Kreis links, in der Mitte zwei nebeneinander, oben einen rechts. Starte vor der unteren Blattkante. Hüpfe pro Reihe einmal. In jeden Kreis kommt genau ein Zeigefinger.
 
-**Wie viele Hüpfer brauchst du für die vier Kreise? Wo landen beide Finger zusammen?**
+**Wie viele Hüpfer brauchst du für die vier Kreise? In welcher Reihe landen zwei Finger gleichzeitig?**
 
 <details>
 <summary>Tipp zeigen</summary>
 
-Dein linker Finger ist der linke Fuss. Stell dir vor, jeder Kreis ist eine Pfütze. Triff alle Pfützen einer Reihe gleichzeitig.
+Links hüpft dein linker Finger, rechts dein rechter. Triff alle Kreise einer Reihe auf einmal.
 
 </details>
 
@@ -361,9 +508,34 @@ Ich brauche drei Hüpfer. In der Mitte liegen zwei Kreise nebeneinander. Darum l
 Male nur in der obersten Reihe einen Kreis links dazu. Hüpfe die Spur mit den Fingern noch einmal.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Fahre von Reihe zu Reihe. Zähle erst die Reihen, dann die Finger, die in jeder Reihe landen.
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
-Zähle die Hüpfer und die Stellen mit zwei Fingern. Ich hüpfe wieder dreimal. Nun landen in der Mitte und oben beide Finger zusammen.
+Ich hüpfe wieder dreimal. Jetzt landen in der Mitte und oben zwei Finger gleichzeitig, jeder in seinem Kreis.
+
+</details>
+
+**Eine neue Idee**
+
+Zeichne oben eine vierte Reihe. Probiere dort zuerst einen Kreis, dann zwei nebeneinander. Wie viele Finger landen jeweils? Wie viele Hüpfer brauchst du nun?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Ein Kreis ist ein Platz für genau einen Finger. Zähle die Reihen bei jedem Versuch neu.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Im einzelnen Kreis landet ein Finger. Bei zwei Kreisen landen zwei Finger gleichzeitig. Beide Male brauche ich für die ganze Spur vier Hüpfer.
 
 </details>
 
@@ -372,11 +544,7 @@ Zähle die Hüpfer und die Stellen mit zwei Fingern. Ich hüpfe wieder dreimal. 
 
 **Worauf achten?** Die Zahl der Landungen von der Zahl der eingesetzten Finger trennen.
 
-**Zusatzfrage**
-
-Zeichne eine Reihe hinzu. Welche zwei Landemöglichkeiten gibt es für die Finger? Zeige beide.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L18)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L18)
 
 </details>
 
@@ -409,9 +577,34 @@ Ich höre wieder zwei «ta» und ein «dum». Dieses kurze Muster ist mein Motiv
 Ändere nur das Tempo nach dem Halt. Der Zug fährt dort jetzt langsamer als am Anfang.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Tippe bei jeder Silbe mit. Vergleiche die Abstände zwischen den Silben vor und nach dem Halt.
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche die beiden Fahrten. Bei mir dauern die letzten zwei «ta ta dum» nun länger als die ersten zwei. Das Motiv ist gleich geblieben.
+
+</details>
+
+**Eine neue Idee**
+
+Stell dir einen Weg vor, auf dem du warten musst. Erfinde zwei kurze Klangteile mit einem Halt dazwischen. Was bleibt gleich?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Denk an Schritte vor und nach einer roten Ampel. Wähle zwei Silben für die Schritte.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich gehe «tipp tapp, tipp tapp». An der Ampel warte ich. Bei Grün gehe ich schneller «tipp tapp, tipp tapp». Die Silben bleiben gleich.
 
 </details>
 
@@ -420,11 +613,7 @@ Vergleiche die beiden Fahrten. Bei mir dauern die letzten zwei «ta ta dum» nun
 
 **Worauf achten?** Ein Motiv über die Pause hinweg erkennen. Die vorgegebene Zugfahrt allein sagt noch nichts über eine eigene Komposition aus.
 
-**Zusatzfrage**
-
-Erinnere dich an einen Weg, auf dem du warten musstest. Erfinde zwei kurze Klangteile dazu. Was bleibt gleich?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L6)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Musikinhalt3.swift#L6)
 
 </details>
 
@@ -455,9 +644,34 @@ Rechts wirkt der Regen für mich stärker. Mit mehr Druck hat die Mine dunklere 
 Zeichne das Fenster noch einmal. Ändere nur den Druck auf der rechten Seite. Drücke dort so leicht auf wie links.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Wähle aus jeder Scheibe einen Strich. Decke die anderen ab. Welcher der beiden wirkt dunkler?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche je einen Strich pro Scheibe. Bei mir sind jetzt beide hell. Der Unterschied im Regen ist fast verschwunden.
+
+</details>
+
+**Eine neue Idee**
+
+Schau das erste Fenster an. Wie zeichnest du einen Strich, dessen Helligkeit zwischen den beiden ersten liegt?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Zeichne mehrere Probestriche mit verschiedenem Druck. Lege sie neben die beiden ersten Striche.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich drücke etwas fester als zuerst links und weniger fest als zuerst rechts. Ich wähle den Strich, der heller als der rechte und dunkler als der linke wirkt.
 
 </details>
 
@@ -466,11 +680,7 @@ Vergleiche je einen Strich pro Scheibe. Bei mir sind jetzt beide hell. Der Unter
 
 **Worauf achten?** Unterschiedlichen Druck als Ursache verschiedener Helligkeit erproben.
 
-**Zusatzfrage**
-
-Kannst du einen dritten Strich zeichnen, der zwischen den beiden Helligkeiten liegt?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L26)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L26)
 
 </details>
 
@@ -501,9 +711,34 @@ Auf dem ebenen Papier rollt der Stift leicht. Am hohen Rand des Gummis bleibt er
 Versetze nur den Gummi neben die Strecke. Starte den Stift am selben Ort und rolle ihn gleich langsam.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Schau auf das Ende des Stifts. Kommt es am Gummi vorbei? Wo musst du den Stift noch anheben?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Bleibt der Weg bis zur Leseecke frei? Mein Stift kommt nun ohne Anheben ans Ziel. So könnte ein Wagen die Bücher durch einen ebenen Gang bringen.
+
+</details>
+
+**Eine neue Idee**
+
+Der Gummi bleibt im Weg. Wie könnte der Wagen trotzdem weiterrollen? Zeichne die Strecke von der Seite.
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Zeige mit dem Finger einen Weg vom Boden zur Oberkante und wieder hinunter, ohne eine Stufe zu machen.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich zeichne eine lange Rampe. Sie steigt flach an, führt über den Gummi und auf der anderen Seite wieder hinunter.
 
 </details>
 
@@ -512,11 +747,7 @@ Bleibt der Weg bis zur Leseecke frei? Mein Stift kommt nun ohne Anheben ans Ziel
 
 **Worauf achten?** Erklären, an welcher Stelle eine Rolle nützt und wo das vereinfachte Modell an Grenzen kommt.
 
-**Zusatzfrage**
-
-Wie könnte die Stufe bleiben und der Wagen trotzdem weiterrollen? Zeichne deine Idee dazu.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L36)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L36)
 
 </details>
 
@@ -547,9 +778,34 @@ Meine Fingerspitze wandert nach vorn. Mein Handgelenk bleibt am selben Ort, weil
 Spiele den Roboter noch einmal. Strecke nach dem Halt diesmal nur den Daumen aus.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Lege eine Blattecke neben dein Handgelenk. Achte beim Strecken des Daumens auch auf den Zeigefinger.
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche die Zeichen. Bei mir bleibt das Handgelenk wieder am Ziel. Diesmal zeigt der Daumen zur Seite und der Zeigefinger bleibt eingerollt.
+
+</details>
+
+**Eine neue Idee**
+
+Zeige mit deiner Hand das Gegenteil. Wie kann der Finger seine Form behalten, während sich der Arm bewegt?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Vergleiche den Abstand von der Fingerspitze zur eigenen Handfläche und zum Tischrand.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich lasse den Zeigefinger gekrümmt und schiebe den Arm vor. Der Finger bleibt gleich gebogen. Sein Abstand zum Tischrand ändert sich.
 
 </details>
 
@@ -558,11 +814,7 @@ Vergleiche die Zeichen. Bei mir bleibt das Handgelenk wieder am Ziel. Diesmal ze
 
 **Worauf achten?** Die Bewegung von Hand und Finger getrennt wahrnehmen.
 
-**Zusatzfrage**
-
-Kannst du am Modell zeigen, wie der Finger seine Form behält, während sich der ganze Arm bewegt?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L7)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L7)
 
 </details>
 
@@ -595,9 +847,34 @@ Auf zwei und vier höre ich beides. Die Drei bleibt leer, weil dort die Stimme p
 Verschiebe nur die Sprechpause in beiden Takten von drei auf zwei. Klatsche wie zuvor.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Male vier Plätze. Trage zuerst das Klatschen ein. Setze dann bei jedem gesprochenen «ta» einen Punkt. Bleibt ein Platz leer?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
-Auf zwei höre ich jetzt nur das Klatschen. Auf vier höre ich beides. Das erste Klatschen jedes Takts klingt also allein. Der Backbeat bleibt gleich.
+Auf zwei höre ich nur das Klatschen. Auf vier höre ich beides. Auf eins und drei höre ich nur die Stimme. Es gibt keinen ganz stillen Schlag mehr. Der Backbeat bleibt gleich.
+
+</details>
+
+**Eine neue Idee**
+
+Klatsche weiter auf zwei und vier. Setze die Sprechpause diesmal auf eins. Wann hörst du nur die Stimme?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Schau zuerst auf die Plätze ohne Klatschen. Auf welchem davon sprichst du noch?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Nur auf drei höre ich die Stimme allein. Auf eins pausiere ich. Auf zwei und vier klatsche und spreche ich.
 
 </details>
 
@@ -606,11 +883,7 @@ Auf zwei höre ich jetzt nur das Klatschen. Auf vier höre ich beides. Das erste
 
 **Worauf achten?** Grundschlag, Betonung und Sprechpause getrennt zeigen.
 
-**Zusatzfrage**
-
-Lass die Hände auf zwei und vier. Kannst du eine neue Pause setzen und vorher sagen, wann du nur die Stimme hören wirst?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L37)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Musikinhalt2.swift#L37)
 
 </details>
 
@@ -620,7 +893,7 @@ Bildnerisches Gestalten · Station «Suchbild für eine kleine Maus» · BG.1.A.
 
 Zeichne zwei gleiche Rahmen. Setze in jede Mitte einen Stern. Verteile acht kleine Kreuze im ersten Rahmen am Rand, im zweiten dicht um den Stern. Lass ihn ganz sichtbar.
 
-**Welches Bild gefällt dir als kniffliges Suchbild besser? Wie hilft die Anordnung beim Verstecken?**
+**In welchem Bild hebt sich der Stern für dich weniger ab? Was siehst du direkt neben seinen Zacken?**
 
 <details>
 <summary>Tipp zeigen</summary>
@@ -632,7 +905,7 @@ Decke die Bilder mit der Hand ab. Gib sie kurz frei. Zeige darauf, wo dein Blick
 <details>
 <summary>Eine mögliche Beobachtung</summary>
 
-Ich wähle das zweite Bild. Die vielen kurzen Striche neben den Zacken machen es mir schwer, den Umriss des Sterns zu erkennen.
+Im zweiten Bild erkenne ich den Rand des Sterns schlechter. Die vielen kurzen Striche der Kreuze liegen dicht bei den Zacken.
 
 </details>
 
@@ -641,9 +914,34 @@ Ich wähle das zweite Bild. Die vielen kurzen Striche neben den Zacken machen es
 Kopiere das zweite Bild. Ändere nur die Form der acht Nachbarn. Setze kleine Kreise an die Plätze der Kreuze.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Vergleiche die Ränder der Kreise und die Zacken des Sterns. Wo erkennst du den Umriss besser?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Schau die beiden Suchbilder kurz an. Bei mir fällt der Stern zwischen Kreisen eher auf, weil er als einzige Form Spitzen hat.
+
+</details>
+
+**Eine neue Idee**
+
+Vergleiche die beiden Bilder mit engen Nachbarn. Was blieb am Stern gleich? Welche Nachbarn machen es dir schwerer, seine Form zu erkennen?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Fahre mit dem Finger um den Stern. Achte auf Striche, die fast in die gleiche Richtung laufen wie eine Zacke.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Mein Stern blieb gleich gross und in der Mitte. Bei den Kreuzen lenken mich die kurzen geraden Striche neben den Zacken ab.
 
 </details>
 
@@ -652,11 +950,7 @@ Schau die beiden Suchbilder kurz an. Bei mir fällt der Stern zwischen Kreisen e
 
 **Worauf achten?** Den Einfluss der Anordnung vom Einfluss der Form unterscheiden.
 
-**Zusatzfrage**
-
-Was war am Stern immer gleich? Zeige genau, welche Nachbarn ihn in einem Bild schwerer auffindbar machen.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L13)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L13)
 
 </details>
 
@@ -687,9 +981,34 @@ Mein Schild steht von selbst. Beim Lesen verschmelzen die Punkte über dem ü. I
 Radiere die beiden Punkte über dem ü aus und zeichne sie etwas weiter auseinander. Lass das Schild am selben Platz stehen.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Markiere deinen Platz zum Lesen. Schau nach der Änderung von dort auf das ü. Was kannst du unterscheiden?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Schau von derselben Stelle auf das Schild. Bei mir stehen die Punkte jetzt weiter auseinander. Ich erkenne beide und das Schild steht immer noch allein.
+
+</details>
+
+**Eine neue Idee**
+
+Was prüfst du mit dem Abstand der beiden Punkte? Wie kannst du die andere Eigenschaft des Schildes einzeln testen?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Trenne das, was du beim Lesen siehst, von dem, was passiert, wenn du das Schild loslässt.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich prüfe, ob ich die Punkte besser erkenne. Für den Stand lasse ich die Schrift gleich, stelle die Füsse des Zelts weiter auseinander und lasse los.
 
 </details>
 
@@ -698,11 +1017,7 @@ Schau von derselben Stelle auf das Schild. Bei mir stehen die Punkte jetzt weite
 
 **Worauf achten?** Vermutung und Beobachtung zu Standfestigkeit und Lesbarkeit auseinanderhalten.
 
-**Zusatzfrage**
-
-Welche Eigenschaft hast du durch die weiter auseinanderliegenden Punkte geprüft? Welche braucht einen anderen Versuch?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt2.swift#L14)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt2.swift#L14)
 
 </details>
 
@@ -710,7 +1025,7 @@ Welche Eigenschaft hast du durch die weiter auseinanderliegenden Punkte geprüft
 
 Bewegung und Sport · Station «Halb oder ganz gedreht?» · BS.2.A.1.2d · [LU](https://lu.lehrplan.ch/container/LU_DE_Fachbereich_BS.pdf#page=17) · [BE](https://be.lehrplan.ch/container/BE_DE_Fachbereich_BS.pdf#page=17)
 
-Zeichne im Sitzen einen Pfeil auf einen Zettel. Die Spitze zeigt zu dir. Drehe den Zettel um seine Mitte zweimal je eine halbe Runde in dieselbe Richtung.
+Zeichne im Sitzen einen Pfeil auf einen Zettel. Seine Spitze zeigt, wohin die Figur schaut. Sie zeigt zu dir. Drehe den Zettel flach um seine Mitte zweimal je eine halbe Runde in dieselbe Richtung.
 
 **Wohin schaut die Figur nach jeder halben Drehung? Wie weit hat sie sich insgesamt gedreht?**
 
@@ -733,9 +1048,34 @@ Erst schaut sie von mir weg, dann wieder zu mir. Zwei halbe Drehungen in dieselb
 Starte wieder mit der Spitze zu dir. Ändere nur bei der zweiten halben Drehung die Drehrichtung.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Fahre den Weg der Spitze mit dem Finger nach. Geht die Spitze über dieselbe Seite des Tisches zurück?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche den Weg und das Ziel der Spitze. Sie zeigt wieder zu mir. Diesmal kehrt sie auf demselben Halbkreis zurück, statt den Kreis zu vollenden.
+
+</details>
+
+**Eine neue Idee**
+
+Die Spitze zeigt jetzt von dir weg. Sie soll zu dir zeigen. Wie drehst du den Zettel flach auf dem Tisch auf dem kürzesten Weg ans Ziel? Geht es auch andersherum?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Markiere den Start und das Ziel der Spitze. Folge dem Kreis von beiden Seiten bis zum Ziel.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Eine halbe Drehung reicht. Linksherum und rechtsherum sind die beiden Halbkreise gleich lang.
 
 </details>
 
@@ -744,11 +1084,7 @@ Vergleiche den Weg und das Ziel der Spitze. Sie zeigt wieder zu mir. Diesmal keh
 
 **Worauf achten?** Drehweg und Endrichtung der Figur unterscheiden.
 
-**Zusatzfrage**
-
-Welcher Weg ergibt dieselbe Blickrichtung, wenn die Figur auf der anderen Seite startet? Zeige es mit dem Pfeil.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L44)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Sportinhalt1.swift#L44)
 
 </details>
 
@@ -781,9 +1117,34 @@ Für mich klingt das «u» dunkler. Meine Lippen werden rund und die Zunge beweg
 Ersetze nur das «u» durch «a». Beginne wieder mit demselben leisen «i».
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Wechsle langsam zwischen «i» und «a». Achte auf deinen Unterkiefer. Was macht er beim «u» anders?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche deine Mundbewegung und den Klang. Beim «a» öffne ich den Mund weiter als beim «u». Das «a» klingt für mich offener.
+
+</details>
+
+**Eine neue Idee**
+
+Zeige mit der Hand, wie die Tonhöhe beim Wechsel von «i» zu «a» verlaufen soll. Wie kannst du sie prüfen?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Stell dir vor, deine Hand steigt mit einem höheren Ton. Was soll sie bei deinem Wechsel tun?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich halte die Hand auf gleicher Höhe. Ich vergleiche beide Laute mit demselben Ton auf einem Klavier. Der Klang darf sich dabei ändern.
 
 </details>
 
@@ -792,11 +1153,7 @@ Vergleiche deine Mundbewegung und den Klang. Beim «a» öffne ich den Mund weit
 
 **Worauf achten?** Klangfarbe und Tonhöhe getrennt beschreiben.
 
-**Zusatzfrage**
-
-Zeige mit der Hand, welche Eigenschaft des Tons gleich bleiben sollte. Wie könntest du prüfen, ob dir das gelungen ist?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L21)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L21)
 
 </details>
 
@@ -827,9 +1184,34 @@ Links wirkt die Dose beleuchtet. Zwischen den Strichen bleibt viel Papier weiss.
 Schraffiere eine zweite gleiche Dose. Kehre nur die Folge der Strichabstände um. Beginne links mit den engsten Strichen.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Halte beide Dosen eine Armlänge weg. Wo siehst du jeweils am meisten weisses Papier zwischen den Strichen?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Halte die Bilder nebeneinander. Bei mir ist die helle Seite nach rechts gewandert. Die Striche selbst sind auf beiden Dosen gleich dunkel.
+
+</details>
+
+**Eine neue Idee**
+
+Wie müssen die Abstände verlaufen, wenn du die Dose in der Mitte am hellsten zeigen möchtest?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Denke dir die Dose in drei Streifen geteilt. In welchem Streifen soll am meisten Papier frei bleiben?
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+In der Mitte lasse ich die grössten Lücken. Zu beiden Rändern hin zeichne ich die Striche immer enger. Ich drücke überall gleich fest.
 
 </details>
 
@@ -838,11 +1220,7 @@ Halte die Bilder nebeneinander. Bei mir ist die helle Seite nach rechts gewander
 
 **Worauf achten?** Den Strichabstand verändern und die Stärke der einzelnen Striche möglichst konstant halten.
 
-**Zusatzfrage**
-
-Wie müsste der Abstand verlaufen, wenn du die Dose in der Mitte am hellsten zeigen möchtest?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L28)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L28)
 
 </details>
 
@@ -852,7 +1230,7 @@ Textiles und Technisches Gestalten · Station «Taschen für flinke Hände» · 
 
 Greife in eine Jackentasche. Zeichne eine Tasche für Spielkarten so gross wie deine Hand auf Papier. Markiere oben die Öffnung. Lege das Blatt hin und spiele den Griff mit deiner Hand nach.
 
-**Wie unterscheidet sich die Richtung deines Griffs bei der Jacke und beim Entwurf? Wo musst du das Handgelenk drehen?**
+**Vergleiche beide Griffe. Aus welcher Richtung kommt deine Hand jeweils? Musst du das Handgelenk drehen?**
 
 <details>
 <summary>Tipp zeigen</summary>
@@ -873,9 +1251,34 @@ In die Jackentasche greife ich von der Seite. Bei der gezeichneten Tasche muss i
 Zeichne dieselbe Tasche erneut. Verlege nur die gleich lange Öffnung an die Seite deiner Schreibhand. Spiele den Griff nochmals nach.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Zeichne von deiner Schreibhand aus einen Pfeil in die neue Öffnung. Folge ihm langsam. Was macht dein Handgelenk?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Vergleiche die Richtung deiner Finger. Bei mir zeigt die Hand nun wie bei der Jacke von der Seite ins Fach. Ob die Karten darin halten, müsste ich an einer echten Tasche testen.
+
+</details>
+
+**Eine neue Idee**
+
+Wie könntest du mit einer gefalteten Papiertasche prüfen, ob du eine Spielkarte gut herausziehen kannst?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Bringe die Öffnung an die geplante Stelle. Überlege, was während des Tests gleich bleiben muss.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich lege dieselbe Karte nacheinander in zwei gleich grosse Papiertaschen. Bei einer ist die Öffnung oben, bei einer seitlich. Ich ziehe die Karte jeweils mit derselben Hand heraus.
 
 </details>
 
@@ -884,11 +1287,7 @@ Vergleiche die Richtung deiner Finger. Bei mir zeigt die Hand nun wie bei der Ja
 
 **Worauf achten?** Öffnungsrichtung und Bewegung der Hand aufeinander beziehen. Ein Papierentwurf hält noch keine Karten fest.
 
-**Zusatzfrage**
-
-Wie könntest du mit einer gefalteten Papiertasche prüfen, ob sich die Karten gut herausnehmen lassen?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L11)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L11)
 
 </details>
 
@@ -898,7 +1297,7 @@ Bewegung und Sport · Station «Punkt trotz Aus?» · BS.4.A.1.e · [LU](https:/
 
 Male im Sitzen ein Feld. Die Linie zählt mit. Lege einen Papierball knapp ausserhalb hin. Dein Team bekam dafür einen Punkt. Bei einem Aus verfällt der Punkt und das andere Team bekommt den Ball.
 
-**Was siehst du am Rand? Spiele beide Teams. Wie meldest du den eigenen Fehler und wie reagiert die Gegenseite?**
+**Was siehst du am Rand? Melde den Fehler für dein Team. Antworte dann für das andere Team.**
 
 <details>
 <summary>Tipp zeigen</summary>
@@ -919,9 +1318,34 @@ Schau von oben. Könntest du zwischen Ball und Linie einen Strich ziehen, ohne e
 Verschiebe nur den Papierball, bis er die Linie gerade berührt. Spiele beide Rollen nochmals.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Schau genau von oben. Passt zwischen den Ball und die Linie noch ein Strich? Welche Regel habt ihr vereinbart?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Prüfe den Abstand. «Der Ball berührt die Linie. Er ist noch im Feld.» «Stimmt, die Linie zählt mit. Euer Punkt bleibt.»
+
+</details>
+
+**Eine neue Idee**
+
+Ihr könnt nicht sicher erkennen, ob der Ball die Linie berührt hat. Was sagst du dem anderen Team? Wie könnt ihr gemeinsam entscheiden?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Trenne das, was du gesehen hast, von deiner Vermutung. Bitte das andere Team um seine Sicht.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+«Ich bin unsicher, ob der Ball die Linie berührt hat. Was habt ihr gesehen? Wollen wir den Versuch wiederholen, wenn wir uns nicht einigen können?»
 
 </details>
 
@@ -930,11 +1354,7 @@ Prüfe den Abstand. «Der Ball berührt die Linie. Er ist noch im Feld.» «Stim
 
 **Worauf achten?** Die vereinbarte Regel auf den Grenzfall anwenden und die Reaktion beider Teams begründen.
 
-**Zusatzfrage**
-
-Was würdest du der Gegenseite sagen, wenn ihr nicht erkennen könnt, ob der Ball die Linie berührt?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L28)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L28)
 
 </details>
 
@@ -967,9 +1387,34 @@ Ich höre eine Antwort auf «Wer spielt den Bass?» Das «Ich» fällt auf den e
 Verschiebe nur die Betonung von «Ich» auf «heut». Behalte die Wortfolge, das Tempo und die Pause von drei Schlägen bei.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Tippe für jedes Wort einmal. Auf welchem Schlag hörst du das betonte Wort? Was erfährst du dadurch?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Zähle beim Rappen mit. Auf dem dritten Schlag hebt sich «heut» ab. Jetzt passt der Satz besonders gut zur Frage «Wann spielst du den Bass?»
+
+</details>
+
+**Eine neue Idee**
+
+Wie betonst du «Ich spiel heut den Bass», wenn jemand nach dem Instrument fragt? Welcher Schlag ist wichtig?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Sprich die Frage «Was spielst du?» und antworte zuerst mit nur einem Wort. Suche es dann im Satz.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich betone «Bass» auf Schlag fünf. Danach tippe ich drei Schläge ohne Worte.
 
 </details>
 
@@ -978,11 +1423,7 @@ Zähle beim Rappen mit. Auf dem dritten Schlag hebt sich «heut» ab. Jetzt pass
 
 **Worauf achten?** Betonung auf einen bestimmten Grundschlag legen und ihre Wirkung erklären.
 
-**Zusatzfrage**
-
-Wie betonst du den Satz, wenn jemand wissen will, welches Instrument du spielst? Welcher Schlag ist dann wichtig?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L28)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Musikinhalt1.swift#L28)
 
 </details>
 
@@ -1013,9 +1454,34 @@ Zwischen zwei Fingern ist mir ein schiefer Haken geraten. Weil sich seine Spitze
 Zeichne dieselbe Reihe nochmals. Drehe nur das zweite Zeichen um eine halbe Umdrehung. Grösse und Abstände bleiben gleich.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Drehe das Blatt für das zweite Zeichen eine halbe Runde. Zeichne es wie zuvor und drehe das Blatt zurück. Wie wirkt die Reihe?
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Fahre die Reihe mit dem Blick ab. Bei mir unterbricht der umgedrehte Haken die Bewegung. An seinem kurzen gebogenen Ende erkenne ich die ursprüngliche Form.
+
+</details>
+
+**Eine neue Idee**
+
+Markiere die Fundstelle am Handumriss. Was muss dein Zeichen beim Drehen behalten, damit du es wiedererkennst?
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Schau auf eine Biegung oder vergleiche zwei verschieden lange Stücke deines Zeichens.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich kreise den Haken am Daumen ein. Auch wenn er andersherum zeigt, erkenne ich sein kurzes gebogenes Ende.
 
 </details>
 
@@ -1024,11 +1490,7 @@ Fahre die Reihe mit dem Blick ab. Bei mir unterbricht der umgedrehte Haken die B
 
 **Worauf achten?** Das zufällige Detail trotz Wiederholung oder Drehung erkennen.
 
-**Zusatzfrage**
-
-Markiere die Fundstelle im Umriss. Welches Merkmal muss dein Zeichen behalten, damit du es wiedererkennst?
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L22)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt1.swift#L22)
 
 </details>
 
@@ -1038,7 +1500,7 @@ Textiles und Technisches Gestalten · Station «Ordnung am Lesesessel» · TTG.2
 
 Baue eine Ablage für Stift und Gummi. Falte festen Karton längs zu einem L. Stelle ihn als Trennwand in eine offene Schachtel. Plane die Fächer so, dass du beides einzeln greifen kannst. Teste es.
 
-**Wie bleibt die Trennwand beim Herausnehmen stehen? Wo reicht der Platz für deine Finger noch nicht aus?**
+**Wie bleibt die Trennwand beim Herausnehmen stehen? Wo ist es eng oder bleibt viel Platz für deine Finger?**
 
 <details>
 <summary>Tipp zeigen</summary>
@@ -1059,9 +1521,34 @@ Der Gummi liegt auf dem Fuss der Wand und hält ihn fest. Im schmalen Stiftfach 
 Verschiebe nur die Trennwand eine Fingerbreite zum Gummi hin. Lass den Fuss auf derselben Seite und hole beide Dinge in derselben Reihenfolge heraus.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Greife nacheinander beide Dinge. Wo berühren deine Finger nun die Wand? Beobachte den Fuss, wenn du den Gummi anhebst.
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Beobachte die Wand bei beiden Griffen. Bei mir lässt sich der Stift jetzt greifen, ohne die Wand zu berühren. Auch den Gummi bekomme ich noch aus dem kleineren Fach.
+
+</details>
+
+**Eine neue Idee**
+
+Was möchtest du am Leseplatz griffbereit haben? Passe die Ablage an und prüfe, ob du alles einzeln greifen kannst.
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Lege den neuen Gegenstand neben den Stift. Achte beim Herausnehmen auf die breiteste Stelle deiner Hand im Fach.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Ich möchte ein breites Lesezeichen griffbereit haben. Ich rücke die Wand zum Stift, bis ich das Lesezeichen fassen kann. Dann prüfe ich, ob ich den Stift noch einzeln greifen kann.
 
 </details>
 
@@ -1070,11 +1557,7 @@ Beobachte die Wand bei beiden Griffen. Bei mir lässt sich der Stift jetzt greif
 
 **Worauf achten?** Ein eigenes Ordnungskriterium benennen und am Modell prüfen.
 
-**Zusatzfrage**
-
-Was möchtest du am Leseplatz griffbereit haben? Passe die Ablage für einen Gegenstand deiner Wahl an.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L13)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Gestaltungsinhalt3.swift#L13)
 
 </details>
 
@@ -1105,9 +1588,34 @@ Ich nehme in der Mitte an und passe nach rechts, weil links der Stift liegt. Tip
 Lege nur den Stift auf den rechten Ast des Y. Spiele die Szene erneut.
 
 <details>
+<summary>Tipp zur Änderung</summary>
+
+Fahre beide Wege von der Mitte aus nach. Wo liegt der Stift im Weg? Zähle jedes Aufsetzen neu.
+
+</details>
+
+<details>
 <summary>Vergleiche selbst</summary>
 
 Zähle jedes Aufsetzen. Bei mir ist die Annahme der erste Kontakt und der Pass nach links der zweite. Der linke Weg ist jetzt frei.
+
+</details>
+
+**Eine neue Idee**
+
+Beide Wege sind frei. Welche zwei Pässe sind jetzt möglich? Zeige beide mit je zwei Kontakten. Starte für jeden Pass neu.
+
+<details>
+<summary>Tipp zur neuen Idee</summary>
+
+Tippe beim Annehmen einmal. Wähle dann für jeden Versuch ein anderes Ziel, bevor du den Finger wieder aufsetzt.
+
+</details>
+
+<details>
+<summary>Eine mögliche Lösung</summary>
+
+Zuerst nehme ich an und passe nach links. Beim neuen Versuch nehme ich wieder an und passe nach rechts. Jeder Versuch hat zwei Kontakte.
 
 </details>
 
@@ -1116,10 +1624,6 @@ Zähle jedes Aufsetzen. Bei mir ist die Annahme der erste Kontakt und der Pass n
 
 **Worauf achten?** Den ersten Kontakt und den Pass trennen und das verfügbare Ziel begründen.
 
-**Zusatzfrage**
-
-Was ändert sich am Plan, wenn beide Wege frei sind? Zeige zwei mögliche Pässe mit je zwei Kontakten.
-
-[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/d2d4df575bf55ab1804a405e1b7f86d30f38b0a5/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L33)
+[Zuordnung der Aufgabe im App-Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/601ac621647d2047b4292f608b622982c99e1d48/produkt/Packages/Sources/TaskEngine/Sportinhalt2.swift#L33)
 
 </details>
