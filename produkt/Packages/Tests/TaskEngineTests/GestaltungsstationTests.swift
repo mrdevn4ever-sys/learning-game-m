@@ -156,6 +156,147 @@ struct GestaltungsstationTests {
         if !ok { #expect(t == alt) }
     }
 
+    @Test func nurEinVergleichbaresBildNimmtDieWahlAn() throws {
+        var t = Kontrasttafel()
+        #expect(Kontrasttafel.Wirkungswahl(.ruhig, für: t) == nil)
+        try malen(&t, .malen(0, .sonne))
+        let vorher = t
+        for wirkung in Kontrasttafel.Wirkung.allCases {
+            let w = try #require(Kontrasttafel.Wirkungswahl(wirkung, für: t))
+            #expect(w.aktuell(t) == wirkung)
+            #expect(t == vorher && t.letzter == nil)
+        }
+        try malen(&t, .vergleichen(.offen))
+        #expect(Kontrasttafel.Wirkungswahl(.lebhaft, für: t) == nil)
+        try malen(&t, .überarbeiten(.form))
+        #expect(Kontrasttafel.Wirkungswahl(.anders, für: t) == nil)
+    }
+
+    @Test func zweiteWahlGiltFuerDasNeueBild() throws {
+        var t = Kontrasttafel()
+        try malen(&t, .malen(0, .sonne))
+        let vorher = try #require(Kontrasttafel.Wirkungswahl(.ruhig, für: t))
+        try malen(&t, .malen(0, .sonne), ok: false)
+        #expect(vorher.aktuell(t) == .ruhig)
+        try malen(&t, .malen(1, .nacht))
+        #expect(vorher.aktuell(t) == nil)
+        let neu = try #require(Kontrasttafel.Wirkungswahl(.lebhaft, für: t))
+        let wert = try #require(neu.aktuell(t))
+        try malen(&t, .vergleichen(wert))
+        #expect(t.erster?.wirkung == .lebhaft && neu.aktuell(t) == nil)
+        #expect(t.erster?.hinweis.contains("A1 und B1") == true)
+        #expect(!t.bericht.contains("ruhig"))
+    }
+
+    @Test func musterUndRueckkehrHabenEinenEigenenEindruck() throws {
+        var t = Kontrasttafel()
+        try malen(&t, .vorlage)
+        let w = try #require(Kontrasttafel.Wirkungswahl(.ruhig, für: t))
+        try malen(&t, .malen(0, .sonne))
+        try malen(&t, .malen(0, .nacht))
+        #expect(t.farben == Kontrasttafel.beispiel && w.aktuell(t) == nil)
+        try malen(&t, .leeren)
+        #expect(w.aktuell(t) == nil)
+        try malen(&t, .malen(0, .sonne))
+        try malen(&t, .vergleichen(.anders))
+        try malen(&t, .überarbeiten(.offen))
+        try malen(&t, .vorlage)
+        #expect(t.herkunft == .vorlage && w.aktuell(t) == nil)
+        #expect(Kontrasttafel.Wirkungswahl(.offen, für: t)?.aktuell(t) == .offen)
+    }
+
+    @Test func lupenwegeNennenBeideOrteUndAlleFarben() throws {
+        var zahl = 0
+        for a in 0..<16 {
+            for b in (a + 1)..<16 {
+                let abstand = abs(a % 4 - b % 4) + abs(a / 4 - b / 4)
+                for x in Kontrasttafel.Farbe.allCases where x != .frei {
+                    for y in Kontrasttafel.Farbe.allCases where y != .frei {
+                        var raster = [Kontrasttafel.Farbe](repeating: .frei, count: 16)
+                        raster[a] = x
+                        raster[b] = y
+                        let bild = try #require(Kontrasttafel.fremdbild(raster))
+                        if abstand == 1 && x.hell != y.hell {
+                            let richtung = a / 4 == b / 4 ? "rechts davon" : "darunter"
+                            let von = Kontrasttafel.ort(a), bis = Kontrasttafel.ort(b)
+                            let zeile = "\(von) ist \(x.rawValue). \(bis) \(richtung) ist \(y.rawValue)."
+                            #expect(bild.kantenwege == [zeile])
+                            zahl += 1
+                        } else {
+                            #expect(bild.kantenwege.isEmpty)
+                        }
+                    }
+                }
+            }
+        }
+        #expect(zahl == 192)
+    }
+
+    @Test func anDerEckeFuehrtDerTippAufEinFreiesZwischenfeld() throws {
+        var zahl = 0
+        for a in 0..<16 {
+            for b in 0..<16 where abs(a % 4 - b % 4) == 1 && abs(a / 4 - b / 4) == 1 {
+                var raster = [Kontrasttafel.Farbe](repeating: .frei, count: 16)
+                raster[a] = .eis
+                raster[b] = .beere
+                let bild = try #require(Kontrasttafel.fremdbild(raster))
+                let mitte = a + (b % 4 - a % 4)
+                #expect(!bild.erfüllt && bild.lupentipp.contains("Ecke"))
+                #expect(bild.lupentipp.contains("Dunkelrot auf " + Kontrasttafel.ort(mitte)))
+                #expect(raster[mitte] == .frei)
+                raster[mitte] = .beere
+                #expect(Kontrasttafel.fremdbild(raster)?.kantenwege.count == 1)
+                zahl += 1
+            }
+        }
+        #expect(zahl == 36)
+    }
+
+    @Test func jedesEinzelfeldBekommtEinenAusfuehrbarenTipp() throws {
+        for i in 0..<16 {
+            for f in Kontrasttafel.Farbe.allCases where f != .frei {
+                var raster = [Kontrasttafel.Farbe](repeating: .frei, count: 16)
+                raster[i] = f
+                let bild = try #require(Kontrasttafel.fremdbild(raster))
+                let tipp = bild.lupentipp
+                let farbe: Kontrasttafel.Farbe = f.hell == true ? .nacht : .sonne
+                let passt = raster.indices.filter { tipp.contains("im freien Feld " + Kontrasttafel.ort($0) + ".") }
+                let ziel = try #require(passt.first)
+                #expect(passt.count == 1 && raster[ziel] == .frei && tipp.contains(farbe.rawValue))
+                raster[ziel] = farbe
+                #expect(Kontrasttafel.fremdbild(raster)?.erfüllt == true)
+            }
+        }
+    }
+
+    @Test func volleUndLeereRasterHabenEigeneAnleitungen() throws {
+        for f in Kontrasttafel.Farbe.allCases {
+            let raster = [Kontrasttafel.Farbe](repeating: f, count: 16)
+            let bild = try #require(Kontrasttafel.fremdbild(raster))
+            if f == .frei {
+                #expect(bild.lupentipp.contains("A1 hell und B1 dunkel"))
+            } else {
+                #expect(bild.lupentipp.contains("Alle Felder sind belegt"))
+                #expect(bild.lupentipp.contains(f.hell == true ? "Dunkelblau" : "Hellgelb"))
+            }
+            #expect(bild.kantenwege.isEmpty && !bild.erfüllt)
+        }
+    }
+
+    @Test func schachbrettHatGenau24VerschiedeneSeitenOhneUrteil() throws {
+        var t = Kontrasttafel()
+        for n in 0..<16 {
+            try malen(&t, .malen(n, (n / 4 + n % 4).isMultiple(of: 2) ? .sonne : .nacht))
+        }
+        try malen(&t, .vergleichen(.offen))
+        let bericht = t.bericht
+        let bild = try #require(t.letzter)
+        #expect(bild.kantenwege.count == 24 && Set(bild.kantenwege).count == 24)
+        #expect(bild.lupentipp.contains("Fahre mit dem Finger"))
+        #expect(bild.wirkung == .offen && bild.kreativität == .unknown)
+        #expect(t.bericht == bericht && !t.bericht.contains("24"))
+    }
+
     @Test func jedesFeldpaarUndAlleHelligkeitsgruppen() throws {
         var kanten = 0
         for a in 0..<16 {

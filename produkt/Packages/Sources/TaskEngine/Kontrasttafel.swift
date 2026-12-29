@@ -46,6 +46,29 @@ public struct Kontrasttafel: Sendable, Equatable {
         case anders = "Für mich wirkt es anders."
         case offen = "Ich lasse die Wirkung offen."
     }
+    /// Die Wahl gehört nur zum angezeigten Entwurf. Erst der Vergleich
+    /// übergibt die persönliche Wirkung an das Journal.
+    public struct Wirkungswahl: Equatable, Sendable {
+        private let farben: [Farbe]
+        private let herkunft: Herkunft
+        private let nummer: Int
+        private let wirkung: Wirkung
+
+        public init?(_ wert: Wirkung, für tafel: Kontrasttafel) {
+            guard tafel.vergleichbar else { return nil }
+            farben = tafel.farben
+            herkunft = tafel.herkunft
+            nummer = tafel.anzahl
+            wirkung = wert
+        }
+
+        public func aktuell(_ tafel: Kontrasttafel) -> Wirkung? {
+            guard tafel.vergleichbar, nummer == tafel.anzahl, herkunft == tafel.herkunft,
+                  farben == tafel.farben else { return nil }
+            return wirkung
+        }
+    }
+
     public enum Zug: Equatable, Codable, Sendable {
         case malen(Int, Farbe), leeren, vorlage, zurück, vergleichen(Wirkung), überarbeiten(Grund)
     }
@@ -71,6 +94,41 @@ public struct Kontrasttafel: Sendable, Equatable {
                 }
             }
             return paare
+        }
+        /// Die Lupe am verglichenen Bild zählt jede gemeinsame Seite
+        /// einmal. Sie ändert weder Raster noch Bericht.
+        public var kantenwege: [String] {
+            kanten.map { a, b in
+                let richtung = b == a + 1 ? "rechts davon" : "darunter"
+                return "\(Kontrasttafel.ort(a)) ist \(farben[a].rawValue). \(Kontrasttafel.ort(b)) \(richtung) ist \(farben[b].rawValue)."
+            }
+        }
+
+        /// Bei fehlendem Kontrast möglichst an eine freie Stelle anknüpfen.
+        /// Haben Hell und Dunkel nur eine Ecke gemeinsam, ist das Feld
+        /// zwischen ihnen zwingend frei, sonst gäbe es bereits eine Kante.
+        public var lupentipp: String {
+            if erfüllt { return "Fahre mit dem Finger eine gemeinsame Seite nach. Wo beginnt sie? Wo endet sie?" }
+            if leer { return "Male A1 hell und B1 dunkel. Fahre die Seite zwischen beiden entlang." }
+            for a in farben.indices where farben[a].hell == true {
+                for b in farben.indices where farben[b].hell == false {
+                    if abs(a % 4 - b % 4) == 1 && abs(a / 4 - b / 4) == 1 {
+                        let mitte = a / 4 * 4 + b % 4
+                        return "\(Kontrasttafel.ort(a)) und \(Kontrasttafel.ort(b)) treffen sich nur an einer Ecke. Probiere \(farben[b].rawValue) auf \(Kontrasttafel.ort(mitte)) neben \(Kontrasttafel.ort(a))."
+                    }
+                }
+            }
+            for a in farben.indices {
+                guard let hell = farben[a].hell else { continue }
+                if let b = farben.indices.first(where: {
+                    farben[$0] == .frei && abs(a % 4 - $0 % 4) + abs(a / 4 - $0 / 4) == 1
+                }) {
+                    let farbe: Farbe = hell ? .nacht : .sonne
+                    return "Schau auf \(Kontrasttafel.ort(a)). Probiere \(farbe.rawValue) im freien Feld \(Kontrasttafel.ort(b)). Welche Seite teilen sie?"
+                }
+            }
+            let farbe: Farbe = farben[0].hell == true ? .nacht : .sonne
+            return "Alle Felder sind belegt. Vergleiche A1 und B1. Wie verändert sich die Seite dazwischen, wenn du B1 mit \(farbe.rawValue) übermalst?"
         }
         public var erfüllt: Bool { !kanten.isEmpty }
         public var urheberschaft: Truth { .unknown }

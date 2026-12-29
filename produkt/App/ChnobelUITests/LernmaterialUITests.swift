@@ -1944,6 +1944,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-lernreise", app)
         tippe("lernreise-hausaufgaben", app)
         tippe("haus-zeichnen", app)
+        direktErreichbar("haus-skizze", app)
         // Die Liste lädt die Zeichenfläche erst, wenn ihre Zeile in Reichweite ist.
         let fläche = finde("haus-skizze", app)
         XCTAssertEqual(fläche.label, "Platz für deine eigene Skizze")
@@ -1959,6 +1960,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(skizze.waitForNonExistence(timeout: 8))
         XCTAssertEqual(finde("haus-zeichnen", app).value as? String, "Skizze vorhanden")
         tippe("haus-zeichnen", app)
+        direktErreichbar("haus-skizze", app)
         XCTAssertEqual(finde("haus-skizze", app).label, "Platz für deine eigene Skizze")
         XCTAssertTrue(skizze.waitForExistence(timeout: 8))
         tippe("haus-skizze-entfernen", app)
@@ -2290,17 +2292,34 @@ final class LernmaterialUITests: XCTestCase {
         tippe("hell-farbe-N", app)
         warteAufText("hell-auswahl", "Dunkelblau", app)
         XCTAssertTrue(finde("hell-farbe-N", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
+        warteAufText("hell-eindruck", "ruhig", app)
         tippe("hell-feld-B1", app)
         XCTAssertTrue(finde("hell-feld-B1", app).wait(for: \.label, toEqual: "Mein Bild · B1 · Dunkelblau", timeout: 8))
         XCTAssertTrue(finde(ruhig, app).wait(for: \.isSelected, toEqual: false, timeout: 8))
+        warteAufText("hell-eindruck", "Noch keine Wirkung", app)
+        XCTAssertFalse(finde("hell-pruefen", app).isEnabled)
+        tippe(ruhig, app)
+        warteAufText("hell-eindruck", "ruhig", app)
+        tippe("hell-feld-B2", app)
+        warteAufText("hell-feld-B2", "Dunkelblau", app)
+        tippe("hell-zurueck", app)
+        warteAufText("hell-feld-B2", "Leer", app)
+        warteAufText("hell-feld-B1", "Dunkelblau", app)
+        warteAufText("hell-eindruck", "Noch keine Wirkung", app)
         XCTAssertFalse(finde("hell-pruefen", app).isEnabled)
         tippe("hell-wirkung-Für mich wirkt es lebhaft.", app)
         XCTAssertTrue(finde("hell-wirkung-Für mich wirkt es lebhaft.", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
+        warteAufText("hell-eindruck", "lebhaft", app)
         tippe("hell-pruefen", app)
         let anfang = finde("hell-anfang", app).label
         XCTAssertTrue(anfang.contains("A1 und B1") && anfang.contains("lebhaft"))
+        aufklappen("hell-lupe", app)
+        warteAufText("hell-kante-0", "A1 ist Hellgelb. B1 rechts davon ist Dunkelblau.", app)
+        zuklappen("hell-lupe", app)
         tippe("hell-grund-Ich möchte eine neue Form ausprobieren.", app)
+        warteAufText("hell-grundwahl", "neue Form", app)
         tippe("hell-aendern", app)
+        warteAufText("hell-eindruck", "Noch keine Wirkung", app)
         tippe("hell-vorlage", app)
         XCTAssertTrue(finde("hell-vorlage", app).wait(for: \.isEnabled, toEqual: false, timeout: 8))
         XCTAssertTrue(finde("hell-feld-A1", app).wait(for: \.label, toEqual: "Mein Bild · A1 · Dunkelblau", timeout: 8))
@@ -4180,6 +4199,14 @@ final class LernmaterialUITests: XCTestCase {
         return app
     }
 
+    @MainActor private func direktErreichbar(_ id: String, _ app: XCUIApplication,
+                                             file: StaticString = #filePath, line: UInt = #line) {
+        // Der Sprung der App selbst muss genügen. Hier weder suchen noch scrollen.
+        let ziel = element(id, app)
+        XCTAssertTrue(ziel.waitForExistence(timeout: 8), id, file: file, line: line)
+        XCTAssertTrue(ziel.wait(for: \.isHittable, toEqual: true, timeout: 8), id, file: file, line: line)
+    }
+
     @MainActor private func element(_ id: String, _ app: XCUIApplication) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
@@ -4775,6 +4802,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("sach-bild", app)
         XCTAssertTrue(finde("sach-skizze", app).exists)
         tippe("sach-merken", app)
+        direktErreichbar("haus-sach-weiter", app)
         XCTAssertTrue(finde("haus-sach-weiter", app).exists)
         tippe("haus-sichern", app)
         XCTAssertTrue(finde("haus-status", app).label.contains("gespeichert"))
@@ -4783,6 +4811,7 @@ final class LernmaterialUITests: XCTestCase {
         tippe("station-lernreise", app)
         tippe("lernreise-hausaufgaben", app)
         tippe("haus-oeffnen", app)
+        direktErreichbar("haus-sach-weiter", app)
         tippe("haus-sach-weiter", app)
         XCTAssertTrue(finde("sach-skizze", app).exists)
         XCTAssertFalse(element("sach-vergleich", app).exists)

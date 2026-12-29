@@ -34,7 +34,15 @@ struct HausaufgabenView: View {
     @State private var skizzeOffen = false
     @AccessibilityFocusState private var skizzenfokus: Bool
     @AccessibilityFocusState private var sachfokus: Bool
-    @State private var zeigeSachweg = false
+    private enum Sprung: Equatable {
+        case rechenweg(UUID)
+        case skizze(UUID, UUID)
+    }
+    @State private var sprung: Sprung?
+    @State private var sichtbar = false
+    private var bereit: Sprung? {
+        sichtbar && phase == .active && !beschäftigt ? sprung : nil
+    }
     @State private var themen: [Lernlektion]?
     @State private var nachlesen: Lernsuche.Hausfund?
     @State private var sucht = false
@@ -72,19 +80,26 @@ struct HausaufgabenView: View {
                     entwürfe
                     sichern
                 }
-                .task(id: zeigeSachweg && phase == .active) {
-                    guard zeigeSachweg, phase == .active else { return }
+                .onAppear { sichtbar = true }
+                .onDisappear { sichtbar = false }
+                .task(id: bereit) { [ziel = bereit] in
+                    guard let ziel else { return }
+                    // Erst nach Rückkehr aus der Aufgabe und nach Einfügen der Zeile.
                     await Task.yield()
-                    guard !Task.isCancelled, phase == .active else { return }
-                    if blatt.sachweg != nil, blatt.hinweis == nil {
-                        liste.scrollTo("haus-sach-weiter", anchor: .center)
-                        sachfokus = true
+                    guard !Task.isCancelled, bereit == ziel else { return }
+                    switch ziel {
+                    case .rechenweg(let seite):
+                        if seite == blattID, blatt.sachweg != nil, blatt.hinweis == nil {
+                            liste.scrollTo("haus-sach-weiter", anchor: .center)
+                            sachfokus = true
+                        }
+                    case .skizze(let seite, let feld):
+                        if seite == blattID, feld == generation, skizzeOffen {
+                            liste.scrollTo("haus-skizzenbereich", anchor: .center)
+                            skizzenfokus = true
+                        }
                     }
-                    zeigeSachweg = false
-                }
-                .onChange(of: skizzeOffen) {
-                    guard skizzeOffen, phase == .active else { return }
-                    liste.scrollTo("haus-skizzenbereich", anchor: .center)
+                    sprung = nil
                 }
             }
             .scrollDismissesKeyboard(.interactively)
@@ -166,7 +181,7 @@ struct HausaufgabenView: View {
 
     private func übernehmen(_ weg: Sachweg) {
         blatt.sachweg = weg
-        zeigeSachweg = true
+        sprung = .rechenweg(blattID)
     }
 
     private var sachfragen: some View {
@@ -431,7 +446,13 @@ struct HausaufgabenView: View {
                 guard phase == .active, !beschäftigt else { return }
                 schreibt = nil
                 skizzeOffen.toggle()
-                if !skizzeOffen { generation = UUID() }
+                if skizzeOffen {
+                    sprung = .skizze(blattID, generation)
+                } else {
+                    sprung = nil
+                    skizzenfokus = false
+                    generation = UUID()
+                }
             } label: {
                 Label(skizzeOffen ? "Meine Skizze zuklappen" : "Meine Skizze öffnen",
                       systemImage: skizzeOffen ? "chevron.up" : "pencil.tip")
@@ -482,7 +503,8 @@ struct HausaufgabenView: View {
             blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
         }
         .id(id)
-        .frame(maxWidth: 240, maxHeight: 220)
+        .frame(maxWidth: 240)
+        .frame(height: 220)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12).strokeBorder(Color.indigo, lineWidth: 2)
@@ -492,7 +514,6 @@ struct HausaufgabenView: View {
         .accessibilityIdentifier("haus-skizze")
         .accessibilityHint("Du kannst auch in «Mein erster Weg» schreiben.")
         .accessibilityFocused($skizzenfokus)
-        .onAppear { if skizzeOffen { skizzenfokus = true } }
     }
 
     private func speicherknopf(_ id: String) -> some View {
@@ -559,7 +580,7 @@ struct HausaufgabenView: View {
         }
         blatt = neu
         ursprung = neu
-        zeigeSachweg = neu.sachweg != nil && neu.hinweis == nil
+        if neu.sachweg != nil, neu.hinweis == nil { sprung = .rechenweg(blattID) }
     }
 
     private func vorbereiten(_ neu: Hausblatt) -> Bool {
@@ -570,6 +591,9 @@ struct HausaufgabenView: View {
         }
         schreibt = nil
         sucheLöschen()
+        sprung = nil
+        sachfokus = false
+        skizzenfokus = false
         blattID = UUID()
         bisherigesWort = nil
         bisherigesThema = nil

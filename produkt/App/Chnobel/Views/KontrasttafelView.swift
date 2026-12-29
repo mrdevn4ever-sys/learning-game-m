@@ -8,8 +8,10 @@ struct KontrasttafelView: View {
     let rückblick: Bool
     let senden: (Kontrasttafel.Zug) -> Void
     @State private var farbe = Farbe.sonne
-    @State private var eindruck: Kontrasttafel.Wirkung?
+    @State private var wahl: Kontrasttafel.Wirkungswahl?
+    private var eindruck: Kontrasttafel.Wirkung? { wahl?.aktuell(tafel) }
     @State private var grund: Kontrasttafel.Grund?
+    @State private var lupeOffen = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -38,10 +40,53 @@ struct KontrasttafelView: View {
                 Text("Die Vorlage wurde geöffnet. Was du selbst gestaltet hast, besprichst du mit einer Person.")
                     .font(.callout)
             }
+            if !tafel.bearbeitet, let bild = tafel.letzter { lupe(bild) }
             if !rückblick && !tafel.bearbeitet { überarbeitung }
             Text("Der Vergleich sucht gemeinsame Kanten. Deine Idee und deine Wirkung werden nicht benotet.").font(.callout)
         }.padding(.vertical, 10)
-            .onChange(of: tafel.farben) { eindruck = nil }
+    }
+
+    private func zeichne(_ zug: Kontrasttafel.Zug) {
+        // Eine Rücknahme darf die frühere Auswahl nicht wieder aktivieren.
+        wahl = nil
+        senden(zug)
+    }
+
+    private func lupe(_ bild: Kontrasttafel.Bild) -> some View {
+        let wege = bild.kantenwege
+        let titel = wege.isEmpty ? "Noch keine gemeinsame Seite" :
+            wege.count == 1 ? "1 gemeinsame Seite" : "\(wege.count) gemeinsame Seiten"
+        return VStack(alignment: .leading, spacing: 12) {
+            Button {
+                lupeOffen.toggle()
+            } label: {
+                Label("Hell und dunkel · " + titel, systemImage: lupeOffen ? "chevron.up" : "magnifyingglass")
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.bordered)
+            .accessibilityValue(Text(lupeOffen ? "Geöffnet" : "Geschlossen"))
+            .accessibilityIdentifier("hell-lupe")
+            if lupeOffen {
+                Text(bild.lupentipp).accessibilityIdentifier("hell-lupentipp")
+                ForEach(wege.indices, id: \.self) { i in
+                    Text(wege[i]).accessibilityIdentifier("hell-kante-\(i)")
+                }
+            }
+        }
+    }
+
+    private func auswahl(_ titel: String, gewählt: Bool, id: String, tippen: @escaping () -> Void) -> some View {
+        Button(action: tippen) {
+            Label(titel, systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.bordered)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(titel))
+        .accessibilityAddTraits(gewählt ? .isSelected : [])
+        .accessibilityIdentifier(id)
     }
 
     private func hintergrund(_ f: Farbe) -> Color {
@@ -66,7 +111,7 @@ struct KontrasttafelView: View {
                 let info = name + " · " + ort + " · " + felder[i].rawValue
                 if änderbar {
                     Button {
-                        if felder[i] != farbe { senden(.malen(i, farbe)) }
+                        if felder[i] != farbe { zeichne(.malen(i, farbe)) }
                     } label: { kachel(felder[i]) }
                         .buttonStyle(.plain).accessibilityLabel(Text(info))
                         .accessibilityHint(Text("Setzt " + farbe.rawValue))
@@ -101,20 +146,21 @@ struct KontrasttafelView: View {
         }
         Text("Gewählt · " + farbe.rawValue).font(.headline).accessibilityIdentifier("hell-auswahl")
         tafelbild(tafel.farben, name: "Mein Bild", änderbar: true)
-        Button("Zurück um ein Feld oder eine Aktion") { senden(.zurück) }
+        Button("Zurück um ein Feld oder eine Aktion") { zeichne(.zurück) }
             .disabled(!tafel.kannZurück).accessibilityIdentifier("hell-zurueck")
-        Button("Raster leeren") { senden(.leeren) }
+        Button("Raster leeren") { zeichne(.leeren) }
             .disabled(!tafel.farben.contains { $0 != .frei })
         Button("Mit einer Vorlage probieren") {
-            if tafel.kannVorlage { senden(.vorlage) }
+            if tafel.kannVorlage { zeichne(.vorlage) }
         }.disabled(!tafel.kannVorlage).accessibilityIdentifier("hell-vorlage")
         Text("Wie wirkt das Bild auf dich?").font(.headline)
         ForEach(Kontrasttafel.Wirkung.allCases, id: \.rawValue) { w in
-            Button { eindruck = w } label: {
-                Label(w.rawValue, systemImage: eindruck == w ? "checkmark.circle.fill" : "circle")
-            }.accessibilityAddTraits(eindruck == w ? .isSelected : [])
-                .accessibilityIdentifier("hell-wirkung-" + w.rawValue)
+            auswahl(w.rawValue, gewählt: eindruck == w, id: "hell-wirkung-" + w.rawValue) {
+                wahl = Kontrasttafel.Wirkungswahl(w, für: tafel)
+            }.disabled(!tafel.vergleichbar)
         }
+        Text(eindruck?.rawValue ?? "Noch keine Wirkung gewählt.")
+            .font(.headline).accessibilityIdentifier("hell-eindruck")
         if !tafel.vergleichbar {
             Text(tafel.erster == nil ? "Setze zuerst eine Farbe." : "Ändere mindestens ein Feld. Lass etwas vom Bild stehen.")
         }
@@ -128,15 +174,17 @@ struct KontrasttafelView: View {
     @ViewBuilder private var überarbeitung: some View {
         Text("Warum willst du etwas verändern?").font(.headline)
         ForEach(Kontrasttafel.Grund.allCases, id: \.rawValue) { g in
-            Button { grund = g } label: {
-                Label(g.rawValue, systemImage: grund == g ? "checkmark.circle.fill" : "circle")
-            }.accessibilityAddTraits(grund == g ? .isSelected : [])
-                .accessibilityIdentifier("hell-grund-" + g.rawValue)
+            auswahl(g.rawValue, gewählt: grund == g, id: "hell-grund-" + g.rawValue) {
+                grund = g
+            }
         }
+        Text(grund?.rawValue ?? "Noch kein Grund gewählt.")
+            .font(.headline).accessibilityIdentifier("hell-grundwahl")
         Button("Mein Bild überarbeiten") {
             if let g = grund {
-                eindruck = nil
+                wahl = nil
                 grund = nil
+                lupeOffen = false
                 senden(.überarbeiten(g))
             }
         }.disabled(grund == nil).accessibilityIdentifier("hell-aendern")
