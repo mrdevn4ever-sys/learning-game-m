@@ -135,4 +135,116 @@ struct SymbolSheetTests {
         sheet.add()
         #expect(sheet.current == SymbolSheet().current)
     }
+
+    @Test func correctedDigitKeepsExactlyTheProposalThatWasShown() {
+        var sheet = SymbolSheet()
+        sheet.preview("1")
+        sheet.confirm()
+        sheet.add()
+        sheet.preview("6")
+        sheet.choose("5")
+        #expect(sheet.confirmedText == nil)
+        #expect(sheet.fields.map(\.shownProposal) == ["1", "6"])
+        sheet.confirm()
+        #expect(sheet.confirmedText == "15")
+        #expect(sheet.fields.map(\.previewed) == [true, false])
+        sheet.choose("4")
+        sheet.confirm()
+        #expect(sheet.current.shownProposal == "6" && sheet.confirmedText == "14")
+    }
+
+    @Test func newDrawingInvalidatesOnlyItsOwnProposalAndConfirmation() {
+        var sheet = SymbolSheet()
+        sheet.preview("8")
+        sheet.confirm()
+        sheet.add()
+        sheet.preview("2")
+        sheet.confirm()
+        sheet.drawingChanged(at: 0)
+        #expect(sheet.current.shownProposal == nil && sheet.confirmedText == nil)
+        #expect(sheet.fields[1].shownProposal == "2" && sheet.fields[1].confirmed)
+        sheet.choose("0")
+        sheet.confirm()
+        #expect(sheet.confirmedText == "02" && sheet.current.shownProposal == nil)
+    }
+
+    @Test func rereadingReplacesEvenAnUnclearOrRejectedProposal() {
+        var sheet = SymbolSheet()
+        sheet.preview("0")
+        sheet.choose("1")
+        sheet.confirm()
+        sheet.preview("2")
+        #expect(sheet.current.shownProposal == "2" && !sheet.current.confirmed)
+        for wert: String? in [nil, "", "16", "５", " 6"] {
+            sheet.preview("6")
+            sheet.preview(wert)
+            sheet.choose("5")
+            sheet.confirm()
+            #expect(sheet.current.shownProposal == nil && sheet.confirmedText == "5")
+        }
+    }
+
+    @Test func switchingOffReadingPreservesOnlyConfirmedManualChoicesAndFocus() {
+        var sheet = SymbolSheet()
+        sheet.preview("1")
+        sheet.confirm()
+        sheet.add()
+        sheet.preview("6")
+        sheet.choose("5")
+        sheet.confirm()
+        sheet.discardPreviews()
+        #expect(sheet.active == 1 && sheet.current.choice == "5" && sheet.current.confirmed)
+        #expect(sheet.fields.allSatisfy { $0.shownProposal == nil && !$0.previewed })
+        #expect(sheet.fields[0].choice == nil && sheet.confirmedText == nil)
+        sheet.select(0)
+        sheet.choose("1")
+        sheet.confirm()
+        sheet.discardPreviews()
+        #expect(sheet.confirmedText == "15" && sheet.active == 0)
+    }
+
+    @Test func removingAndRecreatingTheLastFieldCannotReplayItsOldProposal() {
+        var sheet = SymbolSheet()
+        sheet.choose("1")
+        sheet.confirm()
+        sheet.add()
+        sheet.preview("6")
+        sheet.confirm()
+        sheet.removeLast()
+        sheet.add()
+        sheet.choose("5")
+        sheet.confirm()
+        #expect(sheet.confirmedText == "15")
+        #expect(sheet.fields.allSatisfy { $0.shownProposal == nil })
+    }
+
+    @Test func sameAndDifferentKeysRequireNewConfirmationForEveryDigit() {
+        for a in 0...9 {
+            for b in 0...9 {
+                var sheet = SymbolSheet()
+                sheet.preview(String(a))
+                sheet.confirm()
+                sheet.choose(String(b))
+                #expect(sheet.confirmedText == nil && !sheet.current.previewed)
+                sheet.confirm()
+                #expect(sheet.confirmedText == String(b) && sheet.current.shownProposal == String(a))
+            }
+        }
+    }
+
+    @Test func manualInputNeverInventsAnUnseenFirstDigit() {
+        var sheet = SymbolSheet()
+        sheet.choose("1")
+        sheet.confirm()
+        sheet.add()
+        sheet.preview("6")
+        sheet.choose("5")
+        sheet.confirm()
+        #expect(sheet.confirmedText == "15")
+        #expect(sheet.fields[0].shownProposal == nil && sheet.fields[1].shownProposal == "6")
+        sheet.select(0)
+        sheet.preview("1")
+        sheet.confirm()
+        #expect(sheet.fields.map(\.shownProposal) == ["1", "6"])
+    }
 }

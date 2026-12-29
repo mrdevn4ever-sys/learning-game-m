@@ -475,7 +475,9 @@ struct Rechenblatt: View {
     var frageGesprochen: String? = nil
     var auswahl: [String] = []
     var übernehmen: ((Int) -> Void)? = nil
-    var zahlÜbernehmen: ((String, Bool, Bool) -> Void)? = nil
+    private var zahlÜbernehmen: ((Blattzahl) -> Bool)? = nil
+    private var alsAuswahl = false
+    @State private var nichtÜbernommen = false
 
     init(frage: String? = nil, frageGesprochen: String? = nil, auswahl: [String] = [],
          übernehmen: ((Int) -> Void)? = nil) {
@@ -486,16 +488,22 @@ struct Rechenblatt: View {
     }
 
     init(frage: String? = nil, frageGesprochen: String? = nil,
-         zahlÜbernehmen: @escaping (String, Bool, Bool) -> Void) {
+         zahlÜbernehmen: @escaping (String, Bool, Bool) -> Bool) {
         self.frage = frage
         self.frageGesprochen = frageGesprochen
-        self.zahlÜbernehmen = zahlÜbernehmen
+        self.zahlÜbernehmen = { zahlÜbernehmen($0.text, $0.vorschlagBestätigt, $0.vorschlagKorrigiert) }
+    }
+
+    init(frage: String, frageGesprochen: String, auswahlZeigen: @escaping (String) -> Bool) {
+        self.frage = frage
+        self.frageGesprochen = frageGesprochen
+        self.alsAuswahl = true
+        self.zahlÜbernehmen = { auswahlZeigen($0.text) }
     }
 
     private struct Feld {
         let id = UUID()
         var original: PKDrawing?
-        var zifferGezeigt = false
     }
 
     @State private var blatt = SymbolSheet()
@@ -508,13 +516,11 @@ struct Rechenblatt: View {
     @State private var sprung = Blattsprung()
     @AccessibilityFocusState private var fokus: Blattziel?
 
-    // Keine zweite Kopie der vorgeschlagenen Zahl. Bei der Übernahme nur
-    // zuvor tatsächlich angezeigte Lesarten derselben Zeichnung vergleichen.
+    // Kein zweiter Aufruf der Erkennung. Nur tatsächlich gezeigte
+    // Lesarten derselben Zeichnung heranziehen.
     private var blattzahl: Blattzahl? {
         Blattzahl(bestätigt: blatt.confirmedText, ausVorschau: blatt.fields.map(\.previewed)) { i in
-            guard handschrift, felder[i].zifferGezeigt, let bild = felder[i].original,
-                  let daten = SchreibblattView.eingabe(bild, punkte: true) else { return nil }
-            return Schriftleser.lesen(daten, expected: .digits)
+            handschrift ? blatt.fields[i].shownProposal : nil
         }
     }
 
@@ -539,12 +545,7 @@ struct Rechenblatt: View {
                 guard !aktiv else { return }
                 // Auch bei einer Änderung im offenen Blatt keine neue
                 // Auswertung. Die Zeichnungen und Tastenwahl bleiben sichtbar.
-                let vorher = blatt.active
-                for i in blatt.fields.indices {
-                    felder[i].zifferGezeigt = false
-                    if blatt.fields[i].previewed { blatt.drawingChanged(at: i) }
-                }
-                blatt.select(vorher)
+                blatt.discardPreviews()
             }
             .navigationTitle("Rechenblatt")
             .navigationBarTitleDisplayMode(.inline)
@@ -603,13 +604,27 @@ struct Rechenblatt: View {
                 .accessibilityLabel(text.map { wort(String($0)) }.joined(separator: ", "))
                 .accessibilityIdentifier("zeichen-folge")
             if let zahlÜbernehmen {
-                blattknopf("Zahl ins Feld übernehmen", "zeichen-zahl-uebernehmen") {
+                if blattzahl?.vorschlagKorrigiert == true {
+                    Text("Du hast den Vorschlag geändert. Jetzt zählt deine Wahl.")
+                        .accessibilityIdentifier("zeichen-berichtigt")
+                }
+                blattknopf(alsAuswahl ? "Zahl zur Auswahl zeigen" : "Zahl ins Feld übernehmen", "zeichen-zahl-uebernehmen") {
                     guard phase == .active, darfÜbernehmen, let zahl = blattzahl, zahl.text == text else { return }
-                    zahlÜbernehmen(zahl.text, zahl.vorschlagBestätigt, zahl.vorschlagKorrigiert)
+                    guard zahlÜbernehmen(zahl) else {
+                        nichtÜbernommen = true
+                        return
+                    }
                     schliessen()
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large)
-                Text("Du kannst die Zahl dort noch ändern. Erst beim Prüfen vergleichst du dein Ergebnis.")
+                if nichtÜbernommen {
+                    Text("Deine Zahl bleibt hier. Schliesse das Blatt und schau dir die Aufgabe noch einmal an.")
+                        .accessibilityIdentifier("zeichen-nicht-uebernommen")
+                } else if alsAuswahl {
+                    Text("Du wählst deine Antwort erst bei der Aufgabe. Dort kannst du auch eine andere Zahl tippen.")
+                } else {
+                    Text("Du kannst die Zahl dort noch ändern. Erst beim Prüfen vergleichst du dein Ergebnis.")
+                }
             } else if let übernehmen {
                 if let index = Rechenwahl.index(für: text, unter: auswahl) {
                     blattknopf("«" + auswahl[index] + "» auswählen", "zeichen-uebernehmen") {
@@ -686,7 +701,6 @@ struct Rechenblatt: View {
                 guard phase == .active, i == blatt.active, felder.indices.contains(i), id == felder[i].id,
                       wert != felder[i].original else { return }
                 felder[i].original = wert
-                felder[i].zifferGezeigt = false
                 blatt.drawingChanged(at: i)
             }
             .id(id).frame(maxWidth: 320, maxHeight: 200)
@@ -700,7 +714,6 @@ struct Rechenblatt: View {
                     let daten = SchreibblattView.eingabe(bild, punkte: true)
                     let art: ExpectedSymbols = zahlÜbernehmen == nil ? .digitsAndOperators : .digits
                     blatt.preview(daten.flatMap { Schriftleser.lesen($0, expected: art) })
-                    felder[i].zifferGezeigt = blatt.current.choice != nil
                     sprung.zeige(.rückfrage)
                 }
                 .id("lesen-" + id.uuidString)

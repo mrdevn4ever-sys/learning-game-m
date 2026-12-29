@@ -5838,6 +5838,83 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertEqual(stand.label, "Übersprungen · 1. Bestätigte Antworten · 1.")
     }
 
+    @MainActor func testSchreibstartWaehltZahlUndWechseltZuTasten() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        app.launch()
+        tippe("weiterlernen", app)
+        tippe("phase0-schreiben", app)
+        let feld = finde("zeichen-stift", app)
+        if !feld.isHittable || !app.frame.contains(feld.frame) { tippe("zeichen-zu-stift", app) }
+        XCTAssertTrue(feld.wait(for: \.isHittable, toEqual: true, timeout: 8))
+        let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.20))
+        let unten = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.80))
+        oben.press(forDuration: 0.15, thenDragTo: unten)
+        tippe("zeichen-lesen", app)
+        warteAufText("zeichen-vorschlag", "vielleicht 1", app)
+        XCTAssertFalse(element("zeichen-zahl-uebernehmen", app).exists)
+        tippe("zeichen-bestaetigen", app)
+        tippe("zeichen-weiter", app)
+        tippe("zeichen-taste-4", app)
+        tippe("zeichen-bestaetigen", app)
+        tippe("zeichen-zahl-uebernehmen", app)
+        warteAufText("phase0-wahl", "14", app)
+        XCTAssertFalse(element("phase0-saved-number", app).exists)
+        XCTAssertFalse(finde("phase0-finish", app).isEnabled)
+        tippe("phase0-wahl", app)
+        warteAufText("phase0-saved-number", "14", app)
+        XCTAssertFalse(element("phase0-claim-attempt.result.deviation", app).exists)
+        app.terminate()
+        app.launch()
+        tippe("weiterlernen", app)
+        warteAufText("phase0-saved-number", "14", app)
+        tippe("phase0-digit-1", app)
+        tippe("phase0-digit-5", app)
+        tippe("phase0-submit", app)
+        warteAufText("phase0-saved-number", "15", app)
+        tippe("phase0-finish", app)
+        XCTAssertTrue(finde("phase0-claim-attempt.result.correct", app).exists)
+        XCTAssertFalse(element("phase0-claim-attempt.result.deviation", app).exists)
+    }
+
+    @MainActor func testSchreibstartVerwirftProbeUndSchuetztEntwurf() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        app.launch()
+        tippe("weiterlernen", app)
+        tippe("phase0-demo", app)
+        tippe("phase0-schreiben", app)
+        tippe("zeichen-taste-6", app)
+        tippe("zeichen-schliessen", app)
+        warteAufText("phase0-count-left", "10 Plättchen", app)
+        XCTAssertFalse(element("phase0-wahl", app).exists)
+        tippe("phase0-schreiben", app)
+        tippe("zeichen-taste-6", app)
+        tippe("zeichen-bestaetigen", app)
+        tippe("zeichen-zahl-uebernehmen", app)
+        warteAufText("phase0-wahl", "6", app)
+        XCTAssertFalse(finde("phase0-finish", app).isEnabled)
+        tippe("phase0-new", app)
+        tippe("phase0-keep-page", app)
+        warteAufText("phase0-wahl", "6", app)
+        tippe("phase0-verwerfen", app)
+        warteAufText("phase0-draft", "—", app)
+        XCTAssertFalse(element("phase0-saved-number", app).exists)
+        tippe("phase0-digit-7", app)
+        XCTAssertFalse(finde("phase0-schreiben", app).isEnabled)
+        warteAufText("phase0-draft", "7", app)
+        tippe("phase0-abort", app)
+        app.terminate()
+        app.launch()
+        tippe("weiterlernen", app)
+        warteAufText("phase0-draft", "—", app)
+        XCTAssertFalse(element("phase0-wahl", app).exists)
+        XCTAssertFalse(element("phase0-schreiben", app).exists)
+        XCTAssertTrue(finde("phase0-no-claim", app).exists)
+    }
+
     @MainActor func testRechenstartWechseltAufLeeresBlattUndHaeltProfil() {
         continueAfterFailure = false
         let app = XCUIApplication()

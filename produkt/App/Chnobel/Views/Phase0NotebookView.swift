@@ -66,6 +66,11 @@ struct Phase0NotebookView:View {
     @Bindable var session:Phase0Session
     var rechenreise: ((Rechenstart) -> Void)? = nil
     @State private var confirmRestart = false
+    @State private var schreibt = false
+    @State private var eigeneZahl: String?
+    @Environment(\.handschriftAktiv) private var handschrift
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var wahlFokus: Bool
     @Environment(\.colorScheme) private var farben
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -86,6 +91,7 @@ struct Phase0NotebookView:View {
                         let ziffer = zeile * spalten + spalte
                         Button {
                             session.digit(ziffer)
+                            if !session.draft.isEmpty { eigeneZahl = nil }
                         } label: {
                             Text(String(ziffer))
                                 .font(.title2.bold().monospacedDigit())
@@ -100,6 +106,56 @@ struct Phase0NotebookView:View {
         .buttonStyle(.bordered)
         .controlSize(.regular)
         .disabled(!session.canEdit)
+    }
+
+    @ViewBuilder private var schreibprobe: some View {
+        if session.canEdit {
+            VStack(alignment: .leading, spacing: 10) {
+                if let zahl = eigeneZahl {
+                    Text("Das steht auf deinem Blatt. Willst du diese Zahl nehmen oder eine andere tippen?")
+                    Button {
+                        guard phase == .active, zahl == eigeneZahl else { return }
+                        if session.chooseNumber(zahl) { eigeneZahl = nil }
+                    } label: {
+                        Label("Meine Zahl \(zahl) auswählen", systemImage: "checkmark.circle")
+                            .frame(minHeight: 48)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("phase0-wahl")
+                    .accessibilityFocused($wahlFokus)
+                    Button("Zahl vom Blatt verwerfen") { eigeneZahl = nil }
+                        .accessibilityIdentifier("phase0-verwerfen")
+                } else {
+                    Button {
+                        guard phase == .active, session.draft.isEmpty, session.canEdit else { return }
+                        schreibt = true
+                    } label: {
+                        Label("Zahl auf dem Blatt schreiben", systemImage: "pencil.line")
+                            .frame(minHeight: 48)
+                    }
+                    .disabled(!session.draft.isEmpty)
+                    .accessibilityIdentifier("phase0-schreiben")
+                    if !session.draft.isEmpty {
+                        Text("Übernimm oder lösche zuerst deine getippte Zahl.")
+                    } else {
+                        Text(handschrift
+                            ? "Schreibe eine Ziffer pro Feld. Du prüfst jeden Vorschlag selbst."
+                            : "Das Lesen der Handschrift ist aus. Du kannst zeichnen und die Tasten benutzen.")
+                    }
+                }
+            }
+            .privacySensitive()
+            .buttonStyle(.bordered)
+            .fullScreenCover(isPresented: $schreibt, onDismiss: { wahlFokus = eigeneZahl != nil }) {
+                Rechenblatt(frage: "Wie viel ist 8 + 7?", frageGesprochen: "Wie viel ist acht plus sieben?",
+                             auswahlZeigen: { zahl in
+                    guard phase == .active, session.canEdit, session.draft.isEmpty,
+                          schreibt, eigeneZahl == nil else { return false }
+                    eigeneZahl = zahl
+                    return true
+                })
+            }
+        }
     }
 
     private var lastAnswer: Int? {
@@ -122,7 +178,7 @@ struct Phase0NotebookView:View {
     /// der gewählten Aufgabe gelangt nichts in die Lernreise.
     private var anschluss: Rechenstart? {
         guard rechenreise != nil, !session.requiresNewContext, session.errorText == nil,
-              !confirmRestart, session.draft.isEmpty, session.selected.isEmpty else { return nil }
+              !confirmRestart, !schreibt, eigeneZahl == nil, session.draft.isEmpty, session.selected.isEmpty else { return nil }
         if session.events.count == 1 && session.canEdit { return .legen }
         guard session.closed, session.report.facts["attempt.submitted"].text == "wahr",
               session.report.facts["observation.valid"].text == "wahr",
@@ -190,7 +246,6 @@ struct Phase0NotebookView:View {
                 }
                 Text("Wähle Plättchen aus einem Feld. Tippe dann auf den Knopf im Zielfeld. Du kannst auch direkt eine Zahl eingeben.")
                     .font(.title3)
-                Text("Die Handschrifterkennung ist ausgeschaltet.").font(.footnote).foregroundStyle(.secondary)
                 if session.requiresNewContext {
                     Text("Du siehst den letzten sicheren Stand. Wähle «Neuer Versuch», um weiterzumachen.").accessibilityIdentifier("phase0-uncertain-commit")
                 }
@@ -249,11 +304,12 @@ struct Phase0NotebookView:View {
                 }
                 Text("Antwort: \(session.draft.isEmpty ? "—":session.draft)")
                     .font(.title2).accessibilityIdentifier("phase0-draft")
+                schreibprobe
                 ziffernblock
                 row {
-                    Button("Eingabe leeren", systemImage: "delete.left") { session.clear() }.accessibilityIdentifier("phase0-clear")
+                    Button("Eingabe leeren", systemImage: "delete.left") { session.clear(); eigeneZahl = nil }.accessibilityIdentifier("phase0-clear")
                     Button("Zahl übernehmen", systemImage: "square.and.arrow.down") { session.submit() }.disabled(session.draft.isEmpty).accessibilityIdentifier("phase0-submit")
-                    Button("Versuch abgeben", systemImage: "flag.fill") { session.finish() }.disabled(!session.draft.isEmpty || session.events.count == 1).accessibilityIdentifier("phase0-finish")
+                    Button("Versuch abgeben", systemImage: "flag.fill") { session.finish() }.disabled(eigeneZahl != nil || !session.draft.isEmpty || session.events.count == 1).accessibilityIdentifier("phase0-finish")
                     Button("Abbrechen", systemImage: "xmark.circle") { session.finish(aborted:true) }.accessibilityIdentifier("phase0-abort")
                 }.buttonStyle(.borderedProminent)
                     .tint(Color(red: 0.025, green: 0.37, blue: 0.40))
@@ -279,7 +335,7 @@ struct Phase0NotebookView:View {
                 .background(.background, in: RoundedRectangle(cornerRadius: 22))
                 weitereAufgabe
                 Button("Neuer Versuch", systemImage: "arrow.clockwise") {
-                    if session.canEdit && (!session.draft.isEmpty || session.events.count > 1) {
+                    if session.canEdit && (eigeneZahl != nil || !session.draft.isEmpty || session.events.count > 1) {
                         confirmRestart = true
                     } else { session.newAttempt() }
                 }
@@ -325,6 +381,14 @@ struct Phase0NotebookView:View {
                 #endif
             }.frame(maxWidth: 980).padding(24).controlSize(.large).fontDesign(.rounded)
         }
+        .onChange(of: session.events.first?["streamId"].text) { _, _ in eigeneZahl = nil }
+        .onChange(of: session.canEdit) { _, aktiv in
+            if !aktiv { eigeneZahl = nil }
+        }
+        .onChange(of: phase) { _, neu in
+            if neu == .background { eigeneZahl = nil }
+        }
+        .onDisappear { if !schreibt { eigeneZahl = nil } }
         .background(Color(uiColor: .systemGroupedBackground))
         .tint(farben == .dark ? Color.teal : Color(red: 0.025, green: 0.40, blue: 0.43))
 

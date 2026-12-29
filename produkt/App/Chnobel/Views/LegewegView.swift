@@ -125,9 +125,10 @@ struct LegewegView: View {
         }
         .fullScreenCover(isPresented: $schreibt) {
             Rechenblatt(frage: auftrag, frageGesprochen: auftrag, zahlÜbernehmen: { text, vorschlag, berichtigt in
-                guard weg.abgabe == nil else { return }
+                guard weg.abgabe == nil else { return false }
                 zahl = text
                 quelle = berichtigt ? .korrigiert : (vorschlag ? .vorschlag : .blatt)
+                return true
             })
         }
     }
@@ -135,7 +136,9 @@ struct LegewegView: View {
     private var eingabefeld: some View {
         VStack(alignment: .leading, spacing: 8) {
             TextField("Deine Zahl", text: Binding(get: { zahl }, set: {
-                zahl = String($0.prefix(3))
+                let neu = String($0.prefix(3))
+                guard neu != zahl else { return }
+                zahl = neu
                 if quelle != .tastatur { quelle = .nachBlattBearbeitet }
             }))
             .keyboardType(.numberPad).font(.title.bold()).monospacedDigit()

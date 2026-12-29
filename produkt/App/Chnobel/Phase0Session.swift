@@ -90,19 +90,52 @@ final class Phase0Session {
         change { next in Self.append(type:"material.moved",actor:"child",payload:.obj(["moveId":Self.uuid(),"items":.strings(names),"fromZone":.string(from),"toZone":.string(zone),"via":.string("antippen_ablegen")]),to:&next) }
     }
     func submit() {
-        guard canEdit, let value=Int(draft), !draft.isEmpty else { return }
+        guard canEdit, !draft.isEmpty else { return }
+        commitNumber(draft, mode: "ziffernblock")
+    }
+
+    /// Der Auswahlknopf steht neben dem Ziffernblock. Nur wenn das Kind
+    /// ihn drückt, ist die dort sichtbare Zahl eine direkte Auswahl.
+    /// Zeichnungen und Vorschläge gehören nicht in diesen Speicher.
+    func chooseNumber(_ text: String) -> Bool {
+        guard canEdit, draft.isEmpty, (1...2).contains(text.utf8.count),
+              text.utf8.allSatisfy({ (48...57).contains($0) }) else { return false }
+        commitNumber(text, mode: "auswahl")
+        return errorText == nil
+    }
+
+    private var inputMode: String? {
+        for event in events.reversed() {
+            let payload = event["payload"]
+            switch event["type"].text {
+            case "input.captured": return payload["mode"].text
+            case "mode.changed": return payload["to"].text
+            case "condition.observed" where ["gap", "interruption"].contains(payload["kind"].text):
+                return nil
+            default: continue
+            }
+        }
+        return nil
+    }
+
+    private func commitNumber(_ text: String, mode: String) {
+        guard let value = Int(text) else { return }
         change(clearDraft:true) { next in
             if let answer=events.last(where:{ $0["type"].text == "answer.committed" }), report.facts["answer.activity"].text != "falsch" {
                 Self.append(type:"response.retracted",actor:"child",payload:.obj(["answerId":answer["payload"]["answerId"]]),to:&next)
             }
+            if let previous = inputMode, previous != mode {
+                Self.append(type: "mode.changed", actor: "child",
+                            payload: .obj(["from": .string(previous), "to": .string(mode)]), to: &next)
+            }
             let id=Self.uuid()
-            Self.append(type:"input.captured",actor:"child",payload:.obj(["inputId":id,"mode":.string("ziffernblock"),"text":.string(draft)]),to:&next)
+            Self.append(type:"input.captured",actor:"child",payload:.obj(["inputId":id,"mode":.string(mode),"text":.string(text)]),to:&next)
             Self.append(type:"answer.committed",actor:"child",payload:.obj(["answerId":Self.uuid(),"inputId":id,"origin":.string("direkt"),"value":.number(Double(value))]),to:&next)
         }
     }
     func finish(aborted:Bool = false) {
-        guard canEdit else { return }
-        change { next in Self.append(type:"attempt.closed",actor:"system",payload:.obj(["reason":.string(aborted ? "aborted":"submitted")]),to:&next) }
+        guard canEdit, aborted || draft.isEmpty else { return }
+        change(clearDraft: true) { next in Self.append(type:"attempt.closed",actor:"system",payload:.obj(["reason":.string(aborted ? "aborted":"submitted")]),to:&next) }
     }
     func undo() {
         guard canEdit, let move=activeMoves.last else { return }

@@ -7,6 +7,9 @@ public struct SymbolSheet: Equatable, Sendable {
         public fileprivate(set) var choice: String?
         public fileprivate(set) var previewed = false
         public fileprivate(set) var confirmed = false
+        /// Nur die angezeigte Lesart dieser Zeichnung. Eine spätere Taste
+        /// ändert die Wahl, aber nie rückwirkend die gezeigte Lesart.
+        public fileprivate(set) var shownProposal: String?
     }
 
     public private(set) var fields = [Field()]
@@ -51,12 +54,21 @@ public struct SymbolSheet: Equatable, Sendable {
 
     public mutating func preview(_ text: String?) {
         let proposal = text.flatMap { Self.symbols.contains($0) ? $0 : nil }
-        fields[active] = Field(choice: proposal, previewed: true)
+        fields[active] = Field(choice: proposal, previewed: true, shownProposal: proposal)
     }
 
     public mutating func choose(_ text: String) {
         guard Self.symbols.contains(text) else { return }
-        fields[active] = Field(choice: text)
+        fields[active] = Field(choice: text, shownProposal: current.shownProposal)
+    }
+
+    /// Beim Abschalten bleiben manuelle Eingaben erhalten. Das ausgewählte
+    /// Feld bleibt auch dann aktiv, wenn seine Lesart verschwindet.
+    public mutating func discardPreviews() {
+        for i in fields.indices {
+            if fields[i].previewed { fields[i] = Field() }
+            else { fields[i].shownProposal = nil }
+        }
     }
 
     public mutating func confirm() {
