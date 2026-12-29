@@ -3,6 +3,227 @@ import Testing
 @testable import TaskEngine
 
 struct LektionsheftTests {
+
+    private func wahllektion(_ id: String) throws -> Lernlektion {
+        let stufe = try #require(Int(String(id.split(separator: "-")[1])))
+        for ort in Reisekanton.allCases {
+            for fach in ort.fächer(stufe: stufe) {
+                if let l = Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: ort).first(where: { $0.id == id }) {
+                    return l
+                }
+            }
+        }
+        throw NSError(domain: "Lektionswahl", code: 1)
+    }
+
+    @Test func alleLektionenHabenGenauEineZusatzfrage() throws {
+        var neu = Set<String>(), bisher = Set<String>(), fragen = Set<String>()
+        for ort in Reisekanton.allCases {
+            var hier = Set<String>(), anzahl = 0
+            for stufe in 1...6 {
+                for fach in ort.fächer(stufe: stufe) {
+                    var aktiv = 0
+                    for l in Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: ort) {
+                        let wahl = Lektionswahl.für(l)
+                        let aussage = Aussageprobe.für(l)
+                        try #require((wahl == nil) != (aussage == nil), "\(ort) · \(l.id)")
+                        #expect(hier.insert(l.id).inserted)
+                        if let wahl {
+                            aktiv += 1
+                            anzahl += 1
+                            #expect(wahl.id == l.id && wahl.frage.contains("?"))
+                            if neu.insert(l.id).inserted {
+                                let f = try #require(Lektionswahl.katalog[l.id])
+                                #expect(fragen.insert(f[1]).inserted)
+                                #expect(fragen.insert(f[6]).inserted)
+                                #expect(![l.versuchen, l.anwenden].contains(f[1]))
+                                #expect(![l.versuchen, l.anwenden].contains(f[6]))
+                            }
+                        } else { bisher.insert(l.id) }
+                    }
+                    #expect(aktiv > 0)
+                }
+            }
+            #expect(anzahl == 329 && hier.count == 378)
+        }
+        #expect(neu == Set(Lektionswahl.katalog.keys) && neu.count == 340)
+        #expect(bisher.count == 50 && bisher.isDisjoint(with: neu))
+        #expect(fragen.count == 680)
+    }
+
+    @Test func antwortenSindAuchNachVertauschenKorrekt() throws {
+        for (id, f) in Lektionswahl.katalog {
+            let l = try wahllektion(id)
+            for vorne in [true, false] {
+                for tipp in [false, true] {
+                    var p = try #require(Lektionswahl.für(l, mitTipp: tipp, passendZuerst: vorne))
+                    #expect(p.antworten == (vorne ? [f[2], f[3]] : [f[3], f[2]]))
+                    #expect(p.tipp == (tipp ? f[4] : nil))
+                    #expect(p.wahl == nil && p.ersteWahl == nil && p.rückmeldung == nil)
+                    let richtig = vorne ? 0 : 1
+                    p.ausführen(.wählen(1 - richtig))
+                    p.ausführen(.wählen(richtig))
+                    #expect(p.richtigeAntwort == nil && p.begründung == nil && p.beispiel == nil)
+                    p.ausführen(.prüfen)
+                    #expect(p.phase == .begründen && p.ersteWahl == richtig)
+                    #expect(p.richtigeAntwort == f[2] && p.begründung == f[5])
+                    #expect(p.rückmeldung?.contains("Tipp") == tipp)
+                    #expect(p.neueFrage == nil && p.beispiel == nil)
+                }
+            }
+        }
+    }
+
+    @Test func nachErsterAbweichungBleibenTippUndErsteWahlErhalten() throws {
+        for (id, f) in Lektionswahl.katalog {
+            let l = try wahllektion(id)
+            for vorne in [false, true] {
+                var p = try #require(Lektionswahl.für(l, passendZuerst: vorne))
+                let falsch = vorne ? 1 : 0
+                p.ausführen(.wählen(falsch))
+                p.ausführen(.prüfen)
+                #expect(p.phase == .überdenken && p.ersteWahl == falsch && p.wahl == nil)
+                #expect(p.tipp == f[4] && p.begründung == nil && p.beispiel == nil)
+                #expect(p.rückmeldung?.contains("noch nicht") == true)
+                let vorher = p
+                #expect(p.ausführen(.prüfen) == false)
+                #expect(p == vorher)
+                p.ausführen(.wählen(1 - falsch))
+                p.ausführen(.prüfen)
+                #expect(p.ersteWahl == falsch && p.wahl == 1 - falsch)
+                #expect(p.rückmeldung?.contains("geändert") == true)
+                #expect(p.richtigeAntwort == f[2] && p.begründung == f[5])
+            }
+        }
+    }
+
+    @Test func zweiteAbweichungUndAuslassenSindVerschiedeneAusgaenge() throws {
+        for (id, f) in Lektionswahl.katalog {
+            let l = try wahllektion(id)
+            var p = try #require(Lektionswahl.für(l, passendZuerst: true))
+            p.ausführen(.tipp)
+            p.ausführen(.wählen(1))
+            p.ausführen(.prüfen)
+            p.ausführen(.wählen(1))
+            var ohne = p
+            ohne.ausführen(.zeigen)
+            p.ausführen(.prüfen)
+            #expect(ohne.rückmeldung?.contains("offen") == true && ohne.wahl == nil)
+            #expect(p.rückmeldung?.contains("noch nicht") == true && p.wahl == 1)
+            for r in [ohne, p] {
+                #expect(r.ersteWahl == 1 && r.richtigeAntwort == f[2])
+                #expect(r.begründung == f[5] && r.neueFrage == nil && r.beispiel == nil)
+            }
+        }
+    }
+
+    @Test func alleFolgeaufgabenHabenEineGetrenntVerdeckbareAntwort() throws {
+        for (id, f) in Lektionswahl.katalog {
+            let l = try wahllektion(id)
+            var p = try #require(Lektionswahl.für(l, passendZuerst: true))
+            p.ausführen(.wählen(0))
+            p.ausführen(.prüfen)
+            p.ausführen(.anwenden)
+            let versuch = p
+            #expect(p.neueFrage == f[6] && p.beispiel == nil && p.richtigeAntwort == nil)
+            #expect(p.rückmeldung == nil && p.begründung == nil)
+            p.ausführen(.vergleichen)
+            #expect(p.beispiel == f[7] && p.neueFrage == f[6])
+            p.ausführen(.verdecken)
+            #expect(p == versuch)
+            let neu = try #require(Lektionswahl.für(l))
+            #expect(neu.phase == .wählen && neu.wahl == nil && neu.ersteWahl == nil)
+            #expect(neu.tipp == nil && neu.beispiel == nil)
+        }
+    }
+
+    @Test func unzulaessigeSpruengeSindWirkungslos() throws {
+        let l = try wahllektion("ma-1-differenz")
+        var p = try #require(Lektionswahl.für(l, passendZuerst: true))
+        func abweisen(_ r: Lektionswahl, _ aktionen: [Lektionswahl.Aktion]) {
+            for aktion in aktionen {
+                var kopie = r
+                #expect(kopie.ausführen(aktion) == false)
+                #expect(kopie == r)
+            }
+        }
+        let grenzen: [Lektionswahl.Aktion] = [.wählen(-1), .wählen(2), .wählen(Int.max), .wählen(Int.min)]
+        abweisen(p, grenzen + [.prüfen, .zeigen, .anwenden, .vergleichen, .verdecken])
+        p.ausführen(.tipp)
+        p.ausführen(.wählen(1))
+        abweisen(p, [.tipp, .wählen(1), .vergleichen, .zeigen])
+        p.ausführen(.prüfen)
+        abweisen(p, grenzen + [.prüfen, .tipp, .anwenden, .vergleichen, .verdecken])
+        p.ausführen(.zeigen)
+        let gesperrt: [Lektionswahl.Aktion] = [.wählen(0), .wählen(1), .tipp, .prüfen, .zeigen]
+        abweisen(p, gesperrt + [.verdecken, .vergleichen])
+        p.ausführen(.anwenden)
+        abweisen(p, gesperrt + [.anwenden, .verdecken])
+        p.ausführen(.vergleichen)
+        abweisen(p, gesperrt + [.anwenden, .vergleichen])
+    }
+
+    @Test func katalogWeistFalscheFelderUndDoppelteFragenAb() throws {
+        let zeile = "x|Was passt?|Birne|Baum|Tipp|Grund|Was noch?|Muster"
+        #expect(Lektionswahl.lesen(zeile)?.count == 1)
+        for abweichung in [zeile + "|mehr", String(zeile.dropLast(7)), zeile + "\n" + zeile,
+                           zeile.replacingOccurrences(of: "Tipp", with: " "),
+                           zeile.replacingOccurrences(of: "Baum", with: "Birne"),
+                           zeile.replacingOccurrences(of: "Grund", with: "Tipp"),
+                           zeile.replacingOccurrences(of: "Was noch?", with: "Was passt?"),
+                           zeile + "\ny|Was noch?|B|C|T|G|Frage|Antwort"] {
+            #expect(Lektionswahl.lesen(abweichung) == nil)
+        }
+    }
+
+    @Test func nurEchteAktiveLektionenDuerfenDieAufgabeAnzeigen() throws {
+        let l = try wahllektion("ma-1-differenz")
+        for f in [l.fach, .deutsch] {
+            let falsch = Lernlektion(id: l.id, fach: f, stufe: l.stufe, aufbau: l.aufbau,
+                titel: "Andere Fassung", wissen: l.wissen, beispiel: l.beispiel, versuchen: l.versuchen,
+                tipp: l.tipp, schritt: l.schritt, lösung: l.lösung, anwenden: l.anwenden, vergleich: l.vergleich)
+            #expect(Lektionswahl.für(falsch) == nil)
+        }
+        let andere = try wahllektion("deutsch-1-reim-v1")
+        #expect(Aussageprobe.für(andere) != nil && Lektionswahl.für(andere) == nil)
+    }
+
+    @Test func alleSprachwechselBehaltenDenWortlaut() throws {
+        var count = 0
+        for (id, f) in Lektionswahl.katalog {
+            let l = try wahllektion(id)
+            let fremd = l.fach == .englisch || l.fach == .franzoesisch
+            var hatFremdsprache = false
+            for text in f.dropFirst() {
+                let a = Lesestück.aufteilen(text, fach: l.fach)
+                #expect(a.map(\.text).joined() == text)
+                #expect(a.allSatisfy { $0.fach == .deutsch || (fremd && $0.fach == l.fach) })
+                if a.contains(where: { $0.fach == l.fach && fremd }) { hatFremdsprache = true }
+            }
+            #expect(fremd == hatFremdsprache)
+            if fremd { count += 1 }
+        }
+        #expect(count == 44)
+    }
+
+    @Test func wahlUndKorrekturVerschiebenKeinenTermin() throws {
+        var h = Lernreise()
+        let l = try wahllektion("ma-1-differenz")
+        for art in Lektionsheft.Angabe.allCases {
+            try eintragen(&h, l.id, art, 100)
+            let vorher = h
+            let plan = h.lektionen.plan(h.kanton, h.stufe, jetzt: 101)
+            let eintrag = try #require(h.lektionen.wiedereinstieg(l, kanton: h.kanton, klasse: h.stufe))
+            var p = try #require(Lektionswahl.für(l, mitTipp: eintrag.angabe == .schritt || eintrag.angabe == .beispiel,
+                                                  passendZuerst: true))
+            #expect(p.tippOffen == (art == .schritt || art == .beispiel))
+            for aktion in [Lektionswahl.Aktion.wählen(1), .prüfen, .wählen(0), .prüfen, .anwenden, .vergleichen] {
+                #expect(p.ausführen(aktion) == true)
+            }
+            #expect(h == vorher && h.lektionen.plan(h.kanton, h.stufe, jetzt: 101) == plan)
+        }
+    }
+
     @Test func hausblattSchuetztTitelAuchBeiWiederwahlUndAllenDreiFrageformen() throws {
         var ids = Set<String>()
         for ort in Reisekanton.allCases {

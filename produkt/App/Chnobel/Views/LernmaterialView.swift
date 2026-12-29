@@ -126,6 +126,7 @@ private struct Themenliste: View {
     let stufe: Int
     let kanton: Reisekanton
     let lektionen: [Lernlektion]
+    @State private var fragenOffen = false
 
     var body: some View {
         List {
@@ -135,6 +136,23 @@ private struct Themenliste: View {
                 } label: {
                     Label("Wo fange ich an?", systemImage: "map").frame(minHeight: 44)
                 }.accessibilityIdentifier("lernen-pfad-" + fach.rawValue)
+                Button { fragenOffen.toggle() } label: {
+                    Label("Eine Frage ausprobieren", systemImage: fragenOffen ? "chevron.up" : "chevron.down")
+                        .frame(minHeight: 44)
+                }.accessibilityIdentifier("fragenwahl-liste")
+                    .accessibilityValue(fragenOffen ? "Geöffnet" : "Geschlossen")
+                if fragenOffen {
+                    ForEach(lektionen) { l in
+                        if let frage = Aussageprobe.für(l)?.kurzfrage
+                            ?? Lektionswahl.für(l, passendZuerst: true)?.frage {
+                            NavigationLink {
+                                LernlektionView(lektion: l, einstieg: .mitmachen, aussageOffen: true)
+                            } label: {
+                                Text(frage).fixedSize(horizontal: false, vertical: true).frame(minHeight: 44)
+                            }.accessibilityIdentifier("fragenwahl-" + l.id)
+                        }
+                    }
+                }
                 if let serie = Sprachmittlung.angebot(fach, klasse: stufe, kanton: kanton),
                    let start = Nachrichtenrunde(serie) {
                     NavigationLink { SprachmittlungView(start) } label: {
@@ -243,6 +261,10 @@ struct LernlektionView: View {
     @State private var wiedergabeFehlt = false
     @State private var spurOffen = false
     @State private var wortSprung: String?
+    @State private var wahlSprung: String?
+    @State private var wahlrunde: Lektionswahl?
+    @State private var wahldaten = Lernnotiz()
+    @State private var wahlsitzung = UUID()
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
@@ -271,6 +293,16 @@ struct LernlektionView: View {
                             wechseln(.verstehen)
                             aussageOffen = false
                         }.frame(minHeight: 44).accessibilityIdentifier("aussage-lesen")
+                    } else if aussageOffen, Lektionswahl.für(lektion, passendZuerst: true) != nil {
+                        Text("Eine Frage ausprobieren").font(.title.bold()).accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier("lernen-titel")
+                        wahlkarte(true)
+                        Text("Chnobel · Lernlektion · " + lektion.id).font(.footnote)
+                        Button("Zur ganzen Lernseite mit Erklärung") {
+                            gelesen.stoppe()
+                            wechseln(.verstehen)
+                            aussageOffen = false
+                        }.frame(minHeight: 44).accessibilityIdentifier("wahl-lesen")
                     } else {
                         kopf.id("kopf")
                         abschnitte
@@ -285,6 +317,13 @@ struct LernlektionView: View {
             .onChange(of: seite.teil) {
                 scroll.scrollTo("kopf", anchor: .top)
                 fokus = "titel"
+            }
+            .onChange(of: wahlSprung) {
+                guard let ziel = wahlSprung else { return }
+                wahlSprung = nil
+                if phase == .active && (aussageOffen || seite.teil == .mitmachen) {
+                    scroll.scrollTo(ziel, anchor: .top)
+                }
             }
             .onChange(of: wortSprung) {
                 guard let ziel = wortSprung else { return }
@@ -312,7 +351,15 @@ struct LernlektionView: View {
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { gelesen.stoppe() }
-        .onChange(of: phase) { if phase != .active { gelesen.stoppe() } }
+        .onChange(of: phase) {
+            if phase != .active {
+                gelesen.stoppe()
+                wahlSprung = nil
+                wahlsitzung = UUID()
+                wahlrunde = nil
+                wahldaten = Lernnotiz()
+            }
+        }
         .task {
             let sprachen: [String]
             switch lektion.fach {
@@ -510,6 +557,24 @@ struct LernlektionView: View {
         }
     }
 
+    private var tippBeimEinstieg: Bool {
+        guard let z = zugang, z.bereit,
+              let e = z.heft.wiedereinstieg(lektion, kanton: z.kanton, klasse: z.klasse) else { return false }
+        return e.angabe == .schritt || e.angabe == .beispiel
+    }
+
+    private func wahlkarte(_ offen: Bool) -> some View {
+        LektionswahlView(lektion: lektion, ton: lernstimmen, mitTipp: tippBeimEinstieg,
+                          sprung: $wahlSprung, runde: $wahlrunde, notiz: $wahldaten,
+                          sitzung: $wahlsitzung)
+            .id("wahl-" + lektion.id)
+            .onAppear {
+                if offen && wahlrunde == nil && phase == .active {
+                    wahlrunde = Lektionswahl.für(lektion, mitTipp: tippBeimEinstieg)
+                }
+            }
+    }
+
     @ViewBuilder private var inhalt: some View {
         switch seite.teil {
         case .verstehen:
@@ -524,6 +589,8 @@ struct LernlektionView: View {
             if let probe = Aussageprobe.für(lektion) {
                 AussageprobeView(anfang: probe, fach: lektion.fach, ton: lernstimmen, offen: false)
                     .id("probe-" + lektion.id)
+            } else if Lektionswahl.für(lektion, passendZuerst: true) != nil {
+                wahlkarte(false)
             }
             werkzeug
             Lernentwurf(notiz: $zusammen).id("begleitet")
@@ -620,15 +687,17 @@ struct Lernentwurf: View {
     @Environment(\.schreibrahmen) private var schreibrahmen
     var anschluss = false
     var papier = false
+    var wahlaufgabe = false
     @State private var zuLang = false
     private var folge: Bool { abschnitt == .weitereIdee }
     private func kennung(_ name: String) -> String {
+        if wahlaufgabe { return "wahl-" + name }
         if anschluss { return (folge ? "aussage-zweit-" : "aussage-") + name }
         return (folge ? "weiter-" : "lernen-") + name
     }
     private var titel: String {
         switch abschnitt {
-        case .einzeln: "Schreiben oder zeichnen"
+        case .einzeln: wahlaufgabe ? "Zur neuen Frage schreiben oder zeichnen" : "Schreiben oder zeichnen"
         case .ersteIdee: "Dein erster Weg · Schreiben oder zeichnen"
         case .weitereIdee: "Jetzt anders · Schreiben oder zeichnen"
         }
@@ -666,7 +735,8 @@ struct Lernentwurf: View {
                 Text(schreibgeschützt ? "Du kannst deinen Entwurf hier nochmals anschauen."
                     : "Tippe deine Idee ein, zeichne sie oder erzähle sie laut. Dieser Entwurf wird nicht automatisch gespeichert.")
                     .font(.callout).foregroundStyle(.secondary)
-                TextField("Deine Idee", text: anschluss ? kurztext : $notiz.text, axis: .vertical)
+                TextField(wahlaufgabe ? "Deine Idee zur neuen Frage" : "Deine Idee",
+                          text: anschluss || wahlaufgabe ? kurztext : $notiz.text, axis: .vertical)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
@@ -675,7 +745,7 @@ struct Lernentwurf: View {
                     .accessibilityIdentifier(kennung("entwurf"))
                     .disabled(schreibgeschützt)
                 papierHinweis
-                if anschluss {
+                if anschluss || wahlaufgabe {
                     if zuLang {
                         Text("Die Änderung war zu lang. Dein bisheriger Text bleibt hier. Versuche einen kürzeren Satz.")
                             .font(.callout).accessibilityIdentifier(kennung("zu-lang"))
@@ -1306,9 +1376,10 @@ private struct Lesetasten: View {
                     ForEach(teile.indices, id: \.self) { i in
                         let t = teile[i]
                         Text(t.text).fixedSize(horizontal: false, vertical: true)
-                        ton.taste("Teil \(i + 1) · " + t.fach.titel + " hören", t.text, t.fach)
+                        ton.taste(titel + " · Teil \(i + 1) · " + t.fach.titel, t.text, t.fach)
                     }
                     Button("Ton stoppen", action: ton.stoppen).frame(minHeight: 44)
+                        .accessibilityLabel(Text("Ton stoppen · " + titel))
                     if ton.fehlt { Tonhinweis() }
                 }
             } label: {
@@ -1651,5 +1722,202 @@ private extension AussageprobeView {
         .buttonStyle(.bordered)
         .accessibilityAddTraits(r.wahl == wert ? .isSelected : [])
         .accessibilityIdentifier("ideen-" + wert.rawValue)
+    }
+}
+
+/// Der freiwillige Vergleich hat keine Schreibverbindung zum Reiseheft.
+@MainActor
+private struct LektionswahlView: View {
+    let lektion: Lernlektion
+    let ton: Lernstimmen
+    let mitTipp: Bool
+    @Binding var sprung: String?
+    @Binding var runde: Lektionswahl?
+    @Binding var notiz: Lernnotiz
+    @Binding var sitzung: UUID
+    @State private var rückkehr = false
+    @State private var löschen = false
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+    @FocusState private var schreibt: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Button {
+                guard phase == .active else { return }
+                if runde == nil {
+                    ton.stoppen()
+                    runde = Lektionswahl.für(lektion, mitTipp: mitTipp)
+                    zeige("wahl-frage")
+                } else if notiz.hatInhalt || notiz.skizze.kannVor {
+                    ton.stoppen()
+                    schreibt = false
+                    löschen = true
+                } else { beenden() }
+            } label: {
+                Label("Welche Idee passt?", systemImage: runde == nil ? "chevron.down" : "chevron.up")
+                    .font(.headline).frame(minHeight: 44)
+            }
+            .id("wahl-start")
+            .accessibilityValue(runde == nil ? "Geschlossen" : "Geöffnet")
+            .accessibilityFocused($fokus, equals: "wahl-start")
+            .accessibilityIdentifier("wahl-start")
+            if let r = runde {
+                Text("Zum Üben ohne Eintrag. Wenn du die Übung schliesst oder die App verlässt, verschwinden Auswahl, Text und Zeichnung.")
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+                switch r.phase {
+                case .wählen, .überdenken: auswahl(r)
+                case .begründen: erklärung(r)
+                case .anwenden, .vergleichen: transfer(r)
+                }
+                Button("Ton stoppen", action: ton.stoppen)
+                    .frame(minHeight: 44).accessibilityIdentifier("wahl-stopp")
+                if ton.fehlt { Tonhinweis() }
+            }
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 18))
+        .disabled(phase != .active).privacySensitive()
+        .alert("Übung schliessen?", isPresented: $löschen) {
+            Button("Behalten", role: .cancel) {}
+            Button("Entwurf löschen und schliessen", role: .destructive) { beenden() }
+        } message: {
+            Text("Dein Text und deine Zeichnung in dieser Übung verschwinden.")
+        }
+        .onChange(of: phase) {
+            if phase != .active {
+                if runde != nil { rückkehr = true }
+                schreibt = false
+                fokus = nil
+                löschen = false
+            } else if rückkehr {
+                rückkehr = false
+                zeige("wahl-start")
+            }
+        }
+        .onDisappear { ton.stoppen(); schreibt = false }
+    }
+
+    private func zeige(_ ziel: String) {
+        sprung = ziel
+        fokus = ziel
+    }
+
+    private func leeren() {
+        ton.stoppen()
+        schreibt = false
+        löschen = false
+        sitzung = UUID()
+        notiz = Lernnotiz()
+        runde = nil
+        fokus = nil
+    }
+
+    private func beenden() {
+        leeren()
+        if phase == .active { zeige("wahl-start") }
+    }
+
+    private func ändern(_ r: Lektionswahl, _ aktion: Lektionswahl.Aktion, zu ziel: String? = nil) {
+        guard phase == .active, !löschen, runde == r else { return }
+        var neu = r
+        guard neu.ausführen(aktion) else { return }
+        ton.stoppen()
+        schreibt = false
+        runde = neu
+        if aktion == .prüfen || aktion == .zeigen {
+            zeige(neu.phase == .begründen ? "wahl-ergebnis" : "wahl-rueckmeldung")
+        } else if let ziel { zeige(ziel) }
+    }
+
+    @ViewBuilder private func zeile(_ text: String, _ id: String, _ titel: String) -> some View {
+        Text(text).fixedSize(horizontal: false, vertical: true)
+            .accessibilityLabel(Text(lektion.sprechtext(text)))
+            .id(id).accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
+        hören(text, titel, id)
+    }
+
+    private func hören(_ text: String, _ titel: String, _ id: String) -> some View {
+        let fremd = lektion.fach == .englisch || lektion.fach == .franzoesisch
+        return Lesetasten(titel: titel, text: fremd ? text : lektion.sprechtext(text),
+                          fach: lektion.fach, ton: ton)
+            .id(id + "-ton").accessibilityIdentifier(id + "-ton")
+    }
+
+    @ViewBuilder private func auswahl(_ r: Lektionswahl) -> some View {
+        zeile(r.frage, "wahl-frage", "Frage hören")
+        if let text = r.rückmeldung {
+            zeile(text, "wahl-rueckmeldung", "Rückmeldung hören")
+            if let i = r.ersteWahl {
+                Text("Deine erste Wahl").font(.headline)
+                zeile(r.antworten[i], "wahl-erste", "Erste Wahl hören")
+            }
+        }
+        if let tipp = r.tipp {
+            Text("Tipp").font(.headline)
+            zeile(tipp, "wahl-tipp", "Tipp hören")
+        } else {
+            Button("Tipp anschauen") { ändern(r, .tipp, zu: "wahl-tipp") }
+                .frame(minHeight: 44).accessibilityIdentifier("wahl-hilfe")
+        }
+        ForEach(r.antworten.indices, id: \.self) { i in
+            Button { ändern(r, .wählen(i)) } label: {
+                Label(r.antworten[i], systemImage: r.wahl == i ? "checkmark.circle.fill" : "circle")
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(Text(lektion.sprechtext(r.antworten[i])))
+            .accessibilityAddTraits(r.wahl == i ? .isSelected : [])
+            .accessibilityIdentifier("wahl-antwort-\(i)")
+            hören(r.antworten[i], "Idee \(i + 1) hören", "wahl-antwort-\(i)")
+        }
+        Button("Meine Wahl prüfen") { ändern(r, .prüfen) }
+            .buttonStyle(.borderedProminent).frame(minHeight: 44)
+            .disabled(r.wahl == nil).accessibilityIdentifier("wahl-pruefen")
+        if r.phase == .überdenken {
+            Button("Ohne zweite Antwort auflösen") { ändern(r, .zeigen) }
+                .frame(minHeight: 44).accessibilityIdentifier("wahl-zeigen")
+        }
+    }
+
+    @ViewBuilder private func erklärung(_ r: Lektionswahl) -> some View {
+        if let text = r.rückmeldung, let antwort = r.richtigeAntwort, let grund = r.begründung {
+            zeile(text, "wahl-ergebnis", "Ergebnis hören")
+            zeile(r.frage, "wahl-nochmals", "Frage nochmals hören")
+            Text("Das passt").font(.headline)
+            zeile(antwort, "wahl-passend", "Passende Idee hören")
+            zeile(grund, "wahl-grund", "Begründung hören")
+            Button("Jetzt selbst probieren") { ändern(r, .anwenden, zu: "wahl-neu") }
+                .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                .accessibilityIdentifier("wahl-weiter")
+        }
+    }
+
+    private var entwurf: Binding<Lernnotiz> {
+        let token = sitzung
+        return Binding(get: { token == sitzung ? notiz : Lernnotiz() }, set: { wert in
+            guard token == sitzung, phase == .active, runde?.neueFrage != nil, !löschen else { return }
+            notiz = wert
+        })
+    }
+
+    @ViewBuilder private func transfer(_ r: Lektionswahl) -> some View {
+        if let frage = r.neueFrage {
+            zeile(frage, "wahl-neu", "Neue Frage hören")
+            Text("Sag oder zeige deinen Weg. Du vergleichst ihn selbst.").font(.callout)
+            Lernentwurf(notiz: entwurf, mitSchreibknopf: false, tastatur: $schreibt, wahlaufgabe: true)
+                .id(sitzung)
+            if let beispiel = r.beispiel {
+                Text("Eine mögliche Lösung").font(.headline)
+                zeile(beispiel, "wahl-beispiel", "Beispiel hören")
+                Button("Beispiel ausblenden") { ändern(r, .verdecken, zu: "wahl-neu") }
+                    .frame(minHeight: 44).accessibilityIdentifier("wahl-verdecken")
+            } else {
+                Button("Mit einem Beispiel vergleichen") { ändern(r, .vergleichen, zu: "wahl-beispiel") }
+                    .buttonStyle(.borderedProminent).frame(minHeight: 44)
+                    .accessibilityIdentifier("wahl-vergleichen")
+            }
+        }
     }
 }
