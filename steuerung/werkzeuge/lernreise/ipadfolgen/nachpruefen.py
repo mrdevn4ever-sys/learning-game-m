@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
-from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, RECHENSTART, NACHRICHTEN, TONPROBEN, HEFTSTART, kennzahlen, verteilen, inventory, verlange
+from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, RECHENSTART, RECHENWAAGE, NACHRICHTEN, TONPROBEN, HEFTSTART, kennzahlen, verteilen, inventory, verlange
 
 
 def lesen():
@@ -19,7 +19,7 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 302 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 304 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
     neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
@@ -37,8 +37,10 @@ def zuordnen(folgen, daten):
     verlange(len(bildhilfen) == 2 and bildhilfen <= set(einträge), "Andere Gruppe der Bildhilfen")
     rechenstart = {(i, "ui", n) for i, n in enumerate(RECHENSTART, 10)}
     verlange(len(rechenstart) == 2 and rechenstart <= set(einträge), "Andere Gruppe beim Rechenstart")
-    # Diese 53 Methoden haben keine Einträge in den historischen Messungen.
-    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis - schrift - bildhilfen - rechenstart
+    waage = {(i, "ui", n) for i, n in enumerate(RECHENWAAGE, 10)}
+    verlange(len(waage) == 2 and waage <= set(einträge), "Andere Gruppe der Rechenwaage")
+    # Diese 55 Methoden haben keine Einträge in den historischen Messungen.
+    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis - schrift - bildhilfen - rechenstart - waage
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
              and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")

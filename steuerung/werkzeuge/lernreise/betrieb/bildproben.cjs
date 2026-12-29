@@ -1,6 +1,6 @@
 'use strict';
 
-// Sieben einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
+// Neun einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
 // Ausgabe ohne Gerätemerkmale, Textinhalte, Pfade oder Xcode-Rohprotokoll.
 const { einzeltest } = require('./simulator.cjs');
 const { existsSync, readFileSync } = require('node:fs');
@@ -14,7 +14,9 @@ const proben = [
     'LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung',
     'LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe',
     'LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil',
-    'LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf'
+    'LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf',
+    'LernmaterialUITests/testRechenwaageImHausblattMitGegenprobe',
+    'LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch'
 ].map(t => 'ChnobelUITests/' + t);
 
 function prüfen(nr, code, status, baum) {
@@ -92,7 +94,7 @@ function ausführen(sha, temp, ziel, start) {
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 7 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === 9 && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 

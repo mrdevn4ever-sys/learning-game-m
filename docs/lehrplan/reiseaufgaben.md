@@ -1396,4 +1396,4 @@ Mit Stern kommst du um 16:40 zum Konzert, mit Mond um 16:42. Stern ist zwei Minu
 
 ## Zum Heft
 
-Die 36 Aufgaben sind an die Halte im [Produktstand bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) gebunden. Die Buchstaben beziehen sich auf dieses Heft. Das Beispiel nach der zweiten Wahl ist eine Erklärung zur Aufgabe. Es belegt keine selbstständige Leistung.
+Die 36 Aufgaben sind an die Halte im [Produktstand da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) gebunden. Die Buchstaben beziehen sich auf dieses Heft. Das Beispiel nach der zweiten Wahl ist eine Erklärung zur Aufgabe. Es belegt keine selbstständige Leistung.
