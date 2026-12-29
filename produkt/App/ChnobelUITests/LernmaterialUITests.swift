@@ -4356,6 +4356,7 @@ final class LernmaterialUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
         app.launch()
+        app.prüfeReiseheftStart()
         tippe("station-lernreise", app)
         return app
     }
@@ -5843,6 +5844,7 @@ final class LernmaterialUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
         app.launch()
+        app.prüfeReiseheftStart()
         tippe("weiterlernen", app)
         tippe("phase0-schreiben", app)
         let feld = finde("zeichen-stift", app)
@@ -5883,6 +5885,7 @@ final class LernmaterialUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
         app.launch()
+        app.prüfeReiseheftStart()
         tippe("weiterlernen", app)
         tippe("phase0-demo", app)
         tippe("phase0-schreiben", app)

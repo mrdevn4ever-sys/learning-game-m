@@ -7,6 +7,7 @@ final class LernreiseUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
         app.launch()
+        app.prüfeReiseheftStart()
         tap("station-lernreise", app)
         return app
     }
@@ -294,5 +295,31 @@ final class LernreiseUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["lernreise-feedback"].exists)
         XCTAssertEqual((0..<3).filter { app.buttons["lernreise-wahl-\($0)"].isSelected }.count, 1)
         app.terminate()
+    }
+}
+
+// Die öffentliche Diagnose nennt Datei und Zeile. Die einzelnen Stufen
+// haben deshalb eigene Prüfstellen und lesen keine Profiltexte aus.
+extension XCUIApplication {
+    @MainActor func prüfeReiseheftStart() {
+        guard wait(for: .runningForeground, timeout: 8) else {
+            return XCTFail("Reiseheft ist nicht im Vordergrund")
+        }
+        let profil = buttons["profil-wechseln"]
+        guard profil.waitForExistence(timeout: 20) else {
+            return XCTFail("Startansicht ohne Profilknopf")
+        }
+        let geladen = profil.wait(for: \.isEnabled, toEqual: true, timeout: 8)
+        if buttons["reise-erneut-laden"].exists {
+            return XCTFail("Lokales Reiseheft meldet einen Ladefehler")
+        }
+        guard geladen else {
+            return XCTFail("Profilknopf bleibt gesperrt")
+        }
+        let einstieg = buttons["station-lernreise"]
+        guard einstieg.waitForExistence(timeout: 8) else {
+            return XCTFail("Lernreise fehlt im geöffneten Reiseheft")
+        }
+        XCTAssertTrue(einstieg.isEnabled, "Einstieg in die Lernreise ist gesperrt")
     }
 }

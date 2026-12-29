@@ -140,7 +140,7 @@ struct Phase0NotebookView:View {
                     } else {
                         Text(handschrift
                             ? "Schreibe eine Ziffer pro Feld. Du prüfst jeden Vorschlag selbst."
-                            : "Das Lesen der Handschrift ist aus. Du kannst zeichnen und die Tasten benutzen.")
+                            : "Die Handschrifterkennung ist ausgeschaltet. Du kannst zeichnen und die Tasten benutzen.")
                     }
                 }
             }
