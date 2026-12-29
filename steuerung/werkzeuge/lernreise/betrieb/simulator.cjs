@@ -62,7 +62,11 @@ function spitzen(daten, regel, ziel) {
 }
 
 function untersuchen(fall, code, status, baum) {
-    if (!faelle.includes(fall) || code !== 0 || status.result !== 'Passed' ||
+    return faelle.includes(fall) && einzeltest(fall, code, status, baum);
+}
+
+function einzeltest(fall, code, status, baum) {
+    if (code !== 0 || status.result !== 'Passed' ||
         status.totalTestCount !== 1 || status.passedTests !== 1 ||
         status.failedTests !== 0 || status.skippedTests !== 0 || status.expectedFailures !== 0 ||
         !Array.isArray(status.testFailures) || status.testFailures.length !== 0 ||
@@ -154,8 +158,19 @@ function bekannteDatei(daten) {
         'e5aa895217d25a4396b873027bfee5a2656a02d7c756e8fd6002a98bb716fb60';
 }
 
+// Die beiden zusätzlichen Tests vor BetriebUITests verschieben alle
+// 20 Messstellen gemeinsam. Ausschliesslich die bekannte vollständige
+// Dateifassung darf diese Zuordnung verwenden.
+const bildanleitung = Symbol('Bildanleitung');
+function bindung(daten) {
+    if (bekannteDatei(daten)) return true;
+    const hash = require('node:crypto').createHash('sha256').update(daten).digest('hex');
+    return hash === '26509604e408e4e4a174885c601340f9009a79bcee3ecc17eb9b9da3a8e9f370' ? bildanleitung : false;
+}
+
 function fehlerstelle(nr, lauf, gebunden) {
-    if (gebunden !== true || (nr !== 2 && nr !== 3)) return null;
+    if ((gebunden !== true && gebunden !== bildanleitung) || (nr !== 2 && nr !== 3)) return null;
+    const versatz = gebunden === bildanleitung ? 61 : 0;
     const stellenImLauf = new Set();
     const methode = faelle[nr].split('/').at(-1);
     for (const log of [lauf.stdout, lauf.stderr]) {
@@ -163,14 +178,14 @@ function fehlerstelle(nr, lauf, gebunden) {
         for (const zeile of log.split(/\r?\n/)) {
             const m = /(?:^|\/)produkt\/App\/ChnobelUITests\/ReiseheftUITests\.swift:(\d{3})(?::\d+)?: error: -\[ChnobelUITests\.BetriebUITests (\w+)\] :/.exec(zeile);
             if (!m) continue;
-            const n = Number(m[1]);
+            const n = Number(m[1]) - versatz;
             if (m[2] !== methode || !stellen.has(n) || (n < 620) !== (nr === 2)) return null;
             stellenImLauf.add(n);
         }
     }
     if (stellenImLauf.size !== 1) return null;
     const [zeile] = stellenImLauf;
-    return { zeile, prüfschritt: stellen.get(zeile) };
+    return { zeile: zeile + versatz, prüfschritt: stellen.get(zeile) };
 }
 
 function messen(sha, temp, ziel, starten, gebunden = false) {
@@ -260,7 +275,7 @@ function messen(sha, temp, ziel, starten, gebunden = false) {
         freigabe: false };
 }
 
-module.exports = { messen, untersuchen, faelle, spitzen, startabschnitte, wechselmarken, bekannteDatei, fehlerstelle };
+module.exports = { messen, untersuchen, einzeltest, faelle, spitzen, startabschnitte, wechselmarken, bekannteDatei, bindung, fehlerstelle };
 if (require.main === module) {
     const { spawnSync } = require('node:child_process');
     const sha = process.argv[2];
@@ -283,7 +298,7 @@ if (require.main === module) {
                 throw new Error('Ergebnis bereits vorhanden');
             }
         }
-        const ergebnis = messen(sha, process.env.RUNNER_TEMP, process.env.IPAD_ID, starten, bekannteDatei(fs.readFileSync(testdatei)));
+        const ergebnis = messen(sha, process.env.RUNNER_TEMP, process.env.IPAD_ID, starten, bindung(fs.readFileSync(testdatei)));
         stand();
         console.log(JSON.stringify(ergebnis));
         if (!ergebnis.diagnoseOK) process.exitCode = 1;
