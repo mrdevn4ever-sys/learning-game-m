@@ -7,10 +7,11 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "73cbf8d6c2d06b9acdaa46fa96586b25e8b88b3a"
-INVENTAR = "4257be2c86f350ddafbbfceef1bece32103edf8e64c161e832e0c8c4478e0f7b"
-ANZAHL = {"packages": 1810, "swiftdata": 46, "ui": 219}
-FOLGEN = 9
+STAND = "11faefcfe409556aebfcf2129fa3716157a53f06"
+INVENTAR = "8afd33403d37b3b523ebced8f241c11606fcb1c2367bec41b30e976832d5322e"
+ANZAHL = {"packages": 1810, "swiftdata": 50, "ui": 230}
+BISHER = 9
+FOLGEN = BISHER + 1
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
 SUITES = ("AblagemessungTests", "Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
@@ -40,6 +41,23 @@ NACHRICHTEN = (
     "ChnobelUITests.LernmaterialUITests.testHoerprobeFehlendesBuchUndErstvergleich",
     "ChnobelUITests.LernmaterialUITests.testBildRadiererNachRueckgaengigWiederStempeln",
     "ChnobelUITests.LernmaterialUITests.testHausblattFarbfrageOhneAntwortImTitel",
+    "ChnobelUITests.LernmaterialUITests.testSatzzeichenStartenKeineHoerprobe",
+    "ChnobelUITests.LernmaterialUITests.testBeideTippsUndMusterBeimVergleichSichtbar",
+    "ChnobelUITests.LernmaterialUITests.testZweitePostStartetOhneMusterUndEntwurf",
+    "ChnobelUITests.LernmaterialUITests.testEnglischeZahlMitEigenemHoertipp",
+    "ChnobelUITests.LernmaterialUITests.testWegMitVertauschterReihenfolge",
+    "ChnobelUITests.LernmaterialUITests.testFranzoesischeGruppeVorBekanntemTag",
+    "ChnobelUITests.LernmaterialUITests.testAbfahrtszeitVorRichtigemGleis",
+    "ChnobelUITests.LernmaterialUITests.testVollstaendigeHoerprobeZurueckZumText",
+    "ChnobelUITests.LernmaterialUITests.testLeeresBildBekommtErstenHandgriff",
+    "ChnobelUITests.LernmaterialUITests.testUmschlagMitGeschlossenerOberseite",
+    "ChnobelUITests.LernmaterialUITests.testSatzzeichenLassenDirektesNachschauenOffen",
+)
+TONPROBEN = (
+    "ChnobelTests.TonpfadTests.englischeBestellungUndBerichtigung",
+    "ChnobelTests.TonpfadTests.franzoesischeEinladungUndGruppengroesse",
+    "ChnobelTests.TonpfadTests.fragewortUndBindewortGetrenntBuchstabiert",
+    "ChnobelTests.TonpfadTests.haltenUndSilbenAlsVerschiedeneAnweisungen",
 )
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
@@ -162,12 +180,12 @@ def verteilen(daten):
     # Globale Swift-Tests haben keinen Suite-Teil im Namen. Wähle sie gemeinsam
     # über das Modul und nimm die vier benannten Suites nur in den Folgeteilen auf.
     frei = [r for r in soll["swiftdata"] if not r["suite"]]
-    gebunden = [r for r in soll["swiftdata"] if r["suite"]]
+    gebunden = [r for r in soll["swiftdata"] if r["suite"] and r["id"] not in TONPROBEN]
     verlange(len(frei) == 13 and {r["suite"] for r in gebunden} == set(SUITES), "Swift-Suiten")
     folgen = [{"swiftdata": frei, "ui": []}]
-    folgen.extend({"swiftdata": gebunden[i::FOLGEN - 1], "ui": []} for i in range(FOLGEN - 1))
-    zeit = [0] * FOLGEN
-    risiko = [0] * FOLGEN
+    folgen.extend({"swiftdata": gebunden[i::BISHER - 1], "ui": []} for i in range(BISHER - 1))
+    zeit = [0] * BISHER
+    risiko = [0] * BISHER
     def kategorie(block):
         ids = {r["id"] for r in block}
         if ids & abbruch:
@@ -180,16 +198,16 @@ def verteilen(daten):
 
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
-    grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN) + FOLGEN - 1) // FOLGEN
+    grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
-        platz = [i for i in range(FOLGEN) if len(folgen[i]["ui"]) + len(block) <= grenze]
+        platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
         verlange(platz, "Zusammenhängender Testblock passt in keine Folge")
         index = min(platz, key=lambda i: (risiko[i] if heikel else 0, zeit[i], i))
         folgen[index]["ui"].extend(block)
         zeit[index] += -rang(block)[0]
         risiko[index] += int(heikel)
-    index = min(range(FOLGEN), key=lambda i: (len(folgen[i]["ui"]), zeit[i], i))
+    index = min(range(BISHER), key=lambda i: (len(folgen[i]["ui"]), zeit[i], i))
     verlange(index == 2 and len(folgen[index]["ui"]) < grenze, "Platz für Fallfrage")
     folgen[index]["ui"].extend(zusatz)
     # Alle bisherigen Methoden bleiben an ihrem Platz. In den ersten
@@ -207,9 +225,12 @@ def verteilen(daten):
     for i, name in enumerate(VERGLEICHE):
         verlange(len(folgen[i]["ui"]) == grenze, "Platz für Antwortvergleiche")
         folgen[i]["ui"].append(next(r for r in beispiele if r["id"] == name))
-    for i, name in enumerate(NACHRICHTEN, 3):
-        verlange(len(folgen[i]["ui"]) == grenze + 1, "Platz für Praxisproben")
-        folgen[i]["ui"].append(next(r for r in praxis if r["id"] == name))
+    # Die 262 bisherigen Fälle behalten ihre Gruppe und ihre historischen Zuordnungen.
+    ton = [r for r in soll["swiftdata"] if r["id"] in TONPROBEN]
+    verlange(len(ton) == 4 and Counter(r["id"] for r in ton) == Counter(TONPROBEN)
+             and len(praxis) == 14, "Unvollständige Ton- oder Praxisproben")
+    folgen.append({"swiftdata": ton, "ui": praxis})
+    verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])
                  == Counter(r["id"] for r in soll[gruppe]), "Unvollständige Verteilung")

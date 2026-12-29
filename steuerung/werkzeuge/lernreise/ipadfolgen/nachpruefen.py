@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
-from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, NACHRICHTEN, kennzahlen, verteilen, inventory, verlange
+from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, NACHRICHTEN, TONPROBEN, kennzahlen, verteilen, inventory, verlange
 
 
 def lesen():
@@ -19,7 +19,7 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 265 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 280 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
     neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
@@ -28,9 +28,9 @@ def zuordnen(folgen, daten):
     verlange(len(lektionen) == 3 and lektionen <= set(einträge), "Andere Gruppe der Lektionswege")
     beispiele = {(i, "ui", n) for i, n in enumerate(VERGLEICHE, 1)}
     verlange(len(beispiele) == 3 and beispiele <= set(einträge), "Andere Gruppe der Antwortvergleiche")
-    praxis = {(i, "ui", n) for i, n in enumerate(NACHRICHTEN, 4)}
-    verlange(len(praxis) == 3 and praxis <= set(einträge), "Andere Gruppe der Praxisproben")
-    # Diese sechzehn Methoden haben keine Einträge in den historischen Messungen.
+    praxis = {(10, "ui", n) for n in NACHRICHTEN} | {(10, "swiftdata", n) for n in TONPROBEN}
+    verlange(len(praxis) == 18 and praxis <= set(einträge), "Andere Gruppe der Praxisproben")
+    # Diese 31 Methoden haben keine Einträge in den historischen Messungen.
     alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)

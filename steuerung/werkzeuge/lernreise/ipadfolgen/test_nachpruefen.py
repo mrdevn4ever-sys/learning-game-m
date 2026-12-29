@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, NACHRICHTEN, inventory, verteilen
+from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, NACHRICHTEN, TONPROBEN, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -79,8 +79,8 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN for z in teil["ui"]["definitions"]) == 23
-                            for teil in self.folgen))
+        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN for z in teil["ui"]["definitions"]) == (23 if i < 9 else 0)
+                            for i, teil in enumerate(self.folgen)))
 
     def test_tausch_trotz_richtiger_anzahl(self):
         folgen = deepcopy(self.folgen)
@@ -96,7 +96,7 @@ class Nachpruefung(unittest.TestCase):
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
         self.assertEqual([sum(z["id"] not in LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN for z in teil["ui"]["definitions"])
-                          for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3)
+                          for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3 + [0])
 
     def test_rechenwege_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -112,7 +112,7 @@ class Nachpruefung(unittest.TestCase):
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
         self.assertEqual([sum(z["id"] not in VERGLEICHE + NACHRICHTEN for z in teil["ui"]["definitions"])
-                          for teil in self.folgen], [23] * 3 + [24] * 6)
+                          for teil in self.folgen], [23] * 3 + [24] * 6 + [0])
 
     def test_lektionswege_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -128,7 +128,7 @@ class Nachpruefung(unittest.TestCase):
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
         self.assertEqual([sum(z["id"] not in NACHRICHTEN for z in teil["ui"]["definitions"])
-                          for teil in self.folgen], [24] * 9)
+                          for teil in self.folgen], [24] * 9 + [0])
 
     def test_antwortvergleiche_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -139,16 +139,25 @@ class Nachpruefung(unittest.TestCase):
             zuordnen(folgen, self.daten)
 
     def test_praxisproben_nur_in_ihrem_teil(self):
-        for i, name in enumerate(NACHRICHTEN, 3):
-            self.assertEqual([j for j, teil in enumerate(self.folgen)
-                              for z in teil["ui"]["definitions"] if z["id"] == name], [i])
-            self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 3 + [25] * 3 + [24] * 3)
+        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [14])
+        self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13, 5] + [4] * 8)
+        for art, namen in [("ui", NACHRICHTEN), ("swiftdata", TONPROBEN)]:
+            self.assertCountEqual([z["id"] for z in self.folgen[9][art]["definitions"]], namen)
+            for name in namen:
+                self.assertEqual([j for j, teil in enumerate(self.folgen)
+                                  for z in teil[art]["definitions"] if z["id"] == name], [9])
+                self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
 
-    def test_praxisproben_vertauscht(self):
+    def tausch_mit_zehn(self, art):
         folgen = deepcopy(self.folgen)
-        for i in range(2):
-            gruppe = folgen[i + 3]["ui"]["definitions"]
-            next(z for z in gruppe if z["id"] == NACHRICHTEN[i])["id"] = NACHRICHTEN[1 - i]
+        eins = folgen[0][art]["definitions"]
+        zehn = folgen[9][art]["definitions"]
+        eins[0], zehn[0] = zehn[0], eins[0]
         with self.assertRaisesRegex(ValueError, "Andere Gruppe der Praxisproben"):
             zuordnen(folgen, self.daten)
+
+    def test_praxisproben_vertauscht(self):
+        self.tausch_mit_zehn("ui")
+
+    def test_tonproben_vertauscht(self):
+        self.tausch_mit_zehn("swiftdata")
