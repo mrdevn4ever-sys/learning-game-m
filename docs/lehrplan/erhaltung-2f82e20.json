@@ -1,0 +1,74 @@
+{
+  "abstammungGeprüft": true,
+  "authenticated": false,
+  "basis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+  "baum": "70a1555e8287fbaa5baf964221968e5f3856f04b",
+  "candidateApproved": false,
+  "commit": "2f82e200998f8a85b626d38a79aa10841513bddf",
+  "dateien": 2493,
+  "datenquelle": "Git",
+  "deltaSha256": "b5218ca3aab1ba8d88b545415af5aa358bec3b4bf60cde9d66cf0b9e6b25726d",
+  "gelöschtePfade": 0,
+  "geändertePfade": 21,
+  "heft": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+  "identitäten": {
+    "basis": 488,
+    "gruppen": {
+      "packages": 1881,
+      "swiftdata": 50,
+      "ui": 240
+    },
+    "heft": 521,
+    "inventarSha256": "9b66aded2f920ac5b06cbdd60db97a4e80507a151f162a4861caf32d87995ebb",
+    "lernreise": 2171,
+    "vorherGeändert": [
+      "ChnobelTests.Phase0StoreTests.checkpointFailurePreservesPriorPageAndBlocksContinuation",
+      "ChnobelTests.Phase0StoreTests.failureBeforeCommitRollsBackDraftAndDatabase",
+      "ChnobelUITests.Phase0UITests.phase0AbortAndRestart"
+    ]
+  },
+  "integrationBlocked": true,
+  "inventarVorgabeAbgeglichen": true,
+  "mergeAuthorized": false,
+  "native": "NOT_RUN",
+  "neuePfade": 1786,
+  "phase0CI": "NOT_RUN",
+  "quellbäume": {
+    "produkt/App": {
+      "basis": "ddc331fe31b72539118235ffba0e539e957f8667",
+      "gleich": false,
+      "jetzt": "932b83eaf582f06e25fe5c115310f0b218649bda"
+    },
+    "produkt/Packages": {
+      "basis": "0b6045113194472a56457f7e3d8a398591926f93",
+      "gleich": false,
+      "jetzt": "94e072d0bd98c9e77a874235a5182ff88279fd58"
+    },
+    "produkt/vertraege": {
+      "basis": "8d5583e202daea304aa3c4db6ecc239c5d50f305",
+      "gleich": true,
+      "jetzt": "8d5583e202daea304aa3c4db6ecc239c5d50f305"
+    },
+    "produkt/werkzeuge/referenz": {
+      "basis": "ea3cc768b6b5e80a2f6e5019020b89f16e9c2e9c",
+      "gleich": true,
+      "jetzt": "ea3cc768b6b5e80a2f6e5019020b89f16e9c2e9c"
+    },
+    "produkt/werkzeuge/referenz_phase0": {
+      "basis": "bccac813df4f13e936ad6af18d74ced1ce13f82a",
+      "gleich": true,
+      "jetzt": "bccac813df4f13e936ad6af18d74ced1ce13f82a"
+    },
+    "produkt/werkzeuge/steuerung": {
+      "basis": "15d6592b2918fcaf26a0334f1510285228b81d82",
+      "gleich": true,
+      "jetzt": "15d6592b2918fcaf26a0334f1510285228b81d82"
+    }
+  },
+  "releaseAuthorized": false,
+  "uploadAuthorized": false,
+  "werkzeugstand": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+  "zusätzlichZumHeft": 1650,
+  "zusätzlichePfadeAusserhalbZehnerliste": 1807,
+  "zweck": "Offener Erhaltungsabgleich ohne Freigabe"
+}

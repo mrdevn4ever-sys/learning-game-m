@@ -782,7 +782,7 @@ Die Tasche kommt mit. Der Ball bleibt daheim. «But» trennt die Anweisungen.
 
 ### 22 · Welche Idee passt?
 
-«On Saturday I’m going to bake bread.» Was ist der Plan? «Bake» heisst backen.
+«On Saturday I’m going to bake bread.» Was hat die Person vor?
 
 - **A**  Am Samstag Brot backen
 - **B**  Am Samstag Brot kaufen

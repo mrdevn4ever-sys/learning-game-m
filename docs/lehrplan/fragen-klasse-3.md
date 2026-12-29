@@ -348,7 +348,7 @@ Zeichne einen Kreis. Erst dann hat die Fläche einen Rand.
 
 «Ich halte die Schnur. Mein Freund Jan wirft den Drachen in die Luft.» Wer erzählt?
 
-- **A**  Das Kind mit der Schnur
+- **A**  Die Person mit der Schnur
 - **B**  Jan
 
 <details>
@@ -361,7 +361,7 @@ Verfolge das Wort «ich».
 <details>
 <summary>Auflösung und Begründung</summary>
 
-**A**  Das Kind mit der Schnur
+**A**  Die Person mit der Schnur
 
 Ich halte die Schnur. Jan wird als Freund der erzählenden Person genannt.
 
@@ -2182,7 +2182,7 @@ Je fünf Zentimeter. Viermal fünf ergibt zwanzig.
 
 ### 60 · Welche Idee passt?
 
-Du legst ein 28 Zentimeter langes Band an einem Ende drei Zentimeter um. Wie lang ist es danach?
+Du legst bei einem 28 Zentimeter langen Band an einem Ende drei Zentimeter um. Wie weit ist es vom anderen Ende bis zur Faltkante?
 
 - **A**  31 Zentimeter
 - **B**  25 Zentimeter

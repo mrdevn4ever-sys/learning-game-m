@@ -640,7 +640,7 @@ Wie meldest du Sonnenschein in Zug auf Englisch?
 
 ### 18 · Welche Idee passt?
 
-Du bestellst etwas Wasser. «Water» heisst Wasser. Was sagst du?
+Du möchtest im Café etwas Wasser bestellen. Wie bittest du auf Englisch darum?
 
 - **A**  «Can I have some milk, please?»
 - **B**  «Can I have some water, please?»
@@ -1486,7 +1486,7 @@ Ich schaue, ob die Naht hält und ob durch die Stelle noch etwas herausfällt.
 
 ### 41 · Welche Idee passt?
 
-Vier Gruppen teilen 52 Minuten im Tonstudio. Vier Minuten braucht die gemeinsame Einführung. Wie lange darf jede Gruppe aufnehmen?
+Vier Gruppen haben zusammen 52 Minuten im Tonstudio. Die Einführung für alle dauert vier Minuten. Wie lange darf jede Gruppe aufnehmen, wenn alle gleich viel Zeit bekommen?
 
 - **A**  12 Minuten.
 - **B**  13 Minuten.
@@ -1634,7 +1634,7 @@ Auf neun. Ab fünf vergehen vier weitere Schläge.
 
 ### 45 · Welche Idee passt?
 
-Ein Takt hat drei Schläge. Ein Ton klingt zwei Schläge. Wie lange dauert die Pause zum Taktende?
+Ein Takt hat drei Schläge. Ein Ton beginnt auf dem ersten Schlag und dauert zwei Schläge. Wie lange ist danach Pause bis zum Taktende?
 
 - **A**  Ein Schlag
 - **B**  Zwei Schläge

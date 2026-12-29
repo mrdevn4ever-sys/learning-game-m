@@ -162,7 +162,7 @@ Du gibst 50 Franken für einen Einkauf von 36 Franken 80. Was erhältst du zurü
 
 ### 5 · Welche Idee passt?
 
-Drei Gruppen sammeln 6, 8 und 16 Zapfen. Wie viele hätte jede nach gerechtem Verteilen?
+Drei Gruppen sammeln 6, 8 und 16 Zapfen. Wie viele bekommt jede Gruppe, wenn alle drei gleich viele erhalten?
 
 - **A**  10 Zapfen
 - **B**  8 Zapfen

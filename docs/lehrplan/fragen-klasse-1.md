@@ -1376,7 +1376,7 @@ Ich setze viele Punkte dicht zusammen. Die Lücken sind klein.
 
 ### 38 · Welche Idee passt?
 
-Du malst ein Quadrat. Wie oft biegt der Rand an einer Ecke ab?
+Fahre mit dem Finger einmal um ein Quadrat. Wie oft biegst du dabei an einer Ecke ab?
 
 - **A**  Viermal
 - **B**  Fünfmal
