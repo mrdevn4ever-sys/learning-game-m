@@ -271,3 +271,7 @@ Eigene Bedien- und Hinweistexte, ergänzende [Kurzformen](../produkt/Packages/So
 ## Weitere Fälle an Lernstationen · a83850c
 
 Die 652 Situationen, Antwortmöglichkeiten, Hinweise und Vergleiche wurden für Chnobel formuliert. Das [Register](lehrplan/fallproben.tsv) verknüpft die Codes mit den kantonalen Lehrplanseiten. Die neuen Fälle enthalten keine Musikaufnahmen, Liedtexte aus bestehenden Liedern, Fotos, Arbeitsblattkopien oder fremden Illustrationen. Titelangaben dienen dem Unterrichtskontext. Die zweite Hilfe verwendet die vorhandene Wissenszeile der jeweiligen Station. Rechteprüfung und unabhängige Inhaltsprüfung bleiben gesondert offen.
+
+## Zweite Situationen der Lernstationen · 9de93e9
+
+Die [652 ergänzenden Fragen](lehrplan/fallwechsel.tsv), die kurzen Antwortmöglichkeiten, Tipps und Vergleiche sind für die App formuliert. Die Musikbeispiele verwenden erfundene Rufe und einzelne Notenfolgen. Die Anwendung übernimmt keine fremden Aufnahmen oder Bilder für diese Ergänzung. Die [kantonalen Fundstellen](lehrplan/fallproben.tsv) betreffen das Lernziel der Ausgangsstation. Der blosse Registerabgleich bestätigt weder fachliche Vollständigkeit noch eine unabhängige Rechtefreigabe.

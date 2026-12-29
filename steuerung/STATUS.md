@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Ein anderer Fall und Hilfe bei Unsicherheit am 29. Dezember 2026
+
+[Produkt 9de93e9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9de93e9902c3e480a0b6608e8c54c24ee4707c9b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-9de93e9.md). Keine Freigabe.
+
+- Bei [652 Stationen in sechs Fächern](../docs/lehrplan/fallwechsel.md) führt der nächste Versuch zu einer anderen Situation. Die [Gegenüberstellung](../docs/lehrplan/fallwechsel.tsv) umfasst 1’304 Fragen mit eigenen Tipps und Begründungen. Die Zahl der Verbindungen in beiden Kantonen bleibt bei 3’163.
+- Wer unsicher ist, kann Hinweise öffnen oder ohne Antwort vergleichen. Die Anzeige führt von der eigenen Wahl zum erklärten Unterschied. Die Hilfe umfasst nun auch das Beispiel der Ausgangsstation. Beim erneuten Lesen der vorherigen Erklärung gilt eine Frist von 24 Stunden. Ein frühes Üben verlängert den bisherigen Termin nicht. Für ältere begonnene Aufgaben bleibt die gleiche Frage erhalten.
+- [1’718 Pakettests in 195 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52440420701/job/162221821253), 112 App-Werkzeugtests und 260 Lernwerkzeugtests bestanden. Die [getrennte Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441575801/job/162225655793) verwarf 5’219 verfälschte Angaben und Listen und prüfte die Tabellen der bisherigen Fälle erneut. 49 Prüfungen der Aufteilung und Auswertung der Apple-Fälle bestanden. Das [Textinventar](../docs/lehrplan/textinventar.md) umfasst 65’224 Katalogstellen und 24’271 Zeichenketten in 347 Swift-Dateien. Acht Rohstrings enthalten die 1’304 Fälle. Überschneidungen sind möglich.
+- Die [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441807732) wartet in der Diagnosegruppe auf den vorherigen Lauf. Die [neun Gruppen](../docs/lehrplan/ipadfolgen-9de93e9.json) enthalten 203 UI-Fälle und 46 native Speicher- und Tonfälle. [39 Methoden mit früheren Fehlern und 15 mit Unterbrechungen](../docs/lehrplan/ipadfolgen-9de93e9.json) sind darin enthalten. Das Ergebnis für das Gerät steht aus. Am Gerät sind die Wechsel, das Vorlesen, die drei Hilfen und die nochmals geöffnete Erklärung zu prüfen. Drei unveränderte Prüfungen der historischen Integration, die unabhängige Abnahme und die Verarbeitung eines signierten internen Builds bei Apple bleiben offen.
+
 ## Eine weitere Aufgabe an jeder Station am 29. Dezember 2026
 
 [Produkt a83850c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a83850cc92b384d227bd99a7ddff747fdb2b50d0) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-a83850c.md). Keine Freigabe.

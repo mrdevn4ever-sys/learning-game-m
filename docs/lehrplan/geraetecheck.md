@@ -732,3 +732,18 @@ Noch ohne bestätigtes Geräteergebnis. Mit künstlichem Profil und ohne persön
 | Wiederholung | Früher, am Termin und verspätet öffnen. Uhr zurückstellen und eine alte Zeile auswählen. | Frühes Üben verschiebt keinen bestehenden Termin nach hinten. Alte Zeilen öffnen keinen fremden Fall. |
 | VoiceOver und grosse Schrift | Beide Antworten, Lesefenster und zwei Hilfen öffnen. Die App beim Vorlesen verlassen. | Vollständiger Text, erreichbare Tasten, keine Ansage der Lösung vor Abgabe. Ton endet und inaktive Ansicht bleibt verdeckt. |
 | Speicherfehler | Beim Bestätigen mit Testprofil die Schreibbestätigung ausfallen lassen. | Kein positives Ergebnis für eine ungesicherte Wahl. Nach dem Öffnen nur bestätigten Stand zeigen. |
+
+## Zweite Situation und offene Antwort · 9de93e9
+
+[Produkt](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9de93e9902c3e480a0b6608e8c54c24ee4707c9b) · [Aufruf der Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441807732) · [Regeln](fallwechsel.md)
+
+Die folgenden Bedienproben sind offen. Mit künstlichem Profil, ohne echte Kinderangaben, für beide Ausrichtungen und grosse Schrift durchführen.
+
+| Probe | Handlung | Erwartung |
+|---|---|---|
+| Wechsel | In der ersten Musikstation die Tunnelfrage beantworten, danach «Anderen Fall ansehen». | Jetzt geht es um die Dauer von Mias Silben. Die alte Begründung ist verdeckt. Nach dem Abschluss erscheint wieder das Tunnelbeispiel. |
+| Unsicherheit | Eine Antwort markieren, dann «Ich bin unsicher». Zuerst nochmals eine Antwort wählen. Beim zweiten Durchgang die Unsicherheit mit «Ohne Antwort vergleichen» abschliessen. | Die Markierung ist jeweils eindeutig. Im offenen Vergleich gibt es keine Zeile «Deine Wahl» und keine als falsch beurteilte Antwort. |
+| Hilfen und Ton | Auf dem zweiten Blatt die drei Hilfen einzeln öffnen. Nach jeder Hilfe vorlesen, das Lesefenster öffnen, die App verlassen und zurückkehren. | Eigener Tipp, Wissen und Beispiel erscheinen schrittweise. Keine vorgezogene Erklärung. Inaktive Ansicht verdeckt. Ton endet beim Verlassen. |
+| Früherer Vergleich | Auf der Vorschau «Letzten Vergleich lesen», schliessen, wieder öffnen und ohne Tipp lösen. | Der Vergleich erscheint erst nach Übernahme des Schritts. Innerhalb von 24 Stunden zählt er als Hilfe. Keine Übertragung auf ein zweites Profil. |
+| Unterbrechung | Mit offener Unsicherheitsmarkierung die App beenden, bei einem weiteren Versuch einen Speicherfehler darstellen. | Unbestätigte Markierung verworfen. Keine neue Rückmeldung ohne bestätigten Schreibvorgang. Profil, Hilfe und Antwortpositionen stimmen nach Neustart. |
+| Vorherige Version | Einen Testverlauf mit einem begonnenen älteren Blatt einlesen. | Genau das ältere Blatt mit zwei Hilfen ist sichtbar. Nach seinem Abschluss kommt das andere Beispiel mit drei Hilfen. |

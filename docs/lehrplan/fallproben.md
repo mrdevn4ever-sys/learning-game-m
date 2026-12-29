@@ -1,5 +1,7 @@
 # Eine zusätzliche Aufgabe bei jeder Lernstation
 
+Dieser Bericht beschreibt die erste Fassung. [Zweites Beispiel, drei Hilfen und Unsicherheit](fallwechsel.md) dokumentiert den aktuellen Ablauf und die Übernahme alter Versuche.
+
 [Produkt a83850c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a83850cc92b384d227bd99a7ddff747fdb2b50d0) · [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52436454361/job/162208623932) · [Prüfung der Verweise](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437660300/job/162212600968) · [Apple-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437922651)
 
 ## Welche Aufgabe folgt auf eine Station?

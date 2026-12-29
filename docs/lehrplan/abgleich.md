@@ -4,11 +4,11 @@
 
 Der [Abgleich aller 2’562 Registerzeilen](stationsabgleich.md) verbindet die Einträge mit 1’405 verschiedenen Stationscodes. Er prüft die Zuordnung und die vorhandenen Texte. Die fachliche Abnahme der einzelnen Tätigkeiten bleibt offen.
 
-Das [Ergebnisblatt jeder Station](fallproben.md) bietet einen weiteren Weg an. [1’859 bisherige Verbindungen](stationsplus.tsv) und [1’304 Anwendungen](fallproben.tsv) ergeben 3’163 Verbindungen. Die gleiche Frage kann in beiden Kantonen eingesetzt werden.
+Das [Ergebnisblatt jeder Station](fallproben.md) bietet einen weiteren Weg an. [1’859 bisherige Verbindungen](stationsplus.tsv) und [1’304 Anwendungen](fallproben.tsv) ergeben 3’163 Verbindungen. Die gleiche Frage kann in beiden Kantonen eingesetzt werden. Für 652 Stationen gibt es [zwei verschiedene Situationen](fallwechsel.md) und [eine Gegenüberstellung der Antwortpaare](fallwechsel.tsv).
 
 ## Alle Fächer nach Klasse und Kanton
 
-Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52437660300/job/162212600968) verwendet die Lernwege und Modulfragen aus [a83850c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a83850cc92b384d227bd99a7ddff747fdb2b50d0) und die in den beiden Kantonslisten eingetragenen Blattnummern.
+Die [Übersicht mit 120 Fach- und Klassenkombinationen](fachuebersicht.md) zeigt die Anzahl der Lektionen, Teilziele, Fragen und Lernstationen je Schuljahr. Bei jedem Jahresauftrag stehen die herangezogenen Fundstellen. Die [Prüfung der Tabellen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52441575801/job/162225655793) verwendet die Lernwege und Modulfragen aus [9de93e9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9de93e9902c3e480a0b6608e8c54c24ee4707c9b) und die in den beiden Kantonslisten eingetragenen Blattnummern.
 
 ## Erneute Prüfung am 28. Dezember 2026
 
