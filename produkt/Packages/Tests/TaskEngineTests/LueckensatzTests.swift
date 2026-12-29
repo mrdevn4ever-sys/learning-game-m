@@ -3,6 +3,243 @@ import Testing
 @testable import TaskEngine
 
 struct LueckensatzTests {
+    private func diktat() throws -> Satzdiktat {
+        var r = try probe()
+        r.zeigen()
+        return try #require(Satzdiktat.nach(r))
+    }
+
+    @Test func beideSaetzeJederKarteVerdecktUndInGenauIhrenTeilen() throws {
+        var anzahl = 0
+        for s in Lernstation.wortschatz {
+            let k = try #require(Satzbau.finden(s.code))
+            for i in 1...2 {
+                var r = Satzrunde(k, nummer: i, vorher: nil)
+                #expect(Satzdiktat.nach(r) == nil)
+                _ = r.abschliessen("", nachschauen: true)
+                var d = try #require(Satzdiktat.nach(r))
+                #expect(d.hörtext == r.vorlage && d.anzahl == r.teile.count && d.fach == s.fach)
+                for (n, teil) in r.teile.enumerated() {
+                    d.wählen(n)
+                    #expect(d.hörtext == teil && d.lesetext == nil)
+                }
+                d.prüfen(r.vorlage)
+                #expect(d.ende == .getroffen && d.lesetext == r.vorlage && d.teil == nil)
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 496)
+    }
+
+    @Test func jedeLueckeUndJedeZweiteFassungAlsGanzesUndInTeilen() throws {
+        var anzahl = 0
+        for s in Lernstation.wortschatz {
+            let l = try #require(Lückensatz.finden(s.code))
+            var formen = [l.ausdruck]
+            if let v = Lückenvariante.für(l) { formen.append(v.alternative) }
+            for x in formen {
+                let ziel = l.davor + x + l.danach
+                var r = Lückenrunde(l)
+                #expect(Satzdiktat.nach(r) == nil && r.auftragssprache == .deutsch)
+                let rahmen = l.davor + (s.fach == .englisch ? "… blank …" : "… un blanc …") + l.danach
+                #expect(r.hörlücke == rahmen)
+                r.vergleichen(x)
+                #expect(r.hörlücke == nil)
+                var d = try #require(Satzdiktat.nach(r))
+                #expect(d.hörtext == ziel && d.lesetext == nil && d.fach == s.fach)
+                var teile = [String]()
+                for i in 0..<d.anzahl {
+                    d.wählen(i)
+                    teile.append(d.hörtext)
+                }
+                #expect(Lernstation.schreibform(teile.joined(separator: " ")) == Lernstation.schreibform(ziel))
+                d.prüfen(ziel)
+                #expect(d.ende == .getroffen)
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 298)
+    }
+
+    @Test func sprachwahlVomAuftragGetrenntUndKeineWortkarteAlsDiktat() throws {
+        for s in Lernstation.wortschatz {
+            for art in Sprachjournal.Richtung.allCases {
+                var r = Lückenrunde(s, richtung: art, abgleich: .gleich)
+                #expect(r.auftragssprache == (art == .verstehen ? s.fach : .deutsch))
+                r.zeigen()
+                #expect(r.hörlücke == nil && Satzdiktat.nach(r) == nil)
+            }
+            let k = try #require(Satzbau.finden(s.code))
+            var p = Lückenrunde(Satzrunde(k, nummer: 1, vorher: nil), fach: s.fach)
+            p.zeigen()
+            #expect(p.auftragssprache == .deutsch && Satzdiktat.nach(p) == nil)
+        }
+    }
+
+    @Test func keineVertauschtenOderFreiErfundenenVorlesetexte() throws {
+        let l = try #require(Lückensatz.finden(code))
+        var r = Lückenrunde(Lückensatz(code: code, davor: l.davor, ausdruck: l.ausdruck,
+                                     danach: " privat!", deutsch: l.deutsch, tipp: l.tipp))
+        r.zeigen()
+        #expect(Satzdiktat.nach(r) == nil)
+        let k = try #require(Satzbau.finden(code))
+        let fremd = Satzbau(code: k.code, erst: "Meine|private|Notiz.", deutsch: k.deutsch, tipp: k.tipp,
+                            dann: k.dann, wechsel: k.wechsel, frage: k.frage)
+        var p = Satzrunde(fremd, nummer: 1, vorher: nil)
+        _ = p.abschliessen("", nachschauen: true)
+        #expect(Satzdiktat.nach(p) == nil)
+    }
+
+    @Test func einTeilGelesenZaehltAuchNachVerdecken() throws {
+        var d = try diktat()
+        d.wählen(0)
+        d.lesen()
+        #expect(d.lesetext == "Touch" && d.gelesen)
+        d.wählen(1)
+        #expect(d.lesetext == nil && d.gelesen)
+        d.wählen(nil)
+        d.prüfen("Touch your nose.")
+        #expect(d.hinweis?.contains("Satzzeichen") == true && d.ende == nil)
+        d.ändern()
+        #expect(d.lesetext == nil && d.hinweis == nil)
+        d.prüfen("  Touch your   nose! ")
+        #expect(d.ende == .mitLesen && d.rückmeldung?.contains("eingeblendet") == true)
+    }
+
+    @Test func falscheTeileLeereUndZuLangeTexteAendernNichts() throws {
+        var d = try diktat()
+        let vorher = d
+        for i in [-1, d.anzahl, Int.max] { d.wählen(i) }
+        for text in ["", "\n", "🙃", "?!", String(repeating: "a", count: 241),
+                     "A" + String(repeating: "\u{0301}", count: 600)] {
+            #expect(!d.möglich(text))
+            d.prüfen(text)
+        }
+        #expect(d == vorher)
+        #expect(d.möglich(String(repeating: "ü", count: 240)))
+        #expect(Satzdiktat.eingabehinweis("") == nil)
+        #expect(Satzdiktat.eingabehinweis("…")?.contains("Buchstaben") == true)
+    }
+
+    @Test func aufloesungEndgueltigOhneEigeneWoerterImZustand() throws {
+        var d = try diktat()
+        let privat = "EigenerGeheimerSatz"
+        d.prüfen(privat)
+        #expect(d.ende == nil && d.hinweis != nil && d.lesetext == nil)
+        #expect(!String(reflecting: d).contains(privat))
+        d.zeigen()
+        #expect(d.ende == .aufgedeckt && d.lesetext == "Touch your nose!")
+        let vorher = d
+        d.lesen()
+        d.wählen(0)
+        d.ändern()
+        d.prüfen("Touch your nose!")
+        #expect(d == vorher)
+    }
+
+    @Test func diktatVergleichtDieGanzeVorlageUndNichtNurDenAbschnitt() throws {
+        var d = try diktat()
+        d.wählen(0)
+        let abschnitt = d.hörtext
+        d.prüfen(abschnitt)
+        #expect(d.ende == nil && d.lesetext == nil && d.hinweis != nil)
+        d.prüfen("Touch your nose!")
+        #expect(d.ende == .getroffen && !d.gelesen)
+        d.zeigen()
+        #expect(d.ende == .getroffen)
+    }
+
+    @Test func grossKleinImTatsaechlichenSatzFuerAlleVierProfile() throws {
+        var anders = [0, 0]
+        let v = Satzrunde.Versuch(befund: .folge, gelegt: true, teileGesehen: true, hilfen: 0)
+        for s in Lernstation.wortschatz {
+            let k = try #require(Satzbau.finden(s.code))
+            let wort = Lernstation.schreibform(try #require(s.wort))
+            for i in 1...2 {
+                let r = Satzrunde(k, nummer: i, vorher: v)
+                let ausdruck = try #require(r.ausdruckImSatz)
+                #expect(ausdruck.lowercased() == wort.lowercased())
+                #expect(r.ersteHilfe.contains("«" + ausdruck + "»"))
+                if wort != ausdruck { anders[i - 1] += 1 }
+            }
+        }
+        #expect(anders == [58, 70])
+    }
+
+    @Test func zweiterFehlerBestimmtDenNeuenTipp() throws {
+        let k = try #require(Satzbau.finden(code))
+        let v = Satzrunde.Versuch(befund: .folge, gelegt: true, teileGesehen: true, hilfen: 0)
+        var r = Satzrunde(k, nummer: 2, vorher: v)
+        #expect(r.ersteHilfe.contains("Gruppen"))
+        _ = r.abschliessen("Please touch the blue star")
+        #expect(r.ergebnis?.befund == .ende)
+        var p = Lückenrunde(r, fach: .englisch)
+        #expect(p.tipp.contains("Satzzeichen"))
+        p.vergleichen("Please touch blue the star.")
+        #expect(p.hinweis?.contains("Reihenfolge") == true)
+        p.vergleichen("Please touch the blue star.")
+        #expect(p.ende == .gleich)
+    }
+
+    @Test func offeneZeileNenntNurBereichUndCode() throws {
+        let s = try #require(Lernstation.finden(code))
+        var j = Sprachjournal()
+        #expect(j.satztreffer(s, suche: "touch", jetzt: 99))
+        var r = try #require(j.satzbeginn(s))
+        let zug = r.abschliessen("", nachschauen: true)
+        let wert = try #require(zug)
+        let ok = j.eintragen(wert, ort: .luzern, klasse: 3, nummer: 1, zeit: 100)
+        try #require(ok)
+        #expect(j.satzstand(s, jetzt: 101) == .offen)
+        #expect(!j.satztreffer(s, suche: "touch", jetzt: 101))
+        #expect(!j.satztreffer(s, suche: "berühren", jetzt: 101))
+        for feld in ["", s.bereich, code] { #expect(j.satztreffer(s, suche: feld, jetzt: 101)) }
+    }
+
+    @Test func schreibfehlerZurNaechstenBelegtenLueckenform() throws {
+        let l = try #require(Lückensatz.finden("FS1E.3.C.1.a"))
+        var r = Lückenrunde(l)
+        for x in ["Once more", "once mroe", "once mor"] {
+            r.vergleichen(x)
+            #expect(r.ende == nil && r.hinweis?.contains("zweiten möglichen Ausdruck") == true)
+        }
+        r.vergleichen("once more")
+        #expect(r.ende == .anders)
+    }
+
+    @Test func einzelneZeichenUndApostrophGetrennt() {
+        let f = Schreibstelle.hinweis
+        #expect(f("touc", "touch")?.contains("noch ein Zeichen") == true)
+        #expect(f("touchh", "touch")?.contains("Zeichen mehr") == true)
+        #expect(f("tocuh", "touch")?.contains("Reihenfolge") == true)
+        #expect(f("jai", "j’ai")?.contains("Apostroph") == true)
+        #expect(f("egale", "égale")?.contains("kleinen Zeichen") == true)
+    }
+
+    @Test func hinweiseZurVerneinungBleibenSprachspezifisch() {
+        let f = Schreibstelle.zumSatz
+        #expect(f("I sing.", "I never sing.", .englisch)?.contains("never") == true)
+        #expect(f("Il danse.", "Il ne danse pas.", .franzoesisch)?.contains("pas") == true)
+        #expect(f("Il danse.", "Il danse.", .franzoesisch) == nil)
+        #expect(f("Il danse.", "Il chante.", .franzoesisch)?.contains("Verneinung") == false)
+    }
+
+    @Test func nurBereitsVorgegebeneSatzzeichenBleibenDraussen() throws {
+        for s in Lernstation.wortschatz {
+            let l = try #require(Lückensatz.finden(s.code))
+            guard let zeichen = l.danach.first(where: { !$0.isWhitespace }), ".!?,:;".contains(zeichen) else { continue }
+            var formen = [l.ausdruck]
+            if let v = Lückenvariante.für(l) { formen.append(v.alternative) }
+            for x in formen {
+                var r = Lückenrunde(l)
+                r.vergleichen(x + " " + String(zeichen))
+                #expect(r.ende == nil && r.hinweis?.contains("schon hinter der Lücke") == true)
+                r.vergleichen(x)
+                #expect(r.ende != nil)
+            }
+        }
+    }
+
     private let code = "FS1E.1.A.1.a"
 
     private func probe() throws -> Lückenrunde {

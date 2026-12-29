@@ -131,10 +131,46 @@ public struct Satzrunde: Equatable, Sendable {
         hilfen += 1
     }
 
+    /// Schreibweise und Stellung im aktuellen Satz. Eine Wortkarte kann
+    /// beispielsweise am Satzanfang gross und in der Mitte klein beginnen.
+    var ausdruckImSatz: String? {
+        guard let wort = Lernstation.finden(karte.code)?.wort else { return nil }
+        let text = Lernstation.schreibform(vorlage)
+        let gesucht = Lernstation.schreibform(wort)
+        guard !gesucht.isEmpty else { return nil }
+        var ab = text.startIndex
+        while ab < text.endIndex,
+              let treffer = text.range(of: gesucht, options: .caseInsensitive, range: ab..<text.endIndex) {
+            let vor = text[..<treffer.lowerBound].last
+            let nach = text[treffer.upperBound...].first
+            if vor?.isLetter != true && vor?.isNumber != true && nach?.isLetter != true && nach?.isNumber != true {
+                return String(text[treffer])
+            }
+            ab = text.index(after: treffer.lowerBound)
+        }
+        return nil
+    }
+
+    var hinweisZurWiederholung: String {
+        guard let v = ergebnis else { return ersteHilfe }
+        switch v.befund {
+        case .folge: return "Sprich die Satzteile der Reihe nach. Was gehört an den Anfang, was kommt danach?"
+        case .gross: return "Schau auf den Satzanfang und auf Namen. Welche Buchstaben schreibst du gross?"
+        case .zeichen: return "Prüfe die kleinen Zeichen über und unter den Buchstaben."
+        case .ende: return "Was für ein Satz ist das? Welches Satzzeichen passt am Schluss?"
+        case .verneinung:
+            return Lernstation.finden(karte.code)?.fach == .franzoesisch
+                ? "Vergleiche den Sinn. Brauchst du «ne» oder «n’» und dazu «pas»?"
+                : "Vergleiche den Sinn. Brauchst du hier «not» oder «never»?"
+        case .kürzer: return "Das Beispiel hatte ein Wort mehr. Prüfe jede Wortgruppe einzeln."
+        case .länger: return "Dein erster Satz hatte ein Wort mehr. Vergleiche die Wortgruppen."
+        case .vorlage, .gezeigt, .offen: return "Lies den Auftrag nochmals. Sprich den Satz leise vor dich hin und schreibe ihn dann."
+        }
+    }
+
     public var ersteHilfe: String {
         guard let vorher else { return karte.tipp }
-        let ausdruck = Lernstation.finden(karte.code)?.wort ?? ""
-        let rahmen = "Auch hier brauchst du «" + ausdruck + "». "
+        let rahmen = ausdruckImSatz.map { "Auch hier brauchst du «" + $0 + "». " } ?? ""
         switch vorher.befund {
         case .folge: return rahmen + "Welche Wörter gehören zusammen? Sprich sie in Gruppen."
         case .gross: return rahmen + "Prüfe den Satzanfang und die Namen."
@@ -158,7 +194,7 @@ public struct Satzrunde: Equatable, Sendable {
         prüfen(eingabe, mit: beispiel, fach: nil)
     }
 
-    private static func prüfen(_ eingabe: String, mit beispiel: String, fach: Reisefach?) -> Befund? {
+    static func prüfen(_ eingabe: String, mit beispiel: String, fach: Reisefach?) -> Befund? {
         guard eingabe.utf8.count <= 1024, eingabe.count <= 240 else { return nil }
         let text = Lernstation.schreibform(eingabe)
         let ziel = Lernstation.schreibform(beispiel)
