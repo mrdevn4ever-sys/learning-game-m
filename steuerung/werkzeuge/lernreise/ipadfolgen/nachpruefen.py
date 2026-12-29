@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
-from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, kennzahlen, verteilen, inventory, verlange
+from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, kennzahlen, verteilen, inventory, verlange
 
 
 def lesen():
@@ -19,11 +19,13 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 253 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 256 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
-    # Diese vier Methoden haben keine Einträge in den historischen Messungen.
-    alle = set(einträge) - {zusatz} - aktuell
+    neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
+    verlange(len(neu) == 3 and neu <= set(einträge), "Andere Gruppe der Rechenwege")
+    # Diese sieben Methoden haben keine Einträge in den historischen Messungen.
+    alle = set(einträge) - {zusatz} - aktuell - neu
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
              and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")

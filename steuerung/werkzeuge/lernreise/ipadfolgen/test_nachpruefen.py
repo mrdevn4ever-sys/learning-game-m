@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import FALLFRAGE, NACHLESEN, inventory, verteilen
+from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -79,7 +79,8 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertTrue(all(teil["ui"]["expected"] == 23 for teil in self.folgen))
+        self.assertTrue(all(sum(z["id"] not in RECHENWEGE for z in teil["ui"]["definitions"]) == 23
+                            for teil in self.folgen))
 
     def test_tausch_trotz_richtiger_anzahl(self):
         folgen = deepcopy(self.folgen)
@@ -87,4 +88,19 @@ class Nachpruefung(unittest.TestCase):
             gruppe = folgen[i]["ui"]["definitions"]
             next(z for z in gruppe if z["id"] == NACHLESEN[i])["id"] = NACHLESEN[1 - i]
         with self.assertRaisesRegex(ValueError, "Andere Gruppe der Leseübungen"):
+            zuordnen(folgen, self.daten)
+
+    def test_rechenwege_nur_in_ihrem_teil(self):
+        for i, name in enumerate(RECHENWEGE, 3):
+            self.assertEqual([j for j, teil in enumerate(self.folgen)
+                              for z in teil["ui"]["definitions"] if z["id"] == name], [i])
+            self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
+        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3)
+
+    def test_rechenwege_vertauscht(self):
+        folgen = deepcopy(self.folgen)
+        for i in range(2):
+            gruppe = folgen[i + 3]["ui"]["definitions"]
+            next(z for z in gruppe if z["id"] == RECHENWEGE[i])["id"] = RECHENWEGE[1 - i]
+        with self.assertRaisesRegex(ValueError, "Andere Gruppe der Rechenwege"):
             zuordnen(folgen, self.daten)
