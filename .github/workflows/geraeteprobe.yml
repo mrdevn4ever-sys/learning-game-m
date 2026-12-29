@@ -1,0 +1,131 @@
+name: Chnobel · Rücknahmen und belegte Pakettexte ohne Freigabe
+on:
+  push:
+    branches: [ci/lernheft-ruecknahme-179a]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  PRODUKT: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+  WERKZEUGE: '6a8c29864875e03ee3f7bf9bae35e852273640e0'
+  WERKZEUG: '6a8c29864875e03ee3f7bf9bae35e852273640e0'
+jobs:
+  abfolge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6a8c29864875e03ee3f7bf9bae35e852273640e0'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide Stände und unverändertes Produkt prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C app rev-parse HEAD)" = "$PRODUKT"
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUGE"
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          for p in app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
+          python -m pip install -q --only-binary=:all: -r app/produkt/werkzeuge/referenz/requirements.txt
+          echo "PYTHONPATH=$PWD/app" >> "$GITHUB_ENV"
+          echo "lesen=$PWD/quelle/steuerung/werkzeuge/lernreise/lesen" >> "$GITHUB_ENV"
+          echo "undo=$PWD/quelle/steuerung/werkzeuge/lernreise/ruecknahme" >> "$GITHUB_ENV"
+      - name: Historische v1-Prüfungen unverändert ausführen
+        run: |
+          cd app
+          python -B -m unittest discover -s produkt/werkzeuge/referenz/tests 2>&1 | tee "$RUNNER_TEMP/v1.log"
+          grep -E '^Ran 232 tests in ' "$RUNNER_TEMP/v1.log"
+          grep -Fx OK "$RUNNER_TEMP/v1.log"
+          python -B -m produkt.werkzeuge.referenz --check-open-corpus
+      - name: Vier Befunde nachstellen und ohne Fachbericht sperren
+        run: |
+          python -B "$undo/rt16_faelle.py" -v 2>&1 | tee "$RUNNER_TEMP/rt.log"
+          grep -E '^Ran 15 tests in ' "$RUNNER_TEMP/rt.log"
+          grep -Fx OK "$RUNNER_TEMP/rt.log"
+          python -B "$undo/vergleich.py"
+      - name: Explizite Zustandsmenge mit der Stapelprüfung vergleichen
+        run: |
+          python -B "$undo/modell.py" | tee "$RUNNER_TEMP/modell"
+          grep -F '"folgen": 261677' "$RUNNER_TEMP/modell" > /dev/null
+      - name: Beide Quellen zum Abschluss abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          for p in app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
+  lesetext:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '6a8c29864875e03ee3f7bf9bae35e852273640e0'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide Stände und unverändertes Produkt prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C app rev-parse HEAD)" = "$PRODUKT"
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUGE"
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          for p in app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
+          python -m pip install -q --only-binary=:all: -r app/produkt/werkzeuge/referenz/requirements.txt
+          echo "PYTHONPATH=$PWD/app" >> "$GITHUB_ENV"
+          echo "lesen=$PWD/quelle/steuerung/werkzeuge/lernreise/lesen" >> "$GITHUB_ENV"
+          echo "undo=$PWD/quelle/steuerung/werkzeuge/lernreise/ruecknahme" >> "$GITHUB_ENV"
+      - name: Den Prüfsatz und die beiden Quellenregister abgleichen
+        run: |
+          python -IB "$lesen/belege.py" app
+          python -IB "$lesen/nachfragen.py" quelle
+          python -B "$lesen/test_lesestatus.py" -v
+          python -B "$lesen/lesestatus.py" plan > "$RUNNER_TEMP/plan.tsv"
+          echo "49de2f0c1e73d9098e57aa77477ec794d8d64230b81be3b47e71a42dbbd34db9  $RUNNER_TEMP/plan.tsv" | sha256sum -c -
+      - name: Beide Lernprofile mit dem Paket ohne Netz prüfen
+        run: |
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          mkdir "$RUNNER_TEMP/leseprobe"
+          docker run --rm --user "$(id -u):$(id -g)" --network none -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/app/produkt/Packages:/code:ro" -v "$lesen:/pruefung:ro" -v "$RUNNER_TEMP/leseprobe:/daten" --workdir /code "$bild" bash -euo pipefail -c '
+            swift --version
+            swift build --target TaskEngine --jobs 4 --scratch-path /tmp/pakete > /tmp/build.log 2>&1 || { grep -m 15 "error:" /tmp/build.log | cut -c1-300 || true; tail -8 /tmp/build.log; exit 1; }
+            bin=$(swift build --show-bin-path --scratch-path /tmp/pakete)
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path "$SWIFTPM_MODULECACHE_OVERRIDE" -I "$bin/Modules" /pruefung/Lesebeleg.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o /daten/lesebeleg
+          '
+          docker run --rm --user "$(id -u):$(id -g)" --network none -i -e HOME=/tmp -v "$RUNNER_TEMP/leseprobe:/daten:ro" "$bild" /daten/lesebeleg < "$RUNNER_TEMP/plan.tsv" > "$RUNNER_TEMP/ausgabe.jsonl"
+          test "$(wc -l < "$RUNNER_TEMP/ausgabe.jsonl")" -eq 720
+      - name: Jede Antwort und Begründung samt Quellfassung und Grenze lesen
+        run: |
+          cd "$RUNNER_TEMP"
+          sha256sum leseprobe/lesebeleg
+          python -B "$lesen/lesestatus.py" pruefen ausgabe.jsonl leseprobe/lesebeleg "https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT" | tee protokoll
+          sed -n 's/^LESESTATUS-V1 //p' protokoll > status.json
+          grep -F '"ausgabe":"2c4dbc0e85c81b491dd0579d19f32f6ec3cf6d85036c82da9c3aae5a7cd890ad"' status.json >/dev/null
+          grep -F '"regeln":"11a97947f4da9cb595144f695623a96e7dff644b454e80635096b41a7a9fe28c"' status.json >/dev/null
+          python -B "$lesen/lesestatus.py" nachlesen status.json
+          python -B "$lesen/lesestatus.py" nachlesen status.json --zeilen > zeilen.jsonl
+          test "$(wc -l < zeilen.jsonl)" -eq 720
+      - name: Beide Quellen zum Abschluss abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          for p in app quelle; do test -z "$(git -C "$p" status --porcelain)"; done
