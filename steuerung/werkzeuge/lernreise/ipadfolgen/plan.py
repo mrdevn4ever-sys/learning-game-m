@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "a31833f474a726e7147a114eb225ecb78b19ddd2"
-INVENTAR = "664b5351a0a72ecc1b1bebb92a3d15e24e9a283024fda6b3e29f26a9b8a3dbf5"
-ANZAHL = {"packages": 1752, "swiftdata": 46, "ui": 210}
+STAND = "2c3abb26f38a747dcafdb95a6d3d22370769720d"
+INVENTAR = "758c0f45fbdf41289d6d86e833e23ac1afb26986343c968e5c5cc41bb5e8e564"
+ANZAHL = {"packages": 1768, "swiftdata": 46, "ui": 213}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
@@ -25,6 +25,11 @@ RECHENWEGE = (
     "ChnobelUITests.LernmaterialUITests.testRechenwegMitZwischenschrittUndRuecknahme",
     "ChnobelUITests.LernmaterialUITests.testRechenwegGleicheGruppenOhneRest",
     "ChnobelUITests.LernmaterialUITests.testVomKartentippZurDenkaufgabeUndZurueck",
+)
+LEKTIONSWEGE = (
+    "ChnobelUITests.LernmaterialUITests.testAussageWahlHinweisUndVerdeckterVergleich",
+    "ChnobelUITests.LernmaterialUITests.testKompassLektionscheckUndAbschnittBleibenGetrennt",
+    "ChnobelUITests.LernmaterialUITests.testThemenDirektNachDerVertiefungsrunde",
 )
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
@@ -134,7 +139,9 @@ def verteilen(daten):
     verlange(Counter(r["id"] for r in leseproben) == Counter(NACHLESEN), "Leseübungen unvollständig")
     rechenproben = [r for r in soll["ui"] if r["id"] in RECHENWEGE]
     verlange(Counter(r["id"] for r in rechenproben) == Counter(RECHENWEGE), "Rechenwege unvollständig")
-    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + leseproben + rechenproben]
+    lektionen = [r for r in soll["ui"] if r["id"] in LEKTIONSWEGE]
+    verlange(Counter(r["id"] for r in lektionen) == Counter(LEKTIONSWEGE), "Lektionswege unvollständig")
+    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + leseproben + rechenproben + lektionen]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
@@ -159,7 +166,7 @@ def verteilen(daten):
 
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
-    grenze = (ANZAHL["ui"] - len(RECHENWEGE) + FOLGEN - 1) // FOLGEN
+    grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) + FOLGEN - 1) // FOLGEN
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(FOLGEN) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -176,10 +183,13 @@ def verteilen(daten):
     for i, name in enumerate(NACHLESEN):
         verlange(len(folgen[i]["ui"]) == grenze - 1, "Platz für Leseübungen")
         folgen[i]["ui"].append(next(r for r in leseproben if r["id"] == name))
-    # Die 207 bisherigen UI-Methoden behalten ihre Gruppe.
+    # Die 210 bisherigen UI-Methoden behalten ihre Gruppe.
     for i, name in enumerate(RECHENWEGE, 3):
         verlange(len(folgen[i]["ui"]) == grenze, "Platz für Rechenwege")
         folgen[i]["ui"].append(next(r for r in rechenproben if r["id"] == name))
+    for i, name in enumerate(LEKTIONSWEGE, 6):
+        verlange(len(folgen[i]["ui"]) == grenze, "Platz für Lektionswege")
+        folgen[i]["ui"].append(next(r for r in lektionen if r["id"] == name))
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])
                  == Counter(r["id"] for r in soll[gruppe]), "Unvollständige Verteilung")

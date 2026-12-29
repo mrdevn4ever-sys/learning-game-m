@@ -1,0 +1,40 @@
+{
+  "projekt": "mrdevn4ever-sys/learning-game-m",
+  "stand": "2c3abb26f38a747dcafdb95a6d3d22370769720d",
+  "baum": "05a113face8884e59046faffcf1e0828c4844d94",
+  "datum": "2026-12-29",
+  "verfahren": "GitHub Compare, erste und letzte Seite mit je einem Commit. Zusammenfassung der Antwortfelder ohne Namen und E-Mail-Adressen.",
+  "hinweis": "Getrennte Online-Beobachtung. Keine unabhängige Freigabe und kein lokaler Nachweis der Abstammung durch den Baumexport.",
+  "vergleiche": [
+    {
+      "name": "Basis",
+      "vorgänger": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "gemeinsameBasis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "vor": 391,
+      "zurück": 0,
+      "endstand": "2c3abb26f38a747dcafdb95a6d3d22370769720d",
+      "baum": "05a113face8884e59046faffcf1e0828c4844d94",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2...2c3abb26f38a747dcafdb95a6d3d22370769720d?per_page=1&page=391"
+    },
+    {
+      "name": "Heft",
+      "vorgänger": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "gemeinsameBasis": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "vor": 371,
+      "zurück": 0,
+      "endstand": "2c3abb26f38a747dcafdb95a6d3d22370769720d",
+      "baum": "05a113face8884e59046faffcf1e0828c4844d94",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/1ce15ff878cd82b2d4e39aab701671ce758a55f9...2c3abb26f38a747dcafdb95a6d3d22370769720d?per_page=1&page=371"
+    },
+    {
+      "name": "Werkzeuge",
+      "vorgänger": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "gemeinsameBasis": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "vor": 360,
+      "zurück": 0,
+      "endstand": "2c3abb26f38a747dcafdb95a6d3d22370769720d",
+      "baum": "05a113face8884e59046faffcf1e0828c4844d94",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/4f8bc662dc79ff93f21bb9c3eac1fffd7599734c...2c3abb26f38a747dcafdb95a6d3d22370769720d?per_page=1&page=360"
+    }
+  ]
+}
