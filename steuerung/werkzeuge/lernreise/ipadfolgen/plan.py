@@ -15,6 +15,7 @@ GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
 SUITES = ("AblagemessungTests", "Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
 LESETIPP = "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts"
+FALLFRAGE = "ChnobelUITests.LernmaterialUITests.testFallFrageVorDenIdeenUndDenkauftrag"
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
 
@@ -115,7 +116,11 @@ def verteilen(daten):
     sonder = [r for r in soll["ui"] if not r["name"].startswith("test")]
     verlange(len(sonder) == 10 and all(r["module"] + "." + r["suite"] == REGISTRIERT
              for r in sonder), "Unerwartete explizite Registrierung")
-    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder]
+    # Halte die 249 bisherigen Zuordnungen für den historischen Vergleich stabil.
+    # Die neue Fallfrage erhält ihren eigenen Platz im kürzesten UI-Teil.
+    zusatz = [r for r in soll["ui"] if r["id"] == FALLFRAGE]
+    verlange(len(zusatz) == 1, "Fallfrage fehlt oder ist doppelt")
+    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
@@ -149,6 +154,9 @@ def verteilen(daten):
         folgen[index]["ui"].extend(block)
         zeit[index] += -rang(block)[0]
         risiko[index] += int(heikel)
+    index = min(range(FOLGEN), key=lambda i: (len(folgen[i]["ui"]), zeit[i], i))
+    verlange(index == 2 and len(folgen[index]["ui"]) < grenze, "Platz für Fallfrage")
+    folgen[index]["ui"].extend(zusatz)
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])
                  == Counter(r["id"] for r in soll[gruppe]), "Unvollständige Verteilung")

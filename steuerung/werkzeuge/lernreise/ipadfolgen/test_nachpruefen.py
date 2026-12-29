@@ -1,8 +1,9 @@
 """Zusätzliche Prüfungen zur Nachverfolgung der beiden Zeitüberschreitungen."""
 import unittest
+from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import inventory, verteilen
+from plan import FALLFRAGE, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -46,3 +47,29 @@ class Nachpruefung(unittest.TestCase):
         lauf = self.daten["läufe"][0]
         lauf["ohneAbschluss"] = [lauf["einträge"][0]["name"]]
         self.assertRaises(ValueError, self.pruefen)
+
+    def test_fallfrage_ohne_historische_messung(self):
+        self.assertEqual([i for i, g in enumerate(self.folgen, 1)
+                          for z in g["ui"]["definitions"] if z["id"] == FALLFRAGE], [3])
+        self.assertNotIn(FALLFRAGE, {z["id"] for z in self.daten["zuordnung"]["alle"]})
+        self.assertEqual(self.pruefen(), self.daten["zuordnung"]["gruppen"])
+
+    def verschieben(self, ziel):
+        folgen = deepcopy(self.folgen)
+        gruppe = folgen[2]["ui"]["definitions"]
+        fall = next(z for z in gruppe if z["id"] == FALLFRAGE)
+        if ziel != 2:
+            gruppe.remove(fall)
+        if ziel is not None:
+            folgen[ziel]["ui"]["definitions"].append(fall)
+        with self.assertRaisesRegex(ValueError, "Andere Zuordnung der Fallfrage"):
+            zuordnen(folgen, self.daten)
+
+    def test_fallfrage_fehlt(self):
+        self.verschieben(None)
+
+    def test_fallfrage_doppelt(self):
+        self.verschieben(2)
+
+    def test_fallfrage_verschoben(self):
+        self.verschieben(1)

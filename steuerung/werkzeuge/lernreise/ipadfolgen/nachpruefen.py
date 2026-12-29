@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
-from plan import BERICHTE, GRUPPEN, kennzahlen, verteilen, inventory, verlange
+from plan import BERICHTE, FALLFRAGE, GRUPPEN, kennzahlen, verteilen, inventory, verlange
 
 
 def lesen():
@@ -15,8 +15,13 @@ def lesen():
 
 def zuordnen(folgen, daten):
     lauf1, lauf2 = daten["läufe"]
-    alle = {(nummer, art, z["id"]) for nummer, g in enumerate(folgen, 1)
-            for art in GRUPPEN for z in g[art]["definitions"]}
+    einträge = [(nummer, art, z["id"]) for nummer, g in enumerate(folgen, 1)
+                for art in GRUPPEN for z in g[art]["definitions"]]
+    zusatz = (3, "ui", FALLFRAGE)
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 250 and zusatz in einträge,
+             "Andere Zuordnung der Fallfrage")
+    # Die zusätzliche Methode hat noch keine historische Messung.
+    alle = set(einträge) - {zusatz}
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
              and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")
