@@ -30,6 +30,10 @@ Der [Mac-Lauf zu 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/act
 
 Im [aktuellen Quellstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/87eb19221e6e1267a23c4bd5be1bea1d267a2b8a) gibt die Eigenschaft diese Ansicht zurück. Die [zusätzliche statische Probe](../../steuerung/werkzeuge/lernreise/aufgabenansicht.py) durchlief 70 Quelldateien mit 863 Zeilen der geprüften Deklarationsform. Bei Wegnahme genau dieser Rückgabe erhielt sie den früheren Dateiinhalt mit derselben SHA-256-Prüfsumme und dem Treffer in Zeile 99. Die Suche erkennt ein bestimmtes Muster und kann weitere Fehler übersehen. Der [Apple-Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52535866286) für die geänderte Datei ist noch offen. Eine Kompilierung oder die Ausführung auf dem iPad ist damit nicht belegt.
 
+## Nachtrag zum Simulatorlauf von 4161ac0
+
+Seit dem Anlegen der Diagnose ist der [Vergleich von 45 gemeinsamen Fällen](ipad-vergleich-4161ac0.md) verfügbar. Der [eigenständige Prüfauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52536771497/job/162543937668) hat die 13 Fehler und den einen Abbruch den heutigen Gruppen zugeordnet. Im selben Auftrag bestanden die 64 Prüfungen der Aufteilung und die sechs Zahlenhefte samt 2’172 Gegenproben auf einem mit dem Produkt identischen Verzeichnis. Der Simulatorlauf gehört ausschliesslich zum früheren Stand.
+
 ## Eigene Zahlen und Nachversuche
 
 Acht zusätzliche [Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536582820) prüfen alle 181 Mathematikstationen in beiden Profilen. In 724 Abläufen werden die Hilfen vor dem zweiten Versuch einzeln geöffnet. Der Text zum Vorlesen darf den Lösungsweg erst nach der Korrektur enthalten. Ausserdem geprüft sind absichtliche Fehlzuordnungen, ungültige Zahlen, versehentliche Doppelabgaben, Zeiten und die getrennte Wiederherstellung zweier lokaler Profile. Zwei verschiedene Eingaben mit gleichem Vergleich ergaben dieselbe gespeicherte Aktion. Aus einem Treffer und dem bekannten Auftrag ist die Zielzahl ableitbar.
