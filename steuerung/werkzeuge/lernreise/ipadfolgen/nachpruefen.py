@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
-from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, kennzahlen, verteilen, inventory, verlange
+from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, kennzahlen, verteilen, inventory, verlange
 
 
 def lesen():
@@ -19,15 +19,17 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 259 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 262 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
     neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
     verlange(len(neu) == 3 and neu <= set(einträge), "Andere Gruppe der Rechenwege")
     lektionen = {(i, "ui", n) for i, n in enumerate(LEKTIONSWEGE, 7)}
     verlange(len(lektionen) == 3 and lektionen <= set(einträge), "Andere Gruppe der Lektionswege")
-    # Diese zehn Methoden haben keine Einträge in den historischen Messungen.
-    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen
+    beispiele = {(i, "ui", n) for i, n in enumerate(VERGLEICHE, 1)}
+    verlange(len(beispiele) == 3 and beispiele <= set(einträge), "Andere Gruppe der Antwortvergleiche")
+    # Diese dreizehn Methoden haben keine Einträge in den historischen Messungen.
+    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
              and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")

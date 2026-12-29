@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, inventory, verteilen
+from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -79,7 +79,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE for z in teil["ui"]["definitions"]) == 23
+        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE for z in teil["ui"]["definitions"]) == 23
                             for teil in self.folgen))
 
     def test_tausch_trotz_richtiger_anzahl(self):
@@ -95,7 +95,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertEqual([sum(z["id"] not in LEKTIONSWEGE for z in teil["ui"]["definitions"])
+        self.assertEqual([sum(z["id"] not in LEKTIONSWEGE + VERGLEICHE for z in teil["ui"]["definitions"])
                           for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3)
 
     def test_rechenwege_vertauscht(self):
@@ -111,7 +111,8 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [23] * 3 + [24] * 6)
+        self.assertEqual([sum(z["id"] not in VERGLEICHE for z in teil["ui"]["definitions"])
+                          for teil in self.folgen], [23] * 3 + [24] * 6)
 
     def test_lektionswege_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -119,4 +120,19 @@ class Nachpruefung(unittest.TestCase):
             gruppe = folgen[i + 6]["ui"]["definitions"]
             next(z for z in gruppe if z["id"] == LEKTIONSWEGE[i])["id"] = LEKTIONSWEGE[1 - i]
         with self.assertRaisesRegex(ValueError, "Andere Gruppe der Lektionswege"):
+            zuordnen(folgen, self.daten)
+
+    def test_antwortvergleiche_nur_in_ihrem_teil(self):
+        for i, name in enumerate(VERGLEICHE):
+            self.assertEqual([j for j, teil in enumerate(self.folgen)
+                              for z in teil["ui"]["definitions"] if z["id"] == name], [i])
+            self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
+        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9)
+
+    def test_antwortvergleiche_vertauscht(self):
+        folgen = deepcopy(self.folgen)
+        for i in range(2):
+            gruppe = folgen[i]["ui"]["definitions"]
+            next(z for z in gruppe if z["id"] == VERGLEICHE[i])["id"] = VERGLEICHE[1 - i]
+        with self.assertRaisesRegex(ValueError, "Andere Gruppe der Antwortvergleiche"):
             zuordnen(folgen, self.daten)
