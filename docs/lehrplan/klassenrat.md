@@ -4,7 +4,7 @@
 
 **Druckfassung und Offline-Lektüre** · [1. Klasse](klassenrat-1.html) · [2. Klasse](klassenrat-2.html) · [3. Klasse](klassenrat-3.html) · [4. Klasse](klassenrat-4.html) · [5. Klasse](klassenrat-5.html) · [6. Klasse](klassenrat-6.html)
 
-Für die Druckfassung die HTML-Datei der Klasse herunterladen und im Browser öffnen. Die ersten sieben Blätter enthalten nur Aufgaben, die folgenden sieben die passenden Hilfen. Vor dem Drucken in der Vorschau die Umbrüche prüfen. Die Dateien benötigen keine Anmeldung. Nur die Links zu den beiden Lehrplänen führen ins Internet.
+Für die Druckfassung die HTML-Datei der Klasse herunterladen und im Browser öffnen. Die ersten sieben Blätter enthalten nur Aufgaben, die folgenden sieben die passenden Hilfen. Im [Druckversuch mit Chrome](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52543448019/job/162566919867) ergab jede Klasse 14 A4-Seiten. Vor dem Drucken die Umbrüche in der Vorschau prüfen. Die Dateien benötigen keine Anmeldung. Nur die Links zu den beiden Lehrplänen führen ins Internet.
 
 Öffne unter «Zusammenleben und Umwelt» den Klassenrat. Du findest in jeder Klasse sieben Geschichten. Lies selbst oder lass dir den Text vorlesen. Du kannst nach dem ersten Versuch nachschauen und noch einmal wählen. Wenn du ohne Antwort zur Erklärung gehst, zählt das als offener Versuch.
 
