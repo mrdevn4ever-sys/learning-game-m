@@ -443,4 +443,147 @@ struct StationsplusTests {
         #expect(v.vorlesen.contains(s.wissen) && v.vorlesen.contains(s.beispiel))
         #expect(h == vor && h.stationen.istAktuell(id))
     }
+
+    @Test func jederWerkplatzHatEineEigeneVertiefungMitZweiHilfen() throws {
+        let karten = Erklärkarte.versuche
+        #expect(Set(Erklärkarte.zusätze.keys) == Set(karten.map(\.code)))
+        let inhalte = karten.compactMap(\.zusatz)
+        #expect(inhalte.count == 24)
+        let texte = inhalte.flatMap { [$0.tipp, $0.frage, $0.anstoss, $0.beispiel] }
+        #expect(Set(texte).count == 96)
+        #expect(texte.allSatisfy { !$0.isEmpty && $0.count <= 200 })
+        for k in karten {
+            let z = try #require(k.zusatz)
+            #expect(z.frage.contains("?"))
+            #expect(![k.hilfe, k.beispiel, k.weiter, k.vergleich].contains(z.tipp))
+            #expect(![k.frage, k.weiter].contains(z.frage))
+        }
+    }
+
+    @Test func vertiefungErstNachVergleichUndOhneAntwortImHoertext() throws {
+        for k in Erklärkarte.versuche {
+            let z = try #require(k.zusatz)
+            var v = Erklärversuch(k)
+            for schritt in [Erklärversuch.Schritt.start, .beispiel, .selbst] {
+                v.vertiefen()
+                #expect(v.schritt == schritt && v.anzahl == 4)
+                #expect(!v.vorlesen.contains(z.frage) && !v.vorlesen.contains(z.beispiel))
+                if schritt == .selbst {
+                    v.helfen(von: .start)
+                    #expect(v.zeilen == [k.weiter])
+                    v.helfen(von: .selbst)
+                    #expect(v.zeilen == [k.weiter, z.tipp])
+                    #expect(v.vorlesen.contains(z.tipp) && !v.vorlesen.contains(k.vergleich))
+                }
+                v.weiter(von: schritt)
+                #expect(!v.mitHilfe)
+            }
+            #expect(v.kannVertiefen && !v.kannHelfen)
+            v.vertiefen()
+            v.vertiefen()
+            v.weiter(von: .vergleich)
+            v.zurück(von: .vergleich)
+            #expect(v.zeilen == [z.frage] && v.anzahl == 6)
+            v.helfen()
+            #expect(v.zeilen == [z.frage, z.anstoss])
+            #expect(!v.vorlesen.contains(z.beispiel) && v.vorlesen.contains(z.anstoss))
+            v.weiter(von: .transfer)
+            v.weiter(von: .transfer)
+            #expect(v.zeilen == [z.frage, z.beispiel])
+            #expect(v.vorlesen.contains(z.beispiel) && !v.kannHelfen)
+            v.weiter(von: .rückblick)
+            #expect(v == Erklärversuch(k))
+        }
+    }
+
+    @Test func zurueckVerdecktBeidePraktischenLoesungenUndEntferntTipps() throws {
+        for k in Erklärkarte.versuche {
+            var v = Erklärversuch(k)
+            v.helfen()
+            v.erinnern()
+            #expect(!v.mitAuftrag && v.musik == nil)
+            v.weiter(von: .start)
+            v.weiter(von: .beispiel)
+            v.helfen()
+            v.weiter(von: .selbst)
+            v.vertiefen()
+            v.helfen()
+            v.weiter(von: .transfer)
+            v.zurück()
+            let z = try #require(k.zusatz)
+            #expect(v.zeilen == [z.frage] && !v.vorlesen.contains(z.beispiel))
+            v.zurück()
+            #expect(v.zeilen == [k.weiter, k.vergleich] && v.anzahl == 4)
+            v.zurück()
+            #expect(v.zeilen == [k.weiter] && v.kannHelfen)
+            v.zurück()
+            v.zurück()
+            #expect(v == Erklärversuch(k))
+        }
+    }
+
+    @Test func kontextZumErstenAuftragBleibtVomZweitenVersuchGetrennt() throws {
+        for ort in Reisekanton.allCases {
+            var anzahl = 0
+            for klasse in 1...6 {
+                var h = Lernreise()
+                if h.kanton != ort || h.stufe != klasse { try spiel(&h, .profil(ort, klasse)) }
+                for fach in h.fächer {
+                    for s in Lernstation.angebot(ort, klasse, fach: fach) {
+                        let id = ID(s.code, ort, 1)
+                        let wege = h.übungen(s, von: id, führen: true)
+                        guard let k = Erklärkarte.zurAntwort(s, id: id, wege: wege), !k.praktisch else { continue }
+                        anzahl += 1
+                        var v = Erklärversuch(k)
+                        v.erinnern()
+                        #expect(!v.mitAuftrag && k.zusatz == nil)
+                        v.helfen()
+                        #expect(v.kannErinnern && v.zeilen == [k.einstieg, s.tipp])
+                        v.erinnern()
+                        let text = v.vorlesen
+                        #expect(!v.kannErinnern && text.contains(s.auftrag) && text.contains(s.schritt))
+                        if let impuls = s.impuls { #expect(v.zeilen.contains(impuls)) }
+                        if let befund = s.befund { #expect(v.zeilen.contains(befund)) }
+                        #expect(!v.zeilen.contains(s.pruefen) && !v.zeilen.contains(s.beispiel))
+                        #expect((v.musik != nil) == s.musikstation)
+                        v.weiter(von: .start)
+                        v.weiter(von: .beispiel)
+                        v.erinnern()
+                        #expect(!v.mitAuftrag && v.musik == nil && v.zeilen == [k.weiter])
+                        v.helfen()
+                        #expect(v.zeilen.count == 3 && v.vorlesen.contains(s.ziel))
+                        #expect(!v.zeilen.contains(s.beispiel) && !v.zeilen.contains(s.pruefen))
+                        v.weiter(von: .selbst)
+                        v.vertiefen()
+                        #expect(v.schritt == .vergleich && v.anzahl == 4)
+                    }
+                }
+            }
+            #expect(anzahl == 1093)
+        }
+    }
+
+    @Test func schnellerKlangSpieltImmerDieselbenAchtPlaetze() throws {
+        for versuch in 1...2 {
+            let r = try #require(Klangraster(motiv: "EFD-G-CE", versuch: versuch, code: "MU.6.A.1.1f"))
+            let töne = r.spur(.vorlage)
+            #expect(r.klangSchnell == Klangraster.wav(töne, schnell: true))
+            #expect(r.klangSchnell.count < r.klang(.vorlage).count)
+            #expect(r.klangSchnell != r.klang(r.gleich == .a ? .b : .a))
+            #expect(r.starts.isEmpty && r.wahl == nil)
+        }
+    }
+
+    @Test func fingerzahlIstKeineSprungzahlUndDieDrehrichtungIstFrei() throws {
+        let k = try #require(Erklärkarte.werkplatz(.sport, klasse: 2, ort: .bern))
+        #expect(k.einstieg.contains("unteren Blattkante") && k.einstieg.contains("genau ein Zeigefinger"))
+        #expect(k.frage.contains("gleichzeitig") && k.vergleich.contains("dreimal"))
+        #expect(k.zusatz?.beispiel.contains("vier Hüpfer") == true)
+        let p = try #require(Erklärkarte.werkplatz(.sport, klasse: 4, ort: .luzern))
+        #expect(p.zusatz?.frage.contains("von dir weg") == true)
+        #expect(p.zusatz?.beispiel.contains("rechtsherum") == true)
+        let m = try #require(Erklärkarte.werkplatz(.musik, klasse: 2, ort: .bern))
+        #expect(m.zusatz?.frage.contains("1, 2, 3 und 5") == true)
+        #expect(m.zusatz?.beispiel.contains("zwei Achtelnoten, eine Viertelnote und eine halbe Note") == true)
+    }
 }

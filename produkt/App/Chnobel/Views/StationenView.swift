@@ -2529,9 +2529,9 @@ private struct Erklärblatt: View {
         let stand = versuch.schritt
         return VStack(alignment: .leading, spacing: 18) {
             Text(versuch.karte.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            ProgressView(value: Double(stand.rawValue + 1), total: 4)
+            ProgressView(value: Double(stand.rawValue + 1), total: Double(versuch.anzahl))
                 .accessibilityLabel("Schritt")
-                .accessibilityValue("\(stand.rawValue + 1) von 4")
+                .accessibilityValue("\(stand.rawValue + 1) von \(versuch.anzahl)")
             Text(versuch.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("versuch-schritt")
                 .accessibilityFocused($oben)
@@ -2541,25 +2541,41 @@ private struct Erklärblatt: View {
                     .font(.body).fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("versuch-text-" + String(nr))
             }
-            if stand == .start && !versuch.mitHilfe {
-                Button("Einen Tipp öffnen") { stoppen(); versuch.helfen() }
+            if versuch.kannHelfen {
+                Button("Einen Tipp öffnen") { stoppen(); versuch.helfen(von: stand) }
                     .accessibilityIdentifier("versuch-tipp")
+            }
+            if versuch.kannErinnern {
+                Button("Auftrag und ersten Schritt zeigen") { stoppen(); versuch.erinnern() }
+                    .accessibilityIdentifier("versuch-auftrag")
+            }
+            if versuch.musik != nil {
+                Button("Tonfolge hören") { spielen(schnell: false) }
+                    .accessibilityIdentifier("versuch-melodie")
+                Button("Tonfolge schneller hören") { spielen(schnell: true) }
+                    .accessibilityIdentifier("versuch-tempo")
             }
             if geprüft && stimme == nil {
                 Text("Hier fehlt die deutsche Stimme. Du kannst alle Schritte lesen.")
             } else {
                 Button("Diesen Schritt hören", action: sprechen)
                     .disabled(stimme == nil).accessibilityIdentifier("versuch-ton")
+            }
+            if stimme != nil || versuch.musik != nil {
                 Button("Ton stoppen", action: stoppen).accessibilityIdentifier("versuch-stopp")
             }
             if !status.isEmpty { Text(status).font(.callout) }
+            if versuch.kannVertiefen {
+                Button("Eine neue Idee ausprobieren") { stoppen(); versuch.vertiefen() }
+                    .buttonStyle(.borderedProminent).accessibilityIdentifier("versuch-vertiefen")
+            }
             Button(versuch.taste) {
                 stoppen()
                 versuch.weiter(von: stand)
             }
             .buttonStyle(.borderedProminent).accessibilityIdentifier("versuch-weiter")
             if stand != .start {
-                Button("Einen Schritt zurück") { stoppen(); versuch.zurück() }
+                Button("Einen Schritt zurück") { stoppen(); versuch.zurück(von: stand) }
                     .accessibilityIdentifier("versuch-zurueck")
             }
             Text("Du vergleichst selbst. Es gibt keine Aufnahme und keinen Eintrag im Heft.")
@@ -2573,6 +2589,16 @@ private struct Erklärblatt: View {
     private func stoppen() {
         ton.stoppe()
         status = ""
+    }
+
+    private func spielen(schnell: Bool) {
+        guard phase == .active, let r = versuch.musik else { return }
+        stoppen()
+        status = "Bereite die Folge vor …"
+        ton.spielen({
+            schnell ? r.klangSchnell : r.klang(.vorlage)
+        }, gestartet: { status = "Tonfolge gestartet" },
+           fehlt: { status = "Die Folge ist als Zeichen zu sehen." })
     }
 
     private func sprechen() {
