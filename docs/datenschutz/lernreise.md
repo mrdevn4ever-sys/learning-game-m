@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Quellenfragen und Rechenwaage · 30. Dezember 2026
+
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Umfang](../lehrplan/rechenwaage-da97a36.md)
+
+Die Rechenwaage übernimmt nur Zahlen, Zeichen und die Position der Lücke. Der ursprüngliche Text bleibt ausserhalb der Rechenwaage. Wie bisher kann das Kind das Hausaufgabenblatt ausdrücklich lokal sichern. Der Versuch auf der Waage bleibt in der Ansicht. Im Hintergrund werden Eingabe, Vergleich, Hilfestufe und Notiz geleert. Das Schreibblatt erhält die Eingabeart und keine Lösung. Einträge in den Lernstand sind nicht vorgesehen. Der Gerätetest bleibt erforderlich.
+
+Die neue Fehlereingrenzung in der Testumgebung erfasst nur die Testpositionen, die Anzahl direkter Unterknoten und vordefinierte Kategorien. Unbekannte Typen werden zusammengefasst. Keine Knotentexte, Namen, Zielgerätekennungen oder Rohprotokolle in der Ausgabe dieser Diagnose.
+
 ## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
 
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Prüfung des Übergangs](../lehrplan/rechenstart-bb55d41.md)

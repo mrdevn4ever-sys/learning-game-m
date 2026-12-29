@@ -1,5 +1,13 @@
 # Blocker
 
+## Quellenfragen und Rechenwaage · 30. Dezember 2026
+
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](../docs/lehrplan/rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)
+
+Im [älteren Lauf mit a47a998](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/162829675504) endeten 21 UI-Fälle laut Konsole erfolgreich. Der Prüfer lehnte anschliessend einen Testfall mit Unterknoten ab. Der konkrete Knotentyp und der auslösende Fall sind aus dem gekürzten Protokoll nicht ersichtlich. Bei künftigen Ablehnungen erfasst die Diagnose ausschliesslich Positionen, Anzahlen und feste Kategorien. Der Prüfer bleibt unverändert.
+
+Der neue Lauf wartet auf die Ausführung. Für main gilt weiterhin unter anderem die Integrationssperre wegen dreier archivierter Fehlbefunde. Der Zugriff auf die Schutzdetails wurde mit HTTP 403 abgelehnt. Die Schnittstelle lässt die Abfragen von release-internal und der hinterlegten Schlüsselnamen nicht zu. Apple-Berechtigungen, Signierung und Verarbeitung sind unbestätigt. Keine Freigabe, kein Upload.
+
 ## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
 
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](../docs/lehrplan/rechenstart-bb55d41.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-bb55d41.json)

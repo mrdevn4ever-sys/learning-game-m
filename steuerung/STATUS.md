@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Quellenfragen und Rechenwaage · 30. Dezember 2026
+
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](../docs/lehrplan/rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)
+
+Die Fragehilfe hält den Bezug zu 360 Quellenfragen in fünf Ansichten. Bei Rechenwörtern wie «geteilt durch» wird die Rechnung erkannt. Die Rechenwaage vergleicht beide Seiten nach einer eigenen Eingabe. [2’125 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52635375972/job/162883712524), [eine Million Lückenaufgaben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636019433/job/162885845164) und [79 Prüfungen der iPad-Werkzeuge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636596300/job/162887774724) bestanden.
+
+Der gezielte iPad-Lauf steht auf pending. Nächster Schritt ist die Prüfung der neun Bedienfälle und der vier Betriebsproben. Die vollständige Ausführung aller 304 Apple-Fälle, die unabhängigen Abnahmen und TestFlight bleiben offen.
+
 ## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
 
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](../docs/lehrplan/rechenstart-bb55d41.md) · [iPad-Prüfplan](../docs/lehrplan/ipadfolgen-bb55d41.json)

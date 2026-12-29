@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Quellenfragen und Rechenwaage · 30. Dezember 2026
+
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)
+
+Der fachliche Bezug umfasst den Vergleich beider Seiten einer Gleichung und das Unterscheiden von belegten, widerlegten und offenen Aussagen. Die neuen Fälle sind Entwicklungsprüfungen. [Elf Testgruppen](ipadfolgen-da97a36.json) enthalten 54 native und 250 Bedienfälle. Die vier Betriebsproben und neun Bedienfälle des gezielten Laufs ergeben keine Gesamtabnahme. Die 13 Kriterien bleiben unverändert.
+
 ## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
 
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](rechenstart-bb55d41.md) · [iPad-Prüfplan](ipadfolgen-bb55d41.json)

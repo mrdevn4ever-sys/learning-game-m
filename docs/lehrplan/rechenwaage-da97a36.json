@@ -1,0 +1,66 @@
+{
+  "produkt": "da97a3653ea3493616c61759e19e9d83ec233af4",
+  "baum": "b42b96827425cc1bf0e16f56e78e1ccb3703447d",
+  "inventar": "d1d87b898ed91b97c36a3a95917b2d1209d813951a0a8e7ef6b796238bf3d5c4",
+  "werkzeuge": "3fd0e21fd21b7654c190c5140373e76c7f4c05e1",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52635375972/job/162883712524",
+      "tests": 2125,
+      "suiten": 198
+    },
+    "waage": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636019433/job/162885845164",
+      "prüferSHA256": "b300d8bec9afc688e12b1160f49bd15455dd3b1cf9504f5354125870acfd189a",
+      "eingaben": 1000000,
+      "null": 3367,
+      "teile": [
+        {
+          "restklasse": 0,
+          "anzahl": 250000,
+          "mitNull": 817
+        },
+        {
+          "restklasse": 1,
+          "anzahl": 250000,
+          "mitNull": 833
+        },
+        {
+          "restklasse": 2,
+          "anzahl": 250000,
+          "mitNull": 850
+        },
+        {
+          "restklasse": 3,
+          "anzahl": 250000,
+          "mitNull": 867
+        }
+      ]
+    },
+    "lesestellen": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636596300/job/162887774724",
+      "karten": 120,
+      "fragen": 360
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636596300/job/162887774724",
+      "werkzeugtests": 79,
+      "nativ": 54,
+      "ui": 250,
+      "appleGesamtlaufAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636596300/job/162887774153",
+      "gegenproben": 63
+    }
+  },
+  "ältererStand": {
+    "produkt": "a47a9982a988928c6bd3ca2143e2d9eaf85d19cd",
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/162829675504",
+    "uiEndeMitPassed": 21,
+    "abbruch": "Verschachtelte iPad-Testfaelle",
+    "auslöserUnbekannt": true,
+    "alsBestandenGezählt": false
+  }
+}

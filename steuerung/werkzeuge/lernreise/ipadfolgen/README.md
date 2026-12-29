@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Plan](../../../../docs/lehrplan/ipadfolgen-da97a36.json) · [Betrieb und neun Bedienfälle](vorlagen/mess-da97a36.yml) · [Elf Gruppen](vorlagen/ipad-da97a36.yml)
+
+Die Gruppen 10 und 11 haben je 17 UI-Fälle. Die beiden Einstiege in die Rechenwaage folgen auf die bisherigen 302 Testfälle. BAUMHINWEIS-V1 gibt beim ersten verschachtelten Testfall seine Position im Tiefendurchlauf, soweit bestimmbar die Position im Soll, sowie Zahl und Kategorien der direkten Kinder an. Gezählt wird ab eins. Die ursprüngliche Ausnahme bleibt erhalten. Bei der gezielten Einzelprobe sperren auch unbekannte Unterknoten am Testfall.
+
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Plan](../../../../docs/lehrplan/ipadfolgen-bb55d41.json) · [Betrieb und sieben Bedienfälle](vorlagen/mess-bb55d41.yml) · [Elf Gruppen](vorlagen/ipad-bb55d41.yml)
 
 Gruppen 10 und 11 erhalten je einen zusätzlichen Bedienfall zum Rechenblatt. Alle bisherigen Fälle bleiben zugeordnet. Die beiden Vorlagen enthalten fest gebundene Stände für Produkt, Inventar und Werkzeuge. Die kürzere Probe enthält die beiden Rechenfälle zusätzlich zu Bildhilfe, Deutsch, Skizze und Mondbeispiel. Beide Vorlagen sind ungestartet.

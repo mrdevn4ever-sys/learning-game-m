@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Quellenfragen und Rechenwaage · 30. Dezember 2026
+
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Umfang](lehrplan/rechenwaage-da97a36.md)
+
+Eigene Aufgaben, Rechenerklärungen und Leitfragen in Schweizer Standarddeutsch. Die Quellenansichten verwenden die bereits zugeordneten internen Lesetexte und Nachweise. Die Vergleichsbalken entstehen mit SwiftUI. Das Gleichheitszeichen als Symbol wird über das Systembild `equal` geladen. Keine zusätzliche Bild- oder Tondatei.
+
 ## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
 
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](lehrplan/rechenstart-bb55d41.md)

@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Quellenfragen und Rechenwaage · 30. Dezember 2026
+
+[Produkt da97a36](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da97a3653ea3493616c61759e19e9d83ec233af4) · [Prüfergebnisse](rechenwaage-da97a36.md) · [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52636698151)
+
+1. Im Hausaufgabenblatt 8 + 4 = ? + 5 öffnen. Nach Eingabe von 12 müssen links 12 und rechts 17 erscheinen. Auf «Andere Zahl einsetzen» müssen beide Balken verschwinden. Mit 7 erneut prüfen. Das neue Blatt hat eine andere Lösung und keine alte Eingabe.
+2. In der Fragehilfe 15 − ? = 6 + 2 schreiben. Die drei Hilfen einzeln öffnen, mit VoiceOver anhören und jeweils auf die sichtbare Stufe achten. Den Durchgang mit Schreibblatt, Tastatur und bei grosser Schrift wiederholen. Keine Eintragung in den Lernstand.
+3. «Was ergibt 5 minus 8?» und «17 geteilt durch 5» erproben. Nach einem Vorzeichenfehler soll eine weitere Aufgabe mit negativem Ergebnis folgen. Ein zu grosser Rest fordert zur Gegenrechnung auf.
+4. Die Karte zum Mars aus der Frageliste wählen. «Dauert eine Reise zum Mars genau sieben Monate?» eintippen, dann «Warum?», «Ich verstehe nicht.» und «Noch einfacher!». Der Text muss die fehlende Reisezeit benennen. Unter «Zeig es mir» die gesonderte Themenaufgabe vom Quellenauftrag unterscheiden. Die Rückkehr zur Frageliste muss möglich bleiben.
+
 ## Vom Startblatt zur Zugaufgabe · 30. Dezember 2026
 
 [Produkt bb55d41](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bb55d4176ee76b7115a055bcf7b7fd3322b1db19) · [Ergebnisse](rechenstart-bb55d41.md) · [iPad-Prüfplan](ipadfolgen-bb55d41.json)
