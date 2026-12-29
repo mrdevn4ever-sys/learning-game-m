@@ -47,3 +47,9 @@ python -I -B steuerung/werkzeuge/lernreise/quellen/erhaltung.py "$PRODUKT_COMMIT
 ```
 
 Der Modus mit `--export` liest vollständige Git-Baumexporte und prüft die für den Vergleich benötigten Blobinhalte. Er weist die Abstammung und Zuordnung der Commits zu Bäumen nicht unabhängig nach. Die zusätzlichen Gegenproben verwerfen unter anderem veränderte alte Definitionen, umbenannte Dateien, unvollständige Bäume und inkonsistente Werkzeugbindungen. Keine Variante führt die historischen Pflichtläufe oder die Geräteprüfung aus.
+
+## Bereichsvergleich im vollständigen Git-Repository
+
+[Anleitung und Grenzen](../../../../docs/lehrplan/spannen.md) · [Stand 5309ad1](../../../../docs/lehrplan/spannen-5309ad1.json)
+
+Das zusätzliche Werkzeug spannen.py prüft die Erhaltung vor der Berechnung. Es liest nur vollständige, zu einem Git-Commit gehörende Quellen und benötigt dieselbe Python-Umgebung wie erhaltung.py. Die Schalter --details und --vergleichen erlauben den lokalen Vergleich der Einzelbereiche. Das Kurzformat enthält Prüfsummen und Zählungen. Eine externe Bestätigung lässt sich daraus nicht ableiten.

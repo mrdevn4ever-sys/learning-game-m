@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Präzisierungen in sechs Fächern am 29. Dezember 2026
+
+[Produkt 5309ad1](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5309ad17a3c8fa36f226678312aaced57da4f69d) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-5309ad1.md). Keine Freigabe.
+
+- [37 Aufgaben](../docs/lehrplan/fallwechsel.md) präzisiert, darunter der Unterschied zwischen einem Treffer und dem Eintragen eines Punkts, die Beobachtung nach dem Znüni und die Zahl der Töne. Die 652 Paare umfassen 1’304 Fragen. Bei 32 Aufgaben ist der geänderte Wortlaut in der [Gegenüberstellung](../docs/lehrplan/fallwechsel.tsv) sichtbar. Bei fünf änderten sich ausschliesslich Hilfe oder Erklärung.
+- Der [separate Abgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443607857/job/162232424281) hat 75 entfernte Angaben und 37 vertauschte Situationen erkannt. Er hat beide Register, 25 Karten, 64 Jahresaufträge sowie 5’219 Gegenproben bei den Aufgabenpaaren erneut geprüft. Der fehlerhafte Verweis des [ersten Durchlaufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443467131) wurde auf den aktuellen Produktstand berichtigt. Alle 49 Kontrollen der Auswertung mit nachgebildeten Xcode-Antworten sind bestanden.
+- [1’718 Swift-Pakettests in 195 Suites](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443256646/job/162231261548), 112 App-Werkzeugtests, 260 Lernwerkzeugtests und 656 Referenzprüfungen bestanden. Die [Bereiche der Quelländerungen](../docs/lehrplan/spannen.md) sind jetzt anhand der Git-Dateien in beiden Richtungen nachprüfbar. Drei historische Prüfungen sind weiter rot.
+- Nächste Arbeiten sind die Auswertung der [249 Apple-Fälle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443869882) bei verfügbarer Ausführung und die Prüfung der tatsächlichen Bedienung mit bestehenden Testprofilen. Derzeit wartet der Lauf. Die unabhängige Abnahme, die Bestätigung aller historischen Änderungen und ein signierter, verarbeiteter interner TestFlight-Build stehen aus.
+
 ## Ein anderer Fall und Hilfe bei Unsicherheit am 29. Dezember 2026
 
 [Produkt 9de93e9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9de93e9902c3e480a0b6608e8c54c24ee4707c9b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Geräteprüfung](../docs/lehrplan/geraetecheck.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-9de93e9.md). Keine Freigabe.
