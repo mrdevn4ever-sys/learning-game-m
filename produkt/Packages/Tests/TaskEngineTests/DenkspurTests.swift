@@ -327,4 +327,38 @@ struct DenkspurTests {
         #expect(!text.contains("verwechselt"))
         #expect(h.bericht().contains("Noch einmal anders"))
     }
+
+    @Test func automatischeStartseiteUndTerminplanHabenDieGleicheFrist() throws {
+        for rücksprung in [false, true] {
+            var h = try reihe(100)
+            let alt = id(h.denkbuch)
+            if rücksprung {
+                h.anwenden(.profil(.bern, 1), zeit: 100_000)
+                h.anwenden(.profil(.luzern, 1), zeit: 20)
+            }
+            let grenze: Int64 = rücksprung ? 186_400 : 86_500
+            for jetzt: Int64 in [0, 86_499, 86_500, 150_000, grenze - 1, grenze, grenze + 1, .max] {
+                let sichtbar = h.denkbuch.wiederholungFällig(alt, jetzt: jetzt)
+                #expect(sichtbar == (jetzt >= grenze && jetzt != .max))
+                let ziel = Wiederblick(h, jetzt: jetzt).punkte.contains { $0.weg == .denk(alt) }
+                #expect(sichtbar == ziel)
+            }
+            try #require(h.anwenden(.denkV1(alt, .nochmals), zeit: grenze) == true)
+            #expect(!h.denkbuch.wiederholungFällig(alt, jetzt: grenze))
+        }
+    }
+
+    @Test func sicherheitEinerOffenenFrageIstKeineBewerteteAntwort() throws {
+        for g in Denkgebiet.allCases {
+            for sicher in [true, false] {
+                var b = Denkbuch()
+                let k = id(b, g)
+                try #require(b.anwenden(k, .antwort(nil, sicher: sicher), zeit: 13) == true)
+                let e = try #require(b.belege.last)
+                #expect(e.art == .offen && e.sicher == sicher)
+                #expect(e.bericht.contains("Keine Einschätzung zu einer Lösung."))
+                #expect(!e.bericht.contains(" · sicher gewählt") && e.bericht.contains("keine Wertung"))
+            }
+        }
+    }
 }

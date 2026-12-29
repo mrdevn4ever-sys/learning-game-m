@@ -253,3 +253,73 @@ extension Lernreise {
         return zeit > 0 && zeit <= a.zeit ? zeit : nil
     }
 }
+
+/// Ein Verweis aus einer konkreten Spielkarte. Die Fachrunde bleibt
+/// unverändert. Die drei anderen Aufgaben benutzen ihr eigenes Journal.
+public struct Kartenanschluss: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let start: Denkkennung
+    public let grund: String
+    public let auftrag: String
+    public let taste: String
+    fileprivate let quelle: Lernreise.Antwort
+}
+
+extension Lernkompass.Thema {
+    /// Nur tatsächlich verwandte, aktuelle Karten. Ein ähnlicher Titel
+    /// oder die gemeinsame Fachzugehörigkeit reicht hier nicht aus.
+    public func anschluss(im buch: Denkbuch) -> Kartenanschluss? {
+        let k = letzte.karte
+        guard !letzte.passt || letzte.mitTipp, Lernkompass.aktiv(k),
+              let l = Lernmaterial.zurKarte(k), l.id == id, l.stufe == k.stufe, l.fach == k.fach else { return nil }
+        let gebiet: Denkgebiet
+        let auftrag: String
+        switch id {
+        case "informatik-1-muster-v2":
+            gebiet = .schleife
+            auftrag = "Nach zwei Formen beginnt das Paar von vorn. Wie geht das mit zwei Bewegungen?"
+        case "informatik-3-schleife-v1":
+            gebiet = .schleife
+            auftrag = "Was kommt nach der ersten Drehung, wenn das ganze Paar nochmals beginnt?"
+        case "informatik-6-schleifen-v1":
+            gebiet = .schleife
+            auftrag = "Übe zuerst ein einziges Befehlspaar. Wo beginnt die nächste Runde?"
+        case "nmg-5-versuch-v1":
+            gebiet = .wasser
+            auftrag = "Wie kannst du mit einer Beobachtung prüfen, ob alles Schwere sinkt?"
+        case "ma-5-ausgleich", "ma-6-ausgleich":
+            gebiet = .gleich
+            auftrag = "Beide Seiten sollen gleich viel ergeben. Finde die Lücke auch auf einer Waage."
+        case "ma-5-anteil", "ma-6-anteil":
+            gebiet = .bruch
+            auftrag = "Übe zuerst mit einem Stück. Vergleiche dafür zwei Streifen."
+        case "ma-3-summe":
+            gebiet = .stelle
+            auftrag = "Zerlege zuerst eine Zahl. Was kommt an die Zehnerstelle, wenn du nur Hunderter und Einer legst?"
+        default: return nil
+        }
+        guard gebiet.fach == k.fach else { return nil }
+        let start = buch.kennung(gebiet, ort: letzte.kanton.rawValue, klasse: k.stufe)
+        let titel: String
+        if buch.fertig(start) { titel = "Runde ansehen" }
+        else if start.abgegeben || start.schritt > 0 || start.hilfen > 0 || start.lauf > 1 { titel = "Weiterüben" }
+        else { titel = "Ausprobieren" }
+        let grund = letzte.passt ? "Die Wahl passte mit geöffnetem Tipp." :
+            (letzte.mitTipp ? "Die Wahl passte noch nicht. Der Tipp war geöffnet." : "Die Wahl passte noch nicht.")
+        return Kartenanschluss(id: id, start: start, grund: grund, auftrag: auftrag,
+                               taste: titel + " · " + gebiet.titel, quelle: letzte)
+    }
+}
+
+extension Lernreise {
+    /// Erneut vor dem Öffnen und bei jedem Schritt prüfen. Ein Rechenweg,
+    /// ein Profilwechsel oder eine neuere Kartenwahl kann dazwischenliegen.
+    public func nimmtAn(_ angebot: Kartenanschluss, _ frage: Denkkennung) -> Bool {
+        guard runde == nil, legeweg == nil,
+              angebot.start.gebiet == frage.gebiet, angebot.start.ort == kanton.rawValue,
+              angebot.start.klasse == stufe, frage == denkbuch.kennung(frage.gebiet, ort: kanton.rawValue, klasse: stufe),
+              let aktuell = Lernkompass(heft: self).themen.first(where: { $0.id == angebot.id }),
+              aktuell.letzte == angebot.quelle else { return false }
+        return aktuell.anschluss(im: denkbuch)?.start == frage
+    }
+}

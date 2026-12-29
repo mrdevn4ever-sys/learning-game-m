@@ -295,7 +295,7 @@ public struct Lernreise: Equatable, Sendable {
                 legeweg = nil
             default:
                 guard var blatt = legeweg, blatt.ändern(schritt, kanton: kanton, zeit: zeit) else { return false }
-                if blatt.tipp || blatt.vorgezeigt || blatt.bereitgestellt { geöffneteHilfen.insert(blatt.aufgabe) }
+                if blatt.tipp || blatt.vorgezeigt || blatt.bereitgestellt || !blatt.hilfen.isEmpty { geöffneteHilfen.insert(blatt.aufgabe) }
                 if let abgabe = blatt.abgabe { legeeinträge.append(abgabe) }
                 legeweg = blatt
             }

@@ -43,6 +43,7 @@ public struct Legeprobe: Sendable, Equatable {
             case .mengenPrüfen: bildtext = "Vergleiche jede deiner beiden Gruppen mit dem Auftrag."
             case .gelegt: bildtext = "Beide Mengen passen. Zähle sie zusammen oder ordne sie neu."
             case .zehn(let rest): bildtext = "Eine Gruppe hat zehn, daneben liegen \(rest). Was ergibt das zusammen?"
+            case .doppelt(let gruppe, 0): bildtext = "Zweimal \(gruppe). Beide Gruppen sind gleich gross."
             case .doppelt(let gruppe, let rest): bildtext = "Zweimal \(gruppe) und noch \(rest). Zeige, woher der Rest kommt."
             case .anders: bildtext = "Dein Bild hat noch alle Plättchen. Erkläre, wie du sie jetzt zählst."
             }

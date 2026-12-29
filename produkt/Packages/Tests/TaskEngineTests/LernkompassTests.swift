@@ -261,4 +261,78 @@ struct LernkompassTests {
         let wiederhergestellt = try ort.laden()
         #expect(Lernkompass(heft: wiederhergestellt, jetzt: t + tag) == Lernkompass(heft: heft, jetzt: t + tag))
     }
+
+    @Test func passendeAnschluesseFuerKonkreteSpielkarten() throws {
+        let plan: [(Int, Reisefach, String, Denkgebiet)] = [
+            (1, .informatik, "informatik-1-muster-v2", .schleife),
+            (3, .informatik, "informatik-3-schleife-v1", .schleife),
+            (6, .informatik, "informatik-6-schleifen-v1", .schleife),
+            (5, .nmg, "nmg-5-versuch-v1", .wasser),
+            (3, .mathematik, "ma-3-summe", .stelle),
+            (5, .mathematik, "ma-5-ausgleich", .gleich), (6, .mathematik, "ma-6-ausgleich", .gleich),
+            (5, .mathematik, "ma-5-anteil", .bruch), (6, .mathematik, "ma-6-anteil", .bruch)
+        ]
+        for k in Reisekanton.allCases {
+            for klasse in [1, 3, 5, 6] {
+                for fach in [Reisefach.mathematik, .informatik, .nmg, .deutsch] {
+                    var h = Lernreise()
+                    h.anwenden(.profil(k, klasse), zeit: t)
+                    for _ in 0..<(fach == .mathematik ? 4 : 1) {
+                        let aktion: Lernreise.Aktion = fach == .mathematik ? .klassenmathe : .fachrunde(fach)
+                        try #require(h.anwenden(aktion, zeit: t) == true)
+                        while let karte = h.runde?.karte {
+                            try #require(h.anwenden(.tipp, zeit: t) == true)
+                            try #require(h.anwenden(.wählen(karte.richtig), zeit: t) == true)
+                            try #require(h.anwenden(.prüfen, zeit: t) == true)
+                            try #require(h.anwenden(.weiter, zeit: t) == true)
+                        }
+                        try #require(h.anwenden(.beenden, zeit: t) == true)
+                    }
+                    let themen = Lernkompass(heft: h, jetzt: t).themen
+                    let alle = themen.compactMap { $0.anschluss(im: h.denkbuch) }
+                    let auswahl = plan.filter { $0.0 == klasse && $0.1 == fach }
+                    #expect(Set(alle.map(\.id)) == Set(auswahl.map { $0.2 }), "\(klasse) \(fach)")
+                    for (_, _, name, gebiet) in auswahl {
+                        let a = try #require(alle.first { $0.id == name })
+                        #expect(a.start.gebiet == gebiet && a.start.ort == k.rawValue && a.start.klasse == klasse)
+                        #expect(a.grund.contains("Tipp") && h.nimmtAn(a, a.start))
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func abweichendeWahlOeffnetFreiwilligeGegenprobeImEigenenHeft() throws {
+        var h = Lernreise()
+        let karte = try runde(&h, .fachrunde(.informatik), um: t, falsch: true)
+        let thema = try #require(Lernkompass(heft: h, jetzt: t).themen.first { $0.id == karte.id })
+        let angebot = try #require(thema.anschluss(im: h.denkbuch))
+        #expect(angebot.grund.contains("noch nicht") && !angebot.grund.contains("Tipp"))
+        let karten = h.verlauf
+        var id = angebot.start
+        for i in 0..<3 {
+            #expect(h.nimmtAn(angebot, id))
+            try #require(h.anwenden(.denkV1(id, .antwort(nil, sicher: false)), zeit: t + 2) == true)
+            #expect(!h.nimmtAn(angebot, id))
+            id = h.denkbuch.kennung(.schleife, ort: "Luzern", klasse: 1)
+            if i < 2 {
+                #expect(h.nimmtAn(angebot, id))
+                try #require(h.anwenden(.denkV1(id, .weiter), zeit: t + 2) == true)
+                id = h.denkbuch.kennung(.schleife, ort: "Luzern", klasse: 1)
+            }
+        }
+        #expect(h.verlauf == karten && h.denkbuch.fertig(id))
+        #expect(thema.anschluss(im: h.denkbuch)?.taste.contains("ansehen") == true)
+        #expect(!h.nimmtAn(angebot, h.denkbuch.kennung(.wasser, ort: "Luzern", klasse: 1)))
+        h.anwenden(.profil(.bern, 1), zeit: t + 3)
+        #expect(!h.nimmtAn(angebot, id))
+        h.anwenden(.profil(.luzern, 1), zeit: t + 4)
+        h.anwenden(.legewegV1(.öffnen(.start)), zeit: t + 4)
+        #expect(!h.nimmtAn(angebot, id))
+        h.anwenden(.legewegV1(.schliessen), zeit: t + 5)
+        try runde(&h, .kompass(karte.id), um: t + 6)
+        #expect(!h.nimmtAn(angebot, id))
+        let nachher = try #require(Lernkompass(heft: h, jetzt: t + 6).themen.first { $0.id == karte.id })
+        #expect(nachher.anschluss(im: h.denkbuch) == nil)
+    }
 }

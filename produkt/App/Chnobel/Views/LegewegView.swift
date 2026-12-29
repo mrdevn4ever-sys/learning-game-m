@@ -14,16 +14,23 @@ struct LegeangebotView: View {
                 Label("Dein Rechenweg", systemImage: "circle.grid.3x3.fill")
                     .font(.headline).accessibilityAddTraits(.isHeader)
                 Text(ziel.grund).fixedSize(horizontal: false, vertical: true)
-                Button("Probiere «" + ziel.aufgabe.titel + "»") { starten(ziel.aufgabe) }
+                Button("Probiere «" + ziel.aufgabe.titel + "»") {
+                    let zeit = Date()
+                    jetzt = zeit
+                    guard phase == .active, ziel == Legevorschlag(heft: heft, jetzt: Int64(zeit.timeIntervalSince1970)) else { return }
+                    starten(ziel.aufgabe)
+                }
                     .buttonStyle(.borderedProminent).controlSize(.large)
                     .accessibilityIdentifier("legeweg-vorschlag")
-                DisclosureGroup("Rechnung selbst wählen") {
+                DisclosureGroup {
                     ForEach(Legeweg.Aufgabe.allCases, id: \.rawValue) { aufgabe in
                         Button(aufgabe.titel) { starten(aufgabe) }
                             .frame(minHeight: 44)
                             .accessibilityLabel(Text(aufgabe.runde.auftrag))
                             .accessibilityIdentifier("legeweg-wahl-" + aufgabe.rawValue)
                     }
+                } label: {
+                    Text("Rechnung selbst wählen").accessibilityIdentifier("legeweg-rechnungen")
                 }.frame(minHeight: 44)
                 Text("Das Heft merkt sich die Plättchen und die geöffneten Hilfen. Erst «Prüfen und eintragen» speichert deine Antwort.")
                     .font(.callout).foregroundStyle(.secondary)
@@ -165,6 +172,13 @@ struct LegewegView: View {
                 get: { bild.ecken }, set: { sende(.mengen(bild.kreise, $0)) }
             ), in: 0...10)
             darstellung
+            Button {
+                sende(.rückgängig)
+            } label: {
+                Label("Letzten Schritt mit Plättchen zurücknehmen", systemImage: "arrow.uturn.backward")
+                    .frame(minHeight: 44)
+            }
+            .disabled(!weg.kannRückgängig).accessibilityIdentifier("legeweg-undo")
             if bild.mengenPassen {
                 Group {
                     Button("Eins nach oben") { sende(.hoch) }.disabled(!bild.kannHoch)
@@ -210,6 +224,8 @@ struct LegewegView: View {
                 Button("Tipp zeigen") { sende(.tipp) }.frame(minHeight: 44)
                     .accessibilityIdentifier("legeweg-tipp")
             }
+            anleitung(.zehn)
+            anleitung(.gleich)
             if weg.vorgezeigt {
                 let (a, b) = weg.aufgabe.runde.mengen
                 Text("So geht ein Weg").font(.headline)
@@ -222,8 +238,38 @@ struct LegewegView: View {
                 Button("Einen Weg vormachen") { sende(.vormachen) }.frame(minHeight: 44)
                     .accessibilityIdentifier("legeweg-vormachen")
             }
+            anleitung(.paarbeispiel)
         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
+    }
+
+    @ViewBuilder private func anleitung(_ art: Legeweg.Hilfe) -> some View {
+        if weg.hilfen.contains(art) {
+            let p = art.vorlage(weg.aufgabe)
+            let rand = art.umrandet(weg.aufgabe)
+            let text = art.text(weg.aufgabe)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(art == .paarbeispiel ? "Zwei gleiche Gruppen im Beispiel" :
+                        (art == .gleich ? "So beginnst du mit zwei gleichen Gruppen" : "So beginnst du mit der Zehn"))
+                    .font(.headline).accessibilityAddTraits(.isHeader)
+                Text("Das ist ein Beispiel. Auf deinem Blatt ändert sich nichts.")
+                    .font(.callout)
+                Legefeld(ort: "Oben im Beispiel", anzahl: p.oben, kreise: min(p.oben, p.kreise), markiert: rand.oben)
+                Legefeld(ort: "Unten im Beispiel", anzahl: p.unten, kreise: max(0, -p.verschoben), markiert: rand.unten)
+                if p.daneben > 0 {
+                    Legefeld(ort: "Daneben im Beispiel", anzahl: p.daneben, kreise: p.daneben, markiert: 0)
+                }
+                Text(verbatim: text).accessibilityIdentifier("legeweg-hilfe-" + art.rawValue)
+                if ton {
+                    Button("Diesen Schritt hören") { anhören(text) }
+                        .accessibilityLabel("Diesen Schritt hören · " + art.titel).frame(minHeight: 44)
+                }
+            }
+            .padding(10).background(.background, in: RoundedRectangle(cornerRadius: 10))
+        } else {
+            Button(art.titel) { sende(.hilfe(art)) }
+                .frame(minHeight: 44).accessibilityIdentifier("legeweg-zeigen-" + art.rawValue)
+        }
     }
 
     private func rückmeldung(_ e: Legeweg.Eintrag) -> some View {

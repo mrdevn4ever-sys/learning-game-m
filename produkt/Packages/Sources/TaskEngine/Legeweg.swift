@@ -35,6 +35,71 @@ public struct Legeweg: Equatable, Sendable {
         }
     }
 
+    /// Die beiden Anfangshilfen zeigen nur die Ausgangslage. Die dritte
+    /// Hilfe zeigt die zweite vollständige Rechnung neben dem Zehnerweg.
+    public enum Hilfe: String, Sendable, Codable, CaseIterable {
+        case zehn, gleich, paarbeispiel
+
+        public var titel: String {
+            switch self {
+            case .zehn: "Nur den Anfang zur Zehn zeigen"
+            case .gleich: "Nur den Anfang für zwei gleiche Gruppen zeigen"
+            case .paarbeispiel: "Mit zwei gleichen Gruppen vormachen"
+            }
+        }
+
+        public func text(_ aufgabe: Aufgabe) -> String {
+            let (a, b) = aufgabe.runde.mengen
+            let rest = a - b
+            let schub = rest / 2
+            let gleich = (a + b) / 2
+            switch self {
+            case .zehn:
+                let n = 10 - a
+                let was = n == 1 ? "das umrandete Viereck" : "die \(n) umrandeten Vierecke"
+                return "Ich sehe oben \(a) Kreise. Für die Zehn fehlen \(n). Schiebe \(was) von unten nach oben. Wie viele bleiben unten?"
+            case .gleich:
+                if rest.isMultiple(of: 2) {
+                    return "Oben sind \(a) Kreise, unten \(b) Vierecke. Schiebe einen Kreis nach unten. Vergleiche die Gruppen. Sind sie gleich gross?"
+                }
+                let was = rest == 1 ? "den umrandeten Kreis" : "die \(rest) umrandeten Kreise"
+                return "Oben sind \(a) Kreise, unten \(b) Vierecke. Lege \(was) daneben. Vergleiche die beiden Gruppen."
+            case .paarbeispiel:
+                if rest.isMultiple(of: 2) {
+                    let zug = schub == 1 ? "einen Kreis" : "\(schub) Kreise"
+                    return "Ich schiebe \(zug) von oben nach unten. Jetzt sind beide Gruppen gleich gross. \(gleich) + \(gleich) = \(a + b)."
+                }
+                let was = rest == 1 ? "einen Kreis" : "\(rest) Kreise"
+                let dazu = rest == 1 ? "Dazu kommt noch ein Kreis." : "Dazu kommen noch \(rest) Kreise."
+                return "Ich lege von den \(a) Kreisen \(was) daneben. Zweimal \(b) sind \(2 * b). \(dazu) \(b) + \(b) + \(rest) = \(a + b)."
+            }
+        }
+
+        /// Eine separate Kopie. Nur sichtbare Umrandungen werden angesagt.
+        public func vorlage(_ aufgabe: Aufgabe) -> Legeprobe {
+            var p = Legeprobe(aufgabe.runde)
+            let (a, b) = aufgabe.runde.mengen
+            p.lege(kreise: a, ecken: b)
+            if self == .paarbeispiel {
+                if (a - b).isMultiple(of: 2) {
+                    for _ in 0..<((a - b) / 2) { p.runter() }
+                } else {
+                    for _ in 0..<(a - b) { p.abtrennen() }
+                }
+            }
+            return p
+        }
+
+        public func umrandet(_ aufgabe: Aufgabe) -> (oben: Int, unten: Int) {
+            let (a, b) = aufgabe.runde.mengen
+            switch self {
+            case .zehn: return (0, 10 - a)
+            case .gleich: return ((a - b).isMultiple(of: 2) ? (a - b) / 2 : a - b, 0)
+            case .paarbeispiel: return (0, 0)
+            }
+        }
+    }
+
     public enum Eingabe: String, Sendable, Codable {
         case ohneZahl, tastatur, blatt, vorschlag, korrigiert, nachBlattBearbeitet
 
@@ -54,6 +119,7 @@ public struct Legeweg: Equatable, Sendable {
         case öffnen(Aufgabe), schliessen, nochmals, bereitstellen
         case mengen(Int, Int), hoch, runter, daneben, zurück
         case tipp, vormachen, vorlesen
+        case hilfe(Hilfe), rückgängig
         case bestätigen(Int?, Eingabe)
     }
 
@@ -71,6 +137,19 @@ public struct Legeweg: Equatable, Sendable {
         public let bereitgestellt: Bool
         public let nachTipp: Bool?
         public let nachBeispiel: Bool?
+        public let hilfen: [Hilfe]
+        public let vorDemZug: [Hilfe]?
+        public let rücknahmen: Int
+
+        public var mitHilfe: Bool { tipp || vorgezeigt || bereitgestellt || !hilfen.isEmpty }
+
+        /// Auch eine andere sichtbare Umordnung ist ein eigener Anlass
+        /// zum Weiterfragen. Ein blosses Ausgangsbild genügt hier noch nicht.
+        public var anschlussMöglich: Bool {
+            guard vergleich.bild != .mengenPrüfen else { return false }
+            if let richtig = vergleich.zahlPasst { return richtig }
+            return vergleich.bild != .gelegt && vergleich.bild != .frei
+        }
 
         public var vergleich: Legeprobe.Vergleich { bild.prüfen(zahl.map { String($0) } ?? "") }
 
@@ -79,15 +158,25 @@ public struct Legeweg: Equatable, Sendable {
                 return "Zeige die beiden Mengen noch einmal. Wie viele Kreise und wie viele Vierecke brauchst du?"
             }
             if vergleich.zahlPasst == false {
+                if bild.daneben > 0, zahl == bild.oben + bild.unten {
+                    return "Oben und unten zusammen sind es \(bild.oben + bild.unten). Wie viele liegen noch daneben? Zähle sie dazu."
+                }
                 switch vergleich.bild {
                 case .frei: return "Zeige die beiden Mengen noch einmal. Vergleiche sie dann mit deiner Zahl."
                 case .zehn(let rest): return "Zähle bei zehn weiter. Wie viel kommt mit \(rest) noch dazu?"
+                case .doppelt(let menge, 0): return "Zähle zuerst \(menge) und dann noch einmal \(menge). Welche Zahl erreichst du?"
+                case .anders where bild.daneben > 0:
+                    return "Zähle oben, unten und daneben. Zeige auf jedes Plättchen genau einmal."
                 case .doppelt(let menge, let rest): return "Du hast zweimal \(menge) und \(rest) daneben. Hast du alle gezählt?"
                 default: return "Beide Mengen passen. Zähle weiter, wenn du von der ersten zur zweiten Gruppe kommst."
                 }
             }
             switch vergleich.bild {
             case .frei: return "Magst du auch zeigen, wie du darauf gekommen bist?"
+            case .doppelt(let menge, 0): return "Wie hast du zwei Gruppen mit je \(menge) Plättchen gemacht?"
+            case .anders where bild.daneben > 0:
+                return "Wie hast du oben, unten und daneben gezählt? Was bleibt beim Verschieben gleich?"
+            case .anders: return "Du hast jetzt \(bild.oben) oben und \(bild.unten) unten. Wie kannst du damit weiterzählen?"
             case .doppelt(_, _): return "Woher kommen die Plättchen neben deinen beiden Gruppen?"
             case .zehn(let rest): return "Wie hast du die Zehn gefüllt? Erkläre, warum \(rest) übrig bleiben."
             default: return "Erzähle, wie du die Kreise und die Vierecke zusammengezählt hast."
@@ -108,6 +197,7 @@ public struct Legeweg: Equatable, Sendable {
             case .mengenPrüfen: teile.append("Die gelegten Ausgangsmengen weichen vom Auftrag ab.")
             case .gelegt: teile.append("Beide Ausgangsmengen passen. Die Gruppen blieben im letzten Bild unverändert.")
             case .zehn(let rest): teile.append("Ein Zehner und \(rest) weitere Plättchen sind sichtbar.")
+            case .doppelt(let menge, 0): teile.append("Die beiden Gruppen sind gleich gross. \(menge) + \(menge).")
             case .doppelt(let menge, let rest): teile.append("Zwei gleich grosse Gruppen und ein Rest sind sichtbar. \(menge) + \(menge) + \(rest).")
             case .anders: teile.append("Im Bild liegen \(bild.oben) oben, \(bild.unten) unten und \(bild.daneben) daneben.")
             }
@@ -125,8 +215,25 @@ public struct Legeweg: Equatable, Sendable {
                         "Die letzte Verschiebung lag vor der Anforderung des Beispiels.")
                 }
             }
+            for hilfe in hilfen {
+                let name: String = switch hilfe {
+                case .zehn: "Anfangshilfe zur Zehn"
+                case .gleich: "Anfangshilfe zu gleich grossen Gruppen"
+                case .paarbeispiel: "Beispiel mit gleich grossen Gruppen"
+                }
+                if let vorDemZug {
+                    teile.append(name + (vorDemZug.contains(hilfe)
+                        ? " vor der letzten noch sichtbaren Verschiebung angefordert."
+                        : " nach der letzten noch sichtbaren Verschiebung angefordert."))
+                } else {
+                    teile.append(name + " angefordert.")
+                }
+            }
+            if rücknahmen > 0 {
+                teile.append(rücknahmen == 1 ? "Ein Materialschritt wurde zurückgenommen. Die Zeitangaben zu den Verschiebungen beziehen sich auf das zuletzt sichtbare Bild." : "In diesem Versuch wurden \(rücknahmen) Materialschritte zurückgenommen. Die Zeitangaben zu den Verschiebungen beziehen sich auf das zuletzt sichtbare Bild.")
+            }
             if hilfeZuvor { teile.append("In diesem Profil war bei derselben Aufgabe schon früher eine Hilfe angefordert.") }
-            if !tipp && !vorgezeigt { teile.append("Für diese Abgabe wurde weder Tipp noch Beispiel angefordert.") }
+            if !tipp && !vorgezeigt && hilfen.isEmpty { teile.append("Für diese Abgabe wurde weder Tipp noch Beispiel angefordert.") }
             if vorlesen { teile.append("Vorlesen wurde vor der Abgabe angefragt.") }
             teile.append("Andere Hilfen und die Wahl des Denkwegs bleiben offen.")
             return teile.joined(separator: " ")
@@ -142,6 +249,19 @@ public struct Legeweg: Equatable, Sendable {
     public private(set) var bereitgestellt = false
     private var nachTipp: Bool?
     private var nachBeispiel: Bool?
+    private var vorDemZug: [Hilfe]?
+    public private(set) var hilfen: [Hilfe] = []
+
+    private struct Stand: Equatable, Sendable {
+        let bild: Legeprobe
+        let nachTipp: Bool?
+        let nachBeispiel: Bool?
+        let vorDemZug: [Hilfe]?
+    }
+
+    private var vorher = [Stand]()
+    private var rücknahmen = 0
+    public var kannRückgängig: Bool { abgabe == nil && !vorher.isEmpty }
     let hilfeZuvor: Bool
 
     init(aufgabe: Aufgabe, hilfeZuvor: Bool) {
@@ -152,7 +272,7 @@ public struct Legeweg: Equatable, Sendable {
 
     mutating func ändern(_ aktion: Aktion, kanton: Reisekanton, zeit: Int64) -> Bool {
         guard abgabe == nil else { return false }
-        let alt = self
+        let alt = Stand(bild: bild, nachTipp: nachTipp, nachBeispiel: nachBeispiel, vorDemZug: vorDemZug)
         switch aktion {
         case .öffnen, .schliessen, .nochmals: return false
         case .bereitstellen:
@@ -167,9 +287,30 @@ public struct Legeweg: Equatable, Sendable {
         case .runter: bild.runter()
         case .daneben: bild.abtrennen()
         case .zurück: bild.zurücklegen()
-        case .tipp: tipp = true
-        case .vormachen: vorgezeigt = true
-        case .vorlesen: vorlesen = true
+        case .rückgängig:
+            guard let s = vorher.popLast() else { return false }
+            bild = s.bild
+            nachTipp = s.nachTipp
+            nachBeispiel = s.nachBeispiel
+            vorDemZug = s.vorDemZug
+            rücknahmen += 1
+            return true
+        case .hilfe(let art):
+            guard !hilfen.contains(art) else { return false }
+            hilfen.append(art)
+            return true
+        case .tipp:
+            guard !tipp else { return false }
+            tipp = true
+            return true
+        case .vormachen:
+            guard !vorgezeigt else { return false }
+            vorgezeigt = true
+            return true
+        case .vorlesen:
+            guard !vorlesen else { return false }
+            vorlesen = true
+            return true
         case .bestätigen(let zahl, let eingabe):
             if let zahl {
                 guard (0...99).contains(zahl), eingabe != .ohneZahl else { return false }
@@ -179,14 +320,19 @@ public struct Legeweg: Equatable, Sendable {
             abgabe = Eintrag(aufgabe: aufgabe, kanton: kanton, zeit: zeit, zahl: zahl, eingabe: eingabe,
                               bild: bild, tipp: tipp, vorgezeigt: vorgezeigt, vorlesen: vorlesen,
                               hilfeZuvor: hilfeZuvor, bereitgestellt: bereitgestellt,
-                              nachTipp: nachTipp, nachBeispiel: nachBeispiel)
+                              nachTipp: nachTipp, nachBeispiel: nachBeispiel,
+                              hilfen: hilfen, vorDemZug: vorDemZug, rücknahmen: rücknahmen)
+            return true
         }
         if bild != alt.bild {
+            vorher.append(alt)
             let verschoben = bild.verschoben != 0 || bild.daneben != 0
             nachTipp = verschoben ? tipp : nil
             nachBeispiel = verschoben ? vorgezeigt : nil
+            vorDemZug = verschoben ? hilfen : nil
+            return true
         }
-        return self != alt
+        return false
     }
 }
 
@@ -197,42 +343,72 @@ public struct Legevorschlag: Equatable, Sendable {
     public let grund: String
     public let nachPause: Bool
 
+    public let zeitUnklar: Bool
+    /// Bindet eine Schaltfläche an die damals letzte Abgabe im Heft.
+    public let bezug: Int
+
     public init?(heft: Lernreise, jetzt: Int64 = Int64(Date().timeIntervalSince1970), uhrUnsicher: Bool = false) {
         guard heft.stufe == 1 else { return nil }
-        let alle = heft.legeeinträge.filter { $0.kanton == heft.kanton }
+        let alle = heft.legeeinträge
+        let ort = heft.kanton
         var ziel = Legeweg.Aufgabe.start
         var text = "Zeige deine Idee mit einer Zahl, mit Plättchen oder mit beidem."
         var pause = false
-        if let start = alle.last(where: { $0.aufgabe == .start }), let letzte = alle.last {
+        var unklar = false
+        let letzterIndex = alle.lastIndex { $0.kanton == ort }
+        bezug = letzterIndex.map { $0 + 1 } ?? 0
+        if let startIndex = alle.lastIndex(where: { $0.kanton == ort && $0.aufgabe == .start }),
+           let letzterIndex {
+            let start = alle[startIndex], letzte = alle[letzterIndex]
+            // Ein Rücksprung beim Bestätigen entwertet auch genau diese
+            // Abgabe. Erst ein neuer, lückenloser Versuch kann neu verankern.
             var vorher: Int64 = 0
-            let startIndex = heft.legeeinträge.lastIndex { $0.kanton == heft.kanton && $0.aufgabe == .start }
-            var anker = false
+            var anker = false, versuchKlar = false
             var index = 0
             for s in heft.schritte {
-                if s.zeit == 0 || s.zeit < vorher { anker = false }
-                if case .legewegV1(.bestätigen) = s.aktion {
-                    if index == startIndex && s.zeit == start.zeit && s.zeit > 0 { anker = true }
+                let klar = s.zeit > 0 && s.zeit >= vorher
+                if !klar { anker = false; versuchKlar = false }
+                switch s.aktion {
+                case .legewegV1(.öffnen), .legewegV1(.nochmals):
+                    versuchKlar = klar
+                case .legewegV1(.bestätigen):
+                    if index == startIndex { anker = versuchKlar && s.zeit == start.zeit }
                     index += 1
+                default: break
                 }
                 vorher = s.zeit
             }
-            let zeitKlar = anker && !uhrUnsicher && (1...253_402_300_799).contains(jetzt) && jetzt >= vorher
-            let erneut = zeitKlar && jetzt - start.zeit >= 86_400
-            let einstieg = start.vergleich
-            if letzte.vergleich.bild == .mengenPrüfen || letzte.vergleich.zahlPasst == false {
-                ziel = letzte.aufgabe == .kleiner ? .start : .kleiner
-                text = "Vergleiche zuerst die beiden Mengen mit der Frage. Versuche dazu eine andere Rechnung."
-            } else if einstieg.bild == .mengenPrüfen || einstieg.zahlPasst == false ||
-                        (einstieg.zahlPasst == nil && einstieg.bild != .zehn(5) && einstieg.bild != .doppelt(7, 1)) {
+            let tag: Int64 = 86_400
+            let grenze: Int64 = 253_402_300_799
+            let zeitKlar = anker && !uhrUnsicher && (1...grenze).contains(jetzt) && jetzt >= vorher
+            // Eine vorgezogene Geschichte soll nicht kurz darauf noch
+            // einmal erscheinen. Die erste Abgabe nach der Frist schliesst
+            // den Vorschlag für diesen Start auch bei späteren Blattwechseln.
+            var ab = start.zeit + tag
+            var erledigt = false
+            for e in alle[(startIndex + 1)...] where e.kanton == ort && e.aufgabe == .zug {
+                if e.zeit >= ab { erledigt = true; break }
+                ab = e.zeit + tag
+            }
+            unklar = !zeitKlar || (!erledigt && ab > grenze)
+            if !letzte.anschlussMöglich {
+                if letzte.vergleich.bild == .gelegt && letzte.zahl == nil {
+                    ziel = letzte.aufgabe
+                    text = "Beide Mengen sind da. Zähle sie zusammen oder ordne sie für deinen Weg um."
+                } else {
+                    ziel = letzte.aufgabe == .kleiner ? .start : .kleiner
+                    text = "Vergleiche zuerst die beiden Mengen mit der Frage. Versuche dazu eine andere Rechnung."
+                }
+            } else if !start.anschlussMöglich {
                 ziel = .start
-                text = "Zu dieser Rechnung ist noch eine Frage offen. Zeige die Mengen oder gib deine Zahl ein."
-            } else if erneut && letzte.aufgabe != .zug {
+                text = "Bei 8 und 7 ist noch eine Frage offen. Zeige die Mengen oder gib deine Zahl ein."
+            } else if !unklar && !erledigt && jetzt >= ab {
                 ziel = .zug
                 pause = true
                 text = "Seit der Aufgabe mit 8 und 7 ist laut Geräteuhr mindestens ein Tag vergangen. Probiere eine Geschichte."
             } else if letzte.aufgabe == .start {
                 ziel = .wechsel
-                text = start.vorgezeigt || start.tipp ? "Du hast eine Hilfe geöffnet. Hier kommt eine neue Rechnung mit leerem Blatt." :
+                text = start.mitHilfe ? "Du hast eine Hilfe genutzt. Hier kommt eine neue Rechnung mit leerem Blatt." :
                     "Probiere eine andere Rechnung. Du darfst deinen Weg wechseln."
             } else if letzte.aufgabe == .wechsel {
                 ziel = .anschluss
@@ -241,10 +417,11 @@ public struct Legevorschlag: Equatable, Sendable {
                 ziel = .start
                 text = "Hier kannst du nochmals zeigen, wie du 8 und 7 zusammenzählst."
             }
-            if !zeitKlar { text += " Der Zeitabstand ist unklar." }
+            if unklar { text += " Der Zeitabstand ist unklar." }
         }
         aufgabe = ziel
         grund = text
         nachPause = pause
+        zeitUnklar = unklar
     }
 }

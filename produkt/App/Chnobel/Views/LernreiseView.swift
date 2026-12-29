@@ -105,6 +105,7 @@ struct LernreiseView: View {
         }
     }
     @State private var denkwege = false
+    @State private var kartendenken: Kartenanschluss?
     @State private var stationen: Stationsfach?
     private var schreibrahmen: Schreibrahmen { Schreibrahmen(kanton: heft.kanton, klasse: heft.stufe, profil: profil) }
     @State private var medienlabor = false
@@ -358,6 +359,14 @@ struct LernreiseView: View {
                 .interactiveDismissDisabled(beschäftigt)
                 .presentationDetents([.large])
             }
+            .sheet(item: $kartendenken) { angebot in
+                DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
+                             start: angebot.start, ausKompass: true) { id, schritt in
+                    guard phase == .active, status == .bereit, !beschäftigt, sitzung == nil,
+                          kartendenken == angebot, heft.nimmtAn(angebot, id) else { return }
+                    ändern(.denkV1(id, schritt))
+                }
+            }
             .sheet(isPresented: $denkwege) {
                 DenkwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit) { id, schritt in
                     guard phase == .active, denkwege, !beschäftigt else { return }
@@ -598,6 +607,7 @@ struct LernreiseView: View {
         switch p.weg {
         case .lektion(let id):
             if let e = heft.lektionen.letzter(heft.kanton, id) { lernstart = .wiedersehen(e) }
+        case .zuggeschichte: ändern(.legewegV1(.öffnen(.zug)))
         case .karte(let id): ändern(.kompass(id))
         case .kurz(let id): freifrage = Freifrage.finden(id)
         case .jahr(let id): jahresauftrag = Jahresauftrag.finden(id.aufgabe)
@@ -959,6 +969,11 @@ struct LernreiseView: View {
                 LernkompassView(heft: heft, starten: { ändern($0) }, beispiel: { lektion in
                     stoppen()
                     lernstart = .aufgabe(lektion)
+                }, anschluss: { angebot in
+                    guard phase == .active, status == .bereit, !beschäftigt, sitzung == nil,
+                          kartendenken == nil, heft.nimmtAn(angebot, angebot.start) else { return }
+                    stoppen()
+                    kartendenken = angebot
                 })
             }
             Divider()

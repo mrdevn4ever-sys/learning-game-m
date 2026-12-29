@@ -4874,6 +4874,63 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("legeweg-demo", app).exists)
     }
 
+    @MainActor func testRechenwegMitZwischenschrittUndRuecknahme() {
+        let app = start()
+        tippe("legeweg-vorschlag", app)
+        tippe("legeweg-mengen", app)
+        tippe("legeweg-daneben", app)
+        tippe("legeweg-zeigen-zehn", app)
+        warteAufText("legeweg-hilfe-zehn", "fehlen 2", app)
+        XCTAssertFalse(element("legeweg-demo", app).exists)
+        tippe("legeweg-daneben", app)
+        tippe("legeweg-undo", app)
+        tippe("legeweg-bestaetigen", app)
+        warteAufText("legeweg-ergebnis", "Zweimal 7 und noch 1", app)
+        tippe("legeweg-nochmals", app)
+        XCTAssertFalse(finde("legeweg-undo", app).isEnabled)
+        XCTAssertFalse(element("legeweg-hilfe-zehn", app).exists)
+        XCTAssertFalse(finde("legeweg-bestaetigen", app).isEnabled)
+    }
+
+    @MainActor func testRechenwegGleicheGruppenOhneRest() {
+        let app = start()
+        tippe("legeweg-rechnungen", app)
+        tippe("legeweg-wahl-kleiner", app)
+        tippe("legeweg-zeigen-gleich", app)
+        warteAufText("legeweg-hilfe-gleich", "Schiebe einen Kreis", app)
+        tippe("legeweg-zeigen-paarbeispiel", app)
+        warteAufText("legeweg-hilfe-paarbeispiel", "6 + 6 = 12", app)
+        XCTAssertFalse(finde("legeweg-bestaetigen", app).isEnabled)
+        tippe("legeweg-mengen", app)
+        tippe("legeweg-runter", app)
+        tippe("legeweg-bestaetigen", app)
+        warteAufText("legeweg-ergebnis", "Zweimal 6.", app)
+        XCTAssertFalse(finde("legeweg-ergebnis", app).label.contains("Rest"))
+        warteAufText("legeweg-rueckfrage", "zwei Gruppen", app)
+    }
+
+    @MainActor func testVomKartentippZurDenkaufgabeUndZurueck() {
+        let app = start()
+        tippe("lernreise-fach-informatik", app)
+        for i in 0..<3 {
+            if i == 0 { tippe("lernreise-tipp", app) }
+            tippe("lernreise-wahl-0", app)
+            tippe("lernreise-pruefen", app)
+            tippe("lernreise-weiter", app)
+            XCTAssertTrue(element("lernreise-feedback", app).waitForNonExistence(timeout: 8))
+        }
+        tippe("lernreise-ende", app)
+        tippe("lernkompass-stand", app)
+        tippe("lernkompass-fach-informatik", app)
+        let ziel = "lernkompass-denken-informatik-1-muster-v2"
+        XCTAssertTrue(finde(ziel, app).label.contains("Befehle wiederholen"))
+        tippe(ziel, app)
+        warteAufText("denk-stand", "Aufgabe 1 von 3", app)
+        tippe("denk-schliessen", app)
+        XCTAssertTrue(finde(ziel, app).exists)
+        XCTAssertFalse(element("lernreise-pruefen", app).exists)
+    }
+
     @MainActor func testTwoSevensAndOneRemainDifferentFromTheModel() {
         let app = start()
         tippe("legeweg-vorschlag", app)

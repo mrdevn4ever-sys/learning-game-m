@@ -8,13 +8,15 @@ struct LernkompassView: View {
     let heft: Lernreise
     private let starten: (Lernreise.Aktion) -> Void
     private let beispiel: (Lernlektion) -> Void
+    private let anschluss: (Kartenanschluss) -> Void
     @State private var offen = false
 
     init(heft: Lernreise, starten: @escaping (Lernreise.Aktion) -> Void,
-         beispiel: @escaping (Lernlektion) -> Void) {
+         beispiel: @escaping (Lernlektion) -> Void, anschluss: @escaping (Kartenanschluss) -> Void) {
         self.heft = heft
         self.starten = starten
         self.beispiel = beispiel
+        self.anschluss = anschluss
     }
 
     var body: some View {
@@ -113,6 +115,7 @@ struct LernkompassView: View {
                         } label: {
                             Label(fach.titel, systemImage: fach.symbol)
                                 .font(.headline).frame(minHeight: 44)
+                                .accessibilityIdentifier("lernkompass-fach-" + fach.rawValue)
                         }
                     }
                 }
@@ -148,6 +151,14 @@ struct LernkompassView: View {
             }
             .accessibilityLabel(Text("Beispiel und eigene Aufgabe für " + thema.lektion.titel))
             .accessibilityIdentifier("lernkompass-lesen-" + thema.id)
+            if let angebot = thema.anschluss(im: heft.denkbuch) {
+                Text(angebot.auftrag).font(.callout)
+                Button { anschluss(angebot) } label: {
+                    Label(angebot.taste, systemImage: "arrow.triangle.2.circlepath").frame(minHeight: 44)
+                }
+                .accessibilityHint("Öffnet drei Aufgaben im eigenen Heft. Deine Spielkarte bleibt unverändert.")
+                .accessibilityIdentifier("lernkompass-denken-" + thema.id)
+            }
             Divider()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -717,14 +728,17 @@ struct DenkwegeView: View {
     let beschäftigt, verfügbar: Bool
     let senden: (Denkkennung, Denkaktion) -> Void
     let ausStation: Bool
+    let ausKompass: Bool
     @State private var gebiet: Denkgebiet?
     @State private var rückblick: Denkkennung?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
     init(heft: Lernreise, beschäftigt: Bool, verfügbar: Bool, start: Denkkennung? = nil,
-         ausStation: Bool = false, senden: @escaping (Denkkennung, Denkaktion) -> Void) {
+         ausStation: Bool = false, ausKompass: Bool = false,
+         senden: @escaping (Denkkennung, Denkaktion) -> Void) {
         self.ausStation = ausStation
+        self.ausKompass = ausKompass
         self.heft = heft
         self.beschäftigt = beschäftigt
         self.verfügbar = verfügbar
@@ -741,7 +755,13 @@ struct DenkwegeView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(sicher ? "Nach der Pause" : "Zeitabstand unklar").font(.title.bold()).accessibilityAddTraits(.isHeader)
                 Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine früheren Antworten bleiben zuerst verdeckt.")
-                Button { senden(id, .nochmals) } label: {
+                Button {
+                    guard heft.denkbuch.wiederholungFällig(id, jetzt: Int64(Date().timeIntervalSince1970)) else {
+                        rückblick = id
+                        return
+                    }
+                    senden(id, .nochmals)
+                } label: {
                     Label("Ohne Rückblick beginnen", systemImage: "arrow.clockwise")
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }.buttonStyle(.borderedProminent).accessibilityIdentifier("denk-neu")
@@ -795,13 +815,13 @@ struct DenkwegeView: View {
                     TimelineView(.periodic(from: .now, by: 30)) { uhr in
                         if Int64(uhr.date.timeIntervalSince1970) < heft.denkbuch.letzteZeit(id) {
                             Text("Die Uhr zeigt eine frühere Zeit als beim letzten Versuch. Prüfe die Gerätezeit.").padding()
-                        } else if let ab = heft.denkbuch.termin(id), uhr.date.timeIntervalSince1970 >= Double(ab),
+                        } else if heft.denkbuch.wiederholungFällig(id, jetzt: Int64(uhr.date.timeIntervalSince1970)),
                                   rückblick != id {
                             nachPause(id, sicher: heft.denkbuch.frist(id, jetzt: Int64(uhr.date.timeIntervalSince1970)) != nil)
                         } else {
-                            Denkseite(id: id, buch: heft.denkbuch, ausStation: ausStation,
+                            Denkseite(id: id, buch: heft.denkbuch, ausStation: ausStation, ausKompass: ausKompass,
                                       senden: { senden(id, $0) }, zurück: {
-                                if ausStation { schliessen() } else { gebiet = nil }
+                                if ausStation || ausKompass { schliessen() } else { gebiet = nil }
                             })
                                 .id("\(id.ort)-\(id.klasse)-\(g.rawValue)-\(id.lauf)-\(id.schritt)-\(id.abgegeben)")
                         }
@@ -814,13 +834,14 @@ struct DenkwegeView: View {
             .navigationTitle(gebiet?.titel ?? "Noch einmal anders")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if gebiet != nil && !ausStation {
+                if gebiet != nil && !ausStation && !ausKompass {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Themen") { gebiet = nil }.disabled(beschäftigt)
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(ausStation ? "Zur Station" : "Schliessen") { schliessen() }.disabled(beschäftigt)
+                    Button(ausKompass ? "Zu meinen Themen" : (ausStation ? "Zur Station" : "Schliessen")) { schliessen() }.disabled(beschäftigt)
+                        .accessibilityIdentifier("denk-schliessen")
                 }
             }
         }
@@ -833,7 +854,7 @@ struct DenkwegeView: View {
 private struct Denkseite: View {
     let id: Denkkennung
     let buch: Denkbuch
-    let ausStation: Bool
+    let ausStation, ausKompass: Bool
     let senden: (Denkaktion) -> Void
     let zurück: () -> Void
     @State private var auswahl: Int?
@@ -959,7 +980,8 @@ private struct Denkseite: View {
                 ForEach(a.antworten.indices, id: \.self) { wahl($0) }
                 wahl(nil)
                 if auswahl != nil || offen {
-                    Text("Wie sicher fühlst du dich bei deiner Wahl?").font(.headline)
+                    Text(offen ? "Möchtest du die Frage offenlassen? Gib an, wie sicher du bei dieser Entscheidung bist. Es gibt keine Wertung." :
+                         "Wie sicher fühlst du dich bei deiner Wahl?").font(.headline)
                     taste("Sicher abgeben") { bestätigen(.antwort(auswahl, sicher: true)) }
                         .buttonStyle(.borderedProminent)
                     taste("Unsicher abgeben") { bestätigen(.antwort(auswahl, sicher: false)) }
@@ -1059,7 +1081,7 @@ private struct Denkseite: View {
                     }
                 }
             }
-            taste(ausStation ? "Zurück zum Stationsblatt" : "Zur Übersicht", aktion: zurück).buttonStyle(.borderedProminent)
+            taste(ausKompass ? "Zurück zu meinen Themen" : (ausStation ? "Zurück zum Stationsblatt" : "Zur Übersicht"), aktion: zurück).buttonStyle(.borderedProminent)
         } else {
             taste("Anders probieren") { bestätigen(.weiter) }.buttonStyle(.borderedProminent)
         }
@@ -1071,6 +1093,7 @@ private struct Denkseite: View {
                 Text("Runde \(id.lauf) · Aufgabe \(id.schritt + 1) von 3")
                     .font(.headline).foregroundStyle(.secondary)
                     .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus)
+                    .accessibilityIdentifier("denk-stand")
                 if fehlt {
                     Text("Gerade ist kein Ton verfügbar. Alle Aufgaben und Hinweise sind auch als Text da.")
                         .font(.callout).accessibilityIdentifier("denk-ton-fehlt")

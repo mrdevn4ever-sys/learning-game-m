@@ -3,7 +3,7 @@
 public struct Wiederblick: Equatable, Sendable {
     public enum Weg: Hashable, Sendable {
         case lektion(String), karte(String), kurz(String)
-        case denk(Denkkennung)
+        case denk(Denkkennung), zuggeschichte
         case atelier(Atelierplan.Ziel), tag(String), anwendung(String, Zielweg.Teil)
         case fallprobe(String)
         case station(String), paar(String), forschen(String)
@@ -30,6 +30,7 @@ public struct Wiederblick: Equatable, Sendable {
             case .atelier(let z): kennung = "atelier-\(z.reihe)-\(z.stand)-\(z.stelle)"
             case .tag(let id): kennung = "tag-" + id
             case .anwendung(let id, let teil): kennung = "anwendung-" + id + "-" + teil.rawValue
+            case .zuggeschichte: kennung = "legeweg-zug"
             case .denk(let id): kennung = "denk-\(id.gebiet.rawValue)-\(id.lauf)"
             case .lektion(let id): kennung = "lektion-" + id
             case .karte(let id): kennung = "karte-" + id
@@ -86,6 +87,14 @@ public struct Wiederblick: Equatable, Sendable {
             guard erlaubt.contains(fach), (gültig || weiter), ziele.insert(weg).inserted else { return }
             liste.append(Punkt(kanton: k, klasse: klasse, fach: fach, titel: titel,
                                art: art, weg: weg, fortsetzen: weiter, bezug: bezug))
+        }
+        if !h.legeeinträge.isEmpty, let v = Legevorschlag(heft: h, jetzt: jetzt) {
+            if v.zeitUnklar { unsicher = true }
+            if v.nachPause && v.aufgabe == .zug {
+                transfer.append(Punkt(kanton: k, klasse: klasse, fach: .mathematik,
+                                      titel: v.aufgabe.titel, art: "Eine Geschichte mit zwei Mengen",
+                                      weg: .zuggeschichte, fortsetzen: false, bezug: [v.bezug]))
+            }
         }
         // Eine Pause sperrt genau dieses Fach für weitere Modulrunden.
         // Auch eine bereits bestätigte Wahl wird an Ort und Stelle fortgesetzt.
@@ -262,8 +271,7 @@ public struct Wiederblick: Equatable, Sendable {
             let id = h.denkbuch.kennung(g, ort: k.rawValue, klasse: klasse)
             guard h.denkbuch.fertig(id) else { continue }
             if h.denkbuch.frist(id, jetzt: jetzt) == nil { unsicher = true }
-            guard let ab = h.denkbuch.vorschlagAb(id, jetzt: jetzt) else { continue }
-            if jetzt >= ab {
+            if h.denkbuch.wiederholungFällig(id, jetzt: jetzt) {
                 aufnehmen(g.fach, g.titel, "Noch einmal anders · dieselben drei Aufgaben", .denk(id))
             }
         }

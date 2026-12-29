@@ -126,7 +126,13 @@ public struct Denkbeleg: Equatable, Sendable {
         let antwort = wahl.map { "«" + id.aufgabe.antworten[$0] + "»" } ?? "offen"
         let ergebnis = art == .passend ? "passend" : art == .abweichend ? "abweichend" : "keine Wertung"
         let hilfe = ["kein Tipp geöffnet", "Tipp geöffnet", "bis zum Zwischenschritt", "bis zum Lösungsweg"][id.hilfen]
-        let sicherheit = sicher ? "sicher gewählt" : "unsicher gewählt"
+        let sicherheit: String
+        if wahl == nil {
+            sicherheit = sicher ? "Offenlassen ausdrücklich bestätigt. Keine Einschätzung zu einer Lösung." :
+                "Die Option «offen» wurde unsicher gewählt. Keine Einschätzung zu einer Lösung."
+        } else {
+            sicherheit = sicher ? "sicher gewählt" : "unsicher gewählt"
+        }
         let zeitpunkt = id.lauf == 1 ? "erste Runde" :
             nachPause ? "wiederholt nach mindestens 24 Stunden Gerätezeit" : "erneut gezeigt, Zeitabstand unklar"
         return "\(id.ort) · Klasse \(id.klasse) · \(id.gebiet.titel) · \(zeitpunkt) · \(id.schritt + 1)/3 · Auswahl \(antwort) · \(ergebnis) · \(hilfe) · \(sicherheit)"
@@ -176,6 +182,14 @@ public struct Denkbuch: Equatable, Sendable {
         guard (1...253_402_300_799).contains(jetzt), jetzt >= (uhr ?? 0),
               let ab = termin(id), letzteGrenze <= 253_402_300_799 - 86_400 else { return nil }
         return max(ab, letzteGrenze + 86_400)
+    }
+
+    /// Die automatische Startseite und die Übersicht folgen demselben
+    /// Termin. Das freiwillige Üben im Rückblick hat eine eigene Regel.
+    public func wiederholungFällig(_ id: Denkkennung, jetzt: Int64) -> Bool {
+        guard id == kennung(id.gebiet, ort: id.ort, klasse: id.klasse),
+              let ab = vorschlagAb(id, jetzt: jetzt) else { return false }
+        return jetzt >= ab
     }
 
     public func frist(_ id: Denkkennung, jetzt: Int64) -> Int64? {

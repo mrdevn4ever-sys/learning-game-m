@@ -1,5 +1,5 @@
 import Foundation
-import TaskEngine
+@testable import TaskEngine
 import Testing
 
 struct LegewegZeitTests {
@@ -106,5 +106,102 @@ struct LegewegZeitTests {
         try datei.löschen(h)
         let leer = try Reisespeicher(basis: ort, profileID: "hase") { $0.base64EncodedString() }
         #expect(try leer.laden() == Lernreise())
+    }
+
+    @Test func zeitsprungBeimBestaetigenOderDavorGiltNichtAlsPause() throws {
+        for stelle in 1...4 {
+            var h = Lernreise()
+            let züge: [Legeweg.Aktion] = [.öffnen(.start), .bereitstellen, .hoch, .bestätigen(15, .blatt), .schliessen]
+            for (i, aktion) in züge.enumerated() {
+                try schritt([aktion], heft: &h, zeit: i < stelle ? 100_000 : 1)
+            }
+            for jetzt: Int64 in [86_401, 200_000] {
+                #expect(Legevorschlag(heft: h, jetzt: jetzt)?.nachPause == false)
+                let plan = Wiederblick(h, jetzt: jetzt)
+                #expect(plan.zeitUnklar && plan.anwendungen.isEmpty)
+            }
+            try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100_001)
+            #expect(Legevorschlag(heft: h, jetzt: 186_401)?.nachPause == true)
+        }
+    }
+
+    @Test func zugNurEinmalNachFristUndKeinAlterLink() throws {
+        for k in Reisekanton.allCases {
+            var h = Lernreise()
+            if h.kanton != k { h.anwenden(.profil(k, 1), zeit: 99) }
+            try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100)
+            #expect(Wiederblick(h, jetzt: 86_499).anwendungen.isEmpty)
+            let plan = Wiederblick(h, jetzt: 86_500)
+            let punkt = try #require(plan.anwendungen.first)
+            #expect(punkt.weg == .zuggeschichte && punkt.kanton == k && punkt.fach == .mathematik)
+            #expect(plan.punkte.isEmpty && !punkt.fortsetzen)
+            #expect(h.verfügbar(punkt, jetzt: 86_500) && !h.verfügbar(punkt, jetzt: 86_499))
+            try schritt([.öffnen(.zug)], heft: &h, zeit: 86_500)
+            #expect(!h.verfügbar(punkt, jetzt: 86_500))
+            try schritt([.schliessen], heft: &h, zeit: 86_500)
+            #expect(h.verfügbar(punkt, jetzt: 86_500))
+            try schritt([.öffnen(.zug), .bestätigen(13, .tastatur), .schliessen], heft: &h, zeit: 86_500)
+            try schritt([.öffnen(.wechsel), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 86_501)
+            #expect(Legevorschlag(heft: h, jetzt: 86_502)?.aufgabe == .anschluss)
+            #expect(Wiederblick(h, jetzt: 180_000).anwendungen.isEmpty)
+            try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 86_503)
+            #expect(!h.verfügbar(punkt, jetzt: 172_903))
+            #expect(Wiederblick(h, jetzt: 172_903).anwendungen.map(\.weg) == [.zuggeschichte])
+            h.anwenden(.profil(k, 2), zeit: 172_904)
+            #expect(Wiederblick(h, jetzt: 172_905).anwendungen.isEmpty)
+        }
+    }
+
+    @Test func frueheGeschichteUndKantoneHabenGetrennteTermine() throws {
+        var h = Lernreise()
+        try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 1)
+        try schritt([.öffnen(.zug), .bestätigen(13, .tastatur), .schliessen], heft: &h, zeit: 86_400)
+        try schritt([.öffnen(.wechsel), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 86_401)
+        #expect(Wiederblick(h, jetzt: 86_401).anwendungen.isEmpty)
+        h.anwenden(.profil(.bern, 1), zeit: 86_402)
+        #expect(Wiederblick(h, jetzt: 172_800).anwendungen.isEmpty)
+        try schritt([.öffnen(.zug), .bestätigen(13, .tastatur), .schliessen], heft: &h, zeit: 86_403)
+        h.anwenden(.profil(.luzern, 1), zeit: 86_404)
+        #expect(Wiederblick(h, jetzt: 172_799).anwendungen.isEmpty)
+        #expect(Wiederblick(h, jetzt: 172_800).anwendungen.map(\.weg) == [.zuggeschichte])
+        let alt = try #require(Legevorschlag(heft: h, jetzt: 172_800))
+        #expect(alt.nachPause && Legevorschlag(heft: h, jetzt: 172_799) != alt)
+    }
+
+    @Test func umordnenOhneZahlGiltAuchAbseitsDerZehn() throws {
+        for a in Legeweg.Aufgabe.allCases {
+            var h = Lernreise()
+            try schritt([.öffnen(.start), .bestätigen(15, .blatt), .schliessen], heft: &h, zeit: 20)
+            try schritt([.öffnen(a), .bereitstellen, .bestätigen(nil, .ohneZahl), .schliessen], heft: &h, zeit: 21)
+            let rat = try #require(Legevorschlag(heft: h, jetzt: 100_000))
+            #expect(rat.aufgabe == a && !rat.nachPause && rat.grund.contains("zusammen"))
+            try schritt([.öffnen(a), .bereitstellen, .hoch, .bestätigen(nil, .ohneZahl), .schliessen], heft: &h, zeit: 22)
+            let e = try #require(h.legeeinträge.last)
+            #expect(e.anschlussMöglich && e.vergleich.zahlPasst == nil)
+            if a == .start {
+                #expect(e.vergleich.bild == .anders)
+                #expect(Legevorschlag(heft: h, jetzt: 22)?.aufgabe == .wechsel)
+            }
+        }
+    }
+
+    @Test func zeitgrenzenUndWiedergabeMitAnfangshilfe() throws {
+        let max: Int64 = 253_402_300_799
+        for t in [0, max - 86_400, max - 86_399, max] {
+            var h = Lernreise()
+            try schritt([.öffnen(.start), .bereitstellen, .hilfe(.gleich), .daneben,
+                         .hilfe(.paarbeispiel), .zurück, .rückgängig, .bestätigen(nil, .ohneZahl), .schliessen],
+                        heft: &h, zeit: t)
+            var neu = Lernreise()
+            for eintrag in h.schritte {
+                let bytes = try JSONEncoder().encode(eintrag.aktion)
+                let aktion = try JSONDecoder().decode(Lernreise.Aktion.self, from: bytes)
+                try #require(neu.anwenden(aktion, zeit: eintrag.zeit) == true)
+            }
+            #expect(neu == h && neu.bericht() == h.bericht())
+            let plan = Wiederblick(neu, jetzt: max)
+            #expect((plan.anwendungen.count == 1) == (t == max - 86_400))
+            #expect(plan.zeitUnklar == (t != max - 86_400))
+        }
     }
 }
