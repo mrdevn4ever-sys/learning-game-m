@@ -820,3 +820,19 @@ Bei der [älteren Tonprobe auf f2d4718](https://github.com/mrdevn4ever-sys/learn
 | testThemenDirektNachDerVertiefungsrunde | Nach der Vertiefungsrunde Musik mit Tipps die konkrete Lektion im Kompass öffnen und zur Themenliste zurückkehren. |
 
 Auf dem Gerät zusätzlich mit VoiceOver und Schaltersteuerung prüfen, ob die Hörtasten für Aussage, Hinweis, Begründung und Beispielantwort unterscheidbar sind. Die Beispielantwort darf vor dem Öffnen weder vorgelesen noch mit dem Fokus erreicht werden. Ohne verfügbare Stimme muss das Kind den Text weiterhin lesen und die Aufgabe vollständig bedienen können. Die Gerätebefunde stehen aus.
+
+## Zwei Entwürfe und fremde Ideen · 0f41d51
+
+Diese drei [Bedienprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/App/ChnobelUITests/LernmaterialUITests.swift) sind in den [Gruppen eins bis drei](ipadfolgen-0f41d51.json) erfasst. Die Ausführung steht aus.
+
+| Gruppe und Methode | Erwartung |
+|---|---|
+| 1 · testAussageZweiEntwuerfeUndLeererNeustart | «Hut» und «Maus» bleiben in verschiedenen Feldern. Nach bestätigtem Neustart zeigen beide Zähler null. Das Beispiel ist zu. |
+| 2 · testAussageDreiFremdeIdeenOhneEigeneEingabe | Ohne persönlichen Eintrag drei verschiedene Ideen einordnen. Erst nach der eigenen Wahl ist die Prüfung aktiv. Der Grund verschwindet vor der nächsten Karte. |
+| 3 · testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch | Die Anleitung und den Lektionsauftrag hören oder lesen. Die Hörtaste gibt keine Antwort ab. Erst die Starttaste öffnet eine neue Übung. |
+
+Zusätzlich in Hoch- und Querformat mit grosser Schrift, VoiceOver und Schaltersteuerung prüfen. In jedem Feld einen anderen Strich zeichnen, getrennt zurücknehmen und wiederherstellen. Eine Einfügung in der Mitte über die Textgrenze hinaus ablehnen und das unveränderte Ende kontrollieren. «Neu beginnen» abbrechen und beide Inhalte vergleichen. Danach in den Hintergrund wechseln, wieder öffnen und beide Entwürfe sowie die Rückgängig-Historie auf Rückstände prüfen. Bei der Wiedergabe der Beispiele dürfen die persönlichen Entwürfe weder von der Hörtaste gesprochen noch in einen Bericht übernommen werden. Die Systembedienung für das eigene Textfeld gesondert prüfen. Nur anonymisierte Befunde festhalten.
+
+## Wortkarten und Zeitwechsel · 0f41d51
+
+Die [acht Hörbeispiele](wortvergleich.md) jeweils in beiden Richtungen und mit fehlender Stimme prüfen. Zuerst ausschliesslich «???» eingeben. Der Vergleich muss gesperrt bleiben. Die Karte darf dadurch keinen neuen Termin erhalten. Danach einen echten Versuch machen. Bei «Où» und «Ou» die Buchstabiertasten ohne Blick auf den Bildschirm unterscheiden. Im [Modultest](modultransfer.md) die vier Fälle des Zeitwechsels mit einer kontrollierten Testuhr und einem künstlichen Profil prüfen. Keine Uhr an einem produktiv genutzten Gerät verstellen. Diese Prüfungen sind noch offen.

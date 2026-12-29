@@ -5,6 +5,15 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Antwortvergleich, Modulzeiten und Wortkarten am 29. Dezember 2026
+
+[Produkt 0f41d51](https://github.com/mrdevn4ever-sys/learning-game-m/commit/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-0f41d51.md)
+
+- Bei [50 Folgeaufgaben](../docs/lehrplan/lektionschecks.md) kann das Kind zwei Ideen aufschreiben oder zeichnen und drei weitere zuordnen. Die App erklärt die Beispielantworten. Der eigene Entwurf bleibt unbenotet. [Wiederholungen](../docs/lehrplan/wiederblick.md) und der Weg zur Wahl lassen sich anhören.
+- [Modulfragen](../docs/lehrplan/modultransfer.md) mit einem Uhrsprung während der Bearbeitung erhalten keinen unbelegten Termin. Bei [248 Wortpaaren](../docs/lehrplan/wortvergleich.md) lassen sich die fremdsprachigen Ausdrücke buchstabieren. «???» allein zählt nicht als Wortversuch.
+- [1’796 Swift-Pakettests in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461279795/job/162290537777), 112 App-Werkzeugtests, 260 Lernwerkzeugtests, 656 Referenzprüfungen und 129 Wiederherstellungsprüfungen bestanden. [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461490201/job/162291214970) und [Fallpaare](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461291016/job/162290574380) sind für denselben Produktstand geprüft. [262 Apple-Fälle](../docs/lehrplan/ipadfolgen-0f41d51.json) sind registriert. Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461991666) wartet auf Ausführung.
+- Fachliche Tiefe in beiden Kantonen, Gerätetests, unabhängige Abnahme sowie die Verarbeitung bei Apple sind offen. [Sperren und fehlende Nachweise](BLOCKER.md).
+
 ## Vom Nachschlagen zur Lektionsübung am 29. Dezember 2026
 
 [Produkt 20b563d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-20b563d.md)

@@ -46,7 +46,7 @@ Im [Ausgangsstand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ca1
 
 Die Taste im [Prüfheft](pruefheft.md) nennt den Teil der Lektion, in dem es gemäss der letzten Angabe weitergeht. Nach Ablauf der Frist fordert die Seite das Kind zum Erklären auf, ohne eine weitere Pause zu verlangen. [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52353852019/job/161928119529) und [Geräteprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52355104929) haben getrennte Ergebnisse.
 
-## Vom eigenen Versuch zur passenden Seite · 20b563d
+## Vom eigenen Versuch zur passenden Seite · 0f41d51
 
 Bei «Haus» und «Hand» hört ein Kind denselben Anfang und vermutet einen Reim. Unter **Mitmachen** kann es die Aussage wählen, sich einen Hinweis anhören und seine Wahl vor der Prüfung ändern. Die Rückmeldung lenkt die Aufmerksamkeit auf den Klang am Ende. Danach fragt die App, ob «Maus» oder «Hut» besser zu «Haus» passt. Erst auf Wunsch lässt sich die eigene Erklärung mit einer Beispielantwort vergleichen.
 
@@ -59,9 +59,9 @@ Bei «Haus» und «Hand» hört ein Kind denselben Anfang und vermutet einen Rei
 | Wahl in der Modulfrage | Für jede konkrete Seite zählt die jüngste bestätigte Antwort. Nach einem Tipp oder einem Fehler verweist der Kompass auf die Hilfe dieser Variante. |
 | Veränderte Uhr oder unbekannte Öffnungszeit | Aus einer unsicheren Zeit entsteht kein neuer Übungstermin. |
 
-Die [Prüfung der Lektionswege](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verbindet 390 verschiedene aktive Lektionen mit 147 Abschnitten. Über Luzern und den deutschsprachigen Teil von Bern zusammen ergeben sich 756 Zuordnungen. Der Einstieg öffnet die konkrete Seite. Die Taste für den Abschnitt bietet den ganzen Weg an. Beim blossen Nachschlagen während einer Runde bleibt der Eintrag in die eigene Einschätzung gesperrt.
+Die [Prüfung der Lektionswege](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) verbindet 390 verschiedene aktive Lektionen mit 147 Abschnitten. Über Luzern und den deutschsprachigen Teil von Bern zusammen ergeben sich 756 Zuordnungen. Der Einstieg öffnet die konkrete Seite. Die Taste für den Abschnitt bietet den ganzen Weg an. Beim blossen Nachschlagen während einer Runde bleibt der Eintrag in die eigene Einschätzung gesperrt.
 
-Die [Prüfung des Kompasses](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Tests/TaskEngineTests/LernkompassTests.swift) verfolgt 318 Spielkarten und 441 Modulfragen. Letztere verweisen auf 262 verschiedene Hilfeseiten. In 174 Fällen weicht das Thema der Hilfe von der ersten Seite des Abschnitts ab. Gemeinsam erreichen Karten und Module 363 verschiedene Lektionen. Von den übrigen 27 haben 17 eine Schreibprobe und zehn eine eigene Aussageprobe.
+Die [Prüfung des Kompasses](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Tests/TaskEngineTests/LernkompassTests.swift) verfolgt 318 Spielkarten und 441 Modulfragen. Letztere verweisen auf 262 verschiedene Hilfeseiten. In 174 Fällen weicht das Thema der Hilfe von der ersten Seite des Abschnitts ab. Gemeinsam erreichen Karten und Module 363 verschiedene Lektionen. Von den übrigen 27 haben 17 eine Schreibprobe und zehn eine eigene Aussageprobe.
 
 ### Wo die 50 Aussageproben liegen
 
@@ -81,12 +81,30 @@ Jede Zeile zählt die Aufgaben pro Klasse und die beiden möglichen Lösungen. E
 | Nachhaltige Entwicklung | 2 | 4 | 0 | 3 | 1 | 1 | 5 | 6 |
 | Mathematik | 2 | 1 | 1 | 0 | 2 | 0 | 4 | 2 |
 
-Im [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift) stehen je Aussage eine Kurzfrage, ein Hinweis, eine Begründung, ein neuer Auftrag und eine mögliche Antwort. 25 Aufgaben betreffen die überarbeiteten Karten. Zehn beziehen sich auf die Zusatzlektionen ohne Karten-, Modul- oder Schreibprobe. Eine Auswahl vor dem Prüfen bleibt änderbar. Weder die Auswahl noch das Aufdecken der Beispielantwort speichert eine Bewertung. Eine fachliche Prüfung aller Aussagen und der Beispiele durch eine unabhängige Stelle steht aus.
+Im [Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift) stehen je Aussage eine Kurzfrage, ein Hinweis, eine Begründung, ein neuer Auftrag und eine mögliche Antwort. 25 Aufgaben betreffen die überarbeiteten Karten. Zehn beziehen sich auf die Zusatzlektionen ohne Karten-, Modul- oder Schreibprobe. Eine Auswahl vor dem Prüfen bleibt änderbar. Weder die Auswahl noch das Aufdecken der Beispielantwort speichert eine Bewertung. Eine fachliche Prüfung aller Aussagen und der Beispiele durch eine unabhängige Stelle steht aus.
 
 ### Die Folgeantwort besprechen
 
 Das [Prüfblatt für 50 Folgeaufträge](aussageproben.tsv) enthält pro Auftrag drei Beispiele. Beim nächsten Zehner ist «Bis 60 fehlen vier Perlen» mit dem Zählweg ein passender Beleg. Wenn ein Kind die sechs Einer für die fehlenden Perlen hält, hilft das Weiterzählen von 56 aus. «Der nächste Zehner ist 60» allein lässt offen, ob das Kind die Entfernung bestimmen kann. Die Rückfrage lautet dann «Wie viele Schritte brauchst du von 56 bis 60?».
 
-Die Beispiele dienen der manuellen Prüfung. Eine andere korrekte Lösung ist möglich. Die App vergleicht freie Antworten weder mit dieser Tabelle noch mit Schlüsselwörtern. Die Spalten zu Luzern und Bern bezeichnen ausschliesslich die [25 zugehörigen Stammkarten](ersatz-v2.json). Eine Zusatzfrage kann einen einzelnen Schritt in einer anderen Situation aufgreifen. Sie weist für sich allein keine Kompetenzstufe nach.
+Dieselben drei Ideen stehen in der App zur Einordnung bereit. Das Prüfblatt erlaubt den Vergleich mit dem angezeigten Text. Eine andere korrekte Lösung ist möglich. Die App vergleicht freie Antworten weder mit dieser Tabelle noch mit Schlüsselwörtern. Die Spalten zu Luzern und Bern bezeichnen ausschliesslich die [25 zugehörigen Stammkarten](ersatz-v2.json). Eine Zusatzfrage kann einen einzelnen Schritt in einer anderen Situation aufgreifen. Sie weist für sich allein keine Kompetenzstufe nach.
 
-Die [Suchfragen](fragehilfe.md) ergeben mit den Aussagen und der Form mit «Stimmt das?» zusammen 150 unterschiedliche Eingaben. Die längste umfasst 159 Zeichen. Der [Test im Paket](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) prüft die Zuordnung und die Profilgrenzen. Die Prüfung der offenen Beispiele durch eine unabhängige Stelle steht aus.
+Die [Suchfragen](fragehilfe.md) ergeben mit den Aussagen und der Form mit «Stimmt das?» zusammen 150 unterschiedliche Eingaben. Die längste umfasst 159 Zeichen. Der [Test im Paket](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) prüft die Zuordnung und die Profilgrenzen. Die Prüfung der offenen Beispiele durch eine unabhängige Stelle steht aus.
+
+## Zwei eigene Wege und drei fremde Ideen
+
+**Beispiel aus der ersten Klasse** · Im Kreis zählt nur ein Ball, der ganz darin liegt. Ein Ball liegt halb im Kreis, ein zweiter ganz darin. Die Frage lautet, wie viele Punkte beide zusammen geben.
+
+| Vorgelesene Idee | Einordnung | Warum |
+|---|---|---|
+| Einen Punkt. Nur der zweite Ball liegt ganz im Kreis. | Das passt | Nur dieser Ball erfüllt die ganze Regel. |
+| Zwei Punkte. Jeder Ball berührt den Kreis. | Das passt nicht | Den Kreis zu berühren reicht für einen Punkt nicht aus. |
+| Ich schaue, wo die Bälle liegen. | Da fehlt noch etwas | Die Idee verrät noch keine Anzahl. Welcher Ball liegt ganz im Kreis? Wie viele Punkte gibt es dafür? |
+
+Wer seine Meinung ändert, kann die Einordnung bis zur Prüfung wechseln. Eine offene Antwort erhält eine Rückfrage. Nach der dritten Karte bleibt Zeit, die eigene Idee zu überarbeiten. Die beiden Entwürfe sind getrennt. Der erste kann offen bleiben, während der zweite entsteht. «Mit einem Beispiel vergleichen» bleibt auch ohne Eingabe erreichbar.
+
+Die [Paketprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) durchlaufen je Folgeauftrag alle sechs Reihenfolgen, alle drei Positionen und alle drei möglichen Einordnungen. Das ergibt 2’700 Kombinationen. Eine frühere Karte kann weder die Wahl auf der nächsten überschreiben noch eine weitere Karte überspringen. Diese Prüfung gilt für die vorgegebenen Ideen. Sie lässt keine Aussage über fachliche Richtigkeit, Herkunft oder Selbstständigkeit eines frei geschriebenen oder gezeichneten Wegs zu.
+
+### Was beim Schliessen passiert
+
+Die Entwürfe liegen nur im Arbeitsspeicher der Ansicht. Sie sind vom Schreibheft, der Speicherung im Lernheft, dem Elternbericht und der Sprachausgabe der Beispieltexte getrennt. Bei einem Neustart mit Inhalt fragt die App vor dem Löschen nach. Zuklappen der ganzen Aussageprobe, Verlassen der Ansicht und Inaktivität verwerfen die Entwürfe. Die App begrenzt die Eingabe auf 600 Zeichen und 2’400 UTF-8-Bytes. Wird die Änderung zurückgewiesen, bleibt der bisherige Text stehen. Datenschutz, Tastaturen und der tatsächliche Lebenszyklus der Ansicht sind [am Gerät zu prüfen](geraetecheck.md).

@@ -51,3 +51,9 @@ Bei unklarer Zeit zeigt die App einen Hinweis. Nach einem Rücksprung der Uhr ka
 Nach einem passenden Start mit 8 + 7 erscheint die Geschichte zu 8 + 5 auch bei den Anwendungen, sobald die Voraussetzungen für die [Wiederholung](rechenweg.md) erfüllt sind. Ein früher eigener Versuch beginnt einen neuen Abstand von 86’400 Sekunden. Ein Versuch ab der Frist verbraucht den Termin für diesen Start. Die Geschichte bleibt über die freie Wahl erreichbar.
 
 Öffnen und Schliessen sowie die blosse Abgabe der unveränderten Vorlage ohne Zahl verbrauchen den Termin nicht. Wenn sich im Heft etwas geändert hat, prüft die App das Angebot vor dem Einstieg nochmals. Ein Zeitrücksprung macht die Aussage über den Abstand unsicher. Das Heft trennt die beiden Kantone.
+
+## Eine Wiederholung anhören
+
+Die Übersicht nennt die Zahl der sichtbaren Angebote und unterscheidet Wiederholen und Fortsetzen. Bei einem unsicheren Zeitpunkt darf das Kind weiterlernen. Für einen Lektionsauftrag sind das Thema und die vorgeschlagene Tätigkeit wichtig. In der Liste lässt sich der einzelne Auftrag vor dem Öffnen anhören. Der Weg ins Lernheft bleibt getrennt.
+
+Beispiel für die [Geräteprobe](geraetecheck.md) am [Stand 0f41d51](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Wiederblick.swift) · Im ersten Schuljahr Deutsch einen Reim mit Hilfe bearbeiten und den eigenen Schritt eintragen. Im Rückblick den Eintrag anhören. Es darf kein zusätzlicher Versuch entstehen. Danach den Auftrag öffnen. Die alte Hilfe darf noch nicht sichtbar sein. Stimmenauswahl, Fokus und tatsächlich hörbarer Ton sind auf dem iPad zu prüfen.

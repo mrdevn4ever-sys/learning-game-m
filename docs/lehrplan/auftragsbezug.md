@@ -1,10 +1,10 @@
 # Die 25 Ersatzkarten und 64 Jahresaufträge
 
-## Anschluss an die Aussageproben · 20b563d
+## Anschluss an die Aussageproben · 0f41d51
 
-[Register der 25 Ersatzkarten und 64 Jahresaufträge](auftragsabgleich-20b563d.json) · [Prüfung am Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457851035/job/162279314882) · [Arbeitsblatt](aussageproben.tsv)
+[Register der 25 Ersatzkarten und 64 Jahresaufträge](auftragsabgleich-0f41d51.json) · [Prüfung am Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461490201/job/162291214970) · [Arbeitsblatt](aussageproben.tsv)
 
-Für jede der 25 Nachfolgekarten gibt es jetzt eine eigene Aussageprobe. Die Kennungen führen von der früheren Karte über den Nachfolger zur Kurzfrage und zum Folgeauftrag. Bei den 64 Jahresaufträgen stimmen Kennung und Titel mit dem Register überein. Der [Fachüberblick](fachuebersicht.md) führt die beiden Profile getrennt. Der fächerübergreifende Auftrag «Die Karte mit der Papiereule» hat in beiden Profilen einen thematischen Bezug zur nachhaltigen Entwicklung. Ihm ist kein eigener Stufencode zugewiesen.
+Für jede der 25 Nachfolgekarten gibt es jetzt eine eigene Aussageprobe. Die Kennungen führen von der früheren Karte über den Nachfolger zur Kurzfrage und zum Folgeauftrag. Die letzten beiden Spalten im Prüfblatt erklären, warum eine Idee passt oder der Aufgabe widerspricht. Für die unvollständige Idee steht eine eigene Rückfrage in der Spalte davor. Bei den 64 Jahresaufträgen stimmen Kennung und Titel mit dem Register überein. Der [Fachüberblick](fachuebersicht.md) führt die beiden Profile getrennt. Der fächerübergreifende Auftrag «Die Karte mit der Papiereule» hat in beiden Profilen einen thematischen Bezug zur nachhaltigen Entwicklung. Ihm ist kein eigener Stufencode zugewiesen.
 
 ## Frühere Prüfung
 

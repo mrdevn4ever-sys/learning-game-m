@@ -291,3 +291,9 @@ Die [Rechenhilfen](../produkt/Packages/Sources/TaskEngine/Legeweg.swift) enthalt
 ## Lektionswege und Aussageproben · 20b563d
 
 Die 50 Aussagen mit ihren Kurzfragen, Hinweisen, Begründungen, Folgeaufträgen und Musterantworten in [Lektionsheft.swift](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift) sowie die Rückmeldungen und Bedienhinweise im Lernkompass und in den Lernansichten wurden für Chnobel mit KI-Unterstützung formuliert. Sprachausgabe über die vorhandene Systemstimme. Keine zusätzlichen Tondateien, Bilder, Schriften, Lernendenaufnahmen oder externen Dienste. Prüfung von Texten, Nutzung und Rechten im ausgelieferten Stand offen.
+
+## Antwortvergleich und Hörhilfen · 0f41d51
+
+Die [Vergleichsideen und Rückfragen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift) sowie die Ansagen zu [Wiederholungen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Wiederblick.swift) wurden für Chnobel mit KI-Unterstützung formuliert. Die Ansagen verwenden die vorhandene Systemstimme. Keine neuen Aufnahmen, Bilder, Schriften oder externen Dienste. Die fachliche und rechtliche Prüfung am Abnahmestand bleibt offen.
+
+Die [Buchstabierhilfe](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Wortvergleich.swift) bildet Ansagen aus den Zeichen der vorhandenen 248 Wortpaare. Die zusätzlichen Bedienhinweise wurden für Chnobel mit KI-Unterstützung formuliert. Keine importierten Tonspuren oder neuen Wörterbuchquellen.

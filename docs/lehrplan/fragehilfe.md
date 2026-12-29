@@ -1,8 +1,10 @@
 # Offline nachfragen und vergleichen
 
-## Von der Kinderfrage zur eigenen Wahl · 20b563d
+## Von der Kinderfrage zur eigenen Wahl · 0f41d51
 
 Unter **Im Lernmaterial suchen** zum Beispiel «Reimen sich Haus und Hand?» eingeben. Die Fragehilfe zeigt die zu prüfende Aussage sowie die Kennung der Lernseite. Unter **Aussage prüfen und Tipp holen** kann das Kind die Aussage anhören, zunächst selbst entscheiden, eine Hilfe holen oder seine Wahl ändern. **Meine Wahl prüfen** macht die Erklärung sichtbar. Bei der weiteren Frage bleibt die Beispielantwort verdeckt, bis das Kind sie aufruft.
+
+Nach der ersten Wahl kann das Kind auf zwei getrennten Blättern seinen eigenen Weg notieren und überarbeiten. Unter **Drei andere Ideen prüfen** erscheinen [drei fremde Antworten](lektionschecks.md) in wechselnder Reihenfolge. Keine der drei Antworten stammt aus dem Entwurf des Kindes.
 
 Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind die Kurzfrage, die vollständige Aussage und dieselbe Aussage mit «Stimmt das?» davor. Alle passen in das Feld mit 160 Zeichen. Leerzeichen, Grossschreibung, Anführungszeichen oder der abschliessende Punkt und das Fragezeichen können variieren. Zusätzliche Wörter und geänderte Zahlen können zu anderen Suchergebnissen führen. Die App beurteilt freie Behauptungen nicht automatisch.
 
@@ -15,7 +17,7 @@ Die Fragehilfe akzeptiert für jede der 50 Übungen drei feste Formen. Das sind 
 
 ### Kurzfragen nach Lektion
 
-Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/20b563d5b2411ed1e5b7d5c2e8d1f883f1d62569/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
+Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Sources/TaskEngine/Lektionsheft.swift). Die Fragehilfe bietet nur freigeschaltete Fächer und die für das jeweilige Profil verfügbaren Seiten an.
 
 | Lektion | Eingabe |
 |---|---|
@@ -68,7 +70,7 @@ Die Kennungen verweisen auf den [festen Katalog](https://github.com/mrdevn4ever-
 | bne-4-nachfragen-zusatz | Wie kann ich nachfragen, ob ich Mira richtig verstanden habe? |
 | bne-4-blueten-zusatz | In welchem Monat fehlen im Modellgarten Blüten? |
 | bne-5-wege-zusatz | Welcher Lieferwagen fährt insgesamt weniger Kilometer? |
-| bne-6-quellen-zusatz | Sagt die Saftumfrage im Fanclub etwas über alle Kinder aus? |
+| bne-6-quellen-zusatz | Belegt die Umfrage im Fanclub, wie alle Kinder in der Schweiz den Saft finden? |
 
 ## Von der Fundstelle zur eigenen Aufgabe · 4584ce0
 

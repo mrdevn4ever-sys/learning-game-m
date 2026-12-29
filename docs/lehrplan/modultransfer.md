@@ -38,3 +38,18 @@ Für die Gegenprobe erhielten getrennte Prüfagenten jeweils nur Fragen und zuf�
 ## Volle Pause nach freiwilligem Üben
 
 Die [Zeitprobe](lektionschecks.md) misst von der letzten Bestätigung bis zur ersten Anzeige der Folgefrage. Der fällige Termin bleibt bei frühem Üben bestehen. Wer eine Sekunde vor dem Termin übt und am Termin eine neue Frage öffnet, hat den Termin erreicht. Diese Sekunde reicht für eine Verlängerung nicht aus. Auch das Pausieren einer bereits geöffneten Frage ersetzt keinen neuen Start. [Prüfungen für Grundpaar und Anwendung](../../produkt/Packages/Tests/TaskEngineTests/ModulabstandTests.swift).
+
+## Eine schon geöffnete Aufgabe bei einer Zeitkorrektur · 0f41d51
+
+Eine passende Wahl bleibt im Lernstand erhalten, auch wenn die Uhr während der Aufgabe zurückspringt. Die App nennt dann keinen Termin. Sie übernimmt den ungesicherten Anfang auch nicht als Vergleich für den nächsten Abstand. Bei einem Fehler oder einem offenen Tipp bleibt die sachliche Hilfe vorrangig.
+
+Die [Zeitprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/blob/0f41d51d5539aea32d052b922f6aeb4e2f1fbe4b/produkt/Packages/Tests/TaskEngineTests/ModulplanTests.swift) verwenden künstliche Sekundenwerte. Eine begonnene Aufgabe ist beim Wechsel auf die korrigierte Zeit bereits offen. Diese Schritte lassen sich im Grundpaar und bei der Auswahl mit Anwendung vergleichen.
+
+| Ablauf | Erwartung |
+|---|---|
+| Bei 100’000 oder ohne Zeitangabe beginnen, bei 1 richtig abgeben | Eine bestätigte Wahl. Zeit unklar. Auch bei 86’401 kein fälliger Modulauftrag im Rückblick. |
+| Bei 86’401 eine neue Frage öffnen und ohne Tipp richtig lösen | Der alte Abstand bleibt offen. Mit Anwendung gilt nun die erste Tagesfrist bis 172’801. |
+| Bei 172’801 eine weitere neue Variante öffnen und ohne Tipp lösen | Die zwei vollständig beobachteten Versuche liegen einen Tag auseinander. Im Plan mit Anwendung wird der nächste Abstand auf drei Tage verlängert. |
+| Stattdessen den ersten Versuch mit Tipp oder falscher Wahl beenden | Zum eigenen Versuch oder zur Prüfung der Eingabe anregen. Keine Frist setzen. |
+
+Der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461279795/job/162290537777) prüft diese Zustände. Der Rückblick auf dem iPad und die Wirkung der Empfehlungen sind gesondert zu prüfen.
