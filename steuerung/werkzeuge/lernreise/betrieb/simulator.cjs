@@ -134,7 +134,46 @@ function hinweis(baum) {
     return false;
 }
 
-function messen(sha, temp, ziel, starten) {
+// Eine fehlende Marke liefert keine Ursache. Nur ein eindeutig zugeordneter
+// XCTest-Fehler aus der bekannten Datei darf eine genauere Stelle nennen.
+// Bei anderer Quelldatei bleiben die normalen Messungen weiterhin möglich.
+const stellen = new Map([
+    [596, 'Start aufrufen'], [598, 'Lernreise beim Start bedienen'],
+    [601, 'Lernreise antippen'], [605, 'Klassenwahl öffnen'],
+    [620, 'Start vor dem Wegwechsel'], [621, 'Lernreise vor dem Wegwechsel bedienen'],
+    [624, 'Zug finden'], [625, 'Schiff finden'], [627, 'Eindeutigkeit der Wegtaste'],
+    [628, 'Wegtaste aktiviert'], [629, 'Wegtaste erreichbar'],
+    [631, 'Zug vor Messbeginn'], [632, 'Schiff vor Messbeginn'],
+    [636, 'Messung starten'], [637, 'Zug antippen'], [638, 'Zug ausgewählt'],
+    [639, 'Schiff antippen'], [640, 'Schiff ausgewählt'], [641, 'Zug abgewählt'],
+    [643, 'Schiff am Ende ausgewählt']
+]);
+const testdatei = 'produkt/App/ChnobelUITests/ReiseheftUITests.swift';
+function bekannteDatei(daten) {
+    return require('node:crypto').createHash('sha256').update(daten).digest('hex') ===
+        'e5aa895217d25a4396b873027bfee5a2656a02d7c756e8fd6002a98bb716fb60';
+}
+
+function fehlerstelle(nr, lauf, gebunden) {
+    if (gebunden !== true || (nr !== 2 && nr !== 3)) return null;
+    const stellenImLauf = new Set();
+    const methode = faelle[nr].split('/').at(-1);
+    for (const log of [lauf.stdout, lauf.stderr]) {
+        if (typeof log !== 'string') continue;
+        for (const zeile of log.split(/\r?\n/)) {
+            const m = /(?:^|\/)produkt\/App\/ChnobelUITests\/ReiseheftUITests\.swift:(\d{3})(?::\d+)?: error: -\[ChnobelUITests\.BetriebUITests (\w+)\] :/.exec(zeile);
+            if (!m) continue;
+            const n = Number(m[1]);
+            if (m[2] !== methode || !stellen.has(n) || (n < 620) !== (nr === 2)) return null;
+            stellenImLauf.add(n);
+        }
+    }
+    if (stellenImLauf.size !== 1) return null;
+    const [zeile] = stellenImLauf;
+    return { zeile, prüfschritt: stellen.get(zeile) };
+}
+
+function messen(sha, temp, ziel, starten, gebunden = false) {
     if (!/^[a-f0-9]{40}$/.test(sha) || !simulatorID.test(ziel) ||
         !temp || !temp.startsWith('/')) throw new Error('Konfiguration');
     const zeilen = ['ChnobelBetrieb1|Anfang|' + sha + '|simulator'];
@@ -148,6 +187,7 @@ function messen(sha, temp, ziel, starten) {
     for (const [nr, test] of faelle.entries()) {
         const pfad = temp + '/betriebsprobe-' + nr + '.xcresult';
         let schritt = 'xcodebuild';
+        let stelle = null;
         try {
             const lauf = starten('xcodebuild', ['-project', 'produkt/App/Chnobel.xcodeproj',
                 '-scheme', 'Chnobel', '-destination', 'platform=iOS Simulator,id=' + ziel,
@@ -173,7 +213,10 @@ function messen(sha, temp, ziel, starten) {
             schritt = 'abgleich';
             if (!untersuchen(test, lauf.status, status, baum)) {
                 if (hinweis(baum)) throw new Error('Laufzeitwarnung');
-                if (lauf.status !== 0 || status?.failedTests > 0) throw new Error('Test fehlgeschlagen');
+                if (lauf.status !== 0 || status?.failedTests > 0) {
+                    stelle = fehlerstelle(nr, lauf, gebunden);
+                    throw new Error('Test fehlgeschlagen');
+                }
                 if (status?.result !== 'Passed' || status?.totalTestCount !== 1 ||
                     status?.passedTests !== 1) throw new Error('Zusammenfassung');
                 throw new Error('Testbaum oder Zuordnung');
@@ -198,7 +241,7 @@ function messen(sha, temp, ziel, starten) {
             if (nr === 2) startzeiten = startabschnitte(lauf.stdout);
             if (nr === 3) wechsel = wechselmarken(lauf.stdout);
         } catch (err) {
-            fehler.push({ fall: nr, schritt, grund: fehlergrund(err) });
+            fehler.push({ fall: nr, schritt, grund: fehlergrund(err), ...(stelle ? { stelle } : {}) });
             if (!fehlgeschlagen.includes(test)) fehlgeschlagen.push(test);
         }
     }
@@ -217,7 +260,7 @@ function messen(sha, temp, ziel, starten) {
         freigabe: false };
 }
 
-module.exports = { messen, untersuchen, faelle, spitzen, startabschnitte, wechselmarken };
+module.exports = { messen, untersuchen, faelle, spitzen, startabschnitte, wechselmarken, bekannteDatei, fehlerstelle };
 if (require.main === module) {
     const { spawnSync } = require('node:child_process');
     const sha = process.argv[2];
@@ -240,7 +283,7 @@ if (require.main === module) {
                 throw new Error('Ergebnis bereits vorhanden');
             }
         }
-        const ergebnis = messen(sha, process.env.RUNNER_TEMP, process.env.IPAD_ID, starten);
+        const ergebnis = messen(sha, process.env.RUNNER_TEMP, process.env.IPAD_ID, starten, bekannteDatei(fs.readFileSync(testdatei)));
         stand();
         console.log(JSON.stringify(ergebnis));
         if (!ergebnis.diagnoseOK) process.exitCode = 1;

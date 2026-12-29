@@ -66,7 +66,7 @@ for (const andere of [null, {}, [], daten([]),
     check(fehler);
 }
 
-function fall(fehler) {
+function fall(fehler, gebunden = false) {
     let aktuell, nummer, aufrufe = 0;
     const bericht = messen(sha, '/tmp/probe', ziel, (programm, args) => {
         if (programm === 'xcodebuild') {
@@ -97,6 +97,12 @@ function fall(fehler) {
                 if (fehler === 'Zeitgrenze') return { status: null, error: { code: 'ETIMEDOUT' } };
                 if (fehler === 'Privat') throw new Error('Privat-' + ziel);
             }
+            if (fehler === 'Starttaste' && nummer === 2) {
+                return { status: 65, stdout: werte.join('\n'), stderr: xcode(2, 598) };
+            }
+            if (fehler === 'Zugtaste' && nummer === 3) {
+                return { status: 65, stdout: xcode(3, 629), stderr: '' };
+            }
             return { stdout: werte.join('\n'), status: fehler === 'Exit' && nummer === 0 ? 1 : 0 };
         }
         if (args[3] === 'metrics') {
@@ -118,7 +124,7 @@ function fall(fehler) {
         const inhalt = args[3] === 'summary' ? status : baum(aktuell,
             fehler === 'Warnung' && nummer === 1 ? [{ nodeType: 'Runtime Warning' }] : []);
         return { stdout: JSON.stringify(inhalt), status: 0 };
-    });
+    }, gebunden);
     check(aufrufe === 4 && !bericht.freigabe);
     return bericht;
 }
@@ -182,3 +188,43 @@ assert.equal(lücke.messung, null);
 assert.equal(lücke.diagnoseOK, false);
 assert.deepEqual(lücke.fehler, [{ fall: null, schritt: 'auswertung', grund: 'Zahlenreihen ungültig' }]);
 console.log('BETRIEBSWEGE-V1 5 14 7 ' + faelleMitFehler.length + ' 1');
+
+const { fehlerstelle, bekannteDatei } = require('./simulator.cjs');
+function xcode(nr, zeile) {
+    const name = faelle[nr].split('/').at(-1);
+    return '/Privat-' + ziel + '/produkt/App/ChnobelUITests/ReiseheftUITests.swift:' + zeile +
+        ': error: -[ChnobelUITests.BetriebUITests ' + name + '] : Privat-' + ziel;
+}
+const alle = [[2, [596, 598, 601, 605]],
+    [3, [620, 621, 624, 625, 627, 628, 629, 631, 632, 636, 637, 638, 639, 640, 641, 643]]];
+const schritte = new Set();
+for (const [nr, zeilen] of alle) {
+    for (const zeile of zeilen) {
+        const stdout = xcode(nr, zeile);
+        const s = fehlerstelle(nr, { stdout, stderr: stdout }, true);
+        assert.equal(s.zeile, zeile);
+        schritte.add(s.prüfschritt);
+        assert.equal(fehlerstelle(nr, { stdout }, false), null);
+        assert.equal(fehlerstelle(nr === 2 ? 3 : 2, { stdout }, true), null);
+        assert.equal(fehlerstelle(nr, { stdout: stdout.replace('ReiseheftUI', 'AndererUI') }, true), null);
+        assert.equal(fehlerstelle(nr, { stdout: stdout.replace(': error:', ': warning:') }, true), null);
+        assert.ok(!JSON.stringify(s).includes('Privat-'));
+    }
+}
+assert.equal(schritte.size, 20);
+assert.equal(fehlerstelle(2, { stdout: xcode(2, 598), stderr: xcode(2, 605) }, true), null);
+assert.equal(fehlerstelle(2, { stdout: xcode(2, 621) }, true), null);
+assert.equal(fehlerstelle(2, { stdout: xcode(2, 599) }, true), null);
+assert.equal(fehlerstelle(3, { stdout: null }, true), null);
+assert.equal(bekannteDatei(Buffer.from('anderer Stand')), false);
+for (const [art, zeile] of [['Starttaste', 598], ['Zugtaste', 629]]) {
+    const original = fall(art, true);
+    assert.equal(original.fehler.length, 1);
+    assert.equal(original.fehler[0].stelle.zeile, zeile);
+    assert.equal(original.fehler[0].grund, 'Test fehlgeschlagen');
+    assert.ok(!JSON.stringify(original).includes('Privat-') && !JSON.stringify(original).includes(ziel));
+    assert.ok(!original.diagnoseOK && !original.freigabe);
+    delete original.fehler[0].stelle;
+    assert.deepEqual(original, fall(art, false));
+}
+console.log('BETRIEBSSTELLEN-V1 ' + schritte.size + ' 2');
