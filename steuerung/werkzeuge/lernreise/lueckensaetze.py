@@ -40,6 +40,26 @@ def tabelle(root):
     return "".join("\t".join(z) + "\n" for z in ausgabe)
 
 
+def fortschreibung(basis, heute):
+    """Vergleicht jede Spalte mit der gesicherten Zuordnung vom Stand 556d8b5."""
+    vor = "Bring ein Foto von deinem Haustier in den Unterricht mit."
+    nach = "Nimm ein Foto von deinem Haustier mit in den Unterricht."
+    alt = [z.split("\t") for z in basis.splitlines()]
+    neu = [z.split("\t") for z in heute.splitlines()]
+    if len(alt) != 249 or len(neu) != len(alt) or alt[0] != neu[0]:
+        raise ValueError("Umfang der Fortschreibung")
+    differenz = []
+    for a, b in zip(alt[1:], neu[1:], strict=True):
+        if len(a) != 14 or len(b) != 14 or a[3] != b[3]:
+            raise ValueError("Stationszuordnung")
+        for i, (x, y) in enumerate(zip(a, b, strict=True)):
+            if x != y:
+                differenz.append((a[3], i, x, y))
+    if differenz != [("FS2E.4.C.1.a", 8, vor, nach)]:
+        raise ValueError("Abweichungen seit 556d8b5")
+    return {z[3]: z for z in alt[1:]}
+
+
 def antworten(root, protokoll):
     daten = root / "produkt/inhalte/lernreise"
     aktuell = {z["code"]: z for z in json.loads((daten / "lueckensaetze-v1.json").read_text(encoding="utf-8"))}
@@ -51,7 +71,17 @@ def antworten(root, protokoll):
     folge = protokoll.read_text(encoding="utf-8").splitlines()[1:]
     if len(folge) != 248:
         raise ValueError("Versuchszahl")
-    gleich = neu = geändert = 0
+    basis = protokoll.with_name("lueckensaetze-556d8b5.tsv").read_text(encoding="utf-8")
+    heute = tabelle(root)
+    alt = fortschreibung(basis, heute)
+    for falsche in [basis, heute.replace("Nimm ein Foto", "Schau ein Foto"),
+                    heute.replace("Touch", "touch", 1), heute + heute.splitlines()[1] + "\n"]:
+        try:
+            fortschreibung(basis, falsche)
+        except ValueError:
+            continue
+        raise ValueError("Unbemerkte Änderung")
+    gleich = neu = geändert = gesamt = 0
     for idx, (row, record) in enumerate(zip(folge, eingaben, strict=True)):
         nr, teil, code, loch, de, tipp, text, wort, vorher, nachher, wechsel = row.split("\t")
         z = aktuell[code]
@@ -59,7 +89,11 @@ def antworten(root, protokoll):
             raise ValueError("Kennung, Reihenfolge oder Antwort")
         if "[" + wort + "]" not in z["satz"]:
             raise ValueError("Wortlaut")
-        anders = (loch.replace("____", "[" + wort + "]"), de, tipp) != (z["satz"], z["deutsch"], z["tipp"])
+        a = alt[code]
+        if a[7] != wort:
+            raise ValueError("Wortlaut im Zwischenstand")
+        anders = (loch, de, tipp) != (a[6], a[8], a[9])
+        gesamt += (loch.replace("____", "[" + wort + "]"), de, tipp) != (z["satz"], z["deutsch"], z["tipp"])
         if wechsel != ("ja" if anders else "nein"):
             raise ValueError("Änderungsangabe")
         geändert += anders
@@ -75,7 +109,10 @@ def antworten(root, protokoll):
             raise ValueError(code)
     if (gleich, neu, geändert) != (237, 11, 8):
         raise ValueError("Vergleich")
-    print("237 gleiche Texte, 11 Zweitfassungen und 8 geänderte Vorgaben abgeglichen")
+    if gesamt != 9:
+        raise ValueError("Gesamtabgleich der neun Änderungen")
+    print("237 gleiche Texte und 11 Zweitfassungen. Acht frühere Änderungen und eine neue Vorgabe.")
+    print("WORTLAUTFOLGE-V1 248 237 11 8 1 9 4")
 
 
 if __name__ == "__main__":
