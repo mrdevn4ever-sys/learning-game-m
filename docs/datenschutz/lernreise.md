@@ -201,3 +201,7 @@ Der [Ideenvergleich](../lehrplan/jahresideen.md) liest den abgeschlossenen Versu
 ## Zusatzfrage einer Lektion · 62e75d6
 
 Die [Ansicht](../../produkt/App/Chnobel/Views/LernmaterialView.swift) liest für den anfänglichen Tipp nur eine eigene Angabe zur aktiven Lektion, Klasse und zum entsprechenden Kanton aus dem geöffneten, verfügbaren Heft. Wahl, zweite Wahl, Hinweis, Notiz und Zeichnung der Zusatzfrage verbleiben im Arbeitsspeicher. Der Entwurf übersteht einen Abschnittswechsel innerhalb der Lektion. Beim Schliessen der Übung oder beim Verlassen der aktiven Szene wird der Entwurf verworfen. Ein Wechsel der Sitzung entwertet alte Schreibzugriffe. Der [Übungsweg](../lehrplan/lektionswahl.md) erzeugt keinen Eintrag, keinen Export und keine Benotung. Die gesonderte Lektionsangabe zur Hauptaufgabe bleibt verfügbar. Die Bedienprüfung steht aus.
+
+## Heftnummer in Fragehilfe und Hausaufgaben · 7b64f24
+
+Die [Zuordnung](../../produkt/Packages/Sources/TaskEngine/Lektionswahl.swift) enthält nur feste Katalogtexte und Nummern. Ein Suchtreffer aus einem Hausblatt übernimmt die Katalogfrage. Er wird auf die ursprüngliche Klasse und den Kanton beschränkt. Ein eigener Entwurf, eine Zeichnung oder eine nicht erkannte Eingabe wird dabei nicht zum Titel. Für das Speichern des Hausblatts gelten weiterhin dessen bestehende Regeln. Die neue Heftsuche legt keinen Suchverlauf an. [Prüffälle](../../produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift) vergleichen beide Eingabewege und die Sperre bei persönlichen Angaben oder Hilferufen.

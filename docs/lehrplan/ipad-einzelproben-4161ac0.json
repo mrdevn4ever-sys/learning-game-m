@@ -1,0 +1,377 @@
+{
+  "produkt": "4161ac078e8d48740abca98a7b012b8f2775fc8a",
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52200864841/job/161422083893",
+  "ergebnis": "failure",
+  "gestartet": 56,
+  "bestanden": 39,
+  "fehler": 10,
+  "unterbrochen": 7,
+  "zeitgrenzen": [
+    "The action 'Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel' has timed out after 16 minutes.",
+    "The action 'Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung' has timed out after 16 minutes.",
+    "The action 'Rückfrage nach Neustart, Lesefenster und Tipp' has timed out after 16 minutes.",
+    "The action 'Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe' has timed out after 22 minutes.",
+    "The action 'Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad' has timed out after 20 minutes."
+  ],
+  "einträge": [
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildmengeZaehlenUndSechsmalOhneAntwort",
+      "ergebnis": "passed",
+      "sekunden": 347.646,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L648"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+      "ergebnis": "failed",
+      "sekunden": 206.221,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L691",
+      "befund": "LernmaterialUITests.swift:111: error: -[ChnobelUITests.LernmaterialUITests testBildspracheWechseltZwischenLuzernUndBern] : XCTAssertTrue failed - bildweg-hinweis"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBildwortPaarMitHilfeUndWahlNachNeustart",
+      "ergebnis": "passed",
+      "sekunden": 273.02,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L602"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattGeldErstNachKorrekturUndPruefung",
+      "ergebnis": "passed",
+      "sekunden": 372.567,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4644"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattMassVomFingerZurTaste",
+      "ergebnis": "passed",
+      "sekunden": 343.141,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4687"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+      "ergebnis": "failed",
+      "sekunden": 164.361,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4600",
+      "befund": "LernmaterialUITests.swift:1750: error: -[ChnobelUITests.LernmaterialUITests testMessblattUhrAbbrechenUndMinutenKorrigieren] : XCTAssertTrue failed - wert-bestaetigen"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTermblattMitKommaUndNegativerKorrektur",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4408",
+      "befund": "Zeitgrenze des Schritts."
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testGanzeFrageErstBestaetigenDannRichtigstellen",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3600",
+      "befund": "Xcode startete die Testausführung erneut. Ursache offen."
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+      "ergebnis": "failed",
+      "sekunden": 336.108,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3649",
+      "befund": "LernmaterialUITests.swift:1219: error: -[ChnobelUITests.LernmaterialUITests testNeuesWissenMitBelegLesefensterUndThemenwechsel] : XCTAssertTrue failed - wissen-beleg"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWritingProbeHidesItsModelAndChecksTheEnteredOrder",
+      "ergebnis": "passed",
+      "sekunden": 238.571,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L5122"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLesefensterBleibtVomVersuchGetrennt",
+      "ergebnis": "passed",
+      "sekunden": 303.249,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3382"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testRueckfrageUeberNeustartErstBestaetigenDannKorrigieren",
+      "ergebnis": "passed",
+      "sekunden": 513.116,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3336"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZahlenhinweisVeraetKeinenUngeoeffnetenTipp",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3580",
+      "befund": "Zeitgrenze des Schritts."
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3299",
+      "befund": "Xcode startete die Testausführung erneut. Ursache offen."
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTageszielWahlPauseNeustartUndStation",
+      "ergebnis": "passed",
+      "sekunden": 169.995,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3275"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+      "ergebnis": "failed",
+      "sekunden": 199.486,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3252",
+      "befund": "LernmaterialUITests.swift:1061: error: -[ChnobelUITests.LernmaterialUITests testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen] : XCTAssertTrue failed - haus-frei-deutsch-1-laute-zusatz"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKurzaufgabeKorrekturNachNeustartUndEigenerTransfer",
+      "ergebnis": "passed",
+      "sekunden": 322.941,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3215"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLesetextAuftragUndAntwortenBleibenGetrennt",
+      "ergebnis": "passed",
+      "sekunden": 73.129,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L956"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModulhinweisPasstZurWahlImGrundpaar",
+      "ergebnis": "passed",
+      "sekunden": 51.042,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L992"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl",
+      "ergebnis": "passed",
+      "sekunden": 186.018,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1007"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testJahresauftragMitTeilschrittUndNeustartVorBestaetigung",
+      "ergebnis": "passed",
+      "sekunden": 298.908,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1160"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil",
+      "ergebnis": "passed",
+      "sekunden": 231.295,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1287"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+      "ergebnis": "failed",
+      "sekunden": 310.486,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1596",
+      "befund": "LernmaterialUITests.swift:309: error: -[ChnobelUITests.LernmaterialUITests testFragefadenZeigtBelegUndWechseltDieDarstellung] : XCTAssertTrue failed - wissen-probe"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+      "ergebnis": "passed",
+      "sekunden": 253.271,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1628"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testLaborGeraetStempeltNurImOffenenBlattUndErhaeltDieAntwort",
+      "ergebnis": "passed",
+      "sekunden": 312.633,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L3028"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMehrteiligeRechnungMitFreiemMalSchritt",
+      "ergebnis": "passed",
+      "sekunden": 235.526,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4442"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+      "ergebnis": "failed",
+      "sekunden": 419.783,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4366",
+      "befund": "LernmaterialUITests.swift:1610: error: -[ChnobelUITests.LernmaterialUITests testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen] : XCTAssertTrue failed"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+      "ergebnis": "passed",
+      "sekunden": 262.604,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1718"
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testErwachsenenberichtBeiVerbrauchterZeitNurAlsGesperrterEinstieg",
+      "ergebnis": "passed",
+      "sekunden": 26.557,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/ReiseheftUITests.swift#L39"
+    },
+    {
+      "id": "ChnobelUITests.NotebookUITests.testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations",
+      "ergebnis": "failed",
+      "sekunden": 37.006,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/NotebookUITests.swift#L79",
+      "befund": "NotebookUITests.swift:89: error: -[ChnobelUITests.NotebookUITests testAllDigitsRemainReachableAfterHelpAndReportInBothOrientations] : XCTAssertTrue failed"
+    },
+    {
+      "id": "ChnobelUITests.Phase0UITests.phase0SyntheticCorrectionAndKeypad",
+      "ergebnis": "passed",
+      "sekunden": 38.957,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/Phase0UITests.swift#L50"
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintCanBeRepeatedOrReadWithoutAVoice",
+      "ergebnis": "passed",
+      "sekunden": 37.676,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/ReiseheftUITests.swift#L120"
+    },
+    {
+      "id": "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts",
+      "ergebnis": "passed",
+      "sekunden": 36.903,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/ReiseheftUITests.swift#L144"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+      "ergebnis": "passed",
+      "sekunden": 109.587,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L5775"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOpenNumberSheetDoesNotChooseTheStrategy",
+      "ergebnis": "passed",
+      "sekunden": 92.335,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L5207"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+      "ergebnis": "passed",
+      "sekunden": 83.707,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L5186"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testTwoSevensAndOneRemainDifferentFromTheModel",
+      "ergebnis": "passed",
+      "sekunden": 59.302,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L5760"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMedienstationDerZweitenKlasseMitEigenemBeleg",
+      "ergebnis": "passed",
+      "sekunden": 189.593,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2018"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren",
+      "ergebnis": "failed",
+      "sekunden": 236.308,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1858",
+      "befund": "LernmaterialUITests.swift:385: error: -[ChnobelUITests.LernmaterialUITests testStationsstelleNachCodeMitQuellennachweisUndLeeren] : XCTAssertTrue failed - lernsuche-stelle-MA.1.A.1.b"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageMitAndererZahlTippUndNeustart",
+      "ergebnis": "passed",
+      "sekunden": 439.909,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4243"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZusatzfrageNachWahlMitGetrenntemRueckblick",
+      "ergebnis": "passed",
+      "sekunden": 338.682,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L4283"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1946",
+      "befund": "Zeitgrenze des Schritts."
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2068",
+      "befund": "Xcode startete die Testausführung erneut. Ursache offen."
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt",
+      "ergebnis": "failed",
+      "sekunden": 281.218,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2102",
+      "befund": "LernmaterialUITests.swift:495: error: -[ChnobelUITests.LernmaterialUITests testPapierbrueckePlanUndBeobachtungBleibenGetrennt] : XCTAssertTrue failed - falt-sichern-A"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+      "ergebnis": "passed",
+      "sekunden": 323.983,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2038"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+      "ergebnis": "failed",
+      "sekunden": 208.275,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L6311",
+      "befund": "LernmaterialUITests.swift:2488: error: -[ChnobelUITests.LernmaterialUITests testBruchstreifenErstNachBewussterHilfeUnterteilen] : XCTAssertEqual failed: (\"Optional(\"0\")\") is not equal to (\"Optional(\"1\")\")"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFractionExampleOpensAtFirstStepAndCanBeCleared",
+      "ergebnis": "passed",
+      "sekunden": 147.434,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L6344"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+      "ergebnis": "passed",
+      "sekunden": 542.514,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2130"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikOhneRasterBleibtAusfuehrungOffen",
+      "ergebnis": "passed",
+      "sekunden": 142.252,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2279"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testMusikWiedergabeOderZugaenglicheZeichen",
+      "ergebnis": "passed",
+      "sekunden": 127.707,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2293"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testOfflineCalculationCanBeOpenedAndDismissedWithoutGrading",
+      "ergebnis": "passed",
+      "sekunden": 156.746,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L5974"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+      "ergebnis": "passed",
+      "sekunden": 212.041,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2352"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSachwortMitHerkunftOhneAufgedeckteSpur",
+      "ergebnis": "passed",
+      "sekunden": 168.165,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2492"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+      "ergebnis": "passed",
+      "sekunden": 285.208,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2321"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testSportPlanungOhneAngabeOderBewegungsnachweis",
+      "ergebnis": "passed",
+      "sekunden": 145.568,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2378"
+    },
+    {
+      "id": "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+      "ergebnis": "unterbrochen",
+      "sekunden": null,
+      "aktuelleDefinition": "https://github.com/mrdevn4ever-sys/learning-game-m/blob/7b64f24e3a57c582f0784ba8b86275c7e982c4fb/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L2431",
+      "befund": "Zeitgrenze des Schritts."
+    }
+  ],
+  "abgleich": {
+    "produkt": "7b64f24e3a57c582f0784ba8b86275c7e982c4fb",
+    "nurQuellvergleich": true,
+    "inventar": "06610e96cc39d088d8ec58c3018e2f2fc6f862408c969241b4a6e2d6911292af",
+    "freigabe": false
+  }
+}

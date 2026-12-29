@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Heftnummern und Hausaufgaben am 29. Dezember 2026
+
+[Produkt 7b64f24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7b64f24e3a57c582f0784ba8b86275c7e982c4fb) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-7b64f24.md)
+
+- Alle 390 Übungen aus den [sechs Heften](../docs/lehrplan/lektionswahl.md) sind in den jeweiligen Profilen über die Fragehilfe und das Hausblatt erreichbar. 378 je Kanton. Die Heftnummern bleiben über die Sprachgrenzen hinweg eindeutig.
+- [1’859 Paketprüfungen in 195 Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484304725/job/162366347364) bestanden. Der [Inhaltsabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484754688/job/162367831338) bestätigte 390 Einträge und verwarf 3’510 geänderte Fassungen. Die Schutzfunktionen wurden beibehalten. Der Bootsversuch, der Laufvergleich, der Mittelwert, der Wettervergleich und die Trommelaufgaben enthalten für die Suche angepasste Beispiele.
+- Bei der [iPad-Auswertung](../docs/lehrplan/geraetecheck.md) sind 56 frühere Einzelprüfungen mit den zugehörigen heutigen Definitionen verknüpft. Zehn frühere Fehler und sieben unterbrochene Fälle erfordern einen erneuten Durchlauf.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Zusatzfragen in allen 390 aktiven Lektionen am 29. Dezember 2026
 
 [Produkt 62e75d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/62e75d660da1d1d6638456ccf4618b0e1e9e79c8) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-62e75d6.md)

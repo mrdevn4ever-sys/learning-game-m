@@ -1,5 +1,11 @@
 # Hausaufgaben mit einem eigenen Lösungsweg
 
+## Aus dem Fragenheft üben · 7b64f24
+
+Im Feld für den Auftrag **Heft 1 Frage 8** eingeben. Unter **Thema zum Auftrag suchen** führt **Ideen prüfen · Deutsch** zur Frage über den Anfangslaut. Eigene Notizen bleiben auf dem Blatt. Bei der Rückkehr kann das Kind seine Erklärung mit eigenen Worten ergänzen. Das Öffnen der Übung reicht für keinen Lernstandseintrag.
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484304725/job/162366347364) vergleicht für beide Kantone und jede Klassenstufe die Eingabe der Heftnummer mit dem Wortlaut. Bei einer Aussage funktioniert auch die bisherige Kurzfrage. Rückblicke dürfen den Titel einer verdeckten Aufgabe nicht einblenden. Die [Prüfung am Bildschirm](geraetecheck.md) steht aus.
+
 ## Selbst entscheiden, bevor die Lösung sichtbar wird · b745cf1
 
 Bei allen [50 Aussageproben](fragehilfe.md) nennt der Einstieg aus dem Hausblatt das Fach und den Weg zur Prüfung. Der verräterische Lektionstitel bleibt auch nach erneuter Wahl verdeckt. Bei «Ist half past six am Morgen halb sieben ?» führt der Abstand vor dem Fragezeichen nicht mehr aus der Unterrichtsfrage heraus. Auf die drei Felder verteilte Hinweise wie «Hilf» und «mir!» werden gemeinsam betrachtet. Die [Bildschirmprüfung](geraetecheck.md) mit der Frage zur weissen Deckfarbe steht noch aus.
