@@ -313,10 +313,12 @@ public struct Hörspur: Sendable, Equatable {
     private let felder: [Fund]
     private let titel, tipps: [String]
     private let folge: Int
-    public let start: String
+    private let einstieg: String
+    public var start: String { platz == 0 ? einstieg : "Prüfe auch die nächste Angabe." }
     public let sprachfach: Reisefach
     public let nachricht: String
-    public let muster: String
+    private let beispiel: String
+    public var muster: String? { fertig ? beispiel : nil }
     public private(set) var platz = 0
     public private(set) var wahl: Int?
     public private(set) var geprüft = false
@@ -341,21 +343,21 @@ public struct Hörspur: Sendable, Equatable {
             guard !fehlt.isEmpty, fehlt.count < liste.count, fehlt == Array(Set(fehlt)).sorted(),
                   fehlt.allSatisfy(liste.indices.contains) else { return nil }
             zuerst = fehlt
-            start = "Prüfe zuerst, was beim Vergleich noch gefehlt hat."
+            einstieg = "Prüfe zuerst, was beim Vergleich noch gefehlt hat."
         case .vergleichen(let i):
             guard liste.indices.contains(i) else { return nil }
             zuerst = [i]
-            start = "Beginne mit der Angabe, die du noch einmal prüfen kannst."
+            einstieg = "Beginne mit der Angabe, die du noch einmal prüfen kannst."
         case .reihenfolge:
             guard m.reihenfolge else { return nil }
             zuerst = []
-            start = "Baue den Weg neu auf. Was kommt unterwegs und wo kommst du an?"
+            einstieg = "Baue den Weg neu auf. Was kommt unterwegs und wo kommst du an?"
         case .offen:
             zuerst = []
-            start = "Deine Formulierung bleibt offen. Vergleiche jede Angabe einzeln."
+            einstieg = "Deine Formulierung bleibt offen. Vergleiche jede Angabe einzeln."
         case .passend:
             zuerst = []
-            start = "Erkennst du auch, welche Wörter jede Angabe belegen?"
+            einstieg = "Erkennst du auch, welche Wörter jede Angabe belegen?"
         }
         let besuch = zuerst + liste.indices.filter { !zuerst.contains($0) }
         felder = besuch.map { liste[$0] }
@@ -363,7 +365,7 @@ public struct Hörspur: Sendable, Equatable {
         tipps = besuch.map { m.teile[$0].hilfe }
         sprachfach = sprache
         nachricht = m.ton
-        muster = m.beispiel
+        beispiel = m.beispiel
         self.folge = folge & 7
     }
 

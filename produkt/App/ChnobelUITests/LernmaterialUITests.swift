@@ -4884,6 +4884,147 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("aussage-weiter", "Hut", app)
     }
 
+    @MainActor private func postStart(_ app: XCUIApplication, _ klasse: Int, _ fach: String = "englisch") {
+        tippe("lernreise-klasse", app)
+        let stufe = app.buttons["\(klasse). Klasse"]
+        XCTAssertTrue(stufe.waitForExistence(timeout: 8))
+        stufe.tap()
+        warteAufText("lernreise-sprachen", "Englisch", app)
+        XCTAssertTrue(element("lernreise-profilwechsel", app).waitForNonExistence(timeout: 8))
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-" + fach, app)
+        tippe("lernen-post-\(fach)-\(klasse)-post-v1", app)
+        tippe("post-mitlesen", app)
+    }
+
+    @MainActor func testSatzzeichenStartenKeineHoerprobe() {
+        let app = start()
+        postStart(app, 3)
+        eingeben("post-eingabe", "???", app)
+        tippe("post-vergleichen", app)
+        warteAufText("post-antwort", "Schreibe zuerst", app)
+        XCTAssertFalse(element("post-einzeln", app).exists)
+        XCTAssertFalse(element("post-weiter", app).exists)
+    }
+
+    @MainActor func testBeideTippsUndMusterBeimVergleichSichtbar() {
+        let app = start()
+        postStart(app, 4)
+        tippe("post-tipp", app)
+        tippe("post-tipp", app)
+        tippe("post-beispiel", app)
+        eingeben("post-eingabe", "13 Brötchen", app)
+        tippe("post-vergleichen", app)
+        warteAufText("post-hilfen", "Zwei Hilfen", app)
+        warteAufText("post-hilfen", "Beispiel", app)
+    }
+
+    @MainActor func testZweitePostStartetOhneMusterUndEntwurf() {
+        let app = start()
+        postStart(app, 3)
+        eingeben("post-eingabe", "rote Tasche", app)
+        tippe("post-vergleichen", app)
+        tippe("post-beispiel", app)
+        warteAufText("post-muster", "Tasche", app)
+        tippe("post-weiter", app)
+        XCTAssertTrue(element("post-muster", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("post-antwort", app).exists)
+        XCTAssertFalse(element("post-lesefassung", app).exists)
+        XCTAssertFalse(finde("post-vergleichen", app).isEnabled)
+        tippe("post-mitlesen", app)
+        warteAufText("post-lesefassung", "green pencil", app)
+        tippe("post-vergleichen", app)
+        warteAufText("post-antwort", "Schreibe zuerst", app)
+    }
+
+    @MainActor func testEnglischeZahlMitEigenemHoertipp() {
+        let app = start()
+        postStart(app, 4)
+        eingeben("post-eingabe", "30 Brötchen, zwei Äpfel", app)
+        tippe("post-vergleichen", app)
+        tippe("post-einzeln", app)
+        warteAufText("hoerspur-angabe", "Brötchen", app)
+        tippe("hoerspur-hilfe", app)
+        warteAufText("hoerspur-tipp", "Teen", app)
+        XCTAssertFalse(element("hoerspur-beleg", app).exists)
+    }
+
+    @MainActor func testWegMitVertauschterReihenfolge() {
+        let app = start()
+        postStart(app, 5)
+        eingeben("post-eingabe", "Park, Bibliothek", app)
+        tippe("post-vergleichen", app)
+        warteAufText("post-antwort", "Zwischenstation", app)
+        tippe("post-einzeln", app)
+        warteAufText("hoerspur-angabe", "Zwischenstation", app)
+    }
+
+    @MainActor func testFranzoesischeGruppeVorBekanntemTag() {
+        let app = start()
+        postStart(app, 5, "franzoesisch")
+        eingeben("post-eingabe", "Mittwoch, 16 Uhr", app)
+        tippe("post-vergleichen", app)
+        tippe("post-einzeln", app)
+        warteAufText("hoerspur-angabe", "Gruppe", app)
+        XCTAssertFalse(element("hoerspur-beleg", app).exists)
+    }
+
+    @MainActor func testAbfahrtszeitVorRichtigemGleis() {
+        let app = start()
+        postStart(app, 6)
+        eingeben("post-eingabe", "8.14 Uhr, Gleis 3", app)
+        tippe("post-vergleichen", app)
+        tippe("post-einzeln", app)
+        warteAufText("hoerspur-angabe", "Neue Zeit", app)
+        tippe("hoerspur-hilfe", app)
+        warteAufText("hoerspur-tipp", "instead of", app)
+    }
+
+    @MainActor func testVollstaendigeHoerprobeZurueckZumText() {
+        let app = start()
+        postStart(app, 3)
+        eingeben("post-eingabe", "rote Tasche, blaues Buch", app)
+        tippe("post-vergleichen", app)
+        tippe("post-einzeln", app)
+        for (teil, ziel, beleg) in [("Tasche", "rote Tasche", "red bag"), ("Buch", "blaues Buch", "blue book")] {
+            warteAufText("hoerspur-angabe", teil, app)
+            XCTAssertFalse(finde("hoerspur-pruefen", app).isEnabled)
+            let nr = finde("hoerspur-wahl-0", app).label == ziel ? 0 : 1
+            tippe("hoerspur-wahl-\(nr)", app)
+            tippe("hoerspur-pruefen", app)
+            warteAufText("hoerspur-beleg", beleg, app)
+            tippe("hoerspur-weiter", app)
+        }
+        warteAufText("hoerspur-ende", "Alle Angaben", app)
+        tippe("hoerspur-text", app)
+        XCTAssertTrue(finde("post-einzeln", app).isEnabled)
+    }
+
+    @MainActor func testLeeresBildBekommtErstenHandgriff() {
+        let app = start()
+        praxis("gestalten", 1, app)
+        tippe("bild-pruefen", app)
+        warteAufText("bild-ergebnis", "Wähle eine Form", app)
+    }
+
+    @MainActor func testUmschlagMitGeschlossenerOberseite() {
+        let app = start()
+        praxis("technik", 2, app)
+        tippe("bau-feld-0-1", app)
+        tippe("bau-feld-1-2", app)
+        tippe("bau-pruefen", app)
+        warteAufText("bau-ergebnis", "Einstecken", app)
+    }
+
+    @MainActor func testSatzzeichenLassenDirektesNachschauenOffen() {
+        let app = start()
+        englischeWortkarte(app)
+        eingeben("wort-eingabe", "???", app)
+        warteAufText("wort-ohne-buchstaben", "Buchstaben", app)
+        XCTAssertFalse(finde("wort-vergleichen", app).isEnabled)
+        XCTAssertTrue(finde("wort-aufdecken", app).isEnabled)
+    }
+
     @MainActor func testHoerprobeFehlendesBuchUndErstvergleich() {
         let app = start()
         tippe("lernreise-klasse", app)

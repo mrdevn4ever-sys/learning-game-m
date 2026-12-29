@@ -7,6 +7,70 @@ import Testing
 /// Im Gesamtlauf greifen die Fälle nacheinander auf die Tondienste zu.
 @Suite(.serialized)
 struct TonpfadTests {
+    private func zweiAnsagen(_ texte: [String], sprachen: [String]) async throws {
+        let dienst = Lesestimme()
+        let auswahl = await dienst.stimme(für: sprachen)
+        try Task.checkCancellation()
+        let id = try #require(auswahl)
+        var verschieden = Set<Data>()
+        for text in texte {
+            let daten = await dienst.sprachspur(text, stimmenID: id)
+            try Task.checkCancellation()
+            let spur = try #require(daten)
+            try #require(spur.count > 44 && spur.count.isMultiple(of: 2))
+            #expect(String(decoding: spur.prefix(4), as: UTF8.self) == "RIFF")
+            #expect(String(decoding: spur[8..<12], as: UTF8.self) == "WAVE")
+            var hörbar = 0
+            for i in stride(from: 44, to: spur.count, by: 2) {
+                let wert = Int16(bitPattern: UInt16(spur[i]) | (UInt16(spur[i + 1]) << 8))
+                if abs(Int(wert)) > 32 { hörbar += 1 }
+            }
+            #expect(hörbar > 100)
+            verschieden.insert(Data(spur.dropFirst(44)))
+        }
+        #expect(verschieden.count == 2)
+    }
+
+    private func originalUndBeleg(_ fach: Reisefach, _ klasse: Int, _ eingabe: String, _ stelle: String) throws -> [String] {
+        let serie = try #require(Sprachmittlung.angebot(fach, klasse: klasse, kanton: .luzern))
+        var r = try #require(Nachrichtenrunde(serie))
+        r.mitlesen()
+        r.prüfen(eingabe)
+        var übung = try #require(r.nachhören(folge: 0))
+        übung.wählen(0, bei: 0)
+        übung.prüfen(bei: 0)
+        let beleg = try #require(übung.beleg)
+        #expect(beleg == stelle && r.aktuell.ton.contains(beleg))
+        return [r.aktuell.ton, beleg]
+    }
+
+    @Test func englischeBestellungUndBerichtigung() async throws {
+        let texte = try originalUndBeleg(.englisch, 4, "30 Brötchen, zwei Äpfel", "Sorry, I mean thirteen rolls")
+        try await zweiAnsagen(texte, sprachen: ["en-GB", "en-US"])
+    }
+
+    @Test func franzoesischeEinladungUndGruppengroesse() async throws {
+        let texte = try originalUndBeleg(.franzoesisch, 5, "Mittwoch, 16 Uhr", "six enfants")
+        try await zweiAnsagen(texte, sprachen: ["fr-CH", "fr-FR"])
+    }
+
+    @Test func fragewortUndBindewortGetrenntBuchstabiert() async throws {
+        let s = try #require(Lernstation.finden("FS2F.5.D.1.a"))
+        let paar = try #require(Wortvergleich.für(s, ort: .luzern, klasse: 6))
+        let a = try #require(paar.buchstabieren(paar.wort))
+        let b = try #require(paar.buchstabieren(paar.anderes))
+        #expect([a, b].contains { $0.contains("Accent grave") })
+        #expect([a, b].contains { $0.contains("ohne Akzent") })
+        try await zweiAnsagen([a, b], sprachen: ["de-CH", "de-DE"])
+    }
+
+    @Test func haltenUndSilbenAlsVerschiedeneAnweisungen() async throws {
+        let a = try #require(Klangraster.zählweise("MU.6.B.1.c", "E---G-DC"))
+        let b = try #require(Klangraster.zählweise("MU.6.A.1.1f", "EFD-G-CE"))
+        #expect(a.text.contains("vier Schritte") && b.text.contains("Stimme klingt weiter"))
+        try await zweiAnsagen([a.text, b.text], sprachen: ["de-CH", "de-DE"])
+    }
+
     private func deutscheStimme(_ dienst: Lesestimme) async throws -> String {
         let auswahl = await dienst.stimme(für: ["de-CH", "de-DE"])
         try Task.checkCancellation()

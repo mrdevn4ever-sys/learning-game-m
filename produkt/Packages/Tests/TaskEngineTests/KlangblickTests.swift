@@ -14,6 +14,7 @@ struct KlangblickTests {
             let blatt = try #require(h.stationen.blatt(.luzern, code))
             var r = try #require(blatt.musik)
             #expect(r.lesart == Klangraster.zählweise(code, motiv))
+            #expect(r.zeichenNachVergleich == nil)
             #expect(r.bezeichnung(.pause) == "Kein neuer Einsatz")
             #expect(!Klangraster.anleitung.contains("Pause") && !Klangraster.frage.contains("Pause"))
             try #require(r.anwenden(.zeichen, hilfen: 0) == true)
@@ -24,6 +25,9 @@ struct KlangblickTests {
             }
             try #require(r.anwenden(.prüfen, hilfen: 0) == true)
             #expect(r.hinweis?.contains(wort) == true)
+            let text = try #require(r.zeichenNachVergleich)
+            #expect(text.contains("Kein neuer Einsatz") && !text.contains("Pause"))
+            #expect(text.components(separatedBy: " · ").count == 8)
             #expect(r.klangfragen.count == 2)
             for text in [r.bericht, r.hinweis, r.vergleichstext, r.nachbau?.text].compactMap({ $0 }) {
                 #expect(!text.contains("Pause"))

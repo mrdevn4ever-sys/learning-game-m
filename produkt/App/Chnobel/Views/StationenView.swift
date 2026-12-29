@@ -502,7 +502,7 @@ struct StationenView: View {
                     } label: {
                         Label("Musikwörter", systemImage: "text.book.closed")
                     }.accessibilityIdentifier("musik-lexikon")
-                    Text("In jeder Station gibt es acht Töne oder Pausen. Das Heft merkt sich Tonstarts der drei Beispiele, Zeichenhilfe, Wahl und Rasteränderungen. Der Bericht fasst den Vergleich zusammen. Es gibt keine Aufnahme.")
+                    Text("Das Raster hat acht Plätze für Töne und Striche. Das Heft merkt sich Tonstarts der drei Beispiele, Zeichenhilfe, Wahl und Rasteränderungen. Der Bericht fasst den Vergleich zusammen. Es gibt keine Aufnahme.")
                         .font(.callout)
                 }
             }
@@ -1593,9 +1593,10 @@ private extension Stationsblatt {
                 ForEach(arbeit.ausgang.indices, id: \.self) { i in
                     Text(arbeit.ausgang[i]).accessibilityIdentifier("eigen-vorlage-\(i)")
                 }
-                if let motiv = s.motiv, blatt.musik != nil {
-                    let töne = motiv.compactMap { Klangraster.Ton(rawValue: String($0))?.name }
-                    Text(töne.joined(separator: " · ")).accessibilityIdentifier("eigen-toene")
+                if let töne = blatt.musik?.zeichenNachVergleich {
+                    Text(töne).accessibilityIdentifier("eigen-toene")
+                    Button("Tonzeichen vorlesen") { nachspielen(töne, .deutsch) }
+                        .frame(minHeight: 44).accessibilityIdentifier("eigen-tonzeichen")
                     Button("Tonfolge anhören") { spielen(.vorlage, false, false) }
                         .accessibilityIdentifier("eigen-klang")
                     Button("Ton stoppen") { anhalten() }

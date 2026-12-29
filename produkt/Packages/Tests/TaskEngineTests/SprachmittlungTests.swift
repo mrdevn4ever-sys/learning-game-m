@@ -59,7 +59,8 @@ struct SprachmittlungTests {
                     for (i, t) in m.teile.enumerated() {
                         stellen += 1
                         let richtig = (folge >> i) & 1
-                        #expect(ü.name == t.name)
+                        #expect(ü.name == t.name && ü.muster == nil)
+                        if i > 0 { #expect(ü.start == "Prüfe auch die nächste Angabe.") }
                         #expect(ü.beleg == nil && ü.begründung == nil && ü.tipp == nil)
                         #expect(t.formen.contains(ü.möglichkeiten[richtig]))
                         #expect(t.verwechselt.contains(ü.möglichkeiten[1 - richtig]))
@@ -88,6 +89,7 @@ struct SprachmittlungTests {
                         ü.weiter(bei: i)
                     }
                     #expect(ü.fertig && ü.möglichkeiten.isEmpty && ü.tipp == nil && ü.name == nil)
+                    #expect(ü.muster == m.beispiel)
                     let ende = ü
                     ü.wählen(0, bei: ü.anzahl)
                     ü.prüfen(bei: ü.anzahl)

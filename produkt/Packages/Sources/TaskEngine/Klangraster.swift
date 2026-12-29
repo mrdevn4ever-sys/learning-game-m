@@ -58,6 +58,14 @@ public struct Klangraster: Equatable, Sendable {
 
     private let ziel, anders: [Ton]
     public let lesart: Zählweise?
+    /// Erst in der bewusst geöffneten Ansicht der ursprünglichen Aufgabe.
+    public var zeichenNachVergleich: String? {
+        guard wahl != nil || ausgelassen else { return nil }
+        return ziel.enumerated().map { i, t in
+            String(i + 1) + " " + bezeichnung(t)
+        }.joined(separator: " · ")
+    }
+
     public func bezeichnung(_ t: Ton) -> String {
         t == .pause ? (lesart?.strich ?? t.name) : t.name
     }

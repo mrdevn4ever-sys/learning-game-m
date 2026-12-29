@@ -293,10 +293,12 @@ private struct HörspurView: View {
                                 .id("anfang").accessibilityFocused($fokus, equals: "anfang")
                                 .accessibilityIdentifier("hoerspur-ende")
                             Text("Gib die Nachricht nun in eigenen Worten weiter. Vergleiche danach mit einer Möglichkeit.")
-                            DisclosureGroup("Ein möglicher Wortlaut") {
-                                Text(spur.muster).padding(.top, 8)
-                                Zielton(text: spur.muster, fach: .deutsch, freigegeben: true,
-                                        kennung: "hoerspur-muster", bezeichnung: "Beispiel") {}
+                            if let muster = spur.muster {
+                                DisclosureGroup("Ein möglicher Wortlaut") {
+                                    Text(muster).padding(.top, 8)
+                                    Zielton(text: muster, fach: .deutsch, freigegeben: true,
+                                            kennung: "hoerspur-muster", bezeichnung: "Beispiel") {}
+                                }
                             }
                             Button("Zurück zu deinem Text") { zurück() }.accessibilityIdentifier("hoerspur-text")
                         }
