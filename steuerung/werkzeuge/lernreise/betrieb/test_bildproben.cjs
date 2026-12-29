@@ -17,6 +17,8 @@ for (const [i, id] of proben.entries()) {
     assert.equal(prüfen((i + 1) % 9, 0, status, t), false);
     assert.equal(prüfen(i, 65, status, t), false);
     assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }])), false);
+    assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Issue', result: 'Passed' }])), false);
+    assert.equal(prüfen(i, 0, status, baum(id, null)), false);
     assert.equal(prüfen(i, 0, status, { testNodes: [] }), false);
     assert.equal(prüfen(i, 0, status, { testNodes: [...t.testNodes, ...t.testNodes] }), false);
     for (const z of [{ passedTests: 0 }, { totalTestCount: 0 }, { failedTests: 1 }, { expectedFailures: 1 },
@@ -56,7 +58,10 @@ function lauf(störung) {
             return { status: 0, stdout: 'PRIVAT ' + ziel };
         }
         assert.equal(cmd, 'xcrun');
-        const antwort = args[3] === 'summary' ? status : baum(proben[nummer]);
+        const kinder = nummer === 7 && (störung === 'Laufzeitwarnung' || störung === 'Unterknoten im Testfall') ?
+            [{ nodeType: störung === 'Laufzeitwarnung' ? 'Runtime Warning' : 'PRIVAT ' + ziel,
+                result: 'Passed', name: 'PRIVAT ' + ziel }] : [];
+        const antwort = args[3] === 'summary' ? status : baum(proben[nummer], kinder);
         return { status: 0, stdout: nummer === 1 && störung === 'Daten' ? 'PRIVAT' : JSON.stringify(antwort) };
     });
     assert.deepEqual(aufrufe, proben.map(id => ['-only-testing:' + id]));
@@ -83,4 +88,10 @@ for (const nr of [5, 6, 7, 8]) {
     assert.deepEqual(rechnung.resultate.map(e => e.bestanden), proben.map((_, i) => i !== nr));
     assert.deepEqual(rechnung.resultate[nr].zeilen, [5816]);
 }
-console.log('BILDPROBEN-TEST-V4 9 11');
+for (const grund of ['Laufzeitwarnung', 'Unterknoten im Testfall']) {
+    const r = lauf(grund);
+    assert.equal(r.bestanden, false);
+    assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== 7));
+    assert.equal(r.resultate[7].baumhinweis, grund);
+}
+console.log('BILDPROBEN-TEST-V5 9 13');

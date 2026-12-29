@@ -19,10 +19,29 @@ const proben = [
     'LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch'
 ].map(t => 'ChnobelUITests/' + t);
 
+// Gleiche Grenze wie im vollständigen iPad-Abgleich. Kinder eines
+// Testfalls sind kein bestandener Blattknoten. Nur die Kategorie
+// ausgeben, niemals Testtexte oder Pfade aus dem Apple-Bericht.
+function baumhinweis(baum) {
+    if (!Array.isArray(baum?.testNodes)) return 'Struktur';
+    const stapel = [...baum.testNodes];
+    let grund = null;
+    while (stapel.length) {
+        const knoten = stapel.pop();
+        if (!knoten || typeof knoten !== 'object' || Array.isArray(knoten)) return 'Struktur';
+        if (knoten.nodeType === 'Runtime Warning') return 'Laufzeitwarnung';
+        if (!Object.hasOwn(knoten, 'children')) continue;
+        if (!Array.isArray(knoten.children)) return 'Struktur';
+        if (knoten.nodeType === 'Test Case' && knoten.children.length > 0) grund = 'Unterknoten im Testfall';
+        for (const kind of knoten.children) stapel.push(kind);
+    }
+    return grund;
+}
+
 function prüfen(nr, code, status, baum) {
     if (!Number.isInteger(nr) || nr < 0 || nr >= proben.length) return false;
     try {
-        return einzeltest(proben[nr], code, status, baum);
+        return baumhinweis(baum) === null && einzeltest(proben[nr], code, status, baum);
     } catch {
         return false;
     }
@@ -87,9 +106,11 @@ function ausführen(sha, temp, ziel, start) {
             }
             const status = lesen('summary'), baum = lesen('tests');
             eintrag.schritt = 'abgleich';
+            const grund = baumhinweis(baum);
+            if (grund) eintrag.baumhinweis = grund;
             eintrag.bestanden = eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle sieben
+            // Nur der feste Schrittname gelangt in den Bericht. Alle neun
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
         }
     }

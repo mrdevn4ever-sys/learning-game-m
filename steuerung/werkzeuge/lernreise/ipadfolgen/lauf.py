@@ -9,6 +9,7 @@ import signal
 import subprocess
 import time
 
+from produkt.werkzeuge.ci.phase0_evidence import normalise, resolve_identity
 from ablauf import Beobachtung
 from beleg import UUID, UT, ergebnis, lesen, sammeln
 from plan import FOLGEN, STAND, filterliste, inventory, verlange, verteilen
@@ -82,6 +83,77 @@ def stand(pfad, sha):
     verlange(git("rev-parse", "HEAD") == sha and not git("status", "--porcelain"), "Quelle geändert")
 
 
+# Nur feste Kategorien für die direkten Kinder des ersten beanstandeten
+# Testfalls. Weder Namen noch frei formulierte Knotentypen ausgeben.
+KNOTEN = {
+    "Runtime Warning": "Laufzeitwarnung",
+    "Warning": "Warnung",
+    "Failure Message": "Fehlermeldung",
+    "Test Case": "Testfall",
+    "Test Case Run": "Durchlauf",
+    "Test Suite": "Testsammlung",
+    "Attachment": "Anhang",
+}
+
+
+def sollposition(knoten, eltern, gruppe):
+    # Einsbasiert, in der Sollreihenfolge des Prüfers. Ein einzelner
+    # Methodenname ohne passenden Rahmen reicht auch für den Hinweis nicht.
+    reihen = [z for art in ("swiftdata", "ui") for z in gruppe[art]["definitions"]]
+    kontext = []
+    try:
+        for elternteil in eltern:
+            if elternteil.get("nodeType") == "Test Plan":
+                continue
+            name = normalise(elternteil["name"].removesuffix(".xctest"))
+            if kontext and not name.startswith(kontext[-1] + "."):
+                name = kontext[-1] + "." + name
+            kontext.append(name)
+        wert = resolve_identity(knoten.get("name"), kontext, reihen)
+        if "nodeIdentifier" in knoten and resolve_identity(knoten["nodeIdentifier"], kontext, reihen) != wert:
+            return None
+    except ValueError:
+        return None
+    return next(i for i, z in enumerate(reihen, 1) if z["id"] == wert)
+
+
+def baumhinweis(baum, gruppe):
+    # Die Reihenfolge entspricht dem Tiefendurchlauf des unveränderten
+    # Prüfers. Hinter dem ersten Abbruch ist der Baum noch ungeprüft.
+    offen = [(wurzel, ()) for wurzel in reversed(baum["testNodes"])]
+    nummer = 0
+    while offen:
+        knoten, eltern = offen.pop()
+        kinder = knoten.get("children", [])
+        if knoten.get("nodeType") != "Test Case":
+            offen.extend((kind, eltern + (knoten,)) for kind in reversed(kinder))
+            continue
+        nummer += 1
+        if kinder:
+            arten = {}
+            for kind in kinder:
+                typ = kind.get("nodeType") if isinstance(kind, dict) else None
+                art = KNOTEN.get(typ, "Sonstiges") if isinstance(typ, str) else "Sonstiges"
+                arten[art] = arten.get(art, 0) + 1
+            return {"fall": nummer, "soll": sollposition(knoten, eltern, gruppe),
+                    "kinder": len(kinder), "arten": arten}
+
+
+def auswertung(nr, gruppe, kontext, ziel, status, summary, baum, protokoll):
+    try:
+        return ergebnis(nr, gruppe, kontext, ziel, status, summary, baum, protokoll)
+    except ValueError as fehler:
+        if fehler.args == ("Verschachtelte iPad-Testfaelle",):
+            try:
+                if hinweis := baumhinweis(baum, gruppe):
+                    print("BAUMHINWEIS-V1", json.dumps(hinweis, sort_keys=True), flush=True)
+            except Exception:
+                # Unlesbare Angaben oder ein defekter Ausgabekanal betreffen
+                # nur den optionalen Hinweis. Die Ablehnung bleibt unverändert.
+                pass
+        raise
+
+
 def ausfuehren(nr):
     kontext = tuple(os.environ[k] for k in ("WERKZEUG", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"))
     def kontrollieren():
@@ -102,7 +174,7 @@ def ausfuehren(nr):
     def abrufen(teil):
         return lesen(subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results",
                      teil, "--path", str(temp / "gruppe.xcresult")], timeout=120))
-    resultat = ergebnis(nr, gruppe, kontext, ziel, status, abrufen("summary"), abrufen("tests"), protokoll)
+    resultat = auswertung(nr, gruppe, kontext, ziel, status, abrufen("summary"), abrufen("tests"), protokoll)
     kontrollieren()
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as ausgabe:
         print("beleg=" + json.dumps(resultat, separators=(",", ":")), file=ausgabe)
