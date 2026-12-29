@@ -325,3 +325,7 @@ Die 108 [Rechenaufgaben](lehrplan/rechenpaare.md), Vergleichszahlen, Hinweise, R
 ## Sprachhefte und Diktat · d21694b
 
 Die [vier Hefte](lehrplan/sprachhefte.md) verwenden die bestehenden Wortkarten, Sätze und Lücken aus Chnobel sowie die dazugehörigen Verweise auf die Lehrpläne. Die Hinweise zur gemeinsamen Übung, Korrekturen an einzelnen Aufträgen, Diktattexte zur Bedienung und Fehlerrückmeldungen wurden mit KI-Unterstützung für dieses Projekt formuliert. Die Aussprache erfolgt über die vorhandene Systemstimme. Für diese Ergänzung wurden keine eingesandten Arbeiten oder fremden Tonaufnahmen eingebunden. Die unabhängige Prüfung bleibt offen.
+
+## Weitere Nachrichten · 7651b0f
+
+Die [16 neuen Mitteilungen](lehrplan/nachrichtenwechsel-v1.json), 32 möglichen Antworten, Hilfen und Erklärungen wurden mit KI-Unterstützung für Chnobel erstellt. Die fremdsprachigen Schulbeispiele werden auf Wunsch über Systemstimmen vorgelesen. Sie verwenden keine übernommenen Lehrmitteltexte, Sprachaufnahmen oder eingesandten Antworten. Der [Bezug zu den ursprünglichen Aufgaben](lehrplan/nachrichtenwechsel.md) legt das Klassenangebot fest. Die unabhängige Prüfung der Rechte und des didaktischen Einsatzes ist offen.

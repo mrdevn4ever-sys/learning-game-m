@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-29
 
+## Aufgabenansicht und Sprachmittlung am 29. Dezember 2026
+
+[Produkt 7651b0f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7651b0f2fdb27f549c46d20176b4d9b183fea0ef) · [Prüfung der 13 Kriterien](../docs/lehrplan/abnahme.md) · [Betrieb und Gerätebuild](../docs/lehrplan/betriebsnachweis-7651b0f.md)
+
+- Der [Mac-Lauf zu 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304/job/162410403637) scheiterte für Gerät und Simulator an der fehlenden Rückgabe der Heftaufgabe. Die [Ansicht](https://github.com/mrdevn4ever-sys/learning-game-m/blob/7651b0f2fdb27f549c46d20176b4d9b183fea0ef/produkt/App/Chnobel/Views/NotebookView.swift) gibt den aufgebauten Stapel jetzt ausdrücklich zurück. Die [statische Kontrolle](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52506088486/job/162439974220) erkennt die frühere Fassung in Zeile 99. Der [aktuelle Apple-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52507330925) ist offen.
+- Der Nachtrag zur Sprachmittlung ist übernommen. Der Bericht grenzt den ersten Vergleich auf die Runde ein. Die erneute Runde merkt sich je Nachricht bereits geöffnete Muster, auch aus der Hörprobe. Beim Verlassen der Ansicht endet der lokale Zusammenhang.
+- [16 neue Mitteilungen](../docs/lehrplan/nachrichtenwechsel.md) mit 32 deutschen Formulierungen, Hinweisen und Erklärungen dienen der mündlichen oder schriftlichen Weitergabe. [1’912 Swift-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52505828443/job/162439080808) bestanden. Der [Inhaltslauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52506088486/job/162439974220) verwarf 96 fehlerhafte Varianten. Die Aufgaben unterstützen den eigenen Vergleich. Eine selbstständige Sprachleistung oder die Aussprache werden daraus nicht abgeleitet.
+
+Die [offenen Nachweise](BLOCKER.md) bestehen fort. Die folgenden Einträge sind frühere Beobachtungen.
+
 ## Satzdiktat und Schreibhinweise am 29. Dezember 2026
 
 [Produkt d21694b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d21694b43dc2416e5252d224eec330d49b4504c4) · [13 Kriterien](../docs/lehrplan/abnahme.md) · [Betriebsnachweis](../docs/lehrplan/betriebsnachweis-d21694b.md)

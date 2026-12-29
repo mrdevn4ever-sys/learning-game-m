@@ -223,3 +223,11 @@ Das [Diktat](../../produkt/Packages/Sources/TaskEngine/Lueckensatz.swift) verwen
 Das Schreibfeld hält den Entwurf lokal in der [Ansicht](../../produkt/App/Chnobel/Views/WortkartenView.swift). Beim kontrollierten Rückweg aus einer offenen Eingabe kann das Kind sie behalten oder löschen. Beim Neustart der Übung, beim Verlassen und wenn die App inaktiv wird, setzt die Ansicht den Diktatentwurf und den Stand der Lesehilfe zurück. Die Einblendung eines Textteils beeinflusst nur die Rückmeldung dieser Runde. Eine Speicherung durch Tastaturen, der Inhalt realer Bildschirmvorschauen und die Offline-Bedingungen der Systemstimme sind separat am Gerät zu prüfen.
 
 Die [Sprachhefte](../lehrplan/sprachhefte.md) enthalten feste Beispiele zum gemeinsamen Üben. Sie erfordern keine Übermittlung von Antworten.
+
+## Wiederholung von Nachrichten · 7651b0f
+
+In der [Nachrichtenrunde](../../produkt/Packages/Sources/TaskEngine/Sprachmittlung.swift) merkt sich die geöffnete Ansicht getrennt für die beiden Mitteilungen, ob ein Beispiel geöffnet wurde. Auch das Aufklappen des Wortlauts am Ende einer passenden Hörprobe setzt dieses Merkmal. Das erneute Üben in derselben Ansicht verdeckt die Texte wieder und löscht den eingegebenen Text sowie die Abspielanforderung. Die Information über das bereits geöffnete Beispiel bleibt bis zum Verlassen der Übung erhalten.
+
+Eine neue Abgabe übernimmt das vorhandene Merkmal für Musterzugriff in den ersten Vergleich dieser Runde. Ein bereits eingetragener Vergleich wird nicht nachträglich geändert. Das Aufklappen allein erzeugt keinen Eintrag. Bei einem ganz neuen Einstieg ist eine vorherige Begegnung mit der Nachricht nicht auszuschliessen. Die Speicherung enthält weiterhin weder den geschriebenen Satz noch eine Aufnahme.
+
+Für die [16 zusätzlichen Mitteilungen](../lehrplan/nachrichtenwechsel.md) werden nur feste Aufträge, Vorlesetexte und Beispiele angezeigt oder gesprochen. Es gibt keine Erfassung der mündlichen Antwort und keinen Bericht zu einer selbst vorgenommenen Gegenüberstellung. Die Kontrolle der Sprachwiedergabe, Bildschirmvorschau und Rückkehr auf dem Gerät ist offen.

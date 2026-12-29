@@ -1,5 +1,19 @@
 # Englisch und Französisch entdecken
 
+## Eine Nachricht in eigenen Worten
+
+Öffne nach der zweiten Nachricht **Zwei neue Nachrichten weitergeben**. Höre die erste Mitteilung oder lies sie. Formuliere auf Deutsch, was jemand wissen muss. Du kannst es jemandem erzählen oder auf ein Blatt schreiben. Bei **Worauf achte ich?** findest du einen Tipp. Mit **Mit zwei Beispielen vergleichen** öffnest du zwei mögliche Formulierungen und eine Erklärung. Die nächste Nachricht beginnt wieder mit verdecktem Text und geschlossenen Hilfen.
+
+Bei einer Bestellung kann sich jemand verbessern. Hörst du «sixty cups» und dann «Sorry, I mean sixteen cups», brauchst du am Schluss 16 Tassen. Sage zusätzlich, welche andere Sache in der Nachricht bestellt wird. Bei einer Bahndurchsage können Gleis und Zeit in unterschiedlicher Reihenfolge vorkommen. Unterscheide die neue Zeit von der alten.
+
+[Alle 16 Nachrichten zum Vorlesen und Nachschlagen](nachrichtenwechsel.md) · [Vier Sprachhefte zum Diktat](sprachhefte.md)
+
+## Was der Bericht über Hilfen sagt
+
+Der erste Vergleich gilt jeweils für diese Nachricht in dieser Runde. Öffnest du ein Beispiel erst nach einer Abgabe, bleibt der ursprüngliche Vergleich erhalten. Beim erneuten Üben in derselben Ansicht bleibt bekannt, welches der beiden Beispiele du schon gesehen hast. Das gilt auch, wenn du den Wortlaut in «Angaben einzeln prüfen» aufklappst. Ein geschlossenes Feld zählt nicht als Lesen.
+
+Ein ganz neuer Einstieg kann eine frühere Begegnung mit der Lösung nicht ausschliessen. Die Anzeige beschreibt, was in der Übung geöffnet wurde. Die 16 zusätzlichen Mitteilungen dienen dem gemeinsamen Vergleich ohne Heft-Eintrag. Chnobel hört dabei keine eigene Antwort ab.
+
 Kanton und Klasse in der **Lernreise** wählen. In Luzern erscheint zuerst **Englisch entdecken**, im deutschsprachigen Bern zuerst **Französisch entdecken**. In der 5. und 6. Klasse stehen beide Angebote nebeneinander. Die Reihenfolge der Fremdsprachen bestimmt, welche Texte, Aufträge und Wortkarten das Kind sieht.
 
 Mit [Sätze bauen](satzbau.md) üben die Kinder alle 248 Ausdrücke der vier Profile in zwei Situationen. Sie legen einen Satz aus Teilen und können den zweiten frei eingeben. Die Vorlagen stehen in der [Tabelle mit Fundstellen](satzbau.tsv).

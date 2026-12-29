@@ -2,6 +2,17 @@
 
 ## Offene Nachweise am 29. Dezember 2026
 
+[Quellstand 7651b0f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7651b0f2fdb27f549c46d20176b4d9b183fea0ef) · [Abnahme](../docs/lehrplan/abnahme.md) · [Gerätekontrolle](../docs/lehrplan/geraetecheck.md)
+
+- [Der Mac-Build für 107eff2](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304/job/162410403637) konnte die Ansicht in NotebookView.swift nicht übersetzen. Die aktuelle Fassung enthält die ausdrückliche Rückgabe. Die Eingrenzung der Ursache ist [statisch reproduziert](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52506088486/job/162439974220). Für [7651b0f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52507330925) fehlen noch erfolgreiche Geräte- und Simulatorbuilds sowie die Ergebnisse aller 240 Bedienproben, 40 Speicherproben und zehn Tonfälle.
+- Bei der [historischen Integration](../docs/lehrplan/betriebsnachweis-7651b0f.md) bestanden 551 von 554 Prüfungen. Zwei frühere App-Bezüge und die zugelassene Änderungsliste bleiben gesperrt. [Der Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52506190351/job/162440313070) belegt die Differenzen. Das unabhängige Urteil und der gemeinsame Pflichtlauf stehen aus.
+- Ausstehend sind die unabhängigen Nachweise zur fachlichen Tiefe, zu Hilfe und Übertragung, zur Handschrift mit verdeckten Gruppen, zu Anzeige und Bedienung, zum Ton sowie zu Datenschutz und Rechten.
+- Die lokale Linux-Umgebung ist wieder erreichbar. Die letzte Zugriffsprüfung hat keine nutzbare Bestätigung für die geschützte GitHub-Umgebung und App Store Connect ergeben. Signiertes Archiv, Export und interne Verarbeitung bei Apple sind unbelegt. Keine Einladung und keine Veröffentlichung.
+
+Die folgenden Einträge sind frühere Beobachtungen.
+
+## Offene Nachweise am 29. Dezember 2026
+
 [Produkt d21694b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d21694b43dc2416e5252d224eec330d49b4504c4) · [Abnahme](../docs/lehrplan/abnahme.md) · [Geräteproben](../docs/lehrplan/geraetecheck.md)
 
 - Die [iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502546318) wartet. Der [vorangehende Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304) läuft inzwischen auf einem Mac mit macOS 26. Sein Ergebnis gehört zur früheren Fassung. Bei der [Diagnose vom 28. Dezember](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419) wurde der Paketjob ohne Runner und ohne ausgeführte Schritte abgebrochen. Beim [Zusammenführen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419/job/162410297106) fehlten die Ergebnisse. Die [Zwischenfassung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52500986492) wurde ohne Apple-Prüfung abgelöst. Die 240 Bedienproben, 40 Speicherproben und zehn Tonfälle sind im [Plan](../docs/lehrplan/ipadfolgen-d21694b.json) enthalten.
