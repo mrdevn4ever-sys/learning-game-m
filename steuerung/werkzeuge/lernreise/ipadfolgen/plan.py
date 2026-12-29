@@ -7,15 +7,20 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "799f4135af47cda5802ae5e44ea72ec7bc0e498d"
-INVENTAR = "aa0f014b747889d056c92cb164172d2f39c4656e28ddd42eafe075bf1ca13868"
-ANZAHL = {"packages": 1726, "swiftdata": 46, "ui": 204}
+STAND = "4191d5238ac816963943a56aca1a6fd14039b6fb"
+INVENTAR = "dbfaa4be338004b4506d44e5817a67b38475b9fab606994edb92b205561473f8"
+ANZAHL = {"packages": 1737, "swiftdata": 46, "ui": 207}
 FOLGEN = 9
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
 SUITES = ("AblagemessungTests", "Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
 LESETIPP = "ChnobelUITests.ReiseheftUITests.testReadingHintReportsTwoPlaybackStarts"
 FALLFRAGE = "ChnobelUITests.LernmaterialUITests.testFallFrageVorDenIdeenUndDenkauftrag"
+NACHLESEN = (
+    "ChnobelUITests.LernmaterialUITests.testNachlesenVomTextZumEigenenVersuchUndZurueck",
+    "ChnobelUITests.LernmaterialUITests.testFragehilfeGrosseRechnungUndGetrennterRest",
+    "ChnobelUITests.LernmaterialUITests.testFragehilfeBruchvergleichUndUhrzeitMitAbstand",
+)
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
 
@@ -120,7 +125,9 @@ def verteilen(daten):
     # Die neue Fallfrage erhält ihren eigenen Platz im kürzesten UI-Teil.
     zusatz = [r for r in soll["ui"] if r["id"] == FALLFRAGE]
     verlange(len(zusatz) == 1, "Fallfrage fehlt oder ist doppelt")
-    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz]
+    neu = [r for r in soll["ui"] if r["id"] in NACHLESEN]
+    verlange(Counter(r["id"] for r in neu) == Counter(NACHLESEN), "Leseübungen unvollständig")
+    bloecke = [sonder] + [[r] for r in soll["ui"] if r not in sonder + zusatz + neu]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
 
@@ -157,6 +164,11 @@ def verteilen(daten):
     index = min(range(FOLGEN), key=lambda i: (len(folgen[i]["ui"]), zeit[i], i))
     verlange(index == 2 and len(folgen[index]["ui"]) < grenze, "Platz für Fallfrage")
     folgen[index]["ui"].extend(zusatz)
+    # Alle bisherigen Methoden bleiben an ihrem Platz. In den ersten
+    # drei Gruppen ist jeweils genau ein Platz bis zur Obergrenze frei.
+    for i, name in enumerate(NACHLESEN):
+        verlange(len(folgen[i]["ui"]) == grenze - 1, "Platz für Leseübungen")
+        folgen[i]["ui"].append(next(r for r in neu if r["id"] == name))
     for gruppe in GRUPPEN:
         verlange(Counter(r["id"] for f in folgen for r in f[gruppe])
                  == Counter(r["id"] for r in soll[gruppe]), "Unvollständige Verteilung")

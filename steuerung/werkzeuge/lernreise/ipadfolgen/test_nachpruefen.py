@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
-from plan import FALLFRAGE, inventory, verteilen
+from plan import FALLFRAGE, NACHLESEN, inventory, verteilen
 
 
 class Nachpruefung(unittest.TestCase):
@@ -73,3 +73,18 @@ class Nachpruefung(unittest.TestCase):
 
     def test_fallfrage_verschoben(self):
         self.verschieben(1)
+
+    def test_drei_neue_faelle_nur_in_ihrem_teil(self):
+        for i, name in enumerate(NACHLESEN):
+            self.assertEqual([j for j, teil in enumerate(self.folgen)
+                              for z in teil["ui"]["definitions"] if z["id"] == name], [i])
+            self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
+        self.assertTrue(all(teil["ui"]["expected"] == 23 for teil in self.folgen))
+
+    def test_tausch_trotz_richtiger_anzahl(self):
+        folgen = deepcopy(self.folgen)
+        for i in range(2):
+            gruppe = folgen[i]["ui"]["definitions"]
+            next(z for z in gruppe if z["id"] == NACHLESEN[i])["id"] = NACHLESEN[1 - i]
+        with self.assertRaisesRegex(ValueError, "Andere Gruppe der Leseübungen"):
+            zuordnen(folgen, self.daten)
