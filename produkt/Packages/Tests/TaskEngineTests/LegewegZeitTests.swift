@@ -131,6 +131,17 @@ struct LegewegZeitTests {
             if h.kanton != k { h.anwenden(.profil(k, 1), zeit: 99) }
             try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100)
             #expect(Wiederblick(h, jetzt: 86_499).anwendungen.isEmpty)
+            for zeit: Int64 in [86_499, 86_500] {
+                var vorlage = h
+                try schritt([.öffnen(.zug), .bereitstellen, .bestätigen(nil, .ohneZahl), .schliessen],
+                             heft: &vorlage, zeit: zeit)
+                try schritt([.öffnen(.wechsel), .bestätigen(15, .tastatur), .schliessen],
+                             heft: &vorlage, zeit: 86_501)
+                #expect(Wiederblick(vorlage, jetzt: 86_501).anwendungen.map(\.weg) == [.zuggeschichte])
+                try schritt([.öffnen(.zug), .bereitstellen, .hoch, .bestätigen(nil, .ohneZahl), .schliessen],
+                             heft: &vorlage, zeit: 86_502)
+                #expect(Wiederblick(vorlage, jetzt: 180_000).anwendungen.isEmpty)
+            }
             let plan = Wiederblick(h, jetzt: 86_500)
             let punkt = try #require(plan.anwendungen.first)
             #expect(punkt.weg == .zuggeschichte && punkt.kanton == k && punkt.fach == .mathematik)

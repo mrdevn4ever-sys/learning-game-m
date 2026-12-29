@@ -382,11 +382,13 @@ public struct Legevorschlag: Equatable, Sendable {
             let grenze: Int64 = 253_402_300_799
             let zeitKlar = anker && !uhrUnsicher && (1...grenze).contains(jetzt) && jetzt >= vorher
             // Eine vorgezogene Geschichte soll nicht kurz darauf noch
-            // einmal erscheinen. Die erste Abgabe nach der Frist schliesst
-            // den Vorschlag für diesen Start auch bei späteren Blattwechseln.
+            // einmal erscheinen. Eine Zahl oder eine sichtbare Umordnung
+            // zählt als Versuch. Die unveränderte Vorlage allein lässt
+            // den bisherigen Termin offen.
             var ab = start.zeit + tag
             var erledigt = false
             for e in alle[(startIndex + 1)...] where e.kanton == ort && e.aufgabe == .zug {
+                guard e.zahl != nil || e.bild.verschoben != 0 || e.bild.daneben != 0 else { continue }
                 if e.zeit >= ab { erledigt = true; break }
                 ab = e.zeit + tag
             }

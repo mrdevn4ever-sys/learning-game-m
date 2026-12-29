@@ -731,6 +731,8 @@ struct DenkwegeView: View {
     let ausKompass: Bool
     @State private var gebiet: Denkgebiet?
     @State private var rückblick: Denkkennung?
+    @State private var verdeckt: Denkkennung?
+    @State private var zeitHinweis: Denkkennung?
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
@@ -750,21 +752,28 @@ struct DenkwegeView: View {
         heft.denkbuch.kennung(g, ort: heft.kanton.rawValue, klasse: heft.stufe)
     }
 
-    private func nachPause(_ id: Denkkennung, sicher: Bool) -> some View {
+    private func nachPause(_ id: Denkkennung, sicher: Bool, fällig: Bool) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text(sicher ? "Nach der Pause" : "Zeitabstand unklar").font(.title.bold()).accessibilityAddTraits(.isHeader)
-                Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine früheren Antworten bleiben zuerst verdeckt.")
+                if !fällig || zeitHinweis == id {
+                    Text("Die Uhrzeit hat sich geändert. Prüfe die Gerätezeit. Deine Antworten bleiben verdeckt.")
+                        .accessibilityIdentifier("denk-zeit")
+                } else {
+                    Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine früheren Antworten bleiben zuerst verdeckt.")
+                }
                 Button {
                     guard heft.denkbuch.wiederholungFällig(id, jetzt: Int64(Date().timeIntervalSince1970)) else {
-                        rückblick = id
+                        verdeckt = id
+                        zeitHinweis = id
                         return
                     }
+                    zeitHinweis = nil
                     senden(id, .nochmals)
                 } label: {
                     Label("Ohne Rückblick beginnen", systemImage: "arrow.clockwise")
                         .frame(maxWidth: .infinity, minHeight: 44)
-                }.buttonStyle(.borderedProminent).accessibilityIdentifier("denk-neu")
+                }.buttonStyle(.borderedProminent).accessibilityIdentifier("denk-neu").disabled(!fällig)
                 Button { rückblick = id } label: {
                     Label("Früheren Versuch ansehen", systemImage: "book")
                         .frame(maxWidth: .infinity, minHeight: 44)
@@ -786,6 +795,8 @@ struct DenkwegeView: View {
                     let ort = fertig ? "Rückblick und Wiederholung" : "\(zahl) von 3 abgegeben"
                     Button {
                         rückblick = nil
+                        verdeckt = nil
+                        zeitHinweis = nil
                         gebiet = g
                     } label: {
                         HStack {
@@ -815,9 +826,11 @@ struct DenkwegeView: View {
                     TimelineView(.periodic(from: .now, by: 30)) { uhr in
                         if Int64(uhr.date.timeIntervalSince1970) < heft.denkbuch.letzteZeit(id) {
                             Text("Die Uhr zeigt eine frühere Zeit als beim letzten Versuch. Prüfe die Gerätezeit.").padding()
-                        } else if heft.denkbuch.wiederholungFällig(id, jetzt: Int64(uhr.date.timeIntervalSince1970)),
-                                  rückblick != id {
-                            nachPause(id, sicher: heft.denkbuch.frist(id, jetzt: Int64(uhr.date.timeIntervalSince1970)) != nil)
+                        } else if rückblick != id && (verdeckt == id || heft.denkbuch.wiederholungFällig(id, jetzt: Int64(uhr.date.timeIntervalSince1970))) {
+                            let zeit = Int64(uhr.date.timeIntervalSince1970)
+                            nachPause(id, sicher: heft.denkbuch.frist(id, jetzt: zeit) != nil,
+                                      fällig: heft.denkbuch.wiederholungFällig(id, jetzt: zeit))
+                                .onAppear { verdeckt = id }
                         } else {
                             Denkseite(id: id, buch: heft.denkbuch, ausStation: ausStation, ausKompass: ausKompass,
                                       senden: { senden(id, $0) }, zurück: {
@@ -933,6 +946,7 @@ private struct Denkseite: View {
             return t.antworten[n]
         } ?? titel))
         .accessibilityAddTraits(aktiv ? .isSelected : [])
+        .accessibilityIdentifier(nummer.map { "denk-wahl-" + String($0) } ?? "denk-offen")
     }
 
     private func taste(_ titel: String, aktion: @escaping () -> Void) -> some View {
@@ -985,7 +999,7 @@ private struct Denkseite: View {
                     taste("Sicher abgeben") { bestätigen(.antwort(auswahl, sicher: true)) }
                         .buttonStyle(.borderedProminent)
                     taste("Unsicher abgeben") { bestätigen(.antwort(auswahl, sicher: false)) }
-                        .buttonStyle(.bordered)
+                        .buttonStyle(.bordered).accessibilityIdentifier("denk-unsicher")
                 }
             }
         }
@@ -1084,6 +1098,7 @@ private struct Denkseite: View {
             taste(ausKompass ? "Zurück zu meinen Themen" : (ausStation ? "Zurück zum Stationsblatt" : "Zur Übersicht"), aktion: zurück).buttonStyle(.borderedProminent)
         } else {
             taste("Anders probieren") { bestätigen(.weiter) }.buttonStyle(.borderedProminent)
+                .accessibilityIdentifier("denk-weiter")
         }
     }
 
