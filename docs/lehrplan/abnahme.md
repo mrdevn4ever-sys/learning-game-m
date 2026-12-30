@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
+
+[App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](familienhinweise-6c87583.md)
+
+Die Sichtung betrifft die Lernhilfen, Familienansicht und belegten Offline-Fragen. Die lokale Modellprobe und die Erhaltung aller bisherigen Testdefinitionen sind im Prüfbericht dokumentiert. Es fehlen die Ausführung der neuen Swift-Fälle, die Geräteprobe, die unabhängigen fachlichen und technischen Prüfungen sowie der verarbeitete signierte interne Build desselben Produkts. Alle 13 Kriterien bleiben offen.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](schreibpause-14f3fe0.md)

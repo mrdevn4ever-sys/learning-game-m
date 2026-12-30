@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
+
+[App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](../docs/lehrplan/familienhinweise-6c87583.md)
+
+Die Familienansicht trennt Kurzaufgabe, Tagesziel, Tastatur und Schreibblatt. Die Rechenhilfe kann nach Sprungrichtung und Stellenwechsel fragen. 24 weitere Formulierungen zur Medienkunde führen zur Auswahl einer Frage. 354 lokale Inhalts- und Werkzeugtests bestanden. Für die zehn zusätzlichen Swift-Tests gibt es noch kein Ergebnis. Beide Änderungen an App und Nachweisen kommen ohne neuen Diagnosezweig aus. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../docs/lehrplan/schreibpause-14f3fe0.md)

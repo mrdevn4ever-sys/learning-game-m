@@ -1,5 +1,11 @@
 # Blocker
 
+## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
+
+[App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](../docs/lehrplan/familienhinweise-6c87583.md)
+
+Für den aktuellen Produktstand fehlen die Ausführungen von 2’510 Pakettests, 57 SwiftData- und 266 UI-Fällen. Der [grüne Linux-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52807841318) gilt für 14f3fe0. Beim [früheren iPad-Job](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) schlug der Schritt mit neun Bedienproben fehl. Später brach die Verbindung zum Mac ab. Es fehlt das Einzelprotokoll. Für den anderen Mac-Typ mit ARM64 ist keine erneute erfolgreiche Zuteilung belegt. Integrationssperre und gemeinsamer Schreibzugang zu Produkt und Prüfprojekt bestehen fort. Nachweise für die unabhängige Abnahme, Zuordnung zum Apple-Team, Signatur und den verarbeiteten internen Build stehen aus.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../docs/lehrplan/schreibpause-14f3fe0.md)

@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
+
+[App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](lehrplan/familienhinweise-6c87583.md)
+
+Eigene deutsche Gesprächsimpulse und Bedienhinweise für Familien, Zahlenbeispiele und Kontrollfragen zu Sprüngen und Stellenwerten sowie 24 eigene Varianten von Medienfragen. Die Texte beziehen sich auf die bestehenden Aufgaben und drei bereits erfasste Wissenskarten. Keine zusätzlichen fremden Texte, Bilder, Stimmen oder Aufnahmen.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](lehrplan/schreibpause-14f3fe0.md)

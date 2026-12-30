@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
+
+[App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](../lehrplan/familienhinweise-6c87583.md)
+
+Im geschützten Reisebuch erscheinen die zuletzt bestätigte eigene Angabe zum zweiten Auftrag der Kurzaufgabe und die letzte eigene Angabe zum Tagesziel getrennt. Die Vorlesetaste je Abschnitt verwendet die fest gewählte Angabe, redaktionellen Aufträge und Rückfragen. Eine gesonderte Suche im vorhandenen Zieljournal berücksichtigt die letzte Zahl vom Schreibblatt ohne vermerkte Hilfsanfrage. Sie belegt weder Handschrift noch Selbstständigkeit. Kein neues Journalfeld, kein neuer Export und keine neue Übertragung. Tonende bei Sperre und Profilwechsel bleibt auf dem Gerät zu prüfen.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../lehrplan/schreibpause-14f3fe0.md)

@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
+
+[App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](familienhinweise-6c87583.md)
+
+1. Im künstlichen Profil Luzern, Klasse 1, beim Lift die 6 eingeben. Beim zweiten Auftrag den Wunsch nach erneutem Üben angeben. Im geschützten Reisebuch Ausgangsfrage, zweiten Auftrag und passende Rückfrage zusammen prüfen. Beim Tagesziel getrennt «Ich konnte meinen Weg erklären.» wählen. Beide Stimmen einzeln starten. Unterbrechung, Wechsel und Sperre nach einer Minute prüfen. Mit grosser Schrift und VoiceOver wiederholen.
+2. Eine Zahl vom Schreibblatt übernehmen. Dann mit Vorlesen oder Tipp nochmals abgeben und eine Antwort eintippen. Die frühere Übernahme ohne Anfrage muss getrennt bleiben. Nach einem Wechsel zu Bern darf die Luzerner Abgabe dort nicht erscheinen. Neu starten und erneut prüfen.
+3. Bei 9’151 − 2’966 nacheinander 6’151, 6’117 und 7’185 ausprobieren. Auf die Beispiele zum Abstand, zur Richtung und zum Tausch von einem Tausender achten. Dann die Hauptrechnung selbst fertigstellen.
+4. Im Hausblatt «Kann ein echter Bildausschnitt nicht täuschen?» fragen. Erst die passende Frage wählen, dann «Wo steht das?» und «Sag es anders» versuchen. Bei einem angehängten Hilferuf darf der Vorschlag nicht erscheinen.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](schreibpause-14f3fe0.md)
