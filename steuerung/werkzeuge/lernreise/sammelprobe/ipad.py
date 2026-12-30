@@ -13,10 +13,13 @@ import macstand
 from buendeln import fordere, lesen, pruefschritte
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "da9fc87832df9e042101024f0afab0e95f0d5dd5"
-ZWÖLF = frozenset({PRODUKT, "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b", "775827cc498714f7cfccf4585a687d1f4a9487e7", "ba9ea062078e2a2f747af4a418a09e449751ac84"})
+PRODUKT = "7610d7e2839b3d7a0bc7f4016914075b2f26d7e6"
+ZWÖLF = frozenset({PRODUKT, "da9fc87832df9e042101024f0afab0e95f0d5dd5", "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b", "775827cc498714f7cfccf4585a687d1f4a9487e7", "ba9ea062078e2a2f747af4a418a09e449751ac84"})
 STÄNDE = {
-    PRODUKT: ("8de6a1b1fff6a5f659f92e068c60f75b5ec869b9",
+    PRODUKT: ("834fd47191bc3d7dd46ad531d7cc37f91bbf2570",
+              {"start": "e28c8acf2409448bce3f84299fc0585b97dfaf5074b6269912157856e33f6158",
+               "ipad": "a252e3b255c59e56572bca246b387058da775e3f8ee778a56a7dc3087c5bacc4"}),
+    "da9fc87832df9e042101024f0afab0e95f0d5dd5": ("8de6a1b1fff6a5f659f92e068c60f75b5ec869b9",
               {"start": "129bae2bd10e264fd49edb2a2a7b00fda4167ea60cf7bf2e863546bddfb96bf0",
                "ipad": "06898f74aecf04adbd7d6d9a32dc2ea23c3696b1126f473c6f7c92e494c25467"}),
     "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b": ("729152813ee5a7414a6551e355c9b387d5bdec7d",

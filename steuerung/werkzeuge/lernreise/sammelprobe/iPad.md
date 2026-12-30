@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand da9fc87 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-da9fc87.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-da9fc87.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 7610d7e die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-7610d7e.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-7610d7e.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../../../../docs/lehrplan/fachwahl-7610d7e.md)
+
+Die lokale Vorlage umfasst 2’460 Pakettests und zwölf Gruppen mit 57 Speicher- und 266 UI-Tests. Die kombinierte Ausgabe blieb bei der Nummer des offenen Auftrags leer. Kein Start. Die früheren Dateien bleiben ihrem jeweiligen Stand zugeordnet.
 
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 

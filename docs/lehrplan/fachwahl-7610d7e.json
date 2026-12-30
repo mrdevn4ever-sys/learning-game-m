@@ -1,0 +1,168 @@
+{
+  "prüfung": "Entwicklung ohne Freigabe",
+  "produkt": "7610d7e2839b3d7a0bc7f4016914075b2f26d7e6",
+  "produktbaum": "5ef5fc2f79f186e537ccebf6fa09050bbd1abfa2",
+  "werkzeug": "834fd47191bc3d7dd46ad531d7cc37f91bbf2570",
+  "abläufe": {
+    "vom": "2026-12-29T00:00:00+01:00",
+    "bisExklusiv": "2026-12-30T00:00:00+01:00",
+    "daten": "laeufe-2026-12-29.json",
+    "githubAbgleich": {
+      "laufnummern": 145,
+      "akteure": [
+        "mrdevn4ever-sys"
+      ],
+      "auslösendeKonten": [
+        "mrdevn4ever-sys"
+      ],
+      "zweige": 145,
+      "versuche": [
+        1
+      ],
+      "ereignisse": [
+        "push"
+      ],
+      "übereinstimmung": true
+    },
+    "folge": {
+      "starttag": "2026-12-30 Europe/Zurich",
+      "letzterStart": "2026-12-30T13:57:35Z",
+      "letzterLauf": 52764742965,
+      "anzahl": 150,
+      "ergebnisse": {
+        "in_progress": 1,
+        "success": 112,
+        "failure": 37
+      },
+      "fehlerläufeOhneSchritte": [
+        52741800395,
+        52693335447,
+        52690418829,
+        52668224606,
+        52663310449,
+        52642970362
+      ]
+    }
+  },
+  "vergleich": [
+    {
+      "stichtag": "26.12.2026 23.59.59 MEZ",
+      "stand": "ebc4019c29bfb94fe2917785cf70d4398e988b3c",
+      "zeit": "2026-12-24T04:25:13Z",
+      "vergleich": {
+        "produkt/": {
+          "vorher": 335,
+          "jetzt": 976,
+          "neu": 641,
+          "geändert": 44,
+          "entfernt": 0
+        },
+        "produkt/App/": {
+          "vorher": 55,
+          "jetzt": 111,
+          "neu": 56,
+          "geändert": 17,
+          "entfernt": 0
+        },
+        "produkt/inhalte/lernreise/": {
+          "vorher": 2,
+          "jetzt": 101,
+          "neu": 99,
+          "geändert": 1,
+          "entfernt": 0
+        },
+        "produkt/Packages/Sources/TaskEngine/": {
+          "vorher": 27,
+          "jetzt": 267,
+          "neu": 240,
+          "geändert": 12,
+          "entfernt": 0
+        },
+        "produkt/Packages/Tests/": {
+          "vorher": 36,
+          "jetzt": 208,
+          "neu": 172,
+          "geändert": 9,
+          "entfernt": 0
+        }
+      }
+    },
+    {
+      "stichtag": "27.12.2026 23.59.59 MEZ",
+      "stand": "d25e5843238f162e13f030818de6802713773a61",
+      "zeit": "2026-12-27T22:48:10Z",
+      "vergleich": {
+        "produkt/": {
+          "vorher": 673,
+          "jetzt": 976,
+          "neu": 303,
+          "geändert": 188,
+          "entfernt": 0
+        },
+        "produkt/App/": {
+          "vorher": 103,
+          "jetzt": 111,
+          "neu": 8,
+          "geändert": 55,
+          "entfernt": 0
+        },
+        "produkt/inhalte/lernreise/": {
+          "vorher": 72,
+          "jetzt": 101,
+          "neu": 29,
+          "geändert": 17,
+          "entfernt": 0
+        },
+        "produkt/Packages/Sources/TaskEngine/": {
+          "vorher": 137,
+          "jetzt": 267,
+          "neu": 130,
+          "geändert": 64,
+          "entfernt": 0
+        },
+        "produkt/Packages/Tests/": {
+          "vorher": 107,
+          "jetzt": 208,
+          "neu": 101,
+          "geändert": 44,
+          "entfernt": 0
+        }
+      }
+    }
+  ],
+  "vorzählung": {
+    "anzahl": 2783,
+    "packages": 2460,
+    "swiftdata": 57,
+    "ui": 266,
+    "sha256": "9e8454201cf091555ea21a140034693c97dfc99cc2b91599ef2dbbffbfebeb3d",
+    "eingabedateien": 214,
+    "zuvor": "da9fc87832df9e042101024f0afab0e95f0d5dd5",
+    "zusätzlich": 6,
+    "geändert": [
+      "ChnobelUITests.LernmaterialUITests.testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch"
+    ],
+    "entfernt": 0,
+    "offiziell": false
+  },
+  "vorlagen": {
+    "steuerung/werkzeuge/lernreise/ipadfolgen/vorlagen/start-7610d7e.yml": "e28c8acf2409448bce3f84299fc0585b97dfaf5074b6269912157856e33f6158",
+    "steuerung/werkzeuge/lernreise/ipadfolgen/vorlagen/ipad-7610d7e.yml": "a252e3b255c59e56572bca246b387058da775e3f8ee778a56a7dc3087c5bacc4",
+    "steuerung/werkzeuge/lernreise/sammelprobe/vorlagen/lernheft-7610d7e.yml": "19e0fe261caeee4715bd09f172d66dbcb184bffef830e8bb9b5b76f796454efa"
+  },
+  "lokal": {
+    "inhalteUndStruktur": 98,
+    "verteilungMitNachgebildetenGeräteergebnissen": 138,
+    "startkontrollen": 110,
+    "altstandAbgewiesen": 84,
+    "ausgewählteZweige": {
+      "linux": 635,
+      "ipad": 149
+    },
+    "startDurchgeführt": false
+  },
+  "geräteprüfungFürDiesenStand": false,
+  "signiert": false,
+  "hochgeladen": false,
+  "unabhängigeAbnahme": false
+}

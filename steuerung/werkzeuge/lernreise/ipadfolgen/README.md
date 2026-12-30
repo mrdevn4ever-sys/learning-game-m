@@ -1,5 +1,11 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../../../../docs/lehrplan/fachwahl-7610d7e.md)
+
+Für die zwölf Gruppen bleiben die 323 Apple-Kennungen erhalten. Eine Hörprobe hat zusätzliche Schritte. Die [Startprobe](vorlagen/start-7610d7e.yml) und die [Gesamtvorlage](vorlagen/ipad-7610d7e.yml) sind inaktiv und verwenden das Inventar mit 2’783 Definitionen. Keine Ausführung auf Apple-Geräten für diesen Stand belegt.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../../../../docs/lehrplan/uebungszeiten-da9fc87.md)

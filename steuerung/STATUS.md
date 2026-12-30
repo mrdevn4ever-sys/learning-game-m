@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../docs/lehrplan/fachwahl-7610d7e.md)
+
+Die Fachauswahl enthält künftige Termine. Ein verspäteter Zeitgeber verbucht die verbrauchte Lernzeit bis zur Grenze. Die lokale Prüfung erkennt ein bereits gebündeltes Inventar und weist Aufträge mit Matrix ab. 346 lokale Tests bestanden, darunter 138 mit nachgebildeten Befunden. Kein neuer GitHub-Lauf. Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) befand sich um 15.53 Uhr UTC bei den neun Eingabeproben. Der Auftrag hat einen anderen Produktstand. Alle [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../docs/lehrplan/uebungszeiten-da9fc87.md)

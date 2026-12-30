@@ -1,5 +1,11 @@
 # Blocker
 
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../docs/lehrplan/fachwahl-7610d7e.md)
+
+Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) lief um 15.53 Uhr UTC noch. Erst das Ergebnis und die bereits abgedeckten Prüfungen auswerten. Für 7610d7e fehlen die offizielle Inventarmessung, ausgeführte Swift- und Apple-Tests und die unabhängige Abnahme. Der Zugang kann in beide Projekte schreiben. Die Trennung der Prüfberechtigungen ist offen. Signierzugang und App-Store-Connect-Zuordnung sind unbestätigt. Kein verarbeiteter interner TestFlight-Build für diesen Stand.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../docs/lehrplan/uebungszeiten-da9fc87.md)

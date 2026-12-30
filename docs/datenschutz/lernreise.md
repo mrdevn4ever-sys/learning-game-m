@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../lehrplan/fachwahl-7610d7e.md)
+
+Die Fachauswahl entsteht im Arbeitsspeicher aus vorhandenen Heften und Terminen. Für die Lernzeit bleibt das Speicherformat unverändert. Der laufende Zeitabschnitt nutzt eine beim Geräteruhezustand anhaltende Uhr. Bei einem Wechsel wird die Dauer bis zum eingestellten Limit berücksichtigt. Für den Tageswechsel zählt der Beginn des Kalendertags in Zürich. Die Änderung ergänzt weder Exportfelder noch externe Datenflüsse. Das Verhalten bei ausbleibender Meldung des Hintergrundwechsels bleibt am Gerät zu prüfen.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../lehrplan/uebungszeiten-da9fc87.md)

@@ -2,6 +2,13 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](fachwahl-7610d7e.md)
+
+1. Mit einem leeren Testprofil in Luzern, Klasse 1, eine Angabe «Ich brauche noch einen Schritt» in Deutsch und «Ich kann meinen Weg erklären» in Musik speichern. «Heute wiederholen» öffnen. Bei «Alle Fächer» den früheren Termin prüfen, dann zu Musik wechseln und hören. «Alle Fächer» muss den früheren Termin wieder anzeigen. Beim Wechsel zur fälligen Deutsch-Aufgabe darf Musik noch keine fällige Zeile erhalten.
+2. Bei acht Sekunden Rest den Zeitgeber gezielt für neun Sekunden verzögern. Keine neue Eingabe zulassen. App neu öffnen. Die drei Sekunden aus der ersten Fünf-Sekunden-Buchung dürfen nicht zurückkommen. Mit aktiver Pause, Bildschirm sperren, Profilwechsel, Mitternacht in Zürich und zurückgestellter Wanduhr wiederholen. Vorher und nachher aktive Zeit mit einer getrennten Uhr festhalten.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](uebungszeiten-da9fc87.md)

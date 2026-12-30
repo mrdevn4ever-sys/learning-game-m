@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
+
+[App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](fachwahl-7610d7e.md)
+
+Alle 13 nachstehend beschriebenen Kriterien bleiben offen. Bei den Kriterien 2, 8 und 9 sind jetzt Fachauswahl, Vorlesen, Zeitlimit und Profilwechsel zusätzlich zu prüfen. Bei 4 und 6 kommen sechs Pakettests und eine erweiterte Hörprobe hinzu. Die Inventarzählung und die Abwehr von Doppelstarts liefern keine unabhängige Abnahme.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](uebungszeiten-da9fc87.md)
