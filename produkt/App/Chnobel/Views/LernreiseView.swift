@@ -1465,7 +1465,7 @@ struct LernreiseView: View {
                             Text("«" + a.karte.antworten[a.wahl] + "»" + (a.passt ? " passte." : " passte noch nicht."))
                             if a.tonAngefordert { Text("Vorlesen wurde angefragt.") }
                         } else {
-                            Text("Bisher war bei jeder Wahl der Kartentipp geöffnet.")
+                            Text("Bei jeder bestätigten Antwort war der Kartentipp beim Prüfen offen.")
                         }
                         Text("Gemeinsam ausprobieren").font(.subheadline.bold())
                         Text(thema.lektion.anwenden)
@@ -1742,7 +1742,7 @@ struct LernreiseView: View {
     }
 
     private func rückmeldung(_ antwort: Lernreise.Antwort) -> String {
-        if antwort.passt { return antwort.mitTipp ? "Mit Tipp passend gewählt." : "Deine Auswahl passt." }
+        if antwort.passt { return antwort.mitTipp ? "Deine Auswahl passt. Beim Prüfen war der Tipp offen." : "Deine Auswahl passt." }
         return "Hier passt «" + antwort.karte.antworten[antwort.karte.richtig] + "»."
     }
 
@@ -1755,7 +1755,7 @@ struct LernreiseView: View {
                 .accessibilityIdentifier("modul-anzahl")
             Text("Übersprungene Fragen zählen nicht als Antwort.")
         } else {
-            Text("Du hast alle Karten dieser Runde angeschaut. Hier sind deine Antworten.")
+            Text("Du hast alle Antworten dieser Runde bestätigt. Hier kannst du sie nochmals anschauen.")
         }
         Button("Zurück zu den Fächern") { ändern(.beenden) }
             .buttonStyle(.borderedProminent).controlSize(.large)

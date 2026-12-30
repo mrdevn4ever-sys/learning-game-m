@@ -123,9 +123,9 @@ struct LernkompassView: View {
         case .abwechseln:
             return jung ? "Wie wäre es mit einem anderen Fach?" : "Dieses Fach wäre als Abwechslung wieder an der Reihe."
         case .nochEinmal:
-            return jung ? "Schau dir das Beispiel an. Versuch es noch einmal." : "Deine letzte Wahl zu diesem Thema hat nicht gepasst. Schau dir den Weg im Beispiel an oder versuche es gleich nochmals."
+            return jung ? "Schau dir das Beispiel an. Versuch es noch einmal." : "Deine letzte bestätigte Antwort zu diesem Thema passte noch nicht. Schau dir den Weg im Beispiel an oder versuche es gleich nochmals."
         case .mitTipp:
-            return jung ? "Deine Wahl passte. Beim Prüfen war der Tipp offen. Magst du es nochmals versuchen?" : "Bei der letzten passenden Wahl war der Kartentipp offen. Probiere es noch einmal. Der Tipp bleibt erreichbar."
+            return jung ? "Deine Wahl passte. Beim Prüfen war der Tipp offen. Magst du es nochmals versuchen?" : "Deine letzte bestätigte Antwort passte. Beim Prüfen war der Kartentipp offen. Probiere es noch einmal. Der Tipp bleibt erreichbar."
         case .nachAbstand:
             return jung ? "Zeit für eine kleine Wiederholung." : "Nach der Geräteuhr ist es Zeit für eine Wiederholung. Erinnerst du dich noch an den Weg?"
         }
@@ -239,8 +239,8 @@ struct LernkompassView: View {
         case .andereFrage: text = "Andere Frage zum gleichen Thema."
         case .gleicheFrage: text = "Diese Frage kam schon einmal vor."
         }
-        text += thema.letzte.passt ? " Die letzte Wahl passte." : " Die letzte Wahl passte noch nicht."
-        if thema.letzte.mitTipp { text += " Der Kartentipp war offen." }
+        text += thema.letzte.passt ? " Die letzte bestätigte Antwort passte." : " Die letzte bestätigte Antwort passte noch nicht."
+        if thema.letzte.mitTipp { text += " Beim Prüfen war der Kartentipp offen." }
         if thema.letzte.tonAngefordert { text += " Vorlesen angefragt." }
         if let sekunden = thema.abstand, sekunden >= 86_400 {
             text += " Mindestens ein Tag Abstand laut Geräteuhr."
@@ -677,7 +677,7 @@ private struct Tagesauftrag: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text(blatt.weg.frage.titel).font(.headline)
                 Text(blatt.id.art.titel).font(.title.bold()).accessibilityAddTraits(.isHeader)
-                if blatt.bekannt { Text("Du hast diese Aufgabe schon einmal gesehen.") }
+                if blatt.bekannt { Text("Dieser Auftrag war im Tagesheft schon einmal offen.") }
                 Text(blatt.aufgabe).font(.title3).lineSpacing(4)
                     .accessibilityIdentifier("tag-aufgabe")
                 Lesefenster(text: blatt.aufgabe, fach: blatt.weg.frage.fach, ort: "tagesziel")
@@ -891,7 +891,7 @@ struct DenkwegeView: View {
     private func nachPause(_ id: Denkkennung, sicher: Bool, fällig: Bool) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(sicher ? "Nach der Pause" : "Zeitabstand unklar").font(.title.bold()).accessibilityAddTraits(.isHeader)
+                Text(sicher ? "Noch einmal üben" : "Zeitabstand unklar").font(.title.bold()).accessibilityAddTraits(.isHeader)
                 if !fällig || zeitHinweis == id {
                     Text("Die Uhrzeit hat sich geändert. Prüfe die Gerätezeit. Deine Antworten bleiben verdeckt.")
                         .accessibilityIdentifier("denk-zeit")
@@ -946,7 +946,7 @@ struct DenkwegeView: View {
                         .multilineTextAlignment(.leading).padding(8).frame(minHeight: 52)
                     }.buttonStyle(.bordered).accessibilityLabel(g.titel).accessibilityValue(ort)
                 }
-                Text("Im Reisebuch stehen deine bestätigten Wahlen, geöffnete Hilfen und wie sicher du warst. Was du hier nur ausprobierst, wird nicht als Antwort gespeichert.")
+                Text("Das Reisebuch zeigt deine bestätigten Antworten, welche Hilfen du geöffnet hast und ob du «sicher» oder «unsicher» gewählt hast. Was du hier nur ausprobierst, wird nicht als Antwort gespeichert.")
                     .font(.callout)
             }.padding().frame(maxWidth: 680)
         }

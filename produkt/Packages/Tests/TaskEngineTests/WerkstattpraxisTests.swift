@@ -609,4 +609,36 @@ struct WerkstattpraxisTests {
             #expect(eingrenzung.grund.contains("Deine Wahl passte."))
         }
     }
+
+    @Test func andererAuftragBrauchtAndereVerbindungenUndKeineVerstecktenBilder() throws {
+        for ort in Reisekanton.allCases {
+            var streifen = try werkwechsel("technik-6-verbrauch-v2", ort)
+            let neu = streifen
+            #expect(neu.frage.contains("Vier Papierstreifen") && neu.frage.contains("9 cm"))
+            #expect(neu.frage.contains("drei gleichen Überlappungen") && neu.frage.contains("30 cm"))
+            #expect(neu.lesestoff == [neu.frage])
+            let zeigen = streifen.wechseln(.vergleich, von: neu, aktiv: true)
+            let text = try #require(streifen.vergleich)
+            let anzahl = 4, länge = 9, ziel = 30
+            let stellen = anzahl - 1
+            let breite = (anzahl * länge - ziel) / stellen
+            #expect(zeigen && breite == 2 && anzahl * länge - stellen * breite == ziel)
+            #expect(anzahl * länge - stellen * 3 == 27)
+            #expect(text.contains("Jede Überlappung ist \(breite) cm breit."))
+            #expect(text.contains("36 cm minus dreimal 2 cm"))
+            streifen.zudecken()
+            #expect(streifen == neu)
+
+            let dach = try werkwechsel("technik-5-massstab-v2", ort)
+            #expect(dach.frage.contains("je zwei Stecklaschen") && dach.frage.contains("weit auseinander"))
+            #expect(!dach.frage.contains("Modellbank") && dach.vergleich == nil)
+            var bewegung = try werkwechsel("sport-4-beobachtung-v2", ort)
+            let anfang = bewegung
+            #expect(anfang.frage.contains("Stell dir zwei Figuren vor"))
+            let öffnen = bewegung.wechseln(.tipp, von: anfang, aktiv: true)
+            let tipp = try #require(bewegung.tipp)
+            #expect(öffnen && tipp.contains("zweite Schritt") && bewegung.vergleich == nil)
+            #expect(!bewegung.lesestoff.joined().contains("in den Bildern"))
+        }
+    }
 }

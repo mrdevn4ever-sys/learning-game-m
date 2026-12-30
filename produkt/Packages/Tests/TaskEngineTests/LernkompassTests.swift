@@ -573,4 +573,39 @@ struct LernkompassTests {
             #expect(hilfe.berücksichtigt(danach) && !h.verfügbar(hilfe))
         }
     }
+
+    @Test func modulTippErstBeimPruefenBelegtAuchNachUnterbruch() throws {
+        for ort in Reisekanton.allCases {
+            var anfang = Lernreise()
+            if ort != anfang.kanton {
+                try #require(anfang.anwenden(.profil(ort, 1), zeit: t) == true)
+            }
+            let aktion = Lernreise.Aktion.modultestV1(.mathematik, ["modul-v1-B-ma-1-doppelt"])
+            try #require(anfang.anwenden(aktion, zeit: t) == true)
+            let runde = try #require(anfang.runde)
+            let karte = try #require(runde.karte)
+            let wahl = Lernreise.Aktion.wählen(karte.richtig)
+            let abläufe: [[Lernreise.Aktion]] = [[wahl], [wahl, .tipp], [.tipp, wahl]]
+            for ablauf in abläufe {
+                var h = anfang
+                for aktion in ablauf + [.beenden] {
+                    try #require(h.anwenden(aktion, zeit: t + 1) == true)
+                }
+                #expect(h.verlauf.isEmpty && h.modulLernwege.isEmpty)
+                for aktion in [Lernreise.Aktion.fortsetzen(runde.nummer), .prüfen, .weiter, .beenden] {
+                    try #require(h.anwenden(aktion, zeit: t + 2) == true)
+                }
+                let antwort = try #require(h.verlauf.last)
+                #expect(antwort.passt && antwort.mitTipp == ablauf.contains(.tipp))
+                if ablauf.contains(.tipp) {
+                    let weg = try #require(h.modulLernwege.first)
+                    let satz = "Deine Antwort auf die Modulfrage passte. Beim Prüfen war der Tipp offen."
+                    #expect(weg.grund.hasPrefix(satz) && weg.ansage.contains(satz))
+                    #expect(weg.einstieg == .selbst && h.verfügbar(weg))
+                } else {
+                    #expect(h.modulLernwege.isEmpty)
+                }
+            }
+        }
+    }
 }

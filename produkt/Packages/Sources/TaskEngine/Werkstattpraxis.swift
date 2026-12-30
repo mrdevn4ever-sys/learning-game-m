@@ -354,14 +354,14 @@ extension Werkstattpraxis {
                 "Ich belege oben links einen Block aus zwei Reihen mit je zwei Quadraten. Alle Pfeile zeigen nach oben. Die drei Felder der rechten Spalte und die ganze unterste Reihe bleiben frei.")
         case "technik-5-massstab-v2":
             return Werkstattwechsel(
-                "Eine Modellbank wackelt. Wie vergleichst du eine und zwei Stecklaschen bei gleicher Sitzfläche?",
-                "Wenn du bei einer Bank stärker drückst als bei der anderen, was könnte das Wackeln noch erklären?",
-                "Nur die Zahl der Laschen ändert sich. Ich drücke bei beiden Modellen an denselben zwei Stellen gleich leicht auf den Sitz, zuerst links und dann rechts. Ich vergleiche, wie weit sich der Sitz gegenüber den Füssen bewegt.")
+                "Zwei Papierdächer haben je zwei Stecklaschen. Einmal liegen sie eng zusammen, einmal weit auseinander. Wie prüfst du, welches Dach weniger kippt?",
+                "Nur der Abstand der Laschen soll sich ändern. Wo legst du bei beiden Dächern denselben kleinen Radiergummi hin?",
+                "Ich nehme zwei gleich grosse Dächer aus demselben Papier. Die Laschen sitzen jeweils gleich weit links und rechts von der Mitte. Ich lege den Radiergummi ganz links an den Rand. Ich messe, wie weit dieser Rand bei jedem Dach sinkt.")
         case "technik-6-verbrauch-v2":
             return Werkstattwechsel(
-                "Drei Papierstreifen sind je 12 cm lang. Die Reihe soll 30 cm lang werden. Wie breit ist jede der zwei gleichen Überlappungen?",
-                "Um wie viel länger als 30 cm sind die drei Streifen, wenn du sie nur aneinanderlegst? Wie verteilst du den Unterschied auf zwei Verbindungen?",
-                "Dreimal 12 cm sind 36 cm. Damit 30 cm bleiben, müssen insgesamt 6 cm doppelt liegen. Ich teile die 6 cm gleich auf. Jede Überlappung ist 3 cm breit. Zur Probe rechne ich 36 cm minus 3 cm minus 3 cm. Das ergibt 30 cm.")
+                "Vier Papierstreifen sind je 9 cm lang. Die Reihe soll 30 cm lang werden. Wie breit ist jede der drei gleichen Überlappungen?",
+                "Wie lang ist die Reihe ohne Überlappung? Wie verteilst du die überschüssige Länge auf die drei Verbindungen?",
+                "Viermal 9 cm sind 36 cm. Für 30 cm müssen insgesamt 6 cm doppelt liegen. Ich teile 6 cm durch drei. Jede Überlappung ist 2 cm breit. Zur Probe rechne ich 36 cm minus dreimal 2 cm. Das ergibt 30 cm.")
         case "musik-1-paar-v2":
             return Werkstattwechsel(
                 "Vier Schläge. Nur beim zweiten und beim dritten ruft ein Vogel. Bei welchen beiden Schlägen bleibt es still?",
@@ -424,8 +424,8 @@ extension Werkstattpraxis {
                 "Auf dem Plan liegt der Teich links und die Wiese rechts. Der freie Weg führt vom Start nach rechts über die Wiese und von dort zum Ziel vorne.")
         case "sport-4-beobachtung-v2":
             return Werkstattwechsel(
-                "Figur A geht zweimal tief nach links. B geht tief nach links und dann tief nach rechts. Was ändert sich in den Bildern und was bleibt gleich?",
-                "Vergleiche die Richtung der Füsse und die Höhe des Kopfes. Wie viele Schritte hat jede Folge?",
+                "Stell dir zwei Figuren vor. A geht zweimal tief nach links. B geht tief nach links und dann tief nach rechts. Was bleibt gleich, was ändert sich?",
+                "Vergleiche zuerst die Höhe bei beiden Schritten. In welche Richtung geht der zweite Schritt bei A und bei B?",
                 "Beide Figuren machen zwei tiefe Schritte. Der erste geht bei beiden nach links. Nur der zweite ist anders. A geht nach links und B nach rechts.")
         case "sport-5-rhythmus-v2":
             return Werkstattwechsel(
@@ -471,7 +471,7 @@ extension Werkstattpraxis {
         case ("informatik-3-quelle-v2", "Mit dem Bild des schnellsten Busses"):
             return wieder
                 ? "Stell dir zwei Fahrten vor. Derselbe Bus fährt am Morgen und am Abend. Wie unterscheidest du die Fahrten, wenn du nur das Bild des Busses hast?"
-                : "Du siehst einen schnellen Bus auf dem Bild. Welche Angabe fehlt dir, um die Abfahrt an deiner Haltestelle zu prüfen?"
+                : "Du hast das Busbild gewählt. Welche Angabe fehlt dir, um die Abfahrt an deiner Haltestelle zu prüfen?"
         case ("informatik-4-pixel-v2", "Das erste Feld wird leer."):
             return wieder
                 ? "Hebe bei einer Eins einen Finger und lass ihn bei einer Null unten. Was macht dein Finger am Anfang der alten und der neuen Zeile?"

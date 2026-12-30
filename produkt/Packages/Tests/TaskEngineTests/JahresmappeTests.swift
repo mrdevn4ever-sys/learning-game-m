@@ -638,4 +638,140 @@ extension JahresmappeTests {
         sperre(2)
         #expect(r.denkhilfen == r.karte.vertiefung && r.phase == .aufgedeckt)
     }
+
+    /// Die 64 offenen Kontrollfragen wurden von Hand gelöst. Der erwartete
+    /// Antworttext bleibt auch bei einer anderen Reihenfolge der Tasten gleich.
+    /// Weder die Auswertung noch der Lösungsindex liefert den Sollwert.
+    @Test func jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel() throws {
+        let lösungen: [String: String] = [
+            "mathematik-1-praxis-v1": "3 Karten",
+            "deutsch-1-praxis-v1": "Ball und Bett",
+            "nmg-1-praxis-v1": "Der rote Fisch und der rote Käfer.",
+            "informatik-1-praxis-v1": "Rechts, rechts.",
+            "musik-1-praxis-v1": "Punkt, Strich, Strich, Punkt",
+            "gestalten-1-praxis-v1": "Die Form der Linie",
+            "technik-1-praxis-v1": "Eine nach hinten gefaltete Seitenkante",
+            "sport-1-praxis-v1": "Den unteren Weg",
+            "bne-1-praxis-v1": "Blau, Rot, Gelb.",
+            "mathematik-2-praxis-v1": "4 Zehner und 11 Einer",
+            "deutsch-2-praxis-v1": "Roten Ball mit Punkten im Sekretariat abholen.",
+            "nmg-2-praxis-v1": "Neben der Butter liegt eine gelbe Pfütze.",
+            "informatik-2-praxis-v1": "Dieses Heft hat 32 Seiten.",
+            "musik-2-praxis-v1": "Die Punkte wachsen und ihre Mitten bleiben gleich weit auseinander.",
+            "gestalten-2-praxis-v1": "Zu welchem Gegenstand das Rad gehört.",
+            "technik-2-praxis-v1": "Ich halte die Öffnung mit eingelegtem Papierstück nach unten.",
+            "sport-2-praxis-v1": "Der Hase",
+            "bne-2-praxis-v1": "19 Minuten.",
+            "mathematik-3-praxis-v1": "7 Päckchen",
+            "deutsch-3-praxis-v1": "Beim Bären gehst du links zum Luchs.",
+            "englisch-3-praxis-v1": "A green star.",
+            "franzoesisch-3-praxis-v1": "Bonjour ! Je m’appelle Sami. C’est Lina.",
+            "nmg-3-praxis-v1": "Wie viele gleich grosse Felder der zweite Schatten lang ist.",
+            "informatik-3-praxis-v1": "Zweimal «links, links, hinauf».",
+            "musik-3-praxis-v1": "Tief, hoch, tief",
+            "gestalten-3-praxis-v1": "Den Rand der Karte hinter dem Stern",
+            "technik-3-praxis-v1": "Unten, oben, oben, unten",
+            "sport-3-praxis-v1": "Rot wartet, bis beide im Stern sind und Blau bereit ist.",
+            "bne-3-praxis-v1": "Die Klasse kann denselben Rahmen wiederverwenden.",
+            "mathematik-4-praxis-v1": "Wieder 2 dazuzählen",
+            "deutsch-4-praxis-v1": "Noah will das Plakat in der Klasse zeigen.",
+            "englisch-4-praxis-v1": "15 Abzeichen.",
+            "franzoesisch-4-praxis-v1": "Quatre cahiers verts et deux cahiers jaunes, s’il vous plaît.",
+            "nmg-4-praxis-v1": "Beide Gruppen bei gleicher Temperatur vergleichen.",
+            "informatik-4-praxis-v1": "01001",
+            "musik-4-praxis-v1": "Zwei halbe Schläge",
+            "gestalten-4-praxis-v1": "Auf beiden Seiten sieht man dasselbe Streifenmuster am Boot.",
+            "technik-4-praxis-v1": "Gegen den Uhrzeigersinn",
+            "sport-4-praxis-v1": "Der zu Gelb",
+            "bne-4-praxis-v1": "Ja, es bleiben 2 Franken übrig.",
+            "mathematik-5-praxis-v1": "27 Steine",
+            "deutsch-5-praxis-v1": "Wie oft ist jede Gruppe aufgetreten?",
+            "englisch-5-praxis-v1": "Go past the mill to the lake.",
+            "franzoesisch-5-praxis-v1": "Samstag, 9 Uhr, zwölf Kinder.",
+            "nmg-5-praxis-v1": "Auf den beiden Plänen sind gleich viele Kästchen bedeckt.",
+            "informatik-5-praxis-v1": "6 Felder.",
+            "musik-5-praxis-v1": "Beide Zwischenteile sind nun gleich.",
+            "gestalten-5-praxis-v1": "Vor einer schwarzen Fläche",
+            "technik-5-praxis-v1": "8 cm breit und 7 cm hoch",
+            "sport-5-praxis-v1": "Spalte 4, Reihe 5",
+            "bne-5-praxis-v1": "30 Franken und 20 Punkte.",
+            "mathematik-6-praxis-v1": "Um 2 Minuten",
+            "deutsch-6-praxis-v1": "Wir messen bei einer Probe die Lesezeit aller Gruppen und vergleichen sie mit der verfügbaren Zeit.",
+            "englisch-6-praxis-v1": "The show starts at seven thirty. Use door four.",
+            "franzoesisch-6-praxis-v1": "Samedi à onze heures au stade, ça te va ?",
+            "nmg-6-praxis-v1": "Diese zwei Abende lagen im Mittel 1 Grad über dem Vergleichswert.",
+            "informatik-6-praxis-v1": "90 Prozent der befragten Gäste wünschen einen Tauschstand.",
+            "musik-6-praxis-v1": "Das Tempo ist langsamer.",
+            "gestalten-6-praxis-v1": "Ich setze die Uhrzeit in ein eigenes Feld ohne Zweige.",
+            "technik-6-praxis-v1": "Verschluss X mit drei Stücken",
+            "sport-6-praxis-v1": "A zu B, B zu C, C zu B",
+            "bne-6-praxis-v1": "Mehr als die Hälfte der 20 Stimmen entfiel auf A.",
+            "mathematik-1-zug-v1": "4 ins Heft und 5 daneben",
+            "mathematik-5-garten-v1": "5 cm und 2 cm",
+        ]
+        try #require(lösungen.count == 64)
+        try #require(Set(lösungen.keys) == Set(Jahresauftrag.alle.map(\.bezug)))
+        let offen = "Noch keine bestätigte Wahl zur Kontrollfrage."
+        let ja = "Die Wahl passt."
+        let nein = "Die Wahl passt noch nicht."
+        let grenze = "Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt."
+        var zielprofile = 0
+        for ort in Reisekanton.allCases {
+            for a in Jahresauftrag.alle where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                let soll = try #require(lösungen[a.bezug])
+                try #require(a.antworten.count == 2 && a.antworten.filter { $0 == soll }.count == 1)
+                let id = K(ort, a.id, 1)
+                var positiv = 0, negativ = 0, unklar = 0
+                var unzulässig = 0, ausgelassen = 0
+                for hilfen in 0...3 {
+                    for wahl in 0...1 {
+                        var h = Lernreise()
+                        if ort != h.kanton || a.stufe != h.stufe {
+                            try #require(h.anwenden(.profil(ort, a.stufe), zeit: 1) == true)
+                        }
+                        tun(&h, id, .öffnen)
+                        for i in 0..<hilfen { tun(&h, id, .hilfe(i + 1)) }
+                        let richtig = a.antworten[wahl] == soll
+                        // Die Selbstauskunft widerspricht bewusst dem Auswahlergebnis.
+                        let angabe: Jahresmappe.Eindruck = richtig ? .üben : .passt
+                        let folgen: [[S]] = [
+                            [.vorgehen(.planen, nil)], [.wählen(1 - wahl)], [.wählen(wahl)],
+                            [.bestätigen], [.einschätzen(angabe)], [.übertragen, .vergleichen, .rückblick(angabe)]
+                        ]
+                        for (nr, schritte) in folgen.enumerated() {
+                            for schritt in schritte { tun(&h, id, schritt) }
+                            let b = try #require(h.jahresmappe.letzter(a, in: ort))
+                            let bestätigt = nr >= 3
+                            let text = b.bericht
+                            let erwartet = bestätigt
+                                ? "Kontrollfrage · «\(a.antworten[wahl])» " + (richtig ? ja : nein)
+                                : offen
+                            let zeilen = text.components(separatedBy: "\n")
+                            let urteile = zeilen.filter { $0.hasPrefix("Kontrollfrage · ") || $0 == offen }
+                            #expect(urteile == [erwartet] && b.ergebnis == erwartet)
+                            let wert: Bool? = bestätigt ? richtig : nil
+                            #expect(b.passt == wert)
+                            #expect(zeilen.last == grenze && b.hilfe == hilfen)
+                            #expect(zeilen.contains(a.frage) == bestätigt)
+                            #expect(zeilen.contains("Eigener Vergleich · " + angabe.text) == (nr >= 4))
+                            #expect(zeilen.contains("Eigene Angabe zur zweiten Aufgabe · " + angabe.text) == (nr == 5))
+                            if !bestätigt { unklar += 1 }
+                            else if richtig { positiv += 1 }
+                            else { negativ += 1 }
+                            for (aussage, pflicht) in [(ja, bestätigt && richtig), (nein, bestätigt && !richtig)] {
+                                let gefunden = text.components(separatedBy: aussage).count - 1
+                                if pflicht && gefunden == 0 { ausgelassen += 1 }
+                                if gefunden > (pflicht ? 1 : 0) { unzulässig += 1 }
+                            }
+                        }
+                    }
+                }
+                #expect(positiv == 12 && negativ == 12 && unklar == 24)
+                #expect(unzulässig == 0 && ausgelassen == 0, "\(id.id)")
+                print("JAHRESBELEG-V1 \(id.id) \(positiv) \(negativ) \(unklar) \(unzulässig) \(ausgelassen)")
+                zielprofile += 1
+            }
+        }
+        #expect(zielprofile == 124)
+    }
 }

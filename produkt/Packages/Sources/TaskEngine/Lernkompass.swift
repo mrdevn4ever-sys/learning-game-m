@@ -318,8 +318,8 @@ extension Lernkompass.Thema {
         if buch.fertig(start) { titel = "Runde ansehen" }
         else if start.abgegeben || start.schritt > 0 || start.hilfen > 0 || start.lauf > 1 { titel = "Weiterüben" }
         else { titel = "Ausprobieren" }
-        let grund = letzte.passt ? "Die Wahl passte mit geöffnetem Tipp." :
-            (letzte.mitTipp ? "Die Wahl passte noch nicht. Der Tipp war geöffnet." : "Die Wahl passte noch nicht.")
+        let grund = letzte.passt ? "Die bestätigte Antwort passte. Beim Prüfen war der Tipp offen." :
+            (letzte.mitTipp ? "Die bestätigte Antwort passte noch nicht. Beim Prüfen war der Tipp offen." : "Die Wahl passte noch nicht.")
         return Kartenanschluss(id: id, start: start, grund: grund, auftrag: auftrag,
                                taste: titel + " · " + gebiet.titel, quelle: letzte)
     }
@@ -415,7 +415,7 @@ public struct Lektionsweg: Equatable, Sendable {
             werkRückfrage = nil
             einstieg = modul.passt ? .selbst : .mitmachen
             grund = modul.passt
-                ? "Bei der passenden Wahl in der Modulfrage war ein Tipp offen. Probiere den Auftrag."
+                ? "Deine Antwort auf die Modulfrage passte. Beim Prüfen war der Tipp offen. Probiere den Auftrag."
                 : "Diese Wahl in der Modulfrage passte noch nicht. Probiere die Aufgabe mit einzelnen Schritten."
         } else { return nil }
     }
