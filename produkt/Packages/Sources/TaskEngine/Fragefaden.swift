@@ -785,38 +785,60 @@ public extension Lernsuche {
     }
 
     struct Auskunft: Equatable, Sendable {
-        public let antwort: Ergebnis
-        public let sprache, sachwissen: [Lernstation]
-        public let stellen: [Lesestelle]
-        public let faden: Fragefaden?
-        public let vorschläge: [Fragefaden]
+        // Dieselbe Auskunft wird in der Suche und im Hausblatt mehrfach als
+        // Wert weitergegeben. Die umfangreichen, unveränderlichen Daten liegen
+        // nur einmal im Speicher, auch bei mehreren offenen Nachschlagewegen.
+        private struct Inhalt: Equatable, Sendable {
+            let antwort: Ergebnis
+            let sprache, sachwissen: [Lernstation]
+            let stellen: [Lesestelle]
+            let faden: Fragefaden?
+            let vorschläge: [Fragefaden]
+            let fortsetzung: Bool
+            let bild: Bildfund?
+            let vergleich: Kartenvergleich?
+            let lesefragen: [Lesefrage]
+            let leseursprung: Fragefaden?
+            let waage: Rechenwaage?
+        }
+
+        private final class Speicher: Equatable, Sendable {
+            let wert: Inhalt
+
+            init(_ wert: Inhalt) { self.wert = wert }
+
+            static func == (lhs: Speicher, rhs: Speicher) -> Bool {
+                lhs === rhs || lhs.wert == rhs.wert
+            }
+        }
+
+        private let speicher: Speicher
+        public var antwort: Ergebnis { speicher.wert.antwort }
+        public var sprache: [Lernstation] { speicher.wert.sprache }
+        public var sachwissen: [Lernstation] { speicher.wert.sachwissen }
+        public var stellen: [Lesestelle] { speicher.wert.stellen }
+        public var faden: Fragefaden? { speicher.wert.faden }
+        public var vorschläge: [Fragefaden] { speicher.wert.vorschläge }
         public var auswahl: [Wissenskarte] { vorschläge.compactMap(\.karte) }
-        public let fortsetzung: Bool
-        public let bild: Bildfund?
-        public let vergleich: Kartenvergleich?
-        public let lesefragen: [Lesefrage]
+        public var fortsetzung: Bool { speicher.wert.fortsetzung }
+        public var bild: Bildfund? { speicher.wert.bild }
+        public var vergleich: Kartenvergleich? { speicher.wert.vergleich }
+        public var lesefragen: [Lesefrage] { speicher.wert.lesefragen }
         /// Die letzte gelesene Karte ist ein Rückweg, keine Antwort.
         /// Bei einer blossen Wortkorrektur bleibt der Rückweg leer.
-        public let leseursprung: Fragefaden?
-        public let waage: Rechenwaage?
+        public var leseursprung: Fragefaden? { speicher.wert.leseursprung }
+        public var waage: Rechenwaage? { speicher.wert.waage }
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
                          stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
                          fortsetzung: Bool = false, bild: Bildfund? = nil, vergleich: Kartenvergleich? = nil,
                          waage: Rechenwaage? = nil, lesefragen: [Lesefrage] = [],
                          leseursprung: Fragefaden? = nil) {
-            self.antwort = antwort
-            self.sprache = sprache
-            self.sachwissen = sachwissen
-            self.stellen = stellen
-            self.faden = faden
-            self.vorschläge = vorschläge
-            self.fortsetzung = fortsetzung
-            self.bild = bild
-            self.vergleich = vergleich
-            self.waage = waage
-            self.lesefragen = lesefragen
-            self.leseursprung = leseursprung
+            speicher = Speicher(Inhalt(
+                antwort: antwort, sprache: sprache, sachwissen: sachwissen, stellen: stellen,
+                faden: faden, vorschläge: vorschläge, fortsetzung: fortsetzung, bild: bild,
+                vergleich: vergleich, lesefragen: lesefragen, leseursprung: leseursprung, waage: waage
+            ))
         }
     }
 
