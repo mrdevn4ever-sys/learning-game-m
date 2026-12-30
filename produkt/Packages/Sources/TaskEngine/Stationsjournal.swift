@@ -220,6 +220,10 @@ public struct Stationsjournal: Equatable, Sendable {
     }
     private var offen = [Schlüssel: Blatt]()
     private var letzte = [Schlüssel: Int]()
+    // Wie bei «Weiterlernen» zählt nur die Reihenfolge angenommener Schritte.
+    // Beim Laden entsteht dieser Index erneut aus den Stationsereignissen.
+    private var stationsschritte = 0
+    private var letzterSchritt = [Schlüssel: Int]()
     public private(set) var belege = [Beleg]()
     private var letzteZeit: Int64 = 0
     private var veraltetBis = 0
@@ -241,6 +245,15 @@ public struct Stationsjournal: Equatable, Sendable {
         guard id.kanton == kanton, id.code.utf8.count <= 64, let s = Lernstation.finden(id.code),
               s.klasse == klasse, s.passt(in: kanton), kanton.fächer(stufe: klasse).contains(s.fach) else { return false }
         let key = Schlüssel(kanton, id.code)
+        guard ausführen(id, schritt, station: s, schlüssel: key, zeit: zeit) else { return false }
+        stationsschritte += 1
+        letzterSchritt[key] = stationsschritte
+        return true
+    }
+
+    private mutating func ausführen(_ id: Kennung, _ schritt: Schritt, station s: Lernstation,
+                                    schlüssel key: Schlüssel, zeit: Int64) -> Bool {
+        let kanton = id.kanton
         switch schritt {
         case .eigenwegV1(let abruf, let zug):
             guard istAktuell(id), let i = letzte[key] else { return false }
@@ -432,16 +445,34 @@ public struct Stationsjournal: Equatable, Sendable {
         }
     }
 
+    /// Der Vergleich kann noch offen sein, obwohl der Kontrolltermin schon
+    /// erreicht ist. Das Angebot zum Fortsetzen verschiebt keine Wiederholung.
+    public func fortsetzungsziel(_ k: Reisekanton, _ code: String) -> Kennung? {
+        if let b = blatt(k, code) { return b.id }
+        guard let b = letzter(k, code), b.fortsetzungZweitauftrag != nil else { return nil }
+        return b.id
+    }
+
     public func vorschlag(_ auswahl: [Lernstation], _ k: Reisekanton, jetzt: Int64) -> Lernstation? {
         auswahl.min {
-            let links = stand(k, $0.code, jetzt: jetzt).rang
-            let rechts = stand(k, $1.code, jetzt: jetzt).rang
-            if links != rechts { return links < rechts }
-            if links == 0 { return (blatt(k, $0.code)?.start ?? 0) > (blatt(k, $1.code)?.start ?? 0) }
-            if links == 1, let a = termin(k, $0.code, jetzt: jetzt), let b = termin(k, $1.code, jetzt: jetzt) {
+            let links: Stand = fortsetzungsziel(k, $0.code) == nil ? stand(k, $0.code, jetzt: jetzt) : .offen
+            let rechts: Stand = fortsetzungsziel(k, $1.code) == nil ? stand(k, $1.code, jetzt: jetzt) : .offen
+            if links.rang != rechts.rang { return links.rang < rechts.rang }
+            switch links {
+            case .offen:
+                let a = letzterSchritt[Schlüssel(k, $0.code)] ?? 0
+                let b = letzterSchritt[Schlüssel(k, $1.code)] ?? 0
+                return a != b ? a > b : $0.code < $1.code
+            case .fällig:
+                let a = termin(k, $0.code, jetzt: jetzt) ?? Int64.max
+                let b = termin(k, $1.code, jetzt: jetzt) ?? Int64.max
                 return (a, $0.code) < (b, $1.code)
+            case .neu:
+                // Beim ersten Entdecken bleibt die Reihenfolge des Angebots erhalten.
+                return false
+            case .nochmals, .zeitUnklar, .warten:
+                return (letzter(k, $0.code)?.zeit ?? 0, $0.code) < (letzter(k, $1.code)?.zeit ?? 0, $1.code)
             }
-            return (letzter(k, $0.code)?.zeit ?? 0) < (letzter(k, $1.code)?.zeit ?? 0)
         }
     }
 

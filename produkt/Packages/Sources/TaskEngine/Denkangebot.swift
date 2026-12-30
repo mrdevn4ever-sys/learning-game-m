@@ -92,6 +92,12 @@ public struct Denkbeispiel: Equatable, Sendable {
     private let probe: String
     public let schritt: Zwischenschritt
 
+    // Vorlesetaste und VoiceOver verwenden dieselbe Reihenfolge und dieselben Satzgrenzen.
+    private static func satz(_ text: String) -> String {
+        if text.hasSuffix(".") || text.hasSuffix("?") || text.hasSuffix("!") { return text }
+        return text + "."
+    }
+
     /// Nur auf dem offenen Beispielblatt. Kein dritter Wert neben den
     /// bestätigten und den offengelassenen Antworten des Denkbuchs.
     public struct Zwischenschritt: Equatable, Sendable {
@@ -100,8 +106,13 @@ public struct Denkbeispiel: Equatable, Sendable {
         fileprivate let ziel: Int
         fileprivate let hinweise: [String]
 
+        public var wahlansagen: [String] {
+            ["Erste Möglichkeit. " + Denkbeispiel.satz(antworten[0]),
+             "Zweite Möglichkeit. " + Denkbeispiel.satz(antworten[1])]
+        }
+
         public var ansage: String {
-            frage + " Erste Möglichkeit. " + antworten[0] + " Zweite Möglichkeit. " + antworten[1]
+            ([frage] + wahlansagen).joined(separator: " ")
         }
 
         public func rückmeldung(_ wahl: Int?) -> String? {
@@ -122,9 +133,12 @@ public struct Denkbeispiel: Equatable, Sendable {
         self.schritt = schritt
     }
 
+    public var wahlansagen: [String] {
+        antworten.enumerated().map { "Wahl \($0.offset + 1). " + Self.satz($0.element) }
+    }
+
     public var ansage: String {
-        ([grund, frage] + antworten.enumerated().map { "Wahl \($0.offset + 1). " + $0.element })
-            .joined(separator: " ")
+        ([grund, frage] + wahlansagen).joined(separator: " ")
     }
 
     public func rückmeldung(_ wahl: Int?) -> String? {

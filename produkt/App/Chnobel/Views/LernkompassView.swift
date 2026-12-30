@@ -1167,8 +1167,36 @@ private struct Denkseite: View {
         }
     }
 
-    private func zwischenschritt(_ s: Denkbeispiel.Zwischenschritt) -> some View {
-        DisclosureGroup(isExpanded: $schrittOffen) {
+    private func klappe(_ titel: String, symbol: String, kennung: String, offen: Bool,
+                        aktion: @escaping () -> Void) -> some View {
+        Button(action: aktion) {
+            HStack(spacing: 12) {
+                Label(titel, systemImage: symbol).font(.headline).multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
+                Image(systemName: offen ? "chevron.up" : "chevron.down")
+                    .foregroundStyle(Color.accentColor).accessibilityHidden(true)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(titel))
+        .accessibilityValue(Text(offen ? "Geöffnet" : "Geschlossen"))
+        .accessibilityIdentifier(kennung)
+    }
+
+    private func schrittSchliessen() {
+        schrittOffen = false
+        schrittWahl = nil
+    }
+
+    @ViewBuilder private func zwischenschritt(_ s: Denkbeispiel.Zwischenschritt, scroll: ScrollViewProxy) -> some View {
+        klappe("Einen Schritt ausprobieren", symbol: "square.on.square",
+               kennung: "denk-schritt-oeffnen", offen: schrittOffen) {
+            stoppen()
+            if schrittOffen { schrittSchliessen() } else { schrittOffen = true }
+        }
+        if schrittOffen {
             VStack(alignment: .leading, spacing: 12) {
                 Text(s.frage).font(.headline)
                     .accessibilityIdentifier("denk-schritt-frage")
@@ -1176,14 +1204,15 @@ private struct Denkseite: View {
                 ForEach(s.antworten.indices, id: \.self) { i in
                     Button {
                         stoppen()
+                        if schrittWahl == i { schrittFokus = true }
                         schrittWahl = i
-                        schrittFokus = true
                     } label: {
                         Label(s.antworten[i], systemImage: schrittWahl == i ? "record.circle" : "circle")
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                             .multilineTextAlignment(.leading)
                     }
                     .buttonStyle(.bordered)
+                    .accessibilityLabel(Text(s.wahlansagen[i]))
                     .accessibilityAddTraits(schrittWahl == i ? .isSelected : [])
                     .accessibilityIdentifier("denk-schritt-wahl-\(i)")
                 }
@@ -1194,30 +1223,41 @@ private struct Denkseite: View {
                 }
                 taste("Zurück zum Beispiel") {
                     stoppen()
-                    schrittOffen = false
+                    schrittSchliessen()
+                    scroll.scrollTo("denk-extra-frage", anchor: .top)
                     beispielFokus = true
                 }
                 .accessibilityIdentifier("denk-schritt-zurueck")
             }
             .padding(.leading, 8)
-        } label: {
-            Label("Einen Schritt ausprobieren", systemImage: "square.on.square")
-                .frame(minHeight: 44)
-        }
-        .accessibilityIdentifier("denk-schritt-oeffnen")
-        .onChange(of: schrittOffen) {
-            stoppen()
-            if !schrittOffen { schrittWahl = nil }
+            .onChange(of: schrittWahl) {
+                if schrittWahl != nil { schrittFokus = true }
+            }
         }
     }
 
-    private func ausprobieren(_ x: Denkbeispiel) -> some View {
-        DisclosureGroup(isExpanded: $extraOffen) {
+    @ViewBuilder private func ausprobieren(_ x: Denkbeispiel, scroll: ScrollViewProxy) -> some View {
+        klappe("Ein neues Beispiel ausprobieren", symbol: "lightbulb",
+               kennung: "denk-extra-oeffnen", offen: extraOffen) {
+            stoppen()
+            extraOffen.toggle()
+            if !extraOffen {
+                schrittSchliessen()
+                extraWahl = nil
+                extraTipp = false
+            }
+        }
+        if extraOffen {
             VStack(alignment: .leading, spacing: 12) {
                 Text(x.grund)
                 Text("Probiere jede Möglichkeit aus. Deine Wahl hier wird nicht gespeichert.").font(.callout)
                 Text(x.frage).font(.headline).accessibilityFocused($beispielFokus)
-                vorlesen(x.ansage, "Beispiel und Möglichkeiten hören", "extra")
+                    .accessibilityIdentifier("denk-extra-frage").id("denk-extra-frage")
+                if schrittOffen {
+                    vorlesen(x.grund + " " + x.frage, "Beispielfrage hören", "beispielfrage")
+                } else {
+                    vorlesen(x.ansage, "Beispiel und Möglichkeiten hören", "extra")
+                }
                 if extraTipp {
                     Text(x.tipp)
                     vorlesen(x.tipp, "Diesen Tipp hören", "extratipp")
@@ -1227,42 +1267,36 @@ private struct Denkseite: View {
                         extraTipp = true
                     }
                 }
-                zwischenschritt(x.schritt)
-                ForEach(x.antworten.indices, id: \.self) { i in
-                    Button {
-                        stoppen()
-                        extraWahl = i
-                        extraFokus = true
-                    } label: {
-                        Label(x.antworten[i], systemImage: extraWahl == i ? "record.circle" : "circle")
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .multilineTextAlignment(.leading)
-                    }.buttonStyle(.bordered)
-                        .accessibilityAddTraits(extraWahl == i ? .isSelected : [])
-                        .accessibilityIdentifier("denk-extra-\(i)")
+                zwischenschritt(x.schritt, scroll: scroll)
+                if !schrittOffen {
+                    ForEach(x.antworten.indices, id: \.self) { i in
+                        Button {
+                            stoppen()
+                            if extraWahl == i { extraFokus = true }
+                            extraWahl = i
+                        } label: {
+                            Label(x.antworten[i], systemImage: extraWahl == i ? "record.circle" : "circle")
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .multilineTextAlignment(.leading)
+                        }.buttonStyle(.bordered)
+                            .accessibilityLabel(Text(x.wahlansagen[i]))
+                            .accessibilityAddTraits(extraWahl == i ? .isSelected : [])
+                            .accessibilityIdentifier("denk-extra-\(i)")
+                    }
+                    if let text = x.rückmeldung(extraWahl) {
+                        Text(text).accessibilityFocused($extraFokus).accessibilityIdentifier("denk-extra-vergleich")
+                        vorlesen(text, "Vergleich hören", "extravergleich")
+                    }
                 }
-                if let text = x.rückmeldung(extraWahl) {
-                    Text(text).accessibilityFocused($extraFokus).accessibilityIdentifier("denk-extra-vergleich")
-                    vorlesen(text, "Vergleich hören", "extravergleich")
-                }
-            }.frame(maxWidth: .infinity, alignment: .leading)
-        } label: {
-            Label("Ein neues Beispiel ausprobieren", systemImage: "lightbulb")
-                .font(.headline).frame(minHeight: 44)
-        }
-        .accessibilityIdentifier("denk-extra-oeffnen")
-        .onChange(of: extraOffen) {
-            stoppen()
-            if !extraOffen {
-                schrittWahl = nil
-                schrittOffen = false
-                extraWahl = nil
-                extraTipp = false
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onChange(of: extraWahl) {
+                if extraWahl != nil { extraFokus = true }
             }
         }
     }
 
-    @ViewBuilder private func ergebnis(_ beleg: Denkbeleg) -> some View {
+    @ViewBuilder private func ergebnis(_ beleg: Denkbeleg, scroll: ScrollViewProxy) -> some View {
         Text("Deine Rückmeldung " + beleg.text)
             .padding().background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 14))
         vorlesen(ansage?.rückmeldung, "Rückmeldung hören", "beleg")
@@ -1275,7 +1309,7 @@ private struct Denkseite: View {
             if id.gebiet == .wasser {
                 Text("Vergleiche deine Vermutung mit der Beobachtung. Wie würdest du deine Regel jetzt formulieren?")
             }
-            if let beispiel = buch.beispiel(id) { ausprobieren(beispiel) }
+            if let beispiel = buch.beispiel(id) { ausprobieren(beispiel, scroll: scroll) }
             ForEach(buch.rückblick(id)) { blatt in frühereAufgabe(blatt) }
             TimelineView(.periodic(from: .now, by: 30)) { uhr in
                 let jetzt = Int64(uhr.date.timeIntervalSince1970)
@@ -1301,19 +1335,21 @@ private struct Denkseite: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("Runde \(id.lauf) · Aufgabe \(id.schritt + 1) von 3")
-                    .font(.headline).foregroundStyle(.secondary)
-                    .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus)
-                    .accessibilityIdentifier("denk-stand")
-                if fehlt {
-                    Text("Gerade ist kein Ton verfügbar. Alle Aufgaben und Hinweise sind auch als Text da.")
-                        .font(.callout).accessibilityIdentifier("denk-ton-fehlt")
-                }
-                if id.abgegeben, let b = buch.runde(id).last { ergebnis(b) }
-                else { frage }
-            }.padding().frame(maxWidth: 680, alignment: .leading)
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Runde \(id.lauf) · Aufgabe \(id.schritt + 1) von 3")
+                        .font(.headline).foregroundStyle(.secondary)
+                        .accessibilityAddTraits(.isHeader).accessibilityFocused($fokus)
+                        .accessibilityIdentifier("denk-stand")
+                    if fehlt {
+                        Text("Gerade ist kein Ton verfügbar. Alle Aufgaben und Hinweise sind auch als Text da.")
+                            .font(.callout).accessibilityIdentifier("denk-ton-fehlt")
+                    }
+                    if id.abgegeben, let b = buch.runde(id).last { ergebnis(b, scroll: scroll) }
+                    else { frage }
+                }.padding().frame(maxWidth: 680, alignment: .leading)
+            }
         }
         .onAppear { fokus = true }
         .task {
@@ -1336,8 +1372,7 @@ private struct Denkseite: View {
                 extraWahl = nil
                 extraOffen = false
                 extraTipp = false
-                schrittOffen = false
-                schrittWahl = nil
+                schrittSchliessen()
                 frühere = nil
             }
         }

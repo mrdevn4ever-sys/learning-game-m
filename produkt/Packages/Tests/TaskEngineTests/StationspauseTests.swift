@@ -22,6 +22,7 @@ struct StationspauseTests: Stationsprobe {
 
     @Test func alleStationenVomAuftragBisZurZweitenAufgabe() throws {
         var insgesamt = Set<String>()
+        var kontrollen = 0
         for ort in Reisekanton.allCases {
             var gesehen = Set<String>()
             for klasse in 1...6 {
@@ -37,6 +38,7 @@ struct StationspauseTests: Stationsprobe {
                         // gelangen über ihre regulären Schritte zur Kontrollfrage.
                         try vorbereiten(&h, id, s)
                         let auftrag = try einzigeStelle(h, weg, s.titel)
+                        #expect(h.stationen.fortsetzungsziel(ort, s.code) == id)
                         try setze(&h, id, .hilfe(1))
                         let hilfe = try einzigeStelle(h, weg, s.titel)
                         #expect(hilfe.hinweis != auftrag.hinweis)
@@ -47,13 +49,16 @@ struct StationspauseTests: Stationsprobe {
                         #expect(h.stationen.belege.isEmpty)
                         try setze(&h, id, .abgeben(.wahl(s.richtig)))
                         #expect(h.weiterlernen.isEmpty)
+                        #expect(h.stationen.fortsetzungsziel(ort, s.code) == nil)
                         try setze(&h, id, .zweiteÖffnen)
+                        #expect(h.stationen.fortsetzungsziel(ort, s.code) == id)
                         let vergleich = try einzigeStelle(h, weg, s.titel)
                         #expect(vergleich.hinweis != frage.hinweis)
 
                         var neu = h
                         try setze(&h, id, .zweiteAngabe(.unsicher))
                         #expect(h.weiterlernen.isEmpty)
+                        #expect(h.stationen.fortsetzungsziel(ort, s.code) == nil)
                         #expect(h.stationen.belege.count == 1 && h.verlauf.isEmpty)
                         // Ein neuer Versuch sperrt die zuvor offene Einschätzung.
                         let zweite = ID(s.code, ort, 2)
@@ -63,6 +68,8 @@ struct StationspauseTests: Stationsprobe {
                         try setze(&neu, id, .zweiteAngabe(.passt), ok: false)
                         #expect(neu.weiterlernen == [wieder])
                         #expect(neu.stationen.belege.first?.zweite == .verglichen)
+                        #expect(neu.stationen.fortsetzungsziel(ort, s.code) == zweite)
+                        kontrollen += 1
                     }
                 }
             }
@@ -70,6 +77,8 @@ struct StationspauseTests: Stationsprobe {
             insgesamt.formUnion(gesehen)
         }
         #expect(insgesamt.count == 1405)
+        #expect(kontrollen == 2562)
+        print("STATIONSZIEL-V1", insgesamt.count, kontrollen, kontrollen * 5)
     }
 
     @Test func alleMedienauftraegeBleibenJeKantonUndVersuchGetrennt() throws {

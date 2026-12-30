@@ -231,10 +231,8 @@ struct StationenView: View {
     // Ein veralteter Verweis zeigt die Liste, ohne einen Versuch anzulegen.
     private func fortsetzen(_ nr: Stationsjournal.Kennung, in daten: [Lernstation]) {
         guard verfügbar, nr.kanton == kanton, daten.contains(where: { $0.code == nr.code }) else { return }
-        if journal.blatt(kanton, nr.code)?.id == nr ||
-            (journal.istAktuell(nr) && journal.letzter(kanton, nr.code)?.fortsetzungZweitauftrag != nil) {
-            seite = nr
-        }
+        guard journal.fortsetzungsziel(kanton, nr.code) == nr else { return }
+        seite = nr
     }
 
     private func öffnen(_ s: Lernstation) { verlassen(.neu(s)) }
@@ -453,11 +451,21 @@ struct StationenView: View {
                     Text(paartitel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                     Text("Wähle zwei Aufgaben zum selben Thema. Nach einer Pause kannst du sie noch einmal lösen.")
                 } else if let s = journal.vorschlag(liste, kanton, jetzt: jetzt) {
+                    let weiter = journal.fortsetzungsziel(kanton, s.code)
+                    let titel = weiter == nil ? journal.stand(kanton, s.code, jetzt: jetzt).titel : "Fortsetzen"
                     Button {
-                        öffnen(s)
+                        guard phase == .active, verfügbar, !beschäftigt, !schreibtHeft,
+                              seite == nil, s.fach == fach, s.klasse == heft.stufe,
+                              journal.fortsetzungsziel(kanton, s.code) == weiter else { return }
+                        if let weiter {
+                            guard !ungesichert else { return }
+                            fortsetzen(weiter, in: liste)
+                        } else {
+                            öffnen(s)
+                        }
                     } label: {
                         VStack(alignment: .leading, spacing: 8) {
-                            Label(journal.stand(kanton, s.code, jetzt: jetzt).titel, systemImage: "signpost.right.fill")
+                            Label(titel, systemImage: "signpost.right.fill")
                                 .font(.callout.bold())
                             Text(s.titel).font(.title2.bold())
                             Text(s.ziel).foregroundStyle(.primary)

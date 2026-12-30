@@ -177,6 +177,18 @@ struct DenkangebotTests: Stationsprobe {
                 let wert = try #require(soll[g]?[i])
                 try #require(z.antworten.count == 2 && Set(z.antworten).count == 2)
                 #expect(z.antworten.contains(wert))
+                try #require(x.antworten.count == 3)
+                let schritt = g == .menge && i == 0
+                    ? ["Erste Möglichkeit. Sie bleibt gleich.", "Zweite Möglichkeit. Sie wird kleiner."]
+                    : ["Erste Möglichkeit. \(z.antworten[0]).", "Zweite Möglichkeit. \(z.antworten[1])."]
+                let beispiel = ["Wahl 1. \(x.antworten[0]).", "Wahl 2. \(x.antworten[1]).", "Wahl 3. \(x.antworten[2])."]
+                #expect(z.wahlansagen == schritt)
+                #expect(x.wahlansagen == beispiel)
+                #expect(z.ansage == ([z.frage] + schritt).joined(separator: " "))
+                #expect(x.ansage == ([x.grund, x.frage] + beispiel).joined(separator: " "))
+                if g == .stelle && i == 1 {
+                    #expect(z.ansage.hasSuffix("Erste Möglichkeit. 405. Zweite Möglichkeit. 396."))
+                }
                 for (nr, wahl) in z.antworten.enumerated() {
                     let text = try #require(z.rückmeldung(nr))
                     #expect(z.ansage.contains(wahl))

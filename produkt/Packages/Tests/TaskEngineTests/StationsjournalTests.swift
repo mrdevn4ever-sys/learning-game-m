@@ -215,6 +215,95 @@ struct StationsjournalTests {
         #expect(heft.stationen.letzter(.luzern, a.code) == älter)
     }
 
+    @Test func offeneStationenFolgenWeiterlernenAuchNachUhrsprungUndWiedergabe() throws {
+        let a = try #require(Lernstation.finden("MA.1.A.4.a"))
+        let b = try #require(Lernstation.finden("MA.2.A.1.a"))
+        var prüfungen = 0
+        func prüfen(_ heft: Lernreise, _ ziel: Kennung, _ jetzt: Int64, _ erwartet: Stationsjournal.Stand = .offen) throws {
+            var neu = Lernreise()
+            for schritt in heft.schritte {
+                let ok = neu.wiedergeben(schritt)
+                try #require(ok)
+            }
+            try #require(neu == heft)
+            for stand in [heft, neu] {
+                try #require(stand.weiterlernen.first?.weg == .station(ziel, .mathematik))
+                try #require(stand.stationen.fortsetzungsziel(ziel.kanton, ziel.code) == ziel)
+                try #require(stand.stationen.stand(ziel.kanton, ziel.code, jetzt: jetzt) == erwartet)
+                for liste in [[a, b], [b, a], [a, b, a]] {
+                    let vorschlag = stand.stationen.vorschlag(liste, ziel.kanton, jetzt: jetzt)
+                    try #require(vorschlag?.code == ziel.code)
+                    prüfungen += 1
+                }
+            }
+        }
+
+        for ort in Reisekanton.allCases {
+            var heft = Lernreise()
+            if ort != heft.kanton {
+                let gewechselt = heft.anwenden(.profil(ort, 1), zeit: 100)
+                try #require(gewechselt)
+            }
+            let x = Kennung(a.code, ort, 1), y = Kennung(b.code, ort, 1)
+            for liste in [[a, b], [b, a]] {
+                #expect(heft.stationen.vorschlag(liste, ort, jetzt: 100) == liste.first)
+            }
+            try eintragen(&heft, x, [.öffnen])
+            try eintragen(&heft, y, [.öffnen])
+            try prüfen(heft, y, 100)
+            try eintragen(&heft, x, [.hilfe(1)], zeit: 90)
+            ablehnen(&heft, y, [.hilfe(2)], zeit: 210)
+            try prüfen(heft, x, 90)
+
+            // Eine neuere Öffnung desselben Codes im anderen Kanton bleibt dort.
+            let anderer: Reisekanton = ort == .bern ? .luzern : .bern
+            let hin = heft.anwenden(.profil(anderer, 1), zeit: 100)
+            try #require(hin)
+            try eintragen(&heft, Kennung(b.code, anderer, 1), [.öffnen])
+            let zurück = heft.anwenden(.profil(ort, 1), zeit: 100)
+            try #require(zurück)
+            try prüfen(heft, x, 100)
+
+            try eintragen(&heft, x, [.zurFrage, .abgeben(.zahl(.passend))], zeit: 110)
+            // Auch ein direkter Vergleich führt zurück zu genau diesem Versuch.
+            // Der bereits erreichte Kontrolltermin bleibt daneben verfügbar.
+            var direkt = heft
+            try eintragen(&direkt, x, [.zweiteÖffnen], zeit: 120)
+            try prüfen(direkt, x, 120, .nochmals)
+            try prüfen(direkt, x, 110 + tag, .fällig)
+            #expect(direkt.stationen.stand(ort, a.code, jetzt: 110 + tag) == .fällig)
+            #expect(direkt.stationen.wiederholen([a, b], kanton: ort, jetzt: 110 + tag) == [a])
+            #expect(direkt.stationen.einstieg(a, kanton: ort, klasse: 1) == .wählen(x))
+            try eintragen(&direkt, x, [.zweiteAngabe(.unsicher)], zeit: 110 + tag)
+            #expect(direkt.stationen.fortsetzungsziel(ort, a.code) == nil)
+            try prüfen(direkt, y, 110 + tag)
+
+            try eintragen(&heft, x, [.eigenwegV1(.zuerst, .beginnen)], zeit: 120)
+            try prüfen(heft, x, 120)
+            try eintragen(&heft, y, [.zurFrage], zeit: 120)
+            try prüfen(heft, y, 120)
+            try eintragen(&heft, y, [.auswahl, .abgeben(.wahl(b.richtig)), .eigenwegV1(.zuerst, .beginnen)], zeit: 120)
+            try prüfen(heft, y, 120)
+            try eintragen(&heft, x, [.eigenwegV1(.zuerst, .festhalten(.offen)),
+                                      .eigenwegV1(.zuerst, .vergleichen)], zeit: 130)
+            try prüfen(heft, x, 130)
+            try eintragen(&heft, x, [.eigenwegV1(.zuerst, .ohneAngabe)], zeit: 130)
+            try prüfen(heft, y, 130)
+
+            let ab = 130 + tag
+            #expect(heft.stationen.termin(ort, a.code, jetzt: 130) == 110 + tag)
+            #expect(heft.stationen.zweittermin(x, jetzt: 130) == ab)
+            ablehnen(&heft, x, [.eigenwegV1(.nachPause, .beginnen)], zeit: ab - 1)
+            try eintragen(&heft, x, [.eigenwegV1(.nachPause, .beginnen)], zeit: ab)
+            try prüfen(heft, x, ab)
+            try eintragen(&heft, y, [.eigenwegV1(.zuerst, .hilfe(1))], zeit: ab)
+            try prüfen(heft, y, ab)
+            #expect(heft.stationen.vorschlag([a], ort, jetzt: ab) == a)
+        }
+        #expect(prüfungen == 156)
+        print("STATIONSFOLGE-V1", Reisekanton.allCases.count, prüfungen)
+    }
+
     @Test func neustartTrenntKantoneBildprofileUndOffeneBlaetterVomBericht() throws {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: basis) }
