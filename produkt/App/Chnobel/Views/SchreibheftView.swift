@@ -465,6 +465,8 @@ struct FassungenView: View {
     @State private var offen = false
     @State private var index = 0
     @State private var beispiel = false
+    @State private var probe: Änderungsprobe?
+    @AccessibilityFocusState private var übungsfokus: Übungsziel?
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var hier: Bool
 
@@ -475,6 +477,8 @@ struct FassungenView: View {
                 tastaturSchliessen()
                 index = 0
                 beispiel = false
+                probe = nil
+                übungsfokus = nil
                 offen.toggle()
             } label: {
                 Label(offen ? "Vergleich schliessen" : "Änderungen ansehen",
@@ -503,6 +507,8 @@ struct FassungenView: View {
     private func zuklappen() {
         offen = false
         beispiel = false
+        probe = nil
+        übungsfokus = nil
         index = 0
     }
 
@@ -521,8 +527,27 @@ struct FassungenView: View {
             Text(s.art.beispiel).fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier(kennung + "-muster")
         }
-        let hilfe = s.hörtext + (beispiel ? " " + s.art.beispiel : "") + (blatt.schlüssel.map { " " + $0.überarbeiten } ?? "")
-        Zielton(text: hilfe, fach: .deutsch, freigegeben: true, kennung: kennung + "-hinweis-ton") {}
+        Button {
+            guard phase == .active else { return }
+            tastaturSchliessen()
+            if probe == nil {
+                probe = Änderungsprobe(art: s.art, klasse: blatt.klasse)
+                übungsfokus = .anfang
+            } else {
+                probe = nil
+                hier = true
+            }
+        } label: {
+            Label(probe == nil ? "Selbst ausprobieren" : "Zurück zu meiner Stelle",
+                  systemImage: probe == nil ? "rectangle.on.rectangle" : "arrow.uturn.backward")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }.accessibilityIdentifier(kennung + "-probe")
+        if let probe {
+            übung(probe)
+        }
+        let hinweis = s.hörtext + (beispiel ? " " + s.art.beispiel : "") + (blatt.schlüssel.map { " " + $0.überarbeiten } ?? "")
+        Zielton(text: probe?.hörtext ?? hinweis, fach: .deutsch, freigegeben: true,
+                kennung: kennung + "-hinweis-ton", bezeichnung: probe == nil ? nil : "Übung") {}
             .id(index)
         if gesamt > 1 {
             Button("Vorige Stelle") { wechseln(index - 1) }
@@ -532,7 +557,77 @@ struct FassungenView: View {
         }
     }
 
+    private enum Übungsziel: Hashable { case anfang, antwort, tipp, bild }
+
+    @ViewBuilder private func übung(_ p: Änderungsprobe) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Zwei Zeilen zum Üben").font(.headline)
+                .accessibilityAddTraits(.isHeader).accessibilityFocused($übungsfokus, equals: .anfang)
+                .accessibilityIdentifier(kennung + "-probe-titel")
+            Text("Nur ein Beispiel. Deine Texte bleiben so, wie sie sind.").font(.callout)
+            Text("Vorher").font(.subheadline.bold())
+            Text(p.vorher).accessibilityIdentifier(kennung + "-probe-alt")
+            Text("Jetzt").font(.subheadline.bold())
+            Text(p.nachher).accessibilityIdentifier(kennung + "-probe-neu")
+            if let hilfe = p.lesehilfe { Text(hilfe).font(.callout) }
+            Text(p.frage).font(.headline).accessibilityIdentifier(kennung + "-probe-frage")
+            if !p.fertig {
+                ForEach(p.auswahl.indices, id: \.self) { i in
+                    Button {
+                        guard phase == .active, probe == p else { return }
+                        probe?.wählen(i)
+                        übungsfokus = .antwort
+                    } label: {
+                        Text(p.auswahl[i]).multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    }.accessibilityIdentifier(kennung + "-probe-wahl-\(i)")
+                }
+            }
+            if let text = p.meldung {
+                Text(text).font(.headline)
+                    .accessibilityFocused($übungsfokus, equals: .antwort)
+                    .accessibilityIdentifier(kennung + "-probe-meldung")
+            }
+            if let tipp = p.tipp {
+                Text(tipp).accessibilityFocused($übungsfokus, equals: .tipp)
+                    .accessibilityIdentifier(kennung + "-probe-tipp")
+            }
+            if let bild = p.bild {
+                Text(bild).accessibilityFocused($übungsfokus, equals: .bild)
+                    .accessibilityIdentifier(kennung + "-probe-bild")
+            }
+            if let vergleich = p.vergleich, let weiter = p.weiter {
+                Text(vergleich).accessibilityIdentifier(kennung + "-probe-grund")
+                Text("Und bei dir?").font(.headline)
+                Text(weiter).accessibilityIdentifier(kennung + "-probe-weiter")
+                Button("Ein anderes Beispiel") {
+                    guard phase == .active, probe == p, let neu = p.anderesBeispiel() else { return }
+                    probe = neu
+                    übungsfokus = .anfang
+                }.accessibilityIdentifier(kennung + "-probe-wechsel")
+            } else {
+                if p.hilfen < 2 {
+                    Button(p.hilfen == 0 ? "Ein Tipp" : "Anders ausprobieren") {
+                        guard phase == .active, probe == p else { return }
+                        probe?.helfen()
+                        übungsfokus = p.hilfen == 0 ? .tipp : .bild
+                    }.accessibilityIdentifier(kennung + "-probe-hilfe")
+                }
+                Button("Antwort und Grund zeigen") {
+                    guard phase == .active, probe == p else { return }
+                    probe?.zeigen()
+                    übungsfokus = .antwort
+                }.accessibilityIdentifier(kennung + "-probe-zeigen")
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(12)
+        .background(Color.accentColor.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+    }
+
     private func wechseln(_ i: Int) {
+        probe = nil
+        übungsfokus = nil
         index = i
         beispiel = false
         hier = true
