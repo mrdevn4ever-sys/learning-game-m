@@ -1,6 +1,6 @@
 # Himmel und Wetter · Sätze und Bilder
 
-[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84)
+[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9)
 
 Welche dieser sechs Möglichkeiten passt? Nenne sie oder zeige auf ihr Bild.
 

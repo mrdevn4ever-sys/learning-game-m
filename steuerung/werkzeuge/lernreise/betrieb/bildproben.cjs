@@ -1,6 +1,6 @@
 'use strict';
 
-// Neunzehn einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
+// Einundzwanzig einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
 // Ausgabe ohne Gerätemerkmale, Textinhalte, Pfade oder Xcode-Rohprotokoll.
 const { einzeltest } = require('./simulator.cjs');
 const { existsSync, readFileSync } = require('node:fs');
@@ -26,7 +26,9 @@ const proben = [
     'LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen',
     'LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung',
     'LernmaterialUITests/testHausKurzaufgabeMitFachwechselUndFrischemBlatt',
-    'LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema'
+    'LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema',
+    'LernmaterialUITests/testHausSkizzeStricheUndTextGetrenntBerichtigen',
+    'LernmaterialUITests/testHausSkizzeNachSpeichernWiederOeffnen'
 ].map(t => 'ChnobelUITests/' + t);
 
 // Gleiche Grenze wie im vollständigen iPad-Abgleich. Kinder eines
@@ -107,8 +109,8 @@ function befehl(programm, args, timeout) {
 }
 
 function ausführen(sha, temp, ziel, aufruf) {
-    // 19 Einzelproben mit je zwei Auswertungen und vier Git-Aufrufe
-    // ergeben zusammen höchstens 218 Minuten Prozessbudget.
+    // 21 Einzelproben mit je zwei Auswertungen und vier Git-Aufrufe
+    // ergeben zusammen 240 Minuten und 40 Sekunden Prozessbudget.
     function start(programm, args) {
         return aufruf(programm, args, programm === 'xcodebuild' ? 600000 : 40000);
     }
@@ -164,12 +166,12 @@ function ausführen(sha, temp, ziel, aufruf) {
             eintrag.bestanden = !eintrag.zuordnungUnklar && !eintrag.startzeilen &&
                 eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle neunzehn
+            // Nur der feste Schrittname gelangt in den Bericht. Alle 21
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 19 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === 21 && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 

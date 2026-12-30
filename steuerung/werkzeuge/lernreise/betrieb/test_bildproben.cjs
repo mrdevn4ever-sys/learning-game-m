@@ -29,10 +29,12 @@ assert.deepEqual(proben, [
     'LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen',
     'LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung',
     'LernmaterialUITests/testHausKurzaufgabeMitFachwechselUndFrischemBlatt',
-    'LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema'
+    'LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema',
+    'LernmaterialUITests/testHausSkizzeStricheUndTextGetrenntBerichtigen',
+    'LernmaterialUITests/testHausSkizzeNachSpeichernWiederOeffnen'
 ].map(id => 'ChnobelUITests/' + id));
-assert.equal(new Set(proben).size, 19);
-for (const i of [-1, 1.5, 19, '9', null]) assert.equal(prüfen(i, 0, status, baum(proben[0])), false);
+assert.equal(new Set(proben).size, 21);
+for (const i of [-1, 1.5, 21, '9', null]) assert.equal(prüfen(i, 0, status, baum(proben[0])), false);
 for (const [i, id] of proben.entries()) {
     const t = baum(id);
     assert.equal(prüfen(i, 0, status, t), true);
@@ -64,10 +66,11 @@ function fehlermeldung(nr, ort, datei, suite, name) {
         '] : PRIVAT ' + ziel + ' synthetischer Profiltext';
 }
 
-const verzögert = ['xcodebuild', 'summary', 'tests', 'xcodebuild'];
+const verzögert = ['xcodebuild', 'summary', 'tests', 'xcodebuild', 'summary', 'tests'];
+const vertauscht = [17, 18, 15, 16, 20, 19];
 const zeitfehler = { status: 0, error: { code: 'ETIMEDOUT', message: 'PRIVAT ' + ziel } };
 let läufe = 0;
-function lauf(störung) {
+function lauf(störung, fremdeProbe) {
     läufe++;
     const aufrufe = [];
     const grenzen = [];
@@ -88,10 +91,10 @@ function lauf(störung) {
             if (störung === 'Zeit' + nummer && verzögert[nummer - 15] === cmd) return zeitfehler;
             if (störung === 'Verwechselt' + nummer) {
                 // Gleiche Suite und gleicher Lernweg, aber die jeweils andere Methode.
-                const andere = nummer < 17 ? nummer + 2 : nummer - 2;
+                const andere = vertauscht[nummer - 15];
                 return { status: 0, stderr: fehlermeldung(andere, 67) };
             }
-            if (nummer >= 9 && störung === 'Einzelfall' + nummer) {
+            if (störung === 'Einzelfall' + nummer) {
                 const fehler = fehlermeldung(nummer, 67);
                 return { status: 65, stdout: fehler, stderr: fehler + '\r\n' + fehlermeldung(nummer, 22) };
             }
@@ -138,7 +141,8 @@ function lauf(störung) {
         const kinder = nummer === 7 && (störung === 'Laufzeitwarnung' || störung === 'Unterknoten im Testfall') ?
             [{ nodeType: störung === 'Laufzeitwarnung' ? 'Runtime Warning' : 'PRIVAT ' + ziel,
                 result: 'Passed', name: 'PRIVAT ' + ziel }] : [];
-        const antwort = args[3] === 'summary' ? status : baum(proben[nummer], kinder);
+        const probe = störung === 'Fremdbaum' + nummer ? fremdeProbe : nummer;
+        const antwort = args[3] === 'summary' ? status : baum(proben[probe], kinder);
         if (störung === 'Zeit' + nummer && verzögert[nummer - 15] === args[3]) {
             return { ...zeitfehler, stdout: JSON.stringify(antwort) };
         }
@@ -150,10 +154,10 @@ function lauf(störung) {
         const git = [['git', 40000], ['git', 40000]];
         assert.deepEqual(grenzen, [...git, ...proben.flatMap(() =>
             [['xcodebuild', 600000], ['xcrun', 40000], ['xcrun', 40000]]), ...git]);
-        assert.equal(grenzen.reduce((summe, [, ms]) => summe + ms, 0), 218 * 60000);
+        assert.equal(grenzen.reduce((summe, [, ms]) => summe + ms, 0), 240 * 60000 + 40000);
     }
     assert.equal(stand, 2);
-    assert.equal(ergebnis.resultate.length, 19);
+    assert.equal(ergebnis.resultate.length, 21);
     assert.deepEqual(ergebnis.resultate.map(e => e.fall), proben);
     assert.doesNotMatch(JSON.stringify(ergebnis), /PRIVAT|Privat|33333333-|Profiltext|\.swift|\/tmp\/|\.xcresult/);
     assert.equal(ergebnis.freigabe, false);
@@ -183,13 +187,13 @@ for (const grund of ['Laufzeitwarnung', 'Unterknoten im Testfall']) {
     assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== 7));
     assert.equal(r.resultate[7].baumhinweis, grund);
 }
-for (const nr of [9, 10, 11, 12, 13, 14, 15, 16, 17, 18]) {
+for (const nr of [3, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]) {
     const r = lauf('Einzelfall' + nr);
     assert.equal(r.bestanden, false);
     assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== nr));
     assert.deepEqual(r.resultate[nr].zeilen, [22, 67]);
 }
-for (const nr of [15, 16, 17, 18]) {
+for (const nr of [15, 16, 17, 18, 19, 20]) {
     for (const grund of ['Zeit', 'Verwechselt']) {
         const r = lauf(grund + nr);
         assert.equal(r.bestanden, false);
@@ -198,6 +202,19 @@ for (const nr of [15, 16, 17, 18]) {
         assert.deepEqual(e.zeilen, []);
         if (grund === 'Zeit') assert.equal(e.schritt, verzögert[nr - 15]);
         else assert.equal(e.zuordnungUnklar, true);
+    }
+}
+// Die bisherige Entwurfsprobe und die zwei Hausblattproben dürfen
+// einander selbst bei grüner Zusammenfassung nie ersetzen.
+const skizzen = [3, 19, 20];
+for (const nr of skizzen) {
+    for (const fremd of skizzen) {
+        if (nr === fremd) continue;
+        const r = lauf('Fremdbaum' + nr, fremd);
+        assert.equal(r.bestanden, false);
+        assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== nr));
+        assert.equal(r.resultate[nr].schritt, 'abgleich');
+        assert.deepEqual(r.resultate[nr].zeilen, []);
     }
 }
 for (const grund of ['Start', 'Beide', 'AndereSuite', 'AndereMethode', 'AndereDatei', 'FalscheStelle',
@@ -215,5 +232,5 @@ for (const grund of ['Start', 'Beide', 'AndereSuite', 'AndereMethode', 'AndereDa
         assert.equal(e.startzeilen, undefined);
     }
 }
-assert.equal(läufe, 41);
-console.log('BILDPROBEN-TEST-V7', proben.length, läufe);
+assert.equal(läufe, 54);
+console.log('BILDPROBEN-TEST-V8', proben.length, läufe);
