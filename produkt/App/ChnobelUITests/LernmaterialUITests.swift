@@ -1051,6 +1051,11 @@ final class LernmaterialUITests: XCTestCase {
         tippe("tag-pause", app)
         XCTAssertTrue(element("tag-aufgabe", app).waitForNonExistence(timeout: 8))
         tippe("weiter-mehr", app)
+        eingeben("weiter-suche", "Modultest", app)
+        XCTAssertTrue(element("weiter-zuletzt", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde("weiter-runde-1", app).label.contains("Mathematik"))
+        tippe("weiter-alle", app)
+        XCTAssertTrue(finde("weiter-zuletzt", app).exists)
         tippe("weiter-runde-1", app)
         XCTAssertEqual(finde("lernreise-frage", app).label, frage)
         XCTAssertEqual(finde("lernreise-hilfe", app).label, tipp)
@@ -3778,10 +3783,18 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("versuch-text-2", app).exists)
     }
 
-    @MainActor private func entwürfeNachZeitpause() {
+    @MainActor private func pausenprobeStarten(mitSachweg: Bool) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--uitest-entwuerfe"]
+        if mitSachweg {
+            app.launchArguments += ["sachweg", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        }
         öffneLernreiseBeimStart(app)
+        return app
+    }
+
+    @MainActor private func entwürfeNachZeitpause() {
+        let app = pausenprobeStarten(mitSachweg: false)
         tippe("lernreise-schreibheft", app)
         tippe("schreibheft-pause-verwerfen", app)
         let zurück = app.alerts.buttons["Abbrechen"]
@@ -5820,6 +5833,22 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("sach-anfang-suchen", app).exists)
         XCTAssertTrue(finde("sach-text", app).label.contains("Perlen"))
         XCTAssertFalse(element("sach-vergleich", app).exists)
+        app.terminate()
+
+        // Der Sprung muss auch beim Pausenentwurf ohne Suchgeste gelingen.
+        let pause = pausenprobeStarten(mitSachweg: true)
+        defer { pause.terminate() }
+        tippe("lernreise-hausaufgaben", pause)
+        tippe("haus-pause-oeffnen", pause)
+        direktErreichbar("haus-sach-weiter", pause)
+        element("haus-sach-weiter", pause).tap()
+        let geschichte = element("sach-text", pause)
+        XCTAssertTrue(geschichte.waitForExistence(timeout: 8))
+        XCTAssertTrue(geschichte.label.contains("Badi"))
+        XCTAssertTrue(element("sach-links", pause).waitForExistence(timeout: 8))
+        XCTAssertTrue(element("sach-rechts", pause).waitForExistence(timeout: 8))
+        XCTAssertFalse(element("sach-anfang-suchen", pause).exists)
+        XCTAssertFalse(element("sach-vergleich", pause).exists)
     }
 
     @MainActor func testTermblattMitKommaUndNegativerKorrektur() {

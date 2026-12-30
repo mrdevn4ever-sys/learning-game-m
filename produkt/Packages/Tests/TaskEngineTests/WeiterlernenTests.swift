@@ -46,6 +46,8 @@ struct WeiterlernenTests {
         h = try neuLaden(h)
         let offen = try #require(h.weiterlernen.first)
         #expect(offen.weg == .satz(code, 1) && offen.hinweis.contains("zweiten Satz"))
+        #expect(offen.fach == .englisch)
+        #expect(!offen.ansage.contains(code) && !offen.ansage.lowercased().contains("touch"))
         #expect(!(offen.titel + offen.hinweis).lowercased().contains("touch"))
         try schreibe(&h, .profil(.luzern, 6))
         #expect(h.weiterlernen.isEmpty)
@@ -118,6 +120,15 @@ struct WeiterlernenTests {
             .frei(frei), .ziel(id), .jahr(jahr), .tag(tag), .runde(1)]
         #expect(h.weiterlernen.map(\.weg) == wege)
         #expect(Set(h.weiterlernen.map(\.id)).count == 8)
+        let fächer: [Reisefach?] = [nil, .informatik, s.fach, .mathematik, .mathematik, a.fach, .mathematik, .mathematik]
+        #expect(h.weiterlernen.map(\.fach) == fächer)
+        let offen = h.weiterlernen
+        #expect(Weiterstelle.sichtbar(offen, ausgeklappt: true, suche: "Bild", fach: .mathematik).isEmpty)
+        #expect(Weiterstelle.sichtbar(offen, ausgeklappt: true, suche: "Gleiches Bild").first == offen.first)
+        #expect(Weiterstelle.sichtbar(offen, ausgeklappt: true, suche: "", fach: .englisch) == offen)
+        #expect(Weiterstelle.sichtbar(offen, ausgeklappt: false, suche: "xyz", fach: .mathematik) == offen)
+        let einziges = Array(offen.prefix(1))
+        #expect(Weiterstelle.sichtbar(einziges, ausgeklappt: true, suche: "xyz", fach: .deutsch) == einziges)
         try schreibe(&h, .tageszielV1(tag, .vergleichen), 0)
         let vorher = h
         #expect(h.anwenden(.freiversuchV1(frei, .hilfe(2)), zeit: 1000) == false)
@@ -297,5 +308,41 @@ struct WeiterlernenTests {
         #expect(Weiterstelle.treffer(in: s, suche: "nichtvorhanden96337").isEmpty)
         let neu = try neuLaden(h)
         #expect(Weiterstelle.treffer(in: neu.weiterlernen, suche: erste.titel).first == erste)
+    }
+
+    @Test func fachsucheNachNeustartInAllenKlassenOhneHilfetexte() throws {
+        var fälle = 0, aufträge = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                let fächer = ort.fächer(stufe: klasse)
+                var h = Lernreise()
+                if h.kanton != ort || h.stufe != klasse { try schreibe(&h, .profil(ort, klasse)) }
+                var wege: [Reisefach: [Weiterstelle.Weg]] = [:]
+                for a in Jahresauftrag.alle where a.stufe == klasse && fächer.contains(a.fach) {
+                    let id = h.jahresmappe.nächsteKennung(a, in: ort)
+                    try schreibe(&h, .jahresauftragV1(id, .öffnen))
+                    try schreibe(&h, .jahresauftragV1(id, .hilfe(1)))
+                    wege[a.fach, default: []].insert(.jahr(id), at: 0)
+                    aufträge += 1
+                }
+                let alle = try neuLaden(h).weiterlernen
+                #expect(alle == h.weiterlernen)
+                #expect(Weiterstelle.fächer(in: alle) == fächer)
+                for fach in fächer {
+                    let auswahl = Weiterstelle.sichtbar(alle, ausgeklappt: true, suche: " Jahresauftrag ", fach: fach)
+                    let erwartet = try #require(wege[fach])
+                    #expect(auswahl.map(\.weg) == erwartet)
+                    let gesucht = Weiterstelle.treffer(in: alle, suche: fach.titel.uppercased())
+                    for stelle in auswahl {
+                        #expect(gesucht.contains(stelle) && stelle.fach == fach)
+                        #expect(stelle.ansage.localizedStandardContains(fach.titel))
+                        #expect(!stelle.ansage.contains(stelle.hinweis))
+                    }
+                    fälle += 1
+                }
+            }
+        }
+        #expect(fälle == 120 && aufträge == 124)
+        print("WEITERFACH-V1", fälle, aufträge)
     }
 }

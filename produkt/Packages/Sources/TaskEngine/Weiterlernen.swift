@@ -26,16 +26,47 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
     }
 
     /// Ohne erreichbares Suchfeld darf kein alter Filter die letzte Aufgabe verstecken.
-    public static func sichtbar(_ stellen: [Self], ausgeklappt: Bool, suche: String) -> [Self] {
+    public static func sichtbar(_ stellen: [Self], ausgeklappt: Bool, suche: String, fach: Reisefach? = nil) -> [Self] {
         guard ausgeklappt, stellen.count > 1 else { return stellen }
-        return treffer(in: stellen, suche: suche)
+        let auswahl: [Self]
+        if let fach, stellen.contains(where: { $0.fach == fach }) {
+            auswahl = stellen.filter { $0.fach == fach }
+        } else {
+            auswahl = stellen
+        }
+        return treffer(in: auswahl, suche: suche)
+    }
+
+    public static func fächer(in stellen: [Self]) -> [Reisefach] {
+        let offen = Set(stellen.compactMap(\.fach))
+        return Reisefach.allCases.filter { offen.contains($0) }
     }
 
     public static func treffer(in stellen: [Self], suche: String) -> [Self] {
         let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
-        return wort.isEmpty ? stellen : stellen.filter { $0.titel.localizedStandardContains(wort) }
+        return wort.isEmpty ? stellen : stellen.filter {
+            $0.titel.localizedStandardContains(wort) ||
+                $0.fach?.titel.localizedStandardContains(wort) == true ||
+                $0.fach?.rawValue.localizedStandardContains(wort) == true
+        }
     }
 
+    /// Nur die Bezeichnung der Aufgabe vorlesen. Weder Hilfen und
+    /// Prüfhinweise noch interne Stationsnummern gehören in die Ansage.
+    public var ansage: String {
+        let name: String
+        switch weg {
+        case .satz: name = "Satzbau · Zweiter Satz"
+        case .deutschpaar(let k): name = Lernstation.finden(k.code)?.titel ?? "Zwei Deutschaufgaben"
+        default: name = titel
+        }
+        if let fach, !name.localizedStandardContains(fach.titel) {
+            return fach.titel + ". " + name
+        }
+        return name
+    }
+
+    public let fach: Reisefach?
     public let weg: Weg
     public let kanton: Reisekanton
     public let klasse: Int
@@ -101,13 +132,13 @@ extension Lernreise {
             let art = b.istModultest ? "Modultest" : b.wiederholung ? "Wiederholen" :
                 b.vertiefung ? "Vertiefen" : "Karten"
             let stand = "Karte \(b.index + 1) von \(b.karten.count)."
-            unterbrüche[.runde(b.nummer)] = stelle(.runde(b.nummer), art + " · " + k.fach.titel,
+            unterbrüche[.runde(b.nummer)] = stelle(.runde(b.nummer), k.fach, art + " · " + k.fach.titel,
                 stand + Self.wahltext(b.tipp, b.wahl, b.abgabe != nil))
         case .fortsetzen(let n):
             unterbrüche[.runde(n)] = nil
         case .ausflugV1(let ort, let klasse, _, _):
             unterbrüche[.ausflug(ort, klasse)] = album.offen(ort, klasse).map {
-                stelle(.ausflug($0.nummer), "Meine Reise nach Luzern", $0.hinweis)
+                stelle(.ausflug($0.nummer), nil, "Meine Reise nach Luzern", $0.hinweis)
             }
         case .bildwegV1(let ort, let klasse, _, _):
             let key = Unterbruch.bild(ort, klasse)
@@ -117,12 +148,18 @@ extension Lernreise {
             }
             let stand = b.zweiterDurchgang ? "Noch einmal. Bild \(b.position - 5) von \(b.umfang - 6)." :
                 "Bild \(b.position + 1) von 6."
-            unterbrüche[key] = stelle(.bild(b.nummer), b.spiel.titel,
+            let fach: Reisefach?
+            switch b.spiel {
+            case .menge, .reihe: fach = .mathematik
+            case .wort(let f), .satz(let f): fach = f
+            case .paar, .rätsel: fach = nil
+            }
+            unterbrüche[key] = stelle(.bild(b.nummer), fach, b.spiel.titel,
                 stand + Self.wahltext(b.hilfe, b.wahl, b.abgabe != nil))
         case .tageszielV1(let id, _):
             let b = tagesheft.aktiv(kanton, klasse: stufe)
             unterbrüche[.tag(kanton, stufe)] = b.map {
-                stelle(.tag(id), "Tagesziel · " + $0.weg.frage.titel,
+                stelle(.tag(id), $0.weg.frage.fach, "Tagesziel · " + $0.weg.frage.titel,
                        $0.vergleich ? "Schau dir den Beispielweg noch einmal an." : id.art.titel)
             }
         case .zielwegV1(let id, _), .zielwegV2(let id, _):
@@ -137,11 +174,11 @@ extension Lernreise {
                 unterbrüche[key] = nil
                 return
             }
-            unterbrüche[key] = stelle(.forschen(b.id), "Forscherfall · " + b.runde.fall.titel, b.hinweis)
+            unterbrüche[key] = stelle(.forschen(b.id), b.runde.fall.fach, "Forscherfall · " + b.runde.fall.titel, b.hinweis)
         case .spracheV1(let ort, _, _, .satzV1(let code, let nr, _)):
             let key = Unterbruch.satz(ort, code)
             if !nr.isMultiple(of: 2), let s = Lernstation.finden(code) {
-                unterbrüche[key] = stelle(.satz(code, nr), "Satzbau · " + s.fach.titel + " · " + code,
+                unterbrüche[key] = stelle(.satz(code, nr), s.fach, "Satzbau · " + s.fach.titel + " · " + code,
                     "Der erste Satz ist im Heft. Mach mit dem zweiten Satz weiter.")
             } else {
                 unterbrüche[key] = nil
@@ -149,19 +186,19 @@ extension Lernreise {
         case .deutschpaarV1(let id, _):
             unterbrüche[.deutschpaar(kanton, id.code)] = deutschjournal.blatt(kanton, id.code).map {
                 let art = Deutschvertiefung.finden(id.code)?.bereich ?? "Deutsch"
-                return stelle(.deutschpaar($0.id), art + " · " + id.code, $0.hinweis)
+                return stelle(.deutschpaar($0.id), .deutsch, art + " · " + id.code, $0.hinweis)
             }
         case .medienfolgeV1(let id, _):
             let key = Unterbruch.medienfolge(kanton, id.code)
             if let a = Medienfolge.finden(id.code), let b = medienmappe.letztes(kanton, id.code), !b.fertig {
-                unterbrüche[key] = stelle(.medienfolge(id), "Medienlabor · " + a.titel, b.nächsterSchritt)
+                unterbrüche[key] = stelle(.medienfolge(id), .informatik, "Medienlabor · " + a.titel, b.nächsterSchritt)
             } else {
                 unterbrüche[key] = nil
             }
         case .klassenratV1(let id, _):
             let key = Unterbruch.klassenrat(kanton, stufe, id.thema)
             if let r = Ratsfall.finden(stufe, id.thema), let b = ratsbuch.letztes(kanton, r), !b.fertig {
-                unterbrüche[key] = stelle(.klassenrat(id), "Klassenrat · " + r.titel, b.weiter)
+                unterbrüche[key] = stelle(.klassenrat(id), .bne, "Klassenrat · " + r.titel, b.weiter)
             } else {
                 unterbrüche[key] = nil
             }
@@ -169,13 +206,13 @@ extension Lernreise {
             let key = Unterbruch.zahlenaufgabe(kanton, id.code)
             if let b = zahlenheft.letztes(kanton, id.code), !b.fertig {
                 let titel = Zahlenauftrag.finden(id.code)?.titel ?? id.code
-                unterbrüche[key] = stelle(.zahlenaufgabe(id), "Zahlenaufgabe · " + titel, b.fortsetzung)
+                unterbrüche[key] = stelle(.zahlenaufgabe(id), .mathematik, "Zahlenaufgabe · " + titel, b.fortsetzung)
             } else {
                 unterbrüche[key] = nil
             }
         case .mathepaarV1(let id, _):
             unterbrüche[.mathepaar(kanton, id.code)] = mathejournal.blatt(kanton, id.code).map {
-                stelle(.mathepaar($0.id), "Mathe vertiefen · " + (Lernstation.finden(id.code)?.titel ?? id.code), $0.hinweis)
+                stelle(.mathepaar($0.id), .mathematik, "Mathe vertiefen · " + (Lernstation.finden(id.code)?.titel ?? id.code), $0.hinweis)
             }
         case .denkV1(let vorher, _):
             let g = vorher.gebiet
@@ -190,13 +227,13 @@ extension Lernreise {
             else if id.hilfen == 3 { text = "Der Lösungsweg ist offen." }
             else if id.hilfen > 0 { text = "Deine Hilfe ist offen." }
             else { text = "Du kannst die Aufgabe jetzt ausprobieren." }
-            unterbrüche[key] = stelle(.denk(id), "Noch einmal anders · " + g.titel,
+            unterbrüche[key] = stelle(.denk(id), g.fach, "Noch einmal anders · " + g.titel,
                                         "Aufgabe \(id.schritt + 1) von 3. " + text)
         case .fallprobeV1(let id, _):
             unterbrüche[.fallprobe(kanton, id.code)] = fallheft.blatt(kanton, id.code).map {
                 let thema = Lernstation.finden(id.code)?.begriff ?? id.code
                 let text = $0.hilfen == 0 ? "Die Frage ist noch offen." : "Deine Hilfe ist noch da."
-                return stelle(.fallprobe($0.id), "Neuer Fall · " + thema, text)
+                return stelle(.fallprobe($0.id), Lernstation.finden(id.code)?.fach, "Neuer Fall · " + thema, text)
             }
         case .stationV1(let id, _):
             unterbrüche[.station(kanton, id.code)] = stationsstelle(id)
@@ -204,16 +241,16 @@ extension Lernreise {
             unterbrüche[.labor(kanton, id)] = laborjournal.blatt(kanton, id).map {
                 let text = $0.beispiel ? "Das Beispiel ist offen." :
                     $0.tipp ? "Dein Tipp ist offen." : "Mach beim Auftrag weiter."
-                return stelle(.labor(id, nr), "Medienlabor · " + $0.aufgabe.titel,
+                return stelle(.labor(id, nr), .informatik, "Medienlabor · " + $0.aufgabe.titel,
                               text + " Wähle deine Antwort auf dem Blatt.")
             }
         default: break
         }
     }
 
-    private func stelle(_ weg: Weiterstelle.Weg, _ titel: String, _ text: String,
+    private func stelle(_ weg: Weiterstelle.Weg, _ fach: Reisefach?, _ titel: String, _ text: String,
                          ort: Reisekanton? = nil) -> Weiterstelle {
-        Weiterstelle(weg: weg, kanton: ort ?? kanton, klasse: stufe, titel: titel,
+        Weiterstelle(fach: fach, weg: weg, kanton: ort ?? kanton, klasse: stufe, titel: titel,
                      hinweis: text, reihenfolge: schritte.count)
     }
 
@@ -226,7 +263,7 @@ extension Lernreise {
     private func zielstelle(_ id: Zielkennung) -> Weiterstelle? {
         guard let z = Zielweg.finden(id.ziel) else { return nil }
         if let b = zieljournal.rückfrage(id, kanton: kanton)?.offen {
-            return stelle(.ziel(id), "Zusatzfrage · " + z.titel,
+            return stelle(.ziel(id), z.fach, "Zusatzfrage · " + z.titel,
                           id.teil.titel + " · " + b.art.titel + (b.tipp ? " · Tipp geöffnet" : ""))
         }
         guard let v = zieljournal.versuch(id) else { return nil }
@@ -238,7 +275,7 @@ extension Lernreise {
         if v.darstellung { text += " · Beispiel geöffnet" }
         if v.tipps > 0 { text += " · Tipp \(v.tipps)" }
         if v.auswahl { text += " · Antworten zur Auswahl" }
-        return stelle(.ziel(id), "Übungsweg · " + z.titel, text, ort: v.kanton)
+        return stelle(.ziel(id), z.fach, "Übungsweg · " + z.titel, text, ort: v.kanton)
     }
 
     private func freistelle(_ id: Freiheft.Kennung) -> Weiterstelle? {
@@ -257,10 +294,10 @@ extension Lernreise {
         if b.klärung.offen != nil {
             let später = b.hilfen == 2 ? " Danach siehst du Tipp und Beispiel wieder." :
                 b.hilfen == 1 ? " Danach siehst du deinen Tipp wieder." : ""
-            return stelle(.frei(id), "Selbst antworten · " + b.frage.titel, text + später)
+            return stelle(.frei(id), b.frage.fach, "Selbst antworten · " + b.frage.titel, text + später)
         }
         let tipps = b.hilfen == 2 ? " Tipp und Beispiel sind offen." : b.hilfen == 1 ? " Dein Tipp ist offen." : ""
-        return stelle(.frei(id), "Selbst antworten · " + b.frage.titel, text + (b.fertig ? "" : tipps))
+        return stelle(.frei(id), b.frage.fach, "Selbst antworten · " + b.frage.titel, text + (b.fertig ? "" : tipps))
     }
 
     private func jahresstelle(_ id: Jahresmappe.Kennung) -> Weiterstelle? {
@@ -276,17 +313,17 @@ extension Lernreise {
         case .vergleichen: text = "Wie ging es dir beim zweiten Auftrag?"
         case .fertig: return nil
         }
-        return stelle(.jahr(id), "Jahresauftrag · " + a.titel, text)
+        return stelle(.jahr(id), a.fach, "Jahresauftrag · " + a.titel, text)
     }
 
     private func stationsstelle(_ id: Stationsjournal.Kennung) -> Weiterstelle? {
         if let b = stationen.blatt(kanton, id.code), b.id == id {
             let text = b.prüft ? "Mach bei der Frage weiter." : "Mach beim Auftrag weiter."
-            return stelle(.station(id, b.station.fach), "Station · " + b.station.titel,
+            return stelle(.station(id, b.station.fach), b.station.fach, "Station · " + b.station.titel,
                           text + (b.tipps > 0 ? " Hilfe \(b.tipps) ist offen." : ""))
         }
         guard stationen.istAktuell(id), let alt = stationen.letzter(kanton, id.code),
               let hinweis = alt.fortsetzungZweitauftrag else { return nil }
-        return stelle(.station(id, alt.blatt.station.fach), "Station · " + alt.blatt.station.titel, hinweis)
+        return stelle(.station(id, alt.blatt.station.fach), alt.blatt.station.fach, "Station · " + alt.blatt.station.titel, hinweis)
     }
 }

@@ -1061,7 +1061,7 @@ struct LernreiseView: View {
                     if phase == .active && sichtbar { fokus = .profil }
                 }
             direkt
-            Weiterwahl(stellen: heft.weiterlernen, öffnen: weiter)
+            Weiterwahl(stellen: heft.weiterlernen, ton: lernstimmen, öffnen: weiter)
                 .id("weiter-\(heft.kanton.rawValue)-\(heft.stufe)")
                 .disabled(beschäftigt || phase != .active)
             wiederwahl
@@ -2158,22 +2158,26 @@ private struct Reisedokument: FileDocument {
 @MainActor
 private struct Weiterwahl: View {
     let stellen: [Weiterstelle]
+    let ton: Lernstimmen
     let öffnen: (Weiterstelle) -> Void
     @State private var mehr = false
     @State private var suche = ""
+    @State private var fach: Reisefach?
 
     var body: some View {
         if let erste = stellen.first {
-            let treffer = Weiterstelle.sichtbar(stellen, ausgeklappt: mehr, suche: suche)
-            let oben = suche.isEmpty && treffer.first == erste
+            let fächer = Weiterstelle.fächer(in: stellen)
+            let treffer = Weiterstelle.sichtbar(stellen, ausgeklappt: mehr, suche: suche, fach: fach)
+            let oben = !mehr || stellen.count == 1 || (suche.isEmpty && fach == nil)
             VStack(alignment: .leading, spacing: 10) {
                 Label("Hier weitermachen", systemImage: "bookmark.fill")
                     .font(.headline).accessibilityAddTraits(.isHeader)
                 if oben { knopf(erste, kennung: "weiter-zuletzt") }
                 if stellen.count > 1 {
                     Button {
+                        ton.stoppen()
                         mehr.toggle()
-                        if !mehr { suche = "" }
+                        if !mehr { zurücksetzen() }
                     } label: {
                         Label(mehr ? "Weniger zeigen" : "Weitere offene Aufgaben (\(stellen.count - 1))",
                               systemImage: mehr ? "chevron.up" : "chevron.down")
@@ -2181,33 +2185,55 @@ private struct Weiterwahl: View {
                     }
                     .accessibilityIdentifier("weiter-mehr")
                     .accessibilityValue(mehr ? "Aufgeklappt" : "Zugeklappt")
-                    if mehr { liste(treffer.dropFirst(oben ? 1 : 0), zuletzt: erste) }
+                    if mehr { liste(treffer.dropFirst(oben ? 1 : 0), zuletzt: erste, fächer: fächer) }
                 }
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
-            .onChange(of: stellen.count) {
-                if stellen.count <= 1 { suche = ""; mehr = false }
+            .onChange(of: stellen) {
+                ton.stoppen()
+                if stellen.count <= 1 { zurücksetzen(); mehr = false }
+                else if let fach, !fächer.contains(fach) { self.fach = nil }
             }
+            .onChange(of: suche) { ton.stoppen() }
+            .onChange(of: fach) { ton.stoppen() }
         }
     }
 
-    @ViewBuilder private func liste(_ weitere: ArraySlice<Weiterstelle>, zuletzt: Weiterstelle) -> some View {
-        if stellen.count > 6 || !suche.isEmpty {
-            TextField("Offene Aufgabe suchen", text: $suche)
-                .textFieldStyle(.roundedBorder)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .writingToolsBehavior(.disabled)
-                .accessibilityIdentifier("weiter-suche")
+    private func zurücksetzen() {
+        suche = ""
+        fach = nil
+    }
+
+    @ViewBuilder private func liste(_ weitere: ArraySlice<Weiterstelle>, zuletzt: Weiterstelle,
+                                   fächer: [Reisefach]) -> some View {
+        if fächer.count > 1 || (!fächer.isEmpty && stellen.contains(where: { $0.fach == nil })) {
+            Menu {
+                Button("Alle Fächer") { fach = nil }
+                ForEach(fächer, id: \.self) { f in
+                    Button(f.titel) { fach = f }
+                        .accessibilityIdentifier("weiter-fach-" + f.rawValue)
+                }
+            } label: {
+                Label(fach?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
+                    .frame(minHeight: 44)
+            }
+            .accessibilityIdentifier("weiter-fach")
         }
-        if weitere.isEmpty && !suche.isEmpty {
-            Text("Unter diesem Titel ist gerade nichts offen.")
+        TextField("Titel oder Fach suchen", text: $suche)
+            .textFieldStyle(.roundedBorder)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .writingToolsBehavior(.disabled)
+            .frame(minHeight: 44)
+            .accessibilityIdentifier("weiter-suche")
+        if weitere.isEmpty {
+            Text("Dazu ist gerade keine Aufgabe offen.")
                 .accessibilityIdentifier("weiter-leer")
         }
-        if !suche.isEmpty {
-            Button("Alle zeigen") { suche = "" }.frame(minHeight: 44)
+        if !suche.isEmpty || fach != nil {
+            Button("Alle zeigen") { zurücksetzen() }.frame(minHeight: 44)
                 .accessibilityIdentifier("weiter-alle")
         }
         LazyVStack(alignment: .leading, spacing: 8) {
@@ -2217,21 +2243,41 @@ private struct Weiterwahl: View {
         }
     }
 
-    private func knopf(_ stelle: Weiterstelle, kennung: String) -> some View {
-        Button { öffnen(stelle) } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                Label(stelle.titel, systemImage: "play.circle.fill").font(.headline)
-                Text(stelle.hinweis).font(.callout).foregroundStyle(.primary)
+    @ViewBuilder private func knopf(_ stelle: Weiterstelle, kennung: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button { öffnen(stelle) } label: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Label(stelle.titel, systemImage: "play.circle.fill").font(.headline)
+                    Text(stelle.hinweis).font(.callout).foregroundStyle(.primary)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .padding(.vertical, 4)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
-            .padding(.vertical, 4)
+            .buttonStyle(.bordered)
+            .accessibilityLabel(stelle.ansage + ". " + stelle.hinweis)
+            .accessibilityHint("An dieser Stelle weitermachen.")
+            .accessibilityIdentifier(kennung)
+            if ton.stimmen[.deutsch] != nil {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 16) { vorlesen(stelle, kennung) }.fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading) { vorlesen(stelle, kennung) }
+                }
+            } else if ton.geprüft && kennung == "weiter-zuletzt" {
+                Text("Deutsche Stimme fehlt. Du kannst hier mitlesen.").font(.callout)
+                    .accessibilityIdentifier("weiter-ton-fehlt")
+            }
         }
-        .buttonStyle(.bordered)
-        .accessibilityLabel(stelle.titel + ". " + stelle.hinweis)
-        .accessibilityHint("An dieser Stelle weitermachen.")
-        .accessibilityIdentifier(kennung)
+    }
+
+    @ViewBuilder private func vorlesen(_ stelle: Weiterstelle, _ kennung: String) -> some View {
+        ton.taste("Titel hören", stelle.ansage, .deutsch)
+            .accessibilityLabel("Titel hören. " + stelle.ansage)
+            .accessibilityIdentifier(kennung + "-ton")
+        Button("Ton stoppen", action: ton.stoppen)
+            .frame(minHeight: 44).accessibilityIdentifier(kennung + "-stopp")
+        if ton.fehlt { Tonhinweis() }
     }
 }
 

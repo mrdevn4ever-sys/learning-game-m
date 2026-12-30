@@ -181,6 +181,139 @@ struct MathejournalTests {
         #expect(h.mathejournal.termin(.luzern, c, jetzt: 4 * tag) == 7 * tag)
     }
 
+    @Test func uhrbruchImOffenenPaarErhaeltBeideAngabenOhneNeuenTermin() throws {
+        var brüche = 0, wiedergaben = 0, folgetermine = 0
+        let ab = 100 + 3 * tag
+        for ort in Reisekanton.allCases {
+            for fach in [Reisefach.deutsch, .mathematik] {
+                let station = try #require(Lernstation.angebot(ort, 1, fach: fach).first)
+                let code = station.code
+                var züge = glatt
+                if station.hörtext {
+                    züge.insert(.hörtextAnfragen, at: 1)
+                    let wechsel = try #require(züge.firstIndex(of: .wechseln))
+                    züge.insert(.lesefassung, at: wechsel + 1)
+                }
+                func journal(_ h: Lernreise) -> Paarjournal {
+                    fach == .deutsch ? h.deutschjournal : h.mathejournal
+                }
+                func eintragen(_ h: inout Lernreise, _ zug: S, _ zeit: Int64) throws {
+                    let id = journal(h).nächste(ort, code)
+                    let aktion: Lernreise.Aktion = fach == .deutsch ? .deutschpaarV1(id, zug) : .mathepaarV1(id, zug)
+                    let ok = h.anwenden(aktion, zeit: zeit)
+                    try #require(ok)
+                }
+                var basis = Lernreise()
+                if ort != basis.kanton { try #require(basis.anwenden(.profil(ort, 1), zeit: 100) == true) }
+                for zug in züge { try eintragen(&basis, zug, 100) }
+                let erste = try #require(journal(basis).letzter(ort, code))
+                try #require(journal(basis).termin(ort, code, jetzt: 100) == ab)
+                let wechsel = try #require(züge.firstIndex(of: .wechseln))
+                for sprung in [1, wechsel, züge.count - 2, züge.count - 1] {
+                    for zeit: Int64 in [0, 90] {
+                        var h = basis
+                        for (i, zug) in züge.enumerated() {
+                            // Einmal bleibt die Uhr zurückgestellt, einmal läuft sie
+                            // nach einem fehlenden Zeitwert über den Beginn hinaus.
+                            let t = i < sprung ? ab : (i > sprung && zeit == 0 ? ab + 1 : zeit)
+                            try eintragen(&h, zug, t)
+                            if i == 0 {
+                                let offen = try #require(journal(h).blatt(ort, code))
+                                #expect(offen.nachPause)
+                                let weg: Weiterstelle.Weg = fach == .deutsch ? .deutschpaar(offen.id) : .mathepaar(offen.id)
+                                #expect(h.weiterlernen.first?.weg == weg)
+                            }
+                        }
+                        let j = journal(h)
+                        try #require(j.einträge.count == 2)
+                        #expect(j.einträge[0] == erste)
+                        let neu = j.einträge[1]
+                        #expect(neu.blatt.erste == erste.blatt.erste && neu.blatt.zweite == erste.blatt.zweite)
+                        #expect(neu.rückblick.contains("Zeitspanne unklar.") && !neu.rückblick.contains("nach Pause"))
+                        let bericht = try #require(h.bericht(teile: [.stationen]))
+                        #expect(bericht.contains(erste.rückblick) && bericht.contains(neu.rückblick))
+                        #expect(h.weiterlernen.isEmpty)
+                        try #require(j.termin(ort, code, jetzt: ab + 10 * tag) == nil)
+                        let plan = Wiederblick(h, jetzt: ab + 10 * tag)
+                        #expect(plan.zeitUnklar && !plan.punkte.contains { $0.weg == .paar(code) })
+                        brüche += 1
+
+                        var neuGeladen = Lernreise()
+                        for schritt in h.schritte {
+                            let ok = neuGeladen.wiedergeben(schritt)
+                            try #require(ok)
+                        }
+                        try #require(neuGeladen == h)
+                        wiedergaben += 1
+                        for zug in züge { try eintragen(&neuGeladen, zug, ab + 2) }
+                        let frisch = journal(neuGeladen)
+                        #expect(frisch.letzter(ort, code)?.blatt.nachPause == false)
+                        try #require(frisch.termin(ort, code, jetzt: ab + 2) == ab + 2 + 3 * tag)
+                        folgetermine += 1
+                    }
+                }
+            }
+        }
+        #expect(brüche == 32 && wiedergaben == 32 && folgetermine == 32)
+        print("PAARUHR-V1", brüche, wiedergaben, folgetermine)
+    }
+
+    @Test func uhrwechselTrenntOffenePaareKantoneUndBildprofileAuchBeimLaden() throws {
+        let ordner = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: ordner) }
+        func laden(_ h: Lernreise, _ profil: String) throws -> Lernreise {
+            let speicher = try Reisespeicher(basis: ordner, profileID: profil, prüfsumme: { $0.base64EncodedString() })
+            var neu = try speicher.laden()
+            for schritt in h.schritte.dropFirst(neu.schritte.count) {
+                let alt = neu
+                let ok = neu.wiedergeben(schritt)
+                try #require(ok)
+                try speicher.speichern(neu, nach: alt)
+            }
+            let wieder = try speicher.laden()
+            try #require(wieder == h)
+            return wieder
+        }
+
+        let daneben = "MA.1.A.4.a", frisch = "MA.2.A.1.a"
+        var h = Lernreise()
+        try gehe(&h, [.beginnen], zeit: 200)
+        var vogel = try laden(h, "vogel")
+        try gehe(&h, [.beginnen, .hilfe], code: daneben, zeit: 210)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 220) == true)
+        try gehe(&h, [.beginnen], zeit: 230)
+        h = try laden(h, "hase")
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 50) == true)
+        h = try laden(h, "hase")
+        #expect(h.weiterlernen.count == 2)
+        let rest = Array(glatt.dropFirst())
+        try gehe(&h, glatt, code: frisch, zeit: 250)
+        for code in [c, daneben] {
+            try gehe(&h, rest, code: code, zeit: 260)
+            #expect(h.mathejournal.termin(.luzern, code, jetzt: 260) == nil)
+        }
+        #expect(h.mathejournal.letzter(.luzern, daneben)?.blatt.erste.hilfen == 1)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 270) == true)
+        #expect(h.weiterlernen.count == 1)
+        try gehe(&h, rest, zeit: 280)
+        h = try laden(h, "hase")
+        #expect(h.mathejournal.termin(.bern, c, jetzt: 280) == nil)
+        #expect(h.mathejournal.termin(.luzern, frisch, jetzt: 280) == 250 + 3 * tag)
+        #expect(h.weiterlernen.isEmpty)
+
+        // Das andere Bildprofil hat keinen Uhrbruch. Ein Rücksprung genau
+        // beim Beginn gehört bereits zum neuen Blatt, die Zeit null nie.
+        vogel = try laden(vogel, "vogel")
+        try gehe(&vogel, rest, zeit: 201)
+        #expect(vogel.mathejournal.termin(.luzern, c, jetzt: 201) == 201 + 3 * tag)
+        try gehe(&vogel, glatt, zeit: 90)
+        #expect(vogel.mathejournal.termin(.luzern, c, jetzt: 90) == 90 + 3 * tag)
+        try gehe(&vogel, [.beginnen], zeit: 0)
+        try gehe(&vogel, rest, zeit: 300)
+        vogel = try laden(vogel, "vogel")
+        #expect(vogel.mathejournal.termin(.luzern, c, jetzt: 300) == nil)
+    }
+
     @Test func tagesideeNutztNurPassendesAbgeschlossenesPaarAlsEigenangabe() throws {
         let wege = Tagesweg.angebot(.luzern, klasse: 2)
         let w = try #require(wege.first { $0.id == "mathematik-2-zehner-zusatz" })

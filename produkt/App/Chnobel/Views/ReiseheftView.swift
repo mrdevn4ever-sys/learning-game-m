@@ -576,7 +576,7 @@ struct ReiseheftView: View {
     /// Entwürfen öffnen. Weder die Uhr noch der Gerätecode werden umgangen.
     private func pausenprobe(_ basis: URL) throws {
         let argumente = ProcessInfo.processInfo.arguments
-        guard argumente.contains("--reiseheft"), argumente.contains("--uitest-entwuerfe"),
+        guard argumente.contains("--reiseheft"), let variante = argumente.firstIndex(of: "--uitest-entwuerfe"),
               let index = argumente.firstIndex(of: "--uitest-store"),
               argumente.indices.contains(index + 1), let id = UUID(uuidString: argumente[index + 1]),
               basis.lastPathComponent == "ui-test-" + id.uuidString,
@@ -585,8 +585,15 @@ struct ReiseheftView: View {
         probe.freigeben(profil: .fuchs)
         var leer = Hausblatt(kanton: .bern, klasse: 4)
         var haus = leer
-        haus.auftrag = "Zeichne zwei Kreise."
-        haus.weg = "Links ist ein Kreis."
+        if argumente.dropFirst(variante + 1).first == "sachweg" {
+            guard var weg = Sachweg(klasse: haus.klasse, aufgabe: "k4-1a") else { return }
+            weg.anfangen(.suchen)
+            guard weg.zuordnen(.unterschied) == .weiter else { return }
+            haus.sachweg = weg
+        } else {
+            haus.auftrag = "Zeichne zwei Kreise."
+            haus.weg = "Links ist ein Kreis."
+        }
         probe.vormerken(profil: .fuchs, fach: .hausaufgaben, id: UUID(), blatt: haus, ursprung: leer)
         leer.auftrag = "Schreibheft"
         var brief = leer

@@ -108,6 +108,8 @@ public struct Paarjournal: Equatable, Sendable {
         public fileprivate(set) var erste = Teil()
         public fileprivate(set) var zweite: Teil?
         public let nachPause: Bool
+        // Nur aus den Ereignissen abgeleitet. Eine fehlende Startzeit bleibt unklar.
+        fileprivate let startEpoche: Int?
         public var aktuell: Teil { zweite ?? erste }
         public var hinweis: String {
             let teil = zweite == nil ? "Erste Aufgabe" : "Neue Aufgabe"
@@ -161,10 +163,12 @@ public struct Paarjournal: Equatable, Sendable {
         public let blatt: Blatt
         public let zeit: Int64
         fileprivate let termin: Int64?
+        fileprivate let zeitUnklar: Bool
         public var rückblick: String {
             let k = blatt.id
-            let art = blatt.nachPause ? "Erneut nach Pause begonnen" : "Übung"
-            return "\(k.kanton.rawValue) · \(k.code) · \(art) \(k.nummer)\n1. \(blatt.erste.text)\n2. \(blatt.zweite?.text ?? "")"
+            let art = zeitUnklar ? "Aufgabenpaar" : (blatt.nachPause ? "Erneut nach Pause begonnen" : "Übung")
+            let hinweis = zeitUnklar ? "\nZeitspanne unklar. Für dieses Paar gibt es keinen Wiederholungstermin." : ""
+            return "\(k.kanton.rawValue) · \(k.code) · \(art) \(k.nummer)\(hinweis)\n1. \(blatt.erste.text)\n2. \(blatt.zweite?.text ?? "")"
         }
     }
 
@@ -178,9 +182,18 @@ public struct Paarjournal: Equatable, Sendable {
     public private(set) var einträge = [Eintrag]()
     private var letzteZeit: Int64 = 0
     private var veraltetBis = 0
+    private var epoche = 0
+
+    // Lernreise meldet die Gerätezeit erst nach dem akzeptierten Schritt.
+    // Ein neu begonnenes Blatt gehört bereits zum neuen Zeitabschnitt.
+    private func abschnitt(bei zeit: Int64) -> Int {
+        zeit == 0 || zeit < letzteZeit ? epoche + 1 : epoche
+    }
 
     mutating func gerätezeit(_ zeit: Int64) {
-        if zeit < letzteZeit { veraltetBis = einträge.count }
+        let neu = abschnitt(bei: zeit)
+        if neu != epoche { veraltetBis = einträge.count }
+        epoche = neu
         letzteZeit = zeit
     }
 
@@ -213,7 +226,7 @@ public struct Paarjournal: Equatable, Sendable {
         if zug == .beginnen {
             guard offen[ort] == nil else { return false }
             let pause = fällig(kanton, c, jetzt: zeit)
-            offen[ort] = Blatt(id: neu, nachPause: pause)
+            offen[ort] = Blatt(id: neu, nachPause: pause, startEpoche: zeit > 0 ? abschnitt(bei: zeit) : nil)
             return true
         }
         guard var b = offen[ort] else { return false }
@@ -224,15 +237,16 @@ public struct Paarjournal: Equatable, Sendable {
         case .abschliessen:
             guard b.zweite?.blick != nil else { return false }
             let tage: Int64 = b.erste.selbständig && b.zweite?.selbständig == true ? 3 : 1
+            let zeitUnklar = zeit <= 0 || zeit < letzteZeit || b.startEpoche != epoche
             var neu: Int64?
-            if zeit > 0, zeit >= letzteZeit, zeit + tage * 86400 <= 253402300799 {
+            if !zeitUnklar, zeit + tage * 86400 <= 253402300799 {
                 let vorschlag = zeit + tage * 86400
                 // Ein früherer Start soll einen bestehenden Termin nicht verdrängen.
                 if !b.nachPause, let alt = termin(kanton, c, jetzt: zeit) { neu = min(alt, vorschlag) }
                 else { neu = vorschlag }
             }
             index[ort] = einträge.count
-            einträge.append(Eintrag(blatt: b, zeit: zeit, termin: neu))
+            einträge.append(Eintrag(blatt: b, zeit: zeit, termin: neu, zeitUnklar: zeitUnklar))
             offen[ort] = nil
             return true
         default:

@@ -769,7 +769,6 @@ struct HausaufgabenView: View {
         }
         blatt = neu
         ursprung = neu
-        if neu.sachweg != nil, neu.hinweis == nil { sprung = .rechenweg(blattID) }
     }
 
     private func vorbereiten(_ neu: Hausblatt) -> Bool {
@@ -781,11 +780,13 @@ struct HausaufgabenView: View {
         schreibt = nil
         sucheLöschen()
         wegwahl.verwerfen()
-        sprung = nil
         fokusziel = nil
         sachfokus = false
         skizzenfokus = false
         blattID = UUID()
+        // Gesichertes Blatt und freiwillig geöffneter Pausenentwurf nutzen
+        // denselben Einstieg. Erst die sichtbare Zeile darf den Fokus setzen.
+        sprung = neu.sachweg != nil && neu.hinweis == nil ? .rechenweg(blattID) : nil
         bisherigesWort = nil
         bisherigesThema = nil
         übungswort = nil
