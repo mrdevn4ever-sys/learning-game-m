@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38"
-INVENTAR = "ab33cebd085f8a40280ada994320ca45251de8f1062c4c7ddee916408350f5dc"
-ANZAHL = {"packages": 2200, "swiftdata": 54, "ui": 264}
+STAND = "03094be92f2d3316354d1272897dc721daaccc1c"
+INVENTAR = "2c71242883193d9c206c2ceb345d6aa9f6fc2506edede624d661a55ec64f96a5"
+ANZAHL = {"packages": 2210, "swiftdata": 54, "ui": 264}
 BISHER = 9
 FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
