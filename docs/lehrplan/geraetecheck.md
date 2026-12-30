@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
+
+[Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](jahresrueckmeldung-51538bc.md)
+
+Auf dem iPad offen. In beiden Ausrichtungen mit grosser Schrift und VoiceOver prüfen.
+
+1. In drei getrennten Profilen dieselbe Übung einmal mit Tipp richtig, einmal ohne Hilfe richtig und einmal abweichend lösen. Tagesvorschlag und Begründung vergleichen.
+2. Im dritten Profil Unsicherheit angeben. Im zweiten Profil eine Zusatzfrage erst nur öffnen, dann abweichend beantworten. Den Vorschlag vor und nach der Antwort prüfen.
+3. Den Kanton wechseln und eine weitere Übung abschliessen. Zurückwechseln und nach Neustart Bericht und Vorschlag je Profil kontrollieren.
+4. Das Reiseheft normal und mit Bildhilfe öffnen. Bei «Weiterlernen» das zuletzt genutzte Blatt und den gespeicherten Hinweis prüfen. Die bestehenden Zeitgrenzen und die Sperre beim geschützten Wechsel kontrollieren.
+5. Nur in getrennten Testordnern das Anlegen des Speicherorts blockieren und separat ein unlesbares Lesezeichen vorgeben. Die beiden Meldungen, die unveränderten Daten und den erneuten Versuch prüfen.
+
 ## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
 
 [Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](jahresrueckmeldung-291381d.md)

@@ -137,6 +137,11 @@ def buendeln(kern, plan, vorhanden=(), vorher=(), *, app=None):
             "Unterschiedliche Quellstände oder Werkzeuge")
     if app is not None:
         ansichten(b, app)
+        if "--profilstart" in zweite:
+            programm = Path(__file__).resolve().with_name("heftstand.py")
+            probe = subprocess.run([sys.executable, "-I", "-B", programm, app], capture_output=True)
+            fordere(probe.returncode == 0 and probe.stdout == b"HEFTSTAND-V1 9\n" and not probe.stderr,
+                    "Historische Reisehefttests vor dem Start kontrollieren")
     # Der Zweigname hängt von den Inhalten ab, nicht von den Namen der alten Zweige.
     zweite = zweite.replace("  teilprobe:\n", "  teilprobe_werkstatt:\n", 1)
     jobs = a["jobs"] | {("teilprobe_werkstatt" if k == "teilprobe" else k): v

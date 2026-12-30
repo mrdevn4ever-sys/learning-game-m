@@ -5,6 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
+
+[Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-51538bc.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52730926701) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52731193585) bestanden für den korrigierten Stand. Darin enthalten sind [2’378 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52730926701/job/163199989423) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52731193585/job/163200916508).
+
+Die Übungsansicht schreibt Antworten im aktuellen Format. Der Tagesvorschlag berücksichtigte an dieser Stelle bisher nur das ältere Format. Jetzt fliessen beide ein. Wer einen Tipp brauchte, erhält einen leichteren Einstieg. Wer ohne Hilfe richtig antwortete, kann eine Knacknuss versuchen. Eine unsichere Selbsteinschätzung oder eine abweichende Zusatzantwort kann den Vorschlag ändern.
+
+Die App meldet, ob der Speicherort nicht eingerichtet oder das Lesezeichen nicht gelesen werden konnte. Der [Ladetest](https://github.com/mrdevn4ever-sys/learning-game-m/blob/51538bc9b1337143e885f8f3379b1afb3d393b9d/produkt/Packages/Tests/TaskEngineTests/ProfilverwaltungTests.swift) löste denselben Dekodierfehler in beiden Phasen aus. Er prüfte insgesamt drei Vorbereitungsfehler, einen Lesefehler, zwei erfolgreiche Zugriffe, eine doppelte Kennung und zwei Abbrüche. Beschädigte Daten blieben unverändert.
+
+Im [ersten Durchlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52729838270) hat die Bestandsschutzprüfung zwei geänderte Testmethoden abgewiesen. Betroffen waren die Luzerner Route und die Leseseite nach dem Neustart. Beide Änderungen sind zurückgenommen. Alle neun historischen Methoden entsprechen wieder dem [geschützten Stand](https://github.com/mrdevn4ever-sys/learning-game-m/blob/1ce15ff878cd82b2d4e39aab701671ce758a55f9/produkt/App/ChnobelUITests/ReiseheftUITests.swift). Der verbindliche Vergleich bleibt aktiv.
+
+Am 30. Dezember um 10:31:06 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 51538bc wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
 
 [Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-291381d.md)

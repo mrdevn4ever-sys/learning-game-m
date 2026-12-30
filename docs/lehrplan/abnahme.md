@@ -1,5 +1,31 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
+
+[Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](jahresrueckmeldung-51538bc.md)
+
+Am 30. Dezember um 10:31:06 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 51538bc wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf 51538bc. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Für beide Kantone wurden Antworten im aktuellen Speicherformat mit und ohne Hilfe sowie eine abweichende Eingabe geprüft. Nach dem Wechsel zurück ins ursprüngliche Profil passten Tagesvorschlag und Bericht zu den dort gespeicherten Beobachtungen. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | 120 Wissenskarten mit je drei Fragen zum Text. Bei 360 Auswahlen blieb die Erklärung an die zugehörige Frage gebunden. In 720 Abläufen war eine mündliche Erklärung mit Tipp, anderer Darstellung und eigenem Vergleich möglich. Die [Wortsuche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52731193585/job/163200916009) gab bei 609 Gegenproben keine gesicherte Antwort. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’378 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52730926701/job/163199989423) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52731193585/job/163200916508) bestanden. [Inventar](erhaltung-51538bc.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [5’952 Zustände und separat 1’488 Zeitfälle](jahresbelege-51538bc.json). Für die zwei kontrollierten Aussagen zur bestätigten Wahl keine falsche Meldung und keine Auslassung. [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52731193585/job/163200916370) zur Abgrenzung der Dateien. | Weitere zentrale Aussagen, verdeckte Gegenproben, unabhängige Messung beider Fehlerarten und Sichtprüfung. |
+| 6 | [Elf Gruppen](ipadfolgen-51538bc.json) mit 54 Speicherfällen und 264 Bedienfällen. Die Zuordnung behielt 20 Messstellen bei. Neun in den Starthelfern und vor «Weiterlernen» ergänzte Prüfungen wurden einzeln entfernt und jede Lücke erkannt. Die neun geschützten Testmethoden sind unverändert. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52730926701/job/163199989684) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Erklärhilfe mit 30 kurzen oder ausführlichen Rückfragen und drei weiteren Darstellungen. Der [Geräteplan](ipadfolgen-51538bc.json) ordnet den erweiterten Skizzentest ein. Die 144 Prüfungen der Rückfrageregel enthalten 36 unveränderte Blätter mit zurückgenommenen Strichen. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Neun Fälle für das Laden des Reisehefts. Bei drei Fehlern der Vorbereitung und einem Lesefehler blieb die Ursache unterscheidbar. Zwei Ladevorgänge, zwei Abbrüche und eine unzulässige Kennung wurden separat geprüft. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) dokumentieren die festen Meldungen zum Heftstart und die Auswertung bereits vorhandener Antworten je Profil und Kanton. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-51538bc.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresrueckmeldung-51538bc.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
 
 [Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](jahresrueckmeldung-291381d.md)

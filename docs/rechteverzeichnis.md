@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
+
+[Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-51538bc.md)
+
+Die neuen Hinweise zum Vorbereiten und Öffnen des Reisehefts wurden für die App formuliert. Die Tagesvorschläge verwenden die vorhandenen Erklärungen. Es wurde kein fremdes Bild-, Ton- oder Aufgabenmaterial hinzugefügt. Die unabhängige Prüfung ist offen.
+
 ## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
 
 [Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-291381d.md)

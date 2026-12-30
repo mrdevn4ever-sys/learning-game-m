@@ -47,6 +47,27 @@ class BuendelTests(unittest.TestCase):
         d["jobs"]["teilprobe"]["steps"].extend({"run": z} for z in befehle)
         return eingabe(yaml.safe_dump(d, sort_keys=False).encode())
 
+    def test_profilstart_prueft_heft_vor_ausgabe(self):
+        plan = self.plan(self.aufruf, self.vergleich, 'node test_bildstellen.cjs alt neu --profilstart')
+        alt = b.buendeln(eingabe(self.a), plan)
+        with patch.object(b, "ansichten") as ansicht, patch.object(b.subprocess, "run") as starten:
+            starten.return_value = subprocess.CompletedProcess([], 0, b"HEFTSTAND-V1 9\n", b"")
+            self.assertEqual(b.buendeln(eingabe(self.a), plan, app=Path("quelle")), alt)
+            ansicht.assert_called_once()
+            starten.assert_called_once_with([sys.executable, "-I", "-B",
+                                             Path(b.__file__).resolve().with_name("heftstand.py"),
+                                             Path("quelle")], capture_output=True)
+
+    def test_profilstart_lehnt_fehler_und_fremde_ausgaben_ab(self):
+        plan = self.plan(self.aufruf, self.vergleich, 'node test_bildstellen.cjs alt neu --profilstart')
+        ok = b"HEFTSTAND-V1 9\n"
+        with patch.object(b, "ansichten"), patch.object(b.subprocess, "run") as starten:
+            for code, aus, fehler in [(1, ok, b""), (0, ok, b"fremd"), (0, ok * 2, b""),
+                                       (0, b"", b""), (0, b"HEFTSTAND-V1 8\n", b"")]:
+                starten.return_value = subprocess.CompletedProcess([], code, aus, fehler)
+                with self.assertRaisesRegex(ValueError, "Historische Reisehefttests"):
+                    b.buendeln(eingabe(self.a), plan, app=Path("."))
+
     def test_ansichten_gleiche_ausgabe_ohne_ausfuehrung_der_vorlage(self):
         plan = self.plan(self.aufruf + "\n" + self.vergleich)
         alt = b.buendeln(eingabe(self.a), plan)

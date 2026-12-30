@@ -1,5 +1,13 @@
 # Blocker
 
+## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
+
+[Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-51538bc.md)
+
+In [Gruppe 1](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163169412794), [Gruppe 2](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163169412704) und [Gruppe 6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163177521723) des älteren iPad-Laufs scheiterten 66 von 72 Bedienfällen. Bei 59 zeigte der Bericht auf den Aufruf der Lernreise im Startbildschirm. Diese Stelle zeigt, wo die Prüfung anhielt. Die technische Ursache für das Ausbleiben der erwarteten Oberfläche bleibt offen. Die dritte Gruppe erhielt keinen Rechner.
+
+Am 30. Dezember um 10:31:06 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 51538bc wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
 
 [Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-291381d.md)

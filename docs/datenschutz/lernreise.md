@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
+
+[Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-51538bc.md)
+
+Tagesvorschläge werten die schon lokal gespeicherten Beobachtungen und Angaben für das aktive Profil und den gewählten Kanton aus. Für die zwei Ladephasen erscheinen feste Texte. Sie enthalten keine Dateipfade, Profilkennungen oder technischen Fehlermeldungen. Die Prüfungen verwenden eigene Testordner. Es werden keine neuen Eingaben oder Berechtigungen verlangt.
+
 ## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
 
 [Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-291381d.md)

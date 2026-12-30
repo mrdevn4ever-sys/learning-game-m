@@ -11,9 +11,12 @@ import yaml
 from buendeln import fordere, lesen
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "291381d32ec0b656323e50484a0f35b21f28cbb9"
+PRODUKT = "51538bc9b1337143e885f8f3379b1afb3d393b9d"
 STÄNDE = {
-    PRODUKT: ("02aeddac2579de6478db3aa14e3d94d8868fa453",
+    PRODUKT: ("d53a0a5cf566ae1571667c4ddfc0cb055e5cdaab",
+              {"start": "36b9bdf40a8840196b2ac094d2f510aa0e614168d7b7943185977e1a0f99a2bb",
+               "ipad": "b86a8f24c936808225740a3cb1195f4826d1ac1e06031e0f1e540f220a535e9e"}),
+    "291381d32ec0b656323e50484a0f35b21f28cbb9": ("02aeddac2579de6478db3aa14e3d94d8868fa453",
               {"start": "d8a6cf46c7a3b0262e3c7b0165bbdcf4441cb4c9130e27875db251da8bdf927e",
                "ipad": "d31bebadd96b2bade5588c353be11e5ae2bd5a34065207e66be45fde01302b99"}),
     "63270eae79bf05c5ea47e69e6b8e82dd882e063b": ("555078b752869d81b21528245e490e48bca76209",
