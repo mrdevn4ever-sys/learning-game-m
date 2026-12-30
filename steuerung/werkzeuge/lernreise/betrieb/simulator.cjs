@@ -224,17 +224,21 @@ function bekannteDatei(daten) {
 const bildanleitung = Symbol('Bildanleitung');
 const tonanzeige = Symbol('Tonanzeige');
 const profilstart = Symbol('Profilstart');
+// Die zusätzliche Ziffernprobe und der Tonstopp stehen vor BetriebUITests.
+const schreibblatt = Symbol('Schreibblatt');
 function bindung(daten) {
     if (bekannteDatei(daten)) return true;
     const hash = require('node:crypto').createHash('sha256').update(daten).digest('hex');
+    if (hash === '4b834dbdbd0b5803343d0f6799a03a2873b334b4c11246d9601cabd3f19a51c4') return schreibblatt;
     if (hash === 'f8bb32fa8b69bfb33b52e1f72d271f6d634c9af41469090949354a42a8ffbeb4') return profilstart;
     if (hash === 'dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613') return tonanzeige;
     return hash === '26509604e408e4e4a174885c601340f9009a79bcee3ecc17eb9b9da3a8e9f370' ? bildanleitung : false;
 }
 
+const abstände = new Map([[true, 0], [bildanleitung, 61], [tonanzeige, 84], [profilstart, 88], [schreibblatt, 136]]);
 function fehlerstelle(nr, lauf, gebunden) {
-    if ((gebunden !== true && gebunden !== bildanleitung && gebunden !== tonanzeige && gebunden !== profilstart) || (nr !== 2 && nr !== 3)) return null;
-    const versatz = gebunden === profilstart ? 88 : gebunden === tonanzeige ? 84 : (gebunden === bildanleitung ? 61 : 0);
+    if (!abstände.has(gebunden) || (nr !== 2 && nr !== 3)) return null;
+    const versatz = abstände.get(gebunden);
     const stellenImLauf = new Set();
     const methode = faelle[nr].split('/').at(-1);
     for (const log of [lauf.stdout, lauf.stderr]) {

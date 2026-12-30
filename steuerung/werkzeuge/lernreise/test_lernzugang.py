@@ -35,8 +35,20 @@ def bindungen(seiten):
           "if freigegeben { hören() }", ".beiTonunterbruch { stoppen() }",
           "guard phase == .active, gruppe.zuständig == taste", "gruppe.ton.sprich(",
           "gruppe.stoppen(von: taste)")
-    if post.count(r".environment(\.vorlesegruppe, gruppe)") != 2:
-        raise ValueError("Beide Hörübungen brauchen die Vorlesegruppe")
+    # Eine doppelte Bindung in einer Ansicht darf eine fehlende in einer
+    # anderen nicht ausgleichen. Auch die eigene Antwort hat einen Player.
+    ansichten = ("HörspurView", "PostwechselView", "PostantwortView")
+    bindung = r".environment(\.vorlesegruppe, gruppe)"
+    if post.count(bindung) != len(ansichten):
+        raise ValueError("Jede Hörübung braucht ihre eigene Vorlesegruppe")
+    for name in ansichten:
+        marke = "private struct " + name + ": View {"
+        reihe(post, marke)
+        teil = post.split(marke, 1)[1].split("\n}", 1)[0]
+        reihe(teil, "@State private var gruppe = Vorlesegruppe()", bindung)
+        if name == "PostantwortView":
+            reihe(teil, ".onChange(of: phase) { if phase != .active { gruppe.stoppen(); schreibt = false } }",
+                  '.onDisappear { gruppe.stoppen(); entwurf = "" }')
     reihe(post, ".beiTonunterbruch { stoppen() }", "runde.abbrechen()\n        ton.stoppe()",
           "gruppe.stoppen()\n                    spur.weiter(bei: nr)",
           "gruppe.stoppen()\n                spur.prüfen(bei: nr)",
@@ -66,6 +78,16 @@ class Lernzugang(unittest.TestCase):
         seiten = [(VIEW / (name + "View.swift")).read_text(encoding="utf-8")
                   for name in ["Zielwege", "Sprachmittlung", "Pruefheft", "Lernreise"]]
         bindungen(seiten)
+        gruppe = r".environment(\.vorlesegruppe, gruppe)"
+        for i in range(3):
+            probe = seiten.copy()
+            teile = probe[1].split(gruppe)
+            # Anzahl bleibt drei, aber eine Ansicht hat keine Bindung.
+            teile[i] += gruppe
+            teile[(i+1) % 3] += gruppe * 2
+            probe[1] = "".join(teile)
+            with self.subTest(verschoben=i), self.assertRaises(ValueError):
+                bindungen(probe)
         for i, änderungen in enumerate([
             ["guard zuständig == taste", "gruppe.wählen(taste)", "gruppe.zuständig == taste,",
              "gruppe.ton.sprich(", "gruppe.stoppen(von: taste)"],

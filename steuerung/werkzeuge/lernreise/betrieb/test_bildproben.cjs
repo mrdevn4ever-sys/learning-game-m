@@ -389,7 +389,13 @@ const [fälle, betrieb] = heft.split('final class BetriebUITests: XCTestCase {')
 const aufrufe = (text, zeile) => text.split(/\r?\n/).filter(s => s.trim() === zeile).length;
 const regulär = aufrufe(fälle, 'let app = start()');
 const bilder = aufrufe(fälle, 'let app = bildstart()');
-assert.equal(regulär, 13);
+const zweiteZiffer = 'func testZweitesFeldEntfernenUndErsteZifferBehalten() {';
+const erweitert = fälle.includes(zweiteZiffer);
+if (erweitert) {
+    assert.equal(fälle.split(zweiteZiffer).length, 2);
+    assert.ok(fälle.includes(zweiteZiffer + '\n        let app = start()'));
+}
+assert.equal(regulär, erweitert ? 14 : 13);
 assert.equal(bilder, 2);
 const startfolge = 'print("ChnobelEinstieg1|start")\napp.launch()\napp.prüfeReiseheftStart()';
 const mitHelfer = fälle.split(/\s+@MainActor /).filter(m => m.includes('app.prüfeReiseheftStart()'));
