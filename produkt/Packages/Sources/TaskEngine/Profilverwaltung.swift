@@ -1,7 +1,4 @@
 import Foundation
-#if canImport(CoreGraphics)
-import CoreGraphics
-#endif
 
 /// Rohwerte und das Format der Wörterbücher müssen auch für vorhandene
 /// Lesezeichen erhalten bleiben. Keine frei wählbaren Pfadbestandteile.
