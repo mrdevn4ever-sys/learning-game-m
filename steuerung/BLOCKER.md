@@ -1,5 +1,13 @@
 # Blocker
 
+## Das Reiseheft öffnen · 30. Dezember 2026
+
+[Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](../docs/lehrplan/heftzugang-8a79169.md)
+
+Die [iPad-Probe mit neun Fällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) steht in der Warteschlange (Stand 2026-12-30 um 01:36 UTC). Sie prüft unter anderem die Rückkehr zur Lautaufgabe und das Öffnen der Skizze. Die früheren Ausfälle beim Einstieg sind nicht als behoben belegt. Die Abnahme aller 318 geplanten Apple-Fälle steht aus.
+
+Die Berechtigungsabfrage ergab gemeinsame Adminrechte für Produkt und privaten Prüfbereich. Für [RT-01 und RT-02](../docs/red-team-register.md) fehlen die nachgewiesene Trennung und eine unabhängige Freigabe für diesen konkreten Stand. Es liegen weder ein nachgewiesener Signierzugang noch ein verarbeitetes internes TestFlight-Paket vor.
+
 ## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
 
 [Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](../docs/lehrplan/schreibprobe-e2d14ff.md)

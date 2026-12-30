@@ -1,0 +1,271 @@
+{
+  "produkt": "8a791699b46d569ca3337799e510c0652b34c73c",
+  "baum": "f3f89efa877b4b281af01c52bbbc294208ae096c",
+  "inventar": "99fe74a8a927649bf102f41d05262943315f79597fabca223b3389fd905ab556",
+  "werkzeuge": "f7f65e4e9d377ccde9c19889ebb8baca4629cb64",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52654872327/job/162948795199",
+      "tests": 2184,
+      "suiten": 198
+    },
+    "heftstart": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52654872327/job/162948795199",
+      "modelltestsNeu": 8,
+      "profilprüfungen": 5,
+      "orientierung": 3
+    },
+    "testflight": {
+      "stand": "8a791699b46d569ca3337799e510c0652b34c73c",
+      "lokal": true,
+      "plattform": "Linux",
+      "python": "Python 3.12.16",
+      "befehl": "python3 -B -m unittest -v test_export test_paket test_signatur",
+      "künstlicheDaten": true,
+      "signiert": false,
+      "hochgeladen": false,
+      "beendet": 26,
+      "tests": [
+        "test_keine_mehrdeutigen_oder_zusaetzlichen_optionen",
+        "test_nur_lokaler_interner_export_mit_fester_version",
+        "test_falsche_archiveigenschaften",
+        "test_fehlende_und_defekte_daten",
+        "test_fehlerhafte_laengen_und_abgeschnittene_befehle",
+        "test_ipa_pfade_und_zweite_app",
+        "test_jede_app_wird_getrennt_geprueft",
+        "test_jeder_pflichtbefehl_genau_einmal",
+        "test_nur_metadaten_kein_entpacken_keine_aenderung",
+        "test_programmabweichung_in_jeweils_einem_paket",
+        "test_programmvergleich_liest_beide_koepfe_ohne_entpacken",
+        "test_ungueltige_koepfe_auch_bei_identischen_programmen",
+        "test_verlinkte_eintraege",
+        "test_vorgaben_weichen_ab",
+        "test_zweite_app_im_archiv",
+        "test_abgelehnte_signatur_stoppt_vor_berechtigungsabfrage",
+        "test_dateiwechsel_sperrt",
+        "test_fremde_oder_entwicklungsrechte_sperren",
+        "test_kein_erfolg_ohne_macos",
+        "test_kein_ersatz_fuer_fehlendes_leeres_oder_verlinktes_blatt",
+        "test_keine_werkzeuge_bei_ungeeigneter_ipa",
+        "test_kontrolle_bindet_signatur_und_raeumt_auf",
+        "test_nur_exaktes_blatt_zaehlt_kein_aussteller_oder_teiltreffer",
+        "test_profil_braucht_eine_liste_nichtleerer_binaerdaten",
+        "test_werkzeugfehler_sperren_ohne_rohausgabe",
+        "test_zeitgrenzen_und_profiltyp"
+      ],
+      "dateien": [
+        [
+          "steuerung/werkzeuge/lernreise/testflight/ExportOptions.plist",
+          "d04ec721aded7dd82aa4a5688b8a6244a1b33539"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/README.md",
+          "bc89e4b2ee128aa520cd20654f71e3350dd538c9"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/binaer.py",
+          "f5289f06eeefd299dd6d17f30bb74a4fc8c57aa0"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/paket.py",
+          "3d43bdd4c82c4dd35e753f110d14ff270372ac81"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/signatur.py",
+          "a02dfeb15f00d68aa6afd3ac6e81572d10f006be"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/test_export.py",
+          "c00fcfaa0554602997ad4aad1cb862a481c8b833"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/test_paket.py",
+          "663322dbc948bf83543d03ad8d8eff622a0c81ac"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/test_signatur.py",
+          "9dc5138c8cfa7dcf4fc460f22231143b8c70321c"
+        ]
+      ]
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52654872327/job/162948794797",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52654872327/job/162948795199",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655118207/job/162949584073",
+      "werkzeugtests": 103,
+      "nativ": 54,
+      "ui": 264,
+      "appleGesamtlaufAusgeführt": false,
+      "einstieg": {
+        "einzelproben": 9,
+        "simulationsläufe": 62
+      }
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655118207/job/162949584497",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655118207/job/162949584073",
+      "bezug": "auftragsabgleich-8a79169.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466",
+      "workflow": "e82529b12cbcfeb6687dff541b0db7b91b2ca004",
+      "produkt": "02cf1e13a70e16a7919afd994b459e879ea9e05a",
+      "abnahme": false,
+      "stellen": [
+        "LernmaterialUITests.swift 1923",
+        "LernmaterialUITests.swift 828"
+      ],
+      "fehler": [
+        "Thema nach Rückkehr nicht erreichbar",
+        "Skizzenfläche nicht gefunden"
+      ]
+    },
+    {
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343327",
+      "gruppe": "folge1",
+      "urteil": "failure",
+      "bedienfälle": {
+        "erfolgreich": 2,
+        "fehlgeschlagen": 22
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernmaterialUITests.swift 5019": 1,
+        "LernreiseUITests.swift 31": 1,
+        "ReiseheftUITests.swift 10": 1
+      },
+      "abnahme": false
+    },
+    {
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343543",
+      "gruppe": "folge2",
+      "urteil": "failure",
+      "bedienfälle": {
+        "erfolgreich": 1,
+        "fehlgeschlagen": 23
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernreiseUITests.swift 31": 2,
+        "ReiseheftUITests.swift 10": 2
+      },
+      "abnahme": false
+    },
+    {
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343252",
+      "gruppe": "folge3",
+      "urteil": "failure",
+      "bedienfälle": {
+        "erfolgreich": 3,
+        "fehlgeschlagen": 21
+      },
+      "stellen": {
+        "ReiseheftUITests.swift 589": 1,
+        "LernmaterialUITests.swift 4213": 18,
+        "LernreiseUITests.swift 31": 2
+      },
+      "abnahme": false
+    },
+    {
+      "produkt": "55092a9625559b08807131dee8483d38c491ad78",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52300012603/job/162911008600",
+      "gruppe": "folge8",
+      "urteil": "success",
+      "bedienfälle": {
+        "erfolgreich": 20,
+        "fehlgeschlagen": 0
+      },
+      "stellen": {},
+      "abnahme": false
+    },
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162895894365",
+      "gruppe": "folge8",
+      "urteil": "success",
+      "bedienfälle": {
+        "erfolgreich": 19,
+        "fehlgeschlagen": 0
+      },
+      "stellen": {},
+      "abnahme": false
+    }
+  ],
+  "hauptzweig": {
+    "zeit": "2026-12-30T01:29:56.807Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T01:32:42.097Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ]
+    }
+  },
+  "einstieg": {
+    "id": 52655175540,
+    "zeit": "2026-12-30T01:36:26.861Z",
+    "sha": "f1ceec4ecda1d439e6d17d80f0ed5accf95c4495",
+    "status": "queued",
+    "ergebnis": null,
+    "job": 162949764789,
+    "schritt": null,
+    "schritte": [],
+    "alsBestandenGezählt": false
+  }
+}

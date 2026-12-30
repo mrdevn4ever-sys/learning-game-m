@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Das Reiseheft öffnen · 30. Dezember 2026
+
+[Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](../lehrplan/heftzugang-8a79169.md)
+
+Der Debug-Einstieg prüft die Testkennung vor dem ersten Zugriff auf die Heftablage. Ohne gültige und eindeutige Kennung bei gesetzter Testoption bleibt die App bei «Testprofil nicht verfügbar». Auch ein doppelter Wert darf kein Heft öffnen. Die reguläre Ablage bleibt bei einem Start ohne Option erhalten. Ein Release-Build wählt keinen Testordner aus.
+
+Die neuen Meldungen der Bedienproben enthalten fest vorgegebene Schritte. Die eigene Auswertung unterscheidet diese Schritte und Fehlerstellen, ohne Eingaben, Profilkennungen oder Heftinhalte in die Schrittnamen einzubauen. Für Betriebssystemprotokolle und Geräteaufzeichnungen steht eine eigene Prüfung aus. Nur künstliche Daten verwenden.
+
 ## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
 
 [Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](../lehrplan/schreibprobe-e2d14ff.md)

@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Das Reiseheft öffnen · 30. Dezember 2026
+
+[Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](heftzugang-8a79169.md)
+
+1. In einem leeren Testheft mit normaler und grösster Schrift sowie VoiceOver die Hilfe öffnen. Jedes Bild antippen. Der Hinweis soll hörbar sein, die Seite bleibt offen. Mit dem Kreuz schliessen und über den runden Pfeil zum Rechnen wechseln. Nach einem Neustart die zuletzt besuchte Seite prüfen.
+2. Zug und Schiff wählen. Die Lernreise öffnen und den Wechsel zur Klassenauswahl prüfen. Luzern unter «Etwas entdecken» suchen. Ohne deutsche Stimme die Fächer mit den Pfeilen durchblättern. Sichtbarkeit, Lesereihenfolge und Fokus vor und nach dem Wechsel vergleichen.
+3. Die Antwortform an einem anderen Beispiel üben und zum Lautthema zurückkehren. Ohne Handschrifterkennung bei der Hausaufgabe die Skizzenfläche öffnen, zeichnen, die Tastatur ausblenden und den Entwurf wieder öffnen. Keine ungewollte Abgabe.
+4. Ausschliesslich im isolierten Debug-Test die Kennung weglassen, beschädigen, zweimal gleich und zweimal verschieden angeben. Bei gesetzter Testoption muss in allen vier Fällen «Testprofil nicht verfügbar» erscheinen. Das vorab eingerichtete künstliche Heft anschliessend unverändert wieder öffnen. Ohne Option und im Release-Build die richtige Ablage separat prüfen.
+
+Die [iPad-Probe mit neun Fällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) steht in der Warteschlange (Stand 2026-12-30 um 01:36 UTC). Der automatisierte Lauf deckt die manuelle Geräteprüfung nur teilweise ab.
+
 ## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
 
 [Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](schreibprobe-e2d14ff.md)

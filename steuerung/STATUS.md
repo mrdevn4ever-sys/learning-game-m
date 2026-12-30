@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Das Reiseheft öffnen · 30. Dezember 2026
+
+[Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](../docs/lehrplan/heftzugang-8a79169.md)
+
+Der Heftleser ermittelt den Speicherort beim normalen Einstieg ausserhalb der Oberfläche. Ungültige Testprofile stoppen vor dem Öffnen. Die Bildhilfe trennt Anhören und Ausführen. Die [2’184 Swift-Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52654872327/job/162948795199) bestanden. Die [iPad-Probe mit neun Fällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) steht in der Warteschlange (Stand 2026-12-30 um 01:36 UTC). Die beiden Ausfälle aus der Benachrichtigung werden erneut geprüft. Die 13 Kriterien bleiben offen.
+
 ## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
 
 [Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](../docs/lehrplan/schreibprobe-e2d14ff.md)

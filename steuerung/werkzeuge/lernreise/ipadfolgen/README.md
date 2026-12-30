@@ -1,5 +1,11 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Plan](../../../../docs/lehrplan/ipadfolgen-8a79169.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-8a79169.yml) · [Elf Gruppen](vorlagen/ipad-8a79169.yml) · [Neun Startproben](vorlagen/start-8a79169.yml)
+
+Alle 316 bisherigen Fälle bleiben zugeordnet. Zwei neue Fälle für vier ungültige Profilstarts ergänzen die Gruppen zehn und elf. Jede Gruppe enthält 24 Bedienfälle. Zusammen mit 54 nativen Prüfungen sind das 318 Fälle. Die engere Auswahl mit --einstieg prüft neun davon. Sie verändert die bestehende Auswahl von 25 Bedienfällen für die Betriebsprobe nicht.
+
+Die [iPad-Probe mit neun Fällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) steht in der Warteschlange (Stand 2026-12-30 um 01:36 UTC). Die Vorlagen sind getrennt. Die Simulation der Auswertung mit künstlichen Xcode-Antworten zählt nicht als Geräteergebnis. Der letzte erreichte Schritt grenzt einen Abbruch ein. Entscheidend bleibt das Ergebnis jedes einzelnen Tests.
+
 [Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Plan](../../../../docs/lehrplan/ipadfolgen-e2d14ff.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-e2d14ff.yml) · [Elf Gruppen](vorlagen/ipad-e2d14ff.yml)
 
 Die bisherigen 314 Fälle bleiben zugeordnet. Zwei weitere betreffen die Berichtigung mit zwei Hilfen sowie den Schutz und die Rückkehr ohne Eingabe. Gruppen 1 bis 9 enthalten je 24 Bedienfälle. Gruppen 10 und 11 enthalten je 23. Dazu kommen insgesamt 54 native Fälle. Die engere Auswahl von 25 bleibt unverändert. Für beide Vorlagen ist die Ausführung auf Apple offen.

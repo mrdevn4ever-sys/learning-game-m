@@ -1,5 +1,13 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Das Reiseheft öffnen · 30. Dezember 2026
+
+[Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](heftzugang-8a79169.md)
+
+[Auftragsabgleich](auftragsabgleich-8a79169.json) mit 64 Jahresaufträgen in elf Lernbereichen und je 25 Nachfolgekarten für die beiden Kantonsprofile. [Bestand](erhaltung-8a79169.json), [Swift-Texte](swifttexte-8a79169.json) und [Bereichsvergleich](spannen-8a79169.json) sind an dasselbe Produkt gebunden.
+
+Die [Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52654872327/job/162948795199) deckt acht neue Fälle zur Orientierung und Trennung der Heftablagen ab. Die [iPad-Probe mit neun Fällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) steht in der Warteschlange (Stand 2026-12-30 um 01:36 UTC). Die [manuellen Geräteschritte](geraetecheck.md), die unabhängigen Prüfungen und der verarbeitete interne TestFlight-Build bleiben offen. Die 13 Kriterien werden hierdurch nicht als erfüllt eingestuft.
+
 ## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
 
 [Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](schreibprobe-e2d14ff.md)
