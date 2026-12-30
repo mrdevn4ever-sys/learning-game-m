@@ -615,7 +615,7 @@ struct ReiseheftView: View {
             let argumente: [String] = []
             let debug = false
             #endif
-            let ergebnis = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: debug) { url in
+            let ergebnis = try await Heftleser.gemeinsam.öffnenFürAnzeige(argumente: argumente, debug: debug) { url in
                 try Profilverwaltung.vorbereiten(url)
             }
             guard !Task.isCancelled, ladeauftrag == auftrag, phase == .active else { return }
@@ -629,7 +629,11 @@ struct ReiseheftView: View {
             starten()
         } catch {
             guard !Task.isCancelled, ladeauftrag == auftrag, phase == .active else { return }
-            sperren("Das Lesezeichen ist nicht lesbar. Es bleibt unverändert.")
+            if let fehler = error as? Heftleser.Ladefehler {
+                sperren(fehler.rawValue)
+            } else {
+                sperren("Das Reiseheft konnte nicht geöffnet werden. Versuche es noch einmal.")
+            }
         }
     }
 

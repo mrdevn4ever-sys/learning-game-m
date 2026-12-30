@@ -120,7 +120,8 @@ function fehlerorte(fall, lauf, datei, start) {
             }
             const nr = Number(m[2]);
             if (m[1] === suite && nr > 0 && nr <= datei.length) stellen.add(nr);
-            else if (suite === 'LernmaterialUITests' && m[1] === 'LernreiseUITests' && start.has(nr)) helfer.add(nr);
+            else if ((suite === 'LernmaterialUITests' || suite === 'ReiseheftUITests') &&
+                m[1] === 'LernreiseUITests' && start.has(nr)) helfer.add(nr);
             else unklar = true;
         }
     }

@@ -741,3 +741,101 @@ struct ProfilverwaltungTests {
         #expect(try Reisezeichen.laden(in: basis) == Reisezeichen())
     }
 }
+
+extension ProfilverwaltungTests {
+    @Test func heftstartMeldetNurDieGescheiterteLadephase() async throws {
+        let wurzel = try ordner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let id = UUID().uuidString
+        let argumente = ["--uitest-store", id, "--reiseheft"]
+        let basis = wurzel.appendingPathComponent("Chnobel", isDirectory: true)
+            .appendingPathComponent("ui-test-" + id, isDirectory: true)
+        let datei = basis.appendingPathComponent("lesezeichen-v1.json")
+        let leser = Heftleser.gemeinsam
+        let anlegen: @Sendable (URL) throws -> Void = { ort in
+            try FileManager.default.createDirectory(at: ort, withIntermediateDirectories: true)
+        }
+        let daten: @Sendable () throws -> URL = { wurzel }
+        var vorbereiten = 0, lesen = 0, bereit = 0, gesperrt = 0, abbruch = 0
+        let ordnertext = "Der Speicherort für dein Reiseheft konnte nicht vorbereitet werden. Versuche es noch einmal."
+        let lesetext = "Das Lesezeichen ist nicht lesbar. Es bleibt unverändert."
+        // Auch bei der Pfadermittlung darf kein fremder Fehlertext durchkommen.
+        do {
+            _ = try await leser.öffnenFürAnzeige(argumente: argumente, debug: true, anwendungsdaten: {
+                throw CocoaError(.fileReadNoPermission, userInfo: [NSFilePathErrorKey: "Probe"])
+            }, vorbereiten: anlegen)
+            Issue.record("Fehlende Wurzel angenommen")
+        } catch let fehler as Heftleser.Ladefehler {
+            #expect(fehler == .vorbereitung && fehler.rawValue == ordnertext)
+            vorbereiten += 1
+        }
+
+        // Eine Datei blockiert den Testordner. Der erste Versuch darf sie nicht ersetzen.
+        let blockade = wurzel.appendingPathComponent("Chnobel")
+        let roh = Data("{".utf8)
+        try roh.write(to: blockade)
+        do {
+            _ = try await leser.öffnenFürAnzeige(argumente: argumente, debug: true,
+                                               anwendungsdaten: daten, vorbereiten: anlegen)
+            Issue.record("Datei als Ordner angenommen")
+        } catch let fehler as Heftleser.Ladefehler {
+            #expect(fehler == .vorbereitung && fehler.rawValue == ordnertext)
+            vorbereiten += 1
+        }
+        #expect(try Data(contentsOf: blockade) == roh)
+        try FileManager.default.removeItem(at: blockade)
+        let neu = try await leser.öffnenFürAnzeige(argumente: argumente, debug: true,
+                                                 anwendungsdaten: daten, vorbereiten: anlegen)
+        try #require(neu.basis == basis && neu.stand == Reisezeichen())
+        bereit += 1
+        try roh.write(to: datei)
+
+        // Derselbe DecodingError kann aus der Vorbereitung oder dem eigentlichen
+        // Lesezugriff stammen. Die erste fehlgeschlagene Phase entscheidet.
+        for vorab in [true, false] {
+            do {
+                _ = try await leser.öffnenFürAnzeige(argumente: argumente, debug: true, anwendungsdaten: daten) { ort in
+                    if vorab { _ = try Reisezeichen.laden(in: ort) }
+                }
+                Issue.record("Unvollständiges Lesezeichen angenommen")
+            } catch let fehler as Heftleser.Ladefehler {
+                if vorab {
+                    #expect(fehler == .vorbereitung && fehler.rawValue == ordnertext)
+                    vorbereiten += 1
+                } else {
+                    #expect(fehler == .lesen && fehler.rawValue == lesetext)
+                    lesen += 1
+                }
+            }
+            #expect(try Data(contentsOf: datei) == roh)
+        }
+        do {
+            _ = try await leser.öffnenFürAnzeige(argumente: argumente + ["--uitest-store", id],
+                                               debug: true, anwendungsdaten: daten, vorbereiten: anlegen)
+            Issue.record("Doppelte Testkennung angenommen")
+        } catch Heftleser.Startfehler.testkennung { gesperrt += 1 }
+        for beiVorbereitung in [false, true] {
+            let start = Task {
+                try await leser.öffnenFürAnzeige(argumente: argumente, debug: true, anwendungsdaten: {
+                    if !beiVorbereitung { throw CancellationError() }
+                    return wurzel
+                }, vorbereiten: { _ in withUnsafeCurrentTask { $0?.cancel() } })
+            }
+            do {
+                _ = try await start.value
+                Issue.record("Abbruch übergangen")
+            } catch is CancellationError { abbruch += 1 }
+        }
+        #expect(try Data(contentsOf: datei) == roh)
+        try FileManager.default.removeItem(at: datei)
+        var gerettet = Reisezeichen()
+        gerettet.profil = .vogel
+        try gerettet.speichern(in: basis)
+        let erneut = try await leser.öffnenFürAnzeige(argumente: argumente, debug: true,
+                                                    anwendungsdaten: daten, vorbereiten: anlegen)
+        try #require(erneut.basis == basis && erneut.stand == gerettet)
+        bereit += 1
+        #expect(vorbereiten == 3 && lesen == 1 && bereit == 2 && gesperrt == 1 && abbruch == 2)
+        print("HEFTLADEFEHLER-V1 \(vorbereiten) \(lesen) \(bereit) \(gesperrt) \(abbruch)")
+    }
+}

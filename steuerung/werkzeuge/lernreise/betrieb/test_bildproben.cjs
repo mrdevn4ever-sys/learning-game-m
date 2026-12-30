@@ -82,7 +82,7 @@ const störungen = new Map([
 ]);
 const zeitfehler = { status: 0, error: { code: 'ETIMEDOUT', message: 'PRIVAT ' + ziel } };
 let läufe = 0;
-function lauf(störung, fremdeProbe) {
+function lauf(störung, fremdeProbe, heftfehler) {
     läufe++;
     const meldungen = [];
     const aufrufe = [];
@@ -104,6 +104,7 @@ function lauf(störung, fremdeProbe) {
             bündel.push(args[args.indexOf('-resultBundlePath') + 1]);
             assert.equal(args.at(-1), 'test-without-building');
             if (störung === 'Zeit' + nummer && störungen.get(nummer)[0] === cmd) return zeitfehler;
+            if (störung === 'Heft' + nummer) return { status: 0, ...heftfehler };
             if (störung === 'Verwechselt' + nummer) {
                 const andere = störungen.get(nummer)[1];
                 return { status: 0, stderr: fehlermeldung(andere, 67) };
@@ -355,3 +356,59 @@ for (let nr = 1; nr <= 6; nr++) einstiegSimulieren('Helfer', nr);
 assert.throws(() => einstiegSimulieren('Quelle'), /Quelle/);
 assert.equal(versuche, 62);
 console.log('EINSTIEG-TEST-V1', einstieg.length, versuche);
+
+// Regulärer Start, die zwei Neustarts und die Bildhilfe. Die gesperrte
+// Zeitpause und die eigenen Zeit- und Speichermessungen bleiben getrennt.
+const heft = readFileSync('produkt/App/ChnobelUITests/ReiseheftUITests.swift', 'utf8');
+const [fälle, betrieb] = heft.split('final class BetriebUITests: XCTestCase {');
+const aufrufe = (text, zeile) => text.split(/\r?\n/).filter(s => s.trim() === zeile).length;
+const regulär = aufrufe(fälle, 'let app = start()');
+const bilder = aufrufe(fälle, 'let app = bildstart()');
+assert.equal(regulär, 13);
+assert.equal(bilder, 2);
+const startfolge = 'print("ChnobelEinstieg1|start")\napp.launch()\napp.prüfeReiseheftStart()';
+const mitHelfer = fälle.split(/\s+@MainActor /).filter(m => m.includes('app.prüfeReiseheftStart()'));
+assert.deepEqual(mitHelfer.map(m => /func (\w+)\(/.exec(m)[1]), [
+    'start', 'testLuzernRouteBelongsToProfileAfterRestart', 'testReadingBookmarkRestoresOwnPage', 'bildstart'
+]);
+for (const m of mitHelfer) {
+    assert.ok(m.split(/\r?\n/).map(z => z.trim()).join('\n').includes(startfolge));
+    assert.equal(aufrufe(m, 'app.prüfeReiseheftStart()'), 1);
+}
+assert.ok(!betrieb.includes('app.prüfeReiseheftStart()'));
+
+// Jede Zuordnung muss auch bei grünem Ergebnisbaum und Exitcode null
+// einen Fehler melden. Falsche oder vermischte Quellen bleiben unklar.
+const vorher = läufe + versuche;
+einstiegSimulieren('Helfer', 0);
+for (const nr of [0, 1]) {
+    const datei = 'LernreiseUITests';
+    const richtig = fehlermeldung(nr, profil, datei);
+    const eigen = fehlermeldung(nr, 22);
+    const prüfenHeft = fehler => {
+        const r = lauf('Heft' + nr, undefined, fehler);
+        assert.equal(r.bestanden, false);
+        assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== nr));
+        return r.resultate[nr];
+    };
+    const beide = prüfenHeft({ stdout: eigen + '\n' + fehlermeldung(nr, laden, datei),
+        stderr: richtig + '\r\n' + richtig });
+    assert.deepEqual(beide.zeilen, [22]);
+    assert.deepEqual(beide.startzeilen, [profil, laden]);
+    assert.equal(beide.zuordnungUnklar, undefined);
+    for (const fremd of [
+        fehlermeldung(1 - nr, profil, datei),
+        fehlermeldung(nr, profil, datei, 'LernmaterialUITests'),
+        fehlermeldung(nr, profil, 'LernmaterialUITests'),
+        fehlermeldung(nr, start, datei),
+        fehlermeldung(nr, reise.length + 1, datei)
+    ]) {
+        const e = prüfenHeft({ stdout: richtig + '\n' + eigen, stderr: fremd });
+        assert.equal(e.zuordnungUnklar, true);
+        assert.deepEqual(e.zeilen, []);
+        assert.equal(e.startzeilen, undefined);
+    }
+}
+const zusatz = läufe + versuche - vorher;
+assert.equal(zusatz, 13);
+console.log('HEFTHELFER-TEST-V1', regulär, bilder, mitHelfer.length, zusatz);

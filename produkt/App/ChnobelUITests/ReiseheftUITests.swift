@@ -6,7 +6,9 @@ final class ReiseheftUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        print("ChnobelEinstieg1|start")
         app.launch()
+        app.prüfeReiseheftStart()
         XCTAssertTrue(app.buttons["profil-wechseln"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["profil-wechseln"].wait(for: \.isEnabled, toEqual: true, timeout: 8))
         return app
@@ -77,7 +79,9 @@ final class ReiseheftUITests: XCTestCase {
         XCTAssertFalse(boat.isSelected)
         tap("reiseweg-schiff", in: app)
         app.terminate()
+        print("ChnobelEinstieg1|start")
         app.launch()
+        app.prüfeReiseheftStart()
         XCTAssertTrue(boat.waitForExistence(timeout: 10))
         XCTAssertTrue(boat.isSelected)
         XCTAssertFalse(train.isSelected)
@@ -209,7 +213,9 @@ final class ReiseheftUITests: XCTestCase {
         tap("leseprobe-tipp", in: app)
         XCTAssertTrue(app.staticTexts["leseprobe-tipptext"].waitForExistence(timeout: 6))
         app.terminate()
+        print("ChnobelEinstieg1|start")
         app.launch()
+        app.prüfeReiseheftStart()
         tap("weiterlernen", in: app)
         XCTAssertTrue(app.staticTexts["leseprobe-text"].waitForExistence(timeout: 8))
         XCTAssertEqual(app.staticTexts["leseprobe-text"].label, "Schiff")
@@ -535,7 +541,9 @@ final class ReiseheftUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--bildhilfe-ohne-stimme"]
+        print("ChnobelEinstieg1|start")
         app.launch()
+        app.prüfeReiseheftStart()
         let bereit = app.buttons["start-bildhilfe"]
         XCTAssertTrue(bereit.waitForExistence(timeout: 20))
         XCTAssertTrue(bereit.wait(for: \.isEnabled, toEqual: true, timeout: 8))

@@ -1,8 +1,102 @@
+import Foundation
 import Testing
 @testable import TaskEngine
 
 struct TagesfolgeTests {
     private let ziel = "mathematik-1-paare-zusatz"
+
+    @Test func aktuelleUebungswegeNachBildprofilUndKantonswechsel() throws {
+        var abgaben = 0, angaben = 0, zusatz = 0, alt = 0, wieder = 0
+        for ort in Reisekanton.allCases {
+            let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            defer { try? FileManager.default.removeItem(at: basis) }
+            let anderer: Reisekanton = ort == .luzern ? .bern : .luzern
+            let hier = try #require(Tagesweg.finden(ziel, ort: ort))
+            let dort = try #require(Tagesweg.finden(ziel, ort: anderer))
+            var erwartet = [(Bildprofil, Tagesidee, String)]()
+
+            func speicher(_ bild: Bildprofil) throws -> Reisespeicher {
+                try Reisespeicher(basis: basis, profileID: bild.rawValue) { $0.base64EncodedString() }
+            }
+            for bild in Bildprofil.allCases {
+                var h = try speicher(bild).laden()
+                func weiter(_ aktion: Lernreise.Aktion) throws {
+                    var neu = h
+                    try #require(neu.anwenden(aktion, zeit: 100) == true)
+                    try speicher(bild).speichern(neu, nach: h)
+                    h = try speicher(bild).laden()
+                    try #require(h == neu)
+                }
+                func idee() throws -> Tagesidee {
+                    let alle = h.tagesideen([hier, dort], jetzt: 100)
+                    try #require(alle.count == 1)
+                    let v = try #require(alle.first)
+                    #expect(v.weg.ort == h.kanton)
+                    return v
+                }
+                if h.kanton != ort { try weiter(.profil(ort, 1)) }
+                let id = h.zieljournal.nächste(ziel, .anwenden)
+                try weiter(.zielwegV2(id, .beginnen))
+                if bild == .fuchs { try weiter(.zielwegV2(id, .tipp)) }
+                #expect(try idee().anlass == .start)
+                #expect(h.bericht(teile: [.wege]) == nil)
+                let wert: Zielweg.Fall.Vergleich = bild == .hase ? .alternative : .ziel
+                try weiter(.zielwegV2(id, .abgeben(.tastatur(wert))))
+                let b = try #require(h.zieljournal.beobachtung(id, kanton: ort))
+                let v = try idee()
+                #expect(v.anlass == .übung)
+                #expect(v.art == (bild == .vogel ? .knacknuss : .einstieg))
+                #expect(b.passt == (bild != .hase) && b.versuch.hilfe == (bild == .fuchs))
+                #expect(h.bericht(teile: [.wege])?.contains(b.ergebnis) == true)
+                abgaben += 1
+
+                switch bild {
+                case .fuchs:
+                    #expect(v.grund.contains("Hilfe"))
+                case .hase:
+                    #expect(v.grund.contains("passte die Antwort noch nicht"))
+                    try weiter(.zielwegV2(id, .probeV1(.einschätzen(.unsicher))))
+                    #expect(try idee().grund.contains("noch unsicher"))
+                    angaben += 1
+                case .vogel:
+                    #expect(v.grund.contains("passte deine Eingabe"))
+                    try weiter(.zielwegV2(id, .probeV1(.öffnen(.wechsel))))
+                    try weiter(.zielwegV2(id, .probeV1(.tipp(.wechsel))))
+                    #expect(try idee() == v)
+                    try weiter(.zielwegV2(id, .probeV1(.antwort(.wechsel, .tastatur(.alternative)))))
+                    let neu = try idee()
+                    #expect(neu.art == .einstieg && neu.grund.contains("Zusatzantwort"))
+                    zusatz += 1
+                }
+
+                // Ein späterer Altbeleg mit derselben Uhrzeit gehört zum anderen Kanton.
+                let vorher = try idee()
+                try weiter(.profil(anderer, 1))
+                #expect(try idee().anlass == .start)
+                let id2 = h.zieljournal.nächste(ziel, .anwenden)
+                try weiter(.zielwegV1(id2, .beginnen))
+                try weiter(.zielwegV1(id2, .abgeben(.tastatur(.ziel))))
+                let dortiger = try idee()
+                #expect(dortiger.anlass == .übung && dortiger.art == .knacknuss)
+                alt += 1
+                try weiter(.profil(ort, 1))
+                #expect(try idee() == vorher)
+                #expect(h.zieljournal.beobachtung(id, kanton: ort) == b)
+                let bericht = try #require(h.bericht(teile: [.wege]))
+                #expect(h.berichtsposten.first { $0.id == .wege }?.anzahl == 2)
+                #expect(bericht.contains(h.zieljournal.bericht(b)))
+                erwartet.append((bild, vorher, bericht))
+            }
+            for (bild, v, bericht) in erwartet {
+                let h = try speicher(bild).laden()
+                #expect(h.kanton == ort && h.tagesideen([dort, hier], jetzt: 100) == [v])
+                #expect(h.bericht(teile: [.wege]) == bericht)
+                wieder += 1
+            }
+        }
+        #expect(abgaben == 6 && angaben == 2 && zusatz == 2 && alt == 6 && wieder == 6)
+        print("TAGESBEZUG-V1", abgaben, angaben, zusatz, alt, wieder)
+    }
 
     @Test func offeneWiederholungErhaeltDenKurzbefundDesJeweiligenKantons() throws {
         var h = Lernreise()

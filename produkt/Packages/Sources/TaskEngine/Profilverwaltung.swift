@@ -187,10 +187,45 @@ public actor Heftleser {
     /// Bereits der Zugriff auf Application Support kann einen Ordner anlegen.
     public func öffnen(argumente: [String], debug: Bool,
                        vorbereiten: @Sendable (URL) throws -> Void) throws -> (basis: URL, stand: Reisezeichen) {
-        try öffnen(argumente: argumente, debug: debug, anwendungsdaten: {
-            try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
-                                        appropriateFor: nil, create: true)
-        }, vorbereiten: vorbereiten)
+        try öffnen(argumente: argumente, debug: debug, anwendungsdaten: { try Self.speicherort() }, vorbereiten: vorbereiten)
+    }
+
+    private static func speicherort() throws -> URL {
+        try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                    appropriateFor: nil, create: true)
+    }
+
+    /// Nur diese Aussagen gehen an die Startansicht. Dateinamen, lokale
+    /// Pfade und Dekodierfehler bleiben ausserhalb der Oberfläche.
+    public enum Ladefehler: String, Error, Sendable {
+        case vorbereitung = "Der Speicherort für dein Reiseheft konnte nicht vorbereitet werden. Versuche es noch einmal."
+        case lesen = "Das Lesezeichen ist nicht lesbar. Es bleibt unverändert."
+    }
+
+    public func öffnenFürAnzeige(argumente: [String], debug: Bool,
+                                 vorbereiten: @Sendable (URL) throws -> Void) throws -> (basis: URL, stand: Reisezeichen) {
+        try öffnenFürAnzeige(argumente: argumente, debug: debug, anwendungsdaten: { try Self.speicherort() },
+                            vorbereiten: vorbereiten)
+    }
+
+    func öffnenFürAnzeige(argumente: [String], debug: Bool, anwendungsdaten: @Sendable () throws -> URL,
+                          vorbereiten: @Sendable (URL) throws -> Void) throws -> (basis: URL, stand: Reisezeichen) {
+        do {
+            return try öffnen(argumente: argumente, debug: debug, anwendungsdaten: {
+                try Self.vorbereitung(anwendungsdaten)
+            }, vorbereiten: { url in
+                try Self.vorbereitung { try vorbereiten(url) }
+            })
+        } catch let fehler as CancellationError { throw fehler }
+        catch let fehler as Startfehler { throw fehler }
+        catch let fehler as Ladefehler { throw fehler }
+        catch { throw Ladefehler.lesen }
+    }
+
+    private static func vorbereitung<T>(_ schritt: () throws -> T) throws -> T {
+        do { return try schritt() }
+        catch let fehler as CancellationError { throw fehler }
+        catch { throw Ladefehler.vorbereitung }
     }
 
     func öffnen(argumente: [String], debug: Bool, anwendungsdaten: @Sendable () throws -> URL,

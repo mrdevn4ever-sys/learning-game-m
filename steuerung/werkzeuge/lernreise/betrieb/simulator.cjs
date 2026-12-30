@@ -163,16 +163,18 @@ function bekannteDatei(daten) {
 // Dateifassung darf diese Zuordnung verwenden.
 const bildanleitung = Symbol('Bildanleitung');
 const tonanzeige = Symbol('Tonanzeige');
+const profilstart = Symbol('Profilstart');
 function bindung(daten) {
     if (bekannteDatei(daten)) return true;
     const hash = require('node:crypto').createHash('sha256').update(daten).digest('hex');
+    if (hash === '3ca29b91c71833d87d0d61b028d156c6cc6482f131a7029cfe42cc1fd9814dbe') return profilstart;
     if (hash === 'dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613') return tonanzeige;
     return hash === '26509604e408e4e4a174885c601340f9009a79bcee3ecc17eb9b9da3a8e9f370' ? bildanleitung : false;
 }
 
 function fehlerstelle(nr, lauf, gebunden) {
-    if ((gebunden !== true && gebunden !== bildanleitung && gebunden !== tonanzeige) || (nr !== 2 && nr !== 3)) return null;
-    const versatz = gebunden === tonanzeige ? 84 : (gebunden === bildanleitung ? 61 : 0);
+    if ((gebunden !== true && gebunden !== bildanleitung && gebunden !== tonanzeige && gebunden !== profilstart) || (nr !== 2 && nr !== 3)) return null;
+    const versatz = gebunden === profilstart ? 92 : gebunden === tonanzeige ? 84 : (gebunden === bildanleitung ? 61 : 0);
     const stellenImLauf = new Set();
     const methode = faelle[nr].split('/').at(-1);
     for (const log of [lauf.stdout, lauf.stderr]) {

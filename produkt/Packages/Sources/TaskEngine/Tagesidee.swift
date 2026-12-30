@@ -122,7 +122,7 @@ public extension Lernreise {
                 } else {
                     infos[m.abschnitt] = (.modul, .knacknuss, "Deine Wahl im Modultest passte. Jetzt kannst du selbst einen Weg finden und erklären.", nr)
                 }
-            case .zielwegV1(let id, let aktion):
+            case .zielwegV1(let id, let aktion), .zielwegV2(let id, let aktion):
                 guard let b = übungen[id.ziel], b.id == id else { continue }
                 let probe = zieljournal.probe(id)
                 switch aktion {
