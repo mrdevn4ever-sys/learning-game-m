@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
+
+[Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](../docs/lehrplan/lesestart-03094be.md)
+
+Die Lernreise übernimmt nur Ergebnisse eines noch gültigen Leseauftrags für das gewählte Profil. Zwölf Antworten zum Lesetext nennen die für die Frage entscheidende Angabe. [2’210 Swift-Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52661978219/job/162972287119) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52662227084/job/162973116292) sind bestanden. Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) zu 8a79169 lief noch (30. Dezember, 02:30 UTC). Die neun Fälle enthalten die Lautaufgabe und die Skizzenfläche aus der [Benachrichtigung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Der [neue Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52663310449) für 03094be hatte um 02:30 UTC den Status «pending». Beide sind von der vollständigen Geräteprüfung zu unterscheiden.
+
 ## Den Berggruss mit Bildern üben · 30. Dezember 2026
 
 [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](../docs/lehrplan/berggruss-fc16fd9.md)

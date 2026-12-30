@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
+
+[Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](lesestart-03094be.md)
+
+1. Die App bei kaltem Start öffnen. Auf dem aktiven Bildschirm müssen Profil und Lernreise ohne Suchen bedienbar sein. Vor dem ersten Tippen in den Hintergrund und wieder zurück wechseln. Bei inaktiver App müssen Inhalt und Bedienung verborgen sein.
+2. Beim Öffnen der Lernreise die App nochmals verlassen. Nach der Rückkehr darf nur die aktuelle Auswahl erscheinen. Bei einem Fehler zwischen Ladeanzeige, Lesefehler und beschädigtem Stand unterscheiden. Mit eigenem, leerem und unterbrochenem Testheft wiederholen. Keine echten Kinderdaten verwenden.
+3. Als Erwachsene das Reisebuch aufrufen. Während des Ladens sperren oder das Profil über ein zweites Fenster ändern. Ein späteres Ergebnis darf keine alte Freigabe verwenden. Nach erneuter Bestätigung den passenden Stand öffnen. Eine unbestätigte Antwort in Mathematik vor und nach dem Neustart vergleichen.
+4. In beiden Kantonen nach der ersten Abstimmung zum Frauenstimmrecht 1929 fragen. Die Antwort muss Petition und erste Abstimmung unterscheiden. Nach der zweiten Abstimmung 1971 und danach nach zweihundert Abstimmenden im Dorf fragen. Die Dorfzahl muss offenbleiben. Die Tonausgabe, die alternative Erklärung, den Quellenbeleg und die Bedienbarkeit bei grosser Schrift prüfen.
+
 ## Den Berggruss mit Bildern üben · 30. Dezember 2026
 
 [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](berggruss-fc16fd9.md)

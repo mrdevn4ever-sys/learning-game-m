@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
+
+[Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](lehrplan/lesestart-03094be.md)
+
+Die zwölf kurzen Berichtigungen sind eigene Formulierungen zu den vorhandenen Quellenkarten. Titel, Fundstellen, Lesetexte und Quellenverweise blieben gleich. Keine neuen Fremdmedien oder importierten Texte.
+
 ## Den Berggruss mit Bildern üben · 30. Dezember 2026
 
 [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](lehrplan/berggruss-fc16fd9.md)

@@ -1,0 +1,410 @@
+{
+  "produkt": "03094be92f2d3316354d1272897dc721daaccc1c",
+  "baum": "174034b07f09f9f8fff13d27623223d53c5f6902",
+  "inventar": "2c71242883193d9c206c2ceb345d6aa9f6fc2506edede624d661a55ec64f96a5",
+  "werkzeuge": "a86014bdbe65bd8e05e1009d5b1a50797c6fcaf3",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52661978219/job/162972287119",
+      "tests": 2210,
+      "suiten": 198
+    },
+    "lesestart": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52661978219/job/162972287119",
+      "modelltestsNeu": 7,
+      "profilPaare": 9,
+      "schutzfälle": 5,
+      "ansichten": 2
+    },
+    "gegenfragen": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52661978219/job/162972287119",
+      "modelltestsNeu": 3,
+      "texte": 120,
+      "korrekturen": 12,
+      "sichten": 5,
+      "kantone": 2
+    },
+    "testflight": {
+      "stand": "03094be92f2d3316354d1272897dc721daaccc1c",
+      "anzahl": 38,
+      "davonAntworten": 12,
+      "künstlich": true,
+      "plattform": "Linux",
+      "befehl": "python3 -I -B -m unittest discover -v -s steuerung/werkzeuge/lernreise/testflight",
+      "signiert": false,
+      "hochgeladen": false,
+      "freigabe": false,
+      "datum": "2026-12-30T02:21:23.337Z"
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52661978219/job/162972287214",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52661978219/job/162972287119",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52662227084/job/162973116292",
+      "werkzeugtests": 118,
+      "nativ": 54,
+      "ui": 264,
+      "appleGesamtlaufAusgeführt": false,
+      "einstieg": {
+        "einzelproben": 9,
+        "simulationsläufe": 62
+      },
+      "modell": {
+        "proben": 15,
+        "vorlagenstellen": 13,
+        "shellversuche": 4,
+        "inventar": "synthetisch",
+        "appleAusgeführt": false
+      }
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52662227084/job/162973116752",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52662227084/job/162973116292",
+      "bezug": "auftragsabgleich-03094be.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "c9740dd423fecfce6c6b934bea26d0565969d21f",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815/job/162954918901",
+      "ergebnis": {
+        "fehlgeschlagen": [
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeStartBisLernreise",
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel"
+        ],
+        "messung": null,
+        "arbeitsspeicher": null,
+        "fehler": [
+          {
+            "fall": 2,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen",
+            "stelle": {
+              "zeile": 598,
+              "prüfschritt": "Lernreise beim Start bedienen"
+            }
+          },
+          {
+            "fall": 3,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen",
+            "stelle": {
+              "zeile": 621,
+              "prüfschritt": "Lernreise vor dem Wegwechsel bedienen"
+            }
+          }
+        ],
+        "startzeiten": null,
+        "wechselBegonnen": false,
+        "wechselBeendet": false,
+        "wechsel": false,
+        "diagnoseOK": false,
+        "freigabe": false
+      }
+    },
+    {
+      "produkt": "8a791699b46d569ca3337799e510c0652b34c73c",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540",
+      "stand": {
+        "id": 52655175540,
+        "zeit": "2026-12-30T02:30:11.014Z",
+        "sha": "f1ceec4ecda1d439e6d17d80f0ed5accf95c4495",
+        "status": "in_progress",
+        "ergebnis": null,
+        "job": 162949764789,
+        "schritt": "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Vollständiges Inventar binden und iPad vorbereiten",
+            "completed",
+            "success"
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "in_progress",
+            null
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ]
+        ],
+        "alsBestandenGezählt": false
+      }
+    },
+    {
+      "gruppe": "folge3",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343252",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "BetriebUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 18
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 2
+        },
+        "NotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "RepairNotebookUITests": {
+          "passed": 2,
+          "failed": 0
+        }
+      },
+      "stellen": {
+        "ReiseheftUITests.swift 589": 1,
+        "LernmaterialUITests.swift 4213": 18,
+        "LernreiseUITests.swift 31": 2
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge1",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343327",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 20
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "NotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "ReiseheftUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "RepairNotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernmaterialUITests.swift 5019": 1,
+        "LernreiseUITests.swift 31": 1,
+        "ReiseheftUITests.swift 10": 1
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge2",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343543",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 19
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 2
+        },
+        "NotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "ReiseheftUITests": {
+          "passed": 0,
+          "failed": 2
+        }
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernreiseUITests.swift 31": 2,
+        "ReiseheftUITests.swift 10": 2
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge5",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162889135591",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "BetriebUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 20
+        },
+        "ReiseheftUITests": {
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "stellen": {
+        "ReiseheftUITests.swift 607": 1,
+        "LernmaterialUITests.swift 4213": 20,
+        "ReiseheftUITests.swift 10": 3
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge4",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162943659740",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 13
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "Phase0UITests": {
+          "passed": 10,
+          "failed": 0
+        }
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 13,
+        "LernreiseUITests.swift 31": 1
+      },
+      "freigabe": false
+    }
+  ],
+  "hauptzweig": {
+    "zeit": "2026-12-30T01:29:56.807Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T01:32:42.097Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ]
+    }
+  },
+  "gerätetest": {
+    "id": 52663310449,
+    "zeit": "2026-12-30T02:30:18.160Z",
+    "sha": "1b36b2c21f1f19c0e2de56c6fc9263eee88c3ddc",
+    "status": "pending",
+    "ergebnis": null,
+    "job": null,
+    "schritt": null,
+    "schritte": [],
+    "alsBestandenGezählt": false,
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52663310449",
+    "freigabe": false
+  }
+}

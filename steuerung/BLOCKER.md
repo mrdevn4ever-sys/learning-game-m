@@ -1,5 +1,13 @@
 # Blocker
 
+## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
+
+[Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](../docs/lehrplan/lesestart-03094be.md)
+
+Die [frühere Betriebsprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815/job/162954918901) brach vor dem Wechsel ab. Die ersten fünf [früheren iPad-Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835) meldeten 104 Fehlschläge unter 120 Fällen. Der konkrete Auslöser ist noch ungeklärt. Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) zu 8a79169 lief noch (30. Dezember, 02:30 UTC). Die neun Fälle enthalten die Lautaufgabe und die Skizzenfläche aus der [Benachrichtigung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Der [neue Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52663310449) für 03094be hatte um 02:30 UTC den Status «pending». Beide sind von der vollständigen Geräteprüfung zu unterscheiden.
+
+Die unabhängige Prüfung mit getrennten Rechten, der Freigabedienst und der Signierzugang sind weiterhin nicht nachgewiesen. Es liegt kein verarbeiteter interner TestFlight-Build für diesen Stand vor.
+
 ## Den Berggruss mit Bildern üben · 30. Dezember 2026
 
 [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](../docs/lehrplan/berggruss-fc16fd9.md)

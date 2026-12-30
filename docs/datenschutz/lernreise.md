@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
+
+[Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](../lehrplan/lesestart-03094be.md)
+
+Der bereits beim Öffnen geprüfte Ordner bleibt in der Ansicht. Die Lernreise liest daraus nur für das aktive Bildprofil. Beim Einstieg in das Reisebuch wird die Freigabe auch nach dem Lesen erneut gegen Profil, Lesezeichen und Zeitgrenze geprüft. Unterbrechungen entwerten den offenen Leseauftrag. Der Dateivergleich erzeugt keine Kopie auf dem Gerät. Die zusätzlichen Antworten bestehen aus festen Texten der zwölf Karten. Die Gerätewahl verwendet weder persönliche Gerätenamen noch Pfade für das Modellprotokoll.
+
 ## Den Berggruss mit Bildern üben · 30. Dezember 2026
 
 [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](../lehrplan/berggruss-fc16fd9.md)

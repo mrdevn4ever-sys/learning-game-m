@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
+
+[Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](lesestart-03094be.md)
+
+Der aktuelle Stand ergänzt die Prüfungen der Antworten, der Unterbrechung und des Profilwechsels. [Zuordnung](auftragsabgleich-03094be.json), [Quellbestand](erhaltung-03094be.json), [Swift-Texte](swifttexte-03094be.json) und [Bereichsvergleich](spannen-03094be.json) sind an dasselbe Produkt gebunden. Der [Gerätecheck](geraetecheck.md) und die unabhängigen Abnahmen bleiben offen. Die Simulatorauswahl und die lokalen TestFlight-Proben bestätigen keine Freigabe.
+
 ## Den Berggruss mit Bildern üben · 30. Dezember 2026
 
 [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](berggruss-fc16fd9.md)
