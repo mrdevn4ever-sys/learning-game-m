@@ -4909,6 +4909,9 @@ final class LernmaterialUITests: XCTestCase {
             XCTAssertTrue(app.state == .runningForeground, "Nach dem Tippen ist die App nicht mehr im Vordergrund")
             XCTAssertFalse(app.buttons["reise-erneut-laden"].exists, "Das Reiseheft meldet beim Öffnen einen Ladefehler")
             XCTAssertFalse(app.buttons["lernreise-schaden-reisebuch"].exists, "Die Lernreise meldet einen beschädigten Stand")
+            XCTAssertFalse(app.descendants(matching: .any)["lernreise-laedt"].exists, "Die Lernreise lädt noch")
+            XCTAssertFalse(app.buttons["lernreise-fehler-laden"].exists, "Lesen der Lernreise fehlgeschlagen")
+            XCTAssertFalse(app.buttons["lernreise-schaden-laden"].exists, "Die Lernreise muss geprüft werden")
             let einstieg = app.buttons["station-lernreise"]
             XCTAssertFalse(einstieg.exists && einstieg.isHittable, "Nach dem Tippen bleibt die Startseite bedienbar")
         }

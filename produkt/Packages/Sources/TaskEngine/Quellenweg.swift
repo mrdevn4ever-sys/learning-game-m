@@ -20,6 +20,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         let stelle: String
         let aussagen: [String]
         let lücke: String
+        let gegenbeleg: String
     }
 
     static func lesen(_ text: String) -> [String: Satz]? {
@@ -35,7 +36,38 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
                 guard (15...115).contains(s.count), s == s.trimmingCharacters(in: .whitespaces),
                       !s.contains("://"), !s.contains("@"), texte.insert(s).inserted else { return nil }
             }
-            liste[k.id] = Satz(stelle: f[1], aussagen: Array(f[2...4]), lücke: f[5])
+            // Die passende Aussage kann einen anderen Teil der Karte erklären.
+            // Etwa beantwortet das zweite Abstimmungsjahr keine Frage nach dem
+            // ersten. Der vollständige Beleg bleibt in der Karte nachlesbar.
+            let gegenbeleg: String
+            switch k.id {
+            case "natur-fuchs":
+                gegenbeleg = "Die Raupen des Kleinen Fuchses fressen nur Brennnesseln."
+            case "natur-licht":
+                gegenbeleg = "Die Seite unterscheidet direkte und indirekte Lichtquellen."
+            case "technik-rampe":
+                gegenbeleg = "Ziehst du gleichmässig längs der idealen Rampe, bleibt Zugkraft mal Weg gleich."
+            case "erde-vulkan":
+                gegenbeleg = "Der Text beschreibt auch, wie die Schmelze austritt und danach erstarrt."
+            case "geschichte-frauenstimmrecht":
+                gegenbeleg = "Nach der Petition von 1929 kam 1959 die erste Abstimmung auf Bundesebene."
+            case "kunst-hochdruck":
+                gegenbeleg = "Die erhöhten Stellen tragen die Farbe und die Vertiefungen bleiben frei."
+            case "daten-anteil":
+                gegenbeleg = "Bei mindestens einem Versuch teilst du die Trefferzahl durch die Zahl aller Versuche."
+            case "daten-mittel":
+                gegenbeleg = "Zähle alle Werte zusammen und teile die Summe durch die Anzahl der Werte."
+            case "alpen-grimsel":
+                gegenbeleg = "Pferde und Maultiere trugen Waren über den Grimselpass."
+            case "alpen-rigi":
+                gegenbeleg = "Die Stange bleibt fest zwischen den Schienen, während die Zahnräder des Zuges in sie greifen."
+            case "seen-bodensee":
+                gegenbeleg = "Am deutschen Ufer liegen Bayern und Baden-Württemberg."
+            case "schlag-xylophon":
+                gegenbeleg = "Beim Wirbel schlägst du mit beiden Schlägeln schnell abwechselnd auf denselben Stab."
+            default: gegenbeleg = f[2]
+            }
+            liste[k.id] = Satz(stelle: f[1], aussagen: Array(f[2...4]), lücke: f[5], gegenbeleg: gegenbeleg)
         }
         return liste.count == karten.count ? liste : nil
     }
@@ -107,7 +139,8 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
                 let frage = f[1 + u.rawValue]
                 guard frage.count >= 10, frage.last == "?", !frage.dropLast().contains("?") else { return nil }
                 let n = Nachfrage(id: f[0] + "-" + String(u.rawValue), thema: f[0], frage: frage,
-                                  urteil: u, stelle: satz.stelle, belegt: satz.aussagen[0],
+                                  urteil: u, stelle: satz.stelle,
+                                  belegt: u == .widerspricht ? satz.gegenbeleg : satz.aussagen[0],
                                   lücke: lücke, nachsehen: f[4])
                 let aussage = wortlaut(satz.aussagen[u.rawValue])
                 for key in [wortlaut(frage), "stimmt das: " + aussage, "stimmt das? " + aussage,
@@ -174,8 +207,12 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
     }
     public var schritt: String? {
         guard hilfen >= 2, !fertig else { return nil }
-        return "Vergleiche die Aussage mit diesem Satz. «" + satz.aussagen[0] +
-            "» Sagen beide dasselbe? Widersprechen sie sich? Oder brauchst du noch eine Angabe?"
+        // Für alle drei Urteile derselbe Hinweis. Er darf die Lösung nicht
+        // schon durch seine Länge verraten.
+        let spur = satz.gegenbeleg == satz.aussagen[0]
+            ? "" : " Lies im Text auch die Stelle «" + satz.stelle + "»."
+        return "Vergleiche die Aussage mit diesem Satz. «" + satz.aussagen[0] + "»" + spur +
+            " Sagen beide dasselbe? Widersprechen sie sich? Oder brauchst du noch eine Angabe?"
     }
     public var rückfrage: String? {
         guard let vorher, !fertig else { return nil }
@@ -201,8 +238,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         case .belegt:
             return "Im Lesetext findest du «" + satz.stelle + "». Die Aussage gibt das mit eigenen Worten wieder."
         case .widerspricht:
-            return "Vergleiche «" + satz.stelle + "» mit der Aussage. Zum Text passt dagegen dieser Satz. «" +
-                satz.aussagen[0] + "»"
+            return "Vergleiche «" + satz.stelle + "» mit der Aussage. " + satz.gegenbeleg
         case .offen:
             return satz.lücke + " Der Text reicht für diese Entscheidung nicht aus."
         }

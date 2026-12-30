@@ -368,4 +368,85 @@ struct QuellenfragenTests {
             }
         }
     }
+
+    @Test func widerspruchZeigtDieFuerDieFrageEntscheidendenAngaben() throws {
+        let stellen = [
+            ("natur-fuchs", "einzige Raupennahrung", "nur Brennnesseln"),
+            ("natur-licht", "direkte und indirekte Lichtquellen", "direkte und indirekte Lichtquellen"),
+            ("technik-rampe", "Kraft längs der Bahn und Weg", "gleichmässig längs der idealen Rampe"),
+            ("erde-vulkan", "Aufstieg, Austritt und Erstarren", "austritt und danach erstarrt"),
+            ("geschichte-frauenstimmrecht", "Abstimmungen von 1959 und 1971", "1959 die erste Abstimmung"),
+            ("kunst-hochdruck", "ausgehobenen Stellen bleiben frei", "Vertiefungen bleiben frei"),
+            ("daten-anteil", "positive Gesamtzahl", "mindestens einem Versuch"),
+            ("daten-mittel", "Summe aller Werte wird durch deren Anzahl geteilt", "teile die Summe durch die Anzahl der Werte"),
+            ("alpen-grimsel", "Pferde und Maultiere als Lasttiere", "Pferde und Maultiere"),
+            ("alpen-rigi", "feste Stange zwischen den Gleisen", "fest zwischen den Schienen"),
+            ("seen-bodensee", "Bayern und Baden-Württemberg", "Bayern und Baden-Württemberg"),
+            ("schlag-xylophon", "Wechsel beider Schlägel auf einem Stab", "mit beiden Schlägeln")
+        ]
+        for (id, stelle, kern) in stellen {
+            let k = try #require(Wissensbibliothek.nachID[id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .widerspricht })
+            #expect(k.beleg.contains(stelle) && n.belegt.contains(kern), "\(id)")
+            let punkte = n.belegt.filter { $0 == "." }.count
+            #expect(n.belegt.count < k.beleg.count && punkte == 1)
+            for suche in [Self.be, Self.lu] {
+                let f = try #require(suche.auskunft(n.frage).faden)
+                for sicht in Fragefaden.Sicht.allCases {
+                    let g = f.wechseln(sicht)
+                    let ganz = sicht == .warum || sicht == .zeigen
+                    #expect(g.text.contains(ganz ? k.beleg : n.belegt) && g.quelle == k.herkunft, "\(id) · \(sicht)")
+                    #expect(g.text.contains(k.beleg) == ganz)
+                }
+            }
+        }
+    }
+
+    @Test func ersteAbstimmungBleibtVonZweiterUndFehlenderDorfzahlGetrennt() throws {
+        let frage = "Fand die erste eidgenössische Abstimmung zum Frauenstimmrecht 1929 statt?"
+        let erste = try #require(Self.lu.auskunft(frage).faden)
+        let gleich = try #require(Self.lu.auskunft("Stimmt das? Die erste der beiden Abstimmungen war 1929.").faden)
+        #expect(erste == gleich && erste.nachfrage?.urteil == .widerspricht)
+        #expect(erste.text.contains("Petition von 1929") && erste.text.contains("1959 die erste Abstimmung"))
+        let zweite = try #require(Self.lu.auskunft("War die zweite eidgenössische Abstimmung zum Frauenstimmrecht im Jahr 1971?", nach: erste).faden)
+        #expect(zweite.nachfrage?.urteil == .belegt && zweite.text.contains("Die zweite der genannten Abstimmungen war 1971."))
+        let dorf = try #require(Self.lu.auskunft("Stimmten in unserem Dorf zweihundert Personen über das Frauenstimmrecht ab?", nach: zweite).faden)
+        #expect(dorf.nachfrage?.urteil == .offen && dorf.text.contains("Teilnehmerzahl"))
+        #expect(!dorf.text.contains("1959") && dorf.text.contains("Ergebnistabelle"))
+    }
+
+    @Test func alleGegenfragenUndLeserundenVerwendenDieselbeKorrektur() throws {
+        let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
+        var geprüft = 0, ergänzt = 0
+        for k in Wissensbibliothek.karten {
+            let s = try #require(register[k.id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .widerspricht })
+            let f = try #require(Quellenweg.finden("Stimmt das: " + s.aussagen[1]))
+            #expect(f == n && n.belegt == s.gegenbeleg)
+            var r = try #require(Quellenweg(k, reihenfolge: 0))
+            var tipps = Set<String>()
+            for urteil in Quellenweg.Urteil.allCases {
+                r.helfen()
+                r.helfen()
+                let tipp = try #require(r.schritt)
+                tipps.insert(tipp)
+                #expect(r.grund == nil && r.ergebnis == nil)
+                r.wählen(urteil)
+                r.prüfen()
+                #expect(r.fertig && !r.aufgedeckt)
+                if urteil == .widerspricht {
+                    let grund = try #require(r.grund)
+                    #expect(grund.contains(n.belegt) && r.lesetext.contains(grund))
+                    if n.belegt != s.aussagen[0] {
+                        #expect(tipp.contains(n.stelle))
+                        ergänzt += 1
+                    }
+                }
+                r.weiter()
+            }
+            #expect(tipps.count == 1)
+            geprüft += 1
+        }
+        #expect(geprüft == 120 && ergänzt == 12)
+    }
 }

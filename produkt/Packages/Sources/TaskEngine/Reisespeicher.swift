@@ -92,13 +92,46 @@ public struct Reisespeicher: Sendable {
     fileprivate func lesen() throws -> Lesestand {
         try sitzung.prüfen()
         guard let roh = try bytes() else { return .bereit(Lernreise()) }
-        do { return .bereit(try dekodieren(roh)) }
+        return try stand(roh)
+    }
+
+    private func stand(_ roh: Data, abbrechbar: Bool = false) throws -> Lesestand {
+        do { return .bereit(try dekodieren(roh, abbrechbar: abbrechbar)) }
         catch Fehler.beschädigt {
             return .beschädigt(Schaden(schutz: schutz(roh), datei: datei, roh: roh, sitzung: sitzung))
         }
     }
 
-    private func dekodieren(_ roh: Data) throws -> Lernreise {
+    /// Für den Einstieg nur das gerade gewählte Profil lesen. Die Freigabe
+    /// zum Lesen des Reisebuchs gilt für genau eine Lesezeichenrevision.
+    /// Der lange Wiederaufbau bleibt ausserhalb der Schreibsperre.
+    fileprivate func öffnen(in basis: URL, für figur: Bildprofil,
+                             freigabe: Buchfreigabe.Sitzung?) throws -> Lesestand {
+        func prüfen() throws {
+            try Task.checkCancellation()
+            let zeichen = try Reisezeichen.laden(in: basis)
+            guard zeichen.profil == figur, zeichen.löschauftrag == nil,
+                  figur.rawValue == profil else { throw Fehler.geändert }
+            if let freigabe {
+                guard freigabe.gültig(für: figur), freigabe.stand == zeichen else { throw Fehler.geändert }
+            }
+        }
+        try prüfen()
+        let roh = try bytes()
+        try Task.checkCancellation()
+        let ergebnis: Lesestand
+        if let roh { ergebnis = try stand(roh, abbrechbar: true) }
+        else { ergebnis = .bereit(Lernreise()) }
+        try Task.checkCancellation()
+        // Auch eine Löschung eines schon leeren Hefts ändert die Sitzung.
+        try sitzung.ändern(beiKonflikt: Fehler.geändert) {
+            guard try bytes() == roh else { throw Fehler.geändert }
+            try prüfen()
+        }
+        return ergebnis
+    }
+
+    private func dekodieren(_ roh: Data, abbrechbar: Bool = false) throws -> Lernreise {
         let decoder = JSONDecoder()
         guard let hülle = try? decoder.decode(Hülle.self, from: roh),
               hülle.summe == prüfsumme(hülle.daten),
@@ -106,6 +139,7 @@ public struct Reisespeicher: Sendable {
               daten.profil == profil, daten.version == version else { throw Fehler.beschädigt }
         var buch = Lernreise()
         for schritt in daten.schritte {
+            if abbrechbar { try Task.checkCancellation() }
             guard buch.runde?.karte?.id == schritt.karte,
                   buch.anwenden(schritt.aktion, zeit: schritt.zeit) else { throw Fehler.beschädigt }
         }
@@ -206,6 +240,16 @@ public actor Reiseablage {
     public static let gemeinsam = Reiseablage()
     var hausgenerationen = [URL: UUID]()
     private init() {}
+
+    /// Der bereits beim Heftstart geprüfte Ordner wird weiterverwendet.
+    /// Kein zweites Auflösen von Testoptionen und Ordnern in der Oberfläche.
+    public func öffnen(in basis: URL, für figur: Bildprofil, freigabe: Buchfreigabe.Sitzung?,
+                       prüfsumme: @escaping @Sendable (Data) -> String) throws
+        -> (ort: Reisespeicher, stand: Reisespeicher.Lesestand) {
+        try Task.checkCancellation()
+        let ort = try Reisespeicher(basis: basis, profileID: figur.rawValue, prüfsumme: prüfsumme)
+        return (ort, try ort.öffnen(in: basis, für: figur, freigabe: freigabe))
+    }
 
     public func laden(_ ort: Reisespeicher) throws -> Lernreise { try ort.laden() }
 

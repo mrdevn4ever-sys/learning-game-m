@@ -18,6 +18,9 @@ final class LernreiseUITests: XCTestCase {
             XCTAssertTrue(app.state == .runningForeground, "Nach dem Tippen ist die App nicht mehr im Vordergrund")
             XCTAssertFalse(app.buttons["reise-erneut-laden"].exists, "Das Reiseheft meldet beim Öffnen einen Ladefehler")
             XCTAssertFalse(app.buttons["lernreise-schaden-reisebuch"].exists, "Die Lernreise meldet einen beschädigten Stand")
+            XCTAssertFalse(app.descendants(matching: .any)["lernreise-laedt"].exists, "Die Lernreise lädt noch")
+            XCTAssertFalse(app.buttons["lernreise-fehler-laden"].exists, "Lesen der Lernreise fehlgeschlagen")
+            XCTAssertFalse(app.buttons["lernreise-schaden-laden"].exists, "Die Lernreise muss geprüft werden")
             let einstieg = app.buttons["station-lernreise"]
             XCTAssertFalse(einstieg.exists && einstieg.isHittable, "Nach dem Tippen bleibt die Startseite bedienbar")
         }
@@ -201,6 +204,13 @@ final class LernreiseUITests: XCTestCase {
 
     @MainActor func testLernreiseRetainsUnconfirmedAnswerAcrossRestart() {
         let app = start()
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended)
+        app.activate()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 8))
+        XCTAssertTrue(app.buttons["lernreise-klasse"].wait(for: \.isHittable, toEqual: true, timeout: 8))
+        XCTAssertFalse(app.buttons["lernreise-fehler-laden"].exists)
+        XCTAssertFalse(app.buttons["lernreise-schaden-laden"].exists)
         tap("lernreise-fach-mathematik", app)
         let frage = app.staticTexts["lernreise-frage"]
         XCTAssertTrue(frage.waitForExistence(timeout: 10))
@@ -399,6 +409,18 @@ extension XCUIApplication {
             if staticTexts["testprofil-gesperrt"].exists {
                 return XCTFail("Testprofil ist beim regulären Start gesperrt")
             }
+            if state != .runningForeground {
+                return XCTFail("Die App verliess während des Heftstarts den Vordergrund")
+            }
+            if descendants(matching: .any)["reise-laedt"].exists {
+                return XCTFail("Beim Laden fehlt der Profilknopf")
+            }
+            if buttons["reise-erneut-laden"].exists {
+                return XCTFail("Ladefehler vor dem Erscheinen des Profilknopfs")
+            }
+            if buttons["station-lernreise"].exists {
+                return XCTFail("Startseite mit Lernreise, aber ohne Profilknopf")
+            }
             return XCTFail("Startansicht ohne Profilknopf")
         }
         let geladen = profil.wait(for: \.isEnabled, toEqual: true, timeout: 8)
@@ -408,6 +430,9 @@ extension XCUIApplication {
         guard geladen else {
             if buttons["profil-loeschung-fortsetzen"].exists {
                 return XCTFail("Der Start wartet auf den Abschluss einer Löschung")
+            }
+            if descendants(matching: .any)["reise-laedt"].exists {
+                return XCTFail("Der erste Lesezugriff dauert an")
             }
             return XCTFail("Profilknopf bleibt gesperrt")
         }

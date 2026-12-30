@@ -119,6 +119,8 @@ struct ReiseheftView: View {
     @State private var rechenstart: Rechenstart?
     @State private var profiles = false
     @State private var loaded = false
+    @State private var basis: URL?
+    @State private var erstmalsAktiv = false
     @State private var ladeID = UUID()
     private var ladeauftrag: UUID? {
         !loaded && warning == nil && phase == .active ? ladeID : nil
@@ -163,6 +165,21 @@ struct ReiseheftView: View {
     private var profile: Reiseprofil { bookmark.profil }
 
     var body: some View {
+        // Beim Kaltstart vor der ersten aktiven Szene noch keine verdeckte
+        // Navigation aufbauen. Danach den Baum samt Entwürfen behalten.
+        Group {
+            if erstmalsAktiv || phase == .active {
+                reiseheft
+            } else {
+                Color(uiColor: .systemBackground).ignoresSafeArea().accessibilityHidden(true)
+            }
+        }
+        .onChange(of: phase, initial: true) {
+            if phase == .active { erstmalsAktiv = true }
+        }
+    }
+
+    private var reiseheft: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
@@ -219,7 +236,7 @@ struct ReiseheftView: View {
                 Group {
                     switch station {
                     case .lernreise:
-                        LernreiseView(profil: profile, auftrag: .lernen(reisebuchÖffnen),
+                        LernreiseView(profil: profile, basis: basis, auftrag: .lernen(reisebuchÖffnen),
                                       reisewunsch: bookmark.weg, rechenstart: rechenstart)
                             .environment(\.zeitpause, zeitpuffer)
                     case .rechnen:
@@ -287,7 +304,7 @@ struct ReiseheftView: View {
         .sheet(item: Binding<Buchfreigabe.Sitzung?>(get: { zugang.sitzung }, set: { if $0 == nil { zugang.abbrechen() } }),
                onDismiss: starten) { sitzung in
             NavigationStack {
-                LernreiseView(profil: profile, auftrag: .lesen(sitzung, vorEntfernung: {
+                LernreiseView(profil: profile, basis: basis, auftrag: .lesen(sitzung, vorEntfernung: {
                     guard zugang.sitzung?.id == sitzung.id, profile == sitzung.profil else { return false }
                     path = []
                     return true
@@ -541,7 +558,8 @@ struct ReiseheftView: View {
     private func persist() {
         guard loaded else { return }
         do {
-            try bookmark.speichern(in: Profilverwaltung.basis())
+            guard let basis else { throw Reisezeichen.Fehler.prüfung }
+            try bookmark.speichern(in: basis)
         } catch {
             sperren("Dein Lesezeichen konnte nicht gespeichert werden.")
         }
@@ -591,6 +609,7 @@ struct ReiseheftView: View {
             #if DEBUG
             try pausenprobe(ergebnis.basis)
             #endif
+            basis = ergebnis.basis
             bookmark = ergebnis.stand
             loaded = true
             warning = nil
@@ -614,6 +633,7 @@ struct ReiseheftView: View {
 
     private func sperren(_ grund: String) {
         loaded = false
+        basis = nil
         zeitpauseLeeren()
         zugang.abbrechen()
         anfrage?.invalidate()

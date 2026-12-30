@@ -40,6 +40,7 @@ struct LernreiseView: View {
     }
 
     let profil: Reiseprofil
+    let basis: URL?
     let auftrag: Auftrag
     var reisewunsch: Reiseweg? = nil
     var rechenstart: Rechenstart? = nil
@@ -66,6 +67,10 @@ struct LernreiseView: View {
     @State private var heft = Lernreise()
     @State private var schreibort: Reisespeicher?
     @State private var status = Laden.start
+    @State private var ladeID = UUID()
+    private var ladeauftrag: UUID? {
+        status == .start && sichtbar && !verdeckt && phase == .active ? ladeID : nil
+    }
     @State private var löschen = false
     private enum Freigabe { case exportieren, löschen }
     @State private var vertiefung = false
@@ -186,6 +191,7 @@ struct LernreiseView: View {
             switch status {
             case .start:
                 ProgressView("Lernreise laden …")
+                    .accessibilityIdentifier("lernreise-laedt")
             case .bereit:
                 if sitzung == nil, let rechenstart, !rechenwahlErledigt {
                     rechenwahl(rechenstart)
@@ -211,7 +217,13 @@ struct LernreiseView: View {
                 Text(status == .beschädigt
                      ? "Die gespeicherten Karten passen nicht zu diesem Heft. Sie bleiben erhalten."
                      : "Der letzte Schritt ist unklar. Lade zuerst deinen gespeicherten Stand.")
-                Button("Erneut laden", action: laden).buttonStyle(.borderedProminent)
+                Button("Erneut laden") {
+                    guard sichtbar, phase == .active, !verdeckt, !beschäftigt else { return }
+                    ladeID = UUID()
+                    status = .start
+                }
+                .buttonStyle(.borderedProminent)
+                .accessibilityIdentifier(status == .beschädigt ? "lernreise-schaden-laden" : "lernreise-fehler-laden")
                 if status == .beschädigt {
                     if case .lernen(let öffnen) = auftrag {
                         Text("Lass das Heft von einer erwachsenen Person im Reisebuch prüfen.")
@@ -307,6 +319,7 @@ struct LernreiseView: View {
 
     private func phaseGeändert() {
         if phase != .active {
+            if status == .start { ladeID = UUID() }
             stoppen()
             stimmenLeeren()
             if sitzung != nil {
@@ -337,7 +350,9 @@ struct LernreiseView: View {
             .onAppear {
                 sichtbar = true
                 if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
-                if status == .start { laden() }
+            }
+            .task(id: ladeauftrag) { [id = ladeauftrag] in
+                if let id { await laden(id) }
             }
             .task(id: stimmenSuchen) {
                 guard stimmenSuchen, !Task.isCancelled else { return }
@@ -353,6 +368,7 @@ struct LernreiseView: View {
             }
             .onDisappear {
                 sichtbar = false
+                if status == .start { ladeID = UUID() }
                 abbrechen()
                 stoppen()
                 stimmenLeeren()
@@ -1759,40 +1775,36 @@ struct LernreiseView: View {
         else { ändern(.fachwiederholen) }
     }
 
-    private func speicher() throws -> Reisespeicher {
-        let basis = try NotebookStore.applicationURL().deletingLastPathComponent()
-        return try Reisespeicher(basis: basis, profileID: profil.rawValue) {
-            Data(SHA256.hash(data: $0)).base64EncodedString()
-        }
-    }
-
-    private func laden() {
-        guard !beschäftigt else { return }
-        beschäftigt = true
-        Task { @MainActor in
-            defer { beschäftigt = false }
-            do {
-                let ort = try speicher()
-                let daten = try await Reiseablage.gemeinsam.lesen(ort)
-                schreibort = ort
-                ausgewählt.removeAll()
-                posten = []
-                switch daten {
-                case .bereit(let geladen):
-                    schaden = nil
-                    heft = geladen
-                    if sitzung != nil { posten = geladen.berichtsposten }
-                    vertiefung = heft.runde?.vertiefung ?? false
-                    status = .bereit
-                case .beschädigt(let befund):
-                    schaden = befund
-                    status = .beschädigt
-                }
-            } catch {
-                schreibort = nil
+    /// Die Ansicht kann während des Lesens verschwinden oder eine neue
+    /// Freigabe bekommen. Ein späteres Ergebnis darf dann nichts verändern.
+    private func laden(_ id: UUID) async {
+        guard !Task.isCancelled, ladeauftrag == id else { return }
+        do {
+            guard let basis else { throw Reisezeichen.Fehler.prüfung }
+            let (ort, daten) = try await Reiseablage.gemeinsam.öffnen(
+                in: basis, für: profil, freigabe: sitzung
+            ) { Data(SHA256.hash(data: $0)).base64EncodedString() }
+            guard !Task.isCancelled, ladeauftrag == id else { return }
+            if let sitzung, !sitzung.gültig(für: profil) { schliessen(); return }
+            schreibort = ort
+            ausgewählt.removeAll()
+            posten = []
+            switch daten {
+            case .bereit(let geladen):
                 schaden = nil
-                status = .fehler
+                heft = geladen
+                if sitzung != nil { posten = geladen.berichtsposten }
+                vertiefung = heft.runde?.vertiefung ?? false
+                status = .bereit
+            case .beschädigt(let befund):
+                schaden = befund
+                status = .beschädigt
             }
+        } catch {
+            guard !Task.isCancelled, ladeauftrag == id else { return }
+            schreibort = nil
+            schaden = nil
+            status = .fehler
         }
     }
 
