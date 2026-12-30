@@ -736,4 +736,4 @@ Bei eingeschaltetem VoiceOver bleibt die automatische Ansage aus. Du kannst den 
 
 ## Zuordnung
 
-Die Hörnamen gehören zu den 390 aktiven Lernseiten im Produktstand 8a791699b46d569ca3337799e510c0652b34c73c. Jedes Kantonsprofil bietet 378 davon an. Die Position im Fach zählt ab eins. Der Heftcode bleibt in beiden Profilen gleich. Die Zuordnung belegt keine Prüfung der Aussprache oder des Verstehens mit Kindern.
+Die Hörnamen gehören zu den 390 aktiven Lernseiten im Produktstand 614699a747562e2eeb09e1d08eb893e699568b75. Jedes Kantonsprofil bietet 378 davon an. Die Position im Fach zählt ab eins. Der Heftcode bleibt in beiden Profilen gleich. Die Zuordnung belegt keine Prüfung der Aussprache oder des Verstehens mit Kindern.

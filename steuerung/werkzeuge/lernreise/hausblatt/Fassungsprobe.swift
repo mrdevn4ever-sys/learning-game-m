@@ -50,7 +50,60 @@ struct Fassungsprobe {
         return v.stellen
     }
 
+    /// Offene Probe ohne Text des Kindes. Beide Anordnungen, alle drei
+    /// Hilfestände und drei Arten, die Beispielaufgabe zu beenden.
+    static func textpaare() {
+        let ziele: [(Fassungsvergleich.Art, String, String)] = [
+            (.ergänzt, "Welche Farbe sie hat.", "An welchem Tag treffen wir uns?"),
+            (.entfernt, "Wie gross der Frosch ist.", "Wie viele Bohnen gehören in jeden Becher?"),
+            (.ausgetauscht, "Unten bei den Tischbeinen.", "Ich esse zuerst."),
+            (.grossKlein, "«Maus» ist ein Nomen. Es nennt hier ein Tier.", "Beim Tauchen halte ich die Luft an."),
+            (.satzzeichen, "Im ersten Satz.", "Heute."),
+            (.verneinung, "Etwas ist darin.", "Mindestens eine Figur trägt keinen Hut."),
+            (.zahl, "2 Eier.", "1,05 m.")
+        ]
+        precondition(Set(ziele.map { $0.0 }) == Set(Fassungsvergleich.Art.allCases))
+        var anzahl = 0, sätze = Set<String>()
+        for (art, kurz, lang) in ziele {
+            for jung in [true, false] {
+                let antwort = jung ? kurz : lang
+                for zuerst in [true, false] {
+                    for hilfen in 0...2 {
+                        for weg in 0...2 {
+                            var p = Änderungsprobe(art: art, jung: jung, zuerst: zuerst)
+                            sätze.insert(p.vorher)
+                            sätze.insert(p.nachher)
+                            precondition(Fassungsvergleich(p.vorher, p.nachher)?.stellen.map(\.art) == [art])
+                            let i = zuerst ? 0 : 1
+                            precondition(p.auswahl.count == 2 && p.auswahl[i] == antwort && p.auswahl[1 - i] != antwort)
+                            for _ in 0..<hilfen { p.helfen() }
+                            precondition((p.tipp != nil) == (hilfen >= 1) && (p.bild != nil) == (hilfen >= 2))
+                            if weg == 1 {
+                                p.wählen(1 - i)
+                                precondition(p.stand == .nochmals)
+                            }
+                            precondition(!p.fertig && p.vergleich == nil && p.weiter == nil)
+                            let anfang = p.hörtext
+                            if weg == 2 { p.zeigen() } else { p.wählen(i) }
+                            precondition(p.fertig && p.hilfen == hilfen)
+                            precondition(p.stand == (weg == 2 ? .gezeigt : .gefunden))
+                            guard let grund = p.vergleich, let rückweg = p.weiter,
+                                  let neu = p.anderesBeispiel() else { fatalError("Rückweg fehlt") }
+                            precondition(grund.hasPrefix(antwort) && !anfang.contains(grund))
+                            precondition(!anfang.contains(rückweg) && p.hörtext.hasSuffix(rückweg))
+                            precondition(neu.art == art && neu.jung != jung && neu.stand == .bereit && neu.hilfen == 0)
+                            anzahl += 1
+                        }
+                    }
+                }
+            }
+        }
+        precondition(anzahl == 252 && sätze.count == 28)
+        print("TEXTPAARE-V1", ziele.count, sätze.count, anzahl)
+    }
+
     static func main() {
+        textpaare()
         let bausteine = ["Rad", "Rad.", "nicht", "7"]
         var alle = [Entwurf](), stufe = [[String]()]
         for _ in 1...4 {
