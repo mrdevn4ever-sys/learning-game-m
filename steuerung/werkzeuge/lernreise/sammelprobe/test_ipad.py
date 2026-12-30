@@ -106,6 +106,7 @@ class IPad(unittest.TestCase):
         self.assertIn("f829728fb694be15a6850332557081714458d700", paare)
         self.assertIn("35f1d9d04eacead7839d51073be0e43023eddd5a", paare)
         self.assertIn("bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5", paare)
+        self.assertIn("b61f8d91ab356ec1375c4070b7b742a3a676863f", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)

@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 import sys
+import subprocess
 
 import yaml
 
@@ -104,7 +105,29 @@ def ohne_wiederholung(aktuell, vorher):
                         raise ValueError("Prüfschritte für dieselbe Quelle bereits vorhanden")
 
 
-def buendeln(kern, plan, vorhanden=(), vorher=()):
+def ansichten(plan, app):
+    """Lokale Gegenprobe. Keine Befehle aus der Vorlage ausführen."""
+    aufruf = ('python -I -B quelle/steuerung/werkzeuge/lernreise/aufgabenansicht.py app '
+              '| tee "$RUNNER_TEMP/rueckgabe"')
+    muster = re.compile(r"grep -Fx '(AUFGABENANSICHT-V1 [0-9]+ [0-9]+ [0-9]+)' "
+                        r'"\$RUNNER_TEMP/rueckgabe"')
+    zeilen = [(i, j, zeile.strip())
+              for i, schritt in enumerate(plan["jobs"]["teilprobe"]["steps"])
+              for j, zeile in enumerate(schritt.get("run", "").splitlines())]
+    messung = [(i, j) for i, j, z in zeilen if z == aufruf]
+    ziel = [(i, j, m[1]) for i, j, z in zeilen if (m := muster.fullmatch(z))]
+    fordere(len(messung) == len(ziel) == 1 and messung[0][0] == ziel[0][0]
+            and messung[0][1] < ziel[0][1], "Aufgabenansicht fehlt oder ist nicht eindeutig")
+    programm = Path(__file__).resolve().parents[1] / "aufgabenansicht.py"
+    probe = subprocess.run([sys.executable, "-I", "-B", programm, app], capture_output=True)
+    fordere(probe.returncode == 0, "Lokale Prüfung der Aufgabenansicht fehlgeschlagen")
+    ist = probe.stdout.decode("utf-8").splitlines()
+    fordere(len(ist) == 1 and re.fullmatch(r"AUFGABENANSICHT-V1 [0-9]+ [0-9]+ [0-9]+", ist[0]),
+            "Unvollständige Messung der Aufgabenansicht")
+    fordere(ist[0] == ziel[0][2], f"Aufgabenansicht weicht ab. Vorlage {ziel[0][2]}, lokal {ist[0]}")
+
+
+def buendeln(kern, plan, vorhanden=(), vorher=(), *, app=None):
     a, erste = vorlage(*kern, KERN)
     b, zweite = vorlage(*plan, LERNPLAN)
     ohne_wiederholung((a, b), vorher)
@@ -112,6 +135,8 @@ def buendeln(kern, plan, vorhanden=(), vorher=()):
     fordere(env == b["env"] and all(env[k] == v for k, v in a["env"].items())
             and env["WERKZEUG"] == env["WERKZEUGE"] and env["PRODUKT"] == env["STAND"],
             "Unterschiedliche Quellstände oder Werkzeuge")
+    if app is not None:
+        ansichten(b, app)
     # Der Zweigname hängt von den Inhalten ab, nicht von den Namen der alten Zweige.
     zweite = zweite.replace("  teilprobe:\n", "  teilprobe_werkstatt:\n", 1)
     jobs = a["jobs"] | {("teilprobe_werkstatt" if k == "teilprobe" else k): v
@@ -140,11 +165,12 @@ if __name__ == "__main__":
     parser.add_argument("--zweige", type=Path, required=True, help="Vorhandene und geplante Zweignamen, einer pro Zeile")
     parser.add_argument("--vorher", type=Path, action="append", default=[],
                         help="Bereits gestartete Linux-Vorlage, einmal je Datei")
+    parser.add_argument("--app", type=Path, help="Produktverzeichnis mit produkt/App für die lokale Gegenprobe")
     args = parser.parse_args()
     try:
         a, b = args.geprueft
         sys.stdout.buffer.write(buendeln((args.kern.read_bytes(), a), (args.plan.read_bytes(), b),
                                         args.zweige.read_text(encoding="utf-8").splitlines(),
-                                        (pfad.read_bytes() for pfad in args.vorher)).encode())
+                                        (pfad.read_bytes() for pfad in args.vorher), app=args.app).encode())
     except (KeyError, OSError, ValueError, TypeError, yaml.YAMLError) as fehler:
         sys.exit(str(fehler))

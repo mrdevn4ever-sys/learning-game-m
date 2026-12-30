@@ -1,5 +1,13 @@
 # Blocker
 
+## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
+
+[Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b61f8d9.md)
+
+Um 09:24:07 UTC am 30. Dezember war [ein älterer iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) aktiv. Für b61f8d9 wurde kein weiterer Mac-Auftrag eingereiht. Die 54 nativen Speicherfälle und 264 Bedienfälle sind auf diesem Stand offen. Für Entwicklung und unabhängige Prüfung bestehen weiterhin gemeinsame Schreibrechte. Der Zugang zur Signierung und zu App Store Connect ist unbestätigt. Unabhängige Beurteilungen und der Nachweis eines verarbeiteten signierten internen TestFlight-Builds fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
+Vier der acht Lernplanläufe erwarteten jeweils eine Ansicht weniger als im Quellstand enthalten war. Die [lokale Vorprüfung](werkzeuge/lernreise/sammelprobe/README.md) kann jetzt vorab die Prüfzeile mit den tatsächlichen Swift-Dateien vergleichen. Im aktuellen Quellstand sind es 70 Dateien und 940 Ansichten. Die absichtlich fehlerhafte Gegenprobe meldete Zeile 99. Bei vier absichtlichen Abweichungen blieb die Ausgabe leer. Die richtige Vorlage war mit und ohne Gegenprobe bytegleich. Alle 43 lokalen Werkzeugtests bestanden. Die Option muss beim Zusammenstellen der Vorlagen verwendet werden. Sie kann GitHub-Starts durch andere Wege nicht sperren.
+
 ## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
 
 [Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-bbddd3d.md)

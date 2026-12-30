@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
+
+[Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-b61f8d9.md)
+
+Suche und Fachwahl bleiben in der aktuellen Ansicht. Der Fachverweis und der Zeitabschnitt eines Aufgabenpaars entstehen beim Laden aus den vorhandenen Schritten. Dafür werden keine zusätzlichen Felder ins Heft geschrieben. Der Schalter «Titel hören» verwendet die feste Bezeichnung der Aufgabe. Der Suchtext, persönliche Eingaben und der Bearbeitungshinweis werden dem Schalter nicht als Vorlesetext übergeben. Das Öffnen eines Pausenblatts legt keine neue gespeicherte Kopie an.
+
 ## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
 
 [Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-bbddd3d.md)

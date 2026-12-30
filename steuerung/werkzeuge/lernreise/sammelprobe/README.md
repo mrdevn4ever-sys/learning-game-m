@@ -8,6 +8,14 @@ Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Di
 2. Gehören Quellprüfung und Lernplan zusammen und sind beide geprüften Vorlagen vollständig vorhanden, lassen sich die Jobs lokal bündeln. Für einen neu erzeugten Testbestand kann der zweite Teil erst nach dem ersten festgeschrieben werden. In diesem Fall gibt es zwei Stufen mit fünf und drei Jobs. Der Stand ae3a394 lief in diesen zwei Stufen.
 3. Vor dem Start auch die noch offenen Mac-Aufträge prüfen. Die Linux-Gruppe führt keine Apple-Tests aus. Für einen unveränderten Prüfumfang keinen weiteren Lauf auf Vorrat einreihen.
 
+## Anzahl der Ansichten vorab prüfen
+
+Am 30. Dezember erwarteten vier frühere Vorlagen [927](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52657052603), [933](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52676564708), [934](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52689428597) und [935](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52695556630) Ansichten. Die jeweiligen Quellstände enthielten jeweils eine weitere.
+
+Für die Vorprüfung einer neuen Gruppe mit der Aufgabenansicht den unten gezeigten Aufruf um `--app pfad/zur/produktkopie` ergänzen. Dort muss `produkt/App/Chnobel` des in der Vorlage angegebenen Produktstands liegen. Das Programm aus dem zugehörigen Werkzeugstand verwenden. Die Zuordnung der lokalen Kopien zu den beiden Commits vorab prüfen. Das Programm prüft diese Zuordnung nicht selbst.
+
+Die Option prüft den Aufruf und die zugehörige Vergleichszeile im selben Arbeitsschritt. Sie startet nur die lokale [Prüfung der Aufgabenansicht](../aufgabenansicht.py). Wenn die Anzahl der Dateien, die Anzahl der Ansichten oder die Fehlerzeile der Gegenprobe abweicht, wird keine Vorlage ausgegeben. Die Ursache im Quellvergleich untersuchen. Die erwarteten Werte werden nie automatisch geändert. Ältere Aufrufe ohne diese Option bündeln die Vorlagen wie bisher.
+
 ## Reproduzierbarer Vergleich
 
 Python 3.10 oder neuer und PyYAML werden lokal benötigt. Die beiden Eingaben sind die unveränderten Dateien aus den Läufen [Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e5797179769d9853bd450ca6f21a2700722d0b92/.github/workflows/geraeteprobe.yml) und [Lernplan](https://github.com/mrdevn4ever-sys/learning-game-m/blob/ec56a8448c4805f0642b732859608e23e0a7bb41/.github/workflows/geraeteprobe.yml). Die Namen in der Arbeitskopie sind `kern.yml` und `plan.yml`. In `zweige.txt` steht pro Zeile ein vorhandener oder schon geplanter Zweig einschliesslich `ci/`. Die Liste muss von der aufrufenden Stelle aktualisiert werden.
@@ -30,7 +38,7 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
+Für b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
 
 ### Schutz vor umbenannten iPad-Prüfungen
 

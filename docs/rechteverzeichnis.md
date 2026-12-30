@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
+
+[Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-b61f8d9.md)
+
+Die Beschriftungen für Fachwahl, Suche und unsichere Gerätezeit sind für die App formuliert. Die Vorlesetexte verwenden die bestehenden Namen von Aufgaben und Fächern. Für die Prüfung mit grosser Schrift wird eine bereits enthaltene Textaufgabe verwendet. Keine neuen Bilder, Tondateien oder Lehrmittelauszüge. Die unabhängige Prüfung steht aus.
+
 ## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
 
 [Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-bbddd3d.md)

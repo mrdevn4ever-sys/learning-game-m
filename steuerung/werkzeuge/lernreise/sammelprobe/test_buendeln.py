@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 import yaml
 import buendeln as b
@@ -36,6 +37,58 @@ def beispiel(namen, produkt=P):
 class BuendelTests(unittest.TestCase):
     def setUp(self):
         self.a, self.b = beispiel(b.KERN), beispiel(b.LERNPLAN)
+
+    aufruf = ('python -I -B quelle/steuerung/werkzeuge/lernreise/aufgabenansicht.py app '
+              '| tee "$RUNNER_TEMP/rueckgabe"')
+    vergleich = """grep -Fx 'AUFGABENANSICHT-V1 70 940 99' "$RUNNER_TEMP/rueckgabe" """.strip()
+
+    def plan(self, *befehle):
+        d = b.lesen(self.b)
+        d["jobs"]["teilprobe"]["steps"].extend({"run": z} for z in befehle)
+        return eingabe(yaml.safe_dump(d, sort_keys=False).encode())
+
+    def test_ansichten_gleiche_ausgabe_ohne_ausfuehrung_der_vorlage(self):
+        plan = self.plan(self.aufruf + "\n" + self.vergleich)
+        alt = b.buendeln(eingabe(self.a), plan)
+        probe = subprocess.CompletedProcess([], 0, b"AUFGABENANSICHT-V1 70 940 99\n")
+        with patch.object(b.subprocess, "run", return_value=probe) as run:
+            self.assertEqual(alt, b.buendeln(eingabe(self.a), plan, app=Path("quelle")))
+            run.assert_called_once_with([sys.executable, "-I", "-B",
+                                        Path(b.__file__).resolve().parents[1] / "aufgabenansicht.py",
+                                        Path("quelle")], capture_output=True)
+
+    def test_ansichten_fehlende_doppelte_und_fremde_schritte(self):
+        a, v = self.aufruf, self.vergleich
+        for schritte in [(a,), (v,), (v, a), (a, v), ("# " + a + "\n" + v,),
+                         (a + "\n# " + v,), (a + "\n" + v + "\n" + v,),
+                         (v + "\n" + a,), (a + "\n" + v.replace("rueckgabe", "anders"),)]:
+            with self.subTest(schritte=schritte), patch.object(b.subprocess, "run") as run:
+                with self.assertRaisesRegex(ValueError, "nicht eindeutig"):
+                    b.buendeln(eingabe(self.a), self.plan(*schritte), app=Path("."))
+                run.assert_not_called()
+
+    def test_ansichten_falsche_zahlen_und_fehlende_messung(self):
+        plan = self.plan(self.aufruf + "\n" + self.vergleich)
+        for status, zahl in [(0, "69 940 99"), (0, "70 941 99"), (0, "70 940 98"),
+                             (1, "70 940 99"), (0, ""), (0, "70 940 99\nZusatz")]:
+            probe = subprocess.CompletedProcess([], status, ("AUFGABENANSICHT-V1 " + zahl + "\n").encode())
+            with self.subTest(zahl=zahl), patch.object(b.subprocess, "run", return_value=probe):
+                with self.assertRaisesRegex(ValueError, "Aufgabenansicht"):
+                    b.buendeln(eingabe(self.a), plan, app=Path("."))
+
+    def test_ansichten_ohne_appbaum_bleibt_ausgabe_leer(self):
+        with TemporaryDirectory() as ordner:
+            a, p, liste = [Path(ordner) / n for n in ["kern.yml", "plan.yml", "liste"]]
+            plan, wert = self.plan(self.aufruf + "\n" + self.vergleich)
+            a.write_bytes(self.a)
+            p.write_bytes(plan)
+            liste.write_text("")
+            cmd = [sys.executable, "-B", b.__file__, a, p, "--geprueft", eingabe(self.a)[1], wert,
+                   "--zweige", liste, "--app", ordner]
+            probe = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(probe.returncode, 0)
+            self.assertEqual(probe.stdout, b"")
+            self.assertIn(b"Aufgabenansicht", probe.stderr)
 
     def test_jobs_und_lokale_quelle_bleiben_erhalten(self):
         text = b.buendeln(eingabe(self.a), eingabe(self.b))

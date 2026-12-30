@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
+
+[Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](jahresrueckmeldung-b61f8d9.md)
+
+Auf dem iPad offen.
+
+1. Einen Modultest in Mathematik mit geöffneter Hilfe und gewählter Antwort unterbrechen. Danach ein Tagesziel beginnen und pausieren. Das Heft neu öffnen. Nach «Modultest» suchen, «Alle zeigen» wählen und die erste Aufgabe fortsetzen. Frage, Hilfe und Auswahl müssen unverändert sein.
+2. Zwei Aufgaben verschiedener Fächer und ein Bilderpaar öffnen. Auf das erste Fach eingrenzen, nach einem fremden Titel suchen und die leere Liste wieder zurücksetzen. Die Reihenfolge prüfen. Einen Titel vorlesen und beim Sprechen die Auswahl ändern. Die frühere Ansage soll enden. Ohne deutsche Stimme mitlesen. Nach einem Profilwechsel die Auswahl erneut prüfen.
+3. In der Berner vierten Klasse die Badi-Aufgabe bis zur Zahleneingabe öffnen und pausieren. Mit sehr grosser Schrift den Pausenentwurf öffnen. Ohne Wischgeste prüfen, ob die Fortsetzung erreichbar ist und die Zahleneingabe statt des Aufgabenanfangs erscheint. Mit VoiceOver und in beiden Ausrichtungen wiederholen.
+4. Im isolierten Prüfprofil zwischen den Aufgaben eines Paars die Zeit zurückstellen. Nach Abschluss beide Angaben und den Zeithinweis im Rückblick mit der Elternansicht vergleichen. Ein getrenntes Profil darf sich nicht verändern.
+
 ## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
 
 [Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](jahresrueckmeldung-bbddd3d.md)

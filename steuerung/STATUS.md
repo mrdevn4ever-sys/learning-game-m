@@ -5,6 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
+
+[Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b61f8d9.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52719505658) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52719817713) bestanden im ersten Versuch. Darin enthalten sind [2’361 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52719505658/job/163161430903) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52719817713/job/163162489906).
+
+Unter «Hier weitermachen» lässt sich ab zwei offenen Aufgaben nach Titel oder Fach suchen. Die Fachauswahl zeigt die tatsächlich vorkommenden Fächer. Ein fachübergreifendes Bilderpaar bleibt unter «Alle Fächer» erreichbar. «Alle zeigen» löscht Suche und Auswahl. Bleibt ein einziger Eintrag, ist er auch nach einer früheren Suche erreichbar.
+
+In Mathematik und Deutsch bleiben die Angaben zu beiden Aufgaben erhalten, wenn die Uhr zwischendurch zurückgestellt wird oder die Zeit fehlt. In diesem Fall erklärt der Rückblick die unsichere Zeitspanne. Für das betroffene Paar wird kein Wiederholungstermin berechnet. Bei einem neu begonnenen Paar mit plausiblen Zeitangaben kann wieder ein Termin entstehen.
+
+Ein Kind, das bei einer Textaufgabe die gesuchten Zahlen schon zugeordnet hat, soll nach dem freiwilligen Öffnen seines Pausenblatts direkt beim Rechenweg weitermachen können. Der Entwurf bleibt nur in der laufenden Sitzung verfügbar. Ein auf dem Gerät gespeichertes Blatt folgt derselben Regel für den Einstieg.
+
+Um 09:24:07 UTC am 30. Dezember war [ein älterer iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) aktiv. Für b61f8d9 wurde kein weiterer Mac-Auftrag eingereiht. Die 54 nativen Speicherfälle und 264 Bedienfälle sind auf diesem Stand offen. Für Entwicklung und unabhängige Prüfung bestehen weiterhin gemeinsame Schreibrechte. Der Zugang zur Signierung und zu App Store Connect ist unbestätigt. Unabhängige Beurteilungen und der Nachweis eines verarbeiteten signierten internen TestFlight-Builds fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
 
 [Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-bbddd3d.md)
