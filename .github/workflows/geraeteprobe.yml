@@ -1,0 +1,1558 @@
+name: Chnobel · Acht Linux-Prüfungen ohne Freigabe
+'on':
+  push:
+    branches:
+    - ci/lernplan-gesamt-2cdd805ed33e4fe875fc
+permissions:
+  contents: read
+env:
+  EXPECTED_SOURCE_SHA: 115e2a784cbeb16f86d7b022676115c851432b4b
+  PRODUKT: 115e2a784cbeb16f86d7b022676115c851432b4b
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  STAND: 115e2a784cbeb16f86d7b022676115c851432b4b
+  WERKZEUG: cdc05af55baff5c34c3033f62347d6038f775a23
+  WERKZEUGE: cdc05af55baff5c34c3033f62347d6038f775a23
+jobs:
+  inventar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Feste Messregeln und Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          node --version
+          node steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs
+      - name: Testdefinitionen direkt aus der gebundenen Quelle lesen
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          a = inventory()
+          for gruppe in a.values():
+              expected_rows(gruppe)
+          zahlen = {k: r['expected'] for k, r in a.items()}
+          print(zahlen)
+          if zahlen != {"packages": 2401, "swiftdata": 54, "ui": 264}:
+              raise SystemExit("Geänderte Anzahl")
+          roh = json.dumps(a,sort_keys=True).encode()
+          wert = hashlib.sha256(roh).hexdigest()
+          temp = Path(os.environ['RUNNER_TEMP'])
+          (temp / 'inventar.sha').write_text(wert)
+          (temp / 'inventar.json').write_bytes(roh)
+          print("QUELLINVENTAR-V1",os.environ["STAND"],wert)
+          PY
+          python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 264
+          PYTHONPATH=. python -B steuerung/werkzeuge/lernreise/quellen/erhaltung.py "$STAND" --inventar "$(cat "$RUNNER_TEMP/inventar.sha")" >"$RUNNER_TEMP/erhaltung.json"
+          python -c 'import json,sys; print("ERHALTUNG-V1",json.dumps(json.load(open(sys.argv[1])),ensure_ascii=False,sort_keys=True))' "$RUNNER_TEMP/erhaltung.json"
+      - name: Swift-Grammatik, Xcode-Projekt und Werkzeuge
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          swift --version
+          python -B produkt/App/Tools/generate_project.py --check
+          python -B produkt/App/Tools/verify_static.py --swift-parser
+          python -B -m unittest discover -s produkt/App/Tools
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_registered_ui.py'
+      - name: Bildfolge und Bindung der Tasten abgleichen
+        run: |
+          set -euo pipefail
+          python -B - <<'PY'
+          from pathlib import Path
+          import re
+          pfad=Path("produkt/App/Chnobel/Views")
+          start=(pfad/"ReiseheftView.swift").read_text()
+          rechnen=(pfad/"Phase0NotebookView.swift").read_text()
+          bedienung=start.split("struct Heftbildtaste: View {",1)[1]
+          assert 'if bereit {' in start and 'erlaubt: path.isEmpty && !profiles && !abgewiesen' in start
+          assert 'Heftbildtaste(weg: .rechnen, erlaubt: !confirmRestart)' in rechnen
+          assert 'ton.sprich(a.bild.satz,' in bedienung and bedienung.count('ton.sprich(')==1
+          for wort in ['session.', 'bookmark.', 'report.', 'FileManager','AVSpeechSynthesizer','UserDefaults']:
+              assert wort not in bedienung
+          for name in ['hand.wave.fill','book.fill','pencil.tip','arrow.right.circle.fill','tram.fill','ferry.fill','map.fill','circle.grid.3x3.fill']:
+              assert '"'+name+'"' in start
+          for name in ['circle.fill','checkmark.circle.fill','tray.and.arrow.down','arrow.uturn.backward','delete.left','square.and.arrow.down','flag.fill','lightbulb.fill','eye.fill']:
+              assert '"'+name+'"' in rechnen
+          for datei in ['ReiseheftUITests','Phase0UITests']:
+              tests=(pfad.parent.parent/'ChnobelUITests'/(datei+'.swift')).read_text()
+              assert 'phase0-' in tests
+          print("BILDWEG-V1 8 9")
+          PY
+      - name: Alle 374 Teilhandlungen und den bisherigen Wortbestand abgleichen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          python -B - <<'PY'
+          import json, hashlib, pathlib, subprocess
+          alt = "0ded108af715d8fb2142596b277ff973ba96e698"
+          def hole(p):
+              return subprocess.check_output(["git", "show", alt + ":" + p])
+          ref = 'docs/lehrplan/primarstufe/teilhandlungen.json'
+          quelle = 'produkt/Packages/Sources/TaskEngine/'
+          vorher = json.loads(hole(ref))
+          jetzt = json.loads(pathlib.Path(ref).read_bytes())
+          for x in [vorher, jetzt]:
+              if x['fachlichFreigegeben'] is not False or x['abgleich'] != 'redaktionell':
+                  raise ValueError("Prüfstatus")
+          for k,v in vorher.items():
+              if k not in ("sha256","stand") and jetzt[k] != v:
+                  raise ValueError("Änderung am Bestand")
+          if vorher.keys()!=jetzt.keys() or len(jetzt['beispiele'])!=374 or len(jetzt['sha256'])!=15:
+              raise ValueError("Anzahl")
+          geaendert = []
+          for name, h in vorher['sha256'].items():
+              davor = hole(quelle+name)
+              danach = pathlib.Path(quelle+name).read_bytes()
+              if hashlib.sha256(davor).hexdigest()!=h or hashlib.sha256(danach).hexdigest()!=jetzt["sha256"][name]:
+                  raise ValueError(name)
+              if davor != danach:
+                  geaendert.append(name)
+          if geaendert != ['Wortschatz.swift']:
+              raise ValueError(geaendert)
+          p = quelle + geaendert[0]
+          text = pathlib.Path(p).read_bytes()
+          if text.split(b'public enum Wortschatz {')[1] != hole(p).split(b'public enum Wortschatz {')[1]:
+              raise ValueError("Änderung am Katalog oder am Laden")
+          zeilen = [z.strip().split('|') for z in text.decode().splitlines() if z.strip().startswith(('englisch-', 'franzoesisch-'))]
+          paare = sum(len(z)-1 for z in zeilen)
+          ids = {z[0] for z in zeilen}
+          b = [z for z in jetzt['beispiele'] if z['id'].startswith(('englisch-', 'franzoesisch-'))]
+          bezuege = {z['id'] for z in b}
+          anzahl = [sum(z['kanton']==k for z in b) for k in ['LU','BE']]
+          if len(ids)!=48 or paare!=219 or not bezuege<=ids or len(bezuege)!=34 or anzahl!=[30,30]:
+              raise ValueError("Bezüge")
+          print("TEILHANDLUNGEN-V1",len(jetzt['beispiele']),len(ids),paare,len(bezuege),*anzahl)
+          PY
+      - name: Lernmaterial und Werkzeuge
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          python -B -m unittest discover -s produkt/werkzeuge/lernreise
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p test_geraet.py
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight
+      - name: Striche im gebundenen Swift-Container ausführen und auf dem Runner auswerten
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          werkzeug=steuerung/werkzeuge/lernreise/striche
+          for ref in ee5493f7224202cbaa3b8d6a2f025dca44a38fcb "$STAND"; do
+            ordner=$(mktemp -d)
+            git archive "$ref" -- produkt/Packages/Sources/InputKit produkt/Packages/Sources/RecognitionKit "$werkzeug" | tar -x -C "$ordner"
+            git diff --exit-code "$ref" "$STAND" -- "$werkzeug/Formen.swift" "$werkzeug/Probe.swift" "$werkzeug/Befund.swift" "$werkzeug/replay.py"
+            docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$ordner:/projekt:ro" --workdir /tmp "$bild" bash -eu -c '
+              flag=(-swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -I /tmp -module-cache-path /tmp/cache)
+              for m in InputKit RecognitionKit; do
+                swiftc "${flag[@]}" -module-name "$m" -whole-module-optimization -emit-module -emit-module-path "/tmp/$m.swiftmodule" -emit-object -o "/tmp/$m.o" /projekt/produkt/Packages/Sources/"$m"/*.swift
+              done
+              p=/projekt/steuerung/werkzeuge/lernreise/striche
+              swiftc "${flag[@]}" -module-name Strichprobe "$p/Formen.swift" "$p/Probe.swift" "$p/Befund.swift" InputKit.o RecognitionKit.o -lm -o Probe
+              ./Probe
+              ./Probe
+            ' > "$RUNNER_TEMP/$ref.striche"
+          done
+          python - <<'PY'
+          import os, json, sys
+          from pathlib import Path
+          sys.path.insert(0,'steuerung/werkzeuge/lernreise/striche')
+          from replay import auswerten
+          def lauf(ref):
+              daten=(Path(os.environ['RUNNER_TEMP'])/(ref+'.striche')).read_bytes()
+              n=len(daten)//2
+              if n==0 or daten[:n]!=daten[n:]:
+                  raise ValueError("Durchläufe nicht identisch")
+              proof=auswerten(daten[:n], True)
+              proof['stand']=ref
+              proof['laufwiederholung']='identisch'
+              proof.pop('aufteilung')
+              zeilen=proof.pop('faelle')
+              print('STRICHE-V2',json.dumps(proof,ensure_ascii=False,sort_keys=True))
+              if proof['fehlvorschlaege'] or len(zeilen)!=2074:
+                  raise ValueError("Fehlvorschlag oder abweichender Umfang")
+              return proof,zeilen
+          alt, vorher=lauf('ee5493f7224202cbaa3b8d6a2f025dca44a38fcb')
+          neu, nachher=lauf(os.environ['STAND'])
+          for a,b in zip(vorher,nachher,strict=True):
+              if a[:4]!=b[:4] or a[5]=='richtig' and b[5]!='richtig':
+                  raise ValueError(f'Abweichung {a} zu {b}')
+          for gruppe,n in [('ziffer',470),('gemischt',703),('folge',266)]:
+              if neu['summen'][gruppe]['richtig']<n:
+                  raise ValueError(gruppe)
+          print("STRICHE-VERGLEICH-V2",alt["stand"],neu["stand"],len(nachher))
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Echte Swift-Pakete und beide XML-Berichte
+        if: always()
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          docker pull swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker run --rm --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 swift --version
+          mkdir "$RUNNER_TEMP/ausgabe"
+          if ! docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages:/code:ro" -v "$RUNNER_TEMP/ausgabe:/ausgabe" --workdir /code --network none swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8 swift test --package-path . --scratch-path /ausgabe/pakete --jobs 4 --parallel --num-workers 1 --xunit-output /ausgabe/gesamt.xml > "$RUNNER_TEMP/gesamt.log" 2>&1; then
+            tail -n 12 "$RUNNER_TEMP/gesamt.log" | cut -c1-260
+            grep -m 50 -E 'error:|✘' "$RUNNER_TEMP/gesamt.log" | cut -c1-280 || true
+            exit 1
+          fi
+          tail -n 1 "$RUNNER_TEMP/gesamt.log"
+          sed -n '/^JAHRESBELEG-V1 /p; /^JAHRESTERMIN-V1 /p; /^PROFILVORGABEN-V1 /p; /^DENKBERICHT-V1 /p; /^STATIONSANZEIGE-V1 /p; /^DENKSCHRITT-V1 /p; /^DENKMISCHUNG-V1 /p; /^DENKSTIMME-V1 /p; /^MODULOFFEN-V1 /p; /^STATIONSFOLGE-V1 /p; /^STATIONSZIEL-V1 /p; /^WEITERFACH-V1 /p; /^PAARUHR-V1 /p; /^LESEWAHL-V1 /p; /^ERKLAERWEG-V1 /p; /^SACHROLLEN-V1 /p; /^WERKSTATTUHR-V1 /p; /^MODULWECHSEL-V1 /p; /^MODULNEUSTART-V1 /p; /^KOMPASSWECHSEL-V1 /p; /^FREILUECKE-V1 /p; /^HAUSSTRICHE-V1 /p; /^HAUSERKLAEREN-V1 /p; /^JAHRESTON-V1 /p; /^FREIVERGLEICH-V1 /p; /^HEFTLADEFEHLER-V1 /p; /^TAGESBEZUG-V1 /p; /^TAGESRUECKKEHR-V1 /p; /^WEITERTEIL-V1 /p; /^WEITERFELD-V1 /p; /^HEFTABGLEICH-V1 /p; /^ZIELFORMAT-V1 /p; /^ZIELZUSATZ-V1 /p; /^LESEHILFSFRAGEN-V1 /p; /^JAHRESRUECKBLICK-V1 /p; /^MAPPENWECHSEL-V1 /p; /^ZIELTASTEN-V1 /p; /^FORMANGABE-V1 /p; /^ZAEHLERWAHL-V1 /p; /^FORMFRIST-V1 /p; /^TAGESWECHSEL-V1 /p' "$RUNNER_TEMP/gesamt.log"
+          python - <<'PY'
+          import os, json
+          from pathlib import Path
+          from produkt.werkzeuge.ci.phase0_evidence import validate_swiftpm
+          temp = Path(os.environ["RUNNER_TEMP"])
+          inv = json.loads((temp/"inventar.json").read_text())
+          for f in (temp/"ausgabe").glob("*.xml"):
+              print(f.name, f.stat().st_size, f.open().read(190))
+          test = validate_swiftpm(temp/"ausgabe/gesamt.xml", temp/"ausgabe/gesamt-swift-testing.xml", inv["packages"])
+          print("SWIFTPM-V1",test["executed"],test["frameworks"])
+          PY
+          test -z "$(git status --porcelain)"
+      - name: Startaufgabe mit der App-Session und echtem Ereignisprüfer durchlaufen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/projekt:ro" -v "$RUNNER_TEMP/ausgabe:/ausgabe:ro" -w /tmp --network none "$bild" bash -euo pipefail -c '
+            bin=$(echo /ausgabe/pakete/*-linux-gnu/debug)
+            test -d "$bin/Modules"
+            swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path /tmp/clang -I "$bin/Modules" /projekt/produkt/App/Chnobel/Phase0Session.swift /projekt/steuerung/werkzeuge/lernreise/schreibstart/StartzahlProbe.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine,LearningEngine,EvidenceKit,InputKit}.build/*.swift.o -o /tmp/probe
+            /tmp/probe
+          '
+          test -z "$(git status --porcelain)"
+      - name: Katalog, Antworten und Textstellen erneut an denselben Stand binden
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          python -B produkt/werkzeuge/lernreise/test_schreibprobe.py -v
+          python -B produkt/werkzeuge/lernreise/test_mathepaar.py -v
+          python -B produkt/werkzeuge/lernreise/test_deutschpaar.py -v
+          python -B -m unittest discover -v -s produkt/werkzeuge/lernreise -p test_lueckensaetze.py
+          python -B produkt/werkzeuge/lernreise/jahresaufgaben.py
+          python -B produkt/werkzeuge/lernreise/test_satzbau.py -v
+          python -B produkt/werkzeuge/lernreise/test_forscherspuren.py -v
+          python -B produkt/werkzeuge/lernreise/textinventar.py "$STAND" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$RUNNER_TEMP/texte.log"
+          grep '^TEXTDATEI-V1 ' "$RUNNER_TEMP/texte.log"
+          grep '^TEXTSTAND-V1 ' "$RUNNER_TEMP/texte.log"
+          test -z "$(git status --porcelain)"
+  antwortfolgen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Feste Messregeln und Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          node --version
+          node steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs
+      - name: Testdefinitionen direkt aus der gebundenen Quelle lesen
+        run: |
+          set -euo pipefail
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          a = inventory()
+          for gruppe in a.values():
+              expected_rows(gruppe)
+          zahlen = {k: r['expected'] for k, r in a.items()}
+          print(zahlen)
+          if zahlen != {"packages": 2401, "swiftdata": 54, "ui": 264}:
+              raise SystemExit("Geänderte Anzahl")
+          roh = json.dumps(a,sort_keys=True).encode()
+          wert = hashlib.sha256(roh).hexdigest()
+          temp = Path(os.environ['RUNNER_TEMP'])
+          (temp / 'inventar.sha').write_text(wert)
+          (temp / 'inventar.json').write_bytes(roh)
+          print("QUELLINVENTAR-V1",os.environ["STAND"],wert)
+          PY
+          python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 264
+          PYTHONPATH=. python -B steuerung/werkzeuge/lernreise/quellen/erhaltung.py "$STAND" --inventar "$(cat "$RUNNER_TEMP/inventar.sha")" >"$RUNNER_TEMP/erhaltung.json"
+          python -c 'import json,sys; print("ERHALTUNG-V1",json.dumps(json.load(open(sys.argv[1])),ensure_ascii=False,sort_keys=True))' "$RUNNER_TEMP/erhaltung.json"
+      - name: Zwei Antwortfolgen, vier Ausgänge und die Position zum Termin prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          q=steuerung/werkzeuge/lernreise/stationsabgleich
+          python -B "$q/fallwechsel.py" .
+          python -B "$q/angaben.py" .
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/projekt:ro" -e HOME=/tmp --workdir /tmp "$bild" bash -eu -c '
+            t=/projekt/produkt/Packages/Sources/TaskEngine
+            swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -O -module-cache-path /tmp/zwischenspeicher -module-name Probe /projekt/steuerung/werkzeuge/lernreise/stationsabgleich/Fallvergleich.swift "$t"/Fallheft.swift "$t"/Fall{texte,wechsel}{Musik,Kunst,Sport,Natur}.swift -o probe
+            ./probe < /projekt/docs/lehrplan/fallwechsel.tsv
+          ' | tee "$RUNNER_TEMP/vergleich.txt"
+          grep -Fx "FALLVERGLEICH-V1 652 20864 11736" "$RUNNER_TEMP/vergleich.txt"
+          test -z "$(git status --porcelain)"
+  teilprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      PRODUKT: 115e2a784cbeb16f86d7b022676115c851432b4b
+      WERKZEUG: 115e2a784cbeb16f86d7b022676115c851432b4b
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c'
+          path: vorher
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '115e2a784cbeb16f86d7b022676115c851432b4b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          python -m pip install -q -r app/produkt/werkzeuge/ci/requirements.txt
+          echo "q=$PWD/quelle/steuerung/werkzeuge/lernreise/antwortbelege" >> "$GITHUB_ENV"
+          echo "daten=$RUNNER_TEMP/daten" >> "$GITHUB_ENV"
+      - name: Erwartungswerte aus den Heften und Gegenproben
+        run: |
+          test "$(git -C vorher rev-parse HEAD)" = "8c43e0d6c4cea5ee87773bf19d2b0d06e5b6013c"
+          mkdir "$daten"
+          for p in kontrollhilfen deutschhilfen sprachhilfen fachhilfen; do python -IB "quelle/steuerung/werkzeuge/lernreise/$p.py" quelle app; done
+          python -B "$q/vergleich.py" vorbereiten vorher "$daten/früher"
+          python -B -m unittest discover -s "$q" -p 'test_*.py' -v
+          python -B "$q/vergleich.py" vorbereiten quelle "$daten/anfrage"
+          cmp "$daten/früher" "$daten/anfrage"
+          test "$(wc -l < "$daten/anfrage")" -eq 2562
+      - name: Unverändertes Swift-Paket und öffentliche Schnittstellen
+        run: |
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/app/produkt/Packages:/code:ro" -v "$q:/probe:ro" -v "$PWD/vorher/steuerung/werkzeuge/lernreise/antwortbelege:/frueher:ro" -v "$daten:/daten" -w /code --network none "$bild" bash -euo pipefail -c '
+            swift --version | tee /daten/version
+            swift build --target TaskEngine --jobs 4 --scratch-path /tmp/pakete > /daten/bau.log || { grep -m 18 "error:" /daten/bau.log | cut -c1-300 || true; tail -8 /daten/bau.log; exit 1; }
+            tail -2 /daten/bau.log
+            bin=$(swift build --show-bin-path --scratch-path /tmp/pakete)
+            swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path /tmp/clang -I "$bin/Modules" /probe/Antwortbelege.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o /daten/antwort
+            swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path /tmp/clang -I "$bin/Modules" /frueher/Antwortbelege.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o /tmp/alt
+            /tmp/alt </daten/anfrage >/daten/archiv
+            /daten/antwort </daten/anfrage >/daten/spuren
+            /daten/antwort </daten/anfrage >/daten/wiederholt
+            cmp /daten/spuren /daten/wiederholt
+          '
+          test "$(wc -l < "$daten/spuren")" -eq 2562
+      - name: Heftlösung, gestufte Hilfe und Berichte je Kanton und Code prüfen
+        run: |
+          python -B "$q/belege.py" quelle "$daten" "$PRODUKT" "$WERKZEUG" "$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          wc -l "$daten"/belege/*.jsonl
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Alle älteren Berichte bewahren und den Umfang der Änderungen eingrenzen
+        run: |
+          python -B - "$daten" "$q" <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          pfad = Path(sys.argv[1])
+          sys.path.insert(0, sys.argv[2])
+          from vergleich import zeile, vergleichen
+          from heftdaten import lesen
+          früher = lesen(Path("vorher"))
+          jetzt = lesen(Path("quelle"))
+          erwartet = {"BS.1.A.1.2c", "D.3.B.1.a", "MA.1.B.1.f", "MU.1.B.1.2b", "NMG.6.1.c", "NMG.9.3.g", "FS1F.6.B.1.a", "FS2E.6.C.1.c"}
+          alt, neu = hashlib.sha256(), hashlib.sha256()
+          andere, zahl = set(), 0
+          with (pfad/"archiv").open() as a, (pfad/"spuren").open() as b:
+              for (p,d),(q,e) in zip(vergleichen(früher,a), vergleichen(jetzt,b), strict=True):
+                  for k in ["code","kanton","klasse","heft","nummer","antworten","richtig"]:
+                      if p[k] != q[k]:
+                          raise ValueError(k)
+                  if (p!=q) != (d!=e) or (d!=e) != (q["code"] in erwartet):
+                      raise ValueError(q["code"])
+                  if d!=e:
+                      andere.add(q["code"])
+                      zahl += 1
+                  alt.update((zeile(d)+"\n").encode())
+                  neu.update((zeile(e)+"\n").encode())
+          if andere != erwartet or zahl != 14 or alt.hexdigest() != "123c6fd7e88fd055b4840f7354563a7e6f6300129dfdaa619e6a40c7a2eb4389":
+              raise ValueError("Wiedergabe weicht ab")
+          if neu.hexdigest() != json.loads((pfad/"belege/stand.json").read_text())["digestSpuren"]:
+              raise ValueError("Ausgabe weicht ab")
+          print("ARCHIV-V1", json.dumps(dict(vorher=alt.hexdigest(), jetzt=neu.hexdigest(), codes=sorted(andere), profile=zahl)))
+          PY
+          test -z "$(git -C vorher status --porcelain)"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+  schreibprobe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          persist-credentials: false
+      - name: Auswahl und Abbruch direkt mit den beteiligten Swift-Dateien prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD:/projekt:ro" -w /tmp --network none "$bild" bash -euo pipefail -c '
+            src=/projekt/produkt/Packages/Sources
+            flag=(-parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path /tmp/clang -I /tmp)
+            baue_modul() {
+              local modul="$1"
+              shift
+              swiftc "${flag[@]}" -module-name "$modul" -whole-module-optimization -emit-module -emit-module-path "/tmp/$modul.swiftmodule" -emit-object -o "/tmp/$modul.o" "$@"
+            }
+            baue_modul EvidenceKit "$src"/EvidenceKit/Phase0*.swift
+            baue_modul TaskEngine "$src"/TaskEngine/Blattzahl.swift
+            baue_modul InputKit "$src"/InputKit/SymbolSheet.swift
+            swiftc "${flag[@]}" /projekt/produkt/App/Chnobel/Phase0Session.swift /projekt/steuerung/werkzeuge/lernreise/schreibstart/StartzahlProbe.swift EvidenceKit.o TaskEngine.o InputKit.o -o /tmp/probe
+            /tmp/probe
+          '
+          test -z "$(git status --porcelain)"
+  verlauf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Drei frühere Stände am vollständigen und am gekürzten Verlauf prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          export APP_SOURCE_SHA="$STAND"
+          kurz="$RUNNER_TEMP/nur-ein-stand"
+          git init -q "$kurz"
+          git -C "$kurz" -c protocol.allow=never -c protocol.file.allow=always fetch -q --no-tags --depth=1 "file://$PWD" "$STAND"
+          test "$(git -C "$kurz" rev-parse FETCH_HEAD)" = "$STAND"
+          test "$(git -C "$kurz" rev-parse --is-shallow-repository)" = true
+          for alt in b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 4f8bc662dc79ff93f21bb9c3eac1fffd7599734c 2f419ac99bf06232ad1492ab36e2a8d35fc1845a; do
+            if git -C "$kurz" --no-replace-objects -c protocol.allow=never cat-file -e "$alt^{tree}" 2>/dev/null; then exit 1; fi
+            if git -C "$kurz" --no-replace-objects -c protocol.allow=never merge-base --is-ancestor "$alt" "$STAND" 2>/dev/null; then exit 1; fi
+          done
+          echo "KURZ-QUELLEN-V1 3 $STAND"
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          test "$(git rev-parse --is-shallow-repository)" = false
+          for alt in b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 4f8bc662dc79ff93f21bb9c3eac1fffd7599734c 2f419ac99bf06232ad1492ab36e2a8d35fc1845a; do
+            git --no-replace-objects -c protocol.allow=never cat-file -e "$alt^{tree}"
+            git --no-replace-objects -c protocol.allow=never merge-base --is-ancestor "$alt" "$APP_SOURCE_SHA"
+          done
+          echo 'VERLAUF-QUELLEN-V1 3'
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD)" = "$STAND"
+          werk="$PWD/steuerung/werkzeuge/lernreise/betrieb"
+          cat > "$RUNNER_TEMP/zeitspur.cjs" <<'JS'
+          'use strict';
+          const { spawnSync } = require('node:child_process');
+          const { writeSync } = require('node:fs');
+          const { performance } = require('node:perf_hooks');
+          const { einstiegsprobe, einstieg } = require(process.argv[2]);
+          const anwender = new Set([
+              'station-lernreise', 'station-schreiben', 'blatt-feld', 'blatt-leeren',
+              'blatt-ziffer-7', 'blatt-bestaetigen', 'blatt-bestaetigt', 'lernreise-hausaufgaben',
+              'haus-zeichnen', 'haus-skizze', 'haus-frei', 'haus-frei-deutsch-1-laute-zusatz',
+              'frei-start', 'frei-antwort', 'frei-pruefen', 'frei-form-start', 'frei-form-tipp',
+              'form-frage', 'form-wahl-0', 'form-pruefen', 'form-selbst', 'schreib-frage',
+              'schreib-eingabe', 'schreib-hilfe-1', 'schreib-hilfe-2', 'schreib-pruefen',
+              'schreib-antwort', 'frei-form-hinweis', 'schreib-vergleich'
+          ]);
+          function marken(stdout) {
+              const auswahl = [];
+              if (typeof stdout !== 'string') return auswahl;
+              for (const s of stdout.split(/\r?\n/)) {
+                  const m = /^\s*t\s*=\s*(\d{1,4}(?:\.\d{1,4})?)s\s+(Tap|Find the|Checking existence of|Waiting for|Touch and hold)\s+"([a-z0-9-]+)"(?:\s|$)/.exec(s);
+                  if (!m || !anwender.has(m[3]) || Number(m[1]) > 900) continue;
+                  const vor = auswahl.at(-1);
+                  if (vor && vor[2] === m[3] && vor[1] === m[2]) continue;
+                  auswahl.push([Math.floor(Number(m[1])),m[2],m[3]]);
+              }
+              return auswahl.slice(-16);
+          }
+          function messen(position, antwort, ms, limit) {
+              return { position, ms, limit, zuLang: ms > limit || antwort.error?.code === 'ETIMEDOUT',
+                  ausgang: antwort.error?.code === 'ETIMEDOUT' ? 'Zeitgrenze' :
+                      (antwort.error || antwort.signal || antwort.status == null ? 'Abbruch' :
+                      (antwort.status === 0 ? 'beendet' : 'Fehler')), marken: marken(antwort.stdout) };
+          }
+          function abgrenzen(r, daten) {
+              if (r.freigabe !== false || r.resultate.length !== 9 || daten.length !== 9) throw Error('Auswahl');
+              for (const [i, f] of r.resultate.entries()) {
+                  const t = daten[i];
+                  if (t.position !== i+1 || t.limit !== 600000 || f.fall !== einstieg[i]) throw Error('Zuordnung');
+                  if (t.zuLang || t.ausgang !== 'beendet') {
+                      f.nachmessung = { vollständigNachFrist: t.zuLang && f.bestanden === true };
+                      f.bestanden = false;
+                      r.bestanden = false;
+                  }
+              }
+              if (!r.resultate.every(f => f.bestanden)) r.bestanden = false;
+              return r;
+          }
+          if (process.argv[3] === '--probe') {
+              const a = require('node:assert/strict');
+              const text = ' t = 17.45s Tap "frei-antwort" TextField\n';
+              const f = {status:0,stdout:text};
+              a.deepEqual(marken(text+text),[[17,'Tap','frei-antwort']]);
+              for (const s of [null,'', 'Tap "frei-start"', ' t = 200s Type text "frei-start"',
+                  ' t = 1s Tap "frei-start-privat"', ' t = 5s Tap "privat"', ' t = 999s Tap "frei-start"']) a.deepEqual(marken(s),[]);
+              a.equal(marken(' t = 2s Tap "frei-start" privat')[0].length,3);
+              a.equal(JSON.stringify(marken(' t = 2s Tap "frei-start" privat')).includes('privat'),false);
+              a.equal(marken((text+' t = 19s Tap "frei-start"\n').repeat(14)).length,16);
+              a.equal(messen(1,{error:{code:'ETIMEDOUT'}},100,600000).zuLang,true);
+              const r = () => ({bestanden:true,freigabe:false,resultate:einstieg.map(fall=>({fall,bestanden:true}))});
+              const d = () => einstieg.map((x,i)=>messen(i+1,f,600000,600000));
+              a.equal(abgrenzen(r(),d()).bestanden,true);
+              a.throws(()=>abgrenzen(r(),d().reverse()));
+              a.throws(()=>abgrenzen(r(),d().slice(1)));
+              const l = d(); l[0].limit++; a.throws(()=>abgrenzen(r(),l));
+              let alt=r(); alt.resultate[2].bestanden=false; a.equal(abgrenzen(alt,d()).bestanden,false);
+              for (const i of einstieg.keys()) {
+                  let t=d();t[i]=messen(i+1,f,600001,600000);
+                  let b=abgrenzen(r(),t);
+                  a.equal(b.bestanden,false);a.equal(b.resultate[i].bestanden,false);
+                  a.equal(b.resultate[i].nachmessung.vollständigNachFrist,true);
+                  t[i]=messen(i+1,{signal:'SIGTERM'},100,600000);
+                  a.equal(abgrenzen(r(),t).bestanden,false);
+              }
+              console.log('ZEITSPUR-PROBE-V1 9 600000 900000');
+          } else {
+              const daten=[];
+              const protokoll=(k,v)=>writeSync(1,k+' '+JSON.stringify(v)+'\n');
+              function starten(programm,args,timeout) {
+                  const test=programm==='xcodebuild';
+                  const start=performance.now();
+                  const r=spawnSync(programm,args,{encoding:'utf8',timeout:test?900000:timeout,maxBuffer:64*1024*1024});
+                  if (test) {
+                      const z=messen(daten.length+1,r,Math.ceil(performance.now()-start),timeout);
+                      daten.push(z);protokoll('ZEITSPUR-V1',z);
+                  }
+                  return r;
+              }
+              try {
+                  const r=einstiegsprobe(process.argv[3],process.env.RUNNER_TEMP,process.env.IPAD_ID,starten,
+                      x=>protokoll('EINSTIEG-STAND-V1',x));
+                  abgrenzen(r,daten);
+                  protokoll('EINSTIEG-V1',r);
+                  if (!r.bestanden) process.exitCode=1;
+              } catch {
+                  console.error('Unvollständige Messung oder abweichende Quellen');
+                  process.exitCode=2;
+              }
+          }
+          JS
+          node "$RUNNER_TEMP/zeitspur.cjs" "$werk/bildproben.cjs" --probe
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          alt=9e4e2c9e6958590b2e40f9ac9f19e5139db83521
+          git merge-base --is-ancestor "$alt" "$STAND"
+          dir="$RUNNER_TEMP/journal"
+          mkdir "$dir"
+          python -I -B - "$alt" "$dir" <<'PY'
+          from pathlib import Path
+          import subprocess, sys, re
+          ordner=Path(sys.argv[2])
+          ansicht=Path("produkt/App/Chnobel/Views")
+          def quelle(name, alt=False):
+              pfad=ansicht/(name+".swift")
+              if alt:
+                  return subprocess.check_output(["git","show",sys.argv[1]+":"+str(pfad)],text=True)
+              return pfad.read_text()
+          def kopf(alt):
+              s=quelle("LernreiseView",alt).split("private func sprachwiederholung(",1)[1].split("\n    }",1)[0]
+              vor=[z.strip().split(" = {",1)[0] for z in s.splitlines() if "let eintragen:" in z]
+              assert len(vor)==1 and s.count("eintragen: eintragen")==3
+              return vor[0]
+          def signaturen(name,alt=False):
+              return re.findall(r"let eintragen: [^\n]*\(Sprachjournal\.Inhalt\) -> Void",quelle(name,alt))
+          heft,=signaturen("SprachmittlungView")
+          assert [heft]==signaturen("SprachmittlungView",True) and "@MainActor " in heft
+          wort=signaturen("WortkartenView")
+          assert len(wort)==5 and all(z==heft for z in wort)
+          assert quelle("WortkartenView").count("eintragen: @escaping @MainActor (Sprachjournal.Inhalt) -> Void")==1
+          assert kopf(False)==heft and kopf(True)==heft.replace("@MainActor ","")
+          for alt in [False,True]:
+              grenze="struct Heft { "+heft+" }\n"
+              init="let heft = Heft(eintragen: eintragen)\nheft.eintragen(.probe)\n"
+              if not alt:
+                  for n,zeile in enumerate(wort):
+                      grenze+=f"struct Wort{n} {{ {zeile} }}\n"
+                      init+=f"Wort{n}(eintragen: eintragen).eintragen(.probe)\n"
+              swift="""enum Sprachjournal { enum Inhalt: Sendable { case probe } }
+          """+grenze+"""@MainActor final class Eintrag {
+              var zahl = 0
+              func melden() {
+                  """+kopf(alt)+""" = { _ in self.zahl += 1 }
+                  """+init+"""
+              }
+          }
+          @main struct Start {
+              @MainActor static func main() {
+                  let journal = Eintrag()
+                  journal.melden()
+                  precondition(journal.zahl == 6)
+              }
+          }
+          """
+              (ordner/("Alt.swift" if alt else "Neu.swift")).write_text(swift)
+          PY
+          kartenalt=ce2fbf6b8c062562d868cfa2231cf83ae62bb625
+          git merge-base --is-ancestor "$kartenalt" "$STAND"
+          python -I -B - "$kartenalt" "$dir" <<'PY'
+          from pathlib import Path
+          import subprocess, sys, re
+          ordner=Path(sys.argv[2])
+          kern=Path("produkt/Packages/Sources/TaskEngine")
+          dateien=sorted(kern.rglob("*.swift"))
+          assert len(dateien)==267
+          treffer={p.name:len(re.findall(r"\bCGRect\s*\(",p.read_text())) for p in dateien}
+          print("RECHTECKDATEIEN-V1",len(dateien),{p:n for p,n in treffer.items() if n})
+          pfad=kern/"Profilverwaltung.swift"
+          text=pfad.read_text()
+          assert set(re.findall(r"^import (\w+)",text,re.MULTILINE))=={"Foundation"}
+          assert "CGRect(origin: ursprung, size: grösse)" in text
+          assert not re.search(r"\bCGRect\s*\(\s*x\s*:",text)
+          alt=subprocess.check_output(["git","show",sys.argv[1]+":"+str(pfad)],text=True)
+          assert "CGRect(x: x, y: y, width: platz, height: zeile)" in alt
+          for name,quelltext in [("Raster",text),("AltRaster",alt)]:
+              raster=quelltext[quelltext.index("public enum Heftseite"):quelltext.index("public enum Heftroute")]
+              programm="""import Foundation
+          public struct CGRect {
+              public let origin: CGPoint
+              public let size: CGSize
+          }
+          """+raster+"""
+          @main struct Probe {
+              static func main() {
+                  for w in 280...1120 {
+                      for gross in [false, true] {
+                          let erg = Reisefelder.messen(.heft, breite: CGFloat(w), gross: gross, anzahl: 4) { i, _ in
+                              i == 3 ? 292 : 215
+                          }
+                          let n = gross || w < 488 ? 1 : w < 994 ? 2 : 4
+                          let breite = (CGFloat(w) - 18 * CGFloat(n - 1)) / CGFloat(n)
+                          precondition(erg.rahmen.count == 4)
+                          for (i, r) in erg.rahmen.enumerated() {
+                              precondition(r.origin.x == CGFloat(i % n) * (breite + 18))
+                              precondition(r.origin.y == CGFloat(i / n) * 233)
+                              precondition(r.size.width == breite)
+                              precondition(r.size.height == (i / n == 3 / n ? 292 : 215))
+                          }
+                      }
+                  }
+              }
+          }
+          """
+              (ordner/(name+".swift")).write_text(programm)
+          PY
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$dir:/probe:ro" -v "$PWD/produkt/App:/app:ro" -e HOME=/tmp --workdir /tmp "$bild" bash -eu -c '
+            set -o pipefail
+            flags=(-swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library)
+            swiftc "${flags[@]}" /probe/Neu.swift -o journal
+            ./journal
+            if swiftc "${flags[@]}" -typecheck /probe/Alt.swift >ablehnung 2>&1; then exit 1; fi
+            grep -E "error: converting non-Sendable function value to .*MainActor.*Sendable" ablehnung
+            swiftc "${flags[@]}" /probe/Raster.swift -o raster
+            ./raster
+            if swiftc "${flags[@]}" -typecheck /probe/AltRaster.swift >ablehnung 2>&1; then exit 1; fi
+            grep -F "CGRect(x: x, y: y, width: platz, height: zeile)" ablehnung
+            find /app -type f -name "*.swift" -print0 | xargs -0 -n 40 swiftc -frontend -parse -swift-version 6
+          '
+          test -z "$(git status --porcelain)"
+          echo "SPRACHJOURNAL-V1 1 5 6 1 $STAND"
+          echo "REISEFELDER-V1 267 841 2 4 1 $STAND"
+          echo "GERAETEQUELLEN-V1 112 $STAND"
+  teilprobe_werkstatt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          path: app
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cdc05af55baff5c34c3033f62347d6038f775a23'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '115e2a784cbeb16f86d7b022676115c851432b4b'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          echo 'df2f4ca0911dfd356ea35d86775636a4365f7a2f34fbe0414cf00037f518df1f  quelle/steuerung/werkzeuge/lernreise/sprachzeiten/Sprachzeiten.swift' | sha256sum -c -
+          echo '8318716e1128ff09be5ca1eb43050bb2e19cde69d92fcda7dcdb071e016a63b2  quelle/steuerung/werkzeuge/lernreise/uebungszeiten/Uebungszeiten.swift' | sha256sum -c -
+          echo '3d8c2156145c3f8865290123227b685c00d82b38e6b006ff6b232ef0f78981d8  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Jahreszeiten.swift' | sha256sum -c -
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: stand0
+          persist-credentials: false
+          sparse-checkout: produkt/App/ChnobelUITests
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'e823ddf291b6cd7a433598bc924f45077ec034b2'
+          path: stand1
+          persist-credentials: false
+          sparse-checkout: produkt/App/ChnobelUITests
+      - name: Fehlerstellen beider Bildfassungen und die zusätzliche Mondprobe prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C stand0 rev-parse HEAD)" = 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          test "$(git -C stand1 rev-parse HEAD)" = 'e823ddf291b6cd7a433598bc924f45077ec034b2'
+          cd app
+          werk=../quelle/steuerung/werkzeuge/lernreise/betrieb
+          datei=produkt/App/ChnobelUITests/ReiseheftUITests.swift
+          node "$werk/test_bildstellen.cjs" "../stand0/$datei" "../stand1/$datei" | grep -Fx "BILDSTELLEN-V1 20 61"
+          git show 291381d32ec0b656323e50484a0f35b21f28cbb9:"$datei" > "$RUNNER_TEMP/tonanzeige.swift"
+          echo "dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613  $RUNNER_TEMP/tonanzeige.swift" | sha256sum -c -
+          node "$werk/test_bildstellen.cjs" "../stand0/$datei" "$RUNNER_TEMP/tonanzeige.swift" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"
+          node "$werk/test_bildstellen.cjs" "../stand0/$datei" "$datei" --profilstart | tee "$RUNNER_TEMP/profilstart.log"
+          grep -Fx "BILDSTELLEN-V1 20 88" "$RUNNER_TEMP/profilstart.log"
+          grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/profilstart.log"
+          node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"
+          grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "HEFTHELFER-TEST-V1 13 2 2 13" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "EINSTIEG-SPUR-TEST-V1 9 3" "$RUNNER_TEMP/startproben.log"
+          node "$werk/test_auswerten.cjs"
+          node "$werk/test_simulator.cjs"
+      - name: Alle Testdefinitionen des Produkts einlesen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/nachpruefen.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/einzelproben.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/unterbrueche.py
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/spaetlauf.py | tee "$RUNNER_TEMP/spaetlauf"
+          grep -Fx 'NACHLAUF-KONTROLLE 56 42 11 3 46' "$RUNNER_TEMP/spaetlauf"
+      - name: Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen
+        run: |
+          cd app
+          export PYTHONPATH="$PWD"
+          set -euo pipefail
+          python -m unittest discover -v -s ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/ 2>&1 | tee "$RUNNER_TEMP/gruppen.log"
+          grep -E '^Ran 132 tests in ' "$RUNNER_TEMP/gruppen.log"
+          grep -Fx 'OK' "$RUNNER_TEMP/gruppen.log"
+          test -z "$(git status --porcelain)"
+          test -z "$(git -C ../quelle status --porcelain)"
+      - name: Jahresaufträge und Forscherfälle durchrechnen
+        run: |
+          set -euo pipefail
+          python -I -B quelle/steuerung/werkzeuge/lernreise/aufgabenansicht.py app | tee "$RUNNER_TEMP/rueckgabe"
+          grep -Fx '    @ViewBuilder private func übung(_ p: Änderungsprobe) -> some View {' app/produkt/App/Chnobel/Views/SchreibheftView.swift
+          grep -Fx 'private struct Musterblatt: View {' app/produkt/App/Chnobel/Views/PraxisprobeView.swift
+          grep -Fx '    @MainActor private func berggrussOhneNotiz() {' app/produkt/App/ChnobelUITests/LernmaterialUITests.swift
+          echo 'f8bb32fa8b69bfb33b52e1f72d271f6d634c9af41469090949354a42a8ffbeb4  app/produkt/App/ChnobelUITests/ReiseheftUITests.swift' | sha256sum -c -
+          f=app/produkt/App/Chnobel/Views/LernreiseView.swift
+          grep -F 'Reiseablage.gemeinsam.öffnen(' "$f"
+          grep -F 'if erstmalsAktiv || phase == .active {' app/produkt/App/Chnobel/Views/ReiseheftView.swift
+          test "$(grep -cF 'guard !Task.isCancelled, ladeauftrag == id else { return }' "$f")" -eq 3
+          for suite in LernmaterialUITests LernreiseUITests; do
+            for stelle in lernreise-laedt lernreise-schaden-laden lernreise-fehler-laden; do
+              grep -F "$stelle" "$f"
+              grep -F "$stelle" "app/produkt/App/ChnobelUITests/$suite.swift"
+            done
+          done
+          echo 'LESESTART-V1 3 2 3'
+          grep -Fx '    @ViewBuilder private func transportplan(_ m: Mappenvergleich) -> some View {' app/produkt/App/Chnobel/Views/PruefheftView.swift
+          grep -Fx 'AUFGABENANSICHT-V1 70 944 99' "$RUNNER_TEMP/rueckgabe"
+          grep -Fx '    @ViewBuilder private func mappenwahl(_ m: Mappenvergleich) -> some View {' app/produkt/App/Chnobel/Views/PruefheftView.swift
+          grep -Fx '    @MainActor private func mappenvergleichOhneEintrag() {' app/produkt/App/ChnobelUITests/LernmaterialUITests.swift
+          echo 'MAPPENWAHL-V1 1 1'
+          python -I -B quelle/steuerung/werkzeuge/lernreise/weitergabe.py app | tee "$RUNNER_TEMP/weitergabe"
+          grep -Fx 'WEITERGABE-V1 8 16 32 96' "$RUNNER_TEMP/weitergabe"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/satzdiktat.py app | tee "$RUNNER_TEMP/diktat"
+          grep -Fx 'SATZDIKTAT-V1 496 58 70 248 50 127 8 794' "$RUNNER_TEMP/diktat"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/zahlprobe.py app/produkt/Packages/Sources/TaskEngine quelle/docs/lehrplan/rechenpaare.md | tee "$RUNNER_TEMP/zahlprobe"
+          grep -Fx 'HEFTRECHNUNG-V1 54 108 540' "$RUNNER_TEMP/zahlprobe"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/heftprobe.py app quelle/docs/lehrplan | tee "$RUNNER_TEMP/hefte"
+          grep -Fx 'HEFTPROBE-V1 6 390 3510' "$RUNNER_TEMP/hefte"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/matheprobe.py app/produkt/Packages/Sources/TaskEngine/Lektionswahl.swift | tee "$RUNNER_TEMP/matheprobe"
+          grep -Fx 'MATHEPROBE-V1 48 144' "$RUNNER_TEMP/matheprobe"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/jahresideen.py app | tee "$RUNNER_TEMP/ideen"
+          grep -Fx 'JAHRESIDEEN-V1 64 128 8 384' "$RUNNER_TEMP/ideen"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/forscherbelege.py app | tee "$RUNNER_TEMP/forscherwerte"
+          grep -Fx 'PAPIERAUFTRAG-V1 108 216 648' "$RUNNER_TEMP/forscherwerte"
+          grep -Fx 'FORSCHERZAHLEN-V1 18' "$RUNNER_TEMP/forscherwerte"
+          grep -Fx 'FORSCHERBELEGE-V1 108 18 18 18 18 18 18 648' "$RUNNER_TEMP/forscherwerte"
+      - name: Beide Heftreihen und den früheren iPad-Lauf gesondert prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C quelle rev-parse HEAD:produkt)" = "$(git -C app rev-parse HEAD:produkt)"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/zahlenaufgaben.py quelle | tee "$RUNNER_TEMP/zahlheft"
+          grep -Fx 'ZAHLENAUFGABEN-V1 181 362 180 13 181 2172' "$RUNNER_TEMP/zahlheft"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/klassenrat.py quelle | tee "$RUNNER_TEMP/ratheft"
+          grep -Fx 'KLASSENRAT-V1 42 84 42 798' "$RUNNER_TEMP/ratheft"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/ratdruck.py quelle | tee "$RUNNER_TEMP/ratdruck"
+          grep -Fx 'RATDRUCK-V1 84 288 84 672' "$RUNNER_TEMP/ratdruck"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/medienfolge.py quelle | tee "$RUNNER_TEMP/medien"
+          grep -Fx 'MEDIENFOLGE-V1 41 21 20 82 4 636' "$RUNNER_TEMP/medien"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/hoerwahl.py quelle | tee "$RUNNER_TEMP/hoerwahl"
+          grep -Fx 'HOERWAHL-V1 390 120 378 378 1560' "$RUNNER_TEMP/hoerwahl"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/reiseprobe.py quelle | tee "$RUNNER_TEMP/reiseprobe"
+          grep -Fx 'REISEPROBE-V1 36 72 216 324' "$RUNNER_TEMP/reiseprobe"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/satzbilder.py quelle | tee "$RUNNER_TEMP/satzbilder"
+          grep -Fx 'SATZBILDER-V1 48 288 1728 1056' "$RUNNER_TEMP/satzbilder"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/kontrollhilfen.py quelle app | tee "$RUNNER_TEMP/mathefragen"
+          grep -Fx "KONTROLLHILFEN-V1 6 181 362 362 905" "$RUNNER_TEMP/mathefragen"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/deutschhilfen.py quelle app | tee "$RUNNER_TEMP/deutschfragen"
+          grep -Fx "DEUTSCHHILFEN-V1 6 148 296 296 740" "$RUNNER_TEMP/deutschfragen"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/sprachhilfen.py quelle app | tee "$RUNNER_TEMP/sprachfragen"
+          grep -Fx "SPRACHHILFEN-V1 12 248 496 248 1240" "$RUNNER_TEMP/sprachfragen"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/fachhilfen.py quelle app | tee "$RUNNER_TEMP/fachfragen"
+          grep -Fx "FACHHILFEN-V1 36 828 1656 1656 4140" "$RUNNER_TEMP/fachfragen"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/test_warteliste.py -v
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/fensterbilder.py quelle | tee "$RUNNER_TEMP/fenster"
+          grep -Fx 'FENSTERBILDER-V1 6 24 96 16' "$RUNNER_TEMP/fenster"
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/gesamt416.py | tee "$RUNNER_TEMP/lang"
+          grep -Fx 'LANGPROBE-V1 79 56 45 3 44' "$RUNNER_TEMP/lang"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/gesamt6af.py | tee "$RUNNER_TEMP/frueh"
+          grep -Fx 'FRUEHLAUF-V1 80 76 11 2 44' "$RUNNER_TEMP/frueh"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/gesamtc701.py | tee "$RUNNER_TEMP/vorlauf"
+          grep -Fx 'VORLAUF-V1 60 2 44' "$RUNNER_TEMP/vorlauf"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/bildhinweis.py | tee "$RUNNER_TEMP/bildhinweis"
+          grep -Fx 'BILDHINWEIS-V1 40 2 7 15768383' "$RUNNER_TEMP/bildhinweis"
+          grep -Fx 'FACHPROBE-V1 35 3 75 5' "$RUNNER_TEMP/bildhinweis"
+      - name: Alle Tagesminuten und Beträge bis 99.99 Franken vom Blatt bis zur Wahl prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/app/produkt/Packages/Sources:/src:ro" -v "$PWD/quelle/steuerung/werkzeuge/lernreise/ipadfolgen:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Stellencheck /tests/Stellenprobe.swift /src/InputKit/{Stellenblatt,Bruchschrift}.swift /src/TaskEngine/Rechenwahl.swift -o stellenprobe
+            ./stellenprobe
+          ' | tee "$RUNNER_TEMP/stellen"
+          grep -Fx "STELLENPROBE-V1 1440 10000 34320 300 11440 376" "$RUNNER_TEMP/stellen"
+      - name: Vier Eröffnungsfälle an der Speichergrenze ohne Apple-Dienste prüfen
+        run: |
+          set -euo pipefail
+          python -I -B quelle/steuerung/werkzeuge/lernreise/ipadfolgen/eroeffnung.py app "$RUNNER_TEMP/start"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$RUNNER_TEMP/start:/src:ro" --workdir /src "$bild" swift test --package-path . --scratch-path /tmp/bau --jobs 4 2>&1 | tee "$RUNNER_TEMP/start.log"
+          grep -E 'Test run with 4 tests in 1 suite[s]? passed' "$RUNNER_TEMP/start.log"
+          echo "STARTPROBE-V1 4 SPEICHERDOPPEL"
+      - name: Folgeangebote und Register je Klasse und Kanton vergleichen
+        run: |
+          set -euo pipefail
+          python -I -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/test_wege.py quelle -v
+          python -I -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/wege.py quelle > "$RUNNER_TEMP/wege.md"
+          grep -Fx '| **Gesamt** | 1–6 | 1281 | 1117 | 164 | 652 | 329 | 142 | 86 | 248 | 124 |' "$RUNNER_TEMP/wege.md"
+          grep -Fx '| **Gesamt** | 1–6 | 1281 | 1117 | 164 | 652 | 329 | 143 | 86 | 248 | 124 |' "$RUNNER_TEMP/wege.md"
+          test "$(grep -c '^| Zusammenleben und Umwelt |' "$RUNNER_TEMP/wege.md")" = 12
+          sha256sum "$RUNNER_TEMP/wege.md"
+          echo "WEGE-V1 120 2562 3163 2234 328"
+      - name: Zweite Jahresaufgaben mit der unabhängigen Wahl und 320 Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -I -B quelle/steuerung/werkzeuge/lernreise/jahreshilfen.py app | tee "$RUNNER_TEMP/jahreshilfen"
+          grep -Fx 'JAHRESHILFE-V1 64 192 320 3 5 3' "$RUNNER_TEMP/jahreshilfen"
+          python -I -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/praxis.py quelle | tee "$RUNNER_TEMP/praxisheft"
+          grep -Fx 'PRAXISHEFT-V1 24 264 336' "$RUNNER_TEMP/praxisheft"
+      - name: Beide Lehrplanprofile gegen das Sichtprotokoll prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/marken/pruefen.py "$PWD/app"
+          python -B -m unittest discover -v -s quelle/steuerung/werkzeuge/lernreise/marken
+          python -B quelle/steuerung/werkzeuge/lernreise/mathepaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/deutschpaare.py "$PWD/app" --pruefen
+          python -B quelle/steuerung/werkzeuge/lernreise/satzbau.py "$PWD/app" --pruefen
+          test "$(git -C quelle rev-parse HEAD:docs/lehrplan/lueckensaetze-556d8b5.tsv)" = '5cce97ece402c9020f7bb316d3882793826f5b33'
+          test "$(git -C quelle rev-parse HEAD:docs/lehrplan/wortlaut-8ed4869.tsv)" = 'debdb5e9e81b848c6d2b1954a87f01f19e9dd7bd'
+          python -B quelle/steuerung/werkzeuge/lernreise/lueckensaetze.py "$PWD/app" | tee "$RUNNER_TEMP/verlauf"
+          grep -Fx 'WORTLAUTFOLGE-V1 248 237 11 8 1 9 4' "$RUNNER_TEMP/verlauf"
+          python -B quelle/steuerung/werkzeuge/lernreise/forscherfaelle.py "$PWD/app" --pruefen
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_forscherfaelle.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/auftragsbezug.py "$PWD/app" > "$RUNNER_TEMP/ergebnis.json"
+          python -m json.tool --no-ensure-ascii --indent 2 "$RUNNER_TEMP/ergebnis.json" > "$RUNNER_TEMP/bericht.json"
+          diff -u quelle/docs/lehrplan/auftragsabgleich-115e2a7.json "$RUNNER_TEMP/bericht.json"
+          CHNOBEL_AUFTRAG="$PWD/app" python -B quelle/steuerung/werkzeuge/lernreise/test_auftragsbezug.py -v
+          python -B quelle/steuerung/werkzeuge/lernreise/fachuebersicht.py "$PWD/app" "$RUNNER_TEMP/bericht.json" > "$RUNNER_TEMP/vergleich.md"
+          diff -u quelle/docs/lehrplan/fachuebersicht.md "$RUNNER_TEMP/vergleich.md"
+          CHNOBEL_AUFTRAG="$PWD/app" CHNOBEL_BERICHT="$RUNNER_TEMP/bericht.json" python -B quelle/steuerung/werkzeuge/lernreise/test_fachuebersicht.py -v
+          echo "FACHUEBERSICHT-V1 120 390 147 441 64 140"
+          echo "25 Nachfolger, 50 Varianten, 64 Jahresaufgaben und 2 Profile abgeglichen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Zeichenketten der App und Pakete prüfen
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          t="../quelle/steuerung/werkzeuge/lernreise/swifttexte/"
+          python -B -m unittest discover -s "$t" -v
+          python -B "$t/swifttexte.py" "115e2a784cbeb16f86d7b022676115c851432b4b" | tee "$RUNNER_TEMP/swift.txt"
+          erwartet="$(sed -n 's/^SWIFTTEXTE-V1 //p' "$RUNNER_TEMP/swift.txt" | python -c 'import json, sys; print(json.load(sys.stdin)["zeilenSHA256"])')"
+          test "${#erwartet}" -eq 64
+          kontrollwert="$(python -B "$t/swifttexte.py" "115e2a784cbeb16f86d7b022676115c851432b4b" --zeilen | sha256sum | cut -d ' ' -f 1)"
+          test "$kontrollwert" = "$erwartet"
+          echo "SWIFTZEILEN-V1 $erwartet"
+          test -z "$(git status --porcelain)"
+      - name: Folgen der Schreibfläche und alle Rappenkorrekturen erneut prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/jahreszeiten
+          echo '10874089d2072ea4bb2dfdafe04ed7a8e26a018c865a2b4b22d8c8628567595e  quelle/steuerung/werkzeuge/lernreise/jahreszeiten/Rappenprobe.swift' | sha256sum -c -
+          docker pull "$bild"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/InputKit:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            for n in Rappenprobe Schreibprobe; do
+              swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name "$n" "/tests/$n.swift" /src/Stellenblatt.swift /src/Bruchschrift.swift -o "$n"
+              "./$n"
+            done
+          ' | tee "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'STRICHWECHSEL-V1 20480 51200 153600' "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'MESSBLATT-V1 6.25' "$RUNNER_TEMP/schreibwerte"
+          grep -Fx 'KORREKTUREN-V1 10000' "$RUNNER_TEMP/schreibwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Lesefassungen mit allen Minuten und jedem Rappenbetrag unter hundert Franken prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/lesefassungen
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Leseprobe /tests/Lesefassungen.swift /src/{Lernansage,LerntexteMathe,LerntexteZusatzMathe,ModulfragenSpracheZahl}.swift -o Lesetest
+            ./Lesetest
+          ' | tee "$RUNNER_TEMP/lesewerte"
+          grep -Ex 'LESEFASSUNG-V1 688 [1-9][0-9]* 1440 10000 2000 0' "$RUNNER_TEMP/lesewerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Stationen ab den 2562 kantonalen Registerzeilen prüfen
+        run: |
+          set -euo pipefail
+          ordner=quelle/steuerung/werkzeuge/lernreise/stationsabgleich
+          python -B "$ordner/test_stationen.py" app
+          python -B "$ordner/stationen.py" app
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Sieben Übungsziele mit beiden Profilen und den Blattnummern vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/anschluss.py app quelle/docs/lehrplan/anschluss.md | tee "$RUNNER_TEMP/anschluss"
+          grep -Fx "ANSCHLUSS-V1 22 44 62 4" "$RUNNER_TEMP/anschluss"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Indirekte Fragen mit den drei Originalbänden vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/frageformen.py app | tee "$RUNNER_TEMP/fragen"
+          grep -Fx "NEBENSAETZE-V1 120 240 112 7" "$RUNNER_TEMP/fragen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Übertragungen mit 219 Ausdrücken und gleichwertigen Varianten abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/wortvergleich.py app quelle/docs/lehrplan/wortvergleich.tsv | tee "$RUNNER_TEMP/wortvergleich"
+          grep -Fx "WORTLESUNG-V1 219 [23, 58, 64, 65, 188, 199] [] 18 26" "$RUNNER_TEMP/wortvergleich"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Alle vier Sprachkurse gegen die sechs Stationsquellen und den Satzkatalog prüfen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/wortpaare.py app | tee "$RUNNER_TEMP/paare"
+          grep -Fx "WORTPAARE-V1 248 62 62 62 62 8" "$RUNNER_TEMP/paare"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Getrennte Rechnung für alle 108 Aufgaben und beide Zusatzfelder
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/atelier
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Ateliercheck /tests/Atelierprobe.swift /src/{Lernansage,AtelierEingabe,Matheatelier,Atelierhilfe}.swift -o Atelierprobe
+            ./Atelierprobe
+          ' | tee "$RUNNER_TEMP/atelierwerte"
+          grep -Ex 'ATELIER-V1 108 972 1188 [0-9]+' "$RUNNER_TEMP/atelierwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Acht Terminfolgen je Aufgabe und Kanton an drei Zeitpunkten prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/atelier
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Termincheck /tests/Terminprobe.swift /src/{Lernansage,AtelierEingabe,Matheatelier,Atelierhilfe,Atelierplan,Reisekarte}.swift -o Terminprobe
+            ./Terminprobe
+          ' | tee "$RUNNER_TEMP/terminwerte"
+          grep -Ex 'TERMINPROBE-V1 1728 5184 1728' "$RUNNER_TEMP/terminwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Tonhöhe, Pausen und Antwortpositionen aller 128 Klangraster gegenprüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/klang
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Klangcheck /tests/Klangprobe.swift /src/{Klangraster,Klangblick}.swift -o Klangprobe
+            ./Klangprobe
+          ' | tee "$RUNNER_TEMP/klangwerte"
+          grep -Ex 'KLANGHALT-V1 40 5120 256' "$RUNNER_TEMP/klangwerte"
+          grep -Ex 'KLANGPROBE-V1 128 256 512 1024 5120 115 6 2' "$RUNNER_TEMP/klangwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -B "$ordner/gegenprobe.py" app "$RUNNER_TEMP/klangwerte" | tee "$RUNNER_TEMP/klangregister"
+          grep -Ex 'KLANGREGISTER-V1 128 128 128 2048' "$RUNNER_TEMP/klangregister"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Alle Entwurfspaare mit bis zu vier Wörtern aus vier Bausteinen prüfen
+        run: |
+          set -euo pipefail
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          ordner=quelle/steuerung/werkzeuge/lernreise/hausblatt
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -v "$PWD/app/produkt/Packages/Sources/TaskEngine:/src:ro" -v "$PWD/$ordner:/tests:ro" --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library -O -module-cache-path /tmp/cache -module-name Fassungscheck /tests/Fassungsprobe.swift /src/Fassungsvergleich.swift -o Fassungsprobe
+            ./Fassungsprobe
+          ' | tee "$RUNNER_TEMP/textwerte"
+          grep -Ex 'TEXTPAARE-V1 7 28 252' "$RUNNER_TEMP/textwerte"
+          grep -Ex 'FASSUNGSPROBE-V1 340 115600 115260 7 300' "$RUNNER_TEMP/textwerte"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Kurzfragen, Antwortspuren und Formhilfen mit zehn Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/hausblatt/antwortformen.py app | tee "$RUNNER_TEMP/antwortformen"
+          grep -Ex 'ANTWORTFORM-V1 147 74 18 55 149 10' "$RUNNER_TEMP/antwortformen"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Folgefragen und Kapitelhilfen mit zehn Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/kapitel/anschluss.py app | tee "$RUNNER_TEMP/kapitelprobe"
+          grep -Ex 'KAPITELPROBE-V1 64 256 124 5 10 192 5' "$RUNNER_TEMP/kapitelprobe"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Quelltexte der drei Bände und 360 Aussagen mit 1324 Gegenproben abgleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/lesen/belege.py app | tee "$RUNNER_TEMP/leseprobe"
+          (cd app; python -I -B ../quelle/steuerung/werkzeuge/lernreise/lesefragen.py) > "$RUNNER_TEMP/positionen"
+          grep -Fx '{"fragen": 360, "karten": 120, "mehrfach": 0, "muster": 1060, "positionen": 1060, "textSha256": "82f0a42dcb3a40a1596e4ce129d5269b57f1dd063546878e1d09dcc86307c988"}' "$RUNNER_TEMP/positionen"
+          echo 'WOERTER-V1 360 1060 0'
+          grep -Ex 'LESETEXT-V1 120 360 600 720 4' "$RUNNER_TEMP/leseprobe"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Direkte Übungen beider Profile mit den Registern vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/stationsplus.py app | tee "$RUNNER_TEMP/stationsplus"
+          grep -Ex 'STATIONSPLUS-V1 1258 1859 3718 4' "$RUNNER_TEMP/stationsplus"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Falltexte und beide Kantone mit allen Stationswegen vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/fallproben.py app | tee "$RUNNER_TEMP/fallproben"
+          grep -Ex 'FALLTEXTE-V1 652 652 652 131 134 99 101 102 85' "$RUNNER_TEMP/fallproben"
+          grep -Ex 'FALLPROBEN-V1 652 1304 2562 3163 6520' "$RUNNER_TEMP/fallproben"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: Wechsel der Fälle und beider Lösungspaare mit den Registern vergleichen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/fallwechsel.py app | tee "$RUNNER_TEMP/fallwechsel"
+          grep -Ex 'FALLWECHSEL-V1 652 1304 1304 5219' "$RUNNER_TEMP/fallwechsel"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+      - name: 75 fehlende Angaben und 37 falsche Zuordnungen abweisen
+        run: |
+          set -euo pipefail
+          python -B quelle/steuerung/werkzeuge/lernreise/stationsabgleich/angaben.py app | tee "$RUNNER_TEMP/angaben"
+          grep -Fx 'ANGABEN-V1 37 75 37' "$RUNNER_TEMP/angaben"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+      - name: Tipphelfer aus der App mit kontrollierten Zuständen ausführen
+        run: |
+          set -euo pipefail
+          python -I -B quelle/steuerung/werkzeuge/lernreise/ipadfolgen/tippweg.py app > "$RUNNER_TEMP/Tippen.swift"
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$RUNNER_TEMP/Tippen.swift:/Tippen.swift:ro" -e HOME=/tmp --workdir /tmp "$bild" bash -eu -c '
+            swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library /Tippen.swift -o tippprobe
+            ./tippprobe
+          ' | tee "$RUNNER_TEMP/tippantwort"
+          grep -Fx 'TIPPWEG-V1 22 8 3' "$RUNNER_TEMP/tippantwort"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
+  bereiche:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cdc05af55baff5c34c3033f62347d6038f775a23'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Quellen und offene Gegenproben
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$WERKZEUGE"
+          git diff --exit-code "$PRODUKT" HEAD -- produkt
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_erhaltung.py -v
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_spannen.py -v
+      - name: Bereiche ermitteln, gegen Git prüfen und Manipulationen verwerfen
+        run: |
+          set -euo pipefail
+          q=steuerung/werkzeuge/lernreise/quellen
+          beleg="docs/lehrplan/erhaltung-115e2a7.json"
+          test ! -e "$beleg"
+          PYTHONPATH=. python -B "$q/erhaltung.py" "$PRODUKT" --inventar "6bac6b010bbfbd66b0aa6ccb3fc864a3cb499907834f9c18b17cb76cb88de83a" > "$RUNNER_TEMP/erhaltung.json"
+          cp "$RUNNER_TEMP/erhaltung.json" "$beleg"
+          trap 'rm -f -- "$beleg"' EXIT
+          echo "ERHALTUNGSABGLEICH-V1 $(sha256sum "$beleg" | cut -d " " -f 1)"
+          python -I -B "$q/spannen.py" "9de93e9902c3e480a0b6608e8c54c24ee4707c9b" --vergleichen docs/lehrplan/spannen-9de93e9.json > /dev/null
+          python -I -B "$q/spannen.py" "$PRODUKT" > "$RUNNER_TEMP/kurz.json"
+          python -I -B "$q/spannen.py" "$PRODUKT" --vergleichen "$RUNNER_TEMP/kurz.json" > "$RUNNER_TEMP/zweit.json"
+          cmp "$RUNNER_TEMP/kurz.json" "$RUNNER_TEMP/zweit.json"
+          python -I -B "$q/spannen.py" "$PRODUKT" --details > "$RUNNER_TEMP/lang.json"
+          python -I -B - "$q" "$RUNNER_TEMP" <<'PY'
+          import sys, json, hashlib, os
+          from pathlib import Path
+          from copy import deepcopy
+          sys.path.insert(0, str(Path(sys.argv[1]).resolve()))
+          import spannen as s
+          def sha(w):
+              return hashlib.sha256(json.dumps(w, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+          kurz, lang = [json.loads((Path(sys.argv[2]) / name).read_bytes()) for name in ["kurz.json", "lang.json"]]
+          liste = lang.pop("dateien")
+          bestand = kurz.pop("bestand")
+          s.abgleich(kurz, lang)
+          assert kurz["stand"] == os.environ["PRODUKT"] and kurz["baum"] == "246fdfbbd8ad337cb55c74dda85d6179481016bf"
+          assert len(liste) == 2966 and len(bestand) == 21 and kurz["indexSha256"] == sha(liste)
+          assert sum(1 for z in liste if z["pfad"].startswith("produkt/")) == 725
+          gruppen = kurz["gruppen"]
+          soll = {"produkt/App": (15, 72), "produkt/Packages": (2, 465), "ausserhalb": (4, 2408)}
+          assert len(gruppen) == 7 and soll.keys() <= gruppen.keys()
+          for w, g in gruppen.items():
+              assert (g["geändert"], g["neu"]) == soll.get(w, (0, 0))
+              assert sha([z for z in liste if z["wurzel"] == w]) == g["indexSha256"]
+          alt = [z for z in liste if z["vor"] is not None]
+          blobs = s.p.lesen(z[k]["blob"] for z in alt for k in ("vor", "nach"))
+          anzahl = 0
+          for z, b in zip(alt, bestand, strict=True):
+              teile = z["bereiche"]
+              assert b == dict(pfad=z["pfad"], indexSha256=sha(z), bereiche=len(teile))
+              a, n = (blobs[z[k]["blob"]] for k in ("vor", "nach"))
+              assert len(teile) > 0
+              for falsch in [teile[1:], teile[:-1], [teile[0] | {"nachSha256": "0"*64}] + teile[1:]]:
+                  try:
+                      s.rekonstruieren(a, n, falsch)
+                  except ValueError:
+                      anzahl += 1
+                  else:
+                      raise ValueError("Fehlende oder veränderte Spanne akzeptiert")
+          assert anzahl == 63
+          print("BEREICH-V1", json.dumps(kurz, ensure_ascii=False, sort_keys=True))
+          for b in bestand:
+              print("BEREICHPFAD-V1", json.dumps(b, ensure_ascii=False, sort_keys=True))
+          print("GEGENPROBEN-V1", anzahl)
+          PY
+          cmp "$RUNNER_TEMP/erhaltung.json" "$beleg"
+          rm -- "$beleg"
+          trap - EXIT
+          test -z "$(git status --porcelain)"
+  begriffe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '115e2a784cbeb16f86d7b022676115c851432b4b'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Belegte Schlüssel, Anschlussfragen und Gegenbeispiele prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          daten="$RUNNER_TEMP/wort"
+          mkdir -p "$daten"
+          cat > "$daten/Wortfragen.swift" <<'SWIFT'
+          import TaskEngine
+          import Foundation
+
+          @main
+          struct Wortfragen {
+              static func main() {
+                  let fragen = [
+                      "Was bedeutet das Wort §?", "Was heisst das Wort §?",
+                      "Was bedeutet der Begriff §?", "Was heisst der Begriff §?",
+                      "Was ist mit dem Begriff § gemeint?", "Was ist mit dem Wort § gemeint?",
+                      "Was ist mit § gemeint?", "Was meint man mit dem Begriff §?",
+                      "Was meint man mit §?", "Was versteht man unter dem Begriff §?",
+                      "Was versteht man unter §?", "Ich verstehe das Wort § nicht.",
+                      "Ich verstehe den Begriff § nicht.",
+                      "Kannst du mir bitte das Wort § erklären?", "Kannst du mir das Wort § erklären?",
+                      "Kannst du mir bitte den Begriff § erklären?", "Kannst du mir den Begriff § erklären?",
+                      "Erklär mir das Wort §!", "Erkläre mir das Wort §!",
+                      "Erklär mir den Begriff §!", "Erkläre mir den Begriff §!"
+                  ]
+                  let profile = [Reisekanton.luzern, .bern].flatMap { ort in
+                      (1...6).map { Lernsuche(kanton: ort, stufe: $0) }
+                  }
+                  let zeichen = [("", ""), ("«", "»"), ("„", "“"), ("“", "”"), ("\"", "\"")]
+                  let eingänge = namen.split(separator: "\n").map { $0.split(separator: "|").map(String.init) }
+                  let karten = Dictionary(uniqueKeysWithValues: Wissensbibliothek.karten.map { ($0.id, $0) })
+                  precondition(karten.count == 120 && fragen.count == 21 && eingänge.count == 203 && profile.count == 12)
+                  precondition(Set(eingänge.map { $0[0] }).count == 203 && Set(eingänge.map { $0[1] }).count == 91)
+                  var falsch = 0, zahl = 0, gegenteil = 0, weiter = 0
+                  var proProfil = Array(repeating: 0, count: profile.count)
+                  for (n, eintrag) in eingänge.enumerated() {
+                      guard eintrag.count == 2, let karte = karten[eintrag[1]] else { fatalError() }
+                      let soll = Fragefaden(karte)
+                      for (i, schablone) in fragen.enumerated() {
+                          let index = (n + i) % profile.count
+                          let suche = profile[index]
+                          let (auf, zu) = zeichen[(n+i) % zeichen.count]
+                          let frage = schablone.replacingOccurrences(of: "§", with: auf + eintrag[0] + zu)
+                          let ergebnis = suche.auskunft(frage)
+                          if ergebnis.faden != soll || ergebnis.faden?.quelle != karte.herkunft ||
+                              ergebnis.faden?.text != karte.kurz || !ergebnis.vorschläge.isEmpty ||
+                              !ergebnis.stellen.isEmpty || ergebnis.fortsetzung {
+                              if falsch < 12 { print("WORTABWEICHUNG", n, i, index, karte.id) }
+                              falsch += 1
+                          }
+                          proProfil[index] += 1
+                          zahl += 1
+                          if i == n % fragen.count {
+                              let warum = suche.auskunft("Warum?", nach: ergebnis.faden)
+                              if warum.faden != soll.wechseln(.warum) || !warum.fortsetzung { falsch += 1 }
+                              weiter += 1
+                              for zusatz in ["nicht ", "kein ", "kaum "] {
+                                  let doppelt = schablone.replacingOccurrences(of: "§", with: zusatz + eintrag[0])
+                                  let offen = suche.auskunft(doppelt, nach: ergebnis.faden)
+                                  if offen.faden != nil || !offen.sachwissen.isEmpty || offen.fortsetzung ||
+                                      !offen.stellen.isEmpty || !offen.vorschläge.isEmpty { falsch += 1 }
+                                  gegenteil += 1
+                              }
+                          }
+                      }
+                  }
+                  print("WORTFENSTER-V1", zahl, gegenteil, weiter, proProfil.count, falsch)
+                  if falsch != 0 || zahl != 4263 || gegenteil != 609 || weiter != 203 || !proProfil.allSatisfy({ $0 > 300 }) {
+                      exit(1)
+                  }
+              }
+
+              static let namen = """
+          Verdunstung|natur-verdunstung
+          Verdunsten|natur-verdunstung
+          Kondensation|natur-kondensation
+          Kondensieren|natur-kondensation
+          Regen|natur-regen
+          Kleiner Fuchs|natur-fuchs
+          Raupe|natur-raupe
+          Raupen|natur-raupe
+          Schmetterlingsraupe|natur-raupe
+          Schmetterlingsraupen|natur-raupe
+          Verpuppung|natur-falter
+          Lichtquelle|natur-licht
+          Lichtquellen|natur-licht
+          Schatten|natur-schatten
+          Schattenwurf|natur-schatten
+          Spiegel|natur-spiegel
+          Hypokaust|kultur-hypokaust
+          römische Bodenheizung|kultur-hypokaust
+          römische Fussbodenheizung|kultur-hypokaust
+          Römerbad|kultur-roemerbad
+          Schweizer Landessprachen|kultur-landessprachen
+          Schweizerdeutsch|kultur-mundart
+          Schwiizerdütsch|kultur-mundart
+          Naturjodel|kultur-jodel
+          Kuhglocke|kultur-kuhglocke
+          Kuhglocken|kultur-kuhglocke
+          Bildausschnitt|kultur-bildausschnitt
+          Bildausschnitte|kultur-bildausschnitt
+          Fotoausschnitt|kultur-bildausschnitt
+          Fotoausschnitte|kultur-bildausschnitt
+          Klickköder|kultur-klickkoeder
+          Clickbait|kultur-klickkoeder
+          Clickbaiting|kultur-klickkoeder
+          Klickbait|kultur-klickkoeder
+          Fakt|kultur-fakt
+          Fakten|kultur-fakt
+          Meinung|kultur-fakt
+          Meinungen|kultur-fakt
+          Fakt und Meinung|kultur-fakt
+          Feste Rolle|technik-seilrolle
+          Lose Rolle|technik-seilrolle
+          Rampe|technik-rampe
+          Rampen|technik-rampe
+          Schiefe Ebene|technik-rampe
+          Wind|wetter-wind
+          Wetter|wetter-klima
+          Klima|wetter-klima
+          Faltengebirge|erde-gebirge
+          Erdbeben|erde-erdbeben
+          Magma|erde-vulkan
+          Lava|erde-vulkan
+          Föderalismus|schweiz-foederalismus
+          Nationalrat|schweiz-parlament
+          Ständerat|schweiz-parlament
+          Volksabstimmung|schweiz-abstimmung
+          Abstimmung|schweiz-abstimmung
+          Wahlen und Abstimmungen|schweiz-abstimmung
+          Historische Quelle|geschichte-quelle
+          Geschichtsquelle|geschichte-quelle
+          Frauenstimmrecht|geschichte-frauenstimmrecht
+          Massstab|karte-massstab
+          Kartenmassstab|karte-massstab
+          Höhenlinie|karte-hoehe
+          Höhenlinien|karte-hoehe
+          Kartenlegende|karte-legende
+          Legende einer Karte|karte-legende
+          Collage|kunst-collage
+          Komplementärfarben|kunst-farbkreis
+          Komplementärfarbe|kunst-farbkreis
+          Gegenfarben|kunst-farbkreis
+          Hochdruck in der Kunst|kunst-hochdruck
+          Keimung|pflanzen-keimung
+          Samenkeimung|pflanzen-keimung
+          Bestäubung|pflanzen-bestaeubung
+          Totholz|wald-totholz
+          Mykorrhiza|wald-pilz
+          Laubzersetzung|wald-laub
+          Winterschlaf|tierwelt-igel
+          Altpapier|stoffe-papier
+          Papierrecycling|stoffe-papier
+          Mehrweg|stoffe-mehrweg
+          Mehrwegflasche|stoffe-mehrweg
+          Mehrwegflaschen|stoffe-mehrweg
+          Zahlenstrahl|zahlen-strahl
+          Nachbarzahl|zahlen-nachbarn
+          Nachbarzahlen|zahlen-nachbarn
+          Vorgänger einer Zahl|zahlen-nachbarn
+          Nachfolger einer Zahl|zahlen-nachbarn
+          Zahlennachbarn|zahlen-nachbarn
+          Stellenwerttafel|zahlen-buendel
+          Stellentafel|zahlen-buendel
+          Zehnerbündel|zahlen-buendel
+          Zehner und Einer|zahlen-buendel
+          Stellenwert|zahlen-buendel
+          Teiler|zahlreihe-teiler
+          Teiler einer Zahl|zahlreihe-teiler
+          Vielfache|zahlreihe-vielfache
+          kleinstes gemeinsames Vielfaches|zahlreihe-vielfache
+          kgV|zahlreihe-vielfache
+          Primzahl|zahlreihe-primzahl
+          Primzahlen|zahlreihe-primzahl
+          Umfang eines Rechtecks|flaeche-rand
+          Rechteckumfang|flaeche-rand
+          Umfang|flaeche-rand
+          Rechtecksfläche|flaeche-rechteck
+          Fläche eines Rechtecks|flaeche-rechteck
+          Flächeninhalt eines Rechtecks|flaeche-rechteck
+          Diagonale im Rechteck|flaeche-dreieck
+          Kreislinie|rund-kreis
+          Kreislinien|rund-kreis
+          Kreismittelpunkt|rund-kreis
+          Kreisrand|rund-kreis
+          Mittelpunkt eines Kreises|rund-kreis
+          Radius|rund-radius
+          Kreisradius|rund-radius
+          Radien|rund-radius
+          Halbmesser|rund-radius
+          Radius eines Kreises|rund-radius
+          Durchmesser|rund-durchmesser
+          Kreisdurchmesser|rund-durchmesser
+          Durchmesser eines Kreises|rund-durchmesser
+          absolute Häufigkeit|daten-anzahl
+          Strichliste|daten-anzahl
+          relative Häufigkeit|daten-anteil
+          Trefferanteil|daten-anteil
+          Trefferquote|daten-anteil
+          Durchschnitt|daten-mittel
+          Mittelwert|daten-mittel
+          arithmetisches Mittel|daten-mittel
+          Nomen|wortart-nomen
+          Substantiv|wortart-nomen
+          Substantive|wortart-nomen
+          Namenwort|wortart-nomen
+          Namenwörter|wortart-nomen
+          Verb|wortart-verb
+          Verben|wortart-verb
+          Tunwort|wortart-verb
+          Tunwörter|wortart-verb
+          Adjektiv|wortart-adjektiv
+          Adjektive|wortart-adjektiv
+          Eigenschaftswort|wortart-adjektiv
+          Eigenschaftswörter|wortart-adjektiv
+          Wiewort|wortart-adjektiv
+          Wiewörter|wortart-adjektiv
+          Satzschlusszeichen|zeichen-ende
+          Fragezeichen|zeichen-ende
+          Ausrufezeichen|zeichen-ende
+          Anführungszeichen|zeichen-rede
+          direkte Rede|zeichen-rede
+          wörtliche Rede|zeichen-rede
+          Begleitsatz|zeichen-rede
+          Wortfamilie|wortbau-stamm
+          Wortfamilien|wortbau-stamm
+          Wortstamm|wortbau-stamm
+          Wortstämme|wortbau-stamm
+          Grundwort|wortbau-grundwort
+          Grundwörter|wortbau-grundwort
+          Verkleinerungsform|wortbau-chen
+          Nachsilbe -chen|wortbau-chen
+          Endung -chen|wortbau-chen
+          Verbzweitsatz|satz-zweit
+          Ja-Nein-Frage|satz-frage
+          Entscheidungsfrage|satz-frage
+          Satzklammer|satz-klammer
+          trennbare Verben|satz-klammer
+          Synonym|sinn-synonym
+          Synonyme|sinn-synonym
+          sinnverwandte Wörter|sinn-synonym
+          Gegenteil|sinn-gegenteil
+          Gegenteile|sinn-gegenteil
+          Gegenwort|sinn-gegenteil
+          Gegenwörter|sinn-gegenteil
+          Antonym|sinn-gegenteil
+          Antonyme|sinn-gegenteil
+          Gegensätze|sinn-gegenteil
+          Homonym|sinn-doppelt
+          Homonyme|sinn-doppelt
+          Doppelbedeutung|sinn-doppelt
+          Nadelwehr|luzern-nadelwehr
+          Berner Lauben|bern-lauben
+          Säumer|alpen-grimsel
+          Zahnstange|alpen-rigi
+          Zahnradbahn|alpen-rigi
+          Eisschrank|alltag-eisschrank
+          Eiskasten|alltag-eisschrank
+          grosse Wäsche|alltag-waschtag
+          Schiefertafel|alltag-schiefertafel
+          Kolophonium|saiten-geige
+          Bogenharz|saiten-geige
+          Klarinettenblatt|blasen-klarinette
+          Posaunenzug|blasen-posaune
+          Schnarrteppich|schlag-trommel
+          Xylophonwirbel|schlag-xylophon
+          Spiegeltanz|tanz-spiegel
+          Tanzkanon|tanz-kanon
+          Bewegungskanon|tanz-kanon
+          Tanzhöhe|tanz-hoehe
+          Wolle spinnen|textil-spinnen
+          Leinwandbindung|textil-weben
+          Kettfäden|textil-weben
+          Schussfaden|textil-weben
+          Stricken|textil-stricken
+          Strickmaschen|textil-stricken
+          """
+          }
+          SWIFT
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker pull "$bild"
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages:/code:ro" -v "$daten:/daten" -w /code --network none "$bild" bash -euo pipefail -c '
+            swift --version | tee /daten/version
+            swift build --target TaskEngine --jobs 4 --scratch-path /tmp/pakete > /daten/bau.log || { grep -m 18 "error:" /daten/bau.log | cut -c1-300 || true; tail -8 /daten/bau.log; exit 1; }
+            tail -2 /daten/bau.log
+            bin=$(swift build --show-bin-path --scratch-path /tmp/pakete)
+            swiftc -parse-as-library -swift-version 6 -strict-concurrency=complete -warnings-as-errors -module-cache-path /tmp/clang -I "$bin/Modules" /daten/Wortfragen.swift "$bin"/{CoreDomain,ObservationLog,TaskEngine}.build/*.swift.o -o /daten/fragen
+            /daten/fragen
+          ' | tee "$RUNNER_TEMP/ergebnis"
+          grep -Fx 'WORTFENSTER-V1 4263 609 203 12 0' "$RUNNER_TEMP/ergebnis"
+          test -z "$(git status --porcelain)"
