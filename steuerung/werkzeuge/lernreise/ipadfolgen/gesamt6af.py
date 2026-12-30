@@ -33,7 +33,7 @@ def prüfe():
                        "HausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen")}, "Vier Läufe")
     plan = verteilen(inventory())
     gruppe = {r["id"]: i for i, teil in enumerate(plan, 1) for r in expected_rows(teil["ui"])}
-    verlange(len(gruppe) == 264 and len(plan) == 11 and set(a) <= set(gruppe), "Fehlende Testkennung")
+    verlange(len(gruppe) == 265 and len(plan) == 12 and set(a) <= set(gruppe), "Fehlende Testkennung")
     for name, wert in sorted(a.items()):
         if wert != "passed":
             print("FRUEHLAUF-6AF " + json.dumps({"id": name, "teil": gruppe[name], "alt": wert,

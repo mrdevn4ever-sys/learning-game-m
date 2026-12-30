@@ -3,6 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
+from plan import JAHRESVERGLEICH, NEUE_TONPROBEN, STIMMENWAHL
 from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, FACHWAHL, HAUSSKIZZEN, RUECKWEGE, SCHREIBPROBEN, TESTPROFILE, NACHRICHTEN, TONPROBEN, HEFTSTART, kennzahlen, verteilen, inventory, verlange
 
 
@@ -19,7 +20,7 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 318 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 322 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
     neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
@@ -28,8 +29,9 @@ def zuordnen(folgen, daten):
     verlange(len(lektionen) == 3 and lektionen <= set(einträge), "Andere Gruppe der Lektionswege")
     beispiele = {(i, "ui", n) for i, n in enumerate(VERGLEICHE, 1)}
     verlange(len(beispiele) == 3 and beispiele <= set(einträge), "Andere Gruppe der Antwortvergleiche")
-    praxis = ({(10, "ui", n) for n in NACHRICHTEN[:14]} | {(10, "swiftdata", n) for n in TONPROBEN}
-              | {(11, "ui", n) for n in NACHRICHTEN[14:]} | {(11, "swiftdata", n) for n in HEFTSTART})
+    praxis = ({(10, "ui", n) for n in NACHRICHTEN[:8]} | {(10, "swiftdata", n) for n in TONPROBEN}
+              | {(11, "ui", n) for n in NACHRICHTEN[21:]} | {(11, "swiftdata", n) for n in HEFTSTART}
+              | {(12, "ui", n) for n in NACHRICHTEN[8:21]})
     verlange(len(praxis) == 32 and praxis <= set(einträge), "Andere Gruppe der Praxisproben")
     schrift = {(11, "ui", n) for n in SCHREIBWEISEN}
     verlange(len(schrift) == 4 and schrift <= set(einträge), "Andere Gruppe der Schreibweisen")
@@ -53,10 +55,19 @@ def zuordnen(folgen, daten):
     verlange(len(schreibproben) == 2 and schreibproben <= set(einträge), "Andere Gruppe der Schreibproben")
     testprofile = {(i, "ui", n) for i, n in enumerate(TESTPROFILE, 10)}
     verlange(len(testprofile) == 2 and testprofile <= set(einträge), "Andere Gruppe der Testprofile")
-    # Diese 67 Methoden haben keine Einträge in den historischen Messungen.
-    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis - schrift - bildhilfen - rechenstart - waage - schreibstart - bilder - fachwahl - skizzen - rueckwege - schreibproben - testprofile
+    ergänzt = {(12, "ui", JAHRESVERGLEICH)} | {(12, "swiftdata", n) for n in NEUE_TONPROBEN}
+    verlange(len(folgen) == 12 and len(ergänzt) == 4 and ergänzt <= set(einträge),
+             "Andere Gruppe der vier neuen Prüfungen")
+    # Die 73 später hinzugekommenen Prüfungen haben keine historischen Messungen.
+    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis - schrift - bildhilfen - rechenstart - waage - schreibstart - bilder - fachwahl - skizzen - rueckwege - schreibproben - testprofile - ergänzt
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
-    verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
+    # Nur die Stimmenwahl wechselt innerhalb der 249 historischen Fälle.
+    # Die Quelle muss sie weiterhin in Folge zwei und nur dort ausweisen.
+    alt = (2, "swiftdata", STIMMENWAHL)
+    aktuell_stimme = (12, "swiftdata", STIMMENWAHL)
+    verlange(alt in vorher and aktuell_stimme in alle, "Andere Zuordnung der Stimmenwahl")
+    erwartet = (set(vorher) - {alt}) | {aktuell_stimme}
+    verlange(len(alle) == len(vorher) == 249 and alle == erwartet
              and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")
     aktiv = {name: n for n, art, name in alle if art == "ui"}
     gruppen = list(kennzahlen(folgen))

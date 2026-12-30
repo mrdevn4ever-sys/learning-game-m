@@ -2,7 +2,7 @@
 from collections import Counter
 import json
 
-from plan import HEFTSTART, TONPROBEN, expected_rows, inventory, verteilen, verlange
+from plan import NEUE_TONPROBEN, HEFTSTART, TONPROBEN, expected_rows, inventory, verteilen, verlange
 from spaetlauf import lesen
 
 
@@ -21,9 +21,9 @@ def prüfe():
     plan = verteilen(inventory())
     ui = {r["id"]: i for i, teil in enumerate(plan, 1) for r in expected_rows(teil["ui"])}
     nativ = [r["name"] for teil in plan for r in expected_rows(teil["swiftdata"])
-             if r["id"] not in HEFTSTART + TONPROBEN]
+             if r["id"] not in HEFTSTART + TONPROBEN + NEUE_TONPROBEN]
     extra = ["betriebsprobeReiseheft", "betriebsprobeLesetippUndMusik"]
-    verlange(len(plan) == 11 and len(ui) == 264 and set(a) | set(b) | set(c) <= set(ui), "UI")
+    verlange(len(plan) == 12 and len(ui) == 265 and set(a) | set(b) | set(c) <= set(ui), "UI")
     verlange(len(lang["nativ"]) == 44 and Counter(lang["nativ"] + extra)
              == Counter(später["nativ"]) == Counter(nativ), "Native Gruppen")
     gemeinsam = set(a) & set(b)

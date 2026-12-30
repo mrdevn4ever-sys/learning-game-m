@@ -7,11 +7,11 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc"
-INVENTAR = "f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8"
-ANZAHL = {"packages": 2416, "swiftdata": 54, "ui": 264}
+STAND = "ba9ea062078e2a2f747af4a418a09e449751ac84"
+INVENTAR = "cd723628d1af75bae88c4b03dc611812ef848a408a4944a97a2f29b7f1b1d94e"
+ANZAHL = {"packages": 2424, "swiftdata": 57, "ui": 265}
 BISHER = 9
-FOLGEN = BISHER + 2
+FOLGEN = BISHER + 3
 GRUPPEN = ("swiftdata", "ui")
 REGISTRIERT = "ChnobelUITests.Phase0UITests"
 SUITES = ("AblagemessungTests", "Phase0StoreTests", "ProfilfreigabeTests", "TonpfadTests")
@@ -121,6 +121,13 @@ TONPROBEN = (
     "ChnobelTests.TonpfadTests.fragewortUndBindewortGetrenntBuchstabiert",
     "ChnobelTests.TonpfadTests.haltenUndSilbenAlsVerschiedeneAnweisungen",
 )
+JAHRESVERGLEICH = "ChnobelUITests.LernmaterialUITests.testJahresvergleichMitAusgangsbildernNachNeustart"
+NEUE_TONPROBEN = (
+    "ChnobelTests.TonpfadTests.uebergabeZwischenVorlesetasten",
+    "ChnobelTests.TonpfadTests.unterbruchOhneAutomatischenNeustart",
+    "ChnobelTests.TonpfadTests.formtonEndeUndWiederholung",
+)
+STIMMENWAHL = "ChnobelTests.TonpfadTests.stimmenwahlOhneSynthese"
 QUELLEN = ("d476ff6", "87b835d")
 BERICHTE = Path(__file__).resolve().parents[4] / "docs/lehrplan"
 
@@ -277,7 +284,9 @@ def verteilen(daten):
     verlange(len(TESTPROFILE) == len(set(TESTPROFILE)) == 2
              and Counter(r["id"] for r in testprofile) == Counter(TESTPROFILE),
              "Testprofile unvollständig oder doppelt")
-    gebundene_ui = (sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
+    jahresvergleich = [r for r in soll["ui"] if r["id"] == JAHRESVERGLEICH]
+    verlange(len(jahresvergleich) == 1, "Jahresvergleich fehlt oder ist doppelt")
+    gebundene_ui = (jahresvergleich + sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
                     + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder + fachwahl + skizzen + rueckwege + schreibproben + testprofile)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
@@ -286,7 +295,7 @@ def verteilen(daten):
     # Globale Swift-Tests haben keinen Suite-Teil im Namen. Wähle sie gemeinsam
     # über das Modul und nimm die vier benannten Suites nur in den Folgeteilen auf.
     frei = [r for r in soll["swiftdata"] if not r["suite"]]
-    gebunden = [r for r in soll["swiftdata"] if r["suite"] and r["id"] not in TONPROBEN + HEFTSTART]
+    gebunden = [r for r in soll["swiftdata"] if r["suite"] and r["id"] not in TONPROBEN + HEFTSTART + NEUE_TONPROBEN]
     verlange(len(frei) == 13 and {r["suite"] for r in gebunden} == set(SUITES), "Swift-Suiten")
     folgen = [{"swiftdata": frei, "ui": []}]
     folgen.extend({"swiftdata": gebunden[i::BISHER - 1], "ui": []} for i in range(BISHER - 1))
@@ -304,7 +313,7 @@ def verteilen(daten):
 
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
-    grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
+    grenze = (ANZAHL["ui"] - len(jahresvergleich) - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
               - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE)
               - len(SCHREIBSTART) - len(ZAEHLBILDER) - len(FACHWAHL) - len(HAUSSKIZZEN) - len(RUECKWEGE) - len(SCHREIBPROBEN) - len(TESTPROFILE) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
@@ -385,6 +394,30 @@ def verteilen(daten):
     for i, name in enumerate(TESTPROFILE, BISHER):
         verlange(len(folgen[i]["ui"]) == 23, "Bisherige Belegung vor den Testprofilen")
         folgen[i]["ui"].append(next(r for r in testprofile if r["id"] == name))
+    # Erst die bisherige Verteilung vollständig nachbilden. So verändert die
+    # Sortierung der drei neuen Tonproben keine der übrigen Swift-Zuordnungen.
+    verlange([len(f["ui"]) for f in folgen] == [24] * 11 and
+             [len(f["swiftdata"]) for f in folgen] == [13, 5] + [4] * 9,
+             "Andere Ausgangsbelegung vor Folge zwölf")
+    neue_töne = [r for r in soll["swiftdata"] if r["id"] in NEUE_TONPROBEN]
+    verlange(len(set(NEUE_TONPROBEN)) == 3 and
+             Counter(r["id"] for r in neue_töne) == Counter(NEUE_TONPROBEN),
+             "Neue Tonproben unvollständig oder doppelt")
+
+    def verlegen(nummer, art, namen):
+        quelle = folgen[nummer - 1][art]
+        treffer = [r for r in quelle if r["id"] in namen]
+        verlange(Counter(r["id"] for r in treffer) == Counter(namen),
+                 f"Andere Ausgangsgruppe für Verlegung aus Folge {nummer}")
+        folgen[nummer - 1][art] = [r for r in quelle if r["id"] not in namen]
+        return treffer
+
+    # Die neue Folge braucht mindestens 14 Bedienfälle und vier native
+    # Prüfungen. Genau 13 alte Bedienfälle und die Stimmenwahl wechseln.
+    stimmenwahl = verlegen(2, "swiftdata", (STIMMENWAHL,))
+    zehn = verlegen(10, "ui", NACHRICHTEN[8:14])
+    elf = verlegen(11, "ui", NACHRICHTEN[14:21])
+    folgen.append({"swiftdata": stimmenwahl + neue_töne, "ui": zehn + elf + jahresvergleich})
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")

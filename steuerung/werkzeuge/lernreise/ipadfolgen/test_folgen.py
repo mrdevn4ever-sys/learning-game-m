@@ -171,6 +171,24 @@ class Folgen(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sammeln(self.daten, KONTEXT, jobs)
 
+    def test_zwoelfte_folge_und_jeder_ihrer_faelle_sind_pflicht(self):
+        self.assertEqual(FOLGEN, 12)
+        self.assertEqual(sammeln(self.daten, KONTEXT, self.jobs), {"swiftdata": 57, "ui": 265})
+        jobs = deepcopy(self.jobs)
+        del jobs["folge12"]
+        with self.assertRaisesRegex(ValueError, "Falsche Jobliste"):
+            sammeln(self.daten, KONTEXT, jobs)
+        beleg = lesen(self.jobs["folge12"]["outputs"]["beleg"])
+        for art in GRUPPEN:
+            for i, name in enumerate(beleg["ids"][art]):
+                with self.subTest(name=name):
+                    jobs = deepcopy(self.jobs)
+                    falsch = deepcopy(beleg)
+                    falsch["ids"][art].pop(i)
+                    jobs["folge12"]["outputs"]["beleg"] = json.dumps(falsch)
+                    with self.assertRaisesRegex(ValueError, "Testfall fehlt"):
+                        sammeln(self.daten, KONTEXT, jobs)
+
     def test_fremde_teile(self):
         for position in range(3):
             falsch = list(KONTEXT)
@@ -282,7 +300,7 @@ class Folgen(unittest.TestCase):
                     jobs[f"folge{i}"] = {"result": "success", "outputs": {"beleg": zeilen[-1][6:]}}
                 os.environ["FOLGENBELEGE"] = json.dumps(jobs)
                 ausfuehren(0)
-                self.assertIn("{'swiftdata': 54, 'ui': 264}", bericht.getvalue())
+                self.assertIn("{'swiftdata': 57, 'ui': 265}", bericht.getvalue())
                 os.environ["GITHUB_RUN_ATTEMPT"] = "2"
                 with self.assertRaises(ValueError):
                     ausfuehren(0)

@@ -3,6 +3,7 @@ import unittest
 from copy import deepcopy
 
 from nachpruefen import lesen, zuordnen
+from plan import JAHRESVERGLEICH, NEUE_TONPROBEN, STIMMENWAHL
 from plan import FALLFRAGE, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, FACHWAHL, HAUSSKIZZEN, RUECKWEGE, SCHREIBPROBEN, TESTPROFILE, NACHRICHTEN, TONPROBEN, HEFTSTART, filterliste, inventory, verteilen
 
 
@@ -79,7 +80,7 @@ class Nachpruefung(unittest.TestCase):
             self.assertEqual([j for j, teil in enumerate(self.folgen)
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
-        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN + RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in teil["ui"]["definitions"]) == (23 if i < 9 else 0)
+        self.assertTrue(all(sum(z["id"] not in RECHENWEGE + LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN + RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in teil["ui"]["definitions"]) == (23 if i < 9 else int(i == 11))
                             for i, teil in enumerate(self.folgen)))
 
     def test_tausch_trotz_richtiger_anzahl(self):
@@ -96,7 +97,7 @@ class Nachpruefung(unittest.TestCase):
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
         self.assertEqual([sum(z["id"] not in LEKTIONSWEGE + VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN + RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in teil["ui"]["definitions"])
-                          for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3 + [0, 0])
+                          for teil in self.folgen], [23] * 3 + [24] * 3 + [23] * 3 + [0, 0, 1])
 
     def test_rechenwege_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -112,7 +113,7 @@ class Nachpruefung(unittest.TestCase):
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
         self.assertEqual([sum(z["id"] not in VERGLEICHE + NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN + RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in teil["ui"]["definitions"])
-                          for teil in self.folgen], [23] * 3 + [24] * 6 + [0, 0])
+                          for teil in self.folgen], [23] * 3 + [24] * 6 + [0, 0, 1])
 
     def test_lektionswege_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -128,7 +129,7 @@ class Nachpruefung(unittest.TestCase):
                               for z in teil["ui"]["definitions"] if z["id"] == name], [i])
             self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
         self.assertEqual([sum(z["id"] not in NACHRICHTEN + SCHREIBWEISEN + BILDHILFEN + RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in teil["ui"]["definitions"])
-                          for teil in self.folgen], [24] * 9 + [0, 0])
+                          for teil in self.folgen], [24] * 9 + [0, 0, 1])
 
     def test_antwortvergleiche_vertauscht(self):
         folgen = deepcopy(self.folgen)
@@ -139,15 +140,87 @@ class Nachpruefung(unittest.TestCase):
             zuordnen(folgen, self.daten)
 
     def test_praxisproben_nur_in_ihrem_teil(self):
-        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 11)
-        self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13, 5] + [4] * 7 + [4, 4])
-        for nummer, art, namen in [(9, "ui", NACHRICHTEN[:14] + BILDHILFEN[:1] + RECHENSTART[:1] + RECHENWAAGE[:1] + SCHREIBSTART[:1] + ZAEHLBILDER[:1] + FACHWAHL[:1] + HAUSSKIZZEN[:1] + RUECKWEGE[:1] + SCHREIBPROBEN[:1] + TESTPROFILE[:1]), (9, "swiftdata", TONPROBEN),
-                                   (10, "ui", NACHRICHTEN[14:] + SCHREIBWEISEN + BILDHILFEN[1:] + RECHENSTART[1:] + RECHENWAAGE[1:] + SCHREIBSTART[1:] + ZAEHLBILDER[1:] + FACHWAHL[1:] + HAUSSKIZZEN[1:] + RUECKWEGE[1:] + SCHREIBPROBEN[1:] + TESTPROFILE[1:]), (10, "swiftdata", HEFTSTART)]:
+        self.assertEqual([teil["ui"]["expected"] for teil in self.folgen], [24] * 9 + [18, 17, 14])
+        self.assertEqual([teil["swiftdata"]["expected"] for teil in self.folgen], [13] + [4] * 11)
+        for nummer, art, namen in [(9, "ui", NACHRICHTEN[:8] + BILDHILFEN[:1] + RECHENSTART[:1] + RECHENWAAGE[:1] + SCHREIBSTART[:1] + ZAEHLBILDER[:1] + FACHWAHL[:1] + HAUSSKIZZEN[:1] + RUECKWEGE[:1] + SCHREIBPROBEN[:1] + TESTPROFILE[:1]), (9, "swiftdata", TONPROBEN),
+                                   (10, "ui", NACHRICHTEN[21:] + SCHREIBWEISEN + BILDHILFEN[1:] + RECHENSTART[1:] + RECHENWAAGE[1:] + SCHREIBSTART[1:] + ZAEHLBILDER[1:] + FACHWAHL[1:] + HAUSSKIZZEN[1:] + RUECKWEGE[1:] + SCHREIBPROBEN[1:] + TESTPROFILE[1:]), (10, "swiftdata", HEFTSTART),
+                                   (11, "ui", NACHRICHTEN[8:21] + (JAHRESVERGLEICH,))]:
             self.assertCountEqual([z["id"] for z in self.folgen[nummer][art]["definitions"]], namen)
             for name in namen:
                 self.assertEqual([j for j, teil in enumerate(self.folgen)
                                   for z in teil[art]["definitions"] if z["id"] == name], [nummer])
                 self.assertNotIn(name, {z["id"] for z in self.daten["zuordnung"]["alle"]})
+
+    def test_folge_zwoelf_herkunft_und_filter(self):
+        # Die Namen sind unabhängig von der Reihenfolge im Produktinventar.
+        ui = "ChnobelUITests.LernmaterialUITests.test"
+        ton = "ChnobelTests.TonpfadTests."
+        aus_zehn = tuple(ui + n for n in (
+            "MaerchenMitZweiHilfenUndFreiemHinweisvergleich",
+            "FreilaufenRueckwegUeberZweiFelder",
+            "HoerprobeFehlendesBuchUndErstvergleich",
+            "BildRadiererNachRueckgaengigWiederStempeln",
+            "HausblattFarbfrageOhneAntwortImTitel",
+            "SatzzeichenStartenKeineHoerprobe",
+        ))
+        aus_elf = tuple(ui + n for n in (
+            "BeideTippsUndMusterBeimVergleichSichtbar",
+            "ZweitePostStartetOhneMusterUndEntwurf",
+            "EnglischeZahlMitEigenemHoertipp",
+            "WegMitVertauschterReihenfolge",
+            "FranzoesischeGruppeVorBekanntemTag",
+            "AbfahrtszeitVorRichtigemGleis",
+            "VollstaendigeHoerprobeZurueckZumText",
+        ))
+        self.assertEqual(NACHRICHTEN[8:14], aus_zehn)
+        self.assertEqual(NACHRICHTEN[14:21], aus_elf)
+        self.assertEqual(JAHRESVERGLEICH, ui + "JahresvergleichMitAusgangsbildernNachNeustart")
+        self.assertEqual(STIMMENWAHL, ton + "stimmenwahlOhneSynthese")
+        self.assertCountEqual(NEUE_TONPROBEN, [ton + n for n in (
+            "uebergabeZwischenVorlesetasten", "unterbruchOhneAutomatischenNeustart",
+            "formtonEndeUndWiederholung")])
+        erwartet = {"ui": aus_zehn + aus_elf + (JAHRESVERGLEICH,),
+                    "swiftdata": (STIMMENWAHL,) + NEUE_TONPROBEN}
+        filterwerte = []
+        for art, namen in erwartet.items():
+            self.assertCountEqual([z["id"] for z in self.folgen[11][art]["definitions"]], namen)
+            for name in namen:
+                self.assertEqual([i for i, f in enumerate(self.folgen, 1)
+                                  for z in f[art]["definitions"] if z["id"] == name], [12])
+                filterwerte.append("-only-testing:" + name.replace(".", "/") +
+                                   ("()" if art == "swiftdata" else ""))
+        self.assertCountEqual(filterliste(self.folgen[11]), filterwerte)
+        self.assertEqual([(z["folge"], z["art"], z["id"]) for z in self.daten["zuordnung"]["alle"]
+                          if z["id"] in erwartet["ui"] + erwartet["swiftdata"]],
+                         [(2, "swiftdata", STIMMENWAHL)])
+        self.assertEqual(self.pruefen(), self.daten["zuordnung"]["gruppen"])
+
+    def test_folge_zwoelf_einzelfall_fehlt_doppelt_fremd_oder_vertauscht(self):
+        for art in ("ui", "swiftdata"):
+            for i, zeile in enumerate(self.folgen[11][art]["definitions"]):
+                for fehler in ("fehlt", "doppelt", "fremd", "vertauscht"):
+                    with self.subTest(name=zeile["id"], fehler=fehler):
+                        folgen = deepcopy(self.folgen)
+                        gruppe = folgen[11][art]["definitions"]
+                        if fehler == "fehlt":
+                            gruppe.pop(i)
+                        elif fehler == "doppelt":
+                            gruppe[i] = gruppe[i - 1]
+                        elif fehler == "fremd":
+                            gruppe[i]["id"] = "Fremder.Fall"
+                        else:
+                            # Die Anzahl und die gesamte Namensmenge bleiben gleich.
+                            andere = folgen[1][art]["definitions"]
+                            gruppe[i], andere[0] = andere[0], gruppe[i]
+                        with self.assertRaises(ValueError):
+                            zuordnen(folgen, self.daten)
+
+    def test_stimmenwahl_bleibt_in_der_historischen_quelle_in_folge_zwei(self):
+        alt = next(z for z in self.daten["zuordnung"]["alle"] if z["id"] == STIMMENWAHL)
+        self.assertEqual(alt["folge"], 2)
+        alt["folge"] = 12
+        with self.assertRaisesRegex(ValueError, "Andere Zuordnung der Stimmenwahl"):
+            self.pruefen()
 
     def test_bildhilfen_je_einmal_zusaetzlich_zur_bisherigen_belegung(self):
         erwartet = [
@@ -157,7 +230,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in BILDHILFEN], erwartet)
         self.assertEqual([sum(z["id"] not in BILDHILFEN + RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [14, 14])
+                          for f in self.folgen], [24] * 9 + [8, 7, 14])
         self.assertEqual(self.pruefen(), self.daten["zuordnung"]["gruppen"])
 
     def test_bildhilfen_vertauscht_trotz_gleicher_anzahl(self):
@@ -186,7 +259,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in RECHENSTART], erwartet)
         self.assertEqual([sum(z["id"] not in RECHENSTART + RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [15, 15])
+                          for f in self.folgen], [24] * 9 + [9, 8, 14])
         for (nr, name), hilfe in zip(erwartet, BILDHILFEN, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-10:-8], ["-only-testing:" + n.replace(".", "/") for n in (hilfe, name)])
@@ -195,7 +268,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_rechenstart_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == RECHENSTART[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == RECHENSTART[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -220,7 +293,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in RECHENWAAGE], erwartet)
         self.assertEqual([sum(z["id"] not in RECHENWAAGE + SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [16, 16])
+                          for f in self.folgen], [24] * 9 + [10, 9, 14])
         for (nr, name), start in zip(erwartet, RECHENSTART, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-9:-7], ["-only-testing:" + n.replace(".", "/") for n in (start, name)])
@@ -229,7 +302,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_rechenwaage_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == RECHENWAAGE[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == RECHENWAAGE[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -258,7 +331,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in SCHREIBSTART], erwartet)
         self.assertEqual([sum(z["id"] not in SCHREIBSTART + ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [17, 17])
+                          for f in self.folgen], [24] * 9 + [11, 10, 14])
         for (nr, name), waage in zip(erwartet, RECHENWAAGE, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-8:-6], ["-only-testing:" + n.replace(".", "/") for n in (waage, name)])
@@ -267,7 +340,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_schreibstart_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == SCHREIBSTART[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == SCHREIBSTART[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -296,7 +369,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in ZAEHLBILDER], erwartet)
         self.assertEqual([sum(z["id"] not in ZAEHLBILDER + FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [18, 18])
+                          for f in self.folgen], [24] * 9 + [12, 11, 14])
         for (nr, name), start in zip(erwartet, SCHREIBSTART, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-7:-5], ["-only-testing:" + n.replace(".", "/") for n in (start, name)])
@@ -305,7 +378,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_zaehlbilder_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == ZAEHLBILDER[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == ZAEHLBILDER[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -334,7 +407,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in FACHWAHL], erwartet)
         self.assertEqual([sum(z["id"] not in FACHWAHL + HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [19, 19])
+                          for f in self.folgen], [24] * 9 + [13, 12, 14])
         for (nr, name), bild in zip(erwartet, ZAEHLBILDER, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-6:-4], ["-only-testing:" + n.replace(".", "/") for n in (bild, name)])
@@ -343,7 +416,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_fachwahl_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == FACHWAHL[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == FACHWAHL[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -372,7 +445,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in HAUSSKIZZEN], erwartet)
         self.assertEqual([sum(z["id"] not in HAUSSKIZZEN + RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [20, 20])
+                          for f in self.folgen], [24] * 9 + [14, 13, 14])
         for (nr, name), wahl in zip(erwartet, FACHWAHL, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-5:-3], ["-only-testing:" + n.replace(".", "/") for n in (wahl, name)])
@@ -381,7 +454,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_hausskizzen_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == HAUSSKIZZEN[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == HAUSSKIZZEN[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -410,7 +483,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in RUECKWEGE], erwartet)
         self.assertEqual([sum(z["id"] not in RUECKWEGE + SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [21, 21])
+                          for f in self.folgen], [24] * 9 + [15, 14, 14])
         for (nr, name), skizze in zip(erwartet, HAUSSKIZZEN, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-4:-2], ["-only-testing:" + n.replace(".", "/") for n in (skizze, name)])
@@ -419,7 +492,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_rueckwege_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == RUECKWEGE[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == RUECKWEGE[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -448,7 +521,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in SCHREIBPROBEN], erwartet)
         self.assertEqual([sum(z["id"] not in SCHREIBPROBEN + TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [22, 22])
+                          for f in self.folgen], [24] * 9 + [16, 15, 14])
         for (nr, name), weg in zip(erwartet, RUECKWEGE, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-3:-1], ["-only-testing:" + n.replace(".", "/") for n in (weg, name)])
@@ -457,7 +530,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_schreibproben_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == SCHREIBPROBEN[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == SCHREIBPROBEN[1])
         zehn[i], elf[j] = elf[j], zehn[i]
@@ -486,7 +559,7 @@ class Nachpruefung(unittest.TestCase):
         self.assertEqual([(i, z["id"]) for i, f in enumerate(self.folgen, 1)
                           for z in f["ui"]["definitions"] if z["id"] in TESTPROFILE], erwartet)
         self.assertEqual([sum(z["id"] not in TESTPROFILE for z in f["ui"]["definitions"])
-                          for f in self.folgen], [24] * 9 + [23, 23])
+                          for f in self.folgen], [24] * 9 + [17, 16, 14])
         for (nr, name), weg in zip(erwartet, SCHREIBPROBEN, strict=True):
             optionen = filterliste(self.folgen[nr - 1])
             self.assertEqual(optionen[-2:], ["-only-testing:" + n.replace(".", "/") for n in (weg, name)])
@@ -495,7 +568,7 @@ class Nachpruefung(unittest.TestCase):
 
     def test_testprofile_vertauscht_trotz_gleicher_anzahl(self):
         folgen = deepcopy(self.folgen)
-        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:]]
+        zehn, elf = [f["ui"]["definitions"] for f in folgen[9:11]]
         i = next(i for i, z in enumerate(zehn) if z["id"] == TESTPROFILE[0])
         j = next(i for i, z in enumerate(elf) if z["id"] == TESTPROFILE[1])
         zehn[i], elf[j] = elf[j], zehn[i]
