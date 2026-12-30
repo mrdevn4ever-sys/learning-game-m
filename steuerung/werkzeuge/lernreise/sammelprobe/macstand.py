@@ -56,6 +56,12 @@ def pruefen(jobs, jetzt):
             continue
         fordere(status in {"success", "cancelled", "failure", "timed_out"}, "Unklarer Auftragsstatus")
         if status != "success":
+            # Ein beendeter Auftrag mit unfertigen Schritten belegt keine
+            # zuverlässige Ausführung, auch wenn ein Rechner zugeteilt war.
+            # Ein regulär abgeschlossener roter Test bleibt davon getrennt.
+            if not schritte or any(not isinstance(s, dict) or s.get("status") != "completed"
+                                    or not s.get("conclusion") for s in schritte):
+                sperre = max(sperre, ende)
             continue
         fordere(job.get("runner_group_name") == "GitHub Actions"
                 and isinstance(job.get("runner_name"), str) and job["runner_name"].strip()
@@ -67,7 +73,7 @@ def pruefen(jobs, jetzt):
         if lauf != AUSFALL:
             erfolge.append((start, nr))
     fordere(erfolge and max(erfolge)[0] > sperre,
-            f"Nach dem Zuteilungsfehler fehlt ein erfolgreicher Mac-Auftrag. Siehe Lauf {AUSFALL}.")
+            f"Nach der letzten unvollständigen Mac-Ausführung fehlt ein erfolgreicher Mac-Auftrag. Siehe Lauf {AUSFALL}.")
     return max(erfolge)[1]
 
 

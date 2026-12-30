@@ -125,3 +125,29 @@ class Macstand(unittest.TestCase):
                    "2026-12-30T11:54:10Z", "2026-12-30T11:55:00Z")
         for reihe in permutations([alt, abbruch, neu]):
             self.assertEqual(macstand.pruefen(list(reihe), JETZT), neu["id"])
+
+    def test_zugeteilte_abgebrochene_ausfuehrung_entwertet_frueheren_erfolg(self):
+        alt, = probe()
+        defekt = _job(163246001100, 52742000002, "2026-12-30T11:53:10Z",
+                      "2026-12-30T11:53:15Z", "2026-12-30T11:53:50Z")
+        neu = _job(163246001200, 52742000003, "2026-12-30T11:54:00Z",
+                   "2026-12-30T11:54:10Z", "2026-12-30T11:55:00Z")
+        fehler = dict(defekt["steps"][0], conclusion="failure")
+        for grund in ("failure", "timed_out", "cancelled"):
+            for rest in ("in_progress", "pending", "completed"):
+                offen = dict(number=2, name="Bauen", status=rest, conclusion=None, completed_at=None)
+                job = dict(defekt, conclusion=grund, steps=[fehler, offen])
+                for reihe in ([alt, job], [job, alt], [alt, dict(job, steps=[])]):
+                    with self.subTest(grund=grund, rest=rest), self.assertRaises(ValueError):
+                        macstand.pruefen(reihe, JETZT)
+                for reihe in permutations([alt, job, neu]):
+                    self.assertEqual(macstand.pruefen(list(reihe), JETZT), neu["id"])
+
+    def test_ein_roter_test_ist_kein_nachweis_eines_verbindungsverlusts(self):
+        alt, = probe()
+        rot = _job(163246001100, 52742000002, "2026-12-30T11:53:10Z",
+                   "2026-12-30T11:53:15Z", "2026-12-30T11:53:50Z")
+        rot["conclusion"] = rot["steps"][0]["conclusion"] = "failure"
+        self.assertEqual(macstand.pruefen([rot, alt], JETZT), alt["id"])
+        with self.assertRaises(ValueError):
+            macstand.pruefen([rot], JETZT)

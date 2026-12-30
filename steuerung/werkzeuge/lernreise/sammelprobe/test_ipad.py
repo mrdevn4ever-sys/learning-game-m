@@ -79,6 +79,18 @@ class IPad(unittest.TestCase):
         self.assertEqual(job["steps"][-1]["env"]["FOLGENBELEGE"], "$" + "{{ toJSON(needs) }}")
         self.assertIn("/lauf.py 0\n", job["steps"][-1]["run"])
 
+    def test_schreibpause_aendert_keine_fruehere_probe(self):
+        alt = "a4a05c4dcfbadb4082e1a976669ef53439526d83"
+        roh = [(ipad.ORDNER / f"{a}-{alt[:7]}.yml").read_bytes() for a in ("start", "ipad")]
+        name, text = ipad.verbinden(*roh, produkt=alt)
+        self.assertEqual(name, "ci/ipad-gemeinsam-05127d86057c81955a77")
+        self.assertEqual(ipad.lesen(text)["env"]["WERKZEUG"], "def8e6cac92837c39a734400013b76738a0b5f7b")
+        self.assertNotEqual(self.name, name)
+        self.assertIn('{"packages": 2494, "swiftdata": 57, "ui": 266}', text)
+        self.assertEqual(text.count("52f2660c7acff68d0a2f9096b691368f224a2fd7feff78142f7045638806f6ce"), 4)
+        self.assertNotIn(ipad.PRODUKT, text)
+        self.assertNotIn(alt, self.text)
+
     def test_tagesblick_aendert_keine_fruehere_probe(self):
         alt = "6a7a9b2bfcaee02443d93c64890c402b5a0ff42e"
         roh = [(ipad.ORDNER / f"{a}-{alt[:7]}.yml").read_bytes() for a in ("start", "ipad")]
@@ -200,6 +212,7 @@ class IPad(unittest.TestCase):
         self.assertIn("ff83c02e9643466557d54f520b2db58af57e8142", paare)
         self.assertIn("6a7a9b2bfcaee02443d93c64890c402b5a0ff42e", paare)
         self.assertIn("a4a05c4dcfbadb4082e1a976669ef53439526d83", paare)
+        self.assertIn("14f3fe01fd894e8797cc76efba1abe430dce0cf3", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
@@ -376,14 +389,14 @@ class IPad(unittest.TestCase):
     def test_beide_swift_berichte_aus_demselben_bau(self):
         schritte = self.jobs["pakete"]["steps"]
         block, = [s["run"] for s in schritte if "paketlauf.sh" in s.get("run", "")]
-        self.assertIn('{"packages": 2494, "swiftdata": 57, "ui": 266}', self.text)
-        self.assertEqual(self.text.count("52f2660c7acff68d0a2f9096b691368f224a2fd7feff78142f7045638806f6ce"), 4)
+        self.assertIn('{"packages": 2500, "swiftdata": 57, "ui": 266}', self.text)
+        self.assertEqual(self.text.count("6ef3f537b32eb145e24a4e7ca2a4d4ad3f66edd5f4ae62724b87c4a3c52ae1bb"), 4)
         self.assertIn('test "$(swift --version)" = "$(xcrun swift --version)"', block)
         self.assertEqual(block.count('bash "$skript" "$RUNNER_TEMP/Swiftberichte"'), 1)
         self.assertEqual(block.count('result = pakete(ordner / "gesamt.xml", '
                                      'ordner / "gesamt-swift-testing.xml", json.loads(raw)["packages"])'), 1)
         self.assertIn('ordner = temp / "Swiftberichte"', block)
-        self.assertIn('hashlib.sha256(raw).hexdigest() != "52f2660c7acff68d0a2f9096b691368f224a2fd7feff78142f7045638806f6ce"', block)
+        self.assertIn('hashlib.sha256(raw).hexdigest() != "6ef3f537b32eb145e24a4e7ca2a4d4ad3f66edd5f4ae62724b87c4a3c52ae1bb"', block)
         self.assertNotIn("xcrun swift test", block)
         self.assertNotIn("--filter", block)
 
@@ -471,9 +484,9 @@ class IPad(unittest.TestCase):
         self.assertEqual(ipad.lesen(text)["env"]["WERKZEUG"], "729152813ee5a7414a6551e355c9b387d5bdec7d")
 
     def test_zwoelfte_folge_mit_eigener_kennung(self):
-        self.assertEqual(ipad.PRODUKT, "a4a05c4dcfbadb4082e1a976669ef53439526d83")
+        self.assertEqual(ipad.PRODUKT, "14f3fe01fd894e8797cc76efba1abe430dce0cf3")
         self.assertEqual(self.jobs["folge12"]["needs"], ["pakete", "einstieg", "folge9"])
-        self.assertEqual(self.daten["env"]["WERKZEUG"], "def8e6cac92837c39a734400013b76738a0b5f7b")
+        self.assertEqual(self.daten["env"]["WERKZEUG"], "5d7fb584966fe6354d579020164de0a0a6add028")
         self.assertIn("Jede der 323 Identitäten", self.text)
         self.assertIn("test_registered_ui.py 266", self.text)
         self.assertIn("test_jahresangaben.py -v", self.text)
@@ -483,6 +496,31 @@ class IPad(unittest.TestCase):
             self.assertIn(a, self.roh[1])
             with self.assertRaisesRegex(ValueError, "Vorlage"):
                 ipad.verbinden(self.roh[0], self.roh[1].replace(a, b))
+
+    def test_diagnose_meldet_nur_feste_kategorien_und_keine_zusatzlaeufe(self):
+        # Der echte Zeitmesser der neuen Vorlage läuft lokal mit künstlichen
+        # Eingaben. Kein Simulator, keine App und kein GitHub-Aufruf.
+        programme = [s["run"] for s in self.jobs["einstieg"]["steps"]
+                     if "zeitspur.cjs" in s.get("run", "")]
+        self.assertEqual(len(programme), 1)
+        js = programme[0].split("<<'JS'\n", 1)[1].split("\nJS\n", 1)[0]
+        with tempfile.TemporaryDirectory() as ordner:
+            datei = Path(ordner) / "zeitspur.cjs"
+            datei.write_text(js, encoding="utf-8")
+            bild = Path(ordner) / "bild.cjs"
+            bild.write_text("""
+const einstieg = Array.from({length:9}, (_,i) => 'Beispiel'+i);
+module.exports = {einstieg};
+""", encoding="utf-8")
+            r = subprocess.run(["node", datei, bild, "--probe"], capture_output=True,
+                               text=True, check=True, timeout=15)
+            self.assertEqual(r.stdout.strip(), "ZEITSPUR-PROBE-V1 9 600000 900000")
+            self.assertEqual(r.stderr, "")
+            self.assertEqual(js.count("if (hinweis) writeSync(1,hinweis+"), 1)
+            self.assertLess(js.index("abgrenzen(r,daten);"), js.index("const hinweis=kurzbericht(r,daten);"))
+            self.assertLess(js.index("if (hinweis) writeSync"), js.index("protokoll('EINSTIEG-V1',r);"))
+            self.assertIn("if (!r.bestanden) process.exitCode=1;", js)
+            self.assertEqual(js.count("const r=einstiegsprobe("), 1)
 
     def test_syntax_aller_shellschritte(self):
         programme = [s["run"] for j in self.jobs.values() for s in j["steps"] if "run" in s]

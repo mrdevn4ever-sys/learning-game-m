@@ -178,3 +178,33 @@ class LaufstandTests(unittest.TestCase):
         for daten in [[], [b, deepcopy(b)]]:
             with self.assertRaises(ValueError):
                 einordnen(daten)
+
+    def test_fehler_und_abgebrochener_folgeschritt_bleiben_getrennt(self):
+        b = beispiel()
+        j = b["aufträge"]["jobs"][0]
+        j.update(runner_id=8, conclusion="failure", steps=[
+            dict(name="Neun Proben", status="completed", conclusion="failure"),
+            dict(name="Einstellungen", status="completed", conclusion="success"),
+            dict(name="Gerätebuild", status="in_progress", conclusion=None),
+            dict(name="Schlussvergleich", status="pending", conclusion=None)])
+        x, = einordnen([b])
+        self.assertEqual(x["schrittfehler"], [dict(job=91, schritte=["Neun Proben"])])
+        self.assertEqual(x["ohneEndstand"], [
+            dict(job=91, schritt="Gerätebuild", letzterStatus="in_progress"),
+            dict(job=91, schritt="Schlussvergleich", letzterStatus="pending")])
+        self.assertEqual(x["pruefausfuehrung"]["status"], "ungeklaert")
+        self.assertFalse(x["freigabe"])
+
+    def test_kein_schritturteil_bei_widerspruechlichem_status(self):
+        b = beispiel()
+        j = b["aufträge"]["jobs"][0]
+        for status, ergebnis in (("in_progress", "failure"), ("queued", "timed_out"),
+                                 ("completed", None), ("pending", "success")):
+            j.update(runner_id=8, conclusion="failure",
+                     steps=[dict(name="Probe", status=status, conclusion=ergebnis)])
+            x, = einordnen([b])
+            self.assertEqual(x["schrittfehler"], [])
+            self.assertEqual(x["befund"], "Unvollständig")
+            self.assertEqual(x["ohneEndstand"][0]["schritt"], "Probe")
+            self.assertFalse(x["freigabe"])
+        self.assertEqual(einordnen([gruppe()])[0]["ohneEndstand"], [])

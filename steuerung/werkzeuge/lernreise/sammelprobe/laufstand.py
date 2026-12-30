@@ -77,6 +77,7 @@ def befund(lauf, aufträge):
             and len(jobs) == aufträge["total_count"], "Jobliste leer oder unvollständig")
     ende = lauf["conclusion"]
     ids, fehlgeschlagen, ohne, rest = set(), [], [], []
+    ohne_ende = []
     for j in jobs:
         fordere(nummer(j["id"]) and j["id"] not in ids and j["status"] == "completed",
                 "Jobkennung oder Zustand")
@@ -92,7 +93,17 @@ def befund(lauf, aufträge):
         fordere(all(isinstance(s, dict) and isinstance(s.get("name"), str)
                     and s["name"].strip() and "conclusion" in s for s in schritte),
                 "Unvollständige Schrittangabe")
-        probleme = [s["name"] for s in schritte if s["conclusion"] in ("failure", "timed_out")]
+        # Nach einem Abbruch können Schritte im abgeschlossenen Job weiter
+        # als laufend oder wartend erscheinen. Einen belegten Fehler davor
+        # und die fehlenden Endstände unabhängig voneinander festhalten.
+        for schritt in schritte:
+            zustand = schritt.get("status", "completed")
+            if zustand != "completed" or schritt["conclusion"] is None:
+                ohne_ende.append(dict(job=j["id"], schritt=schritt["name"],
+                                      letzterStatus=zustand if zustand in ("in_progress", "pending", "queued")
+                                      else "unbekannt"))
+        probleme = [s["name"] for s in schritte if s.get("status", "completed") == "completed"
+                    and s["conclusion"] in ("failure", "timed_out")]
         if (status == "success" and nummer(runner)
                 and all(s.get("status", "completed") == "completed"
                         and s["conclusion"] in ("success", "skipped") for s in schritte)
@@ -115,7 +126,8 @@ def befund(lauf, aufträge):
     else:
         art = "Ungeklärt"
     return dict(lauf=nr, workflowCommit=sha, versuch=versuch, github=ende, befund=art,
-                schrittfehler=fehlgeschlagen, ohneZuteilung=sorted(ohne), weitere=sorted(rest),
+                schrittfehler=fehlgeschlagen, ohneEndstand=ohne_ende,
+                ohneZuteilung=sorted(ohne), weitere=sorted(rest),
                 pruefausfuehrung=pruefausfuehrung(jobs, ohne, ende), freigabe=False)
 
 
