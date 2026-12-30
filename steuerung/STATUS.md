@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Übergabe zur Stabilisierung · 30. Dezember 2026
+
+Ab dem Produktstand 254c649 gilt der geänderte Auftrag. Nur Fehler beheben, auf dem iPad testen und die interne TestFlight-Version vorbereiten. Keine neuen Funktionen oder Lerninhalte. Die laufende Arbeit wurde übernommen. Für denselben Stand keine parallelen Entwicklungsaufträge starten. Ergebnisse vor einem Neustart prüfen und notwendige Tests bündeln. Die Freigabekriterien bleiben bestehen.
+
+Der [letzte Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52814393362) hatte einen Fehler beim Vergleich leerer Leseabschnitte. Die Korrektur ist im Quellstand vorhanden. Ihr Ausführungsergebnis sowie die iPad-Prüfung stehen noch aus.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../docs/lehrplan/verbessern-062e3bd.md)
