@@ -1,5 +1,9 @@
 # Blocker
 
+## Stabilisierung und Gerätebuild · 30. Dezember 2026
+
+Die frühere Zeitüberschreitung der Schreibprobe trat auf 254c649 in der [Einstiegsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52825402726/job/163521381122) nicht wieder auf. Eine Ursache ist damit nicht bewiesen. Der Mac wurde zugeteilt. Für eine Freigabe fehlen das Ergebnis der [vollständigen iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52835448362), der unabhängige Abgleich, der getrennte Betriebsnachweis und der Nachweis des signierten internen Builds in App Store Connect. Für ch.chnobel.app sind Apple-Konto, Verträge und Signierberechtigung im isolierten Dienst noch zu bestätigen. Der öffentliche Gerätebuild war unsigniert. Kein Upload.
+
 ## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
 
 [App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../docs/lehrplan/gegenbeispiele-254c649.md)

@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Stabilisierung und Gerätebuild · 30. Dezember 2026
+
+Für [App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) bestanden im [ersten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52823456434/job/163514794620) alle 2’545 Swift-Pakettests ohne Überspringen. Zwei veraltete Quellvergleiche liessen den Gesamtlauf scheitern. Die [Korrektur](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24fe25b052a87212a64b7adf430a866f54046669) prüft die drei Vorleseansichten und trennt die Fassungen der Eingabetests. Der Produktbaum blieb unverändert. Die [Nachprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52825402726) bestand einschliesslich aller neun iPad-Simulatorproben, 112 statischer Tests und des unsignierten Release-Builds für die iPadOS-Geräteplattform. Die Schreibprobe nach Fehlversuch brauchte 373’986 ms von 600’000 ms.
+
+Die [vollständige Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52835448362) ist für 57 native Tests und 266 UI-Tests separat gestartet. Zuerst läuft die Mac-Prüfung. Die neun Einstiegsproben zählen nicht zur Abnahme der 323 Identitäten. Vor weiteren Starts den Befund dieses Laufs prüfen.
+
 ## Übergabe zur Stabilisierung · 30. Dezember 2026
 
 Ab dem Produktstand 254c649 gilt der geänderte Auftrag. Nur Fehler beheben, auf dem iPad testen und die interne TestFlight-Version vorbereiten. Keine neuen Funktionen oder Lerninhalte. Die laufende Arbeit wurde übernommen. Für denselben Stand keine parallelen Entwicklungsaufträge starten. Ergebnisse vor einem Neustart prüfen und notwendige Tests bündeln. Die Freigabekriterien bleiben bestehen.
