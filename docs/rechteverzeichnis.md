@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
+
+[Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](lehrplan/lerntermine-8454ea7.md)
+
+Die zusätzlichen Hinweise und Rückfragen wurden für die vorhandenen Aufgaben formuliert. Für die Erklärung bleiben der Auszug der [Sachkarte](lehrplan/quellenfragen.tsv), ihre Herkunft und der eigene Erläuterungstext getrennt. Die Beispiele zu Wortformen und Jahreszahlen verwenden den bestehenden Aufgabenkatalog. Der zusätzliche Fall mit der Leihmappe und die sechs Rückmeldungen sind eigene Texte. Die Lehrplanstellen beider Kantone sind im Prüfbericht verlinkt. Es wurden keine neuen Fremdmedien übernommen.
+
 ## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
 
 [Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](lehrplan/startkarten-8a86565.md)

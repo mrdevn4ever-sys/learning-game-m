@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
+
+[Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](../lehrplan/lerntermine-8454ea7.md)
+
+Der Bezug einer Nachfrage stammt aus der offenen Karte. Die App fügt weder den freien Fragetext noch die vorübergehende Antwortprüfung ins Journal ein. Das Journal speichert neue Lernzielschritte und die neue Kartenziehung unter eigenen Aktionskennungen. Die Wiedergabe überprüft weiterhin die Kartenkennung vor jedem Schritt. Beim Zurückweisen einer Eingabe im falschen Kanton gibt es keine neue Zeitangabe und keine Änderung am Lernstand. Die Auswahl zur Leihmappe bleibt im offenen Bildschirm. Ein Wechsel aus der aktiven App entfernt auch die aufgeklappte Beispielantwort. Die Tests verwenden künstliche Profile.
+
 ## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
 
 [Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](../lehrplan/startkarten-8a86565.md)

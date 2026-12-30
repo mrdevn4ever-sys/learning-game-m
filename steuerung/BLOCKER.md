@@ -1,5 +1,13 @@
 # Blocker
 
+## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
+
+[Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](../docs/lehrplan/lerntermine-8454ea7.md)
+
+[Apple Silicon · 90e565d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606) endete ohne zugeteilten Mac und ohne ausgeführte Prüfschritte (Abfrage um 03:35 UTC). [Intel · 90e565d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744) lief im Schritt «Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe» (Abfrage um 04:13 UTC). Xcode baute das Testprojekt für den Simulator. [Intel · 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253) wartete hinter dem laufenden Auftrag derselben Gruppe (Abfrage um 04:13 UTC). Die Messungen gehören zu den jeweils verlinkten früheren Produktständen. Für 8454ea7 fehlen die vollständigen Apple-Prüfungen. [Apple Silicon · 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660) wartete auf einen Mac (Abfrage um 04:13 UTC). Im [früheren Gesamtlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425) zu 5650a43 bestanden in den ersten drei Gruppen sechs von 72 Bedienfällen. 57 Fehlermeldungen verweisen auf das Öffnen der Lernreise. Damit fehlt für zahlreiche Fachfälle bereits der Einstieg. Aus den Zeilen lässt sich die Ursache auf dem aktuellen Produkt nicht bestimmen.
+
+Die Quelle und der Tipp müssen auf dem iPad einschliesslich Vorlesen und Rückkehr geprüft werden. Der vollständige Lauf der 318 Apple-Fälle, die Betriebswerte und die unabhängige Inhaltsprüfung bleiben offen. Für die unabhängige Prüfung fehlen getrennte Berechtigungen und der Freigabedienst. Der Signierzugang und ein von Apple verarbeiteter interner TestFlight-Build dieses Stands sind nicht nachgewiesen. Die Integrationssperre bleibt bestehen.
+
 ## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
 
 [Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](../docs/lehrplan/startkarten-8a86565.md)

@@ -1,0 +1,174 @@
+name: Chnobel · Gerätebuild und iPad-Vergleich auf Intel ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-lerntermin-geraet-196d]
+concurrency:
+  group: chnobel-lernreise-ipad-geraet-intel-v1
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: '58b4e07102890ac56d0967fd8abc70c662221ee1'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  einstieg:
+    runs-on: macos-26-intel
+    timeout-minutes: 190
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '8454ea7da93c004d6a6812c7a712dc3f2cb1be8d'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '58b4e07102890ac56d0967fd8abc70c662221ee1'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: vorher
+          persist-credentials: false
+          sparse-checkout: produkt/App/ChnobelUITests
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '8454ea7da93c004d6a6812c7a712dc3f2cb1be8d'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Grenzen, Marker, Unterbrüche und Quellbindung prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          cd app
+          test "$(git -C ../vorher rev-parse HEAD)" = 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          node --version
+          werk=../quelle/steuerung/werkzeuge/lernreise/betrieb
+          datei=produkt/App/ChnobelUITests/ReiseheftUITests.swift
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"
+          node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"
+          grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs | tee "$RUNNER_TEMP/marken"
+          grep -Fx 'BETRIEBSWEGE-V1 5 14 7 20 1' "$RUNNER_TEMP/marken"
+          echo 'Stand 8454ea7da93c004d6a6812c7a712dc3f2cb1be8d mit Inventar f9d1c719c70ff19d56a08b1dc6547470a066daa2425ab56c9989b5a86da1a743'
+      - name: Inventar, Xcode und iPad-Projekt prüfen
+        id: grundlage
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          test "$(uname -m)" = x86_64
+          python produkt/App/Tools/generate_project.py --check
+      - name: iPad-Simulator starten und Testprojekt bauen
+        id: bau
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          wahl=../quelle/steuerung/werkzeuge/lernreise/ipadfolgen
+          python -I -B -m unittest discover -s "$wahl" -p 'test_geraetewahl.py' -v
+          udid=$(python -I -B "$wahl/geraetewahl.py" < "$RUNNER_TEMP/devices.json")
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C quelle status --porcelain)"
+          cd app
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/bildproben.cjs '8454ea7da93c004d6a6812c7a712dc3f2cb1be8d' --einstieg
+      - name: Release-Einstellungen und Gegenproben für den Gerätebuild
+        if: ${{ !cancelled() && steps.grundlage.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          cd app
+          export APP_SOURCE_SHA=8454ea7da93c004d6a6812c7a712dc3f2cb1be8d
+          export TMPDIR="$(cd "$RUNNER_TEMP" && pwd -P)"
+          python - <<'PY'
+          import tempfile,pathlib
+          t=pathlib.Path(tempfile.gettempdir())
+          if t != t.resolve(strict=True):
+              raise SystemExit("Umgeleitetes Verzeichnis")
+          PY
+          plutil -lint steuerung/werkzeuge/lernreise/testflight/ExportOptions.plist
+          python -I -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight -v
+          python -I -B steuerung/werkzeuge/lernreise/testflight/signatur.py --help > /dev/null
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python produkt/App/Tools/generate_project.py --check
+          python produkt/App/Tools/verify_static.py --swift-parser
+          python -B -m unittest discover -s produkt/App/Tools
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_registered_ui.py'
+          python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 264
+          python -I -B steuerung/werkzeuge/lernreise/grundvergleich.py
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+      - name: Gerätebuild ohne Signatur für iPadOS prüfen
+        if: ${{ !cancelled() && steps.grundlage.outcome == 'success' }}
+        timeout-minutes: 24
+        run: |
+          set -euo pipefail
+          cd app
+          test "$(git rev-parse HEAD)" = '8454ea7da93c004d6a6812c7a712dc3f2cb1be8d'
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/Device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/Device/Build/Products/Release-iphoneos/Chnobel.app"
+          xcrun vtool -show-build "$app/Chnobel"
+          xcrun lipo -archs "$app/Chnobel"
+          python - "$app" <<'PY'
+          import pathlib,plistlib,sys
+          app=pathlib.Path(sys.argv[1])
+          info=plistlib.loads((app/"Info.plist").read_bytes())
+          for key in ("UIDeviceFamily","MinimumOSVersion","CFBundleIcons~ipad","CFBundleIcons","DTSDKName","CFBundleShortVersionString","CFBundleVersion"):
+              print(key,info.get(key))
+          print([x.name for x in app.glob("*.png")])
+          PY
+          python steuerung/werkzeuge/lernreise/geraet.py "$app"
+          python - "$app/Chnobel" <<'PY'
+          from pathlib import Path
+          from steuerung.werkzeuge.lernreise.testflight.binaer import kennung
+          import sys
+          programm=Path(sys.argv[1])
+          with programm.open("rb") as f:
+              uuid,sdk=kennung(f,programm.stat().st_size)
+          if len(uuid)!=16 or sdk>>16<26:
+              raise SystemExit("Unpassende Gerätekennung")
+          print("Programmkennung und iPadOS-Geräteplattform geprüft")
+          PY
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '8454ea7da93c004d6a6812c7a712dc3f2cb1be8d'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
