@@ -126,11 +126,16 @@ public struct Freiheft: Sendable, Equatable {
                 sätze.append("Lösung zum eigenen Vergleich geöffnet. Keine weitere Eingabe bewertet.")
                 if mitNachtrag, let hilfenBeimVergleich { sätze.append(hilfenBeimVergleich) }
             }
-            if formhinweis && abgaben.last?.formhinweis != true {
-                sätze.append("Du hast einen Hinweis zur Antwortform angefragt.")
-            }
-            if formhilfe && abgaben.last?.formhilfe != true {
-                sätze.append("Du hast die Übung zur Antwortform angefragt.")
+            // Anfragen nach der ersten Abgabe gehören erst mit der Korrektur
+            // oder dem ausdrücklich geöffneten Vergleich in den Bericht.
+            if mitNachtrag || selbstVerglichen {
+                let wann = abgaben.isEmpty || selbstVerglichen ? "" : "Nach der ersten Abgabe · "
+                if formhinweis && abgaben.last?.formhinweis != true {
+                    sätze.append(wann + "Du hast einen Hinweis zur Antwortform angefragt.")
+                }
+                if formhilfe && abgaben.last?.formhilfe != true {
+                    sätze.append(wann + "Du hast die Übung zur Antwortform angefragt.")
+                }
             }
             if abgaben.isEmpty && !fertig { sätze.append("Noch keine bestätigte Eingabe.") }
             if wechsel { sätze.append("Vergleich zur zweiten Aufgabe geöffnet.") }
@@ -150,10 +155,10 @@ public struct Freiheft: Sendable, Equatable {
             if !abgaben.isEmpty {
                 zeilen.append("Die Angaben beim Versuch beschreiben die Hilfen bis zu dieser Abgabe. Ein Vorlesewunsch belegt kein Zuhören.")
             }
-            if formhinweis {
+            if abgaben.last?.formhinweis == true || (selbstVerglichen && formhinweis) {
                 zeilen.append("Die Anfrage belegt kein Lesen. Der eingegebene Text wird nicht gespeichert.")
             }
-            if formhilfe {
+            if abgaben.last?.formhilfe == true || (selbstVerglichen && formhilfe) {
                 zeilen.append("Die Anfrage zur Antwortform belegt keine Bearbeitung. Die Wahl in der Übung wird nicht gespeichert.")
             }
             if klärung.benutzt { zeilen.append(klärung.bericht) }

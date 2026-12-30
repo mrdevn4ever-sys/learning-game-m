@@ -158,4 +158,74 @@ struct FreiheftTests {
         #expect(h.anwenden(id, .einschätzen(.unsicher), ort: .luzern, klasse: 1, zeit: 220) == true)
         #expect(h.hinweis(ziel, ort: .luzern, jetzt: 86_500).contains("Lösungsweg"))
     }
+
+    @Test func formhilfenZwischenAbgabenErstNachBestaetigungImExport() throws {
+        let f = try #require(Freifrage.finden(ziel))
+        guard case .erkannt(let falsch) = f.prüfen("5"), !falsch.passt,
+              case .erkannt(let richtig) = f.prüfen("1"), richtig.passt else {
+            Issue.record("Die beiden Antworten zur Billettaufgabe fehlen.")
+            return
+        }
+        let hinweis = "Hinweis zur Antwortform angefragt."
+        let übung = "Übung zur Antwortform angefragt."
+        let meldung = "Die Anfrage belegt kein Lesen."
+        let grenze = "Die Anfrage zur Antwortform belegt keine Bearbeitung."
+        enum Zeitpunkt: CaseIterable { case nie, vorher, danach }
+        var geladen = 0, fortgesetzt = 0
+        for ort in Reisekanton.allCases {
+            for tipp in Zeitpunkt.allCases {
+                for probe in Zeitpunkt.allCases {
+                    let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+                    defer { try? FileManager.default.removeItem(at: basis) }
+                    let datei = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+                    var h = try datei.laden()
+                    func schritt(_ aktion: Lernreise.Aktion, _ zeit: Int64) throws {
+                        let alt = h
+                        try #require(h.anwenden(aktion, zeit: zeit) == true)
+                        try datei.speichern(h, nach: alt)
+                    }
+                    if h.kanton != ort { try schritt(.profil(ort, 1), 10) }
+                    let id = h.freiheft.nächste(ziel, ort: ort)
+                    try schritt(.freiversuchV1(id, .beginnen), 20)
+                    if tipp == .vorher { try schritt(.freiversuchV1(id, .formhinweisV1), 21) }
+                    if probe == .vorher { try schritt(.freiversuchV1(id, .formhilfeV1), 22) }
+                    #expect(h.bericht(teile: [.kurz]) == nil)
+                    try schritt(.freiversuchV1(id, .abgeben(falsch)), 30)
+                    let erste = try #require(h.bericht(teile: [.kurz]))
+                    let alles = h.bericht()
+                    #expect(erste.contains(hinweis) == (tipp == .vorher))
+                    #expect(erste.contains(übung) == (probe == .vorher))
+                    #expect(erste.contains(meldung) == (tipp == .vorher))
+                    #expect(erste.contains(grenze) == (probe == .vorher))
+                    if tipp == .danach { try schritt(.freiversuchV1(id, .formhinweisV1), 31) }
+                    if probe == .danach { try schritt(.freiversuchV1(id, .formhilfeV1), 32) }
+                    let neu = try datei.laden()
+                    let b = try #require(neu.freiheft.letztes(ziel, ort: ort))
+                    #expect(!b.fertig && b.abgaben.count == 1 && b.berichtszeit == 30)
+                    #expect(b.text.contains(hinweis) == (tipp != .nie))
+                    #expect(b.text.contains(übung) == (probe != .nie))
+                    #expect(b.text.contains("Nach der ersten Abgabe · ") == (tipp == .danach || probe == .danach))
+                    #expect(neu.bericht(teile: [.kurz]) == erste && neu.bericht() == alles)
+                    geladen += 1
+                    for vergleich in [false, true] {
+                        var kopie = neu
+                        let ende: Freiheft.Schritt = vergleich ? .vergleichen : .abgeben(richtig)
+                        try #require(kopie.anwenden(.freiversuchV1(id, ende), zeit: 40) == true)
+                        let fertig = try #require(kopie.freiheft.letztes(ziel, ort: ort))
+                        #expect(fertig.fertig && fertig.berichtszeit == 40 && fertig.selbstVerglichen == vergleich)
+                        #expect(fertig.abgaben.first == b.abgaben.first)
+                        #expect(fertig.abgaben.count == (vergleich ? 1 : 2))
+                        let text = try #require(kopie.bericht(teile: [.kurz]))
+                        #expect(text.contains(hinweis) == (tipp != .nie))
+                        #expect(text.contains(übung) == (probe != .nie))
+                        #expect(text.contains(meldung) == (tipp != .nie))
+                        #expect(text.contains(grenze) == (probe != .nie))
+                        fortgesetzt += 1
+                    }
+                }
+            }
+        }
+        #expect(geladen == 18 && fortgesetzt == 36)
+        print("FORMPAUSE-V1", geladen, fortgesetzt)
+    }
 }

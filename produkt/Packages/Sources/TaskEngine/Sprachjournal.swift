@@ -87,6 +87,22 @@ public struct Sprachjournal: Equatable, Sendable {
             jetzt >= ab ? "Die Wiederholung ist jetzt fällig." : hinweis
         }
 
+        /// Die Frist bleibt dieselbe. Bei der Rückkehr kann der Kalendertag
+        /// aber bereits gewechselt haben, auch während einer Zeitumstellung.
+        public func ansage(jetzt: Int64, kalender: Calendar) -> String {
+            guard jetzt < ab, anlass != .beibehalten else { return ansage(jetzt: jetzt) }
+            let heute = kalender.startOfDay(for: Date(timeIntervalSince1970: TimeInterval(jetzt)))
+            let ziel = kalender.startOfDay(for: Date(timeIntervalSince1970: TimeInterval(ab)))
+            let tage = kalender.dateComponents([.day], from: heute, to: ziel).day
+            if tage == (bald ? 1 : 3) { return hinweis }
+            switch tage {
+            case 0: return "Du kannst heute nochmals üben."
+            case 1: return "Versuch es morgen wieder."
+            case 2: return "Wiederhole in zwei Tagen."
+            default: return "Deine Wiederholung ist geplant."
+            }
+        }
+
         public var hinweis: String {
             switch anlass {
             case .beibehalten:

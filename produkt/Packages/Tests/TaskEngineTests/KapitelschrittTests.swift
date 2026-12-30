@@ -108,4 +108,103 @@ struct KapitelschrittTests {
             #expect((try? JSONDecoder().decode(Kapitelnotiz.Angabe.self, from: Data(defekt.utf8))) == nil)
         }
     }
+
+    @Test func vorschlagUnterscheidetOffeneUndWiederVerdeckteHilfen() throws {
+        let fälle = [(false, false, "", "Lies noch einmal die Frage. Öffne den Tipp"),
+                     (true, false, "Decke den Tipp zu. ", "Lies den Tipp noch einmal."),
+                     (false, true, "Decke das Beispiel zu. ", "Suche im Beispiel den ersten Schritt."),
+                     (true, true, "Decke den Tipp und das Beispiel zu. ", "Decke das Beispiel zu. Probiere den ersten Schritt mit dem Tipp.")]
+        var zuordnungen = 0, geprüft = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for fach in ort.fächer(stufe: klasse) {
+                    for a in Transferaufgabe.angebote(fach, stufe: klasse) {
+                        zuordnungen += 1
+                        var v = Transfervergleich()
+                        v.wählen(.gestützt)
+                        let ohne = "Zeig den entscheidenden Schritt noch einmal. " + a.prüfpunkt
+                        #expect(v.vorschlag(zu: a, tippOffen: false, beispielOffen: false) == ohne)
+                        #expect(!v.tippGenutzt && !v.beispielGesehen)
+                        v.tipp()
+                        v.vergleichen()
+                        // Beide waren offen. Für den Vorschlag zählt, was jetzt noch sichtbar ist.
+                        for (tipp, beispiel, zu, üben) in fälle {
+                            v.wählen(.gestützt)
+                            let schritt = v.vorschlag(zu: a, tippOffen: tipp, beispielOffen: beispiel)
+                            #expect(schritt == zu + ohne)
+                            v.wählen(.offen)
+                            let idee = try #require(v.vorschlag(zu: a, tippOffen: tipp, beispielOffen: beispiel))
+                            #expect(idee.hasPrefix(üben))
+                            #expect(idee.contains("Öffne den Tipp") == (!tipp && !beispiel))
+                            #expect(v.tippGenutzt && v.beispielGesehen)
+                            geprüft += 1
+                        }
+                    }
+                }
+            }
+        }
+        #expect(zuordnungen == 124 && geprüft == 496)
+        print("KAPITELVORSCHLAG-V1", zuordnungen, geprüft)
+    }
+
+    @Test func nurHilfenDesBestaetigtenSeitenbesuchsImKapitelbericht() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+        let id = "deutsch-1-praxis-v1"
+        var h = try ort.laden()
+        func sichern(_ aktion: Lernreise.Aktion) throws {
+            let alt = h
+            try #require(h.anwenden(aktion, zeit: 100) == true)
+            try ort.speichern(h, nach: alt)
+            let geladen = try ort.laden()
+            #expect(geladen == h)
+            h = geladen
+        }
+        var besuche = 0
+        for besuch in 1...3 {
+            var erste = Transfervergleich()
+            var zweite = Kapitelversuch()
+            if besuch != 2 {
+                erste.tipp()
+                erste.vergleichen()
+            }
+            if besuch != 3 {
+                zweite.beginnen()
+                zweite.weiter()
+                if besuch == 1 { zweite.weiter() }
+                zweite.zudecken()
+            }
+            let angabe = Kapitelnotiz.Angabe(id: id, art: .offen, tipp: erste.tippGenutzt,
+                beispiel: erste.beispielGesehen, mitgelesen: false, folgehilfe: zweite.genutzt)
+            besuche += 1
+            if besuch == 1 {
+                // Abbruch vor der ausdrücklichen Bestätigung. Die Vorschau ist nur lokal.
+                #expect(angabe.folgehilfe == .schritt)
+                h = try ort.laden()
+                #expect(h.kapitelnotizen.isEmpty && h.bericht(teile: [.kapitel]) == nil)
+                continue
+            }
+            try sichern(.kapitelfrageV1(angabe))
+        }
+        try sichern(.profil(.bern, 1))
+        let bern = try #require(Jahresbilanz(heft: h, fach: .deutsch))
+        #expect(bern.notizen.isEmpty)
+        try sichern(.profil(.luzern, 1))
+        let luzern = try #require(Jahresbilanz(heft: h, fach: .deutsch))
+        let hinweise = luzern.notizen.map { $0.angabe.hilfen }
+        let erwartet = [
+            "Erste Aufgabe · Für diesen Eintrag ist kein Tipp, Beispiel oder Lesetext vermerkt. Neue Frage · Geöffnet bis zur Stufe «Tipp».",
+            "Auf dieser Seite geöffnet · Tipp, Beispiel (erste Aufgabe)."
+        ]
+        #expect(hinweise == erwartet)
+        let auszug = try #require(h.bericht(teile: [.kapitel]))
+        let zeilen = auszug.components(separatedBy: "\n")
+        let hilfen = zeilen.filter { $0.hasPrefix("Erste Aufgabe ·") || $0.hasPrefix("Auf dieser Seite geöffnet ·") }
+        #expect(hilfen == erwartet)
+        #expect(!auszug.contains("Tipp und erster Schritt") && !auszug.contains("Die Wahl passt"))
+        #expect(h.verlauf.isEmpty && h.rundenZahl == 0)
+        #expect(besuche == 3 && h.kapitelnotizen.count == 2)
+        print("KAPITELEINTRAG-V1", besuche, h.kapitelnotizen.count)
+    }
 }

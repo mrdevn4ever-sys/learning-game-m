@@ -271,4 +271,93 @@ struct SprachjournalTests {
             }
         }
     }
+
+    @Test func sprachfristenNachPauseFuerKarteNachrichtUndSatz() throws {
+        var kalender = Calendar(identifier: .gregorian)
+        kalender.timeZone = try #require(TimeZone(secondsFromGMT: 0))
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        let ort = try #require(s.kanton)
+        let serie = try #require(Sprachmittlung.angebot(.englisch, klasse: s.klasse, kanton: ort))
+        let start: Int64 = 86_400 + 16 * 3_600
+        var gezählt = 0
+        for kurz in [true, false] {
+            var h = Lernreise()
+            let profil = h.anwenden(.profil(ort, s.klasse), zeit: start - 1)
+            try #require(profil)
+            func eintragen(_ inhalt: Sprachjournal.Inhalt) throws {
+                let nr = h.sprache.einträge.count + 1
+                let ok = h.anwenden(.spracheV1(ort, s.klasse, nr, inhalt), zeit: start)
+                try #require(ok)
+            }
+            try eintragen(.karte(s.code, .verstehen, kurz ? .aufgedeckt : .gleich))
+            var r = try #require(Nachrichtenrunde(serie))
+            r.mitlesen()
+            if kurz { r.helfen() }
+            let antwort = r.prüfen(r.aktuell.beispiel)
+            let v = try #require(antwort)
+            try eintragen(.nachricht(serie.id, 0, v))
+            var erster = try #require(h.sprache.satzbeginn(s))
+            if kurz { erster.helfen() }
+            for i in erster.teile.indices { erster.wählen(i) }
+            let wahl = erster.abschliessen("")
+            try eintragen(try #require(wahl))
+            var zweiter = try #require(h.sprache.satzbeginn(s))
+            let text = zweiter.vorlage
+            let eingabe = zweiter.abschliessen(text)
+            try eintragen(try #require(eingabe))
+
+            let ab = start + (kurz ? 86_400 : 259_200)
+            func fristen(_ jetzt: Int64) -> [Sprachjournal.Termin?] {
+                let j = h.sprache
+                return [j.worttermin(s, .verstehen, jetzt: jetzt),
+                        j.nachrichtentermin(serie.id, nummer: 0, ort: ort, jetzt: jetzt),
+                        j.satztermin(s, jetzt: jetzt)]
+            }
+            let proben: [(Int64, String)] = [
+                (start, kurz ? "morgen" : "drei Tagen"),
+                (start + 8 * 3_600, kurz ? "heute" : "zwei Tagen"),
+                (ab - 1, "heute"), (ab, "jetzt fällig"), (ab + 1, "jetzt fällig")
+            ]
+            for (zeit, erwartet) in proben {
+                for wert in fristen(zeit) {
+                    let t = try #require(wert)
+                    #expect(t.ab == ab)
+                    let text = t.ansage(jetzt: zeit, kalender: kalender)
+                    #expect(text.contains(erwartet))
+                    gezählt += 1
+                }
+            }
+            #expect(fristen(start - 1).allSatisfy { $0 == nil })
+            let zurück = h.anwenden(.profil(.bern, 6), zeit: start - 1)
+            try #require(zurück)
+            #expect(fristen(ab + 1).allSatisfy { $0 == nil })
+        }
+        #expect(gezählt == 30)
+        print("SPRACHFRIST-V1", gezählt)
+    }
+
+    @Test func sprachtageMitSommerzeitUndFrueherWiederholung() throws {
+        var kalender = Calendar(identifier: .gregorian)
+        kalender.timeZone = try #require(TimeZone(identifier: "Europe/Zurich"))
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        let ort = try #require(s.kanton)
+        // 28. März 2026 um 23.30 Uhr und 25. Oktober 2026 um 00.15 Uhr.
+        // Nach genau 24 Stunden liegen zwei bzw. null Datumswechsel dazwischen.
+        let beispiele: [(Int64, String)] = [(1_774_737_000, "zwei Tagen"), (1_792_880_100, "heute")]
+        for (start, wort) in beispiele {
+            var j = Sprachjournal()
+            let karte = Sprachjournal.Inhalt.karte(s.code, .verstehen, .aufgedeckt)
+            for i in 0...1 {
+                let jetzt = start + Int64(i)
+                let ok = j.eintragen(karte, ort: ort, klasse: s.klasse, nummer: i + 1, zeit: jetzt)
+                try #require(ok)
+                let t = try #require(j.worttermin(s, .verstehen, jetzt: jetzt))
+                #expect(t.ab == start + 86_400)
+                let text = t.ansage(jetzt: jetzt, kalender: kalender)
+                #expect(text.contains(i == 0 ? wort : "Wiederholung bleibt"))
+                #expect(!text.contains("morgen"))
+                #expect(t.ansage(jetzt: t.ab, kalender: kalender).contains("jetzt fällig"))
+            }
+        }
+    }
 }

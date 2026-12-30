@@ -65,3 +65,28 @@ public struct Kapitelversuch: Sendable, Equatable {
         (sichtbar?.rawValue ?? 0) >= hilfe.rawValue
     }
 }
+
+public extension Transfervergleich {
+    /// Bei der nächsten Handlung zählt, was das Kind noch sieht.
+    /// Die zuvor geöffneten Hilfen bleiben für den Eintrag vermerkt.
+    func vorschlag(zu aufgabe: Transferaufgabe, tippOffen: Bool, beispielOffen: Bool) -> String? {
+        switch einschätzung {
+        case .gestützt:
+            let zudecken = switch (tippOffen, beispielOffen) {
+            case (true, true): "Decke den Tipp und das Beispiel zu. "
+            case (true, false): "Decke den Tipp zu. "
+            case (false, true): "Decke das Beispiel zu. "
+            case (false, false): ""
+            }
+            return zudecken + "Zeig den entscheidenden Schritt noch einmal. " + aufgabe.prüfpunkt
+        case .offen:
+            switch (tippOffen, beispielOffen) {
+            case (true, true): return "Decke das Beispiel zu. Probiere den ersten Schritt mit dem Tipp."
+            case (true, false): return "Lies den Tipp noch einmal. Was kannst du als Erstes tun?"
+            case (false, true): return "Suche im Beispiel den ersten Schritt. Decke das Beispiel zu und probiere es selbst."
+            case (false, false): return "Lies noch einmal die Frage. Öffne den Tipp oder lass dir beim ersten Schritt helfen."
+            }
+        default: return vorschlag(zu: aufgabe)
+        }
+    }
+}

@@ -122,6 +122,50 @@ public struct Sprachmittlung: Decodable, Sendable, Identifiable {
     public static let alle = (try? JSONDecoder().decode([Self].self, from: Data(inhalt.utf8))) ?? []
 }
 
+/// Nur der offene Bildschirm besitzt den Entwurf. Kein Teil des
+/// Ereignisprotokolls. Die Rückfrage gilt bis zur nächsten Änderung.
+public struct Nachrichtenentwurf: Sendable {
+    public enum Wechsel: Equatable, Sendable { case bleiben, nachfragen, nächste, ende }
+    public init() {}
+    public var text = "" {
+        didSet {
+            guard text != oldValue else { return }
+            vergleich = nil
+            behalten()
+        }
+    }
+    public private(set) var vergleich: Sprachmittlung.Vergleich?
+    public private(set) var rückfrage: UUID?
+    private var seite: UUID?
+
+    public mutating func behalten() {
+        rückfrage = nil
+        seite = nil
+    }
+
+    public mutating func prüfen(in runde: inout Nachrichtenrunde) -> Nachrichtenrunde.Versuch? {
+        behalten()
+        guard runde.zugang != .ohneTon else { return nil }
+        let wert = runde.prüfen(text)
+        vergleich = wert?.stand ?? runde.aktuell.vergleichen(text)
+        return wert
+    }
+
+    public mutating func wechseln(in runde: inout Nachrichtenrunde, verwerfen: UUID? = nil) -> Wechsel {
+        guard runde.letzte != nil || runde.beispiel else { return .bleiben }
+        if let verwerfen {
+            guard verwerfen == rückfrage, seite == runde.seite else { return .bleiben }
+        } else if text.contains(where: { !$0.isWhitespace }),
+                  vergleich == nil || vergleich == .leer || vergleich == .zuLang {
+            rückfrage = UUID()
+            seite = runde.seite
+            return .nachfragen
+        }
+        self = Self()
+        return runde.weiter() ? .nächste : .ende
+    }
+}
+
 /// Der Zustand der ersten Abgabe wird durch spätere Hilfe oder eine nachträglich
 /// geöffnete Lesefassung nicht umgeschrieben. Rohtexte werden nicht gespeichert.
 public struct Nachrichtenrunde: Sendable {
@@ -165,6 +209,8 @@ public struct Nachrichtenrunde: Sendable {
     public private(set) var letzte: Versuch?
     public private(set) var vorher: Versuch?
     private var vorgang: UUID?
+    fileprivate var seite = UUID()
+    private var vergleichsID: UUID?
 
     public init?(_ serie: Sprachmittlung) {
         guard serie.meldungen.count == 2 else { return nil }
@@ -206,9 +252,20 @@ public struct Nachrichtenrunde: Sendable {
         geöffneteBeispiele.insert(nummer)
     }
 
+    private func gehörtDazu(_ spur: Hörspur) -> Bool {
+        letzte != nil && spur.vergleichsID == vergleichsID && spur.serieID == serie.id &&
+            spur.nummer == nummer && spur.nachricht == aktuell.ton
+    }
+
+    /// Erst das eingeblendete Original der Einzelübung zählt. Die bereits
+    /// verglichenen Versuche und das Journal bleiben unverändert.
+    public mutating func originalGeöffnet(in spur: Hörspur) {
+        guard gehörtDazu(spur) else { return }
+        mitlesen()
+    }
+
     public mutating func musterGeöffnet(in spur: Hörspur) {
-        guard letzte != nil, spur.serieID == serie.id, spur.nummer == nummer,
-              spur.muster == aktuell.beispiel else { return }
+        guard gehörtDazu(spur), spur.muster == aktuell.beispiel else { return }
         geöffneteBeispiele.insert(nummer)
     }
 
@@ -221,6 +278,8 @@ public struct Nachrichtenrunde: Sendable {
     }
 
     private mutating func zurücksetzen() {
+        seite = UUID()
+        vergleichsID = nil
         erste = nil
         letzte = nil
         vorgang = nil
@@ -239,6 +298,7 @@ public struct Nachrichtenrunde: Sendable {
                            nachRückmeldung: letzte != nil, nachBeispiel: beispielVorherGeöffnet)
         if erste == nil { erste = wert }
         letzte = wert
+        vergleichsID = UUID()
         return wert
     }
 
@@ -253,8 +313,8 @@ public struct Nachrichtenrunde: Sendable {
     /// Nur nach einer Abgabe. Für die Zusatzübung genügen Befund und
     /// Katalogstelle. Sie kann den Erstvergleich nicht überschreiben.
     public func nachhören(folge: Int) -> Hörspur? {
-        guard let letzte else { return nil }
-        return Hörspur(serie, nummer, letzte.stand, folge)
+        guard let letzte, let vergleichsID else { return nil }
+        return Hörspur(serie, nummer, letzte.stand, folge, vergleichsID)
     }
 }
 
@@ -341,6 +401,7 @@ public struct Hörspur: Sendable, Equatable {
         ]
     ]
 
+    fileprivate let vergleichsID: UUID
     fileprivate let serieID: String
     fileprivate let nummer: Int
     private let felder: [Fund]
@@ -358,7 +419,8 @@ public struct Hörspur: Sendable, Equatable {
     public private(set) var hilfe = false
     public private(set) var verbessert = false
 
-    init?(_ s: Sprachmittlung, _ nr: Int, _ stand: Sprachmittlung.Vergleich, _ folge: Int) {
+    init?(_ s: Sprachmittlung, _ nr: Int, _ stand: Sprachmittlung.Vergleich, _ folge: Int, _ id: UUID) {
+        vergleichsID = id
         guard let sprache = Reisefach(rawValue: s.fach), s.meldungen.indices.contains(nr),
               let liste = Self.belege[s.id + "-" + String(nr)],
               let quelle = Sprachmittlung.alle.first(where: { $0.id == s.id }),

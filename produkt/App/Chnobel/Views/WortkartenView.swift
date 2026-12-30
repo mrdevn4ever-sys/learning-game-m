@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import TaskEngine
 
@@ -10,6 +11,55 @@ extension Reisefach {
         }
     }
     var sprachort: Locale { Locale(identifier: sprachstimmen[0]) }
+}
+
+/// Liest den gültigen Termin bei jeder Aktualisierung erneut aus dem Heft.
+/// Die Fälligkeit kann zwischen zwei regelmässigen Aktualisierungen liegen.
+@MainActor
+struct Sprachfrist: View {
+    let kennung: String
+    var unklar = "Der Zeitpunkt für die Wiederholung ist offen."
+    let termin: @MainActor (Int64) -> Sprachjournal.Termin?
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.calendar) private var kalender
+    @State private var anker = Date()
+
+    private struct Wechsel: Equatable {
+        let ab: Int64?
+        let anker: Date
+    }
+
+    var body: some View {
+        TimelineView(.periodic(from: anker, by: 60)) { _ in
+            let jetzt = Int64(Date().timeIntervalSince1970)
+            let wert = termin(jetzt)
+            let ab: Int64? = wert.flatMap { $0.ab > jetzt ? $0.ab : nil }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(wert?.ansage(jetzt: jetzt, kalender: kalender) ?? unklar)
+                if let ab {
+                    Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(ab))
+                        .formatted(date: .abbreviated, time: .standard)).font(.callout)
+                }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(kennung)
+            .task(id: Wechsel(ab: phase == .active ? ab : nil, anker: anker)) {
+                guard phase == .active, let ab else { return }
+                let rest = Date(timeIntervalSince1970: TimeInterval(ab)).timeIntervalSinceNow
+                if rest > 0 {
+                    do { try await Task.sleep(for: .seconds(rest)) } catch { return }
+                }
+                guard !Task.isCancelled, phase == .active else { return }
+                anker = Date()
+            }
+        }
+        .onChange(of: phase) { _, neu in
+            if neu == .active { anker = Date() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            anker = Date()
+        }
+    }
 }
 
 @MainActor
@@ -271,13 +321,8 @@ struct Wortblatt: View {
             .environment(\.locale, verstehen ? Reisefach.deutsch.sprachort : s.fach.sprachort)
             .accessibilityIdentifier("wort-hinten")
         if !verstehen { abspielen }
-        let jetzt = Int64(Date().timeIntervalSince1970)
-        if let termin = journal.worttermin(s, richtung, jetzt: jetzt) {
-            Text(termin.hinweis).accessibilityIdentifier("wort-termin")
-            Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(termin.ab))
-                .formatted(date: .abbreviated, time: .standard)).font(.callout)
-        } else {
-            Text("Der Zeitpunkt für die Wiederholung ist offen.").accessibilityIdentifier("wort-termin")
+        Sprachfrist(kennung: "wort-termin") { jetzt in
+            journal.worttermin(s, richtung, jetzt: jetzt)
         }
         if let fortsetzen {
             Button(letzte ? "Zur Übersicht der Runde" : "Nächste Karte") {
@@ -1124,13 +1169,8 @@ struct Satzblatt: View {
             Text(runde.karte.frage).accessibilityIdentifier("satz-frage")
             Text("Sprich deine Idee aus oder schreib sie auf Papier. Besprecht, ob sie zu der Frage passt.")
             if bestätigt {
-                let jetzt = Int64(Date().timeIntervalSince1970)
-                let termin = journal.satztermin(s, jetzt: jetzt)
-                Text(termin?.ansage(jetzt: jetzt) ?? "Der Zeitpunkt für die Wiederholung ist offen.")
-                    .accessibilityIdentifier("satz-wiederholen")
-                if let termin, termin.ab > jetzt {
-                    Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(termin.ab))
-                        .formatted(date: .abbreviated, time: .standard)).font(.callout)
+                Sprachfrist(kennung: "satz-wiederholen") { jetzt in
+                    journal.satztermin(s, jetzt: jetzt)
                 }
             }
             Button(ausStation ? "Zur Station" : "Weitere Sätze wählen") { wählen(nil) }.buttonStyle(.borderedProminent)

@@ -13,8 +13,8 @@ struct SprachmittlungView: View {
     @State private var wartet = false
     @State private var wiedergabe: UUID?
     @State private var offen = false
-    @State private var entwurf = ""
-    @State private var vergleich: Sprachmittlung.Vergleich?
+    @State private var entwurf = Nachrichtenentwurf()
+    private var vergleich: Sprachmittlung.Vergleich? { entwurf.vergleich }
     private struct Übung: Identifiable {
         let id = UUID()
         let spur: Hörspur
@@ -25,7 +25,7 @@ struct SprachmittlungView: View {
     @FocusState private var schreibt: Bool
     @AccessibilityFocusState private var fokus: Feld?
     @Environment(\.scenePhase) private var phase
-    private enum Feld: Hashable { case start, antwort, ende }
+    private enum Feld: Hashable { case start, antwort, rückfrage, ende }
 
     struct Heft {
         let journal: Sprachjournal
@@ -87,21 +87,7 @@ struct SprachmittlungView: View {
                         hören
                         eingabe(scroll)
                         hilfen
-                        if weiterErlaubt {
-                            Button(!runde.einzeln && runde.nummer == 0 ? "Eine neue Nachricht" : "Runde beenden") {
-                                guard phase == .active, !ende, weiterErlaubt else { return }
-                                stoppen()
-                                schreibt = false
-                                entwurf = ""
-                                vergleich = nil
-                                offen = false
-                                fehler = false
-                                if runde.weiter() { bewegen(.start, scroll) }
-                                else { ende = true; bewegen(.ende, scroll) }
-                            }
-                            .buttonStyle(.borderedProminent).controlSize(.large)
-                            .accessibilityIdentifier("post-weiter")
-                        }
+                        if weiterErlaubt { wechselangebot(scroll) }
                     }
                 }
                 .disabled(!heftPasst)
@@ -110,6 +96,7 @@ struct SprachmittlungView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: heftPasst) { _, passt in
+                if !passt { entwurf.behalten() }
                 if passt && vergleich != nil { bewegen(.antwort, scroll) }
             }
         }
@@ -121,7 +108,10 @@ struct SprachmittlungView: View {
         .sheet(item: $übung, onDismiss: {
             if phase == .active && vergleich != nil { fokus = .antwort }
         }) { wert in
-            HörspurView(spur: wert.spur, mitHeft: heft != nil) { spur in
+            HörspurView(spur: wert.spur, mitHeft: heft != nil, originalSichtbar: { spur in
+                guard phase == .active, übung?.id == wert.id, !ende else { return }
+                runde.originalGeöffnet(in: spur)
+            }) { spur in
                 guard übung?.id == wert.id else { return }
                 runde.musterGeöffnet(in: spur)
             }
@@ -144,9 +134,49 @@ struct SprachmittlungView: View {
         .onDisappear {
             stoppen()
             // Eine bildschirmfüllende Hörprobe verdeckt das Formular nur vorübergehend.
-            if übung == nil { entwurf = "" }
+            if übung == nil { entwurf = Nachrichtenentwurf() }
         }
-        .onChange(of: phase) { if phase != .active { stoppen(); schreibt = false } }
+        .onChange(of: phase) {
+            if phase != .active { stoppen(); schreibt = false; entwurf.behalten() }
+        }
+    }
+
+    @ViewBuilder private func wechselangebot(_ scroll: ScrollViewProxy) -> some View {
+        if let id = entwurf.rückfrage {
+            Text("Dein Text wurde noch nicht verglichen. Möchtest du ihn behalten?")
+                .font(.headline).id(Feld.rückfrage).accessibilityFocused($fokus, equals: .rückfrage)
+                .accessibilityIdentifier("post-rueckfrage")
+            Button("Weiterschreiben") {
+                guard phase == .active, id == entwurf.rückfrage else { return }
+                entwurf.behalten()
+                schreibt = true
+            }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("post-behalten")
+            Button("Text verwerfen und weiter", role: .destructive) {
+                wechseln(scroll, verwerfen: id)
+            }.buttonStyle(.bordered).controlSize(.large).accessibilityIdentifier("post-verwerfen")
+        } else {
+            Button(!runde.einzeln && runde.nummer == 0 ? "Eine neue Nachricht" : "Runde beenden") {
+                wechseln(scroll)
+            }
+            .buttonStyle(.borderedProminent).controlSize(.large)
+            .accessibilityIdentifier("post-weiter")
+        }
+    }
+
+    private func wechseln(_ scroll: ScrollViewProxy, verwerfen id: UUID? = nil) {
+        guard phase == .active, !ende, weiterErlaubt, übung == nil else { return }
+        stoppen()
+        schreibt = false
+        let ziel = entwurf.wechseln(in: &runde, verwerfen: id)
+        switch ziel {
+        case .bleiben: return
+        case .nachfragen: bewegen(.rückfrage, scroll)
+        case .nächste, .ende:
+            offen = false
+            fehler = false
+            ende = ziel == .ende
+            bewegen(ende ? .ende : .start, scroll)
+        }
     }
 
     @State private var vorwissen = false
@@ -158,13 +188,14 @@ struct SprachmittlungView: View {
                     guard !wartet, phase == .active else { return }
                     let auftrag = runde.anfordern()
                     wartet = true
-                    wiedergabe = UUID()
+                    wiedergabe = auftrag
                     fehler = false
                     ton.sprich(runde.aktuell.ton, stimmenID: stimme, gestartet: {
-                        guard phase == .active else { return }
+                        guard phase == .active, auftrag == wiedergabe else { return }
                         wartet = false
                         runde.tonstart(auftrag)
                     }, fehlt: {
+                        guard auftrag == wiedergabe else { return }
                         wartet = false
                         wiedergabe = nil
                         runde.abbrechen()
@@ -214,18 +245,16 @@ struct SprachmittlungView: View {
             Text("Das Heft merkt sich pro Nachricht den ersten Vergleich dieser Runde, Hilfen, Tonstart und Mitlesen. Ein schon geöffnetes Beispiel zählt auch bei «Noch einmal üben».").font(.callout)
             Text("Du kannst auch nur das Beispiel lesen. Wenn du deinen Text vergleichst, warte kurz, bis der Eintrag gesichert ist.").font(.callout)
         }
-        TextField("Deine Nachricht", text: $entwurf, axis: .vertical)
+        TextField("Deine Nachricht", text: $entwurf.text, axis: .vertical)
             .focused($schreibt).lineLimit(2...5)
             .autocorrectionDisabled().privacySensitive().writingToolsBehavior(.disabled)
             .textFieldStyle(.roundedBorder)
-            .onChange(of: entwurf) { vergleich = nil }
             .accessibilityIdentifier("post-eingabe")
         Button("Mit der Nachricht vergleichen") {
             guard phase == .active, !ende, heftPasst, runde.zugang != .ohneTon else { return }
             schreibt = false
             stoppen()
-            let vergleichswert = runde.prüfen(entwurf)
-            vergleich = vergleichswert?.stand ?? runde.aktuell.vergleichen(entwurf)
+            let vergleichswert = entwurf.prüfen(in: &runde)
             if let heft, let v = vergleichswert, !v.nachRückmeldung {
                 if anfang == nil { anfang = heft.journal.einträge.count }
                 heft.eintragen(.nachricht(runde.serie.id, runde.nummer, v))
@@ -249,7 +278,7 @@ struct SprachmittlungView: View {
                 .font(.headline).accessibilityIdentifier("post-antwort")
                 .accessibilityFocused($fokus, equals: .antwort).id(Feld.antwort)
             if vergleich != .leer && vergleich != .zuLang, let gezeigt = runde.letzte {
-                Text(gezeigt.hilfetext).font(.subheadline).accessibilityIdentifier("post-hilfen")
+                Text("Beim letzten Vergleich · " + gezeigt.hilfetext).font(.subheadline).accessibilityIdentifier("post-hilfen")
                 Button {
                     guard phase == .active, heftPasst, übung == nil, let spur = runde.nachhören(folge: .random(in: 0..<8)) else { return }
                     stoppen()
@@ -309,11 +338,8 @@ struct SprachmittlungView: View {
             Text(versuch.hilfetext)
             Text(versuch.stand == .passend ? "Die erkannten Angaben passen." : "Der Vergleich ist noch offen.")
             if let heft {
-                let jetzt = Int64(Date().timeIntervalSince1970)
-                if let t = heft.journal.nachrichtentermin(runde.serie.id, nummer: nr, ort: heft.ort, jetzt: jetzt) {
-                    Text(t.ansage(jetzt: jetzt)).accessibilityIdentifier("post-termin-" + String(nr))
-                } else {
-                    Text("Die Uhrzeit ist unklar. Du kannst trotzdem üben.")
+                Sprachfrist(kennung: "post-termin-" + String(nr), unklar: "Die Uhrzeit ist unklar. Du kannst trotzdem üben.") { jetzt in
+                    heft.journal.nachrichtentermin(runde.serie.id, nummer: nr, ort: heft.ort, jetzt: jetzt)
                 }
             }
         } else {
@@ -342,6 +368,7 @@ struct SprachmittlungView: View {
 private struct HörspurView: View {
     @State var spur: Hörspur
     let mitHeft: Bool
+    let originalSichtbar: (Hörspur) -> Void
     let geöffnet: (Hörspur) -> Void
     @State private var musterOffen = false
     @Environment(\.dismiss) private var zurück
@@ -411,6 +438,9 @@ private struct HörspurView: View {
     @ViewBuilder private func original(_ text: String, _ titel: String, _ id: String) -> some View {
         Text(text).font(.title3).environment(\.locale, spur.sprachfach.sprachort)
             .accessibilityIdentifier("hoerspur-" + id)
+            .onChange(of: phase, initial: true) { _, neu in
+                if neu == .active && id == "nachricht" { originalSichtbar(spur) }
+            }
         Zielton(text: text, fach: spur.sprachfach, freigegeben: true,
                 kennung: "hoerspur-ton-" + id, originalsprache: true, bezeichnung: titel) {}
     }

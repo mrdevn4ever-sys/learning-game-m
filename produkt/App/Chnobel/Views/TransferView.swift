@@ -285,7 +285,8 @@ struct TransferView: View {
                     wahl == .gestützt ? "transfer-gestuetzt" :
                     wahl == .unsicher ? "transfer-unsicher" : "transfer-ueben")
             }
-            if prüfung.einschätzung != .selbst, let idee = prüfung.vorschlag(zu: aufgabe) {
+            if prüfung.einschätzung != .selbst,
+               let idee = prüfung.vorschlag(zu: aufgabe, tippOffen: tippOffen, beispielOffen: lösungOffen) {
                 hinweis("Probier das", idee, "idee")
             }
             if folge.begonnen {

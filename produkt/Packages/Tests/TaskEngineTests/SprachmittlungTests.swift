@@ -483,4 +483,122 @@ struct SprachmittlungTests {
         let ende = r.weiter()
         #expect(!ende && r.nummer == 1)
     }
+
+    @Test func originalInEinzeluebungNurFuerSpaetereVergleiche() throws {
+        var nachrichten = 0, abgewiesen = 0
+        for s in Sprachmittlung.alle {
+            for nr in 0...1 {
+                var r = try #require(Nachrichtenrunde(s, einzeln: nr))
+                let start = r.anfordern()
+                r.tonstart(start)
+                let text = r.aktuell.beispiel
+                let wert = r.prüfen(text)
+                let alt = try #require(wert)
+                let spur = try #require(r.nachhören(folge: nr))
+                #expect(!r.lesefassung && r.zugang == .ton && alt.zugang == .ton)
+                #expect(alt.stand == .passend && !alt.nachBeispiel && !alt.nachRückmeldung)
+                var ohneAnzeige = r
+                let unberührt = ohneAnzeige.prüfen(text)
+                #expect(unberührt?.zugang == .ton)
+                ohneAnzeige.originalGeöffnet(in: spur)
+                #expect(ohneAnzeige.zugang == .ton)
+                abgewiesen += 1
+                r.originalGeöffnet(in: spur)
+                r.originalGeöffnet(in: spur)
+                #expect(r.lesefassung && r.zugang == .mitlesen && !r.beispielVorherGeöffnet)
+                #expect(r.erste == alt && r.letzte == alt)
+                let erneut = r.prüfen(text)
+                #expect(erneut?.zugang == .mitlesen && erneut?.nachRückmeldung == true)
+                #expect(erneut?.nachBeispiel == false && erneut?.stand == .passend && r.erste == alt)
+                for i in 0...1 {
+                    var andere = try #require(Nachrichtenrunde(s, einzeln: i))
+                    let id = andere.anfordern()
+                    andere.tonstart(id)
+                    let beispiel = andere.aktuell.beispiel
+                    andere.prüfen(beispiel)
+                    andere.originalGeöffnet(in: spur)
+                    #expect(andere.zugang == .ton)
+                    abgewiesen += 1
+                }
+                r.wiederholen()
+                let neu = r.anfordern()
+                r.tonstart(neu)
+                r.prüfen(text)
+                r.originalGeöffnet(in: spur)
+                #expect(r.zugang == .ton && !r.beispielVorherGeöffnet)
+                abgewiesen += 1
+                nachrichten += 1
+            }
+        }
+        #expect(nachrichten == 16 && abgewiesen == 64)
+        print("POSTLESEN-V1", nachrichten, abgewiesen)
+    }
+
+    @Test func entwurfWechselNurNachVergleichOderAusdruecklicherWahl() throws {
+        var seiten = 0, rückfragen = 0
+        for serie in Sprachmittlung.alle {
+            for einzeln in [false, true] {
+                for nr in 0...1 {
+                    var r = try #require(Nachrichtenrunde(serie, einzeln: nr))
+                    if !einzeln {
+                        r = try #require(Nachrichtenrunde(serie))
+                        if nr == 1 { r.zeigen(); r.weiter() }
+                    }
+                    let ziel: Nachrichtenentwurf.Wechsel = !einzeln && nr == 0 ? .nächste : .ende
+                    var e = Nachrichtenentwurf()
+                    e.text = "Mein Anfang"
+                    let nochNicht = e.wechseln(in: &r)
+                    #expect(nochNicht == .bleiben && e.rückfrage == nil && e.text == "Mein Anfang")
+                    r.zeigen()
+                    var leer = Nachrichtenentwurf()
+                    var probe = r
+                    let nurBeispiel = leer.wechseln(in: &probe)
+                    #expect(nurBeispiel == ziel && probe.erste == nil)
+                    for schritt in 0..<4 {
+                        switch schritt {
+                        case 0: break
+                        case 1:
+                            r.mitlesen()
+                            e.text = r.aktuell.beispiel
+                            let versuch = e.prüfen(in: &r)
+                            #expect(versuch?.stand == .passend && r.erste == versuch)
+                            probe = r
+                            var fertig = e
+                            let nachVergleich = fertig.wechseln(in: &probe)
+                            #expect(nachVergleich == ziel && fertig.text.isEmpty && fertig.vergleich == nil)
+                            e.text += " neu"
+                            #expect(e.vergleich == nil)
+                        default:
+                            e.text = schritt == 2 ? "..." : String(repeating: "a", count: 201)
+                            let ungültig = e.prüfen(in: &r)
+                            #expect(ungültig == nil)
+                            #expect(e.vergleich == (schritt == 2 ? .leer : .zuLang))
+                        }
+                        let alt = e.text, erster = r.erste, letzter = r.letzte
+                        let status = e.wechseln(in: &r)
+                        let id = try #require(e.rückfrage)
+                        #expect(status == .nachfragen && e.text == alt && r.nummer == nr)
+                        var verworfen = e
+                        probe = r
+                        let bestätigt = verworfen.wechseln(in: &probe, verwerfen: id)
+                        #expect(bestätigt == ziel && verworfen.text.isEmpty && verworfen.rückfrage == nil)
+                        #expect((ziel == .nächste ? probe.vorher : probe.erste) == erster)
+                        probe = r
+                        probe.wiederholen()
+                        probe.zeigen()
+                        let veraltet = e.wechseln(in: &probe, verwerfen: id)
+                        #expect(veraltet == .bleiben && e.text == alt)
+                        if schritt.isMultiple(of: 2) { e.behalten() } else { e.text += "!" }
+                        let verspätet = e.wechseln(in: &r, verwerfen: id)
+                        #expect(verspätet == .bleiben && e.rückfrage == nil && !e.text.isEmpty)
+                        #expect(r.nummer == nr && r.erste == erster && r.letzte == letzter)
+                        rückfragen += 1
+                    }
+                    seiten += 1
+                }
+            }
+        }
+        #expect(seiten == 32 && rückfragen == 128)
+        print("POSTENTWURF-V1", seiten, rückfragen)
+    }
 }
