@@ -8,12 +8,17 @@ import sys
 
 import yaml
 
+import macstand
+
 from buendeln import fordere, lesen
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "a874b24a480240c66e7642f5851dc43c31ca9e4a"
+PRODUKT = "115e2a784cbeb16f86d7b022676115c851432b4b"
 STÄNDE = {
-    PRODUKT: ("b53101075968da10a63438b9973ec42ae77387e6",
+    PRODUKT: ("cdc05af55baff5c34c3033f62347d6038f775a23",
+              {"start": "00f744e515fde33280ca338b5eff22a1346a7199eab1de47537332582055c222",
+               "ipad": "760d0e3cac737b18a19d47bfaaed02adb9f74b0b11d35784c07e0836bb1ed64a"}),
+    "a874b24a480240c66e7642f5851dc43c31ca9e4a": ("b53101075968da10a63438b9973ec42ae77387e6",
               {"start": "1f265cd04b33c021e402c874685fbfc731c9cd79e27514894914ffe74c89d25c",
                "ipad": "0266826bc913d98dd9d5ff107d22ba1d9f6c9640d718d9ae26cabef15c499ffd"}),
     "8d0533073fbc12de7238c032be29916b2d481e34": ("567fc51a528e418cd848d861868f9f998b37268f",
@@ -242,12 +247,15 @@ def ausgabe(zweige, offen, produkt=PRODUKT, *, vorher=()):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--macjobs", type=Path, required=True,
+                        help="Abgeschlossene macos-26-Aufträge seit dem Zuteilungsfehler als JSON-Liste")
     parser.add_argument("--zweige", type=Path, required=True)
     parser.add_argument("--offen", type=Path, required=True)
     parser.add_argument("--vorlagen", type=Path, help="Ordner mit allen früheren und geplanten iPad-Workflows")
     parser.add_argument("--produkt", choices=STÄNDE, default=PRODUKT)
     args = parser.parse_args()
     try:
+        macstand.datei(args.macjobs)
         daten = ausgabe(args.zweige.read_text(encoding="utf-8").splitlines(),
                         args.offen.read_text(encoding="utf-8").strip(), args.produkt,
                         vorher=vorlagen(args.vorlagen))

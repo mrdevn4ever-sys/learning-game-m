@@ -1,5 +1,17 @@
 # Blocker
 
+## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
+
+[Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-115e2a7.md)
+
+Für a874b24 nahm kein von GitHub bereitgestellter Mac den [Paketauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395/job/163236592466) an. GitHub brach ihn nach 15 Minuten und einer Sekunde ohne einen ausgeführten Schritt ab. Die [Laufseite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) meldet ausserdem einen internen Serverfehler und weist auf längere Wartezeiten wegen begrenzter Kapazität bei macOS auf ARM64 hin. Einstieg, elf Gruppen und Zusammenführung wurden übersprungen. Der Abbruch erlaubt keine Aussage darüber, ob die App auf dem iPad startet.
+
+Die iPad-Konsole prüft nach dem Abbruch auch bei geändertem Produkt und leerer Warteschlange, ob GitHub seither einem anderen erfolgreichen Auftrag des Projekts einen passenden Mac zugeteilt hat. Mit den 13 Mac-Jobs der Vorversion allein und mit einem zusätzlichen, älteren erfolgreichen Paketauftrag blieben alle 17 hinterlegten Produktstände gesperrt. Keine der 34 Prüfungen erzeugte eine Workflow-Datei. Die 76 lokalen Werkzeugtests einschliesslich der künstlichen Gegenproben bestanden. Die Aktualität der zugelieferten Joblisten muss separat geprüft werden. Direkte Starts auf GitHub liegen ausserhalb dieses Schutzes.
+
+Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) für 378f42d ist abgeschlossen. Sieben Gruppen meldeten 158 Bedienfälle. Alle 141 Fälle mit Reiseheft scheiterten, die 17 Fälle mit anderen Startansichten bestanden. 126 Fehlerstellen nennen das Öffnen der Lernreise, zehn die Profiltaste, vier die gemeinsame Tastenprüfung und eine die Startbereitschaft. Die Gruppen 3, 7, 8 und 11 erhielten keinen Rechner. Die [Auswertung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163232678040) lehnte den unvollständigen Versuch ab. Diese Einteilung belegt keine gemeinsame technische Ursache.
+
+Bei der Abfrage am 30. Dezember um 11:52:48 UTC war kein weiterer iPad-Lauf offen. Für 115e2a7 steht die Prüfung am Mac mit 54 nativen Speicherfällen und 264 Bedienfällen aus. Entwicklung und unabhängiger Prüfbereich haben einen gemeinsamen Schreibzugang. Die unabhängigen Prüfungen, eine bestätigte Signiermöglichkeit, der bestätigte Zugriff auf App Store Connect und der von Apple verarbeitete interne TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Vier Sätze im Jahresbericht · 30. Dezember 2026
 
 Der [gemeinsame iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) für a874b24 wartete am 30. Dezember um 11:46:49 UTC auf einen Mac. Die erneute lokale Prüfung aller 177 iPad-Vorlagen hat eine zweite Einreichung desselben Plans ohne Ausgabe abgewiesen. Die angesprochene Geräteprüfung, die getrennte unabhängige Prüfung und der verarbeitete signierte interne TestFlight-Build sind offen. Der Schreibzugang zu Produkt und Prüfbereich ist weiterhin gemeinsam. Signierung und Zugriff auf App Store Connect sind unbestätigt.

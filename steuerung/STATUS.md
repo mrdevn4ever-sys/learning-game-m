@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
+
+[Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-115e2a7.md)
+
+Die [acht Linux-Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164) liefen einmal gemeinsam. [2’401 Pakettests in 198 Sammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596351) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596141) bestanden. Die technische Prüfung kann keine unabhängige Beurteilung der Lerneignung ersetzen.
+
+Wer vor der Antwort eine Eingabeübung angefordert hat, kann die Antwort erst abgeben und später selbst vergleichen. Der alte Hinweis nannte die Abgabe als Beginn der Wartezeit für die andere Aufgabe. Massgeblich ist der Abschluss des Versuchs. Die Kurzaufgabe kann einen eigenen früheren Termin haben. Die App erklärt den Unterschied nur bei getrennten, gültigen Terminen.
+
+Die [Prüfung mit Mathematik und Deutsch](https://github.com/mrdevn4ever-sys/learning-game-m/blob/115e2a784cbeb16f86d7b022676115c851432b4b/produkt/Packages/Tests/TaskEngineTests/TagesfristTests.swift) verwendet drei nahe Termine. Vier Verläufe mit jeweils sechs Zeitpunkten und acht Filterkombinationen ergaben 192 Vergleiche. Hinzu kamen 128 Vergleiche bei ungültiger Uhrzeit und acht bei Uhrverlust nach einer gültigen Auswahl. Die Tests belegen die Auswahl der Zeiten. Ob die sichtbare Anzeige und die Sprachausgabe zum richtigen Zeitpunkt wechseln, muss am Gerät geprüft werden. Im Rückblick des Tagesziels fehlt in dieser Fassung noch die sekundengenaue Anzeige.
+
+Für a874b24 nahm kein von GitHub bereitgestellter Mac den [Paketauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395/job/163236592466) an. GitHub brach ihn nach 15 Minuten und einer Sekunde ohne einen ausgeführten Schritt ab. Die [Laufseite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) meldet ausserdem einen internen Serverfehler und weist auf längere Wartezeiten wegen begrenzter Kapazität bei macOS auf ARM64 hin. Einstieg, elf Gruppen und Zusammenführung wurden übersprungen. Der Abbruch erlaubt keine Aussage darüber, ob die App auf dem iPad startet.
+
+Die iPad-Konsole prüft nach dem Abbruch auch bei geändertem Produkt und leerer Warteschlange, ob GitHub seither einem anderen erfolgreichen Auftrag des Projekts einen passenden Mac zugeteilt hat. Mit den 13 Mac-Jobs der Vorversion allein und mit einem zusätzlichen, älteren erfolgreichen Paketauftrag blieben alle 17 hinterlegten Produktstände gesperrt. Keine der 34 Prüfungen erzeugte eine Workflow-Datei. Die 76 lokalen Werkzeugtests einschliesslich der künstlichen Gegenproben bestanden. Die Aktualität der zugelieferten Joblisten muss separat geprüft werden. Direkte Starts auf GitHub liegen ausserhalb dieses Schutzes.
+
+Bei der Abfrage am 30. Dezember um 11:52:48 UTC war kein weiterer iPad-Lauf offen. Für 115e2a7 steht die Prüfung am Mac mit 54 nativen Speicherfällen und 264 Bedienfällen aus. Entwicklung und unabhängiger Prüfbereich haben einen gemeinsamen Schreibzugang. Die unabhängigen Prüfungen, eine bestätigte Signiermöglichkeit, der bestätigte Zugriff auf App Store Connect und der von Apple verarbeitete interne TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Vier Sätze im Jahresbericht · 30. Dezember 2026
 
 Die [Prüfung der Berichtstexte](../docs/lehrplan/wahltexte-a874b24.md) verbindet für a874b24 die vier konkreten Textstellen mit den 124 Kombinationen aus Auftrag und Kanton. Alle 508 Einträge entsprechen dem Schema v1. 496 gelten für den erzeugten Text und zwölf lassen die jeweilige Verwendung offen. Die 992 Verläufe wurden bereits beim Pakettest ausgeführt. Sie werden hier nicht als neue Durchläufe gezählt. Die zehn lokalen Gegenproben bestanden. Neun veränderte Protokolle wurden abgewiesen.

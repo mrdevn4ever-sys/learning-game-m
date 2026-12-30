@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
+
+[Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-115e2a7.md)
+
+Der Hinweis zum Abschluss nach einer Eingabeübung und die Fälle zum Fachwechsel sind neu formulierte Projekttexte mit künstlichen Zeitwerten. Die Anzeige verwendet die Datumsformatierung des Betriebssystems. Für den technischen Abbruch sind die zugehörigen öffentlichen GitHub-Aufträge verlinkt. Die lokalen Jobantworten werden nicht als Lerninhalt ausgeliefert.
+
 ## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
 
 [Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-a874b24.md)

@@ -11,6 +11,8 @@ from copy import deepcopy
 import yaml
 
 import ipad
+import json
+from test_macstand import probe
 from buendeln import lesen
 
 
@@ -115,6 +117,7 @@ class IPad(unittest.TestCase):
         self.assertIn("97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad", paare)
         self.assertIn("8d0533073fbc12de7238c032be29916b2d481e34", paare)
         self.assertIn("a874b24a480240c66e7642f5851dc43c31ca9e4a", paare)
+        self.assertIn("115e2a784cbeb16f86d7b022676115c851432b4b", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
@@ -193,7 +196,9 @@ class IPad(unittest.TestCase):
         with tempfile.TemporaryDirectory() as verzeichnis:
             zweige = Path(verzeichnis, "zweige.txt")
             offen = Path(verzeichnis, "offen.txt")
-            befehl = [sys.executable, "-B", ipad.__file__, "--zweige", zweige, "--offen", offen]
+            mac = Path(verzeichnis, "mac.json")
+            mac.write_text(json.dumps(probe()), encoding="utf-8")
+            befehl = [sys.executable, "-B", ipad.__file__, "--zweige", zweige, "--offen", offen, "--macjobs", mac]
             for namen, status in (("ci/ipad-alt", "52589627008"), (self.name, ""), ("", "")):
                 zweige.write_text(namen, encoding="utf-8")
                 offen.write_text(status, encoding="utf-8")
@@ -236,6 +241,29 @@ class IPad(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "bereits"):
                 ipad.ausgabe(["refs/heads/ci/ipad-alt"], "", vorher=reihe)
 
+    def test_mac_stoerung_bei_leerer_warteschlange_ohne_ausgabe(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            basis = Path(tmp)
+            ordner = basis / "vorlagen"
+            ordner.mkdir()
+            (ordner / "alt.yml").write_bytes(ALT)
+            (basis / "zweige").write_text("ci/ipad-alt\n")
+            (basis / "offen").write_text("")
+            cmd = [sys.executable, "-B", ipad.__file__, "--zweige", basis / "zweige",
+                   "--offen", basis / "offen", "--vorlagen", ordner]
+            mac = basis / "mac.json"
+            fehlt = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(fehlt.returncode, 0)
+            self.assertEqual(fehlt.stdout, b"")
+            alt = [dict(probe()[0], conclusion="cancelled", runner_id=0, steps=[])]
+            for wert in ("[]", "{}", "x", json.dumps(alt),
+                         json.dumps(probe()).replace('"id":', '"id": 1, "id":')):
+                mac.write_text(wert, encoding="utf-8")
+                fehler = subprocess.run(cmd + ["--macjobs", mac], capture_output=True)
+                self.assertNotEqual(fehler.returncode, 0)
+                self.assertTrue(fehler.stderr)
+                self.assertEqual(fehler.stdout, b"")
+
     def test_konsole_liefert_erst_nach_vollstaendigem_vergleich(self):
         with tempfile.TemporaryDirectory() as verzeichnis:
             basis = Path(verzeichnis)
@@ -245,6 +273,9 @@ class IPad(unittest.TestCase):
             (basis / "offen").write_text("")
             cmd = [sys.executable, "-B", ipad.__file__, "--zweige", basis / "zweige",
                    "--offen", basis / "offen"]
+            mac = basis / "mac.json"
+            mac.write_text(json.dumps(probe()), encoding="utf-8")
+            cmd += ["--macjobs", mac]
             for zusatz in ([], ["--vorlagen", ordner]):
                 ergebnis = subprocess.run(cmd + zusatz, capture_output=True)
                 self.assertNotEqual(ergebnis.returncode, 0)

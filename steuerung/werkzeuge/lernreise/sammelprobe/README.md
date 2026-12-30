@@ -6,7 +6,7 @@ Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Di
 
 1. Den letzten Lauf für dieselben Quellen, Prüfschritte und Werkzeugstände nachsehen. Bereits laufende oder abgeschlossene Ergebnisse verwenden. Bei einem reproduzierbaren Fehler zuerst Ursache und konkrete Änderung prüfen. Ein neuer Zweigname allein ist keine Änderung am Prüfgegenstand.
 2. Gehören Quellprüfung und Lernplan zusammen und sind beide geprüften Vorlagen vollständig vorhanden, lassen sich die Jobs lokal bündeln. Wenn der neue Testbestand bereits lokal vorliegt, kann auch der Bereichsabgleich zum selben Versuch gehören. Den Erhaltungsbericht dazu im Job aus den gebundenen Quellen erzeugen und unabhängig abgleichen. Vor dem abschliessenden Git-Vergleich die temporäre Kopie entfernen. Der Stand ae3a394 lief in diesen zwei Stufen.
-3. Vor dem Start auch die noch offenen Mac-Aufträge prüfen. Die Linux-Gruppe führt keine Apple-Tests aus. Für einen unveränderten Prüfumfang keinen weiteren Lauf auf Vorrat einreihen.
+3. Vor dem Start auch die noch offenen Mac-Aufträge und den [letzten Zuteilungsabbruch](iPad.md#ausfall-des-mac-dienstes) prüfen. Die Linux-Gruppe führt keine Apple-Tests aus. Für einen unveränderten Prüfumfang keinen weiteren Lauf auf Vorrat einreihen.
 
 ## Testbestand vor dem Start vergleichen
 
@@ -58,7 +58,7 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für a874b24, 8d05330, 97e38fa, 291381d, 63270ea, 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an. Für 51538bc und e0dc341 ist die Ausgabe wegen eines veralteten Zeilenvergleichs gesperrt.
+Für 115e2a7, a874b24, 8d05330, 97e38fa, 291381d, 63270ea, 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an. Für 51538bc und e0dc341 ist die Ausgabe wegen eines veralteten Zeilenvergleichs gesperrt.
 
 ### Schutz vor umbenannten iPad-Prüfungen
 

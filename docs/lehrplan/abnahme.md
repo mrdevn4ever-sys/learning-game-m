@@ -1,5 +1,33 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
+
+[Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](jahresrueckmeldung-115e2a7.md)
+
+Für a874b24 nahm kein von GitHub bereitgestellter Mac den [Paketauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395/job/163236592466) an. GitHub brach ihn nach 15 Minuten und einer Sekunde ohne einen ausgeführten Schritt ab. Die [Laufseite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) meldet ausserdem einen internen Serverfehler und weist auf längere Wartezeiten wegen begrenzter Kapazität bei macOS auf ARM64 hin. Einstieg, elf Gruppen und Zusammenführung wurden übersprungen. Der Abbruch erlaubt keine Aussage darüber, ob die App auf dem iPad startet.
+
+Bei der Abfrage am 30. Dezember um 11:52:48 UTC war kein weiterer iPad-Lauf offen. Für 115e2a7 steht die Prüfung am Mac mit 54 nativen Speicherfällen und 264 Bedienfällen aus. Entwicklung und unabhängiger Prüfbereich haben einen gemeinsamen Schreibzugang. Die unabhängigen Prüfungen, eine bestätigte Signiermöglichkeit, der bestätigte Zugriff auf App Store Connect und der von Apple verarbeitete interne TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf 115e2a7. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | [Sechs Verläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596351) trennen die Frist der Kurzaufgabe von der anderen Aufgabe nach einer Eingabeübung. Eine spätere Selbstkontrolle zählt als Abschluss des Versuchs. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Bei 360 Lesefragen führte die angezeigte Hilfsfrage zurück zur gewählten Aussage und ihrer Quelle. Bei einer offenen Angabe blieb die Unsicherheit sichtbar. Die [Wortsuche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596048) gab bei 609 Gegenproben keine gesicherte Antwort. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’401 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596351) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596141) bestanden. [Inventar](erhaltung-115e2a7.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [5’952 Zustände und separat 1’488 Zeitfälle](jahresbelege-115e2a7.json). Für die zwei kontrollierten Aussagen zur bestätigten Wahl keine falsche Meldung und keine Auslassung. [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596313) zur Abgrenzung der Dateien. | Weitere zentrale Aussagen, verdeckte Gegenproben, unabhängige Messung beider Fehlerarten und Sichtprüfung. |
+| 6 | [Elf Gruppen](ipadfolgen-115e2a7.json) mit 54 Speicherfällen und 264 Bedienfällen. Die simulierte Startprobe lieferte neun Zwischenmeldungen. Bei einem simulierten Abbruch vor dem Ende blieben drei erhalten. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52744165164/job/163244596133) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | 192 Vergleiche der Fristen und der Anzahl fälliger Aufgaben für vier Fachfilter mit und ohne Einschränkung auf Wiederholungen. Die [Geräteprüfung](ipadfolgen-115e2a7.json) ist offen. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | 15 Fälle für den erneuten Vergleich des Lesezeichens. Ungültige Speicherorte, Fehler beim Lesen und fehlende Dateistände blieben gesperrt. Eine überholte Freigabe und alte Schreibsitzungen nach dem Löschen wurden abgewiesen. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) erläutern, wie die Ansicht die Zeit bis zur Wiederholung bestimmt. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-115e2a7.json) ordnet den Wortlaut den Quelldateien zu. Der Fristenhinweis wurde im Paket auf Text und auf zulässige Anzeige geprüft. Der [Abgleich der vier Sätze](wahltexte-a874b24.md) gilt nur für die Vorversion. | Anzeige, Ton und PDF zu diesen vier Sätzen prüfen. Weitere Texte im jeweiligen Verwendungskontext mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresrueckmeldung-115e2a7.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
 
 [Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](jahresrueckmeldung-a874b24.md)

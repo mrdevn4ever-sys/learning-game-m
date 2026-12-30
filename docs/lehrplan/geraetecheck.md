@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
+
+[Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](jahresrueckmeldung-115e2a7.md)
+
+Auf dem iPad zuerst ohne Hilfe antworten. In einem neuen Versuch vor der Antwort die Eingabe üben. Eine abweichende Antwort abgeben und den Selbstvergleich erst später abschliessen. Für die andere Aufgabe muss der Abschluss gelten. Kurzaufgabe und andere Aufgabe vor und an beiden Terminen mit VoiceOver prüfen. Bei unklarer Uhr darf kein gesicherter Termin erscheinen. Die Zeit in Rückblick und Themenwahl bis auf die Sekunde vergleichen.
+
+Mathematik, Deutsch und Musik abwechselnd auswählen. Einen Termin ausserhalb des gewählten Fachs verstreichen lassen. Die Zahl der fälligen Aufgaben in anderen Fächern muss sich ändern, die Auswahl muss erhalten bleiben. Auch mit dem Filter für Wiederholungen, im Hintergrund, nach einer Zeitänderung, in beiden Ausrichtungen und bei grosser Schrift prüfen.
+
+Für a874b24 nahm kein von GitHub bereitgestellter Mac den [Paketauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395/job/163236592466) an. GitHub brach ihn nach 15 Minuten und einer Sekunde ohne einen ausgeführten Schritt ab. Die [Laufseite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) meldet ausserdem einen internen Serverfehler und weist auf längere Wartezeiten wegen begrenzter Kapazität bei macOS auf ARM64 hin. Einstieg, elf Gruppen und Zusammenführung wurden übersprungen. Der Abbruch erlaubt keine Aussage darüber, ob die App auf dem iPad startet.
+
 ## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
 
 [Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](jahresrueckmeldung-a874b24.md)

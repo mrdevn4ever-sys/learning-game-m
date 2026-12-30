@@ -1,6 +1,6 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand a874b24 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-a874b24.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-a874b24.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 115e2a7 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-115e2a7.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-115e2a7.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
 
 ## Ablauf
 
@@ -13,6 +13,16 @@ Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand a874b24 d
 
 Die Tonanzeige verschob die geprüften Stellen um 84 Zeilen. Beim späteren Profilstart kamen vier Zeilen hinzu. Die neue Startprüfung rekonstruiert die Tonfassung in einer temporären Datei ohne die vier zusätzlichen Zeilen. Ihre SHA-256-Prüfsumme muss mit der Datei aus 291381d übereinstimmen. Die ursprüngliche Testdatei bleibt unverändert und wird für den Bau verwendet. Sie prüft die aktuelle Datei mit `--profilstart` und dem Versatz 88. Beide Varianten sowie die Startaufrufe und die Helfer müssen vor dem Bau stimmen. Eine korrekte Prüfsumme der Vorlage allein hätte den alten Fehler nicht erkannt.
 
+## Ausfall des Mac-Dienstes
+
+Beim [Start für die Vorversion](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) hat kein Mac den Paketauftrag übernommen. Die GitHub-Anmerkungen melden einen internen Serverfehler und Kapazitätsengpässe bei macOS auf ARM64. Alle 13 Folgeaufträge entfielen. Die leere Warteschlange nach diesem Abbruch liefert keinen Hinweis auf eine Erholung des Dienstes.
+
+Darum prüft die Konsole [die Zuteilung](macstand.py) vor der Ausgabe. Für `macjobs.json` die vollständigen Joblisten der einschlägigen Läufe im Projekt seit dem Vorfall einschliesslich aller Seiten und Versuche aktuell abrufen. Daraus alle Jobs mit dem Label `macos-26` als eine flache JSON-Liste ohne Änderungen übernehmen. Abbrüche, Fehler und übersprungene Jobs einschliessen. Der Linux-Schlussjob gehört nicht in diese Liste. Nicht bloss den letzten grünen Lauf auswählen. Die Jobdaten bleiben lokal.
+
+Nur ein anderer Lauf dieses Projekts mit einem von GitHub bereitgestellten Mac, der nach dem Vorfall und nach jedem weiteren belegten Zuteilungsabbruch begonnen hat und erfolgreich Schritte durchlief, erfüllt die Bedingung. Keinen zusätzlichen Auftrag als Verfügbarkeitsprobe starten. Ein veralteter Erfolg, das blosse Ende der Wartezeit, ein Linux-Ergebnis oder ein neuer Produktstand reichen nicht aus. Die Kontrolle der bereits vorhandenen Prüfschritte bleibt zusätzlich bestehen.
+
+Diese Prüfung gilt beim Aufruf der Konsole. Sie kann eine unvollständige, manipulierte oder veraltete lokale Datenauswahl nicht zuverlässig erkennen. Die einzelnen Funktionen zum Vergleichen der historischen Vorlagen prüfen die Kapazität nicht. Die Konsole ändert weder die Einstellungen noch die Verfügbarkeit von GitHub. Direkte Workflow-Starts ausserhalb dieses Werkzeugs sind davon nicht betroffen. Eine erneute Zuteilung bleibt auch nach einer positiven Vorprüfung ungewiss.
+
 ## Lokal nachprüfen
 
 Python ab 3.10, PyYAML und für die Shellprüfung Bash verwenden. Im Projektverzeichnis ausführen.
@@ -20,10 +30,10 @@ Python ab 3.10, PyYAML und für die Shellprüfung Bash verwenden. Im Projektverz
 ```bash
 werk=steuerung/werkzeuge/lernreise/sammelprobe
 python3 -B -m unittest discover -v -s "$werk"
-python3 -B "$werk/ipad.py" --zweige zweige.txt --offen offen.txt --vorlagen bisher
+python3 -B "$werk/ipad.py" --zweige zweige.txt --offen offen.txt --vorlagen bisher --macjobs macjobs.json
 ```
 
-Die Standardauswahl ist a874b24. Die Vorlagen zu 51538bc und e0dc341 sind nur als Archiv erhalten. Die Ausgabe bleibt für beide gesperrt. Für 8d05330 gilt `--produkt 8d0533073fbc12de7238c032be29916b2d481e34`. Für 97e38fa gilt `--produkt 97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad`. Für 291381d gilt `--produkt 291381d32ec0b656323e50484a0f35b21f28cbb9`. Für 63270ea gilt `--produkt 63270eae79bf05c5ea47e69e6b8e82dd882e063b`. Für 958524c gilt `--produkt 958524c65a301ca3d6368dc76a0aa25eae0d0587`. Für b61f8d9 gilt `--produkt b61f8d91ab356ec1375c4070b7b742a3a676863f`. Für bbddd3d gilt `--produkt bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5`. Für 35f1d9d gilt `--produkt 35f1d9d04eacead7839d51073be0e43023eddd5a`. Für f829728 gilt `--produkt f829728fb694be15a6850332557081714458d700`. Für a3af9aa gilt `--produkt a3af9aa77acbf4d4545c7fb4367a96de6b8091ea`. Für b80cd9f gilt `--produkt b80cd9f348cbc4855338133341d3cdae556a2119`. Für 7ad8d38 gilt `--produkt 7ad8d38ae41125924b357dac50f223d1d7aa9a64`. Der ältere Stand ist über `--produkt d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881` verfügbar. Eine Probe des einen Stands kann nicht mit der Testreihe des anderen verbunden werden.
+Die Standardauswahl ist 115e2a7. Die Vorlagen zu 51538bc und e0dc341 sind nur als Archiv erhalten. Die Ausgabe bleibt für beide gesperrt. Für a874b24 gilt `--produkt a874b24a480240c66e7642f5851dc43c31ca9e4a`. Für 8d05330 gilt `--produkt 8d0533073fbc12de7238c032be29916b2d481e34`. Für 97e38fa gilt `--produkt 97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad`. Für 291381d gilt `--produkt 291381d32ec0b656323e50484a0f35b21f28cbb9`. Für 63270ea gilt `--produkt 63270eae79bf05c5ea47e69e6b8e82dd882e063b`. Für 958524c gilt `--produkt 958524c65a301ca3d6368dc76a0aa25eae0d0587`. Für b61f8d9 gilt `--produkt b61f8d91ab356ec1375c4070b7b742a3a676863f`. Für bbddd3d gilt `--produkt bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5`. Für 35f1d9d gilt `--produkt 35f1d9d04eacead7839d51073be0e43023eddd5a`. Für f829728 gilt `--produkt f829728fb694be15a6850332557081714458d700`. Für a3af9aa gilt `--produkt a3af9aa77acbf4d4545c7fb4367a96de6b8091ea`. Für b80cd9f gilt `--produkt b80cd9f348cbc4855338133341d3cdae556a2119`. Für 7ad8d38 gilt `--produkt 7ad8d38ae41125924b357dac50f223d1d7aa9a64`. Der ältere Stand ist über `--produkt d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881` verfügbar. Eine Probe des einen Stands kann nicht mit der Testreihe des anderen verbunden werden.
 
 In `zweige.txt` stehen alle vorhandenen und geplanten iPad-Diagnosezweige mit `ci/ipad-`, je einer pro Zeile. Auch frühere Läufe gelöschter Zweige und geplante Einzelprüfungen beim Erstellen der Liste berücksichtigen. In `offen.txt` stehen die Laufnummern der noch offenen iPad-Aufträge. Diese Datei ist nur bei nachweislich leerer Warteschlange leer. Im Ordner `bisher` liegt für jeden gelisteten Zweig dessen Workflowdatei aus dem jeweiligen Commit. Für mehrere Fassungen desselben Zweigs alle Fassungen mit verschiedenen Dateinamen ablegen. Der Ordner darf ausschliesslich YAML-Dateien enthalten. Die Prüfung liest pro Datei den Zielzweig unter `on.push.branches`. Bei fehlender Zuordnung, einem unerwarteten Zweig oder einer unlesbaren Datei bricht sie ab. Die Eingaben werden lokal bereitgestellt. Das Programm kann fehlende oder veraltete Einträge nicht selbst feststellen. Vor einem tatsächlichen Start die GitHub-Daten und bereits vorliegende Ergebnisse für dieselben Quellen erneut vergleichen.
 
@@ -31,13 +41,13 @@ Die Standardausgabe bleibt bei offenen Aufträgen, einer fehlenden Zweigliste, e
 
 Der Vergleich berücksichtigt die Ausführungsplattform und die vollständige Schrittfolge mit den festen Referenzen für App und Werkzeuge. Ein bereits vorhandener einzelner Job sperrt die Ausgabe auch bei geändertem Zweig-, Workflow-, Job- und Schrittnamen. Unterschiedliche Befehle, Plattformen und Referenzen erfordern weiterhin eine eigene Beurteilung. Der Vergleich weist keine semantische Gleichheit verschieden formulierter Programme nach. Es gibt keine automatische Verbindung mit GitHub.
 
-## Start und Fehlerauswertung für a874b24
+## Start und Fehlerauswertung für 115e2a7
 
 Die [Fehlerspur](../ipadfolgen/startspur.py) gehört zur Gruppenprüfung. HEFTSTART-V1 enthält bei Abbruch, Auslassung oder Fehler höchstens die 36 letzten fest benannten Startschritte. Die Position zählt nach dem Sollinventar der jeweiligen Gruppe, zuerst Speicherfälle und danach Bedienfälle. Eine leere Liste belegt weder einen erfolgreichen Start noch einen Absturz. Manche Testwege erzeugen keine Startmarken.
 
 FEHLERBAUM-V1 enthält bei einem Xcode-Fehlercode die verfügbaren Zähler für das gewählte Gerät und die zugeordneten Positionen. Fehlende, doppelte, unbekannte und übersprungene Einträge werden getrennt ausgewiesen. Der Status im Fehlerbaum ist eine Einzelbeobachtung. Der Job bleibt gesperrt und schreibt keinen Erfolgsbeleg, auch wenn alle enthaltenen Fälle Passed melden. Bei einem Hänger ohne Ergebnisbündel steht nur die letzte beobachtete Startphase zur Verfügung.
 
-## Wiederaufnahme bei a874b24
+## Wiederaufnahme bei 115e2a7
 
 Der [Test der Startaufrufe](../ipadfolgen/tippweg.py) prüft die gemeinsame Startfunktion und die Reihenfolge von Aufruf, Startbereitschaft und direktem Tippen. Er setzt testweise jede der 54 Stellen einzeln auf eine ungesicherte Suche zurück. Hinzu kommen vier Veränderungen der gemeinsamen Funktion. Beim ersten Öffnen der leeren Lernreise wird die Klassenauswahl geprüft. Nach einem Neustart darf sich auch eine offene Aufgabe melden. Die Rückwege aus Profilwahl und Schreibblatt starten die App nicht erneut.
 

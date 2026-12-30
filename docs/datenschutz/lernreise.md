@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
+
+[Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-115e2a7.md)
+
+Die Tagesauswahl berechnet die Zeit bis zur nächsten Änderung lokal aus der Geräteuhr und den vorhandenen Einträgen des aktiven Profils. Der Zeitpunkt für die Aktualisierung ist Teil der Ansicht. Es entsteht kein zusätzlicher gespeicherter Lernverlauf. Es gibt dafür keine Mitteilung an einen Server und keine lokale Benachrichtigung. Die Ansage nach einer Eingabeübung beschreibt die Abfolge der Handlungen und leitet daraus keine Diagnose ab.
+
 ## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
 
 [Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-a874b24.md)
