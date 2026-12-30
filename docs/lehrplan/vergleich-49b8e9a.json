@@ -1,0 +1,40 @@
+{
+  "projekt": "mrdevn4ever-sys/learning-game-m",
+  "stand": "49b8e9ad7fdf8870b08dda94dd4e370c667cd296",
+  "baum": "4b61d5353ea69f73d52027f453b720eab66e3adc",
+  "datum": "2026-12-30",
+  "verfahren": "GitHub Compare, erste und letzte Seite mit je einem Commit. Zusammenfassung der Antwortfelder ohne Namen und E-Mail-Adressen.",
+  "hinweis": "Getrennte Online-Beobachtung. Keine unabhängige Freigabe und kein lokaler Nachweis der Abstammung durch den Baumexport.",
+  "vergleiche": [
+    {
+      "name": "Basis",
+      "vorgänger": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "gemeinsameBasis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "vor": 745,
+      "zurück": 0,
+      "endstand": "49b8e9ad7fdf8870b08dda94dd4e370c667cd296",
+      "baum": "4b61d5353ea69f73d52027f453b720eab66e3adc",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2...49b8e9ad7fdf8870b08dda94dd4e370c667cd296?per_page=1&page=745"
+    },
+    {
+      "name": "Heft",
+      "vorgänger": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "gemeinsameBasis": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "vor": 725,
+      "zurück": 0,
+      "endstand": "49b8e9ad7fdf8870b08dda94dd4e370c667cd296",
+      "baum": "4b61d5353ea69f73d52027f453b720eab66e3adc",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/1ce15ff878cd82b2d4e39aab701671ce758a55f9...49b8e9ad7fdf8870b08dda94dd4e370c667cd296?per_page=1&page=725"
+    },
+    {
+      "name": "Werkzeuge",
+      "vorgänger": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "gemeinsameBasis": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "vor": 714,
+      "zurück": 0,
+      "endstand": "49b8e9ad7fdf8870b08dda94dd4e370c667cd296",
+      "baum": "4b61d5353ea69f73d52027f453b720eab66e3adc",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/4f8bc662dc79ff93f21bb9c3eac1fffd7599734c...49b8e9ad7fdf8870b08dda94dd4e370c667cd296?per_page=1&page=714"
+    }
+  ]
+}
