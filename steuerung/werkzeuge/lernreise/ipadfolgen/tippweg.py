@@ -13,6 +13,63 @@ def abschnitt(text, anfang, ende):
     return text[text.index(anfang):text.index(ende, text.index(anfang))]
 
 
+
+def einstiege(s):
+    """Geprüfte Kaltstarts, getrennt von Rückwegen aus bereits offenen Ansichten."""
+    frisch = abschnitt(s, "@MainActor private func start() -> XCUIApplication {",
+                       "@MainActor private func öffneLernreiseBeimStart(")
+    start = abschnitt(s, "@MainActor private func öffneLernreiseBeimStart(",
+                      "@MainActor private func prüfeKlassenauswahl(")
+    if not (frisch.index("öffneLernreiseBeimStart(app)") < frisch.index("prüfeKlassenauswahl(app)")
+            < frisch.index("return app")):
+        raise ValueError("Klassenauswahl vor dem Start")
+    schritte = ('print("ChnobelEinstieg1|start")', "app.launch()", "app.prüfeReiseheftStart()",
+                'print("ChnobelEinstieg1|tap")', 'app.buttons["station-lernreise"].tap()')
+    if (any(start.count(z) != 1 for z in schritte)
+            or any(x in start for x in ("launchArguments", "UUID(", "XCUIApplication()", "swipe", "tippe("))
+            or [start.index(z) for z in schritte] != sorted(start.index(z) for z in schritte)):
+        raise ValueError("Startfolge, unverändertes Profil oder direkte Bedienung fehlt")
+    zeilen = [t.strip() for t in s.splitlines() if t.strip() and not t.strip().startswith("//")]
+    anzahl = zeilen.count("öffneLernreiseBeimStart(app)")
+    if anzahl < 54:
+        raise ValueError("Ein geprüfter Erst- oder Wiederaufruf fehlt")
+    # Die beiden Rückwege nach Profilwahl und Schreibblatt starten keine App.
+    tipps = [zeilen[i - 1] for i, t in enumerate(zeilen) if t == 'tippe("station-lernreise", app)']
+    if tipps != ['tippe("profil-original", app)',
+                 'XCTAssertTrue(element("blatt-bestaetigt", app).waitForNonExistence(timeout: 8))']:
+        raise ValueError("Ungeprüfte Suche nach der Starttaste")
+    return anzahl
+
+
+def gegenproben(s):
+    anzahl = einstiege(s)
+    aufruf = "öffneLernreiseBeimStart(app)"
+    fehler = 0
+    pos = -len(aufruf)
+    for _ in range(anzahl):
+        # Jeweils nur eine Stelle ändern, auch beim Erststart.
+        pos = s.index(aufruf, pos + len(aufruf))
+        probe = s[:pos] + 'app.launch()\n        tippe("station-lernreise", app)' + s[pos + len(aufruf):]
+        try:
+            einstiege(probe)
+        except ValueError:
+            fehler += 1
+        else:
+            raise ValueError("Fehlender Startruf übersehen")
+    start = s.index("@MainActor private func öffneLernreiseBeimStart(")
+    vorher, ab = s[:start], s[start:]
+    for ersatz in ("", "app.launchArguments = []\n        app.prüfeReiseheftStart()",
+                   "app.prüfeReiseheftStart()\n        app.launch()",
+                   'tippe("station-lernreise", app)'):
+        try:
+            einstiege(vorher + ab.replace("app.prüfeReiseheftStart()", ersatz, 1))
+        except ValueError:
+            fehler += 1
+        else:
+            raise ValueError("Fehlerhafter gemeinsamer Start wurde akzeptiert")
+    return anzahl, fehler
+
+
 def erzeugen(quelle):
     s = quelle("LernmaterialUITests")
     for tests in [s, quelle("LernreiseUITests")]:
@@ -145,4 +202,5 @@ if __name__ == "__main__":
         ordner = "ChnobelUITests" if name.endswith("Tests") else "Chnobel/Views"
         return (app / ordner / (name + ".swift")).read_text(encoding="utf-8")
 
+    print("HEFTAUFRUFE-V1", *gegenproben(quelle("LernmaterialUITests")), file=sys.stderr)
     print(erzeugen(quelle))
