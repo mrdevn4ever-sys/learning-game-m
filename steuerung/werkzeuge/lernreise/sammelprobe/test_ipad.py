@@ -121,6 +121,7 @@ class IPad(unittest.TestCase):
         self.assertIn("49b8e9ad7fdf8870b08dda94dd4e370c667cd296", paare)
         self.assertIn("3a9e3426ba2f4af3a03652ac4696834cf18fb9dc", paare)
         self.assertIn("ba9ea062078e2a2f747af4a418a09e449751ac84", paare)
+        self.assertIn("775827cc498714f7cfccf4585a687d1f4a9487e7", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
@@ -297,14 +298,14 @@ class IPad(unittest.TestCase):
     def test_beide_swift_berichte_aus_demselben_bau(self):
         schritte = self.jobs["pakete"]["steps"]
         block, = [s["run"] for s in schritte if "paketlauf.sh" in s.get("run", "")]
-        self.assertIn('{"packages": 2424, "swiftdata": 57, "ui": 265}', self.text)
-        self.assertEqual(self.text.count("cd723628d1af75bae88c4b03dc611812ef848a408a4944a97a2f29b7f1b1d94e"), 4)
+        self.assertIn('{"packages": 2430, "swiftdata": 57, "ui": 266}', self.text)
+        self.assertEqual(self.text.count("9a323e4ab690936ba32456ed1b92d7245411bf236f1fdc3d635ac5edb276f893"), 4)
         self.assertIn('test "$(swift --version)" = "$(xcrun swift --version)"', block)
         self.assertEqual(block.count('bash "$skript" "$RUNNER_TEMP/Swiftberichte"'), 1)
         self.assertEqual(block.count('result = pakete(ordner / "gesamt.xml", '
                                      'ordner / "gesamt-swift-testing.xml", json.loads(raw)["packages"])'), 1)
         self.assertIn('ordner = temp / "Swiftberichte"', block)
-        self.assertIn('hashlib.sha256(raw).hexdigest() != "cd723628d1af75bae88c4b03dc611812ef848a408a4944a97a2f29b7f1b1d94e"', block)
+        self.assertIn('hashlib.sha256(raw).hexdigest() != "9a323e4ab690936ba32456ed1b92d7245411bf236f1fdc3d635ac5edb276f893"', block)
         self.assertNotIn("xcrun swift test", block)
         self.assertNotIn("--filter", block)
 
@@ -361,15 +362,26 @@ class IPad(unittest.TestCase):
                                 "vorher": "cb7fd963ae46824a182ebfef080c58561e84c9b0",
                             }[quelle])
 
+    def test_erste_zwoelfergruppe_behaelt_ihren_altstand(self):
+        alt = "ba9ea062078e2a2f747af4a418a09e449751ac84"
+        start, tablet = [(ipad.ORDNER / f"{art}-{alt[:7]}.yml").read_bytes() for art in ("start", "ipad")]
+        _, text = ipad.verbinden(start, tablet, produkt=alt)
+        self.assertIn("Jede der 322 Identitäten", text)
+        self.assertIn("test_registered_ui.py 265", text)
+        self.assertIn('{"packages": 2424, "swiftdata": 57, "ui": 265}', text)
+        self.assertEqual(text.count("cd723628d1af75bae88c4b03dc611812ef848a408a4944a97a2f29b7f1b1d94e"), 4)
+        self.assertEqual(ipad.lesen(text)["env"]["WERKZEUG"], "a1f6c581d4b1619c41cbd10af622b0c527d630b7")
+
     def test_zwoelfte_folge_mit_eigener_kennung(self):
-        self.assertEqual(ipad.PRODUKT, "ba9ea062078e2a2f747af4a418a09e449751ac84")
+        self.assertEqual(ipad.PRODUKT, "775827cc498714f7cfccf4585a687d1f4a9487e7")
         self.assertEqual(self.jobs["folge12"]["needs"], ["pakete", "einstieg", "folge9"])
-        self.assertEqual(self.daten["env"]["WERKZEUG"], "a1f6c581d4b1619c41cbd10af622b0c527d630b7")
-        self.assertIn("Jede der 322 Identitäten", self.text)
-        self.assertIn("test_registered_ui.py 265", self.text)
+        self.assertEqual(self.daten["env"]["WERKZEUG"], "ddf976c0ba0f055d59d5e28de917fb1efb54280d")
+        self.assertIn("Jede der 323 Identitäten", self.text)
+        self.assertIn("test_registered_ui.py 266", self.text)
         self.assertIn("test_jahresangaben.py -v", self.text)
         for a, b in [(b"folge12:", b"folge11:"), (b"lauf.py 12", b"lauf.py 11"),
-                     (b"folge11, folge12]", b"folge11]"), (b"322 Identit", b"318 Identit")]:
+                     (b"folge11, folge12]", b"folge11]"), (b"323 Identit", b"318 Identit"),
+                     (b"323 Identit", b"322 Identit"), (b"registered_ui.py 266", b"registered_ui.py 265")]:
             self.assertIn(a, self.roh[1])
             with self.assertRaisesRegex(ValueError, "Vorlage"):
                 ipad.verbinden(self.roh[0], self.roh[1].replace(a, b))

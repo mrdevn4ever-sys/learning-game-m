@@ -75,6 +75,10 @@ class Bestand(unittest.TestCase):
         job = plan["jobs"]["inventar"]
         plan["jobs"] = {"inventar": job}
         job["steps"].extend(self.plan["jobs"]["inventar"]["steps"])
+        job["steps"].append({"run": (
+            'wert = hashlib.sha256(roh).hexdigest()\n'
+            f'if wert != "{self.hash}":\n'
+            '    raise SystemExit("Abweichende Testdefinitionen")\n')})
         return yaml.safe_dump(plan, sort_keys=False).encode()
 
     def test_einzelvorlage_prueft_anzahl_quelle_und_paketlauf(self):
@@ -91,6 +95,18 @@ class Bestand(unittest.TestCase):
             bestand.prüfe_einzeln(roh, summe, self.daten, "3" * 40)
         with self.assertRaisesRegex(ValueError, "Eingabe"):
             bestand.prüfe_einzeln(roh, "0" * 64, self.daten, self.stand)
+
+    def test_einzelvorlage_bindet_methodeninhalt_und_stoppt_bei_abweichung(self):
+        roh = self.einzelne_vorlage()
+        for alt, neu in [(self.hash.encode(), b"7" * 64), (b"raise SystemExit", b"print"),
+                         (b"if wert !=", b"if wert =="), (b"sha256(roh)", b"sha256(alt)")]:
+            falsch = roh.replace(alt, neu)
+            self.assertNotEqual(roh, falsch)
+            with self.subTest(alt=alt), self.assertRaisesRegex(ValueError, "Inventar"):
+                bestand.prüfe_einzeln(falsch, sha256(falsch).hexdigest(), self.daten, self.stand)
+        self.daten["packages"]["definitions"][0]["definitionSha256"] = "4" * 64
+        with self.assertRaisesRegex(ValueError, "Inventar"):
+            bestand.prüfe_einzeln(roh, sha256(roh).hexdigest(), self.daten, self.stand)
 
     def test_einzelvorlage_liefert_keinen_gesamtbefund(self):
         with TemporaryDirectory() as d:

@@ -41,7 +41,17 @@ def prüfe_einzeln(roh, summe, inventar, produkt):
     plan, _ = vorlage(roh, summe, {"inventar"})
     paketlauf(plan)
     fordere(plan["env"]["STAND"] == produkt, "Falscher Produktstand")
-    return inventarwerte(plan["jobs"], inventar, produkt, ("inventar",))
+    ergebnis = inventarwerte(plan["jobs"], inventar, produkt, ("inventar",))
+    # Gleiche Anzahlen bei verändertem Methodeninhalt genügen nicht.
+    zeilen = zeilen_von(plan["jobs"], "inventar")
+    stelle = 'wert = hashlib.sha256(roh).hexdigest()'
+    fordere(zeilen.count(stelle) == 1, "Inventarmessung fehlt oder ist doppelt")
+    i = zeilen.index(stelle)
+    vorgabe = f'if wert != "{ergebnis[1]}":'
+    fordere([z for z in zeilen if z.startswith("if wert !=")] == [vorgabe] and
+            zeilen[i + 1:i + 3] == [vorgabe, 'raise SystemExit("Abweichende Testdefinitionen")'],
+            "Inventar der Einzelvorlage stimmt nicht mit der Messung überein")
+    return ergebnis
 
 
 def zeilen_von(jobs, name):
