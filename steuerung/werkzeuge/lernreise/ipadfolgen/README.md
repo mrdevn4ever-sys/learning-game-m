@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Plan](../../../../docs/lehrplan/ipadfolgen-5ce61a6.json) · [Betrieb und 19 Bedienfälle](vorlagen/mess-5ce61a6.yml) · [Elf Gruppen](vorlagen/ipad-5ce61a6.yml)
+
+Die ersten neun Gruppen enthalten je 24 Bedienfälle. Gruppe 10 und 11 enthalten je 20. Alle 308 früheren Zuordnungen bleiben erhalten. Neu sind der Fachwechsel mit leerem Blatt und der Wechsel aus der leeren Wiederholungsliste. Die erste Probe zu den Kurzantworten prüft auch die Verwechslung des richtigen Billettwerts mit einer Fehlerrückmeldung. Die Zeitgrenzen der Einzelaufrufe bleiben unverändert. Das maximale Prozessbudget der 19 Bedienfälle liegt bei 218 Minuten. Der Schritt hat 230 Minuten. Die gesamte Diagnose hat 335 Minuten. Die [iPad-Diagnose mit 19 Bedienfällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52646110274) ist angemeldet. Es liegt noch kein Ergebnis vor.
+
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Plan](../../../../docs/lehrplan/ipadfolgen-350fcba.json) · [Betrieb und 15 Bedienfälle](vorlagen/mess-350fcba.yml) · [Elf Gruppen](vorlagen/ipad-350fcba.yml)
 
 Die ersten neun Gruppen enthalten je 24 Bedienfälle. Die Gruppen 10 und 11 enthalten je 19. Alle bisherigen Zuordnungen bleiben bestehen. Die Einzelprobe ergänzt die neun bestehenden Fälle um zwei zum Schreibstart, einen zum Sprachwechsel, einen zur Wiederaufnahme beider Fahrten und zwei zu den neuen Zählbildern. 29 nachgebildete Läufe prüfen die Auswertung. Die [gezielte iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52642970362) ist angemeldet. Das Ergebnis steht aus. Der Gesamtlauf für diesen Stand ist noch offen.

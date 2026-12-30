@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
+
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Umfang](lehrplan/themenwahl-5ce61a6.md)
+
+Die Fachwahl und die Hinweise zur Rückkehr verwenden eigene Texte. Die Aufgaben zu Billetten, Lift und Anlauten stammen aus dem vorhandenen Katalog. Die Symbole line.3.horizontal.decrease.circle, arrow.counterclockwise und exclamationmark.triangle werden über SwiftUI aufgerufen. Keine neuen Bild-, Schrift- oder Tondaten.
+
 ## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
 
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Umfang](lehrplan/zaehlbilder-350fcba.md)

@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
+
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](themenwahl-5ce61a6.md)
+
+1. Hausaufgaben öffnen, «Selbst antworten» und Deutsch in Klasse 1 wählen. Die Lautfrage mit «Fisch» beantworten. Der vollständige Ausdruck bleibt ungewertet. Beim Verlassen mit offenem Text zuerst «Weiterarbeiten» wählen. Der Text muss noch da sein. Die Lösung zum Vergleich öffnen und zur Themenliste zurückkehren. Die Lautfrage muss sofort erreichbar und als zuletzt geöffnet erkennbar sein.
+2. Mathematik wählen, die Liftfrage öffnen und zur Liste zurückgehen. Über «Alle Fächer» erneut zur Lautfrage. Keine frühere Eingabe, Skizze, Lösung oder Bewertung darf erscheinen. Wiederholen mit Tastatur, VoiceOver, Schaltersteuerung und grosser Schrift. Prüfen, ob die Markierung nach Verlassen der Themenliste verschwunden ist.
+3. Im Tagesziel Mathematik und das Thema mit dem Lift wählen. Nur die fälligen Wiederholungen zeigen. Bei einem neuen Profil fehlt ein Termin. «Jetzt frei üben» muss zum gewählten Thema zurückführen. Erst 7 und dann 6 eingeben. Der zweite Befund muss passen. Im Rückblick muss die Abweichung des ersten Eintrags erhalten bleiben. Der Termin erscheint im Mathematikfilter und verschwindet beim Wechsel zu Deutsch.
+4. In einem frischen Profil die Billettfrage direkt mit 1 lösen. Die erste gewertete Antwort muss als passend bezeichnet werden. Das Einstiegsbeispiel mit Puppen bleibt auch bei empfohlener Knacknuss erreichbar. Ein bloss abgelegtes Tagesziel darf den Termin der Kurzaufgabe nicht entfernen.
+5. Eine bestätigte Wiederholung in einem anderen Fach fällig werden lassen. Die Wechselmöglichkeit muss alle fälligen Themen zeigen und den Zeitfilter beibehalten. Auf einem synthetischen Profil mit fehlender Zeitangabe keinen Termin erfinden. Bei einem fehlenden Katalog den Ladehinweis prüfen.
+
 ## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
 
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](zaehlbilder-350fcba.md)

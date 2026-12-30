@@ -1,5 +1,15 @@
 # Blocker
 
+## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
+
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](../docs/lehrplan/themenwahl-5ce61a6.md)
+
+Im [neunten Teil von 3fe424a](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162854931168) scheiterten der erneute Aufruf der Deutschaufgabe und die Anzeige der leeren Wiederholungsliste. Die [Fehlermail](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) betraf ebenfalls den Deutschweg sowie die Skizzenfläche und eine Laufzeitdiagnose. Die alte Zeilennummer belegt die Stelle des Abbruchs, keine gemeinsame technische Ursache. Der neue Stand prüft die Erreichbarkeit ohne Wischen, die Kennzeichnung des letzten Themas, die Eingabe auf dem neuen Blatt und den Wechsel aus der leeren Liste. Die [iPad-Diagnose mit 19 Bedienfällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52646110274) ist angemeldet. Es liegt noch kein Ergebnis vor.
+
+[Der erste Quellenabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644651790/job/162914746087) erkannte die bedingt gesetzte Kennung tag-leer nicht. Die Ausgaben für eine leere Liste und einen Ladefehler haben jetzt getrennte feste Kennungen. Der unveränderte Test bestand.
+
+Die vier Pflichtprüfungen auf main einschliesslich der Sperre wegen der drei archivierten Fehlbefunde sind weiter aktiv. Schutzdetails ergaben HTTP 403. Die Abfragen zu release-internal und zur Liste der Schlüsselnamen ergaben HTTP 400. Die Schnittstelle bestätigt keinen Signierzugriff. Keine Zusammenführung und kein Upload.
+
 ## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
 
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](../docs/lehrplan/zaehlbilder-350fcba.md)

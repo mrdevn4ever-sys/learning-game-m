@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
+
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](../lehrplan/themenwahl-5ce61a6.md)
+
+Die Themenliste im Hausbereich hält Fach, aktuelle Auswahl und letzte Themenkennung nur während dieser Ansicht. Der Besuchszähler unterscheidet zwei Öffnungen derselben Frage. Er ist weder Profilkennung noch Lernprotokoll. Das temporäre Übungsheft wird beim erneuten Öffnen nicht übernommen. Kein Termin wird in das persönliche Reisebuch geschrieben. Im Tagesziel stammen die angezeigten Zeiten aus vorhandenen Heftangaben und der Geräteuhr. Die neue Auswahl erzeugt keine zusätzliche Leistungsangabe. Die Gegenproben lesen feste Eingaben aus dem öffentlichen Testcode. Die Geräteablage und der Wechsel in den Hintergrund bleiben Gegenstand der Apple-Prüfung.
+
 ## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
 
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](../lehrplan/zaehlbilder-350fcba.md)

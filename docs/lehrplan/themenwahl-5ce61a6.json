@@ -1,0 +1,115 @@
+{
+  "produkt": "5ce61a66245d4680a2e964c5b211b7d4fd41dc84",
+  "baum": "0ad6d5a550e73fa1a2879684fe4eba53855b7a1a",
+  "inventar": "5c8e5b13def22833dc772e0652dea96c7bb58089f0003ed2a60948911531514b",
+  "werkzeuge": "2118b7a22de1bf6074dc2557de285614744ee4a7",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644994584/job/162915895256",
+      "tests": 2148,
+      "suiten": 198
+    },
+    "themen": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644994584/job/162915895256",
+      "aufgaben": 147,
+      "proKanton": {
+        "LU": 142,
+        "BE": 143
+      },
+      "fachKlassen": 120,
+      "profile": 12,
+      "eingaben": [
+        [
+          "Billette",
+          "1"
+        ],
+        [
+          "Stockwerk",
+          "7",
+          "6"
+        ]
+      ],
+      "fehlendesAngebot": true,
+      "getrennteZeitpunkte": true
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644994584/job/162915895353",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644994584/job/162915895256",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52645518154/job/162917673394",
+      "werkzeugtests": 91,
+      "nativ": 54,
+      "ui": 256,
+      "appleGesamtlaufAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52645518154/job/162917673906",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52645518154/job/162917673394",
+      "bezug": "auftragsabgleich-5ce61a6.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162854931168",
+      "fehler": [
+        "Wiederkehr zur Deutschaufgabe",
+        "Leerer Filter für fällige Wiederholungen"
+      ],
+      "zeilen": [
+        1754,
+        1787
+      ],
+      "erfolgreichLautKonsole": 18,
+      "abnahme": false
+    },
+    {
+      "produkt": "860c7dfd510f9fcc404fce44732880a16bf05a36",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644651790/job/162914746087",
+      "fehler": [
+        "Die feste Kennung tag-leer fehlte in der Quellprüfung."
+      ],
+      "abnahme": false
+    },
+    {
+      "produkt": "a47a9982a988928c6bd3ca2143e2d9eaf85d19cd",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/162754321203",
+      "fehler": [
+        "Skizzenfläche nach dem Öffnen nicht gefunden"
+      ],
+      "zeilen": [
+        911
+      ],
+      "erfolgreichLautKonsole": 20,
+      "abnahme": false
+    }
+  ]
+}

@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
+
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](../docs/lehrplan/themenwahl-5ce61a6.md)
+
+Beim freien Üben im Hausbereich kehrt das Kind zum Thema zurück. Das nächste Blatt ist leer. Die Tagesziele behalten bei einem leeren Wiederholungsfilter die eigene Wahl. Sie nennen den nächsten verlässlichen Termin und weisen auf fällige Themen in anderen Fächern hin.
+
+[2’148 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52644994584/job/162915895256) und [91 Prüfungen für die Geräteabläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52645518154/job/162917673394) bestanden. Die [iPad-Diagnose mit 19 Bedienfällen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52646110274) ist angemeldet. Es liegt noch kein Ergebnis vor. Am selben Stand bleiben unter anderem der vollständige Apple-Lauf, die unabhängigen Nachweise und der signierte, verarbeitete interne TestFlight-Build offen.
+
 ## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
 
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](../docs/lehrplan/zaehlbilder-350fcba.md)

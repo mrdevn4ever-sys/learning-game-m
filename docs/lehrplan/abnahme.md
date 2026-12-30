@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
+
+[Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](themenwahl-5ce61a6.md)
+
+Die Themenwahl deckt im Modell 147 verschiedene Kurzaufgaben ab. Im Profil Luzern sind es 142, im deutschsprachigen Bern 143. Die Summe von 285 zählt gemeinsame Aufgaben in beiden Profilen. Die [64 Jahresaufträge](auftragsabgleich-5ce61a6.json) und 25 Nachfolgekarten pro Profil sind ein getrennter Nachweis. Die [Geräteplanung](ipadfolgen-5ce61a6.json) enthält 54 native und 256 Bedienfälle. Die unabhängige Prüfung der inhaltlichen Tiefe, der Zugänglichkeit und der 13 Kriterien bleibt offen.
+
 ## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
 
 [Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](zaehlbilder-350fcba.md)

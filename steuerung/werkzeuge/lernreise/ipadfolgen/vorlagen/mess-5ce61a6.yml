@@ -1,0 +1,116 @@
+name: Chnobel · Themenwahl, Wiederholung und Bildhinweise ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-themenwahl-mess-186c]
+concurrency:
+  group: chnobel-lernreise-ipad-betriebsprobe-v1
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: '2118b7a22de1bf6074dc2557de285614744ee4a7'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  betrieb:
+    runs-on: macos-26
+    timeout-minutes: 335
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '5ce61a66245d4680a2e964c5b211b7d4fd41dc84'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '2118b7a22de1bf6074dc2557de285614744ee4a7'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: vorher
+          persist-credentials: false
+          sparse-checkout: produkt/App/ChnobelUITests
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '5ce61a66245d4680a2e964c5b211b7d4fd41dc84'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Grenzen, Marker, Unterbrüche und Quellbindung prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          cd app
+          test "$(git -C ../vorher rev-parse HEAD)" = 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          node --version
+          werk=../quelle/steuerung/werkzeuge/lernreise/betrieb
+          datei=produkt/App/ChnobelUITests/ReiseheftUITests.swift
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"
+          node "$werk/test_bildproben.cjs" | grep -Fx "BILDPROBEN-TEST-V7 19 41"
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs | tee "$RUNNER_TEMP/marken"
+          grep -Fx 'BETRIEBSWEGE-V1 5 14 7 20 1' "$RUNNER_TEMP/marken"
+          echo 'Stand 5ce61a66245d4680a2e964c5b211b7d4fd41dc84 mit Inventar 5c8e5b13def22833dc772e0652dea96c7bb58089f0003ed2a60948911531514b'
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        id: bau
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          udid=$(python - "$RUNNER_TEMP/devices.json" <<'PY'
+          import json, re, sys
+          devices = json.load(open(sys.argv[1]))["devices"]
+          pads = [(tuple(map(int, v.split("iOS-")[-1].split("-"))), d["udid"])
+                  for v, items in devices.items() if re.search(r"iOS-\d+(-\d+)*$", v)
+                  for d in items if d["isAvailable"] and ".iPad-" in d["deviceTypeIdentifier"]]
+          if not pads or max(pads)[0][0] < 18:
+              raise SystemExit("Kein passendes iPad verfügbar")
+          print(max(pads)[1])
+          PY
+          )
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Alle vier Betriebsproben am frisch gebauten Projekt ausführen
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          cd app
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/simulator.cjs '5ce61a66245d4680a2e964c5b211b7d4fd41dc84'
+      - name: 19 Bedienfälle mit Hausaufgaben und Tagesziel am selben Build prüfen
+        if: ${{ !cancelled() && steps.bau.outcome == 'success' }}
+        timeout-minutes: 230
+        run: |
+          set -euo pipefail
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C quelle status --porcelain)"
+          cd app
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/bildproben.cjs '5ce61a66245d4680a2e964c5b211b7d4fd41dc84'
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '5ce61a66245d4680a2e964c5b211b7d4fd41dc84'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
