@@ -94,6 +94,17 @@ public struct Freiheft: Sendable, Equatable {
             abgaben.first?.befund.passt != true || abgaben.first?.hilfen != 0 || vorlesen || formhinweis || formhilfe || eindruck == .unsicher
         }
 
+        var hilfenBeimVergleich: String? {
+            guard selbstVerglichen else { return nil }
+            return "Beim Vergleich · Hilfestufe \(hilfen) von 2." + (vorlesen ? " Vorlesen angefragt." : "")
+        }
+
+        var angabeZurZweitenAufgabe: String? {
+            guard wechsel else { return nil }
+            if let eindruck { return "Eigene Angabe · " + eindruck.text }
+            return "Zur zweiten Aufgabe ist keine eigene Einschätzung eingetragen."
+        }
+
         public var text: String { beschreibung(mitNachtrag: true) }
 
         // Die offene Ansicht zeigt später angeforderte Hilfen sofort.
@@ -113,6 +124,7 @@ public struct Freiheft: Sendable, Equatable {
             }
             if selbstVerglichen {
                 sätze.append("Lösung zum eigenen Vergleich geöffnet. Keine weitere Eingabe bewertet.")
+                if mitNachtrag, let hilfenBeimVergleich { sätze.append(hilfenBeimVergleich) }
             }
             if formhinweis && abgaben.last?.formhinweis != true {
                 sätze.append("Du hast einen Hinweis zur Antwortform angefragt.")
@@ -122,7 +134,7 @@ public struct Freiheft: Sendable, Equatable {
             }
             if abgaben.isEmpty && !fertig { sätze.append("Noch keine bestätigte Eingabe.") }
             if wechsel { sätze.append("Vergleich zur zweiten Aufgabe geöffnet.") }
-            if let eindruck { sätze.append("Eigene Angabe · " + eindruck.text) }
+            if let angabeZurZweitenAufgabe { sätze.append(angabeZurZweitenAufgabe) }
             return sätze.joined(separator: " ")
         }
 
@@ -145,9 +157,7 @@ public struct Freiheft: Sendable, Equatable {
                 zeilen.append("Die Anfrage zur Antwortform belegt keine Bearbeitung. Die Wahl in der Übung wird nicht gespeichert.")
             }
             if klärung.benutzt { zeilen.append(klärung.bericht) }
-            if selbstVerglichen {
-                zeilen.append("Beim Vergleich · Hilfestufe \(hilfen) von 2." + (vorlesen ? " Vorlesen angefragt." : ""))
-            }
+            if let hilfenBeimVergleich { zeilen.append(hilfenBeimVergleich) }
             zeilen.append("Andere Hilfen, Lösungsweg und selbstständige Anwendung bleiben offen.")
             return zeilen.joined(separator: "\n")
         }
@@ -198,7 +208,12 @@ public struct Freiheft: Sendable, Equatable {
     public func hinweis(_ ziel: String, ort: Reisekanton, jetzt: Int64 = Int64(Date().timeIntervalSince1970)) -> String {
         guard let b = letztes(ziel, ort: ort) else { return "Probiere eine Kurzaufgabe ohne Antwortvorschläge." }
         guard b.fertig else { return "Du kannst deine offene Kurzaufgabe fortsetzen." }
-        let weg = b.üben ? "Du kannst den Lösungsweg anschauen oder selbst noch einmal beginnen. " : ""
+        let weg: String
+        if b.wechsel && b.eindruck == nil {
+            weg = "Du kannst die zweite Aufgabe noch einschätzen. Das ist freiwillig. Wenn du neu anfängst, geht das für diesen Versuch nicht mehr. "
+        } else {
+            weg = b.üben ? "Du kannst den Lösungsweg anschauen oder selbst noch einmal beginnen. " : ""
+        }
         guard let ab = nächsterTag(b, jetzt: jetzt) else {
             return weg + "Der Zeitabstand ist unklar. Du kannst frei üben."
         }
@@ -210,9 +225,9 @@ public struct Freiheft: Sendable, Equatable {
         if b.üben {
             return weg + (jetzt >= ab ? "Laut Geräteuhr ist mindestens ein Tag vorbei." : "Probiere es nach einem Tag wieder.")
         }
-        return jetzt >= ab
+        return weg + (jetzt >= ab
             ? "Seit der Abgabe ist laut Geräteuhr mindestens ein Tag vorbei. Erkläre deinen Weg noch einmal."
-            : "Versuche die Aufgabe nach einem Tag noch einmal. Die Frage bleibt gleich."
+            : "Versuche die Aufgabe nach einem Tag noch einmal. Die Frage bleibt gleich.")
     }
 
     mutating func gerätezeit(_ zeit: Int64) {

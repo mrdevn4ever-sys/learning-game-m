@@ -467,4 +467,83 @@ struct HausblattTests {
         #expect(Auftragswort.ideen("Übersetze «weder rot noch grün».") == [.übersetzen])
         #expect(Auftragswort.ideen("Nenne zwei Tiere und zeichne eines.") == [.nennen, .zeichnen])
     }
+
+    @Test func wiederherstellbareStricheBrauchenEineRueckfrageAberKeinenSpeichereintrag() throws {
+        var geprüft = 0, geschützt = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for art in 0...2 {
+                    var alt = Hausblatt(kanton: ort, klasse: klasse)
+                    if art == 1 { alt.weg = "Ein kleiner Kreis" }
+                    if art == 2 { alt.skizze = Data([1, 2]) }
+                    for geändert in [false, true] {
+                        var blatt = alt
+                        if geändert { blatt.skizze = Data([1, 2, 3]) }
+                        let gespeichert = try JSONEncoder().encode(blatt)
+                        for zurück in [false, true] {
+                            let stand = blatt.schutz(gegenüber: alt, wiederherstellbar: zurück)
+                            #expect(stand.geändert == geändert && stand.wiederherstellbar == zurück)
+                            #expect(stand.rückfrage == (geändert || zurück))
+                            #expect(stand.erklärung.contains("Striche") == zurück)
+                            #expect(stand.erklärung.contains("Abbrechen") == zurück)
+                            if !geändert && zurück { geschützt += 1 }
+                            let kopie = try JSONDecoder().decode(Hausblatt.self, from: gespeichert)
+                            #expect(kopie == blatt && !kopie.schutz(gegenüber: blatt, wiederherstellbar: false).rückfrage)
+                            geprüft += 1
+                        }
+                    }
+                }
+            }
+        }
+        #expect(geprüft == 144 && geschützt == 36)
+        print("HAUSSTRICHE-V1", geprüft, geschützt)
+    }
+
+    @Test func erklaerenMitBildUndTextBleibtBeimAuftragswortUndOhneEigeneDaten() throws {
+        var beispiele = Set<String>(), fragen = Set<String>(), wechsel = Set<String>()
+        let wörter: [Auftragswort?] = [nil] + Auftragswort.allCases.map { Optional($0) }
+        var formen = 0, abgewiesen = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for wort in wörter {
+                    var leer = Hausblatt(kanton: ort, klasse: klasse)
+                    leer.auftrag = "Beispielaufgabe"
+                    leer.schlüssel = wort
+                    #expect(leer.erklärhilfe == nil)
+                    for art in 0...3 {
+                        var b = leer
+                        if art == 0 || art == 3 { b.weg = "Silbermond" }
+                        if art == 1 { b.fassung = "Waldvogel" }
+                        if art >= 2 { b.skizze = Data([3, 2, 1]) }
+                        let alt = b
+                        let h = try #require(b.erklärhilfe)
+                        let form: Hausblatt.Erklärhilfe.Form = art < 2 ? .text : (art == 2 ? .skizze : .zusammen)
+                        #expect(h.form == form && h.wort == wort && !h.einstieg.isEmpty)
+                        let text = [h.einstieg, h.frage, h.beispiel, h.wechsel].joined(separator: " ")
+                        #expect(!text.contains("Silbermond") && !text.contains("Waldvogel") && !text.contains("Beispielaufgabe"))
+                        #expect(!h.beispiel.isEmpty && h.frage.contains("?") && !h.wechsel.isEmpty)
+                        beispiele.insert(h.beispiel)
+                        fragen.insert(h.frage)
+                        wechsel.insert(h.wechsel)
+                        b.skizze = art >= 2 ? Data([8, 7]) : nil
+                        #expect(b.erklärhilfe == h)
+                        b.auftrag = "Eine andere Aufgabe"
+                        #expect(b.schlüssel == nil && b.erklärhilfe?.wort == nil)
+                        #expect(alt.weg == b.weg && alt.fassung == b.fassung)
+                        formen += 1
+                    }
+                    for eingabe in ["meine Adresse", "Jemand tut mir weh.", String(repeating: "x", count: 601)] {
+                        var b = leer
+                        b.weg = eingabe
+                        b.skizze = Data([1])
+                        #expect(b.hinweis != nil && b.erklärhilfe == nil)
+                        abgewiesen += 1
+                    }
+                }
+            }
+        }
+        #expect(wörter.count == 15 && beispiele.count == 15 && fragen.count == 30 && wechsel.count == 3)
+        #expect(formen == 720 && abgewiesen == 540)
+        print("HAUSERKLAEREN-V1", formen, abgewiesen, beispiele.count, fragen.count, wechsel.count)
+    }
 }

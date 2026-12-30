@@ -943,3 +943,116 @@ extension JahresmappeTests {
         #expect(pass.weiter.contains("6 Spalten") && pass.beispiel.hasPrefix("Zwei Schritte."))
     }
 }
+
+extension JahresmappeTests {
+    @Test func tonanzeigeTrenntFruehereUndUngeklaerteVersuche() throws {
+        let offen = "Bei einem weiteren Versuch ist unklar, ob der Ton gestartet ist."
+        let ja = "Bei einem Versuch ist der Ton gestartet."
+        let nein = "Ein Tonstart hat nicht geklappt."
+        for folge in [[false], [true], [true, false], [false, true]] {
+            var ton = Kapitelton()
+            for start in folge {
+                let anfrage = ton.beginnen()
+                let id = try #require(anfrage)
+                ton.antwort(id, gestartet: start)
+            }
+            let anfrage = ton.beginnen()
+            let ausstehend = try #require(anfrage)
+            let erwartet = (folge.contains(true) ? [ja] : []) + (folge.contains(false) ? [nein] : []) + [offen]
+            let text = erwartet.joined(separator: " ")
+            #expect(ton.stand?.anzeige == text)
+            ton.unterbrechen()
+            ton.antwort(ausstehend, gestartet: true)
+            #expect(ton.stand?.anzeige == text)
+            let neu = ton.beginnen()
+            let id = try #require(neu)
+            ton.antwort(id, gestartet: false)
+            #expect(ton.stand?.anzeige.contains(offen) == true)
+        }
+    }
+
+    /// Der Solltext stammt aus den Player-Ereignissen, ohne Rückgriff auf
+    /// Beleg.text, Blatt.bericht oder die vom Journal berechneten Kennzeichen.
+    @Test func jahrestonBleibtImElternberichtBeimRichtigenVersuch() throws {
+        enum Ereignis { case start, fehler, offen, fehlt }
+        let grenze = " Ob das Kind zugehört oder den Inhalt verstanden hat, bleibt offen."
+        let ohne = "Kein Tonbeleg bei Übergabe zur Kontrollfrage."
+        let ja = "Ton gestartet"
+        let nein = "Start fehlgeschlagen"
+        let offen = "Anfrage ohne bestätigtes Ergebnis"
+        let fälle: [([Ereignis], String)] = [
+            ([], ohne), ([.fehlt], "Keine passende Stimme verfügbar."),
+            ([.start], ja + "." + grenze), ([.fehler], nein + "."), ([.offen], offen + "."),
+            ([.fehler, .start], ja + " · " + nein + "." + grenze),
+            ([.start, .offen], ja + " · " + offen + "." + grenze),
+            ([.fehler, .offen], nein + " · " + offen + "."),
+            ([.start, .fehler, .offen], ja + " · " + nein + " · " + offen + "." + grenze)
+        ]
+        let gelesen = "Lesefassung vor der Kontrollfrage geöffnet."
+        let zu = "Lesefassung vor der Kontrollfrage nicht geöffnet."
+        let präfix = "Hörbeispiel · "
+        var profile = 0, verläufe = 0, berichte = 0
+        func prüfen(_ h: Lernreise, _ erwartet: [String]) throws {
+            let auszug = try #require(h.bericht(teile: [.jahr]))
+            for text in [auszug, h.bericht()] {
+                let zeilen = text.components(separatedBy: "\n").filter {
+                    $0.hasPrefix(präfix) || $0.hasPrefix("Lesefassung vor der Kontrollfrage")
+                }
+                #expect(zeilen == erwartet)
+                berichte += 1
+            }
+        }
+
+        for a in Jahresauftrag.alle where a.fach == .englisch || a.fach == .franzoesisch {
+            for ort in Reisekanton.allCases where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                profile += 1
+                let id = K(ort, a.id, 1)
+                let neu = K(ort, a.id, 2)
+                for (folge, meldung) in fälle {
+                    for lesen in [false, true] {
+                        var h = Lernreise()
+                        let aktiv = h.anwenden(.profil(ort, a.stufe), zeit: 1)
+                        try #require(aktiv)
+                        tun(&h, id, .öffnen)
+                        if lesen { tun(&h, id, .mitlesen) }
+                        var ton = Kapitelton()
+                        for e in folge {
+                            if e == .fehlt { ton.stimmeFehlt(); continue }
+                            let anfrage = ton.beginnen()
+                            let nr = try #require(anfrage)
+                            if e != .offen { ton.antwort(nr, gestartet: e == .start) }
+                        }
+                        let lesetext = lesen ? gelesen : zu
+                        try prüfen(h, [lesetext])
+                        tun(&h, id, .vorgehen(.offen, ton.stand))
+                        tun(&h, id, .wählen(0))
+                        let soll = [lesetext, präfix + meldung]
+                        try prüfen(h, soll)
+                        tun(&h, id, .wählen(1))
+                        tun(&h, id, .bestätigen)
+                        try prüfen(h, soll)
+                        for s in [S.einschätzen(.passt), .übertragen, .vergleichen, .rückblick(.üben)] {
+                            tun(&h, id, s)
+                        }
+                        // Die zweite Lesefassung und der Tonbeleg widersprechen
+                        // absichtlich den Angaben zum ersten Versuch.
+                        tun(&h, neu, .öffnen)
+                        if !lesen { tun(&h, neu, .mitlesen) }
+                        var zweite = Kapitelton()
+                        if folge.isEmpty {
+                            let anfrage = zweite.beginnen()
+                            let nr = try #require(anfrage)
+                            zweite.antwort(nr, gestartet: true)
+                        }
+                        tun(&h, neu, .vorgehen(.planen, zweite.stand))
+                        let zweiterTon = folge.isEmpty ? ja + "." + grenze : ohne
+                        try prüfen(h, soll + [lesen ? zu : gelesen, präfix + zweiterTon])
+                        verläufe += 1
+                    }
+                }
+            }
+        }
+        #expect(profile == 12 && verläufe == 216 && berichte == 1728)
+        print("JAHRESTON-V1", profile, verläufe, berichte)
+    }
+}

@@ -33,6 +33,105 @@ public struct Hausblatt: Codable, Sendable, Equatable {
         }
     }
 
+    /// Zurückgenommene Striche gehören nur zur offenen Zeichenfläche.
+    /// Ein Blattwechsel kann sie auch bei unverändertem Speicherstand verlieren.
+    public struct Entwurfsschutz: Equatable, Sendable {
+        public let geändert: Bool
+        public let wiederherstellbar: Bool
+        public var rückfrage: Bool { geändert || wiederherstellbar }
+
+        public var erklärung: String {
+            let striche = "Zurückgenommene Striche gehen verloren. Mit «Abbrechen» kannst du sie noch wiederherstellen."
+            if !geändert && wiederherstellbar { return striche }
+            let text = "Ungespeicherte Änderungen gehen verloren. Ein gespeichertes Blatt bleibt auf dem Gerät."
+            return wiederherstellbar ? text + " " + striche : text
+        }
+    }
+
+    public func schutz(gegenüber ursprung: Hausblatt, wiederherstellbar: Bool) -> Entwurfsschutz {
+        Entwurfsschutz(geändert: ursprung != self && (!ursprung.leer || !leer),
+                       wiederherstellbar: wiederherstellbar)
+    }
+
+    /// Die gesprochenen Anstösse verwenden nur feste Texte. Weder der
+    /// Wortlaut noch die Striche werden erkannt, beurteilt oder vorgelesen.
+    public struct Erklärhilfe: Hashable, Sendable {
+        public enum Form: Hashable, Sendable { case text, skizze, zusammen }
+        public let form: Form
+        public let wort: Auftragswort?
+        let anfang: Bool
+
+        public var einstieg: String {
+            switch form {
+            case .text:
+                anfang ? "Lies deinen Weg vor. Was hast du zuerst gemacht?"
+                       : "Lies deinen Weg. Welcher Schritt hilft jemandem, ihn nachzumachen?"
+            case .skizze:
+                anfang ? "Zeige auf eine Stelle in deiner Skizze. Was sieht man dort?"
+                       : "Zeige auf die wichtigste Stelle deiner Skizze. Was bedeutet sie für die Aufgabe?"
+            case .zusammen:
+                anfang ? "Lies deinen Text und zeige auf die passende Stelle im Bild."
+                       : "Verbinde einen Satz aus deinem Text mit der Skizze. Was zeigt das Bild zusätzlich?"
+            }
+        }
+
+        public var frage: String {
+            switch wort {
+            case .nennen: anfang ? "Was gehört dazu?" : "Woran erkennst du, dass jedes Beispiel zur Gruppe gehört?"
+            case .beschreiben: anfang ? "Wo ist das genau?" : "Welche Angabe braucht jemand, der die Sache nicht sieht?"
+            case .erklären: anfang ? "Was passiert danach?" : "Wie führt der erste Schritt zum nächsten?"
+            case .begründen: anfang ? "Warum denkst du das?" : "Welche Beobachtung stützt deine Meinung?"
+            case .vergleichen: anfang ? "Was ist gleich? Was ist anders?" : "Welche Eigenschaft prüfst du bei beiden Dingen?"
+            case .ordnen: anfang ? "Was kommt zuerst?" : "Welche Regel bestimmt die Reihenfolge?"
+            case .zeichnen: anfang ? "Was soll man im Bild finden?" : "Wie kann jemand die wichtigen Teile im Bild unterscheiden?"
+            case .berechnen: anfang ? "Was zählst du?" : "Was bedeutet die Zahl am Ende deiner Rechnung?"
+            case .schätzen: anfang ? "Was ist etwa gleich gross?" : "Welchen bekannten Wert kannst du zum Schätzen nutzen?"
+            case .prüfen: anfang ? "Wie findest du es noch einmal heraus?" : "Womit kannst du dein Ergebnis auf einem anderen Weg prüfen?"
+            case .markieren: anfang ? "Was zeigst du mit deiner Markierung?" : "Warum beginnt und endet deine Markierung genau dort?"
+            case .übersetzen: anfang ? "Welches Wort sagt dasselbe?" : "Welche Wörter dürfen in der anderen Sprache auf keinen Fall fehlen?"
+            case .untersuchen: anfang ? "Was hast du gesehen?" : "Was hast du beobachtet und was vermutest du nur?"
+            case .zusammenfassen: anfang ? "Was ist das Wichtigste?" : "Was muss man wissen, um den Inhalt in einem Satz zu verstehen?"
+            case nil: anfang ? "Was möchtest du zeigen?" : "Welche Stelle möchtest du noch genauer erklären?"
+            }
+        }
+
+        public var beispiel: String {
+            switch wort {
+            case .nennen: "Apfel und Birne gehören dazu. Beide sind Früchte."
+            case .beschreiben: "Der kleine Punkt liegt links neben dem grossen Kreis."
+            case .erklären: "Ich falte das Blatt in der Mitte. Die beiden Hälften liegen genau aufeinander."
+            case .begründen: "Ich nehme den breiten Weg, weil dort zwei Velos nebeneinander Platz haben."
+            case .vergleichen: "Beide Stifte sind blau. Der kurze Stift reicht nur bis zur Mitte des langen."
+            case .ordnen: "Ich beginne mit dem kürzesten Band. Jedes weitere ist länger."
+            case .zeichnen: "Die dicke Linie zeigt den Fluss. Der Pfeil zeigt, wohin das Wasser fliesst."
+            case .berechnen: "In zwei Nestern liegen je drei Eier. Drei und drei sind sechs Eier zusammen."
+            case .schätzen: "Ein Schritt von mir ist etwa einen halben Meter lang. Vier Schritte sind etwa zwei Meter."
+            case .prüfen: "Von sieben Steinen nehme ich zwei weg. Zu den fünf übrigen lege ich zwei zurück und zähle wieder sieben."
+            case .markieren: "In «Der Bus fährt am Morgen» markiere ich «am Morgen». Diese Wörter sagen mir, wann er fährt."
+            case .übersetzen: "Aus «eine Katze» dürfen beim Übersetzen keine zwei Katzen werden. Ich prüfe die Anzahl in beiden Sätzen."
+            case .untersuchen: "Ich sehe eine nasse Bank. Dass es geregnet hat, ist meine Vermutung."
+            case .zusammenfassen: "Der Ball rollt ins Gebüsch. Zwei Kinder suchen und finden ihn. Kurz gesagt finden sie den verlorenen Ball wieder."
+            case nil: "Ich zeige zuerst den Start und dann das Ziel. Der Pfeil dazwischen zeigt meinen Weg."
+            }
+        }
+
+        public var wechsel: String {
+            switch form {
+            case .text: "Zeige deinen Weg jetzt mit einer kleinen Zeichnung oder mit Dingen auf dem Tisch."
+            case .skizze: "Sag in einem Satz, was deine Skizze zeigt. Du kannst ihn auch auf dein Blatt schreiben."
+            case .zusammen: "Decke die Skizze ab. Kann jemand nach deinen Worten ein ähnliches Bild zeichnen?"
+            }
+        }
+    }
+
+    public var erklärhilfe: Erklärhilfe? {
+        guard hinweis == nil else { return nil }
+        let text = [weg, fassung].contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        guard text || skizze != nil else { return nil }
+        let form: Erklärhilfe.Form = skizze == nil ? .text : (text ? .zusammen : .skizze)
+        return Erklärhilfe(form: form, wort: schlüssel, anfang: klasse <= 2)
+    }
+
     public var lektion: Lernlektion? {
         guard let thema else { return nil }
         for fach in kanton.fächer(stufe: klasse) {

@@ -16,6 +16,14 @@ public struct Kapitelton: Sendable {
 
         public var anzeige: String {
             if ohneStimme { return "Für dieses Beispiel fehlt die Stimme. Öffne «Mitlesen»." }
+            // Ein früherer Versuch sagt nichts über einen weiteren ohne Rückmeldung.
+            if ungeklärt && (start || ausfall) {
+                var sätze = [String]()
+                if start { sätze.append("Bei einem Versuch ist der Ton gestartet.") }
+                if ausfall { sätze.append("Ein Tonstart hat nicht geklappt.") }
+                sätze.append("Bei einem weiteren Versuch ist unklar, ob der Ton gestartet ist.")
+                return sätze.joined(separator: " ")
+            }
             if start && ausfall { return "Der Ton ist gestartet. Ein anderer Versuch hat nicht geklappt." }
             if start { return "Ton gestartet" }
             if ausfall { return "Der Ton ist nicht gestartet." }

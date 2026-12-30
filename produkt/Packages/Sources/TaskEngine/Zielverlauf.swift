@@ -37,9 +37,7 @@ public extension Zielblick {
             var dazu = [String]()
             if let text = k.nachtrag { dazu.append(text) }
             if k.schonBearbeitet { dazu.append("Du hast diese Aufgabe schon einmal geöffnet.") }
-            if k.selbstVerglichen {
-                dazu.append("Beim eigenen Vergleich · Hilfe \(k.hilfen) von 2." + (k.vorlesen ? " Vorlesen angefragt." : ""))
-            }
+            if let hilfen = k.hilfenBeimVergleich { dazu.append(hilfen) }
             if k.formhinweis && k.abgaben.last?.formhinweis != true {
                 dazu.append("Hinweis zur Antwortform angefragt.")
             }
@@ -55,7 +53,7 @@ public extension Zielblick {
                 }
             }
             if k.wechsel { dazu.append("Vergleich zur zweiten Aufgabe geöffnet.") }
-            if let wert = k.eindruck { dazu.append("Eigene Angabe · " + wert.text) }
+            if let angabe = k.angabeZurZweitenAufgabe { dazu.append(angabe) }
             liste.append(Eintrag(id: "kurz", titel: "Kurzaufgabe", frage: k.frage.frage,
                 ergebnis: auskunft, hilfen: dazu.joined(separator: "\n"),
                 grenze: "Ein eigener Vergleich ist keine geprüfte Antwort. Dein Lösungsweg bleibt offen.",

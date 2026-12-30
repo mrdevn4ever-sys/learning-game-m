@@ -217,6 +217,98 @@ struct FreiversuchTests {
         #expect(!text.contains("Der Eintrag passt zu einer hinterlegten Lösung."))
     }
 
+    @Test func hilfenBeimVergleichUndFreiwilligeEinschaetzungBleibenGetrennt() throws {
+        let fehlt = "Zur zweiten Aufgabe ist keine eigene Einschätzung eingetragen."
+        let offen = "Du kannst die zweite Aufgabe noch einschätzen."
+        var ohneAbgabe = 0, nachAbgabe = 0, fortgesetzt = 0, neuBegonnen = 0
+
+        func prüfe(_ ort: Reisekanton, zuerst: Bool, stufe: Int, ton: Bool) throws {
+            var p = Probe()
+            defer { p.entfernen() }
+            if ort != p.heft.kanton { try p.weiter(.profil(ort, 1)) }
+            let id = p.heft.freiheft.nächste(ziel, ort: ort)
+            try p.frei(id, .beginnen)
+            if zuerst { try p.frei(id, .abgeben(befund("5")), zeit: 101) }
+            let vorher = try #require(p.heft.freiheft.letztes(ziel, ort: ort))
+            if stufe >= 1 { try p.frei(id, .hilfe(1), zeit: 102) }
+            if stufe == 2 { try p.frei(id, .hilfe(2), zeit: 103) }
+            if ton { try p.frei(id, .frageHören, zeit: 104) }
+            let vorVergleich = try #require(p.heft.freiheft.letztes(ziel, ort: ort))
+            #expect(!vorVergleich.text.contains("Beim Vergleich ·"))
+            if zuerst && stufe == 1 && ton {
+                #expect(vorVergleich.text.contains("Nach der ersten Abgabe · Tipp geöffnet · Vorlesen angefragt."))
+            }
+            try p.frei(id, .vergleichen, zeit: 105)
+            let b = try #require(p.heft.freiheft.letztes(ziel, ort: ort))
+            #expect(b.selbstVerglichen && b.abgaben == vorher.abgaben)
+            #expect(!b.text.contains("Die zweite Eingabe ist noch offen.") && !b.text.contains("Nach der ersten Abgabe ·"))
+            if zuerst {
+                try #require(b.abgaben.count == 1)
+                #expect(b.abgaben[0].ohneHilfe && !b.abgaben[0].befund.passt)
+                #expect(b.text.contains("Weder Tipp noch Beispiel geöffnet."))
+            } else {
+                try #require(b.abgaben.isEmpty)
+                #expect(!b.text.contains("Erster Versuch"))
+            }
+            let zeile = "Beim Vergleich · Hilfestufe \(stufe) von 2." + (ton ? " Vorlesen angefragt." : "")
+            let blick = try #require(p.heft.zielübersicht(kanton: ort, klasse: 1).first { $0.id == ziel })
+            let verlauf = try #require(blick.einträge.first { $0.id == "kurz" })
+            let auszug = try #require(p.heft.bericht(teile: [.kurz]))
+            for text in [b.text, b.bericht, verlauf.hilfen, auszug, p.heft.bericht()] {
+                try #require(text.components(separatedBy: "Beim Vergleich · Hilfestufe").count == 2)
+                #expect(text.contains(zeile))
+                #expect(text.components(separatedBy: "Vorlesen angefragt.").count == (ton ? 2 : 1))
+                #expect(!text.contains("Nach dem Prüfhinweis ·") && !text.contains("Die zweite Eingabe ist noch offen."))
+                #expect(!text.contains("Der Eintrag passt zu einer hinterlegten Lösung."))
+            }
+            if zuerst { nachAbgabe += 1 } else { ohneAbgabe += 1 }
+
+            try p.frei(id, .zeigen, zeit: 106)
+            let anderer: Reisekanton = ort == .bern ? .luzern : .bern
+            try p.weiter(.profil(anderer, 1), zeit: ton ? 90 : 107)
+            #expect(p.heft.weiterlernen.isEmpty)
+            #expect(!p.heft.freiheft.hinweis(ziel, ort: anderer, jetzt: 108).contains(offen))
+            try p.weiter(.profil(ort, 1), zeit: 108)
+            let hinweis = p.heft.freiheft.hinweis(ziel, ort: ort, jetzt: 108)
+            try #require(hinweis.contains(offen) && hinweis.contains("freiwillig"))
+            #expect(hinweis.contains("unklar") == ton)
+            #expect(p.heft.weiterlernen.first?.weg == .frei(id))
+            let offenBlick = try #require(p.heft.zielübersicht(kanton: ort, klasse: 1).first { $0.id == ziel })
+            let offenZeile = try #require(offenBlick.einträge.first { $0.id == "kurz" })
+            #expect(offenZeile.hilfen.contains(fehlt))
+            #expect(p.heft.bericht().contains(fehlt) && !p.heft.bericht().contains(offen))
+
+            var neu = p.heft
+            let nächste = neu.freiheft.nächste(ziel, ort: ort)
+            try #require(neu.anwenden(.freiversuchV1(nächste, .beginnen), zeit: 109) == true)
+            #expect(neu.anwenden(.freiversuchV1(id, .einschätzen(.erklärt)), zeit: 110) == false)
+            #expect(neu.weiterlernen.first?.weg == .frei(nächste))
+            #expect(!neu.freiheft.hinweis(ziel, ort: ort, jetzt: 110).contains(offen))
+            #expect(neu.bericht().contains(fehlt) && !neu.bericht().contains(offen))
+            neuBegonnen += 1
+
+            try p.frei(id, .einschätzen(.versucht), zeit: 109)
+            try #require(p.heft.weiterlernen.isEmpty)
+            #expect(!p.heft.freiheft.hinweis(ziel, ort: ort, jetzt: 109).contains(offen))
+            let fertig = try #require(p.heft.bericht(teile: [.kurz]))
+            #expect(!fertig.contains(fehlt) && fertig.contains(Freiheft.Eindruck.versucht.text))
+            #expect(fertig.components(separatedBy: zeile).count == 2)
+            fortgesetzt += 1
+        }
+
+        for ort in Reisekanton.allCases {
+            for zuerst in [false, true] {
+                for stufe in 0...2 {
+                    for ton in [false, true] {
+                        try prüfe(ort, zuerst: zuerst, stufe: stufe, ton: ton)
+                    }
+                }
+            }
+        }
+        #expect(ohneAbgabe == 12 && nachAbgabe == 12 && fortgesetzt == 24 && neuBegonnen == 24)
+        print("FREIVERGLEICH-V1", ohneAbgabe, nachAbgabe, fortgesetzt, neuBegonnen)
+    }
+
     @Test func freiKantonUndKlasseTrennenOffeneUndGeschlosseneAufgaben() throws {
         var p = Probe()
         defer { p.entfernen() }

@@ -86,6 +86,7 @@ struct Pausenblatt: ViewModifier {
     let stand: Hausablage.Stand?
     let arbeitet: Bool
     let geändert: Bool
+    var wiederherstellbar = false
     let erneut: () -> Void
     let vorbereiten: (Hausblatt) -> Bool
     @Environment(\.zeitpause) private var pause
@@ -128,7 +129,7 @@ struct Pausenblatt: ViewModifier {
         }
         .onDisappear { Self.abmelden($sitzung, aus: pause, profil: profil, fach: fach) }
         .onChange(of: phase) { if phase != .active { rückfrage = nil } }
-        .interactiveDismissDisabled(offen != nil || geändert || arbeitet)
+        .interactiveDismissDisabled(offen != nil || geändert || wiederherstellbar || arbeitet)
     }
 
     private func auswahl(_ entwurf: Zeitpause.Entwurf) -> some View {
@@ -156,7 +157,7 @@ struct Pausenblatt: ViewModifier {
                 Button("Unterbrochenen Entwurf öffnen") {
                     guard phase == .active, !arbeitet, stand != nil else { return }
                     let wahl = Rückfrage(id: entwurf.id, wahl: .öffnen)
-                    if geändert && blatt != entwurf.blatt { rückfrage = wahl }
+                    if wiederherstellbar || (geändert && blatt != entwurf.blatt) { rückfrage = wahl }
                     else { entscheiden(wahl) }
                 }
                 .buttonStyle(.borderedProminent)
@@ -170,7 +171,7 @@ struct Pausenblatt: ViewModifier {
                 Button("Schliessen") {
                     guard phase == .active, !arbeitet else { return }
                     let wahl = Rückfrage(id: entwurf.id, wahl: .schliessen)
-                    if geändert { rückfrage = wahl }
+                    if geändert || wiederherstellbar { rückfrage = wahl }
                     else { entscheiden(wahl) }
                 }.accessibilityIdentifier(kennung + "schliessen")
             }
@@ -187,7 +188,11 @@ struct Pausenblatt: ViewModifier {
                 entscheiden(wahl)
             }.accessibilityIdentifier(kennung + "bestaetigen")
         } message: { wahl in
-            Text(wahl.wahl.erklärung)
+            if wiederherstellbar && wahl.wahl != .verwerfen {
+                Text("Die zurückgenommenen Striche auf dem offenen Blatt gehen verloren. Mit «Abbrechen» kannst du zurück.")
+            } else {
+                Text(wahl.wahl.erklärung)
+            }
         }
     }
 

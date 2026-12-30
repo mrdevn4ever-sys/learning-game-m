@@ -78,9 +78,10 @@ struct HausaufgabenView: View {
         _ursprung = State(initialValue: start)
     }
 
-    private var geändert: Bool {
-        ursprung != blatt && (!ursprung.leer || !blatt.leer)
+    private var schutz: Hausblatt.Entwurfsschutz {
+        blatt.schutz(gegenüber: ursprung, wiederherstellbar: skizze.kannVor)
     }
+    private var geändert: Bool { schutz.geändert }
     private var gespeichert: Bool { stand?.blatt != nil || stand?.beschädigt == true }
     private var klasse: String { "\(blatt.kanton.rawValue) · \(blatt.klasse). Klasse" }
 
@@ -139,7 +140,7 @@ struct HausaufgabenView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") {
                         schreibt = nil
-                        if geändert { aktion = .schliessen } else { beenden() }
+                        if schutz.rückfrage { aktion = .schliessen } else { beenden() }
                     }.accessibilityIdentifier("haus-schliessen")
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -153,7 +154,8 @@ struct HausaufgabenView: View {
             .alert(item: $aktion) { entscheidung($0) }
         }
         .modifier(Pausenblatt(profil: profil, fach: .hausaufgaben, blatt: $blatt, ursprung: $ursprung, sitzung: $sitzung,
-                             stand: stand, arbeitet: beschäftigt, geändert: geändert, erneut: { laden() },
+                             stand: stand, arbeitet: beschäftigt, geändert: geändert,
+                             wiederherstellbar: skizze.kannVor, erneut: { laden() },
                              vorbereiten: vorbereiten))
         .disabled(beschäftigt || phase != .active)
         .writingToolsBehavior(.disabled)
@@ -287,7 +289,7 @@ struct HausaufgabenView: View {
             }
             if let alt = stand?.blatt, !bildDefekt {
                 Button("Gespeichertes Blatt öffnen · \(alt.kanton.rawValue) · \(alt.klasse). Klasse") {
-                    if geändert { aktion = .öffnen } else { laden(öffnen: true) }
+                    if schutz.rückfrage { aktion = .öffnen } else { laden(öffnen: true) }
                 }.accessibilityIdentifier("haus-oeffnen")
             }
             if stand?.beschädigt == true || bildDefekt {
@@ -300,7 +302,7 @@ struct HausaufgabenView: View {
                 Text(meldung).accessibilityIdentifier("haus-status")
             }
             if !blatt.leer || blatt != leer || skizze.kannVor {
-                Button("Leeres Blatt beginnen") { if geändert { aktion = .neu } else { wechseln(auf: leer) } }
+                Button("Leeres Blatt beginnen") { if schutz.rückfrage { aktion = .neu } else { wechseln(auf: leer) } }
                     .accessibilityIdentifier("haus-neu")
             }
             Text("Schreibe nur deine Aufgabe und deine Ideen auf. Lass Namen, private Angaben und Geheimnisse weg, auch beim Zeichnen.")
@@ -608,6 +610,10 @@ struct HausaufgabenView: View {
                 }.accessibilityIdentifier("haus-kopie")
             }
             feld("Mein zweiter Weg", $blatt.fassung, "haus-fassung", 600)
+            if let hilfe = blatt.erklärhilfe {
+                Hauserklärung(hilfe: hilfe) { schreibt = nil }
+                    .id(hilfe).id(blattID)
+            }
             if let vergleich = blatt.vergleich {
                 Text(vergleich).accessibilityIdentifier("haus-vergleich")
                 FassungenView(blatt: blatt, kennung: "haus", liste: liste, blattID: blattID) { schreibt = nil }.id(blattID)
@@ -739,13 +745,15 @@ struct HausaufgabenView: View {
             text = "Nur das neue Blatt bleibt auf dem Gerät. Wer dein Bildprofil nutzt, kann es öffnen."
         case .löschen:
             taste = "Blatt löschen"
-            text = "Die gespeicherte Fassung wird entfernt. Ungespeicherte Änderungen bleiben hier offen."
+            text = skizze.kannVor && !geändert
+                ? "Die gespeicherte Fassung und die zurückgenommenen Striche auf diesem Blatt gehen verloren."
+                : "Die gespeicherte Fassung wird entfernt. Ungespeicherte Änderungen bleiben hier offen."
         case .skizze:
             taste = "Skizze leeren"
-            text = "Auf dem Gerät bleibt die alte Fassung bis zum Speichern oder Löschen erhalten."
+            text = "Auch zurückgenommene Striche gehen verloren. Eine gespeicherte Fassung bleibt bis zum Speichern oder Löschen erhalten."
         case .öffnen, .neu, .schliessen:
             taste = "Änderungen verwerfen"
-            text = "Ungespeicherte Änderungen gehen verloren. Ein gespeichertes Blatt bleibt auf dem Gerät."
+            text = schutz.erklärung
         }
         return Alert(title: Text(wahl.rawValue), message: Text(text), primaryButton: .destructive(Text(taste)) {
             guard phase == .active, !beschäftigt else { return }
@@ -928,6 +936,79 @@ private struct Hausthemen: View {
                 } header: { Text(fach.titel) }
             }
         }.navigationTitle("Thema wählen")
+    }
+}
+
+@MainActor
+private struct Hauserklärung: View {
+    let hilfe: Hausblatt.Erklärhilfe
+    let beginnen: () -> Void
+    @State private var offen = false
+    @State private var beispiel = false
+    @State private var wechseln = false
+    @AccessibilityFocusState private var fokus: Stelle?
+    private enum Stelle: Hashable { case start, beispiel, wechseln }
+
+    private var hörtext: String {
+        var text = hilfe.einstieg + " " + hilfe.frage
+        if beispiel { text += " Ein anderes Beispiel. " + hilfe.beispiel }
+        if wechseln { text += " " + hilfe.wechsel }
+        return text
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                beginnen()
+                offen.toggle()
+                beispiel = false
+                wechseln = false
+                if offen { fokus = .start }
+            } label: {
+                Label(offen ? "Erklärhilfe schliessen" : "Meinen Weg erklären",
+                      systemImage: offen ? "chevron.up" : "bubble.left.and.bubble.right")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+            .accessibilityIdentifier("haus-erklaeren")
+            if offen {
+                Text(hilfe.einstieg).font(.headline)
+                    .accessibilityFocused($fokus, equals: .start)
+                    .accessibilityIdentifier("haus-erklaeren-anfang")
+                Text(hilfe.frage).accessibilityIdentifier("haus-erklaeren-frage")
+                if beispiel {
+                    Text("Ein anderes Beispiel").font(.headline).accessibilityAddTraits(.isHeader)
+                    Text(hilfe.beispiel).accessibilityFocused($fokus, equals: .beispiel)
+                        .accessibilityIdentifier("haus-erklaeren-beispieltext")
+                } else {
+                    Button("Ein anderes Beispiel anschauen") {
+                        beispiel = true
+                        fokus = .beispiel
+                    }.frame(minHeight: 44).accessibilityIdentifier("haus-erklaeren-beispiel")
+                }
+                if wechseln {
+                    Text(hilfe.wechsel).accessibilityFocused($fokus, equals: .wechseln)
+                        .accessibilityIdentifier("haus-erklaeren-wechseltext")
+                } else {
+                    Button("Anders zeigen") {
+                        wechseln = true
+                        fokus = .wechseln
+                    }.frame(minHeight: 44).accessibilityIdentifier("haus-erklaeren-wechsel")
+                }
+                if beispiel || wechseln {
+                    Button("Noch einmal selbst erklären") {
+                        beispiel = false
+                        wechseln = false
+                        fokus = .start
+                    }.frame(minHeight: 44).accessibilityIdentifier("haus-erklaeren-neu")
+                }
+                Zielton(text: hörtext, fach: .deutsch, freigegeben: true,
+                        kennung: "haus-erklaeren-ton", bezeichnung: "Erklärhilfe") {}
+                Text("Du kannst laut oder leise üben. Chnobel hört nicht zu und bewertet deinen Weg nicht.")
+                    .font(.callout)
+            }
+        }
+        .buttonStyle(.bordered)
     }
 }
 

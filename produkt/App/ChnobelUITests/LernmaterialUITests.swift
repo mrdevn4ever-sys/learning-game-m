@@ -2177,9 +2177,44 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(nachher.wait(for: \.isEnabled, toEqual: vor, timeout: 8), file: file, line: line)
     }
 
+    @MainActor private func skizzeNachAbbruchErklären(_ app: XCUIApplication) {
+        tippe("haus-zeichnen", app)
+        direktErreichbar("haus-skizze", app)
+        hausstrich(app, von: 0.28, bis: 0.42)
+        hausstriche(app, "1 Strich", zurück: true, vor: false)
+        tippe("haus-strich-zurueck", app)
+        hausstriche(app, "Leeres Blatt", zurück: false, vor: true)
+        XCTAssertFalse(finde("haus-sichern", app).isEnabled)
+        tippe("haus-schliessen", app)
+        let abbrechen = app.alerts.buttons["Abbrechen"]
+        XCTAssertTrue(abbrechen.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.alerts.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Striche")).firstMatch.exists)
+        abbrechen.tap()
+        XCTAssertTrue(abbrechen.waitForNonExistence(timeout: 8))
+        tippe("haus-strich-vor", app)
+        hausstriche(app, "1 Strich", zurück: true, vor: false)
+        tippe("haus-zeichnen", app)
+        tippe("haus-erklaeren", app)
+        warteAufText("haus-erklaeren-anfang", "Skizze", app)
+        tippe("haus-erklaeren-beispiel", app)
+        XCTAssertTrue(finde("haus-erklaeren-beispieltext", app).exists)
+        tippe("haus-erklaeren-wechsel", app)
+        warteAufText("haus-erklaeren-wechseltext", "Satz", app)
+        tippe("haus-erklaeren-neu", app)
+        XCTAssertTrue(element("haus-erklaeren-beispieltext", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("haus-erklaeren-wechseltext", app).exists)
+        tippe("haus-erklaeren", app)
+        tippe("haus-neu", app)
+        let leeren = app.alerts.buttons["Änderungen verwerfen"]
+        XCTAssertTrue(leeren.waitForExistence(timeout: 8))
+        leeren.tap()
+        XCTAssertTrue(leeren.waitForNonExistence(timeout: 8))
+    }
+
     @MainActor func testHausSkizzeStricheUndTextGetrenntBerichtigen() {
         let app = start()
         tippe("lernreise-hausaufgaben", app)
+        skizzeNachAbbruchErklären(app)
         let text = "Links ist ein Kreis."
         eingeben("haus-weg", text, app)
         tippe("haus-tastatur", app)
