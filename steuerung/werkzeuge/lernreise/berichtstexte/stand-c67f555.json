@@ -1,0 +1,39 @@
+{
+  "produkt": "c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f",
+  "baum": "7dba6791bc82bb574d3e5d82603b217f2042a993",
+  "quellstand": "649e30d93bb9073e108db02ba02bdb40180768bf",
+  "job": {
+    "name": "inventar",
+    "id": 163277024984,
+    "run_id": 52753779471,
+    "run_attempt": 1,
+    "head_branch": "ci/lernheft-berichtsauswahl-c67f555bccd9",
+    "head_sha": "6be555159c58adf9b62ef0f8d6af02519b14a08a",
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-30T13:06:09Z",
+    "html_url": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52753779471/job/163277024984"
+  },
+  "inventar": "25b794013b31369b518b5e0922ee89e370ed149e3b2db3282896205e2290133e",
+  "pakete": 2406,
+  "suiten": 198,
+  "swift": "6.2.1",
+  "quellen": {
+    "docs/lehrplan/auftragsabgleich-c67f555.json": "ec5c3bc78bc4f48423918c26e5e1e47a13980f45",
+    "docs/lehrplan/jahresbelege-c67f555.json": "299e9e0f0e2a55986753bc9fdc58acc5b009cc14",
+    "produkt/App/Chnobel/Views/LernreiseView.swift": "648e4a8bde79f45dc9349f9051311b4ecd91fce8",
+    "produkt/App/Chnobel/Views/PruefheftView.swift": "fcc1cab9be124bd2608f615de6c024ceee76b814",
+    "produkt/Packages/Sources/TaskEngine/Jahresinhalt.swift": "33623d191866dcef6746f10afdfc90d1e0471481",
+    "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift": "6297c0a77af31478b3a7dac3b43075219e9b162a",
+    "produkt/Packages/Tests/TaskEngineTests/JahresmappeTests.swift": "cacd9c2257056aee639e0615d28538503734a4ea",
+    "produkt/vertraege/v1/belegstatus.schema.json": "c5671dc3525e50f305a5c04341f27a17bcdcbae4",
+    "produkt/Packages/Sources/TaskEngine/Kapitelton.swift": "1a77dd4ef9ec3ef5daee39dc8dce7ed4c75c8666",
+    "produkt/Packages/Sources/TaskEngine/Reisebericht.swift": "3107816d99925a07219c8207d7437216a23428b1",
+    "docs/lehrplan/erhaltung-c67f555.json": "13f44ccc8ea55a7989aca3aea63e3b14474599ea",
+    "steuerung/werkzeuge/lernreise/berichtstexte/wahl.py": "e6bb97683719106508962231d595023897bc0c02",
+    "produkt/App/Chnobel/Views/ZielwegeView.swift": "6e3e87ee30d0d88bab6b891f2cf7d3edcbd9630b",
+    "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift": "7ffb816bf98603bccde9ed1af684d6f55ac0070e",
+    "produkt/Packages/Tests/TaskEngineTests/SatzbauTests.swift": "14571fd3050e4d53ac0529e10598f03c4442755d"
+  },
+  "logSHA256": "f4d55636eaad7c77d2c3a89d242a951f0df0180a4c7f798d071edf2d55a82803"
+}

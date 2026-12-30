@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
+
+[Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](lehrplan/berichtsauswahl-c67f555.md)
+
+Die deutschsprachigen Hinweise zur Auswahl, zur Begrenzung der Ansicht und zum Satzbau wurden für Chnobel verfasst. Die Vorschau verwendet die vorhandenen Bereichsnamen. Es kamen keine externen Inhalte oder persönlichen Daten hinzu.
+
 ## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
 
 [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-49b8e9a.md)

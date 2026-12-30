@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
+
+[Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](../docs/lehrplan/berichtsauswahl-c67f555.md)
+
+In der [Elternansicht](https://github.com/mrdevn4ever-sys/learning-game-m/blob/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f/produkt/App/Chnobel/Views/LernreiseView.swift) nennt die Vorschau direkt vor «Bericht sichern» die gewählten Bereiche und die Summe ihrer Einträge. Die Lernzielfilter schränken die Datei nicht ein. Ein ausgewählter Bereich umfasst die gespeicherten Einträge des aktiven Profils aus allen Klassen und beiden Kantonen. Auch wenn die Ansicht nur die letzten 20 Versuche zeigt, gilt diese Grenze für die Datei nicht.
+
+Ein [Linux-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52753779471/job/163277024984) prüfte die Änderungen. In 198 Sammlungen bestanden 2’406 Pakettests. Die 2’720 bisherigen Testdefinitionen blieben erhalten. Vier Pakettests kamen hinzu. Die 54 Speicher- und 264 Bedienfälle sind im [Inventar](../docs/lehrplan/erhaltung-c67f555.json) enthalten. Sie erfordern eine eigene Prüfung auf Apple-Plattformen.
+
+Der [letzte Auftrag am Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) erhielt keinen Runner. Für c67f555 fehlen der Build mit Xcode, die 54 Speicher- und 264 Bedienfälle auf Apple-Plattformen, die unabhängigen Prüfungen und der verarbeitete interne TestFlight-Build. Der verfügbare Zugang hat Schreibrechte in Entwicklung und Prüfbereich. Getrennte Berechtigungen, Signierung und Zugriff auf App Store Connect sind nicht bestätigt. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
+Nächster Geräteschritt ist der Vergleich der angekündigten Auswahl mit der tatsächlichen Datei. Bei der Laufplanung die [Auswertung der Mehrfachstarts](../docs/lehrplan/startbefund-d8ce758.md) berücksichtigen und keine unveränderten Prüfungen erneut einreihen.
+
 ## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
 
 [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-49b8e9a.md)

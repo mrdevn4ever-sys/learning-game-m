@@ -1,5 +1,29 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
+
+[Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](berichtsauswahl-c67f555.md)
+
+## Stand der 13 Kriterien
+
+Die Nachweise beziehen sich auf c67f555. Die offene Prüfungsspalte ist Teil des Auftrags. Frühere Einträge gelten nur für die dort genannten Fassungen.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [25 Karten und 64 Jahresaufträge](auftragsabgleich-c67f555.json) ergeben je 62 gültige Zuordnungen in Luzern und Bern. Bei der Papiereule bleibt die Hauptaufgabe thematisch eingeordnet. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Bei 992 vorläufigen Wahlen blieb das Ergebnis offen. Erst die Bestätigung führte in 496 Fällen zum passenden und in 496 zum abweichenden Urteil. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | 496 gespeicherte Stände nach Öffnen oder Hilfe geladen. Der Text benennt den tatsächlich erreichten Hilfeschritt. | Die übrigen Unterbrechungs-, Hinweis- und Abbruchwege der Lernbereiche sowie den tatsächlichen App-Neustart prüfen. |
+| 4 | [2’406 Pakettests in 198 Sammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52753779471/job/163277024984). Das [Inventar](erhaltung-c67f555.json) nennt zusätzlich 54 Speicherfälle und 264 UI-Fälle. Die beiden Apple-Gruppen wurden hier nicht ausgeführt. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [Kontrollfragen](jahresbelege-c67f555.json) mit 5’952 Zuständen. Bei den beiden Wahlurteilen wurde keine Ausgabe ausgelassen oder unerlaubt ergänzt. | Weitere zentrale Aussagen, verdeckte Gegenproben, unabhängige Messung beider Fehlerarten und Sichtprüfung. |
+| 6 | 24 absichtliche Änderungen an der [Anbindung der Exportvorschau](../../steuerung/werkzeuge/lernreise/ausgabe/test_berichtsauswahl.py) wurden lokal erkannt. Das ist ein Quellvergleich. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | Der Paketlauf enthält den Strichvergleich und die Schreibprobe der App-Session. Die 110 Zahlen der Probe sind synthetisch. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die Vorschau nennt die ausgewählten Bereiche in der Reihenfolge des Berichts und die Anzahl der Einträge als Text. Sie enthält keine Eingaben des Kindes. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | 2’480 Zustände mit getrennten Jahres- und Kapitelauszügen sowie 16’384 Bereichskombinationen im Vorschautest. Die tatsächliche Ausgabe wurde zusätzlich bei acht Kombinationen dreier Bereiche verglichen. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | Die [Datenwege](../datenschutz/lernreise.md) und das [Rechteverzeichnis](../rechteverzeichnis.md) beschreiben die neue Vorschau und die Hinweise zum Satzbau. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Die Trennung der Schreibrechte zwischen Entwicklung und Prüfung ist weiterhin unbestätigt. Keine unabhängige Abnahme. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Für [278 Berichtstexte und Satzteile](berichtsauswahl-c67f555.json) ist der jeweilige Prüfkontext erfasst. Die vier Hilfsformulierungen wurden auch nach der Unterbrechung geprüft. | Anzeige, Sprachausgabe und gegebenenfalls PDF prüfen. Weitere Texte im jeweiligen Zusammenhang zuordnen. |
+| 13 | Lokale TestFlight-Werkzeuge mit künstlichen Antworten im [Linux-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52753779471/job/163277024984). Es entstand kein Apple-Build. | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
 
 [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](jahresrueckmeldung-49b8e9a.md)

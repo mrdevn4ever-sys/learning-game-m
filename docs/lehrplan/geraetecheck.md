@@ -2,6 +2,12 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
+
+[Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](berichtsauswahl-c67f555.md)
+
+Im Reisebuch auf dem iPad mindestens 21 Jahresversuche und einen weiteren Bereich vorbereiten. In der Lernzielansicht Klasse und Kanton wechseln. Nur «Jahresaufträge» für die Datei wählen. Alle 21 Einträge müssen angekündigt werden. Nach Gerätefreigabe muss die Datei auch den ältesten enthalten. Beim Abwählen und bei abgebrochener Bestätigung darf keine Datei entstehen. Mit zweitem Bereich, mit VoiceOver, sehr grosser Schrift, beiden Ausrichtungen, Hintergrundwechsel und abgelaufener Sitzung wiederholen. Beim Satzbau eine eigene Formulierung verwenden und prüfen, dass sie in der Datei fehlt.
+
 ## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
 
 [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](jahresrueckmeldung-49b8e9a.md)

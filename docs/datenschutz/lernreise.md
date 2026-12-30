@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
+
+[Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](../lehrplan/berichtsauswahl-c67f555.md)
+
+Die Vorschau verwendet nur Bereichsnamen und vorhandene Anzahlen. Sie erzeugt noch keine Textdatei und liest keine Antworten. Eine leere oder widersprüchliche Auswahl ergibt keine Vorschau. Das Sichern verlangt weiterhin eine neue Gerätefreigabe. Beim Satzbau nennt die Datei das vorgegebene Beispiel, die Eingabeart, die Anzeige der Satzteile, die Anzahl der Hilfen und den Vergleich. Der eingegebene Satz wird nicht übernommen. Eine bereits gesicherte Kopie bleibt ausserhalb der App bestehen.
+
 ## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
 
 [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-49b8e9a.md)

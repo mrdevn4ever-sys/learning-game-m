@@ -186,5 +186,73 @@ class JahresverlaufTests(unittest.TestCase):
                 self.parser(self.roh.replace(vorher, nachher, 1), self.job)
 
 
+class BerichtNachHilfeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.stand = v.bindung(v.NEU.read_bytes(), neu=True)
+        # Beide Sätze von Belegen liegen vor. Nur der neue Swift-Code ist im Verzeichnis.
+        alt = v.bindung(v.STAND.read_bytes())
+        cls.wurzel = kopie(cls, WURZEL, {"quellen": alt["quellen"] | cls.stand["quellen"]})
+        cls.index, ausgabe = v.prüfen(cls.wurzel, neu=True)
+        cls.einträge = [v.lesen(s) for s in ausgabe.splitlines()]
+
+    def test_hilfen_nur_im_geprüften_umfang(self):
+        self.assertEqual(self.index["belegstatus"], {"passed": 2328, "open": 834})
+        self.assertIsNone(self.index["swiftInventar"])
+        self.assertFalse(self.index["freigabe"])
+        self.assertFalse(self.index["unabhängig"])
+        self.assertFalse(self.index["protokollErneutGeprüft"])
+        self.assertEqual(self.index["hilfewortlautOffen"], [])
+        ziele = set()
+        for e in self.einträge:
+            umfang = e["geltungsbereich"]
+            self.assertEqual(umfang["kandidat"], self.stand["produkt"])
+            ort, ziel = umfang["ziel"].split(" · ", 1)
+            self.assertNotIn((ort, ziel), ziele)
+            ziele.add((ort, ziel))
+            if e["ergebnis"] == "open":
+                self.assertIn(ziel, v.VERWENDUNG)
+                self.assertNotIn("fallzahlen", e)
+            if e["claim"] in v.HILFEN and e["ergebnis"] == "passed":
+                self.assertEqual(e["fallzahlen"]["ausgefuehrt"], 1)
+                self.assertTrue(umfang["pruefsatz"].endswith("jahreshilfenNachUnterbrechungUndVorBestaetigung"))
+
+    def test_keine_luecke_und_keine_doppelzaehlung(self):
+        gruppen = v.lesen((self.wurzel / "docs/lehrplan/jahresbelege-c67f555.json").read_bytes())["gruppen"]
+        for satz in v.HILFEN:
+            treffer = [e for e in self.einträge if e["claim"] == satz]
+            self.assertEqual(len(treffer), 127)
+            soll = {g["id"] for g in gruppen} | set(v.VERWENDUNG)
+            self.assertEqual({e["geltungsbereich"]["ziel"].split(" · ", 1)[1] for e in treffer}, soll)
+
+    def test_quellstand_und_messreihen_nicht_vertauschbar(self):
+        with self.assertRaises(ValueError):
+            v.bindung(v.NEU.read_bytes())
+        with self.assertRaises(ValueError):
+            v.bindung(v.STAND.read_bytes(), neu=True)
+        with self.assertRaisesRegex(ValueError, "Anderer Stand von produkt/.*[.]swift"):
+            v.prüfen(self.wurzel)
+        stand = self.stand
+        fälle = {g["id"]: g for g in v.lesen((self.wurzel / "docs/lehrplan/jahresbelege-c67f555.json").read_bytes())["gruppen"]}
+        job = dict(stand["job"], steps=[SCHRITT])
+        alt = doppel(stand, fälle)
+        aufruf = alt.replace(PRODUKT.encode(), stand["produkt"].encode()).replace(b"2402", b"2406")
+        zusatz = [b"JAHRESHILFEPAUSE-V1 64 124 496 992 496 496 2480",
+                  b"BERICHTSUMFANG-V1 14 16384", b"SATZAUSZUG-V1 3"]
+        voll = aufruf.replace(b"SWIFTPM-V1", b"\n".join(zusatz) + b"\nSWIFTPM-V1")
+
+        def parser(roh):
+            # Nur Formatkontrolle im Speicher. Der gebundene Log-Digest bleibt unverändert.
+            return v.messung(dict(stand, logSHA256=sha256(roh).hexdigest()), fälle, job, roh)
+
+        parser(voll)
+        with self.assertRaises(ValueError):
+            v.messung(stand, fälle, job, voll)
+        for z in zusatz:
+            for ersatz in (b"", z + b"\n" + z, z + b"0"):
+                with self.subTest(zeile=z, ersatz=ersatz), self.assertRaises(ValueError):
+                    parser(voll.replace(z, ersatz))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,5 +1,13 @@
 # Blocker
 
+## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
+
+[Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](../docs/lehrplan/berichtsauswahl-c67f555.md)
+
+Der [letzte Auftrag am Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) erhielt keinen Runner. Für c67f555 fehlen der Build mit Xcode, die 54 Speicher- und 264 Bedienfälle auf Apple-Plattformen, die unabhängigen Prüfungen und der verarbeitete interne TestFlight-Build. Der verfügbare Zugang hat Schreibrechte in Entwicklung und Prüfbereich. Getrennte Berechtigungen, Signierung und Zugriff auf App Store Connect sind nicht bestätigt. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
+Im Reisebuch auf dem iPad mindestens 21 Jahresversuche und einen weiteren Bereich vorbereiten. In der Lernzielansicht Klasse und Kanton wechseln. Nur «Jahresaufträge» für die Datei wählen. Alle 21 Einträge müssen angekündigt werden. Nach Gerätefreigabe muss die Datei auch den ältesten enthalten. Beim Abwählen und bei abgebrochener Bestätigung darf keine Datei entstehen. Mit zweitem Bereich, mit VoiceOver, sehr grosser Schrift, beiden Ausrichtungen, Hintergrundwechsel und abgelaufener Sitzung wiederholen. Beim Satzbau eine eigene Formulierung verwenden und prüfen, dass sie in der Datei fehlt.
+
 ## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
 
 [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-49b8e9a.md)

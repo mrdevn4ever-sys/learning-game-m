@@ -1,4 +1,4 @@
-"""Berichtsaussagen im gebundenen öffentlichen Paketlauf für 49b8e9a.
+"""Berichtsaussagen im gebundenen öffentlichen Paketlauf für 49b8e9a oder c67f555.
 
 Der Abgleich liest Quellen und Messzeilen. Er führt weder die App noch Swift aus.
 Die Ausgabe enthält keine Lerndaten und erteilt keine Freigabe.
@@ -28,7 +28,9 @@ MAPPE = "Jahresmappe.swift"
 INHALT = "Jahresinhalt.swift"
 TON = "Kapitelton.swift"
 TEST = "JahresmappeTests.swift"
-BERICHT = "jahresbelege-49b8e9a.json"
+NEU = HIER / "stand-c67f555.json"
+SUMME_NEU = "929b89f500b9f22e7629c1fbb550c796ac06d38db2fb72c16b529dc907b72fda"
+PRODUKT_NEU = "c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f"
 VERWENDUNG = ("Anzeige auf dem iPad", "Sprachausgabe", "Darstellung im PDF")
 VERFAHREN = {
     "wahl": (w.METHODE.split(".")[1], 8, "Ein Verlauf mit Umwahl und sechs Berichtsständen"),
@@ -88,8 +90,8 @@ HILFEN = (
 )
 
 
-def bindung(roh):
-    fordere(sha(roh) == SUMME, "Abweichender Prüfstand")
+def bindung(roh, *, neu=False):
+    fordere(sha(roh) == (SUMME_NEU if neu else SUMME), "Abweichender Prüfstand")
     return lesen(roh)
 
 
@@ -109,10 +111,13 @@ def messung(stand, fälle, job, roh):
 
     start = einmal("QUELLINVENTAR-V1 " + stand["produkt"] + " " + stand["inventar"])
     version = einmal("Swift version 6.2.1 (swift-6.2.1-RELEASE)")
-    ende = einmal("SWIFTPM-V1 2402 {'xctest': 0, 'swift-testing': 2402}")
+    neu = stand["produkt"] == PRODUKT_NEU
+    n = 2406 if neu else 2402
+    fordere(stand["pakete"] == n and stand["suiten"] == 198, "Testumfang")
+    ende = einmal(f"SWIFTPM-V1 {n} {{'xctest': 0, 'swift-testing': {n}}}")
     fordere(start < version < version + 2 < ende
             and zeilen[version + 1] == "Target: x86_64-unknown-linux-gnu"
-            and re.fullmatch(r"✔ Test run with 2402 tests in 198 suites passed after \d+\.\d+ seconds\.",
+            and re.fullmatch(rf"✔ Test run with {n} tests in 198 suites passed after \d+\.\d+ seconds\.",
                              zeilen[version + 2]), "Paketergebnis")
     erwartet = ["JAHRESRUECKBLICK-V1 124 248 248 496 4", "JAHRESTON-V1 12 216 1728"]
     fordere(len(fälle) == 124, "Unvollständige Zuordnungen")
@@ -121,6 +126,10 @@ def messung(stand, fälle, job, roh):
                         f"{g['unzulässig']} {g['ausgelassen']}")
         erwartet.append(f"JAHRESTERMIN-V1 {name} 4 4 4")
     marken = ("JAHRESBELEG-V1", "JAHRESTERMIN-V1", "JAHRESRUECKBLICK-V1", "JAHRESTON-V1")
+    if neu:
+        erwartet.extend(["JAHRESHILFEPAUSE-V1 64 124 496 992 496 496 2480",
+                         "BERICHTSUMFANG-V1 14 16384", "SATZAUSZUG-V1 3"])
+        marken += ("JAHRESHILFEPAUSE-V1", "BERICHTSUMFANG-V1", "SATZAUSZUG-V1")
     ist = [(nr, t) for nr, t in enumerate(zeilen) if t.startswith(marken)]
     fordere(Counter(t for _, t in ist) == Counter(erwartet)
             and all(version + 2 < nr < ende for nr, _ in ist), "Abweichende Jahresmessung")
@@ -163,22 +172,36 @@ def regeln(stand, d, fälle):
             text = a[feld]
             ort = fundstelle(stand, d, INHALT, text, feld=feld)
             yield INHALT, ort, anfang + text, art, bedingung, gruppe
-    # b.hilfe == hilfen prüft die Stufe. Der Test vergleicht nicht die
-    # zugehörige Hilfszeile, insbesondere nach dem blossen Öffnen eines Tipps.
-    for text in HILFEN:
-        yield MAPPE, fundstelle(stand, d, MAPPE, text), text, None, "", []
+    for n, text in enumerate(HILFEN):
+        ort = fundstelle(stand, d, MAPPE, text)
+        if stand["produkt"] == PRODUKT_NEU:
+            regel = (f"Nach dem Laden der Stufe {n} erscheint genau diese Hilfszeile im Jahresauszug. "
+                     "Erst die Bestätigung ergibt ein Wahlurteil. Ein zusätzlicher Kapiteleintrag "
+                     "verändert den Auszug nicht.")
+            yield MAPPE, ort, text, "hilfe", regel, ziele
+        else:
+            # Bei 49b8e9a ist nur die Hilfestufe durch diesen Test gesichert.
+            yield MAPPE, ort, text, None, "", []
+
+
+def verfahren(stand):
+    auswahl = VERFAHREN.copy()
+    if stand["produkt"] == PRODUKT_NEU:
+        auswahl["hilfe"] = ("jahreshilfenNachUnterbrechungUndVorBestaetigung", 1,
+                             "Ein geladener Hilfestand mit zwei getrennten Wahl- und Bestätigungsfolgen")
+    return auswahl
 
 
 def protokollzeilen(stand, d, regelliste):
     job = stand["job"]
     prüfsatz = sha(d[TEST])
-    quelle = sha(d[BERICHT])
+    quelle = sha(d["jahresbelege-" + stand["produkt"][:7] + ".json"])
     lauf = str(uuid5(NAMESPACE_URL, job["html_url"] + "#attempt-" + str(job["run_attempt"])))
     for name, ort, text, art, regel, ziele in regelliste:
         if art is None:
             yield w.offen(stand, ort, text, "Hilfewortlaut im erzeugten Bericht")
         else:
-            methode, zahl, einheit = VERFAHREN[art]
+            methode, zahl, einheit = verfahren(stand)[art]
             ursprung = dict(zeitpunkt=job["completed_at"], pruefidentitaet="GitHub Actions · " + job["html_url"],
                              laufId=lauf, digestPruefsatz=prüfsatz, digestRegeln=sha(daten([text, regel, methode])),
                              digestBericht=quelle if art in ("wahl", "termin") else stand["logSHA256"])
@@ -205,21 +228,28 @@ def protokollzeilen(stand, d, regelliste):
             yield w.offen(stand, ort, text, verwendung)
 
 
-def prüfen(wurzel, job=None, log=None):
+def prüfen(wurzel, job=None, log=None, *, neu=False):
     fordere((job is None) == (log is None), "Job und Protokoll nur zusammen")
-    stand = bindung(STAND.read_bytes())
+    stand = bindung((NEU if neu else STAND).read_bytes(), neu=neu)
+    kurz = stand["produkt"][:7]
+    fordere(kurz == ("c67f555" if neu else "49b8e9a"), "Quellstand")
     d = w.laden(wurzel, stand)
-    bericht = lesen(d[BERICHT])
-    texte = lesen(d["swifttexte-49b8e9a.json"])
-    erhaltung = lesen(d["erhaltung-49b8e9a.json"])
-    fordere(texte["stand"] == stand["produkt"] == erhaltung["commit"]
+    basis = d["jahresbelege-" + kurz + ".json"]
+    bericht = lesen(basis)
+    erhaltung = lesen(d["erhaltung-" + kurz + ".json"])
+    inventar = None
+    if not neu:
+        texte = lesen(d["swifttexte-49b8e9a.json"])
+        fordere(texte["stand"] == stand["produkt"] and texte["schema"] ==
+                stand["quellen"]["produkt/vertraege/v1/belegstatus.schema.json"], "Swift-Textinventar")
+        inventar = texte["zeilenSHA256"]
+    fordere(stand["produkt"] == erhaltung["commit"]
             and stand["baum"] == erhaltung["baum"] and erhaltung["integrationBlocked"] is True
             and erhaltung["identitäten"]["inventarSha256"] == stand["inventar"]
-            and erhaltung["identitäten"]["gruppen"]["packages"] == stand["pakete"]
-            and texte["schema"] == stand["quellen"]["produkt/vertraege/v1/belegstatus.schema.json"],
+            and erhaltung["identitäten"]["gruppen"]["packages"] == stand["pakete"],
             "Kandidat, Inventar oder Schema weicht ab")
     test = d[TEST].decode()
-    for methode, _, _ in VERFAHREN.values():
+    for methode, _, _ in verfahren(stand).values():
         fordere(test.count("@Test func " + methode + "() throws {") == 1, "Fehlender öffentlicher Test")
     fälle = w.gruppen(bericht, lesen(d[bericht["verzeichnis"]]), d[INHALT].decode(), test, stand)
     zeit = bericht["zeitfälle"]
@@ -240,31 +270,32 @@ def prüfen(wurzel, job=None, log=None):
     anzahl = Counter(wert["ergebnis"] for wert in werte)
     je_test = Counter(wert["geltungsbereich"]["pruefsatz"] for wert in werte if wert["ergebnis"] == "passed")
     fordere(len(liste) == len({r[1] for r in liste}) == 278
-            and anzahl == {"passed": 1832, "open": 838}
+            and anzahl == ({"passed": 2328, "open": 834} if neu else {"passed": 1832, "open": 838})
             and len({w["geltungsbereich"]["ziel"] for w in werte}) == len(werte), "Status fehlt")
     zeilen = b"".join(daten(wert) + b"\n" for wert in werte)
     index = dict(produkt=stand["produkt"], lauf=stand["job"]["html_url"], quellstand=stand["quellstand"],
                  protokollErneutGeprüft=job is not None, unabhängig=False, freigabe=False,
-                 schemaSHA256=sha(d["belegstatus.schema.json"]), swiftInventar=texte["zeilenSHA256"],
-                 zeilenSHA256=sha(zeilen), berichtSHA256=sha(d[BERICHT]), belegstatus=anzahl,
+                 schemaSHA256=sha(d["belegstatus.schema.json"]), swiftInventar=inventar,
+                 zeilenSHA256=sha(zeilen), berichtSHA256=sha(basis), belegstatus=anzahl,
                  belegstellen=len(liste), regeltestsJePrüfsatz=je_test,
                  verfahren={art: dict(methode=m, verläufeJeZuordnung=n, einheit=e)
-                            for art, (m, n, e) in VERFAHREN.items()},
+                            for art, (m, n, e) in verfahren(stand).items()},
                  aufträge=64, zuordnungen=len(fälle), wahlurteile=bericht["messwerte"],
-                 hilfewortlautOffen=list(HILFEN), verwendungenOffen=list(VERWENDUNG),
+                 hilfewortlautOffen=[] if neu else list(HILFEN), verwendungenOffen=list(VERWENDUNG),
                  ausschlüsse=w.AUSSCHLUSS)
     return index, zeilen
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stand", choices=["49b8e9a", "c67f555"], default="49b8e9a")
     parser.add_argument("--wurzel", type=Path, help="Projektkopie mit gebundenen Quellen")
     parser.add_argument("--job", type=Path, help="Öffentliche Jobmetadaten als JSON")
     parser.add_argument("--protokoll", type=Path, help="Vollständiges Protokoll des Paketjobs")
     parser.add_argument("--zeilen", action="store_true", help="Status nach Belegschema v1")
     args = parser.parse_args()
     index, zeilen = prüfen(args.wurzel or HIER.parents[3], lesen(args.job.read_bytes()) if args.job else None,
-                           args.protokoll.read_bytes() if args.protokoll else None)
+                           args.protokoll.read_bytes() if args.protokoll else None, neu=args.stand == "c67f555")
     sys.stdout.buffer.write(zeilen if args.zeilen else daten(index) + b"\n")
 
 
