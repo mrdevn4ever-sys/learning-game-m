@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
+
+[Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](jahresrueckmeldung-8d05330.md)
+
+Auf dem iPad in beiden Ausrichtungen mit grosser Schrift und VoiceOver prüfen.
+
+1. Eine Kontrollfrage bestätigen und vor der eigenen Einschätzung zur Liste zurückkehren. Das noch offene Urteil soll in der Liste und im Bericht stehen. Anschliessend ausdrücklich auf die Angabe verzichten.
+2. Den zweiten Auftrag abschliessen, das Heft neu öffnen und Aufgabenbeispiel, eigene Angabe und Prüfhilfe vergleichen. Die drei Hörangebote einzeln prüfen und unterbrechen.
+3. In Klasse 3 bei der Papiereule die Zusatzübung öffnen. Die Bilder in einer Hülle und die Eule in der Mappe mitnehmen. Dann für beide Gruppen die Mappe wählen. Nun die Bilder ohne Hülle tragen. Der Vergleich muss den ersten machbaren Plan aufgreifen. Nach dem Verlassen soll die Wahl verschwinden. Der Jahresbericht bleibt gleich.
+
+Am 30. Dezember um 11:17:19 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 8d05330 wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
 
 [Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](jahresrueckmeldung-97e38fa.md)

@@ -1,5 +1,15 @@
 # Blocker
 
+## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
+
+[Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-8d05330.md)
+
+Der [ältere Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) für 378f42d enthält sechs hier vollständig ausgewertete Gruppen. Die 127 Fälle mit Reiseheft scheiterten. Die 17 Fälle mit anderen Startansichten bestanden. 113 Meldungen nennen das Öffnen der Lernreise, neun das Warten auf die Profiltaste, vier die gemeinsame Tastenprüfung und eine die Startbereitschaft. Die Ursache des Startproblems ist damit noch offen.
+
+Die [vorbereitete Startprobe](../docs/lehrplan/ipadfolgen-8d05330.json) gibt bei jedem zurückgekehrten Startversuch die gefilterten Startphasen vor der Auswertung des Ergebnisbündels aus. Im simulierten Durchlauf wurden neun Meldungen gezählt. Bei einem absichtlichen Abbruch der Auswertung blieben drei sichtbar. Wenn der Startaufruf selbst nicht zurückkehrt, fehlt die Meldung zu diesem Aufruf.
+
+Am 30. Dezember um 11:17:19 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 8d05330 wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
 
 [Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-97e38fa.md)

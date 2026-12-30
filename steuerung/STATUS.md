@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
+
+[Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-8d05330.md)
+
+Die [acht Linux-Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52738243987) liefen einmal gemeinsam. [2’394 Pakettests in 198 Sammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52738243987/job/163224670608) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52738243987/job/163224670443) bestanden. Die technische Prüfung kann keine unabhängige Beurteilung der Lerneignung ersetzen.
+
+Nach der Kontrollfrage bleibt sichtbar, ob die eigene Einschätzung zum ersten Auftrag noch aussteht. «Ich mache dazu keine Angabe» schliesst diesen Schritt ab. Im fertigen Rückblick stehen die erste Aufgabe, das Beispiel zur zweiten Aufgabe und die Prüfhilfe. Das Kind kann den zweiten Auftrag und die Hilfe erneut vorlesen lassen, wenn die Sprachausgabe verfügbar ist.
+
+Die [freiwillige Übung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8d0533073fbc12de7238c032be29916b2d481e34/produkt/Packages/Sources/TaskEngine/Jahresbezug.swift) schlägt nach der ersten machbaren Wahl einen anderen Weg vor. Wer eine Wahl ändert, sieht, wie viel Geld übrig bleibt und wie viele Hüllen im Abfall landen. Zwei Mappen oder zwei Hüllen sind unmöglich. Der letzte machbare Plan bleibt bei einem solchen Versuch erhalten. Der [Test](https://github.com/mrdevn4ever-sys/learning-game-m/blob/8d0533073fbc12de7238c032be29916b2d481e34/produkt/Packages/Tests/TaskEngineTests/JahresbezugTests.swift) deckt 14 Gegenvorschläge, 40 direkte Änderungen und 16 Engpässe ab. Nach einem Engpass führten 48 Wechsel zu einem anderen und 16 zurück zum selben Plan.
+
+Am 30. Dezember um 11:17:19 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 8d05330 wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
 
 [Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-97e38fa.md)

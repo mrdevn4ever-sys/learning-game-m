@@ -1,0 +1,79 @@
+"""Liest das offene Testinventar und vergleicht die Vorgaben der acht Linux-Jobs."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+
+import yaml
+
+from buendeln import KERN, LERNPLAN, fordere, lesen
+
+
+ORTE = {"packages": "produkt/Packages/Tests/", "swiftdata": "produkt/App/ChnobelTests/",
+        "ui": "produkt/App/ChnobelUITests/"}
+ZAHL = re.compile(r"if zahlen != (\{[^\n]+\}):")
+QUELLE = re.compile(r'PYTHONPATH=\. python -B "\$q/erhaltung.py" "\$PRODUKT" --inventar "([0-9a-f]{64})" > "\$RUNNER_TEMP/erhaltung.json"')
+
+
+def eindeutig(paarliste):
+    daten = dict(paarliste)
+    fordere(len(paarliste) == len(daten), "Doppelter Schlüssel")
+    return daten
+
+
+def prüfe(plan, inventar, produkt):
+    """Nur Vorabgleich. Weder Swift-Grammatik noch Apple-Ausführung werden bestätigt."""
+    fordere(re.fullmatch("[a-f0-9]{40}", produkt)
+            and all(plan["env"][k] == produkt for k in ("PRODUKT", "STAND", "EXPECTED_SOURCE_SHA")),
+            "Falscher Produktstand")
+    jobs = plan["jobs"]
+    fordere(set(jobs) == KERN | LERNPLAN | {"teilprobe_werkstatt"}, "Acht Aufträge erforderlich")
+    fordere(set(inventar) == set(ORTE), "Unvollständiges Inventar")
+    zahlen = {}
+    for art, ordner in ORTE.items():
+        ziel = inventar[art]["expected"]
+        zeilen = inventar[art]["definitions"]
+        fordere(type(ziel) is int and ziel > 0 and isinstance(zeilen, list)
+                and len(zeilen) == ziel, "Falsche Anzahl " + art)
+        ids = [z["id"] for z in zeilen]
+        fordere(ids == sorted(set(ids)), "Kennungen doppelt oder ungeordnet")
+        for z in zeilen:
+            pfad = z["file"]
+            fordere(pfad.startswith(ordner) and pfad.endswith(".swift")
+                    and ".." not in Path(pfad).parts and "\\" not in pfad, "Fremde Quelle")
+            modul = pfad.split("/")[3] if art == "packages" else ordner.split("/")[2]
+            test = ".".join(filter(None, [z["suite"], z["name"]]))
+            fordere(z["module"] == modul and z["testId"] == test
+                    and z["id"] == modul + "." + test and z["name"]
+                    and z["framework"] in ("xctest", "swift-testing")
+                    and re.fullmatch("[0-9a-f]{64}", z["definitionSha256"]), "Ungültige Testdefinition")
+        zahlen[art] = ziel
+
+    def zeilen_von(name):
+        return [l.strip() for s in jobs[name]["steps"] for l in s.get("run", "").splitlines()]
+
+    for name in ("inventar", "antwortfolgen"):
+        soll = [json.loads(m[1], object_pairs_hook=eindeutig) for l in zeilen_von(name)
+                if (m := ZAHL.fullmatch(l))]
+        fordere(soll == [zahlen] and all(type(n) is int for n in soll[0].values()),
+                "Testanzahl weicht ab in " + name)
+    wert = sha256(json.dumps(inventar, sort_keys=True).encode()).hexdigest()
+    werte = [m[1] for l in zeilen_von("bereiche") if (m := QUELLE.fullmatch(l))]
+    fordere(werte == [wert], "Vorgabe im Bereichsabgleich stimmt nicht mit dem Inventar überein")
+    return [produkt, wert, *(str(zahlen[art]) for art in ORTE)]
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("workflow", type=Path)
+    p.add_argument("inventar", type=Path)
+    p.add_argument("produkt")
+    a = p.parse_args()
+    try:
+        ergebnis = prüfe(lesen(a.workflow.read_text(encoding="utf-8")),
+                         json.loads(a.inventar.read_bytes(), object_pairs_hook=eindeutig), a.produkt)
+        print("TESTBESTAND-V1", *ergebnis)
+    except (OSError, ValueError, TypeError, IndexError, KeyError, AttributeError, yaml.YAMLError) as e:
+        sys.exit(str(e))

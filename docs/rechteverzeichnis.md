@@ -2,6 +2,14 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
+
+[Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-8d05330.md)
+
+Der Vergleich der Transportpläne und die Rückfragen sind eigene Unterrichtsbeispiele. Der Rückblick verwendet die bestehenden Auftragstexte und Prüfhilfen.
+
+Grundlagen sind das Fachbereichsheft Gestalten für [Luzern](https://lu.lehrplan.ch/container/LU_DE_Fachbereich_GES.pdf#page=44) und das Fachbereichsheft Gestalten für [Bern](https://be.lehrplan.ch/container/BE_DE_Fachbereich_GES.pdf#page=44), jeweils PDF-Blatt 44. Abgleich am 30. Dezember 2026. Die Einordnung in Klasse 3 stammt aus der App. Die Aufgabe prüft keine umfassende Materialkunde und belegt keine praktische Einigung der Gruppen.
+
 ## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
 
 [Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-97e38fa.md)

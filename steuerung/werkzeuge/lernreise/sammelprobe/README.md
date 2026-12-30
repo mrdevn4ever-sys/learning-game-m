@@ -5,8 +5,24 @@ Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Di
 ## Vor dem nächsten Start
 
 1. Den letzten Lauf für dieselben Quellen, Prüfschritte und Werkzeugstände nachsehen. Bereits laufende oder abgeschlossene Ergebnisse verwenden. Bei einem reproduzierbaren Fehler zuerst Ursache und konkrete Änderung prüfen. Ein neuer Zweigname allein ist keine Änderung am Prüfgegenstand.
-2. Gehören Quellprüfung und Lernplan zusammen und sind beide geprüften Vorlagen vollständig vorhanden, lassen sich die Jobs lokal bündeln. Für einen neu erzeugten Testbestand kann der zweite Teil erst nach dem ersten festgeschrieben werden. In diesem Fall gibt es zwei Stufen mit fünf und drei Jobs. Der Stand ae3a394 lief in diesen zwei Stufen.
+2. Gehören Quellprüfung und Lernplan zusammen und sind beide geprüften Vorlagen vollständig vorhanden, lassen sich die Jobs lokal bündeln. Wenn der neue Testbestand bereits lokal vorliegt, kann auch der Bereichsabgleich zum selben Versuch gehören. Den Erhaltungsbericht dazu im Job aus den gebundenen Quellen erzeugen und unabhängig abgleichen. Vor dem abschliessenden Git-Vergleich die temporäre Kopie entfernen. Der Stand ae3a394 lief in diesen zwei Stufen.
 3. Vor dem Start auch die noch offenen Mac-Aufträge prüfen. Die Linux-Gruppe führt keine Apple-Tests aus. Für einen unveränderten Prüfumfang keinen weiteren Lauf auf Vorrat einreihen.
+
+## Testbestand vor dem Start vergleichen
+
+Der [lokale Abgleich](bestand.py) liest den gebündelten Ablauf und das mit der Projektfunktion `phase0_snapshot.inventory()` für dieselben Quellen ermittelte Testinventar. Er prüft beide Zahlenvorgaben, Dateizugehörigkeit und Kennungen der drei Gruppen sowie die Prüfsumme im Bereichsabgleich. Auch eine Änderung an einer einzelnen Definition bei unveränderter Anzahl muss zum neuen Inventar passen.
+
+Im sauberen Produkt-Checkout mit den bereits installierten Abhängigkeiten aus `produkt/werkzeuge/ci/phase0-requirements.txt` ausführen. Die Vorlage und das Arbeitsverzeichnis für die Messung liegen ausserhalb des Checkouts. Das lesende Hilfsprogramm kann aus einer getrennten Werkzeugkopie stammen.
+
+```bash
+set -euo pipefail
+test "$(git rev-parse HEAD)" = "$PRODUKT"
+test -z "$(git status --porcelain)"
+python -B -c 'import json; from produkt.werkzeuge.ci.phase0_snapshot import inventory; print(json.dumps(inventory(),sort_keys=True))' > "$ARBEIT/inventar.json"
+python -B "$WERKZEUGE/steuerung/werkzeuge/lernreise/sammelprobe/bestand.py" "$ARBEIT/gesamt.yml" "$ARBEIT/inventar.json" "$PRODUKT"
+```
+
+Jede Abweichung beendet den Abgleich vor der Ausgabe von TESTBESTAND-V1. Ein Treffer belegt nur die Übereinstimmung der Angaben. Die Ausführung gegen Git, die Prüfung der Swift-Grammatik, der historische Vergleich und die vollständigen Tests bleiben erforderlich. Das Programm startet keinen Auftrag.
 
 ## Historische Reisehefttests vor dem ersten Linux-Lauf prüfen
 
@@ -42,7 +58,7 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für 97e38fa, 291381d, 63270ea, 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an. Für 51538bc und e0dc341 ist die Ausgabe wegen eines veralteten Zeilenvergleichs gesperrt.
+Für 8d05330, 97e38fa, 291381d, 63270ea, 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an. Für 51538bc und e0dc341 ist die Ausgabe wegen eines veralteten Zeilenvergleichs gesperrt.
 
 ### Schutz vor umbenannten iPad-Prüfungen
 
