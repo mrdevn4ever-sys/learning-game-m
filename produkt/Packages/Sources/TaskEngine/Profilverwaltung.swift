@@ -172,6 +172,14 @@ public actor Heftleser {
                   id.uuidString == argumente[i + 1].uppercased() else { throw Startfehler.testkennung }
             kennung = id
         }
+        // Der Test kann auch die ganze Store-Option verloren haben.
+        // Ohne Kennung darf keine Testvorgabe das normale Heft erreichen.
+        if kennung == nil && argumente.contains(where: {
+            $0.hasPrefix("--uitest-") || $0 == "--bildhilfe-ohne-stimme" ||
+            $0 == "--phase0" || $0.hasPrefix("--phase0-")
+        }) {
+            throw Startfehler.testkennung
+        }
         return kennung
     }
 

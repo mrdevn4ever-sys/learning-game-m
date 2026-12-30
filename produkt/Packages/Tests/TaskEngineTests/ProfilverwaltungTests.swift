@@ -167,6 +167,56 @@ struct ProfilverwaltungTests {
         }
     }
 
+    @Test func testvorgabeOhneStorePaarDarfDasNormaleHeftNichtOeffnen() async throws {
+        let wurzel = try ordner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let normal = wurzel.appendingPathComponent("Chnobel").appendingPathComponent("development", isDirectory: true)
+        try FileManager.default.createDirectory(at: normal, withIntermediateDirectories: true)
+        var vorher = Reisezeichen()
+        vorher.profil = .vogel
+        vorher.zeit.grenze = .fünf
+        _ = vorher.zeit.reservieren(am: Date(timeIntervalSince1970: 100))
+        try vorher.speichern(in: normal)
+        let datei = normal.appendingPathComponent("lesezeichen-v1.json")
+        let original = try Data(contentsOf: datei)
+        let id = UUID()
+        let optionen = ["--uitest-zeitpause", "--uitest-entwuerfe", "--uitest-ohne-erkennung",
+                        "--bildhilfe-ohne-stimme", "--phase0", "--phase0-test-controls",
+                        "--phase0-hidden-hint-mutation"]
+        var gesperrt = 0, normalGeöffnet = 0, getrennt = 0
+        for option in optionen {
+            for argumente in [[option], ["Chnobel", "--reiseheft", option], [option, id.uuidString, "--reiseheft"]] {
+                do {
+                    _ = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: true, anwendungsdaten: {
+                        throw Reisezeichen.Fehler.konflikt
+                    }, vorbereiten: { _ in throw Reisezeichen.Fehler.auftrag })
+                    Issue.record("Testvorgabe ohne eigenen Ordner angenommen")
+                } catch Heftleser.Startfehler.testkennung { gesperrt += 1 }
+                let regulär = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: false,
+                    anwendungsdaten: { wurzel }, vorbereiten: { url in
+                        guard url == normal else { throw Reisezeichen.Fehler.profil }
+                    })
+                #expect(regulär.stand == vorher && regulär.basis == normal)
+                normalGeöffnet += 1
+            }
+            for argumente in [[option, "--uitest-store", id.uuidString],
+                              ["--uitest-store", id.uuidString.lowercased(), option]] {
+                let start = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: true,
+                    anwendungsdaten: { wurzel }, vorbereiten: { ziel in
+                        guard ziel.lastPathComponent == "ui-test-" + id.uuidString else {
+                            throw Reisezeichen.Fehler.profil
+                        }
+                        try FileManager.default.createDirectory(at: ziel, withIntermediateDirectories: true)
+                    })
+                #expect(start.basis != normal && start.stand == Reisezeichen())
+                getrennt += 1
+            }
+        }
+        #expect(gesperrt == 21 && normalGeöffnet == 21 && getrennt == 14)
+        #expect(try Data(contentsOf: datei) == original)
+        print("PROFILVORGABEN-V1 \(optionen.count) \(gesperrt) \(normalGeöffnet) \(getrennt)")
+    }
+
     @Test func heftstartOhneTestoptionUndOhneDebugBewahrtDasNormaleProfil() async throws {
         let wurzel = try ordner()
         defer { try? FileManager.default.removeItem(at: wurzel) }

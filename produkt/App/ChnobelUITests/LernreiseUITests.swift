@@ -95,6 +95,11 @@ final class LernreiseUITests: XCTestCase {
         app.launchArguments = ["--uitest-store", "ungueltig", "--phase0"]
         app.launch()
         prüfeTestprofilsperre(app)
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 8))
+        app.launchArguments = ["--reiseheft", "--uitest-zeitpause"]
+        app.launch()
+        prüfeTestprofilsperre(app)
     }
 
     @MainActor func testDoppelteTestkennungOeffnetKeinProfil() {
