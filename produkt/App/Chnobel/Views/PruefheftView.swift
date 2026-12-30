@@ -428,13 +428,12 @@ private struct Jahresliste: View {
                         .accessibilityIdentifier("jahr-stand-" + a.bezug)
                     if let note = b.angabe { Text("Dein Vergleich · " + note.text) }
                     let jetzt = Int64(Date().timeIntervalSince1970)
-                    if let termin = mappe.empfehlung(b.id, jetzt: jetzt) {
-                        if let ab = mappe.termin(b.id, jetzt: jetzt), ab > jetzt {
+                    if let schritt = b.zweiterSchritt { Text(schritt).font(.callout) }
+                    if let rat = mappe.terminhinweis(b.id, jetzt: jetzt) {
+                        if let ab = rat.zeit {
                             Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(ab))
                                 .formatted(date: .abbreviated, time: .standard)).font(.callout)
-                        } else if b.phase == .fertig && termin == .fällig {
-                            Text("Dein Jahresauftrag ist zum Wiederholen bereit.").font(.callout)
-                        } else { Text(termin.hinweis).font(.callout) }
+                        } else { Text(rat.text).font(.callout) }
                     }
                     if let zweite = b.rückblick { Text("Beim neuen Auftrag · " + zweite.text) }
                 }
@@ -448,16 +447,6 @@ private struct Jahresliste: View {
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(pfad.fach.farbe.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
-        }
-    }
-}
-
-private extension Jahresmappe.Empfehlung {
-    var hinweis: String {
-        switch self {
-        case .fällig: "Die Pause ist laut Geräteuhr vorbei. Probiere den neuen Auftrag."
-        case .zeitOffen: "Die Gerätezeit ist unklar. Du kannst selbst entscheiden, wann du weitermachst."
-        case .inTagen(let n): n == 1 ? "Mein Vorschlag · in einem Tag weiterüben." : "Mein Vorschlag · in \(n) Tagen weiterüben."
         }
     }
 }
@@ -867,23 +856,13 @@ struct JahresblattView: View {
     private func pauseAnzeigen(_ b: Jahresmappe.Blatt) -> some View {
         TimelineView(.periodic(from: .now, by: 60)) { zeit in
             let jetzt = Int64(zeit.date.timeIntervalSince1970)
-            if let rat = heft.jahresmappe.empfehlung(b.id, jetzt: jetzt) {
+            if let rat = heft.jahresmappe.terminhinweis(b.id, jetzt: jetzt) {
                 VStack(alignment: .leading, spacing: 8) {
-                    if let ab = heft.jahresmappe.termin(b.id, jetzt: jetzt), ab > jetzt {
-                        let text = b.frühGeübt
-                            ? "Du hast schon geübt. Die geplante Wiederholung bleibt."
-                            : ab == (b.pauseAb ?? 0) + Int64(b.tage) * 86_400
-                                ? (b.tage == 1 ? "Vorschlag · Pause von einem Tag." : "Vorschlag · Pause von 3 Tagen.")
-                                : "Du hast vor dem Termin begonnen. Die kürzere Pause gilt."
-                        Text(text).font(.headline).accessibilityIdentifier("jahr-pause")
+                    Text(rat.text).font(.headline).accessibilityIdentifier("jahr-pause")
+                    if let ab = rat.zeit {
                         Text("Weiter ab " + Date(timeIntervalSince1970: TimeInterval(ab))
                             .formatted(date: .abbreviated, time: .standard) + " laut Geräteuhr.")
                             .accessibilityIdentifier("jahr-termin")
-                    } else {
-                        Text(b.phase == .fertig && rat == .fällig
-                             ? "Die Wiederholung ist jetzt dran. Du kannst den Jahresauftrag erneut beginnen."
-                             : rat.hinweis)
-                            .font(.headline).accessibilityIdentifier("jahr-pause")
                     }
                 }
             }
@@ -1070,7 +1049,7 @@ struct JahresblattView: View {
         Text("Dein Rückblick").font(.title2.bold()).accessibilityAddTraits(.isHeader)
             .id("jahr-rueckblick").accessibilityFocused($ideenFokus, equals: "jahr-rueckblick")
         Text(b.bericht).lineSpacing(5).accessibilityIdentifier("jahr-fertig")
-        if b.frühGeübt { pauseAnzeigen(b) }
+        pauseAnzeigen(b)
         if let r = Jahresvergleich(b) {
             Button {
                 anhalten()

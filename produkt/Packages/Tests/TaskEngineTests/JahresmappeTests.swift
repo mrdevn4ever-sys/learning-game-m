@@ -775,3 +775,151 @@ extension JahresmappeTests {
         #expect(zielprofile == 124)
     }
 }
+
+extension JahresmappeTests {
+    @Test func terminUndZweiterSchrittJeAufgabeUndKanton() throws {
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            for a in Jahresauftrag.alle where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                let id = K(ort, a.id, 1)
+                var früh = 0, erreicht = 0, unklar = 0
+                for tage in [1, 3] {
+                    var h = Lernreise()
+                    if ort != h.kanton || a.stufe != h.stufe {
+                        try #require(h.anwenden(.profil(ort, a.stufe), zeit: 1) == true)
+                    }
+                    tun(&h, id, .öffnen)
+                    let anfang = try #require(h.jahresmappe.blätter.last)
+                    #expect(!anfang.bericht.contains("Kein Tonbeleg bei Übergabe"))
+                    tun(&h, id, .vorgehen(tage == 1 ? .offen : .planen, nil))
+                    let wahl = try #require(h.jahresmappe.blätter.last)
+                    #expect(wahl.bericht.contains("Kein Tonbeleg bei Übergabe") == a.sprache)
+                    tun(&h, id, .wählen(a.richtig))
+                    tun(&h, id, .bestätigen)
+                    tun(&h, id, .einschätzen(tage == 1 ? .offen : .passt))
+                    let ab = 100 + Int64(tage) * tag
+                    let plan = try #require(h.jahresmappe.terminhinweis(id, jetzt: 100))
+                    #expect(plan.zeit == ab && plan.text.contains(tage == 1 ? "einem Tag" : "3 Tagen"))
+                    let hinweis = try #require(h.weiterlernen.first)
+                    #expect(hinweis.weg == .jahr(id) && hinweis.hinweis.contains("jetzt oder später"))
+                    #expect(!hinweis.hinweis.contains("Pause begonnen"))
+                    let pause = try #require(h.jahresmappe.blätter.last)
+                    #expect(pause.bericht.contains("Zweiter Auftrag noch nicht geöffnet."))
+                    #expect(!pause.bericht.contains("Zweiter Auftrag · "))
+                    for zeit in [100, ab - 1, ab, ab + 1, 99, 0] {
+                        var kopie = h
+                        tun(&kopie, id, .übertragen, zeit)
+                        let neu = try #require(kopie.jahresmappe.blätter.last)
+                        #expect(neu.bericht.contains("Zweiter Auftrag · " + a.wechsel))
+                        #expect(neu.bericht.contains("Der Vergleich dazu ist noch zu."))
+                        #expect(kopie.jahresmappe.terminhinweis(id, jetzt: ab) == nil)
+                        tun(&kopie, id, .vergleichen, zeit)
+                        let blick = try #require(kopie.jahresmappe.blätter.last)
+                        #expect(blick.bericht.contains("Der Rückblick ist noch offen."))
+                        #expect(!blick.bericht.contains("Der Vergleich dazu ist noch zu."))
+                        tun(&kopie, id, .rückblick(.offen), zeit)
+                        let m = kopie.jahresmappe
+                        let ende = try #require(m.blätter.last)
+                        #expect(ende.zweiterSchritt == nil && ende.rückblick == .offen)
+                        #expect(!ende.bericht.contains("Der Rückblick ist noch offen."))
+                        if zeit < 100 {
+                            let rat = try #require(m.terminhinweis(id, jetzt: ab))
+                            #expect(ende.abstand == nil && !ende.frühGeöffnet)
+                            #expect(m.empfehlung(id, jetzt: ab) == .zeitOffen && m.termin(id, jetzt: ab) == nil)
+                            #expect(rat.zeit == nil && rat.text.contains("unklar"))
+                            unklar += 1
+                        } else if zeit < ab {
+                            let rat = try #require(m.terminhinweis(id, jetzt: zeit))
+                            #expect(ende.frühGeöffnet && rat.zeit == ab)
+                            #expect(rat.text.contains("vor dem Termin geöffnet") && !rat.text.contains("schon geübt"))
+                            #expect(m.empfehlung(id, jetzt: ab) == .fällig)
+                            let dann = try #require(m.terminhinweis(id, jetzt: ab))
+                            #expect(dann.zeit == nil && dann.text.contains("erneut beginnen"))
+                            früh += 1
+                        } else {
+                            #expect(!ende.frühGeöffnet && m.empfehlung(id, jetzt: zeit) == nil)
+                            #expect(m.terminhinweis(id, jetzt: zeit) == nil && m.termin(id, jetzt: zeit) == nil)
+                            erreicht += 1
+                        }
+                    }
+                }
+                #expect(früh == 4 && erreicht == 4 && unklar == 4)
+                print("JAHRESTERMIN-V1 \(id.id) \(früh) \(erreicht) \(unklar)")
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 124)
+    }
+
+    @Test func fristGiltAuchBeiSpaeterAngabeUndUhrbruch() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-deutsch-1-praxis-v1"))
+        let id = K(.luzern, a.id, 1)
+        let neu = K(.luzern, a.id, 2)
+        let start = [S.öffnen, .vorgehen(.planen, nil), .wählen(a.richtig), .bestätigen]
+        var h = Lernreise()
+        for s in start { tun(&h, id, s) }
+        let grenze: Int64 = 253_402_300_799
+        for zeit in [Int64(0), 99, grenze] {
+            var kopie = h
+            tun(&kopie, id, .einschätzen(.üben), zeit == 99 ? 100 : zeit)
+            for s in [S.übertragen, .vergleichen, .rückblick(.offen)] { tun(&kopie, id, s, zeit) }
+            let jetzt = max(zeit, 100 + tag)
+            let heute = Wiederblick(kopie, jetzt: jetzt)
+            #expect(heute.zeitUnklar && !heute.punkte.contains { $0.weg == .jahr(id) })
+            #expect(kopie.jahresmappe.empfehlung(id, jetzt: jetzt) == .zeitOffen)
+        }
+        let erste = 100 + tag
+        let termin = erste + tag
+        tun(&h, id, .einschätzen(.üben), erste)
+        for s in [S.übertragen, .vergleichen, .rückblick(.passt)] { tun(&h, id, s, erste + 1) }
+        let b = try #require(h.jahresmappe.blätter.last)
+        #expect(b.abstand == 1 && b.bericht.contains("Einschätzung bis zum Öffnen des zweiten Auftrags · 0 volle Tage"))
+        #expect(b.vorschlag.contains("nochmals üben") && !b.vorschlag.contains("unsicher"))
+        let uhr = try #require(h.jahresmappe.terminhinweis(id, jetzt: termin, uhrUnsicher: true))
+        #expect(uhr.zeit == nil && uhr.text.contains("unklar"))
+        for s in start { tun(&h, neu, s, erste + 2) }
+        #expect(h.jahresmappe.terminhinweis(id, jetzt: termin) == nil)
+        for zeit in [termin - 1, termin, termin + 1] {
+            var kopie = h
+            tun(&kopie, neu, .einschätzen(.passt), zeit)
+            let rat = try #require(kopie.jahresmappe.terminhinweis(neu, jetzt: zeit))
+            #expect(kopie.jahresmappe.termin(neu, jetzt: zeit) == termin)
+            if zeit < termin {
+                #expect(rat.zeit == termin && rat.text.contains("frühere Termin"))
+            } else {
+                #expect(rat.zeit == nil && rat.text.contains("Termin ist laut Geräteuhr erreicht"))
+                #expect(!rat.text.contains("Pause"))
+            }
+        }
+    }
+
+    @Test func vierGegenprobenZuMengeZuwachsKlangUndPassweg() throws {
+        func auftrag(_ kurz: String) throws -> Jahresauftrag {
+            try #require(Jahresauftrag.finden("jahr-v1-" + kurz + "-praxis-v1"))
+        }
+        let mathe = try auftrag("mathematik-3")
+        let fotos = try #require(mathe.zusatzfrage)
+        let äpfel = try #require(mathe.ideenvergleich)
+        let anzahl = 18 / 3
+        #expect(fotos.frage.contains("auf 3 Reihen") && fotos.beispiel.contains("\(anzahl) Fotos"))
+        #expect(äpfel.frage.contains("je 3 Äpfeln") && äpfel.ideen[äpfel.richtig].contains("\(anzahl) Beutel"))
+        let erbsenAuftrag = try auftrag("nmg-4")
+        let erbsen = try #require(erbsenAuftrag.ideenvergleich)
+        let höhen = [(5, 8), (1, 6)]
+        let zunahme = höhen.map { $0.1 - $0.0 }
+        #expect(höhen[0].1 > höhen[1].1 && zunahme[0] < zunahme[1])
+        #expect(erbsen.beispiel.contains("nur die Wassermenge") && erbsen.beispiel.contains("Endhöhe minus Anfangshöhe"))
+        let musikAuftrag = try auftrag("musik-5")
+        let musik = try #require(musikAuftrag.ideenvergleich)
+        let vorher = Array("ABAC"), nachher = Array("ABAB")
+        let doppelt = Set(nachher).filter { k in nachher.filter { $0 == k }.count == 2 }
+        let neu = doppelt.filter { k in vorher.filter { $0 == k }.count == 1 }
+        #expect(doppelt.count == 2 && neu == Set("B"))
+        #expect(musik.anstoss.contains("zweimal statt einmal") && musik.beispiel.contains("A B A B"))
+        let passAuftrag = try auftrag("sport-5")
+        let pass = try #require(passAuftrag.ideenvergleich)
+        let frei = (1...3).filter { schritte in !((4 - schritte)...(6 - schritte)).contains(5) }
+        #expect(frei == [2, 3] && pass.weiter.contains("mindestens"))
+        #expect(pass.weiter.contains("6 Spalten") && pass.beispiel.hasPrefix("Zwei Schritte."))
+    }
+}

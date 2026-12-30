@@ -21,9 +21,9 @@ public struct Jahresfrage: Equatable, Sendable {
             hinweis: "Lege die Stifte aus der Schachtel zu den 4 losen Stiften.",
             beispiel: "2 volle Schachteln und 14 lose Stifte ergeben dieselben 34 Stifte."),
         "mathematik-3-praxis-v1": .init(
-            frage: "18 Fotos kommen zu je 3 in eine Reihe. Was bedeutet die 6 hier?",
-            hinweis: "Zeichne für jede volle Reihe einen Strich.",
-            beispiel: "6 ist die Zahl der Reihen. Jede Reihe enthält 3 Bilder."),
+            frage: "Du verteilst 18 Fotos gleichmässig auf 3 Reihen. Du rechnest 18 geteilt durch 3 gleich 6. Was zählt die 6?",
+            hinweis: "Zeichne drei Reihen. Lege reihum in jede Reihe ein Foto, bis alle verteilt sind.",
+            beispiel: "Die 6 zählt die Fotos pro Reihe. In jeder der 3 Reihen liegen 6 Fotos."),
         "mathematik-4-praxis-v1": .init(
             frage: "Für 805 minus 797 rechnest du zuerst 805 minus 800. Was musst du ausgleichen?",
             hinweis: "Vergleiche den abgezogenen Betrag mit 797.",
@@ -833,15 +833,15 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "versuch": "Notiere für beide Töpfe Licht, Erde, Wassermenge und Messzeit. Miss die Pflanzen zu Beginn und am Ende vom gleichen Punkt aus. Vergleiche die Zunahme.",
       "frage": "Ihr prüft, wie Licht das Wachstum von Bohnen beeinflusst. Die Töpfe sind gleich. Eine Gruppe steht heller. Wie giesst und misst du die Pflanzen?",
       "ideen": [
-       "Ich gebe gleich viel Wasser und messe am selben Tag ab der Erde bis zur Spitze.",
-       "Ich gebe der hellen Gruppe mehr Wasser und messe beide am selben Tag ab der Erde."
+       "Ich giesse beide gleich und messe am Anfang und Ende von der Erde bis zur Spitze.",
+       "Ich giesse die hellen mehr und messe am Anfang und Ende von der Erde bis zur Spitze."
       ],
       "richtig": 0,
       "tipp": "Überlege, was ausser dem Licht noch das Wachstum beeinflussen könnte.",
       "schritt": "Zähle für jeden Plan auf, was sich zwischen den beiden Gruppen unterscheidet.",
       "grund": "Bei gleicher Wassermenge kannst du den Unterschied im Licht besser prüfen. Mit mehr Wasser im Hellen könnte auch das Wasser erklären, warum die Bohnen anders wachsen.",
       "weiter": "Du möchtest bei Erbsen den Einfluss der Wassermenge prüfen. Was änderst du und wie vergleichst du das Wachstum?",
-      "beispiel": "Ich ändere nur die Wassermenge und messe bei allen nach einer Woche von der Erde bis zur Spitze. So kann ich die Höhen vergleichen."
+      "beispiel": "Ich ändere nur die Wassermenge. Ich messe jede Pflanze von der Erde bis zur Spitze, zuerst und nach einer Woche. Ich vergleiche den Zuwachs. Dafür rechne ich Endhöhe minus Anfangshöhe."
      },
      "informatik-4-praxis-v1": {
       "anstoss": "Zeichne fünf Lampen und markiere die ganz links und die ganz rechts.",
@@ -1024,7 +1024,7 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich lade genau 15 Bilder. Die Vorgabe lässt diese Zahl zu, das Programm würde sie ablehnen."
      },
      "musik-5-praxis-v1": {
-      "anstoss": "Welches Geräusch kommt im neuen Ruf zweimal vor und hat dasselbe Zeichen verdient?",
+      "anstoss": "Welches Geräusch hörst du nach der Änderung zweimal statt einmal? Welches Zeichen hatte es vorher?",
       "versuch": "Schreibe die vier Geräusche untereinander. Ändere nur die letzte Zeile und suche weiter oben das Zeichen für denselben Klang.",
       "frage": "Im Hörspiel folgen Glocke, Trommel, Flöte, Glocke, Trommel, Glocke. Gleiche Klänge erhalten dasselbe Zeichen. Welcher Plan passt?",
       "ideen": [
@@ -1036,7 +1036,7 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "schritt": "Schreibe die Klänge untereinander. Zeige auf alle Stellen mit demselben Instrument.",
       "grund": "Die Trommel kommt an zweiter und fünfter Stelle vor. Beide brauchen B. Mit C an fünfter Stelle wäre dort nochmals die Flöte zu hören.",
       "weiter": "Ein Ruf besteht aus Pfeifen, Klatschen, Pfeifen, Stampfen. Wie ändert sich A B A C, wenn du am Ende klatschst, statt zu stampfen?",
-      "beispiel": "Es wird A B A B. Jetzt klingt der letzte Teil wie der zweite, deshalb bekommt er dasselbe Zeichen."
+      "beispiel": "Es wird A B A B. Du klatschst jetzt an zweiter und vierter Stelle. Beide Male schreibst du B. Das Pfeifen kommt wie vorher zweimal vor."
      },
      "gestalten-5-praxis-v1": {
       "anstoss": "Behalte die kleine Silhouette des Vogels. Schau auf die Fläche direkt um seinen Rand.",
@@ -1080,8 +1080,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "tipp": "Verfolge die ganze Reihe vom Ball bis zum Ziel.",
       "schritt": "Zeichne die Passlinie und markiere für beide Schritte den neuen Platz, jeweils vom Start aus.",
       "grund": "Nach unten wechselst du die Reihe und verlässt die Linie. Nach rechts bleibst du in Reihe 3 und deckst dort ein anderes Feld des Passwegs.",
-      "weiter": "Der Pass geht durch Spalte 5. Du stehst dort und deckst auch links und rechts je ein Feld. Wie viele Schritte nach links machen den Weg frei?",
-      "beispiel": "Zwei Felder bis in Spalte 3. Von Spalte 4 aus würdest du mit dem rechten Nachbarfeld noch die Passlinie decken."
+      "weiter": "Auf einem Feld mit 6 Spalten geht der Pass durch Spalte 5. Du stehst dort und deckst auch links und rechts je ein Feld. Wie viele Schritte von je einem Feld nach links brauchst du mindestens?",
+      "beispiel": "Zwei Schritte. In Spalte 4 deckst du rechts noch Spalte 5. In Spalte 3 deckst du nur die Spalten 2 bis 4. Damit ist der Weg zum ersten Mal frei."
      },
      "bne-5-praxis-v1": {
       "anstoss": "Bei jeder Tasche gibt es zwei Angaben mit verschiedenen Einheiten. Welche entscheidet über das Budget?",
@@ -1311,7 +1311,7 @@ public struct Jahresvergleich: Sendable, Equatable {
             case .unterschied:
                 "Bei der Kontrollfrage passte deine Wahl noch nicht. Nutze den Tipp und vergleiche die beiden neuen Ideen."
             case .mitTipp:
-                "Du warst noch unsicher oder wolltest weiterüben. Hier bekommst du gleich einen Tipp."
+                "Bei einem Vergleich hast du «unsicher» oder «nochmals üben» angegeben. Hier bekommst du gleich einen Tipp."
             case .eigenerVersuch:
                 "Probier es mit einer eigenen Idee. Du kannst jederzeit eine Hilfe öffnen."
             case .begründen:

@@ -140,9 +140,14 @@ public struct Jahresmappe: Equatable, Sendable {
             let frist = min(neu, offeneFrist ?? neu)
             return frist <= 253_402_300_799 ? frist : nil
         }
-        public var frühGeübt: Bool {
+        /// Früh öffnen belegt keine Bearbeitung.
+        public var frühGeöffnet: Bool {
             guard let ab, let neuerStart, abstand != nil else { return false }
             return neuerStart < ab
+        }
+        public var frühGeübt: Bool { frühGeöffnet }
+        fileprivate var terminOffen: Bool {
+            phase == .pause || (phase == .fertig && (frühGeöffnet || abstand == nil || ab == nil))
         }
         public fileprivate(set) var neuerStart: Int64?
         public fileprivate(set) var abstand: Int64?
@@ -166,7 +171,8 @@ public struct Jahresmappe: Equatable, Sendable {
 
         public var vorschlag: String {
             if passt == false { return "Deine Wahl wich ab. Prüfe zuerst die Erklärung und probiere die kleine Frage zum selben Thema." }
-            if angabe == .unsicher || angabe == .üben { return "Schau nochmals auf den Prüfpunkt. Besprich eine Stelle, bei der du unsicher bist." }
+            if angabe == .üben { return "Du möchtest nochmals üben. Wähle eine Stelle am Prüfpunkt und probiere sie noch einmal." }
+            if angabe == .unsicher { return "Schau nochmals auf den Prüfpunkt. Besprich eine Stelle, bei der du unsicher bist." }
             if hilfe > 0 { return "Du hast eine Hilfe geöffnet. Probiere die nächste Aufgabe zuerst mit einer eigenen Idee." }
             if angabe == .offen || weg == .offen { return "Probiere die neue Aufgabe. Du kannst deinen Weg zeigen oder erzählen." }
             return "Probiere nach einer Pause eine veränderte Aufgabe und begründe deinen Weg."
@@ -190,26 +196,39 @@ public struct Jahresmappe: Equatable, Sendable {
             let wert = passt ? "Die Wahl passt." : "Die Wahl passt noch nicht."
             return "Kontrollfrage · «\(aufgabe.antworten[wahl])» \(wert)"
         }
+        public var zweiterSchritt: String? {
+            switch phase {
+            case .pause: "Zweiter Auftrag noch nicht geöffnet."
+            case .übertragen: "Zweiter Auftrag geöffnet. Der Vergleich dazu ist noch zu."
+            case .vergleichen: "Zweiten Vergleich geöffnet. Der Rückblick ist noch offen."
+            case .arbeiten, .wählen, .abgleichen, .fertig: nil
+            }
+        }
+
         public var bericht: String {
             var s = ["\(id.ort.rawValue) · \(aufgabe.stufe). Klasse · \(aufgabe.fach.titel) · \(aufgabe.titel) · Versuch \(id.nummer)",
                      "Prüfpunkt · " + aufgabe.kriterium, hilfetext]
             if aufgabe.sprache {
                 s.append(mitgelesen ? "Lesefassung vor der Kontrollfrage geöffnet." : "Lesefassung vor der Kontrollfrage nicht geöffnet.")
-                s.append(ton?.text ?? "Hörbeispiel · Kein Tonbeleg bei Übergabe zur Kontrollfrage.")
+                if weg != nil {
+                    s.append(ton?.text ?? "Hörbeispiel · Kein Tonbeleg bei Übergabe zur Kontrollfrage.")
+                }
             }
             if let weg { s.append("Eigene Angabe zum Vorgehen · " + weg.text) }
             if abgabe != nil { s.append(aufgabe.frage) }
             s.append(ergebnis)
             if let angabe { s.append("Eigener Vergleich · " + angabe.text) }
+            if let zweiterSchritt { s.append(zweiterSchritt) }
             if neuerStart != nil {
+                s.append("Zweiter Auftrag · " + aufgabe.wechsel)
                 if let abstand {
-                    s.append("Anderer Auftrag geöffnet · \(abstand / 86_400) volle Tage Abstand laut Gerätezeit.")
-                } else { s.append("Anderer Auftrag geöffnet · Abstand unklar.") }
+                    s.append("Von der ersten Einschätzung bis zum Öffnen des zweiten Auftrags · \(abstand / 86_400) volle Tage laut Gerätezeit.")
+                } else { s.append("Von der ersten Einschätzung bis zum Öffnen des zweiten Auftrags · Abstand unklar.") }
             }
-            if frühGeübt { s.append("Die zweite Aufgabe wurde vor dem geplanten Termin geöffnet.") }
+            if frühGeöffnet { s.append("Die zweite Aufgabe wurde vor dem geplanten Termin geöffnet.") }
             if wechselhilfe == 1 { s.append("Zum zweiten Auftrag wurde ein Tipp geöffnet.") }
             if wechselhilfe == 2 { s.append("Zum zweiten Auftrag wurden Tipp und Teilschritt geöffnet.") }
-            if phase == .vergleichen || phase == .fertig { s.append("Zweiten Vergleich geöffnet.") }
+            if phase == .fertig { s.append("Zweiten Vergleich geöffnet.") }
             if let rückblick { s.append("Eigene Angabe zur zweiten Aufgabe · " + rückblick.text) }
             s.append("Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.")
             return s.joined(separator: "\n")
@@ -234,24 +253,59 @@ public struct Jahresmappe: Equatable, Sendable {
         case zeitOffen, fällig, inTagen(Int)
     }
 
-    /// Ein früh geöffneter zweiter Auftrag ist freies Üben. Die
-    /// Erinnerung ist nach dem Rückblick wieder sichtbar. Offene Arbeiten
-    /// bleiben bis dahin im eigenen Bereich zum Fortsetzen.
-    public func termin(_ id: Kennung, jetzt: Int64) -> Int64? {
+    /// Während der Bearbeitung führt «Hier weiter» zum offenen Schritt.
+    /// Erst nach dem Rückblick erscheint ein zu früh geöffneter Auftrag
+    /// erneut. Bei unklarer Uhr bleibt die Unsicherheit sichtbar.
+    private func geplant(_ id: Kennung) -> Blatt? {
         guard let b = blätter.last(where: { $0.id.ort == id.ort && $0.id.aufgabe == id.aufgabe }),
-              b.id == id, b.phase == .pause || (b.phase == .fertig && b.frühGeübt),
-              b.zeitabschnitt == zeitabschnitt, jetzt >= letzteZeit,
+              b.id == id, b.terminOffen else { return nil }
+        return b
+    }
+
+    private func frist(_ b: Blatt, jetzt: Int64) -> Int64? {
+        guard b.zeitabschnitt == zeitabschnitt, jetzt >= letzteZeit,
               (1...253_402_300_799).contains(jetzt) else { return nil }
         return b.ab
     }
 
+    public func termin(_ id: Kennung, jetzt: Int64) -> Int64? {
+        guard let b = geplant(id) else { return nil }
+        return frist(b, jetzt: jetzt)
+    }
+
     public func empfehlung(_ id: Kennung, jetzt: Int64 = Int64(Date().timeIntervalSince1970),
                            uhrUnsicher: Bool = false) -> Empfehlung? {
-        guard let b = blätter.last(where: { $0.id.ort == id.ort && $0.id.aufgabe == id.aufgabe }),
-              b.id == id, b.phase == .pause || (b.phase == .fertig && b.frühGeübt) else { return nil }
-        guard !uhrUnsicher, let ab = termin(id, jetzt: jetzt) else { return .zeitOffen }
+        guard let b = geplant(id) else { return nil }
+        guard !uhrUnsicher, let ab = frist(b, jetzt: jetzt) else { return .zeitOffen }
         let rest = ab - jetzt
         return rest <= 0 ? .fällig : .inTagen(Int((rest + 86_399) / 86_400))
+    }
+
+    public struct Terminhinweis: Sendable, Equatable {
+        public let text: String
+        public let zeit: Int64?
+    }
+
+    public func terminhinweis(_ id: Kennung, jetzt: Int64, uhrUnsicher: Bool = false) -> Terminhinweis? {
+        guard let b = geplant(id) else { return nil }
+        guard !uhrUnsicher, let ab = frist(b, jetzt: jetzt) else {
+            return Terminhinweis(text: "Die Gerätezeit ist unklar. Du kannst selbst entscheiden, wann du weitermachst.", zeit: nil)
+        }
+        if ab <= jetzt {
+            let text = b.phase == .fertig
+                ? "Die Wiederholung ist jetzt dran. Du kannst den Jahresauftrag erneut beginnen."
+                : "Der Termin ist laut Geräteuhr erreicht. Du kannst den zweiten Auftrag öffnen."
+            return Terminhinweis(text: text, zeit: nil)
+        }
+        let text: String
+        if b.frühGeöffnet {
+            text = "Du hast die zweite Aufgabe vor dem Termin geöffnet. Die geplante Wiederholung bleibt."
+        } else if ab == (b.pauseAb ?? 0) + Int64(b.tage) * 86_400 {
+            text = b.tage == 1 ? "Vorschlag · Pause von einem Tag." : "Vorschlag · Pause von 3 Tagen."
+        } else {
+            text = "Der frühere Termin gilt weiter."
+        }
+        return Terminhinweis(text: text, zeit: ab)
     }
 
     mutating func gerätezeit(_ zeit: Int64) {

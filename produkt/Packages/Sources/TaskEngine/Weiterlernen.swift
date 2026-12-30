@@ -271,7 +271,7 @@ extension Lernreise {
         case .arbeiten: text = b.hilfe > 0 ? b.hilfetext : "Mach beim Auftrag weiter."
         case .wählen: text = b.wahl == nil ? "Wähle eine Antwort." : "Deine Wahl ist noch nicht bestätigt."
         case .abgleichen: text = "Vergleiche deinen Weg mit dem Beispiel."
-        case .pause: text = "Du hast eine Pause begonnen. Du kannst den nächsten Auftrag auch später machen."
+        case .pause: text = "Dein erster Vergleich ist gespeichert. Du kannst den zweiten Auftrag jetzt oder später öffnen."
         case .übertragen: text = "Probiere den zweiten Auftrag."
         case .vergleichen: text = "Wie ging es dir beim zweiten Auftrag?"
         case .fertig: return nil

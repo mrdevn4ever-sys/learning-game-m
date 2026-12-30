@@ -1437,6 +1437,9 @@ final class LernmaterialUITests: XCTestCase {
         tippe("jahr-vergleichen", app)
         tippe("jahr-zweiter-passt", app)
         warteAufText("jahr-pause", "Wiederholung bleibt", app)
+        let termintext = finde("jahr-pause", app).label
+        XCTAssertTrue(termintext.contains("vor dem Termin geöffnet"))
+        XCTAssertFalse(termintext.contains("schon geübt"))
         XCTAssertTrue(finde("jahr-termin", app).exists)
     }
 
