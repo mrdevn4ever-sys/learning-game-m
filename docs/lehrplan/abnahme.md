@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](verbessern-062e3bd.md)
+
+Zu Unterricht, Rückmeldung, Unsicherheit, Bedienung und Zugang liegen neue Quelltexte und lokale Gegenproben vor. Die 638 lokalen Python-Tests enthalten Prüfungen der Testwerkzeuge. Das Inventar zählt 2’533 Pakettests und 323 Gerätefälle. Die Ausführung auf diesem Stand, die fachliche Beurteilung, die unabhängigen Prüfungen und der interne TestFlight-Nachweis stehen aus. Keines der 13 Kriterien wird hiermit geschlossen.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](lesefenster-a24b1c2.md)

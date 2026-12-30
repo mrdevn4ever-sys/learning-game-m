@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](lehrplan/verbessern-062e3bd.md)
+
+Die 36 neuen Denkfragen, die Kurzformen der 120 Wissenskarten und die Beschriftungen zum Verbessern, Weiterüben und Stoppen wurden für Chnobel verfasst. Für Antworten und Belege werden die bestehenden Karten verwendet. Es kamen keine externen Bilder, Schriften, Sprachaufnahmen oder Dienste hinzu.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](lehrplan/lesefenster-a24b1c2.md)

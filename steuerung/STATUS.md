@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../docs/lehrplan/verbessern-062e3bd.md)
+
+Einträge lassen sich mit geöffneten Hilfen überarbeiten. Die 18 mathematischen Schreibproben enthalten 36 zusätzliche Denkfragen. Alle 120 Wissenskarten unterstützen kurze Anschlussfragen. Im Rückblick bleiben freiwillige Modulaufgaben getrennt von fälligen Wiederholungen. Die Stopptaste erfasst auch vorbereitete Lesetipps. 638 lokale Python-Tests bestanden. Für die zehn neuen Swift-Tests und drei erweiterten UI-Tests fehlen Ausführung und Gerätebefund. Die inaktiven iPad-Vorlagen lösten keinen GitHub-Lauf aus.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../docs/lehrplan/lesefenster-a24b1c2.md)

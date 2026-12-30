@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand a24b1c2 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-a24b1c2.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-a24b1c2.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 062e3bd die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-062e3bd.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-062e3bd.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../../../../docs/lehrplan/verbessern-062e3bd.md)
+
+Die Verbindung mit [Prüfwerkzeuge 11daf8a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/11daf8ac6bb42b924cfb751e39e12778e14ac165) ergibt lokal `ci/ipad-gemeinsam-46b0f929656b30d121cb`. Der Zweig wurde nicht angelegt. Die 15 Jobs umfassen Pakete, Einstieg, zwölf Gruppen und Zusammenführung. 63 Shell-Blöcke bestanden die Syntaxprüfung, 143 Werkzeugtests waren erfolgreich. Die [Prüfung der Mac-Verfügbarkeit](macstand.py) bleibt aktiv.
 
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 

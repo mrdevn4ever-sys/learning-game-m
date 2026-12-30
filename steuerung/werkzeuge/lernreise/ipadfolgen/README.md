@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../../../../docs/lehrplan/verbessern-062e3bd.md)
+
+[Prüfwerkzeuge 11daf8a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/11daf8ac6bb42b924cfb751e39e12778e14ac165) · [Start](vorlagen/start-062e3bd.yml) · [Gesamtprüfung](vorlagen/ipad-062e3bd.yml) · [Zusammenführung](../sammelprobe/iPad.md)
+
+141 lokale Prüfungen zur Einteilung und Auswertung bestanden. Die zwölf Gruppen erfassen 57 SwiftData- und 266 UI-Fälle je einmal. Die Auswertung unterscheidet echte Warnzeilen des Thread Performance Checker von zitierten Texten. Die iPad-Ausführung und die Überprüfung der früheren Warnung stehen aus.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../../../../docs/lehrplan/lesefenster-a24b1c2.md)

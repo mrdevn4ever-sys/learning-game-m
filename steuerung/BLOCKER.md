@@ -1,5 +1,11 @@
 # Blocker
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../docs/lehrplan/verbessern-062e3bd.md)
+
+Die Schreibprobe nach einem Fehlversuch scheiterte auf 8454ea7 nach dem Öffnen der Ansicht. Die genaue Ursache bleibt unbekannt. Für 062e3bd fehlen ein Swift-Ergebnis, die iPad-Ausführung und die Prüfung auf Prioritätswarnungen beim Vorlesen. Die ausstehende Mac-Zuteilung, die unabhängigen Prüfungen und der signierte interne Apple-Durchstich bleiben offen. Es wurde kein weiterer Diagnosezweig gestartet.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../docs/lehrplan/lesefenster-a24b1c2.md)

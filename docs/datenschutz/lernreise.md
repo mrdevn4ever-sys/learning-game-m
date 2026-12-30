@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../lehrplan/verbessern-062e3bd.md)
+
+«Eintrag verbessern» behält den Inhalt im geöffneten Schreibfeld. Die Auswahl der Denkfrage erfolgt lokal aus der Aufgabennummer und dem Zahlenwert. Der Tipptext enthält keine übernommene Eingabe. Die Kurzfragen beziehen sich auf die offene Wissenskarte. Der Rückblick verwendet den bestehenden Modulstand. Diese Änderungen ergänzen weder ein gespeichertes Fehlerprofil noch einen Versand der Eingaben. Der Gerätecheck umfasst das Verwerfen des Entwurfs, verspätete Eingaben, Profilwechsel und das Stoppen einer vorbereiteten Sprachausgabe.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../lehrplan/lesefenster-a24b1c2.md)

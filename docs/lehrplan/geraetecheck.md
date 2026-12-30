@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Eintrag verbessern und weiterfragen · 30. Dezember 2026
+
+[App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](verbessern-062e3bd.md)
+
+1. Beim Rucksack mit 25 Prozent Rabatt «20» probieren. Erst nach Öffnen von Tipp eins soll die Unterscheidung zwischen Preis und Rabatt erscheinen. Zweiten Tipp öffnen, «Eintrag verbessern» wählen und Text sowie beide Hilfen prüfen. Den Versuch ändern. Separat das Feld leeren und nach Profilwechsel prüfen, dass der Entwurf verschwunden ist.
+2. Auf der Mondkarte «Und der Mond?» eingeben. Beide Fragen und ihre Belege einzeln prüfen. Mit «Und am Dienstag?» weiterfragen, dann auf die Karte zum Waschtag wechseln und dieselbe Frage wiederholen. Rückweg, Fokus und Vorlesen bei grosser Schrift prüfen.
+3. Eine Modulfrage falsch beantworten, den Rückblick öffnen und eine andere Aufgabe ohne alte Auswahl beginnen. Dasselbe mit einer richtigen Antwort nach Tipp und mit Überspringen versuchen. Fälligkeit, Pause und Profilwechsel jeweils getrennt prüfen.
+4. Einen Lesetipp während der Vorbereitung und bei hörbarer Wiedergabe stoppen. Die Ausgabe darf nach einem Wechsel der Ansicht oder einer Unterbrechung nicht von selbst wieder einsetzen. Mit VoiceOver und ohne VoiceOver prüfen und auf Prioritätswarnungen achten.
+
 ## Lesefenster und Vorleserückblick · 30. Dezember 2026
 
 [App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](lesefenster-a24b1c2.md)
