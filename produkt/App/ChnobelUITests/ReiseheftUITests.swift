@@ -635,38 +635,11 @@ final class ReiseheftUITests: XCTestCase {
 
     @MainActor func testFinishBerggrussWithoutNote() {
         let app = start()
-        // Das Raster erzeugt seine Karten erst beim Scrollen.
-        for _ in 0..<4 {
-            if app.buttons["station-zeigen"].exists { break }
-            app.swipeUp()
-        }
         tap("station-zeigen", in: app)
         for id in ["hand", "faust", "hand", "check", "skip"] {
             tap("praxis-" + id, in: app)
         }
         XCTAssertTrue(app.buttons["praxis-nochmals"].waitForExistence(timeout: 8))
-        tap("praxis-nochmals", in: app)
-        tap("praxis-faust", in: app)
-        tap("praxis-muster", in: app)
-        XCTAssertTrue(app.staticTexts["muster-titel"].waitForExistence(timeout: 8))
-        tap("muster-hilfe", in: app)
-        tap("muster-hilfe", in: app)
-        XCTAssertTrue(app.staticTexts["muster-zug"].exists)
-        // Auch eine vom Vorbild abweichende Mitte muss gelten.
-        for id in ["stern", "sonne", "pruefen", "weiter"] { tap("muster-" + id, in: app) }
-        XCTAssertTrue(app.staticTexts["muster-titel"].wait(for: \.label, toEqual: "Deine eigene Reihe", timeout: 8))
-        XCTAssertFalse(app.staticTexts["muster-zug"].exists)
-        XCTAssertFalse(app.buttons["muster-weg"].isEnabled)
-        for id in ["mond", "mond", "stern", "pruefen"] { tap("muster-" + id, in: app) }
-        XCTAssertTrue(app.staticTexts["muster-befund"].label.contains("zwei Bilder"))
-        for id in ["weg", "weg", "stern", "mond", "pruefen", "weiter", "fertig"] {
-            tap("muster-" + id, in: app)
-        }
-        XCTAssertTrue(app.staticTexts["muster-titel"].waitForNonExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["praxis-feedback"].label.contains("zweite"))
-        for id in ["hand", "faust", "check", "skip"] { tap("praxis-" + id, in: app) }
-        XCTAssertTrue(app.buttons["praxis-nochmals"].waitForExistence(timeout: 8))
-        XCTAssertFalse(app.staticTexts["Meine letzte Notiz"].exists)
     }
 }
 

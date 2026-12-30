@@ -2886,6 +2886,37 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(bericht.contains("Planvergleiche · 0"))
         XCTAssertTrue(bericht.contains("nicht beobachtet"))
         XCTAssertFalse(bericht.contains("Eigene Angabe"))
+        app.terminate()
+        berggrussOhneNotiz()
+    }
+
+    @MainActor private func berggrussOhneNotiz() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        app.launch()
+        app.prüfeReiseheftStart()
+        tippe("station-zeigen", app)
+        tippe("praxis-faust", app)
+        tippe("praxis-muster", app)
+        XCTAssertTrue(app.staticTexts["muster-titel"].waitForExistence(timeout: 8))
+        tippe("muster-hilfe", app)
+        tippe("muster-hilfe", app)
+        XCTAssertTrue(finde("muster-zug", app).label.contains("Lok"))
+        // Auch eine vom Vorbild abweichende Mitte muss gelten.
+        for id in ["stern", "sonne", "pruefen", "weiter"] { tippe("muster-" + id, app) }
+        warteAufText("muster-titel", "Deine eigene Reihe", app)
+        XCTAssertFalse(app.staticTexts["muster-zug"].exists)
+        XCTAssertFalse(app.buttons["muster-weg"].isEnabled)
+        for id in ["mond", "mond", "stern", "pruefen"] { tippe("muster-" + id, app) }
+        warteAufText("muster-befund", "zwei Bilder", app)
+        for id in ["weg", "weg", "stern", "mond", "pruefen", "weiter", "fertig"] {
+            tippe("muster-" + id, app)
+        }
+        XCTAssertTrue(app.staticTexts["muster-titel"].waitForNonExistence(timeout: 8))
+        warteAufText("praxis-feedback", "zweite", app)
+        for id in ["hand", "faust", "check", "skip"] { tippe("praxis-" + id, app) }
+        XCTAssertTrue(app.buttons["praxis-nochmals"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["Meine letzte Notiz"].exists)
     }
 
     @MainActor func testZweiteAufgabeSchuetztUngesicherteForschernotiz() {
