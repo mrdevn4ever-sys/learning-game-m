@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](fragetipp-ff83c02.md)
+
+Die 13 Kriterien bleiben offen. Für die erste Aufgabe die Freiwilligkeit der Hilfen und die Trennung von Selbsteinschätzung und Bericht prüfen. Bei Deutsch beide Kantone und gespeicherte Fragen aus den bisherigen Fassungen einbeziehen. In den Fremdsprachen prüfen, ob nach zwei Hilfen noch ein eigener Satzteil nötig ist. Für das Nachschlagen geänderte Aussagen und Bestätigungen getrennt beobachten.
+
 ## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](wechselhilfe-ec94a0d.md)

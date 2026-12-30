@@ -6,6 +6,12 @@
 
 Der [Plan](plan.py) ordnet weiterhin 266 Oberflächen- und 57 Speichertests zwölf Gruppen zu. Der Wechsel zwischen direkter Frage und Vermutung erweitert den bestehenden Fall für das Lesefenster. Die [Startprobe](vorlagen/start-e0ba6d6.yml) und der [Gesamtplan](vorlagen/ipad-e0ba6d6.yml) sind inaktiv. Bei einem offenen iPad-Auftrag keine weitere Ausführung einreihen.
 
+## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/fragetipp-ff83c02.md)
+
+[Prüfplan](https://github.com/mrdevn4ever-sys/learning-game-m/commit/cee23f27f087bd64539a54a29f93146711cd8173) und [Start](vorlagen/start-ff83c02.yml) sind an ff83c02 gebunden. Der [Gesamtplan](vorlagen/ipad-ff83c02.yml) enthält zwölf Gruppen. Lokale Zuordnung und Syntax wurden geprüft. Keine Apple-Ausführung für diesen Stand.
+
 ## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/wechselhilfe-ec94a0d.md)

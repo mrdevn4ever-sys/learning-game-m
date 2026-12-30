@@ -77,6 +77,12 @@ python -B "$WERKZEUGE/steuerung/werkzeuge/lernreise/sammelprobe/bestand.py" "$AR
 
 Jede Abweichung beendet den Abgleich vor der Ausgabe von TESTBESTAND-V1. Ein Treffer belegt nur die Übereinstimmung der Angaben. Die Ausführung gegen Git, die Prüfung der Swift-Grammatik, der historische Vergleich und die vollständigen Tests bleiben erforderlich. Das Programm startet keinen Auftrag.
 
+## Unlesbare Testnamen vor dem Start erkennen
+
+Der Bestandsvergleich prüft jeden Teil einer Kennung gegen das Format des Ergebnislesers. Modul, Gruppen und Methoden beginnen mit einem lateinischen Buchstaben ohne Akzent oder einem Unterstrich. Danach sind zusätzlich die Ziffern 0 bis 9 zulässig. Gruppennamen können verschachtelt sein. Für Lerninhalte und Anzeigetexte gilt diese Einschränkung nicht.
+
+Die [Vorlage zu ff83c02](vorlagen/lernheft-ff83c02.yml) ist an `f7765739dfef41f0152afc8c8f065af858a7a8285a2b1bd203f4e7a697ba15a5` gebunden. Sie enthält den [korrigierten Testbestand](../../../../docs/lehrplan/fragetipp-ff83c02.md). Bei einer Abweichung den Namen in der betroffenen Testquelle korrigieren, das Inventar neu ermitteln und den Abgleich wiederholen.
+
 ## Historische Reisehefttests vor dem ersten Linux-Lauf prüfen
 
 Bei Änderungen an den Reisehefttests zuerst die [neun historischen Methoden](Heftstand.md) lokal vergleichen. Eine Abweichung des geschützten Bestands stoppte [diesen Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52729838270). Für Pläne mit `--profilstart` ruft `buendeln.py --app` den Vergleich zusätzlich nach der Prüfung der Aufgabenansicht auf. Bei einer Abweichung wird keine Vorlage ausgegeben.

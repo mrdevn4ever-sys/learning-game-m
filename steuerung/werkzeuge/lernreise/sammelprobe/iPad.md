@@ -2,6 +2,12 @@
 
 Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand ec94a0d die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-ec94a0d.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-ec94a0d.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
 
+## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/fragetipp-ff83c02.md)
+
+Der neue Satz Vorlagen erzeugt lokal die Kennung `ci/ipad-gemeinsam-0be18c637da30c02d1c8`. Ältere Fassungen bleiben mit dem jeweiligen Produkt und Werkzeug verbunden. Vor der Ausgabe offene Aufträge und historische Vorlagen prüfen. Kein neuer iPad-Lauf gestartet.
+
 ## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund](../../../../docs/lehrplan/wechselhilfe-ec94a0d.md)

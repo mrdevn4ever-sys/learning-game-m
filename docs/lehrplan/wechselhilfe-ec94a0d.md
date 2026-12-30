@@ -2,6 +2,10 @@
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Plan 9ccfa05](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9ccfa05d29b99584cdbeec04859bf6193bd2d478) · [Prüfdaten](wechselhilfe-ec94a0d.json) · [Abnahme](abnahme.md)
 
+## Ergebnis vom 30. Dezember 2026 um 16.45 Uhr UTC
+
+Der [zusammengefasste Linux-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52792358129/job/163408599169) zu ec94a0d bestand mit 2’471 Swift-Tests in 198 Gruppen. Die früheren Angaben unten beziehen sich auf die Zeit vor diesem Lauf. Die Apple-Prüfung ist weiterhin offen. [Nachfolgender Stand und Vergleich](fragetipp-ff83c02.md)
+
 ## Warum so viele Meldungen zusammenkamen
 
 Am 29. Dezember endeten nach [Schweizer Tagesgrenze](startbefund-d8ce758.md) 145 verschiedene GitHub-Läufe mit einem Fehler. 33 hatten schon am Vortag begonnen. Alle 145 hatten die Versuchsnummer eins und liefen auf separaten Diagnosezweigen. 84 betrafen denselben historischen Vergleich, 38 iPad und macOS, 23 sonstige Prüfungen. Die E-Mail-Anzahl ist daraus nicht ablesbar.

@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Tipp als Frage und gespeicherte Aufgaben · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Gerätecheck](../lehrplan/geraetecheck.md)
+
+Auf der Aufgabenseite kann das Kind die Frage als Tipp unabhängig von der Selbsteinschätzung öffnen. Ohne bestätigten Eintrag bleibt diese Nutzung auf der Seite. Bei einer bestätigten Angabe erscheint die bereits geöffnete Hilfe in der Vorschau, im lokalen Reisebuch und im Bericht für Erwachsene. Dafür enthält die Angabe optional das Kennzeichen `fragetipp`. Bei alten Einträgen fehlt es. Es werden weder der Entwurf noch die freiwillige Auswahl «Wie ging es dir?» in diesen Eintrag übernommen.
+
+Bei drei neu begonnenen Anlautfragen hält der Stationsschritt die vierte Fragefassung fest. Alte Fragen werden mit den bisherigen Hilfen fortgesetzt. Ältere App-Versionen kennen die neue Ereignisvariante nicht. Eine Rückkehr zu einer früheren App mit einem bereits erweiterten Heft ist nicht belegt.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../lehrplan/fachwahl-7610d7e.md)

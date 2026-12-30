@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](fragetipp-ff83c02.md)
+
+1. Deutsch, Klasse 1, «Die Reimkiste». Den Tipp als Frage ohne Selbsteinschätzung öffnen, vorlesen und zudecken. Bei VoiceOver soll der Fokus auf der Taste landen. «Unsicher» wählen, den Tipp nochmals öffnen und zur zweiten Frage wechseln. Die erste Lösung und die weiteren Hilfen bleiben zu.
+2. Die Seite einmal ohne Eintrag verlassen. Beim zweiten Besuch die Hilfe öffnen, zudecken und die eigene Angabe bestätigen. Vorschau, Elternansicht und Export zeigen die geöffnete Hilfe. Keines enthält die freiwillige Wahl im Rückblick oder die Entwurfsnotiz.
+3. Mit alten und neuen Testprofilen D.4.A.1.c, D.4.F.1.b und D.5.E.1.b unterbrechen und wieder öffnen. Frage und gesprochener Hinweis bleiben zusammen. Nur neue Aufgaben erhalten die neue Fassung. St und Sp mit beiden Antwortreihenfolgen prüfen.
+4. In FS1F.3.C.1.a und FS2E.2.A.2.a den zweiten Satz zweimal mit Hilfe versuchen. Satzzeichen und eigener Rest müssen zusammenpassen. Bei der Musiklücke im Informatikauftrag «läuft weiter» schreiben. Den Formhinweis öffnen und das doppelte Wort entfernen.
+5. Die Vermutung «Stimmt es, dass der Mond gar kein Sonnenlicht zurueckwirft?» eingeben. Vor der Bestätigung keine Antwort erhalten. Abbrechen, einen Zusatz einfügen und kontrollieren, dass kein automatisches Urteil erscheint.
+
 ## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](wechselhilfe-ec94a0d.md)

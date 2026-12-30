@@ -1,5 +1,11 @@
 # Blocker
 
+## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../docs/lehrplan/fragetipp-ff83c02.md)
+
+Für ff83c02 fehlen die Ausführung der 2’484 Pakettests, 57 SwiftData-Tests und 266 UI-Tests. [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · Der Simulatorbuild gelang. Beim Schritt mit neun Bedienproben meldete GitHub einen Fehler. Die Release-Einstellungen bestanden. Am 30. Dezember um 17.00 Uhr UTC war der unsignierte Gerätebuild weiterhin als laufend verzeichnet. Die Einzelbefunde waren noch nicht abrufbar. Der gemeinsame Zugang hat Schreibrechte in beiden Projekten. Unabhängige Prüfung, Signierung, App-Store-Connect-Zuordnung und verarbeiteter interner Build fehlen weiterhin als Nachweis.
+
 ## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](../docs/lehrplan/wechselhilfe-ec94a0d.md)

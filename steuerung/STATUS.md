@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
+
+[App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../docs/lehrplan/fragetipp-ff83c02.md)
+
+64 freiwillige Fragetipps, drei neu formulierte Anlautfragen, genauere Sprachhilfen und Rückfragen zur Schreibweise. 351 lokale Tests, 138 zur Testverteilung mit nachgebildeten Ergebnissen und 118 zur Vorbereitung der Aufträge bestanden. Die [Linux-Prüfung für ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52792358129/job/163408599169) war erfolgreich. Für ff83c02 gab es keinen Prüfstart. Alle [13 Kriterien](../docs/lehrplan/abnahme.md) sind offen.
+
 ## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
 
 [App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](../docs/lehrplan/wechselhilfe-ec94a0d.md)
