@@ -32,6 +32,55 @@ struct HausablageTests {
         return blatt
     }
 
+    @Test func nurEinzelnGewaehlteFreieFassungAusDemEigenenProfilKopieren() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ziel = Hausablage(basis: basis, profil: .fuchs, fach: .deutsch) { $0.base64EncodedString() }
+        let anderes = Hausablage(basis: basis, profil: .hase, fach: .deutsch) { $0.base64EncodedString() }
+        let vorher = try await queue.hausblatt(ziel)
+        var text = Hausblatt(kanton: .luzern, klasse: 1)
+        text.auftrag = "Schreibheft"
+        text.weg = "Ich zeichne zwei Reihen."
+        text.fassung = "Ich verbinde die Punkte paarweise."
+        _ = try await queue.hausblatt(ziel, ersetzen: text, nach: vorher)
+        let neu = try await queue.hausblatt(ziel)
+        let frei = try #require(neu.blatt)
+        #expect(frei.tageskopie(neueFassung: false, ort: .luzern, stufe: 1) == text.weg)
+        #expect(frei.tageskopie(neueFassung: true, ort: .luzern, stufe: 1) == text.fassung)
+        for wahl in [false, true] {
+            #expect(frei.tageskopie(neueFassung: wahl, ort: .bern, stufe: 1) == nil)
+            #expect(frei.tageskopie(neueFassung: wahl, ort: .luzern, stufe: 2) == nil)
+        }
+        let fremd = try await queue.hausblatt(anderes)
+        let haus = try await queue.hausblatt(ort(basis))
+        #expect(fremd.blatt == nil && haus.blatt == nil)
+        let gleich = try await queue.hausblatt(ziel)
+        #expect(gleich.blatt == text)
+        let weg = try await queue.hausblatt(ziel, ersetzen: nil, nach: gleich)
+        #expect(weg.blatt == nil && !weg.beschädigt)
+    }
+
+    @Test func geschuetzteOderFachgebundeneTexteNichtInsTageszielUebernehmen() throws {
+        var b = Hausblatt(kanton: .bern, klasse: 6)
+        b.auftrag = "Schreibheft"
+        b.weg = "Mein Beispiel"
+        b.fassung = " \n "
+        #expect(b.tageskopie(neueFassung: false, ort: .bern, stufe: 6) == b.weg)
+        #expect(b.tageskopie(neueFassung: true, ort: .bern, stufe: 6) == nil)
+        for inhalt in ["Ich habe Angst.", "a@b.ch", String(repeating: "a", count: 601)] {
+            var gesperrt = b
+            gesperrt.fassung = inhalt
+            #expect(gesperrt.hinweis != nil)
+            #expect(gesperrt.tageskopie(neueFassung: false, ort: .bern, stufe: 6) == nil)
+            #expect(gesperrt.tageskopie(neueFassung: true, ort: .bern, stufe: 6) == nil)
+        }
+        var bild = b
+        bild.skizze = Data([1])
+        #expect(bild.tageskopie(neueFassung: false, ort: .bern, stufe: 6) == nil)
+        b.auftrag = "D.2.A.1.a"
+        #expect(b.tageskopie(neueFassung: false, ort: .bern, stufe: 6) == nil)
+    }
+
     @Test func skizzeUndZweiFassungenBleibenErhaltenBisZurLoeschung() async throws {
         let basis = try ordner()
         defer { try? FileManager.default.removeItem(at: basis) }

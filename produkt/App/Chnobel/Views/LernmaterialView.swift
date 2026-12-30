@@ -857,6 +857,7 @@ struct Lernnotiz {
 struct Lernentwurf: View {
     @Binding var notiz: Lernnotiz
     var mitSchreibknopf = true
+    var kopieAnzeigen = false
     var schreibgeschützt = false
     var tastatur: FocusState<Bool>.Binding? = nil
     enum Abschnitt { case einzeln, ersteIdee, weitereIdee }
@@ -945,6 +946,9 @@ struct Lernentwurf: View {
         }
         .padding(14).background(.background, in: RoundedRectangle(cornerRadius: 18))
         .privacySensitive()
+        .onChange(of: notiz.text) { _, text in
+            if kopieAnzeigen && !offen && !text.isEmpty { offen = true }
+        }
         .onChange(of: schreibgeschützt) {
             notiz.skizze.wechseln()
             löschen = nil

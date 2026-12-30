@@ -300,7 +300,7 @@ struct TageszieleView: View {
                     ContentUnavailableView("Der letzte Schritt ist nicht bestätigt", systemImage: "exclamationmark.triangle",
                                            description: Text("Schliesse die Tagesziele und öffne die Lernreise neu."))
                 } else if let b = aktiv {
-                    Tagesauftrag(blatt: b) { schritt in
+                    Tagesauftrag(blatt: b, pause: { schliessen() }) { schritt in
                         guard aktiv?.id == b.id, !beschäftigt, phase == .active else { return }
                         senden(.tageszielV1(b.id, schritt))
                     }.id(b.id)
@@ -328,14 +328,16 @@ struct TageszieleView: View {
             .navigationTitle("Mein Tagesziel")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(aktiv == nil ? "Schliessen" : "Pause") { schliessen() }
-                        .accessibilityIdentifier("tag-pause")
+                if aktiv == nil || !verfügbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Schliessen") { schliessen() }
+                            .accessibilityIdentifier("tag-pause")
+                    }
                 }
             }
         }
         .disabled(beschäftigt)
-        .interactiveDismissDisabled(beschäftigt)
+        .interactiveDismissDisabled(beschäftigt || (aktiv != nil && verfügbar))
         .task {
             let ort = heft.kanton, klasse = heft.stufe
             let werte = await Task.detached(priority: .userInitiated) { Tagesweg.angebot(ort, klasse: klasse) }.value
@@ -747,9 +749,26 @@ private struct Tageswahlhilfe: View {
 @MainActor
 private struct Tagesauftrag: View {
     let blatt: Tagesheft.Blatt
+    let pause: () -> Void
     let senden: (Tagesheft.Schritt) -> Void
+    private enum Abschluss {
+        case pause, ablegen, angabe(Tagesheft.Angabe)
+
+        var taste: String {
+            switch self {
+            case .pause: "Entwurf verwerfen und pausieren"
+            case .ablegen: "Beenden"
+            case .angabe: "Entwurf verwerfen und abschliessen"
+            }
+        }
+    }
     @State private var notiz = Lernnotiz()
-    @State private var ablegen = false
+    @State private var abschluss: Abschluss?
+    @State private var heftOffen = false
+    @State private var tonstopp = 0
+    @FocusState private var tastatur: Bool
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.schreibrahmen) private var rahmen
     @AccessibilityFocusState private var lösung: Bool
 
     var body: some View {
@@ -762,10 +781,11 @@ private struct Tagesauftrag: View {
                     .accessibilityIdentifier("tag-aufgabe")
                 Lesefenster(text: blatt.aufgabe, fach: blatt.weg.frage.fach, ort: "tagesziel")
                 Zielton(text: blatt.aufgabe + (blatt.vergleich ? " … " + blatt.beispiel : ""),
-                        fach: blatt.weg.frage.fach, freigegeben: true, anfragen: {})
-                Text("Du kannst laut erklären, schreiben oder zeichnen. Dein Entwurf verschwindet auch bei einer Pause. Lass persönliche Angaben weg.")
+                        fach: blatt.weg.frage.fach, freigegeben: true, stoppSignal: tonstopp, anfragen: {})
+                Text("Du kannst laut erklären, schreiben oder zeichnen. Lass persönliche Angaben weg. Bei einer Pause bleibt die Aufgabe offen. Der Entwurf hier verschwindet.")
                     .font(.callout)
-                Lernentwurf(notiz: $notiz, mitSchreibknopf: false)
+                Lernentwurf(notiz: $notiz, mitSchreibknopf: false, kopieAnzeigen: true, tastatur: $tastatur)
+                schreibweg
                 if blatt.vergleich {
                     vergleich
                 } else {
@@ -774,18 +794,81 @@ private struct Tagesauftrag: View {
                         .accessibilityIdentifier("tag-vergleichen")
                 }
                 Divider()
-                Button("Ohne Angabe beenden") { ablegen = true }
+                Button("Ohne Angabe beenden") { anfragen(.ablegen) }
                     .frame(minHeight: 44).accessibilityIdentifier("tag-ablegen")
             }.frame(maxWidth: 680, alignment: .leading).padding()
         }
         .scrollDismissesKeyboard(.interactively)
-        .alert("Dieses Tagesziel beenden?", isPresented: $ablegen) {
-            Button("Weiterlernen", role: .cancel) { }
-            Button("Beenden") { senden(.ablegen) }.accessibilityIdentifier("tag-beenden")
-        } message: {
-            Text("Dein Entwurf verschwindet. Es gibt keine Wertung. Du kannst die Aufgabe wieder wählen.")
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Pause") { anfragen(.pause) }.accessibilityIdentifier("tag-pause")
+            }
+        }
+        .alert(hatEntwurf ? "Diesen Entwurf verwerfen?" : "Dieses Tagesziel beenden?",
+               isPresented: Binding(get: { abschluss != nil }, set: { if !$0 { abschluss = nil } }),
+               presenting: abschluss) { wahl in
+            Button("Weiterlernen", role: .cancel) { }.accessibilityIdentifier("tag-bleiben")
+            Button(wahl.taste, role: .destructive) { abschliessen(wahl) }
+                .accessibilityIdentifier("tag-beenden")
+        } message: { _ in
+            if hatEntwurf {
+                Text("Der Text und die Zeichnung hier gehen verloren. Ein gesichertes Blatt im Schreibheft bleibt erhalten.")
+            } else {
+                Text("Es gibt keine Wertung. Du kannst die Aufgabe wieder wählen.")
+            }
+        }
+        .onChange(of: phase) { _, neu in
+            if neu != .active { abschluss = nil; tastatur = false }
         }
         .onChange(of: blatt.vergleich) { lösung = blatt.vergleich }
+    }
+
+    private var hatEntwurf: Bool { notiz.hatInhalt || notiz.skizze.kannVor }
+
+    private func anfragen(_ wahl: Abschluss) {
+        guard phase == .active, !heftOffen, abschluss == nil else { return }
+        tastatur = false
+        tonstopp += 1
+        if case .ablegen = wahl { abschluss = wahl }
+        else if hatEntwurf { abschluss = wahl }
+        else { abschliessen(wahl) }
+    }
+
+    private func abschliessen(_ wahl: Abschluss) {
+        guard phase == .active, !heftOffen else { return }
+        switch wahl {
+        case .pause: pause()
+        case .ablegen: senden(.ablegen)
+        case .angabe(let wert): senden(.einschätzen(wert))
+        }
+    }
+
+    @ViewBuilder private var schreibweg: some View {
+        if let rahmen, rahmen.kanton == blatt.id.ort, rahmen.klasse == blatt.weg.frage.klasse {
+            let leer = notiz.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            Text("Nur Text kannst du im Schreibheft sichern. Es gibt dort ein Blatt pro Bildprofil. Wer dein Profil öffnet, kann es lesen.")
+                .font(.callout)
+            Button {
+                guard phase == .active, abschluss == nil else { return }
+                tastatur = false
+                tonstopp += 1
+                heftOffen = true
+            } label: {
+                Label(leer ? "Im Schreibheft nachsehen" : "Text ins Schreibheft mitnehmen",
+                      systemImage: "square.and.pencil").frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("tag-schreibheft")
+            .sheet(isPresented: $heftOffen) {
+                SchreibheftView(rahmen: rahmen, code: "Schreibheft", text: leer ? "" : notiz.text) { wert in
+                    guard phase == .active, heftOffen, abschluss == nil, blatt.ende == nil,
+                          self.rahmen?.profil == rahmen.profil, self.rahmen?.kanton == blatt.id.ort,
+                          self.rahmen?.klasse == blatt.weg.frage.klasse else { return false }
+                    notiz.text = wert
+                    return true
+                }
+            }
+        }
     }
 
     private var vergleich: some View {
@@ -797,7 +880,7 @@ private struct Tagesauftrag: View {
             Text("Du kannst mit einer eigenen Angabe abschliessen. Die App bewertet deinen Weg nicht.")
                 .font(.callout)
             ForEach(Tagesheft.Angabe.allCases, id: \.rawValue) { wert in
-                Button(wert.text) { senden(.einschätzen(wert)) }
+                Button(wert.text) { anfragen(.angabe(wert)) }
                     .frame(minHeight: 44).accessibilityIdentifier("tag-angabe-" + wert.rawValue)
             }
         }

@@ -43,9 +43,35 @@ public struct Wortvergleich: Sendable, Equatable, Decodable {
                 code == "FS1E.5.D.1.b" && text == "at the door" {
                 return "Beide Wendungen passen zu «bei der Tür». «At the door» nennt den Ort. «By the door» betont die Nähe zur Tür. Vergleiche den Wortlaut der Karte."
             }
-            return nil
+            // Der Apostroph kann im Englischen eine Kurzform anzeigen.
+            // Vor «ai» und «est» fällt hier im Französischen das e weg.
+            switch (code, text) {
+            case ("FS1E.3.A.1.c", "i am looking for"):
+                return "«I am looking for» und «I’m looking for» heissen beide «ich suche». Schreibe das I gross. In der Kurzform ersetzt der Apostroph das a von «am»."
+            case ("FS1E.3.A.1.c", "im looking for"):
+                return "Sprich «I am» langsam. Lass das a weg und setze dafür einen Apostroph zwischen das grosse I und das m. So entsteht «I’m»."
+            case ("FS2E.5.E.2.b", "we are ready"):
+                return "«We are ready» und «We’re ready» bedeuten beide «wir sind bereit». In der Kurzform ersetzt der Apostroph das a von «are»."
+            case ("FS2E.5.E.2.b", "were ready"):
+                return "Mit «We were ready» sagst du «Wir waren bereit». Für jetzt brauchst du «We are ready». Setze beim Kürzen den Apostroph vor das r von «We’re»."
+            case ("FS1F.4.A.1.b", "je ai trouvé"), ("FS1F.4.A.1.b", "jai trouvé"):
+                return "Vor «ai» fällt das e von «je» weg. Setze an seine Stelle einen Apostroph und schreibe «J’ai» zusammen. Lies nun «J’ai trouvé» laut."
+            case ("FS2F.5.C.2.b", "ce est toi?"), ("FS2F.5.C.2.b", "cest toi?"):
+                return "Vor «est» fällt das e von «ce» weg. Setze dafür einen Apostroph direkt nach dem C. Lies die Frage laut und hebe am Schluss die Stimme."
+            case ("FS2F.5.C.2.b", "est-ce que c'est toi?"):
+                return "«Est-ce que c’est toi ?» und «C’est toi ?» fragen beide «Bist du es?». Sprich die kurze Frage mit steigender Stimme. Der Apostroph bleibt in beiden Formen."
+            default: return nil
+            }
         }
         switch (code, text) {
+        case ("FS1E.3.A.1.c", "ich bin auf der suche nach"):
+            return "«Ich bin auf der Suche nach» und «Ich suche» passen beide. Vergleiche «Ich suche einen Zug» mit «Ich bin auf der Suche nach einem Zug»."
+        case ("FS2E.5.E.2.b", "wir waren bereit"):
+            return "«We’re» steht für «we are». Jetzt sind wir bereit. Für «wir waren bereit» brauchst du «we were». Welche Form passt zu gestern?"
+        case ("FS1F.4.A.1.b", "ich habe etwas gefunden"):
+            return "Mit «etwas» lässt du offen, was du gefunden hast. Setze dafür die Tasche ein. «J’ai trouvé un sac» heisst «Ich habe eine Tasche gefunden»."
+        case ("FS2F.5.C.2.b", "bist du das?"):
+            return "An der Tür passen «Bist du das?» und «Bist du es?». Mit «toi» fragst du nach der Person auf der anderen Seite."
         case ("FS1E.1.A.1.a", "berühre"), ("FS1E.1.A.1.a", "berühr"):
             return "Als Auftrag passt «berühre». Die Karte nennt mit «berühren» die Grundform des Verbs."
         case ("FS1E.3.C.1.a", "noch einmal"), ("FS1E.3.C.1.a", "noch mal"):

@@ -21,6 +21,13 @@ extension Matheatelier.Format {
         }
     }
 
+    /// Vergleichswert für einen Hinweis, auch wenn die Aufgabe eine ganze
+    /// Zahl verlangt. Ohne Einheiten, Rundung oder zusätzliche Massstellen.
+    static func hundertstelOhneEinheit(_ eingabe: String) -> Int? {
+        guard eingabe.utf8.count <= 64 else { return nil }
+        return dezimal(eingabe.trimmingCharacters(in: .whitespacesAndNewlines), stellen: 15)
+    }
+
     private static func schreibweisen(_ einheit: String) -> [String] {
         switch einheit {
         case "m": ["m", "meter"]

@@ -33,6 +33,18 @@ public struct Hausblatt: Codable, Sendable, Equatable {
         }
     }
 
+    /// Das freie Blatt besitzt keine Zuordnung zu einer bestimmten Übung.
+    /// Nur eine ausdrücklich gewählte Fassung darf in ein Tagesziel gelangen.
+    /// Das gespeicherte Blatt und die Prüfung des Bildprofils bleiben bei der Ablage.
+    public func tageskopie(neueFassung: Bool, ort: Reisekanton, stufe: Int) -> String? {
+        guard kanton == ort, klasse == stufe, auftrag == "Schreibheft",
+              skizze == nil, schlüssel == nil, thema == nil, sachweg == nil,
+              hinweis == nil else { return nil }
+        let text = neueFassung ? fassung : weg
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
+        return text
+    }
+
     /// Zurückgenommene Striche gehören nur zur offenen Zeichenfläche.
     /// Ein Blattwechsel kann sie auch bei unverändertem Speicherstand verlieren.
     public struct Entwurfsschutz: Equatable, Sendable {

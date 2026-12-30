@@ -231,6 +231,8 @@ struct SchreibheftView: View {
         case ersetzen = "Das bisherige Blatt im Schreibheft ersetzen?"
         case laden = "Deinen offenen Text durch das gesicherte Blatt ersetzen?"
         case löschen = "Das gesicherte Blatt löschen?"
+        case erste = "Den Text im Tagesziel durch die erste Fassung ersetzen?"
+        case neue = "Den Text im Tagesziel durch die neue Fassung ersetzen?"
         var id: String { rawValue }
     }
     let rahmen: Schreibrahmen
@@ -249,8 +251,13 @@ struct SchreibheftView: View {
     @Environment(\.dismiss) private var schliessen
     @FocusState private var fokus: Int?
 
-    init(rahmen: Schreibrahmen, code: String, text: String) {
+    private let tagesziel: ((String) -> Bool)?
+    private let mitText: Bool
+
+    init(rahmen: Schreibrahmen, code: String, text: String, tagesziel: ((String) -> Bool)? = nil) {
         self.rahmen = rahmen
+        self.tagesziel = tagesziel
+        mitText = !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         var leer = Hausblatt(kanton: rahmen.kanton, klasse: rahmen.klasse)
         leer.auftrag = code
         _alt = State(initialValue: leer)
@@ -287,6 +294,9 @@ struct SchreibheftView: View {
                         if let s = Lernstation.finden(text.auftrag) {
                             Text(s.auftrag)
                             if !s.hörtext, let impuls = s.impuls { Text(impuls).italic() }
+                        }
+                        if tagesziel != nil && !geändert && stand?.blatt == text {
+                            kopierwahl
                         }
                         feld("Erste Fassung", $text.weg, 1)
                         if text.hinweis == nil && !text.weg.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && text.fassung.isEmpty {
@@ -370,6 +380,41 @@ struct SchreibheftView: View {
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
     }
 
+    private func kopie(_ neu: Bool) -> String? {
+        guard tagesziel != nil, !geändert, stand?.blatt == text else { return nil }
+        return text.tageskopie(neueFassung: neu, ort: rahmen.kanton, stufe: rahmen.klasse)
+    }
+
+    @ViewBuilder private var kopierwahl: some View {
+        if kopie(false) != nil || kopie(true) != nil {
+            Text("Passt dieser Text zu deinem Tagesziel? Wähle selbst. Die Zeichnung dort bleibt erhalten.")
+                .font(.callout)
+            if kopie(false) != nil {
+                Button("Erste Fassung ins Tagesziel kopieren") { wählen(false) }
+                    .accessibilityIdentifier("schreibheft-tag-erste")
+            }
+            if kopie(true) != nil {
+                Button("Neue Fassung ins Tagesziel kopieren") { wählen(true) }
+                    .accessibilityIdentifier("schreibheft-tag-neue")
+            }
+        } else {
+            Text("Für dein Tagesziel kannst du einen freien Text aus derselben Klasse und demselben Kanton verwenden.")
+                .font(.callout).accessibilityIdentifier("schreibheft-tag-anderes")
+        }
+    }
+
+    private func wählen(_ neu: Bool) {
+        guard phase == .active, !arbeitet, kopie(neu) != nil else { return }
+        if mitText { wunsch = neu ? .neue : .erste }
+        else { übertragen(neu) }
+    }
+
+    private func übertragen(_ neu: Bool) {
+        guard phase == .active, !arbeitet, let wert = kopie(neu) else { return }
+        if tagesziel?(wert) == true { beenden() }
+        else { hinweis = "Die Aufgabe ist nicht mehr offen. Dein Blatt bleibt gesichert." }
+    }
+
     private func bezeichnung(_ blatt: Hausblatt) -> String {
         let titel = Lernstation.finden(blatt.auftrag)?.titel ?? "Freies Schreiben"
         return "\(blatt.kanton.rawValue) · \(blatt.klasse). Klasse · " + titel
@@ -406,6 +451,7 @@ struct SchreibheftView: View {
         case .ersetzen: taste = .destructive(Text("Ersetzen")) { schreiben(false) }
         case .laden: taste = .destructive(Text("Öffnen")) { if let b = stand?.blatt { laden(b) } }
         case .löschen: taste = .destructive(Text("Löschen")) { schreiben(true) }
+        case .erste, .neue: taste = .destructive(Text("Text ersetzen")) { übertragen(a == .neue) }
         }
         return Alert(title: Text(a.rawValue), primaryButton: taste, secondaryButton: .cancel(Text("Abbrechen")))
     }

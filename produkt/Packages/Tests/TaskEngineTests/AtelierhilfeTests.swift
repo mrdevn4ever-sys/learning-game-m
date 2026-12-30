@@ -113,6 +113,72 @@ struct AtelierhilfeTests {
         #expect(uhr.hilfe.weiter.prüfen("8:15 Uhr") == .passt)
     }
 
+    @Test func durchschnittAlsHinweisBeiAllenSechsMedianaufgaben() throws {
+        let listen = [
+            [9, 40, 5, 8, 7], [10, 44, 6, 9, 8], [11, 48, 7, 10, 9],
+            [12, 52, 8, 11, 10], [13, 56, 9, 12, 11], [14, 60, 10, 13, 12]
+        ]
+        let reihe = Matheatelier.serien(6)[1]
+        try #require(reihe.count == listen.count)
+        for (a, werte) in zip(reihe, listen) {
+            let liste = werte.map { String($0) }.joined(separator: ", ")
+            #expect(a.frage.contains(liste))
+            let median = String(werte.sorted()[2])
+            #expect(a.abgleich(median) == .passt && a.denkanstoss(median) == nil)
+            let summe = werte.reduce(0, +)
+            let zehntel = summe * 10 / werte.count
+            let kurz = "\(zehntel / 10),\(zehntel % 10)"
+            let hinweis = try #require(a.denkanstoss(kurz))
+            #expect(hinweis.contains("Durchschnitt") && hinweis.contains("Median"))
+            #expect(hinweis.contains("klein nach gross") && hinweis.hasSuffix("?"))
+            #expect(!hinweis.contains("Du hast") && !hinweis.contains(median))
+            #expect(Lernansage.rechnung(hinweis).contains("Durchschnitt"))
+
+            let ganz = summe.isMultiple(of: werte.count)
+            let punkt = kurz.replacingOccurrences(of: ",", with: ".")
+            var formen = [kurz, punkt, "  " + kurz + "0 ", "000" + punkt + "0"]
+            if ganz { formen.append(String(summe / werte.count)) }
+            for text in formen {
+                #expect(a.denkanstoss(text) == hinweis)
+                let status = a.abgleich(text)
+                #expect(status == (ganz ? .prüfen : .format))
+                var spur = Ateliervergleich(a)
+                let gemerkt = spur.vergleichen(.frage, status)
+                #expect(gemerkt == ganz)
+                #expect(spur.frage.abweichung == ganz)
+                if !ganz { #expect(spur == Ateliervergleich(a)) }
+            }
+            let hundertstel = summe * 100 / werte.count
+            for delta in [-1, 1] {
+                let daneben = Matheatelier.Format.hundertstel("").zeigen(hundertstel + delta)
+                #expect(a.denkanstoss(daneben) == a.format.schreibhilfe)
+            }
+        }
+    }
+
+    @Test func durchschnittNurMitPassenderListeUndExakterSchreibweise() {
+        let reihe = Matheatelier.serien(6)[1]
+        let a = reihe[0]
+        let hinweis = a.denkanstoss("13,8")
+        #expect(hinweis?.contains("Durchschnitt") == true)
+        #expect(a.denkanstoss(String(repeating: "0", count: 13) + "13,8") == hinweis)
+        #expect(a.denkanstoss(String(repeating: " ", count: 60) + "13,8") == hinweis)
+        for text in ["13,800", "13,801", "13,8 m", "13.80%", "13 8", "1'3,8", "13,8.0",
+                     "13,8 Fr.", "13,8 Uhr", "0000000000000013,8", "1'000'000,00",
+                     String(repeating: " ", count: 61) + "13,8"] {
+            #expect(a.abgleich(text) == .format)
+            #expect(a.denkanstoss(text) == a.format.schreibhilfe)
+        }
+        #expect(a.denkanstoss("14") == a.hilfe.rückfrage)
+        #expect(a.denkanstoss("17") == a.hilfe.rückfrage)
+        #expect(a.denkanstoss("5")?.contains("dritter Stelle") == true)
+        #expect(a.denkanstoss("40")?.contains("grösste Wert") == true)
+        #expect(reihe[2].denkanstoss("17")?.contains("Durchschnitt") == true)
+        for andere in alle where andere.id != a.id {
+            #expect(andere.denkanstoss("13,8") != hinweis)
+        }
+    }
+
     @Test func alleAnfangsaufgabenHabenEinBild() {
         let anfang = (1...2).flatMap { Matheatelier.serien($0) }.flatMap { $0 }
         #expect(anfang.count == 36)

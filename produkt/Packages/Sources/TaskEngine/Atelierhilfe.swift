@@ -41,12 +41,14 @@ public struct Atelierhilfe: Sendable, Equatable {
     public let bild: Skizze?
     let spuren: [Spur]
     let rückfrage: String
+    fileprivate let mittelwertInHundertsteln: Int?
 
     private init(_ erste: Schritt, _ zweite: Schritt, _ frage: String,
-                 _ werte: [(Int, String)], bild: Skizze? = nil) {
+                 _ werte: [(Int, String)], bild: Skizze? = nil, mittelwertInHundertsteln: Int? = nil) {
         zwischen = erste
         weiter = zweite
         self.bild = bild
+        self.mittelwertInHundertsteln = mittelwertInHundertsteln
         rückfrage = frage
         spuren = werte.map { Spur(zahl: $0.0, text: $0.1) }
     }
@@ -54,7 +56,13 @@ public struct Atelierhilfe: Sendable, Equatable {
 
 extension Matheatelier {
     public func denkanstoss(_ eingabe: String) -> String? {
-        switch abgleich(eingabe) {
+        let ergebnis = abgleich(eingabe)
+        if ergebnis == .format || ergebnis == .prüfen,
+           let mittelwert = hilfe.mittelwertInHundertsteln,
+           Format.hundertstelOhneEinheit(eingabe) == mittelwert {
+            return "Diese Zahl passt zum Durchschnitt. Dafür teilst du die Summe durch fünf. Für den Median ordnest du die Zahlen von klein nach gross. Welche Zahl hat zwei kleinere links und zwei grössere rechts?"
+        }
+        switch ergebnis {
         case .passt, .leer: return nil
         case .format:
             if format == .hundertstel("m"), let cm = Format.zahl("cm").lesen(eingabe),
@@ -293,7 +301,10 @@ extension Atelierhilfe {
     }
 
     static func mitte(_ m: Int, _ hoch: Int) -> Self {
-        Self(
+        let werte = [m - 3, m - 1, m, m + 1, hoch]
+        // Ein Fünftel ist genau zwanzig Hundertstel.
+        let durchschnitt = werte.reduce(0, +) * 20
+        return Self(
             Schritt("Welcher der fünf Werte ist der kleinste?", .zahl("Zahl"), m - 3,
                     "Beginne die geordnete Reihe ganz links.", "\(m - 3) ist kleiner als jeder andere Wert der Liste."),
             Schritt("Nur der grösste Wert verdoppelt sich auf \(hoch * 2). Welcher Wert liegt jetzt in der Mitte der geordneten Liste?",
@@ -302,7 +313,8 @@ extension Atelierhilfe {
             "Ordne die Werte von klein nach gross. Bei fünf Werten gibt es zwei links und zwei rechts vom Median.",
             [(m - 3, "Diese Zahl steht im Text an dritter Stelle. Wo steht sie, wenn du die Werte der Grösse nach ordnest?"),
              (hoch, "Das ist der grösste Wert. Welcher steht nach dem Sortieren an dritter Stelle?"),
-             (m - 1, "In der geordneten Reihe steht dieser Wert an zweiter Stelle. Gehe einen Platz weiter.")])
+             (m - 1, "In der geordneten Reihe steht dieser Wert an zweiter Stelle. Gehe einen Platz weiter.")],
+            mittelwertInHundertsteln: durchschnitt)
     }
 
     static func kugeln(_ g: Int) -> Self {

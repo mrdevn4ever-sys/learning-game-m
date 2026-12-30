@@ -152,6 +152,70 @@ struct WortvergleichTests {
         }
     }
 
+    @Test func langformVonDerKarteBisZumLueckensatz() throws {
+        for (code, lang, kurz) in [
+            ("FS1E.3.A.1.c", "I am looking for", "I’m looking for"),
+            ("FS2E.5.E.2.b", "We are ready", "We’re ready"),
+            ("FS2F.5.C.2.b", "Est-ce que c’est toi ?", "C’est toi ?")
+        ] {
+            let s = try #require(Lernstation.finden(code))
+            let k = try #require(s.kanton)
+            let p = try paar(s)
+            let richtung = Sprachjournal.Richtung.schreiben
+            let wert = try #require(richtung.vergleich(lang, mit: s))
+            #expect(wert == .offen && richtung.vergleich(kurz, mit: s) == .gleich)
+            var heft = Sprachjournal()
+            let plan = try #require(Wortrunde(journal: heft, ort: k, klasse: s.klasse,
+                                             fach: s.fach, richtung: richtung, auswahl: [s], jetzt: 100))
+            let gesichert = heft.eintragen(.karte(code, richtung, wert), ort: k,
+                                           klasse: s.klasse, nummer: 1, zeit: 100)
+            try #require(gesichert)
+            heft.gerätezeit(100)
+            let rat = try #require(p.bedeutungshinweis(lang, richtung: richtung))
+            #expect(rat.contains(lang) && rat.contains(kurz) && rat.contains("Apostroph"))
+            #expect(p.bedeutungshinweis(kurz, richtung: richtung) == nil)
+            let ergebnisse = try #require(plan.stand(heft, ort: k, klasse: s.klasse,
+                                                    fach: s.fach, richtung: richtung))
+            let ergebnis = try #require(ergebnisse.first)
+            #expect(ergebnis.id == code && ergebnis.wert == .offen)
+            var aufgabe = ergebnis.üben(richtung)
+            #expect(aufgabe.variante == nil)
+            aufgabe.vergleichen(lang)
+            #expect(aufgabe.ende == .anders && aufgabe.variante?.alternative == lang)
+            let eintrag = try #require(heft.einträge.first)
+            #expect(heft.einträge.count == 1 && eintrag.inhalt == .karte(code, .schreiben, .offen))
+            #expect(!eintrag.bericht.contains(lang) && !eintrag.bericht.contains(rat))
+            #expect(heft.worttermin(s, .schreiben, jetzt: 100)?.ab == 86_500)
+            #expect(heft.worttermin(s, .verstehen, jetzt: 100) == nil)
+        }
+    }
+
+    @Test func apostrophUndBedeutungNurBeiGenauPassenderEingabe() throws {
+        let fälle: [(String, Sprachjournal.Richtung, String, String)] = [
+            ("FS1E.3.A.1.c", .schreiben, "Im looking for", "zwischen das grosse I und das m"),
+            ("FS2E.5.E.2.b", .schreiben, "Were ready", "Wir waren bereit"),
+            ("FS1F.4.A.1.b", .schreiben, "Je ai trouvé", "das e von «je»"),
+            ("FS1F.4.A.1.b", .schreiben, "Jai trouvé", "«J’ai»"),
+            ("FS2F.5.C.2.b", .schreiben, "Ce est toi ?", "das e von «ce»"),
+            ("FS2F.5.C.2.b", .schreiben, "Cest toi?", "direkt nach dem C"),
+            ("FS2F.5.C.2.b", .schreiben, "Est-ce que c'est toi?", "steigender Stimme"),
+            ("FS1E.3.A.1.c", .verstehen, "Ich bin auf der Suche nach", "nach einem Zug"),
+            ("FS2E.5.E.2.b", .verstehen, "Wir waren bereit", "we were"),
+            ("FS1F.4.A.1.b", .verstehen, "Ich habe etwas gefunden", "eine Tasche"),
+            ("FS2F.5.C.2.b", .verstehen, "Bist du das?", "«toi»")
+        ]
+        for (code, r, text, merkmal) in fälle {
+            let s = try #require(Lernstation.finden(code))
+            let p = try paar(s)
+            let rat = try #require(p.bedeutungshinweis(text, richtung: r))
+            #expect(rat.contains(merkmal) && r.vergleich(text, mit: s) == .offen)
+            #expect(p.bedeutungshinweis("  " + text + "  ", richtung: r) == rat)
+            #expect(p.bedeutungshinweis(text, richtung: r == .schreiben ? .verstehen : .schreiben) == nil)
+            #expect(p.bedeutungshinweis(text + " privat", richtung: r) == nil)
+            #expect(p.bedeutungshinweis(text + String(repeating: " ", count: 601), richtung: r) == nil)
+        }
+    }
+
     @Test func beideDruckformenAllerKartenEinzelnBuchstabieren() throws {
         for karte in Lernstation.wortschatz {
             let p = try paar(karte)
