@@ -386,7 +386,10 @@ extension PraxisprobeTests {
                 }
             }
         }
-        #expect([doppelt, mitte, schluss, passend] == [6, 3, 12, 6])
+        #expect(doppelt == 6)
+        #expect(mitte == 3)
+        #expect(schluss == 12)
+        #expect(passend == 6)
     }
 
     @Test func probeSchreibtNieEineNotizOderEineBeobachteteAusfuehrung() {
