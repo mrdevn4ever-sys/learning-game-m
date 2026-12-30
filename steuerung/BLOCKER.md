@@ -1,5 +1,11 @@
 # Blocker
 
+## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
+
+[App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](../docs/lehrplan/wechselhilfe-ec94a0d.md)
+
+Für ec94a0d sind die 2’471 Swift-Pakettests und 323 Apple-Fälle noch auszuführen. Beim [älteren iPad-Stand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) misslang die Gruppe mit neun Bedienproben. Die Einzelbefunde und den Gerätebuild vor einem neuen Start auswerten. Der gemeinsame Zugang kann in beide Projekte schreiben. Weder die unabhängige Abnahme noch Apple-Signierung, App-Store-Connect-Zuordnung und verarbeiteter interner TestFlight-Build sind belegt.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../docs/lehrplan/fachwahl-7610d7e.md)

@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
+
+[App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](wechselhilfe-ec94a0d.md)
+
+1. Die Musikaufgaben MU.1.B.1.2c und MU.3.B.1.f in Luzern und Bern sowie FS1E.5.D.1.b, FS1E.6.C.1.b und FS2F.4.C.1.a in Luzern mit «unsicher» und «üben» durchspielen. Die Hilfen müssen zum zweiten Auftrag passen. Bei englischen Anweisungen nur die markierten Wörter englisch vorlesen.
+2. Direkte Frage und Vermutung zu derselben Karte vorlesen. Je eine belegte, widersprochene und im Lesetext offene Frage wählen. Bei einer geänderten Zahl oder Verneinung die Antwort der ursprünglichen Frage ausschliessen.
+3. Einen Strich zeichnen, die Fläche zuklappen und wieder öffnen. Strich und Rückgängig müssen erhalten sein. Nach dem Leeren darf kein Strich mehr erscheinen.
+4. Nur Kurzaufgaben für einen Elternbericht wählen. Abgaben und eigene Vergleiche zählen. Vor dem Schreiben den Elternbereich schliessen und prüfen, dass sich die bereits vorbereitete Übergabe nicht mehr verwenden lässt.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](fachwahl-7610d7e.md)

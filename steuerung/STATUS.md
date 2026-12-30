@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
+
+[App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](../docs/lehrplan/wechselhilfe-ec94a0d.md)
+
+Fünf Hilfen für Musik und Fremdsprachen passen wieder zum geänderten Auftrag. Die Suche kennt 360 weitere Frageformen. 348 Tests zu Inhalten und Werkzeugen, 138 zur Testverteilung mit nachgebildeten Ergebnissen und 116 zur Vorbereitung der Aufträge bestanden lokal. Der [erste Linux-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52788787469/job/163396313811) scheiterte vor den Korrekturen. Kein zweiter Start. Die [lokale Vorprüfung](werkzeuge/lernreise/sammelprobe/README.md) bezieht offene Aufträge ein. Alle [13 Kriterien](../docs/lehrplan/abnahme.md) sind offen.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../docs/lehrplan/fachwahl-7610d7e.md)

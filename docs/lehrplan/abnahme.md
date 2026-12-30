@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
+
+[App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](wechselhilfe-ec94a0d.md)
+
+Keines der 13 Kriterien ist abgeschlossen. Für Kriterien 1 bis 3 die Denkfragen, sprachlichen Aufträge und fünf Hilfen mit Lernenden beider Kantone beobachten. Bei 4 bis 9 die indirekten Lesefragen, den Erhalt einer Skizze und den Widerruf beim Berichtsexport auf demselben Stand prüfen. Die lokalen Vergleiche liefern keine Aussage zur Lernwirkung oder zum Betrieb auf einem Gerät.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](fachwahl-7610d7e.md)

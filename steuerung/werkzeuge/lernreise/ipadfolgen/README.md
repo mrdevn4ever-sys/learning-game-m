@@ -6,6 +6,12 @@
 
 Der [Plan](plan.py) ordnet weiterhin 266 Oberflächen- und 57 Speichertests zwölf Gruppen zu. Der Wechsel zwischen direkter Frage und Vermutung erweitert den bestehenden Fall für das Lesefenster. Die [Startprobe](vorlagen/start-e0ba6d6.yml) und der [Gesamtplan](vorlagen/ipad-e0ba6d6.yml) sind inaktiv. Bei einem offenen iPad-Auftrag keine weitere Ausführung einreihen.
 
+## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
+
+[App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/wechselhilfe-ec94a0d.md)
+
+Der [Prüfplan](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9ccfa05d29b99584cdbeec04859bf6193bd2d478) behält alle 323 Kennungen in zwölf Gruppen bei. Beim [Start](vorlagen/start-ec94a0d.yml) und im [gesamten Plan](vorlagen/ipad-ec94a0d.yml) gilt die neue Inventarsumme. Die Skizzenprobe kontrolliert jetzt den Strich und die beiden Korrekturtasten nach dem Wiederöffnen. Beide Dateien sind inaktiv.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../../../../docs/lehrplan/fachwahl-7610d7e.md)

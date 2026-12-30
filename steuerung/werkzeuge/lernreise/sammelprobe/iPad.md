@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand e0ba6d6 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-e0ba6d6.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-e0ba6d6.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand ec94a0d die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-ec94a0d.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-ec94a0d.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Hilfen zur zweiten Aufgabe und Prüfaufträge · 30. Dezember 2026
+
+[App ec94a0d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ec94a0d78f21df294e9b8fac582a847878fe854d) · [Befund](../../../../docs/lehrplan/wechselhilfe-ec94a0d.md)
+
+Die Vorlagen für ec94a0d und e0ba6d6 sind getrennt gebunden. Keine davon löst durch ihre Ablage eine Prüfung aus. Vor einem Start den [Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) auswerten.
 
 ## Fragen zum Lesetext und offene Aufträge · 30. Dezember 2026
 
