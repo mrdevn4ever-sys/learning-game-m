@@ -166,6 +166,12 @@ final class ReiseheftUITests: XCTestCase {
                 XCTAssertTrue(started.waitForExistence(timeout: 25), status)
                 XCTAssertFalse(app.staticTexts["vorlesen-erneut"].exists)
             }
+            tap("leseprobe-ton-stopp", in: app)
+            let aktiv = app.buttons.matching(identifier: "leseprobe-tipp-hoeren")
+                .matching(NSPredicate(format: "value IN %@", ["Tipp gestartet", "Tipp erneut gestartet",
+                                                              "Ton wird vorbereitet"] as NSArray)).firstMatch
+            XCTAssertTrue(aktiv.waitForNonExistence(timeout: 8))
+            XCTAssertTrue(listen.exists && listen.isEnabled)
             print("Lesetipp mit zwei bestätigten Wiedergabestarts")
         }
         XCTAssertEqual(tip.label, original)

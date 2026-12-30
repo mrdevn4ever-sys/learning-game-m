@@ -4761,7 +4761,7 @@ final class LernmaterialUITests: XCTestCase {
     @MainActor private func schreibprobeOhneHilfen(_ app: XCUIApplication,
                                                    file: StaticString = #filePath, line: UInt = #line) {
         let ids = ["schreib-tipp-1", "schreib-tipp-2", "schreib-hilfe-1", "schreib-hilfe-2",
-                   "schreib-erneut", "schreib-vergleich"]
+                   "schreib-erneut", "schreib-verbessern", "schreib-vergleich"]
         let reste = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ids as NSArray))
         XCTAssertTrue(reste.firstMatch.waitForNonExistence(timeout: 8), file: file, line: line)
         XCTAssertEqual(reste.count, 0, file: file, line: line)
@@ -4785,6 +4785,17 @@ final class LernmaterialUITests: XCTestCase {
         tippe("schreib-hilfe-2", app)
         warteAufText("schreib-tipp-2", "Finger", app)
         XCTAssertEqual(finde("schreib-eingabe", app).value as? String, "4")
+        warteAufText("schreib-tipp-1", "insgesamt", app)
+        tippe("schreib-verbessern", app)
+        direktErreichbar("schreib-eingabe", app)
+        XCTAssertEqual(finde("schreib-eingabe", app).value as? String, "4")
+        XCTAssertTrue(element("schreib-antwort", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("schreib-vergleich", app).exists)
+        XCTAssertFalse(element("schreib-verbessern", app).exists)
+        warteAufText("schreib-tipp-1", "insgesamt", app)
+        warteAufText("schreib-tipp-2", "Finger", app)
+        tippe("schreib-pruefen", app)
+        warteAufText("schreib-antwort", "nicht bestätigen", app)
         tippe("schreib-erneut", app)
         direktErreichbar("schreib-eingabe", app)
         leeresSchreibfeld(app)
@@ -5094,6 +5105,13 @@ final class LernmaterialUITests: XCTestCase {
         tippe("lesefrage-bestaetigen", app)
         warteAufText("wissen-text-irrtum", "Sonnenlicht", app)
         XCTAssertFalse(element("lesefrage-wortlaut", app).exists)
+        warteAufText("wissen-kurz-weiter", "Und am Dienstag?", app)
+        tippe("wissen-kurz-weiter", app)
+        warteAufText("lesefrage-wortlaut", "Sehen wir am Dienstag einen Vollmond?", app)
+        XCTAssertFalse(element("wissen-text-irrtum", app).exists)
+        XCTAssertFalse(element("wissen-kurz-weiter", app).exists)
+        tippe("lesefrage-zurueck", app)
+        warteAufText("wissen-text-irrtum", "Sonnenlicht", app)
         tippe("wissen-sicht-warum", app)
         warteAufText("wissen-text-warum", "Sonnenlicht", app)
         eingeben("lernsuche-frage", "Kannst du mir sagen, warum ist der Mars rot?", app)

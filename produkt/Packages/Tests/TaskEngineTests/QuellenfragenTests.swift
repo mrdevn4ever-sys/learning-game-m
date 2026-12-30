@@ -1167,4 +1167,113 @@ struct QuellenfragenTests {
             #expect(fund.antwort == erwartet && fund.faden == nil && fund.lesefragen.isEmpty)
         }
     }
+
+    @Test func kurzeAnschluesseHabenFuerAlleKartenEinenVollstaendigenWortlaut() throws {
+        var erreicht = Set<String>()
+        var doppelt = 0
+        let index = Quellenweg.anschlusswörter
+        #expect(index.count == 120)
+        for karte in Wissensbibliothek.karten {
+            let start = Fragefaden(karte)
+            let fragen = Quellenweg.nachfragen(karte)
+            let teile = try #require(index[karte.id])
+            try #require(teile.count == 3 && Set(teile).count == 3)
+            for teil in teile {
+                let text = "Und " + teil + "?"
+                let wahl = try #require(Quellenweg.anschlussfragen(text, nach: start))
+                try #require((1...2).contains(wahl.count), "\(karte.id) · \(teil)")
+                if wahl.count == 2 { doppelt += 1 }
+                #expect(Quellenweg.anschlussfragen(text, nach: nil) == [])
+                #expect(Quellenweg.anschlussfragen("Bitte, " + text.uppercased(), nach: start) == wahl)
+                #expect(Quellenweg.anschlussfragen(text + " Und warum?", nach: start) == nil)
+                for n in wahl {
+                    #expect(fragen.contains(n) && n.thema == karte.id)
+                    #expect(Quellenweg.direkt(n.frage) == n)
+                    erreicht.insert(n.id)
+                }
+            }
+            for n in fragen {
+                let lauf = try #require(start.nachlesen(n))
+                let kurz = try #require(lauf.kurzeRückfrage)
+                let wahl = try #require(Quellenweg.anschlussfragen(kurz, nach: lauf))
+                #expect((1...2).contains(wahl.count))
+                #expect(wahl.allSatisfy { $0 != n && $0.thema == karte.id })
+            }
+            let erste = try #require(fragen.first)
+            let danach = try #require(start.nachlesen(erste))
+            let weitere = try #require(Quellenweg.anschlussfragen("Und die anderen Fragen?", nach: danach))
+            #expect(weitere == Array(fragen.dropFirst()))
+        }
+        #expect(erreicht.count == 360 && doppelt == 20)
+    }
+
+    @Test func dienstagMeintJeNachLesetextDenMondOderDieWaesche() throws {
+        let beispiele = [
+            ("natur-mond", "Sehen wir am Dienstag einen Vollmond?"),
+            ("alltag-waschtag", "Wusch die Familie auf dem Land ihre Wäsche jeweils am Dienstag?")
+        ]
+        for (id, frage) in beispiele {
+            let karte = try #require(Wissensbibliothek.nachID[id])
+            let start = Fragefaden(karte, sicht: .anders)
+            for suche in [Self.be, Self.lu] {
+                let angebot = suche.auskunft("Und  am\nDienstag, bitte?", nach: start)
+                #expect(angebot.antwort == .unbekannt && angebot.faden == nil && !angebot.fortsetzung)
+                #expect(angebot.leseursprung == start && angebot.lesefragen.map(\.frage) == [frage])
+                #expect(angebot.bild == nil && angebot.vergleich == nil && angebot.vorschläge.isEmpty)
+                let wahl = try #require(angebot.lesefragen.first)
+                let faden = try #require(suche.bestätigen(wahl)?.faden)
+                let n = try #require(faden.nachfrage)
+                #expect(n.urteil == .offen && n.thema == id && n.frage == frage)
+                #expect(faden.text.contains(n.nachsehen) && faden.quelle == karte.herkunft)
+                let beleg = try #require(suche.auskunft("Wo steht das?", nach: faden).faden)
+                #expect(beleg.nachfrage == n && beleg.text.contains(karte.beleg))
+                let neu = suche.auskunft("Welche anderen Fragen gibt es dazu?", nach: beleg)
+                #expect(neu.faden == nil && neu.leseursprung == beleg && neu.lesefragen.count == 2)
+                #expect(neu.lesefragen.allSatisfy { $0.frage != frage })
+            }
+        }
+    }
+
+    @Test func widerspruechlicheFragenZumMondErstNachWahlAufloesen() throws {
+        let karte = try #require(Wissensbibliothek.nachID["natur-mond"])
+        let start = Fragefaden(karte)
+        let fund = Self.be.auskunft("Und der Mond?", nach: start)
+        #expect(fund.faden == nil && fund.leseursprung == start && !fund.fortsetzung)
+        let fragen = Set(["Wirft der Mond Sonnenlicht zurück?", "Wirft der Mond gar kein Sonnenlicht zurück?"])
+        #expect(Set(fund.lesefragen.map(\.frage)) == fragen)
+        for v in fund.lesefragen {
+            #expect(Lernsuche(kanton: .luzern, stufe: 1).bestätigen(v) == nil)
+            #expect(Lernsuche(kanton: .bern, stufe: 2).bestätigen(v) == nil)
+            let neu = try #require(Self.be.bestätigen(v)?.faden)
+            let erwartet: Quellenweg.Urteil = v.frage.contains("gar kein") ? .widerspricht : .belegt
+            #expect(neu.nachfrage?.urteil == erwartet && neu.karte == karte)
+            let weiter = Self.be.auskunft("Und am Dienstag?", nach: neu)
+            #expect(weiter.faden == nil && weiter.leseursprung == neu)
+            #expect(weiter.lesefragen.map(\.frage) == ["Sehen wir am Dienstag einen Vollmond?"])
+        }
+    }
+
+    @Test func anschlussOhnePassendenTextOderMitZusaetzenNichtsErgaenzen() throws {
+        let mond = Fragefaden(try #require(Wissensbibliothek.nachID["natur-mond"]))
+        let kantone = Fragefaden(try #require(Wissensbibliothek.nachID["schweiz-foederalismus"]))
+        for start in [nil, kantone] as [Fragefaden?] {
+            let f = Self.lu.auskunft("Und am Dienstag?", nach: start)
+            #expect(f.lesefragen.isEmpty && f.leseursprung == nil && f.faden == nil)
+        }
+        for (text, art) in [("Und am Dienstag? Ich habe Angst.", Lernsuche.Ergebnis.hilfe),
+                            ("Und am Dienstag? Meine Adresse", .persönlich),
+                            ("Und am Dienstag? Heute?", .zeitabhängig),
+                            ("Und am Dienstag?" + String(repeating: " ", count: 161), .zuLang)] {
+            let f = Self.be.auskunft(text, nach: mond)
+            #expect(f.antwort == art && f.faden == nil && !f.fortsetzung)
+            #expect(f.leseursprung == nil && f.lesefragen.isEmpty)
+        }
+        let wahl = Self.be.auskunft("Und 24 Kantone?", nach: kantone)
+        #expect(wahl.lesefragen.map(\.frage) == ["Hat die Schweiz 24 Kantone?"])
+        for text in ["Und -24 Kantone?", "Und 2,4 Kantone?", "Und 27 Kantone?", "Und nicht 24 Kantone?",
+                     "Und 24 Kantone? Woher?", "Bitte, und 24 Kantone bitte?"] {
+            let f = Self.be.auskunft(text, nach: kantone)
+            #expect(f.lesefragen.isEmpty && f.leseursprung == nil && !f.fortsetzung, "\(text)")
+        }
+    }
 }

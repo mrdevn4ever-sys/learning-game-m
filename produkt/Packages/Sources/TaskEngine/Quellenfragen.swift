@@ -1,3 +1,5 @@
+import Foundation
+
 // Fragen zum Lesetext in fester Reihenfolge. Kennung, belegt, Widerspruch,
 // offen, Vorschlag zum Nachprüfen nach dem Auflösen der Frage.
 extension Quellenweg {
@@ -123,4 +125,163 @@ textil-spinnen|Werden die Wollfasern vor dem Spinnen gekämmt?|Werden die Wollfa
 textil-weben|Läuft der Querfaden beim einfachen Weben abwechselnd über und unter den Kettfäden?|Läuft der Querfaden beim einfachen Weben immer über alle Kettfäden?|Hat der Stoff für die Tasche zehn Kettfäden?|Zähle in der Zeichnung nur die gespannten Kettfäden über die ganze Stoffbreite. Lass den quer laufenden Faden aus.
 textil-stricken|Kann man auch mit den Fingern stricken?|Kann man nur mit Nadeln stricken?|Ist der fertig gestrickte Schal einen Meter lang?|Lege den fertigen Schal flach hin, ohne ihn zu dehnen. Miss vom Nullstrich des Massbands bis zum anderen Ende. Sind es 100 Zentimeter?
 """#
+
+    /// Nur nach einer gewählten Karte. Dieselbe kurze Frage kann je nach
+    /// Text etwas anderes meinen. «Und am Dienstag?» bezieht sich beim Mond
+    /// auf den Vollmond, beim Waschtag auf den Wochentag der grossen Wäsche.
+    /// Dieser Index enthält weder Antworten noch die Reihenfolge im Quiz.
+    static let anschlusswörter: [String: [String]] = [
+        "natur-tag": ["jeden Tag", "nur einmal im Jahr", "um sieben Uhr"],
+        "natur-jahreszeiten": ["gegensätzliche Jahreszeiten", "überall dieselbe Jahreszeit", "im nächsten Sommer"],
+        "natur-mond": ["der Mond", "gar kein Sonnenlicht", "am Dienstag"],
+        "natur-verdunstung": ["bevor es kocht", "wenn es kocht", "in einer Stunde"],
+        "natur-kondensation": ["feuchte Luft", "trockene Luft", "auf meiner Brille"],
+        "natur-regen": ["aus schmelzenden Eiskristallen", "niemals Regen", "bis zum Mittag"],
+        "natur-fuchs": ["die Raupen", "auch Gras", "vor dem Haus"],
+        "natur-raupe": ["die alte Haut", "ohne Grenze", "am Montag"],
+        "natur-falter": ["vier Schritte", "genau drei Schritte", "genau zwölf Tage"],
+        "natur-licht": ["in zwei Gruppen", "in einer einzigen Gruppe", "in unserem Klassenzimmer"],
+        "natur-schatten": ["hinter dem Hindernis", "nur vor dem Hindernis", "zwei Meter lang"],
+        "natur-spiegel": ["die beiden Winkel", "verschieden gross", "dreissig Zentimeter breit"],
+        "kultur-wasserleitung": ["unter der Erde", "über der Erde", "sechs Jahre"],
+        "kultur-hypokaust": ["warme Luft", "ganz mit Stein gefüllt", "zehn Personen"],
+        "kultur-roemerbad": ["eine Ausnahme", "alle Räume", "zwei Münzen"],
+        "kultur-landessprachen": ["vier Landessprachen", "genau fünf Landessprachen", "in meiner Klasse"],
+        "kultur-mundart": ["je nach Gegend", "überall genau gleich", "auf Hochdeutsch"],
+        "kultur-biel": ["auch in Fahrplänen", "nur auf Ortstafeln", "auf Gleis vier"],
+        "kultur-alphorn": ["am Hang", "die Biegung des Alphorns", "drei Meter lang"],
+        "kultur-jodel": ["den Naturjodel", "genau dasselbe", "am Freitag"],
+        "kultur-kuhglocke": ["auch bei Nebel", "nur bei guter Sicht", "im Stall"],
+        "kultur-bildausschnitt": ["ein anderer Ausschnitt", "immer gleich", "noch einen Hund"],
+        "kultur-klickkoeder": ["eine Überschrift", "jede auffällige Überschrift", "hundertmal angeklickt"],
+        "kultur-fakt": ["persönliche Meinungen", "belegte Tatsachen", "unsere Klasse"],
+        "technik-hebel": ["auch die Länge der Hebelarme", "allein die Kraft", "im Werkraum"],
+        "technik-seilrolle": ["auch die Reibung", "die Reibung", "mit den Rollen"],
+        "technik-rampe": ["auf einer idealen Rampe", "immer kleiner", "zwei Meter hoch"],
+        "weltall-sonne": ["aus Wasserstoff", "aus Helium", "fünf Farben"],
+        "weltall-mars": ["Eisen im Marsboden", "die rote Farbe", "genau sieben Monate"],
+        "weltall-saturn": ["unterschiedlich schnell", "gleich schnell", "einen Millimeter gross"],
+        "wetter-wind": ["die Drehung der Erde", "unabhängig von der Drehung der Erde", "in Luzern"],
+        "wetter-prognose": ["mit leicht veränderten Startwerten", "mit genau denselben Startwerten", "genau zwölfmal"],
+        "wetter-klima": ["über viele Jahre", "von einem einzigen Nachmittag", "ein Sonntag"],
+        "erde-gebirge": ["zwei Kontinente", "die Erdkruste", "achttausend Meter hoch"],
+        "erde-erdbeben": ["die verhakten Gesteinsblöcke", "die ganze Zeit still", "eine Minute"],
+        "erde-vulkan": ["das geschmolzene Gestein", "bevor die Schmelze an die Oberfläche tritt", "hundert Meter"],
+        "schweiz-foederalismus": ["26 Kantone", "24 Kantone", "die Schweizer Karte"],
+        "schweiz-parlament": ["Nationalrat und Ständerat", "eine Kammer über der anderen", "gleich viele Fenster"],
+        "schweiz-abstimmung": ["Wahlen und Abstimmungen", "genau dasselbe", "am letzten Sonntag"],
+        "geschichte-quelle": ["von unserer Frage", "egal welche Frage wir stellen", "mit Bleistift"],
+        "geschichte-verfassung": ["die Gewaltenteilung von 1848", "1948", "dreissig Seiten"],
+        "geschichte-frauenstimmrecht": ["die zweite", "die erste", "in unserem Dorf"],
+        "karte-massstab": ["250 Meter", "nur 25 Metern", "der Schulweg"],
+        "karte-hoehe": ["wie steil das Gelände ist", "der Abstand der Höhenlinien", "der Wanderweg"],
+        "karte-legende": ["auch Abkürzungen", "nur die Farben", "der Stern"],
+        "kunst-collage": ["verschiedene Papiersorten", "nur eine Sorte Papier", "im zweiten Stock"],
+        "kunst-farbkreis": ["drei Paare", "vier Paare", "eine gelbe Überschrift"],
+        "kunst-hochdruck": ["die erhöhten Stellen", "in den Vertiefungen", "auf rotes Papier"],
+        "pflanzen-keimung": ["den Wasserbedarf", "Wasser im Text", "am vierten Tag"],
+        "pflanzen-bestaeubung": ["auch der Wind", "nur der Wind", "vor dem Fenster"],
+        "pflanzen-verbreitung": ["beim Fallen", "völlig ungebremst", "neben der Parkbank"],
+        "wald-totholz": ["Käfer und Pilze", "nur Käfer", "hinter der Schule"],
+        "wald-pilz": ["der Wurzelpilz", "ohne Zucker", "von einer Buche"],
+        "wald-laub": ["am Boden", "keine Rolle", "in acht Wochen"],
+        "tierwelt-igel": ["die Körpertemperatur", "im Winterschlaf", "im Schulgarten"],
+        "tierwelt-schneehase": ["die Länge des Tages", "wie lang der Tag ist", "um sechs Uhr"],
+        "tierwelt-storch": ["einzelne Weissstörche", "alle Weissstörche", "auf dem Schulhausdach"],
+        "stoffe-papier": ["auch aus Altpapier", "nie Altpapier", "unser Schulheft"],
+        "stoffe-glas": ["dem Grünglas", "dem Weissglas", "am Mittwoch"],
+        "stoffe-mehrweg": ["wieder gefüllt", "nach der ersten Füllung", "auf dem Tisch"],
+        "zahlen-strahl": ["eine feste Einheit", "bei jedem Schritt", "bei fünf"],
+        "zahlen-nachbarn": ["beim Vorwärtszählen", "keine Nachbarzahl", "die 47"],
+        "zahlen-buendel": ["als Null", "leere Stellen", "fünf Spalten"],
+        "zahlreihe-teiler": ["ohne Rest", "immer der Rest eins", "ein Teiler von 24"],
+        "zahlreihe-vielfache": ["das kleinste gemeinsame Vielfache", "das grösste gemeinsame Vielfache", "drei und fünf"],
+        "zahlreihe-primzahl": ["grösser als eins", "die Eins", "die erste Zeile"],
+        "flaeche-rand": ["gleich lang", "immer verschieden lang", "auf dem Übungsblatt"],
+        "flaeche-rechteck": ["Länge mal Breite", "die Länge und die Breite", "zwölf Kästchen"],
+        "flaeche-dreieck": ["zwei Dreiecke", "mit einem Viertel der Fläche", "vier Quadratmeter"],
+        "rund-kreis": ["gleich weit", "näher am Mittelpunkt", "in unserer Zeichnung"],
+        "rund-radius": ["bis zum Kreisrand", "beide Enden", "auf acht Zentimeter"],
+        "rund-durchmesser": ["doppelt so lang", "halb so lang", "auf dem Plakat"],
+        "daten-anzahl": ["ein bestimmtes Ergebnis", "nur die Fehlversuche", "viermal eine Sechs"],
+        "daten-anteil": ["durch die Zahl aller Versuche", "durch die Trefferzahl", "bei der Hälfte unserer Versuche"],
+        "daten-mittel": ["alle Werte", "nur den grössten Wert", "sieben"],
+        "wortart-nomen": ["Nomen für Gefühle", "immer klein", "in unserem Lesestück"],
+        "wortart-verb": ["die Einzahl", "Einzahl und Mehrzahl", "zwei Kinder"],
+        "wortart-adjektiv": ["mit dem Verb «sein»", "direkt vor einem Nomen", "zwei Adjektive"],
+        "zeichen-ende": ["mit einem Punkt", "immer ein Ausrufezeichen", "Mias Brief"],
+        "zeichen-komma": ["zwei gleichrangige Wörter", "ein Komma vor «und»", "vier Früchte"],
+        "zeichen-rede": ["ausserhalb der Anführungszeichen", "zwischen den Anführungszeichen", "genau fünf Wörter"],
+        "wortbau-stamm": ["ein gemeinsames Grundwort", "zur selben Wortfamilie", "an der Tafel"],
+        "wortbau-grundwort": ["der rechte Teil", "allein der linke Teil", "zwölf Buchstaben"],
+        "wortbau-chen": ["auch ein Gefühl", "immer nur die wirkliche Grösse", "«Hündchen»"],
+        "satz-zweit": ["mehrere Wörter", "immer genau ein Wort", "mit einer Zeitangabe"],
+        "satz-frage": ["mit dem gebeugten Verb", "immer ein Satzglied", "im Gespräch"],
+        "satz-klammer": ["andere Wörter", "kein weiteres Wort", "drei Wörter"],
+        "sinn-synonym": ["in einem passenden Satz", "nie füreinander", "im Gedicht"],
+        "sinn-gegenteil": ["entgegengesetzte Bedeutungen", "genau dasselbe", "vier Gegensatzpaare"],
+        "sinn-doppelt": ["gleich aussehen", "in ihrer sprachlichen Form", "ein Sitzplatz"],
+        "luzern-kapellbruecke": ["viele Bilder", "alle Bilder", "am Tag vor dem Brand"],
+        "luzern-spreuerbruecke": ["mit Mühlen", "nichts mit Mühlen", "genau zwei Meter breit"],
+        "luzern-nadelwehr": ["von Hand", "nur Maschinen", "fünf Personen"],
+        "bern-aareschlaufe": ["im Bogen der Aare", "weit weg von der Aare", "fünfzig Bäume"],
+        "bern-zytglogge": ["den westlichen Eingang", "im Osten", "im Frühling"],
+        "bern-lauben": ["auch vor Regen", "bei Regen", "einen Buchladen"],
+        "alpen-grimsel": ["Maultiere", "nur Pferde", "acht Tiere"],
+        "alpen-wassen": ["dreimal", "nur einmal", "neun Wagen"],
+        "alpen-rigi": ["eine feste Stange", "mit dem Zug", "vierzig Personen"],
+        "seen-brienzersee": ["kleine Teilchen", "gar keinen Einfluss", "am Ufer"],
+        "seen-genfersee": ["am Rhonegletscher", "in Genf", "zwölf Grad"],
+        "seen-bodensee": ["zwei Bundesländer", "nur Bayern", "das Schweizer Ufer"],
+        "alltag-eisschrank": ["noch im Sommer", "nur im Winter", "fünfzig Kilogramm"],
+        "alltag-waschtag": ["nur selten", "jeden Tag", "am Dienstag"],
+        "alltag-schiefertafel": ["mehrmals benutzen", "nach dem ersten Beschreiben", "zuerst seinen Namen"],
+        "saiten-geige": ["durch das Harz", "die Reibung", "vor dem Konzert"],
+        "saiten-gitarre": ["steigt der Ton", "sinkt der Ton", "sechzig Zentimeter"],
+        "saiten-klavier": ["ein Hammer", "ohne Hammer", "weisse Holzbeine"],
+        "blasen-klarinette": ["das dünne Blatt", "völlig ruhig", "am Vortag"],
+        "blasen-querfloete": ["auf den gegenüberliegenden Rand", "schon vor dem gegenüberliegenden Rand", "aus Silber"],
+        "blasen-posaune": ["die Länge des Rohrs", "gleich lang", "der Musikschule"],
+        "schlag-pauke": ["höher", "tiefer", "im Orchester"],
+        "schlag-trommel": ["am unteren Fell", "nur auf dem oberen Fell", "genau zwanzig Drähte"],
+        "schlag-xylophon": ["ein schnelles Wechselspiel", "mit nur einem Schlägel", "vier Sekunden"],
+        "tanz-spiegel": ["gleichzeitig", "wenn der ganze Tanz vorbei ist", "blaue Schuhe"],
+        "tanz-kanon": ["zu verschiedenen Zeiten", "alle gleichzeitig", "sieben Kindern"],
+        "tanz-hoehe": ["weiter unten", "immer auf derselben Höhe", "mit einer Drehung"],
+        "textil-spinnen": ["vor dem Spinnen", "erst nach dem Spinnen", "der fertig gesponnene Wollfaden"],
+        "textil-weben": ["über und unter den Kettfäden", "immer über alle Kettfäden", "zehn Kettfäden"],
+        "textil-stricken": ["auch mit den Fingern", "nur mit Nadeln", "einen Meter lang"]
+    ]
+
+    private static let kurzeAnschlüsse = Set(anschlusswörter.values.flatMap { $0.map { $0.lowercased() } })
+
+    /// nil bedeutet eine andere Suche, die leere Liste einen fehlenden
+    /// Bezug. Im zweiten Fall keine Treffer aus einem fremden Thema zeigen.
+    /// Nur die vollständig passende Frage wird zur Wahl angeboten. Bei
+    /// «Und der Mond?» bleiben beide Fragen zum zurückgeworfenen Licht
+    /// sichtbar, auch wenn zuvor erst eine davon gelesen wurde.
+    static func anschlussfragen(_ text: String, nach start: Fragefaden?) -> [Nachfrage]? {
+        guard text.utf8.count <= 600, text.count <= 160 else { return nil }
+        let satz = anfrage(text)
+        switch satz {
+        case "welche fragen gibt es dazu", "welche fragen passen zum text",
+             "welche anderen fragen gibt es dazu", "und die anderen fragen", "noch eine frage dazu":
+            guard let start, let karte = start.karte else { return [] }
+            return nachfragen(karte).filter { $0 != start.nachfrage }
+        default: break
+        }
+        guard satz.hasPrefix("und ") else { return nil }
+        let wortlaut = String(satz.dropFirst(4))
+        guard kurzeAnschlüsse.contains(wortlaut) else { return nil }
+        guard let karte = start?.karte, let wörter = anschlusswörter[karte.id],
+              wörter.contains(where: { $0.lowercased() == wortlaut }) else { return [] }
+        // Nur im festen Fragetext dürfen Kommas eine Wortgrenze bilden.
+        // In der Kindereingabe bleiben Vorzeichen, Zahlen und Zusätze stehen.
+        let teil = " " + wortlaut + " "
+        return nachfragen(karte).filter {
+            let frage = anfrage($0.frage).replacingOccurrences(of: ",", with: " ")
+            let wörter = frage.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            return (" " + wörter + " ").contains(teil)
+        }
+    }
 }

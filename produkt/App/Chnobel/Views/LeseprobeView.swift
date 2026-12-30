@@ -94,6 +94,19 @@ private struct Leserunde: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle("Laute und Lesen")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if zustand == .bereit, heft.aufgabe != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: stoppeTon) {
+                        Label("Ton stoppen", systemImage: "stop.circle")
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                    .accessibilityHint("Stoppt auch einen Tipp, der noch vorbereitet wird.")
+                    .accessibilityIdentifier("leseprobe-ton-stopp")
+                    .disabled(phase != .active || (stimmenGeprüft && stimmenID == nil))
+                }
+            }
+        }
         .onAppear { laden() }
         .task {
             // Nur die Kennung der installierten Standardstimme verlässt die Suche.
@@ -113,6 +126,7 @@ private struct Leserunde: View {
                 sprich(karte.tipp, istTipp: true)
             }
         }
+        .beiTonunterbruch { stoppeTon() }
         .onDisappear { stoppeTon() }
         .onChange(of: phase) { if phase != .active { stoppeTon() } }
     }

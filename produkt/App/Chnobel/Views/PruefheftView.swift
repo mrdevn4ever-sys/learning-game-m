@@ -2854,8 +2854,22 @@ private struct FormschreibprobeView: View {
             .accessibilityIdentifier("schreib-hilfe-\(nummer)")
         }
         if probe.kannErneut {
+            Button {
+                guard aktiv, stand == probe.fassung, probe.kannErneut else { return }
+                lesestopp &+= 1
+                leseziel = nil
+                schreibfeld = nil
+                probe.überarbeiten(von: stand, aktiv: aktiv)
+            } label: {
+                Label("Eintrag verbessern", systemImage: "pencil")
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityHint("Dein Eintrag und die geöffneten Tipps bleiben stehen.")
+            .accessibilityIdentifier("schreib-verbessern")
             Button("Feld leeren und neu versuchen") {
                 guard aktiv, stand == probe.fassung, probe.kannErneut else { return }
+                lesestopp &+= 1
                 probe.erneut(&text, von: stand, aktiv: aktiv)
                 leseziel = nil
                 schreibfeld = nil

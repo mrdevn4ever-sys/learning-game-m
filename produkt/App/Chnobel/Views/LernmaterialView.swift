@@ -495,6 +495,7 @@ struct LernlektionView: View {
         .schreibklasse(lektion.stufe)
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
+        .beiTonunterbruch { lernstimmen.stoppen() }
         .onDisappear { gelesen.stoppe(); werkstand = nil }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             guard lernweg?.hatWerkfrage == true else { return }

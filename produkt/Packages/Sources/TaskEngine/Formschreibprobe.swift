@@ -160,7 +160,14 @@ public struct Formschreibprobe: Sendable {
     /// nachlaufende Tastaturmeldungen. Die Eingabe bleibt ausschliesslich in der Ansicht.
     public private(set) var fassung = UUID()
     private var stufe = 0
-    public var tipps: [String] { Array((Self.hilfen[daten.abschnitt] ?? []).prefix(stufe)) }
+    // Der Wortlaut bleibt nach dem Öffnen derselbe, auch beim Verbessern.
+    // Vor dem ersten Tipp verfällt die Auswahl schon beim nächsten Zeichen.
+    private var denkfrage: String?
+    public var tipps: [String] {
+        var offen = Array((Self.hilfen[daten.abschnitt] ?? []).prefix(stufe))
+        if !offen.isEmpty, let denkfrage { offen[0] = denkfrage }
+        return offen
+    }
     public var nächsteHilfe: Int? {
         guard stand == .offen, stufe < (Self.hilfen[daten.abschnitt]?.count ?? 0) else { return nil }
         return stufe + 1
@@ -187,6 +194,8 @@ public struct Formschreibprobe: Sendable {
         }
         guard text != neu else { return }
         text = neu
+        if stufe == 0 { denkfrage = nil }
+        formspur = nil
         lesewunsch = nil
         stand = .bereit
     }
@@ -201,7 +210,16 @@ public struct Formschreibprobe: Sendable {
     public mutating func erneut(_ text: inout String, von id: UUID, aktiv: Bool) {
         guard aktiv, id == fassung, kannErneut else { return }
         text = ""
+        überarbeiten(von: id, aktiv: aktiv)
+    }
+
+    /// Das Feld behält den Eintrag in der Ansicht. Die Übung kennt nur die
+    /// neue Fassung und bereits geöffnete Hilfen. Späte Eingaben laufen ins Leere.
+    public mutating func überarbeiten(von id: UUID, aktiv: Bool) {
+        guard aktiv, id == fassung, kannErneut else { return }
         stand = .bereit
+        formspur = nil
+        if stufe == 0 { denkfrage = nil }
         fassung = UUID()
         zeige(.eingabe)
     }
@@ -217,15 +235,21 @@ public struct Formschreibprobe: Sendable {
         stand = .bereit
         fassung = UUID()
         stufe = 0
+        denkfrage = nil
+        formspur = nil
         lesewunsch = nil
     }
 
     public mutating func prüfen(_ text: String) {
         guard stand != .verglichen else { return }
         formspur = nil
+        if stufe == 0 { denkfrage = nil }
         fassung = UUID()
         defer {
-            if case .geschützt = stand { stufe = 0 }
+            if case .geschützt = stand {
+                stufe = 0
+                denkfrage = nil
+            }
             zeige(.antwort)
         }
         guard text.utf8.count <= 2048 else {
@@ -250,7 +274,12 @@ public struct Formschreibprobe: Sendable {
             return
         }
         stand = daten.loesungen.contains { Freifrage.norm($0, art) == wert } ? .passt : .offen
-        if stand == .offen { formspur = zeichenhinweis(wert) }
+        if stand == .offen {
+            formspur = zeichenhinweis(wert)
+            if stufe == 0 && art == .zahl {
+                denkfrage = Self.denkfragen[daten.abschnitt]?[wert]
+            }
+        }
     }
 
     public mutating func vergleichen() {
@@ -421,6 +450,83 @@ enum Formlesetext {
 }
 
 extension Formschreibprobe {
+    /// Ein Zahlenwert ist nur Anlass für eine Rückfrage. Keine Zuschreibung
+    /// einer Strategie und keine Übernahme des eingetippten Texts.
+    static let denkfragen: [String: [String: String]] = [
+        "mathematik-1-paare-zusatz": [
+            "4": "Wie viele Enten gibt es insgesamt? Welche davon haben schon einen Platz und müssen nicht mehr warten?",
+            "6": "Ein Platz im Boot gehört zu einer der Enten. Gibt es dadurch mehr Enten am Ufer?"
+        ],
+        "ma-1-doppelt": [
+            "2": "Öffne erst eine Hand und dann die andere. Hast du die Murmeln aus beiden Händen gezählt?",
+            "3": "Lege zu jeder Murmel aus einer Hand eine aus der anderen. Bleibt bei gleich vielen Murmeln eine übrig?"
+        ],
+        "mathematik-2-zehner-zusatz": [
+            "9": "Eine Schachtel zählt als eine Packung. Wie viele Kreiden stecken in jeder Packung?",
+            "60": "Neben den vollen Schachteln liegen auch lose Kreiden. An welcher Stelle zählst du sie dazu?"
+        ],
+        "ma-2-doppelt": [
+            "9": "Zeige auf eine ganze Reihe. Welche Knöpfe liegen noch in der anderen?",
+            "11": "Die Anzahl der Reihen sagt dir, wie oft du dieselbe Menge brauchst. Wie viele Knöpfe legt Lea bei jeder Reihe dazu?"
+        ],
+        "mathematik-2-spiegel-zusatz": [
+            "2": "Zeichne vom Punkt bis zur Achse einen Strich. Wie viele ganze Kästchen ist er lang?",
+            "6": "Leg den Finger auf die Spiegelachse. Misst du von hier oder vom ersten Punkt aus?"
+        ],
+        "ma-3-reihen": [
+            "6": "Decke eine Schale ab. Wie viele weitere Schalen mit derselben Menge siehst du noch?",
+            "11": "Schalen und Nüsse sind verschiedene Dinge. Welche Menge kommt bei jeder weiteren Schale dazu?"
+        ],
+        "ma-3-summe": [
+            "37": "Lege die Einer beider Gruppen zusammen. Kannst du daraus noch einen ganzen Zehner machen?",
+            "48": "Du kannst mit einem Gast mehr bis zum nächsten Zehner rechnen. Wie nimmst du diesen zusätzlichen Gast wieder weg?"
+        ],
+        "mathematik-3-raster-zusatz": [
+            "11": "Eine Reihe enthält schon mehrere Plättchen. Welche Menge wiederholt sich in jeder Reihe?",
+            "16": "Fahre alle Reihen von oben nach unten ab. Gibt es nach der zweiten Reihe noch eine?"
+        ],
+        "mathematik-4-schaetzen-zusatz": [
+            "4100": "Markiere die Mitte zwischen den benachbarten Hundertern. Auf welcher Seite der Mitte liegt die Zahl?",
+            "4160": "Beim Runden auf Hunderter schaust du auf die Zehner. Welche Stellen müssen am Ende null sein?"
+        ],
+        "ma-4-reihen": [
+            "15": "Zählst du die Reihen und Löcher zusammen oder die Löcher in jeder einzelnen Reihe?",
+            "28": "Halte eine Hälfte des Bretts zu. Wie viele Löcher kommen dazu, wenn du die Hand wegnimmst?"
+        ],
+        "ma-5-teilen": [
+            "12": "Eine der gleich grossen Gruppen ist erst ein Fünftel. Wie viele dieser Gruppen sollen gefüllt sein?",
+            "24": "Markiere in einem Streifen die gefüllten Teile. Fragst du gerade nach den leeren oder den gefüllten Beuteln?"
+        ],
+        "ma-5-umfang": [
+            "25": "Fahre eine Breite und eine Höhe ab. Bist du schon wieder am Startpunkt?",
+            "144": "Zeige mit dem Finger, wo das Band klebt. Bedeckt es das Bild oder folgt es nur dem Rand?"
+        ],
+        "ma-5-reihen": [
+            "22": "Nummeriere die Zahlen ab der Startzahl. Welcher Wert steht auf dem vierten Feld und was kommt als Nächstes?",
+            "34": "Zähle die Startzahl als erste Stelle. Wie viele Sprünge liegen bis zur fünften Stelle dazwischen?"
+        ],
+        "mathematik-5-komma-zusatz": [
+            "60": "Der Minutenzeiger hat eine ganze Runde geschafft. Wo steht er nach den zusätzlichen Minuten?",
+            "108": "Schau auf den Minutenzeiger. Wie viele Minuten vergehen bei einer ganzen Runde?"
+        ],
+        "ma-6-mittelwert": [
+            "15": "Der mittlere Wert in der sortierten Liste ist nicht immer der Durchschnitt. Wie viele Punkte gäbe es bei drei solchen Spielen zusammen?",
+            "42": "Du brauchst einen Wert pro Spiel. Wie verteilst du die gemeinsame Punktzahl gleichmässig auf alle Spiele?"
+        ],
+        "mathematik-6-plaene-zusatz": [
+            "7": "Der Plan ist verkleinert. Welche Strecke in Metern steht für jeden einzelnen Zentimeter?",
+            "11": "Zentimeter auf dem Plan und Meter auf dem Weg kannst du nicht zusammenzählen. Wie viele gleiche Wegstücke sind eingezeichnet?"
+        ],
+        "ma-6-reihen": [
+            "750": "Schreibe die Platznummern über die Werte. Steht dein Wert unter der fünften oder der sechsten Nummer?",
+            "1000": "Der Start gehört zur Folge. Wie viele Übergänge brauchst du von der ersten bis zur sechsten Stelle?"
+        ],
+        "ma-6-preise": [
+            "20": "Unterscheide den Rabatt vom Preis an der Kasse. Welcher Betrag bleibt nach dem Abzug übrig?",
+            "55": "Ein Prozent ist ein Hundertstel des Preises. Entspricht ein Prozent bei diesem Rucksack wirklich einem ganzen Franken?"
+        ]
+    ]
+
     /// Zuerst eine Denkfrage, dann eine zweite Darstellung für genau dieses Beispiel.
     /// Keine Auswertung einer vermuteten Fehlerursache aus der Kindereingabe.
     static let hilfen: [String: [String]] = [

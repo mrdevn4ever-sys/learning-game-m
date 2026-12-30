@@ -425,6 +425,18 @@ public struct Fragefaden: Sendable, Equatable {
     // Eine freie Anschlussfrage «Stimmt das?» behält ihre bisherige Bedeutung.
     public private(set) var wahlfrage: Heftfrage?
     public private(set) var nachfrage: Quellenweg.Nachfrage?
+    /// Der Vorschlag führt zu einer oder zwei weiteren Fragen der sichtbaren
+    /// Karte. Vor der Antwort wird der vollständige Wortlaut gewählt.
+    public var kurzeRückfrage: String? {
+        guard let karte, let teile = Quellenweg.anschlusswörter[karte.id] else { return nil }
+        for teil in teile.reversed() {
+            let kurz = "Und " + teil + "?"
+            if let fragen = Quellenweg.anschlussfragen(kurz, nach: self),
+               !fragen.isEmpty, fragen.allSatisfy({ $0 != nachfrage }) { return kurz }
+        }
+        return nil
+    }
+
     private var nurLesetext = false
     public var überschrift: String {
         if nurLesetext { return "Woher weiss Chnobel das?" }
@@ -1015,6 +1027,11 @@ public extension Lernsuche {
         if let frage = Quellenweg.direkt(text), let k = Wissensbibliothek.nachID[frage.thema],
            let f = Fragefaden(k).nachlesen(frage) {
             return Auskunft(.unbekannt, faden: f)
+        }
+        if let fragen = Quellenweg.anschlussfragen(text, nach: vorher) {
+            guard let vorher, !fragen.isEmpty else { return Auskunft(.unbekannt) }
+            let wahl = fragen.map { Lesefrage(frage: $0.frage, ort: ort, klasse: klasse) }
+            return Auskunft(.unbekannt, lesefragen: wahl, leseursprung: vorher)
         }
         if let bezug = Fragefaden.Textbezug(text) {
             if let f = vorher?.nachlesen(bezug) {

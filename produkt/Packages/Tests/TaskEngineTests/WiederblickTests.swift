@@ -1018,4 +1018,148 @@ struct WiederblickTests {
         w = try geladenesSpiel(w)
         #expect(w.runde?.karte?.id == b.karte?.id && w.runde?.tipp == false && w.pausen == [b])
     }
+
+    private func modulwahl(_ h: inout Lernreise, tipp: Bool, passend: Bool, zeit: Int64 = 100) throws {
+        let k = try #require(h.runde?.karte)
+        if tipp { try schritt(&h, .tipp, zeit) }
+        try schritt(&h, .wählen(passend ? k.richtig : (k.richtig + 1) % k.antworten.count), zeit)
+        try schritt(&h, .prüfen, zeit)
+        try schritt(&h, .weiter, zeit)
+    }
+
+    private func öffnenImWiederblick(_ h: inout Lernreise, _ p: Wiederblick.Punkt, _ zeit: Int64) throws {
+        let aktion = try #require(h.modulaktion(p, jetzt: zeit))
+        try schritt(&h, aktion, zeit)
+    }
+
+    @Test func nachKartentippBleibtDieAndereFrageInAllenFaechernErreichbar() throws {
+        var wege = 0, abschnitte = 0
+        var gesehen = Set<Reisefach>()
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var profil = Lernreise()
+                if k != profil.kanton || klasse != profil.stufe { try schritt(&profil, .profil(k, klasse)) }
+                for fach in profil.fächer {
+                    var h = profil
+                    let pfad = try #require(Lernpfad(fach: fach, stufe: klasse, kanton: k))
+                    let ids = pfad.abschnitte.map { "modul-v1-A-" + $0.id }
+                    try schritt(&h, .modultestV1(fach, ids))
+                    for _ in ids { try modulwahl(&h, tipp: true, passend: true) }
+                    let angebote = h.modulangebote
+                    try #require(angebote.count == ids.count)
+                    try schritt(&h, .beenden)
+                    let vorher = h
+                    let p = plan(h, 101)
+                    #expect(p.ausblick(fach) == nil && p.bereich(fach).isEmpty)
+                    #expect(p.fachwahl(h.fächer, gewählt: fach).aktiv == fach)
+                    #expect(p.anwendungen.count == ids.count)
+                    #expect(p.ansage(fach).contains("Mit einer anderen Aufgabe ausprobieren"))
+                    for angebot in angebote {
+                        guard case .modulwechselV1(_, let alt, let neu) = angebot.aktion else {
+                            Issue.record("Der direkte Modulwechsel fehlt.")
+                            continue
+                        }
+                        let punkt = try #require(p.anwendungen.first { $0.weg == .modul(neu) })
+                        let frage = try #require(Modulfrage.finden(neu))
+                        #expect(alt != neu && frage.abschnitt == angebot.id && frage.variante == "B")
+                        #expect(punkt.fach == fach && punkt.aktion == "Ausprobieren" && !punkt.fortsetzen)
+                        #expect(punkt.art.contains("Der Tipp war offen") && punkt.art.contains("Neue Modulfrage"))
+                        #expect(!punkt.ansage.contains(frage.karte.frage) && !punkt.ansage.contains(neu))
+                        #expect(punkt.ansage.contains("selbst. Tippe auf das Thema"))
+                        let start = try #require(h.modulaktion(punkt, jetzt: 101))
+                        var probe = h
+                        try schritt(&probe, start, 101)
+                        let r = try #require(probe.runde)
+                        #expect(r.karten.count == 1 && r.karte?.id == neu)
+                        #expect(r.wahl == nil && r.abgabe == nil && !r.tipp && !r.ton)
+                        #expect(probe.verlauf == vorher.verlauf)
+                        abschnitte += 1
+                    }
+                    #expect(h == vorher)
+                    gesehen.insert(fach)
+                    wege += 1
+                }
+            }
+        }
+        #expect(wege == 120 && abschnitte == 285 && gesehen == Set(Reisefach.allCases))
+    }
+
+    @Test func vonDerFehlwahlUeberAndereFragenZumEchtenTermin() throws {
+        var h = Lernreise()
+        let a = "modul-v1-A-ma-1-doppelt"
+        try schritt(&h, .modultestV1(.mathematik, [a]))
+        try modulwahl(&h, tipp: false, passend: false)
+        try schritt(&h, .beenden)
+        let b = try #require(plan(h, 100).anwendungen.first)
+        #expect(b.weg == .modul("modul-v1-B-ma-1-doppelt"))
+        #expect(b.art.contains("passte noch nicht") && !b.art.contains("Tipp"))
+        #expect(b.ansage.contains("herausfinden? Tippe auf das Thema"))
+        h = try geladenesSpiel(h)
+        #expect(plan(h, 100 + tag).anwendungen == [b])
+        #expect(plan(h, 100 + tag).punkte.isEmpty)
+        #expect(h.modulaktion(b, jetzt: 0) == nil)
+        try öffnenImWiederblick(&h, b, 101)
+        try modulwahl(&h, tipp: true, passend: false, zeit: 101)
+        try schritt(&h, .beenden, 101)
+        let c = try #require(plan(h, 101).anwendungen.first)
+        #expect(c.weg == .modul("modul-v1-C-ma-1-doppelt"))
+        #expect(c.art.contains("passte noch nicht") && c.art.contains("Tipp war offen"))
+        #expect(h.modulaktion(b, jetzt: 101) == nil)
+        try öffnenImWiederblick(&h, c, 102)
+        try modulwahl(&h, tipp: true, passend: true, zeit: 102)
+        try schritt(&h, .beenden, 102)
+        let bekannt = try #require(plan(h, 102).anwendungen.first)
+        #expect(bekannt.weg == .modul(a) && bekannt.art.contains("Bekannte Modulfrage"))
+        try öffnenImWiederblick(&h, bekannt, 103)
+        try modulwahl(&h, tipp: false, passend: false, zeit: 103)
+        try schritt(&h, .beenden, 103)
+        let neu = try #require(plan(h, 103).anwendungen.first)
+        #expect(neu.id == b.id && neu != b && h.modulaktion(b, jetzt: 103) == nil)
+        try öffnenImWiederblick(&h, neu, 104)
+        try modulwahl(&h, tipp: false, passend: true, zeit: 104)
+        try schritt(&h, .beenden, 104)
+        let warten = plan(h, 104)
+        #expect(warten.anwendungen.isEmpty && warten.punkte.isEmpty)
+        #expect(warten.ausblick(.mathematik)?.ab == 104 + tag)
+        let fällig = plan(h, 104 + tag)
+        #expect(fällig.anwendungen.isEmpty && fällig.punkte.count == 1)
+        #expect(fällig.punkte.first?.weg == c.weg && fällig.punkte.first?.aktion == "Wiederholen")
+        #expect(h.modulaktion(c, jetzt: 104 + tag) == nil)
+    }
+
+    @Test func freiwilligeModulfrageVerdraengtWederTerminNochPause() throws {
+        var h = Lernreise()
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "deutsch-1-reim-v1", .schritt, 0))
+        let termin = 100 + tag
+        let vorher = plan(h, termin).punkte
+        try #require(vorher.count == 1)
+        try schritt(&h, .modultestV1(.mathematik, ["modul-v1-A-ma-1-doppelt"]))
+        try modulwahl(&h, tipp: true, passend: true)
+        try schritt(&h, .beenden)
+        let p = plan(h, termin)
+        let freiwillig = try #require(p.anwendungen.first)
+        #expect(p.punkte == vorher && p.bereich(.deutsch) == vorher)
+        #expect(!p.ansage(.deutsch).contains("andere Aufgabe"))
+        #expect(!p.ansage(.mathematik).contains("Zum Wiederholen"))
+        for wechsel in [Lernreise.Aktion.profil(.bern, 1), .profil(.luzern, 2)] {
+            var anders = h
+            try schritt(&anders, wechsel)
+            #expect(anders.modulaktion(freiwillig, jetzt: termin) == nil)
+            #expect(plan(anders, termin).anwendungen.isEmpty)
+        }
+        try öffnenImWiederblick(&h, freiwillig, termin)
+        try schritt(&h, .wählen(1), termin)
+        try schritt(&h, .beenden, termin)
+        let pause = plan(h, termin)
+        #expect(pause.anwendungen.isEmpty && pause.bereich(.deutsch) == vorher)
+        #expect(h.modulaktion(freiwillig, jetzt: termin) == nil)
+        let weiter = try #require(pause.bereich(.mathematik).first)
+        #expect(weiter.fortsetzen)
+        try öffnenImWiederblick(&h, weiter, termin)
+        #expect(h.runde?.wahl == 1)
+        try schritt(&h, .modulAuslassenV1, termin)
+        try schritt(&h, .beenden, termin)
+        let ende = plan(h, termin)
+        #expect(ende.anwendungen.isEmpty && ende.punkte == vorher && h.verlauf.count == 1)
+    }
 }

@@ -921,4 +921,106 @@ struct FormuebungTests {
             #expect(p.stand == .geschützt(Hausblatt.Hinweis.privat.text))
         }
     }
+
+    @Test func eintragVerbessernMitAllenGeoeffnetenHilfenUndOhneAlteTastatur() throws {
+        var geprüft = 0
+        for (id, daten) in Formschreibprobe.aufgaben {
+            for zahl in 0...2 {
+                var p = try #require(Formschreibprobe(für: id))
+                var text = daten.art == .zahl ? "9999" : "ProbeXYZ"
+                let vorher = text
+                p.kontrollieren(&text, von: p.fassung, aktiv: true)
+                let alt = p.fassung
+                for i in 0..<zahl { p.helfen(i + 1, von: alt, aktiv: true) }
+                let hilfen = p.tipps
+                let lesen = try #require(p.lesewunsch)
+                p.überarbeiten(von: alt, aktiv: false)
+                #expect(p.stand == .offen && p.lesewunsch == lesen)
+                p.überarbeiten(von: alt, aktiv: true)
+                let feld = try #require(p.lesewunsch)
+                #expect(p.fassung != alt && p.erlaubt(feld, aktiv: true))
+                #expect(feld.ziel == .eingabe && !p.erlaubt(lesen, aktiv: true))
+                #expect(p.stand == .bereit && p.rückmeldung == nil && !p.kannVergleichen)
+                p.ändern(&text, auf: "", von: alt, aktiv: true)
+                p.erneut(&text, von: alt, aktiv: true)
+                p.kontrollieren(&text, von: alt, aktiv: true)
+                p.überarbeiten(von: feld.fassung, aktiv: true)
+                #expect(p.lesewunsch == feld && text == vorher && p.tipps == hilfen)
+                let passend = try #require(daten.loesungen.first)
+                p.ändern(&text, auf: passend, von: feld.fassung, aktiv: true)
+                p.kontrollieren(&text, von: feld.fassung, aktiv: true)
+                let angenommen = p.fassung
+                p.überarbeiten(von: angenommen, aktiv: true)
+                #expect(p.stand == .passt && p.fassung == angenommen && p.tipps == hilfen)
+                p.vergleichen()
+                p.überarbeiten(von: p.fassung, aktiv: true)
+                #expect(p.stand == .verglichen && p.lesewunsch?.ziel == .vergleich)
+                geprüft += 1
+            }
+        }
+        #expect(geprüft == 441)
+    }
+
+    @Test func formfehlerLaesstSichVerbessernSchutzmeldungBleibtGesperrt() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4 cm"
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        let alt = p.fassung
+        p.überarbeiten(von: alt, aktiv: true)
+        let feld = p.fassung
+        #expect(feld != alt && text == "4 cm" && p.lesewunsch?.ziel == .eingabe)
+        p.ändern(&text, auf: "4", von: feld, aktiv: true)
+        p.kontrollieren(&text, von: feld, aktiv: true)
+        p.überarbeiten(von: alt, aktiv: true)
+        #expect(p.stand == .offen && p.lesewunsch?.ziel == .antwort)
+        p.helfen(1, von: p.fassung, aktiv: true)
+        #expect(p.tipps.first?.contains("insgesamt") == true)
+        p.ändern(&text, auf: "aaa@b.ch", von: p.fassung, aktiv: true)
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        let gesperrt = p.fassung
+        p.überarbeiten(von: gesperrt, aktiv: true)
+        #expect(text.isEmpty && p.tipps.isEmpty && p.fassung == gesperrt)
+        #expect(!p.kannErneut && p.lesewunsch?.ziel == .antwort)
+        #expect(!p.hörteile.contains { $0.text.contains("aaa@b.ch") || $0.text.contains("insgesamt") })
+    }
+
+    @Test func richtigeDenkfrageErstNachTippOhneAuswertungDesRechenwegs() throws {
+        let aufgaben = Formschreibprobe.aufgaben.filter {
+            $0.key.hasPrefix("ma-") || $0.key.hasPrefix("mathematik-")
+        }
+        #expect(aufgaben.count == 18)
+        #expect(Set(aufgaben.keys) == Set(Formschreibprobe.denkfragen.keys))
+        var fragen = Set<String>()
+        for (id, daten) in aufgaben {
+            let linien = try #require(Formschreibprobe.denkfragen[id])
+            let standard = try #require(Formschreibprobe.hilfen[id])
+            #expect(linien.count == 2 && daten.art == .zahl)
+            for (wert, tipp) in linien {
+                let neu = fragen.insert(tipp).inserted
+                #expect(neu && tipp.hasSuffix("?") && !tipp.contains(where: \.isNumber))
+                #expect(!daten.loesungen.contains(wert) && !standard.contains(tipp))
+                var p = try #require(Formschreibprobe(für: id))
+                var text = String(repeating: "0", count: 4 - wert.count) + wert
+                p.kontrollieren(&text, von: p.fassung, aktiv: true)
+                #expect(p.stand == .offen && p.tipps.isEmpty)
+                #expect(!p.hörteile.contains { $0.text.contains(tipp) })
+                p.helfen(1, von: p.fassung, aktiv: true)
+                #expect(p.tipps == [tipp] && p.hörteile.last?.text == tipp)
+                p.überarbeiten(von: p.fassung, aktiv: true)
+                p.ändern(&text, auf: "9999", von: p.fassung, aktiv: true)
+                p.kontrollieren(&text, von: p.fassung, aktiv: true)
+                p.helfen(2, von: p.fassung, aktiv: true)
+                #expect(p.tipps == [tipp, standard[1]])
+                p.erneut(&text, von: p.fassung, aktiv: true)
+                #expect(text.isEmpty && p.tipps == [tipp, standard[1]])
+                p.neu()
+                p.prüfen(wert)
+                p.überarbeiten(von: p.fassung, aktiv: true)
+                p.prüfen("9999")
+                p.helfen(1, von: p.fassung, aktiv: true)
+                #expect(p.tipps == [standard[0]])
+            }
+        }
+        #expect(fragen.count == 36)
+    }
 }

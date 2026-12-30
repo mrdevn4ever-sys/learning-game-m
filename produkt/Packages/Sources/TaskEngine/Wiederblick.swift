@@ -24,9 +24,11 @@ public struct Wiederblick: Equatable, Sendable {
         // Die Listen-ID bleibt stabil. Eine veraltete Zeile darf aber
         // keinen inzwischen neu begonnenen Versuch mehr öffnen.
         fileprivate var bezug = [Int]()
+        fileprivate var freieModulfrage = false
 
         public var aktion: String {
             if fortsetzen { return "Weiter" }
+            if freieModulfrage { return "Ausprobieren" }
             switch weg {
             case .anwendung, .zuggeschichte: return "Anwenden"
             default: return "Wiederholen"
@@ -34,7 +36,12 @@ public struct Wiederblick: Equatable, Sendable {
         }
 
         public var ansage: String {
-            aktion + ". " + fach.titel + ". " + titel + ". " + art + ". Tippe auf das Thema, wenn du beginnen möchtest."
+            func satz(_ text: String) -> String {
+                let beendet = text.hasSuffix(".") || text.hasSuffix("?") || text.hasSuffix("!")
+                return text + (beendet ? " " : ". ")
+            }
+            return satz(aktion) + satz(fach.titel) + satz(titel) + satz(art) +
+                "Tippe auf das Thema, wenn du beginnen möchtest."
         }
 
         public var id: String {
@@ -213,6 +220,7 @@ public struct Wiederblick: Equatable, Sendable {
         var ziele = Set<Weg>()
         var liste = [Punkt]()
         var transfer = [Punkt]()
+        var modulübungen = [Punkt]()
         func aufnehmen(_ fach: Reisefach, _ titel: String, _ art: String, _ weg: Weg,
                        weiter: Bool = false, bezug: [Int] = []) {
             guard erlaubt.contains(fach), (gültig || weiter), ziele.insert(weg).inserted else { return }
@@ -244,7 +252,27 @@ public struct Wiederblick: Equatable, Sendable {
                 }
                 guard let b = Jahresbilanz(heft: h, fach: fach, jetzt: jetzt, auswahl: .mitAnwendung) else { continue }
                 for a in b.abschnitte {
-                    guard let plan = a.plan, plan.tage != nil else { continue }
+                    guard let plan = a.plan else { continue }
+                    // Die andere Frage aus der Schlussansicht bleibt auch nach
+                    // dem Schliessen der Runde erreichbar. Es gibt dafür keine
+                    // Frist und eine ausgelassene Karte ist keine Fehlwahl.
+                    if plan.tage == nil {
+                        guard gültig, !plan.zuletztÜbersprungen, let letzte = a.letzte,
+                              letzte.karte.id != a.frage.id, !letzte.passt || letzte.mitTipp else { continue }
+                        let fallart = a.schonGezeigt ? "Bekannte Modulfrage. " : "Neue Modulfrage. "
+                        let grund: String
+                        if letzte.passt {
+                            grund = "Die letzte Wahl passte. Der Tipp war offen. Probiere es zuerst selbst."
+                        } else if letzte.mitTipp {
+                            grund = "Die letzte Wahl passte noch nicht. Der Tipp war offen. Was ist diesmal gefragt?"
+                        } else {
+                            grund = "Die letzte Wahl passte noch nicht. Was sollst du diesmal herausfinden?"
+                        }
+                        modulübungen.append(Punkt(kanton: k, klasse: klasse, fach: fach, titel: a.ziel.titel,
+                                                 art: fallart + grund, weg: .modul(a.frage.id), fortsetzen: false,
+                                                 bezug: [a.abgaben, letzte.anzeigeSchritt], freieModulfrage: true))
+                        continue
+                    }
                     if plan.fälligAb == nil { unsicher = true }
                     vormerken(plan.fälligAb, fach, a.ziel.titel, "Modulfrage")
                     if plan.fällig { aufnehmen(fach, a.ziel.titel, "Modulfrage", .modul(a.frage.id), bezug: [a.abgaben]) }
@@ -464,7 +492,7 @@ public struct Wiederblick: Equatable, Sendable {
             if gesehen.insert(p.fach).inserted { ordnung.append(p) } else { rest.append(p) }
         }
         punkte = ordnung + rest
-        anwendungen = transfer
+        anwendungen = transfer + modulübungen
         zeitUnklar = unsicher
         nächsterWechsel = nächster
         zuerst = erster

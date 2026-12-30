@@ -134,6 +134,20 @@ struct LernsucheView: View {
                     if let eintrag = faden.wahlfrage {
                         Text(eintrag.code).font(.footnote)
                     } else { Text("Zum Thema «\(faden.titel)» kannst du weiterfragen.").font(.footnote) }
+                    if zeigtKarte, let kurz = faden.kurzeRückfrage {
+                        Button {
+                            guard phase == .active, geladen == profil, zeigtKarte,
+                                  self.faden == faden, let index else { return }
+                            let fund = index.auskunft(kurz, nach: faden)
+                            guard fund.leseursprung == faden, !fund.lesefragen.isEmpty else { return }
+                            anzeigen(fund)
+                        } label: {
+                            Label(kurz, systemImage: "bubble.left")
+                                .multilineTextAlignment(.leading).frame(minHeight: 44)
+                        }
+                        .accessibilityHint("Zeigt die ganze Frage zum Auswählen.")
+                        .accessibilityIdentifier("wissen-kurz-weiter")
+                    }
                     if frage.isEmpty, let letzte = rückweg.vorher {
                         Button {
                             var pfad = rückweg
