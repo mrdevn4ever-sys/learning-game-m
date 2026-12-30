@@ -925,7 +925,7 @@
     "auftrag": "Frage auf Englisch nach den Zwillingen und dann nach dem Hund. Antworte beide Male mit einem Pronomen und dem genauen Ort.",
     "tipp": "Bei einem einzelnen Tier kannst du «it» verwenden.",
     "schritt": "Stelle zuerst die Frage «Where are the twins?» und antworte mit «They».",
-    "beispiel": "Möglich ist «Where are the twins? They are by the door. Where is the dog? It is inside.» Achte auf «are» bei den beiden Kindern und «is» beim Tier.",
+    "beispiel": "Möglich ist «Where are the twins? They are outside by the door. Where is the dog? It is inside.» «They» steht für beide Kinder draussen an der Tür. «It» steht für den Hund drinnen.",
     "frage": "Wie antwortest du auf «Where are the keys?» auf Englisch mit einem Pronomen, wenn die Schlüssel in der Tasche sind?",
     "antworten": [
       "It is in the bag.",
@@ -937,8 +937,8 @@
       "They're in the bag."
     ],
     "warum": "«Keys» nennt mehrere Schlüssel. Dazu passt «they are». «It is» steht hier für einen einzelnen Gegenstand.",
-    "wechsel": "Ersetze in «The book is on the desk. The pencils are under it.» beide Namen der Dinge am Satzanfang durch Pronomen.",
-    "pruefen": "«It is on the desk. They are under it.» Das Buch ist einzeln, die Stifte sind mehrere.",
+    "wechsel": "Ersetze in «The book is on the desk. The pencils are in the bag.» die beiden Satzanfänge «The book» und «The pencils» durch passende Pronomen.",
+    "pruefen": "«It is on the desk. They are in the bag.» Mit «It» meine ich ein Buch. «They» steht für mehrere Stifte. Die beiden Orte bleiben gleich.",
     "grenze": "Die sichere Verwendung von Pronomen über längere Texte hinweg bleibt offen."
   },
   {
@@ -1194,10 +1194,10 @@
     "impuls": "In London, one child eats toast every day. Another child usually has rice and never eats toast.",
     "wort": "never",
     "sinn": "nie",
-    "auftrag": "Ein Reiseführer behauptet, alle Kinder in London ässen täglich Toast. Prüfe das mit den beiden Beispielen und formuliere eine genauere Aussage.",
+    "auftrag": "Ein Reiseführer behauptet, alle Kinder in London ässen täglich Toast. Prüfe das an den beiden Beispielen. Prüfe auch den Titel dieser Aufgabe. Verrät der englische Text, zu welcher Mahlzeit die Kinder essen?",
     "tipp": "Ein Wort schliesst Toast für eines der Kinder aus.",
     "schritt": "Vergleiche «every day» mit «never».",
-    "beispiel": "Die Behauptung passt zum Kind mit Toast. Das andere isst nie Toast. Ich kann sagen, dass die beiden Kinder unterschiedlich frühstücken. Über alle anderen weiss ich nichts.",
+    "beispiel": "Das erste Kind isst täglich Toast. Das zweite isst nie Toast. Damit ist die Aussage über alle Kinder widerlegt. Im Titel geht es ums Frühstück. Im Text steht nicht, wann die beiden essen. Auch über die anderen Kinder erfahre ich nichts.",
     "frage": "Zwei Kinder einer Schule berichten «I walk to school.» und «I take the bus to school.» Welche Aussage ist damit belegt?",
     "antworten": [
       "Alle gehen zu Fuss zur Schule.",
@@ -1293,8 +1293,8 @@
       "Wo gegessen wird"
     ],
     "warum": "«In the garden» beschreibt einen Ort draussen. Welche Speisen es gibt, steht in keinem der Beispiele.",
-    "wechsel": "Vergleiche «We read quietly on the bus.» mit einer stillen Busfahrt, bei der du aus dem Fenster schaust. Was bleibt gleich?",
-    "pruefen": "Beide Fahrten sind still und finden im Bus statt. Die Tätigkeit wechselt vom Lesen zum Hinausschauen.",
+    "wechsel": "Vergleiche «We read quietly on the bus.» mit einer Fahrt, bei der du im Bus leise aus dem Fenster schaust. Was bleibt gleich? Was erfährst du über die anderen Fahrgäste?",
+    "pruefen": "Die Gruppe liest leise im Bus. Ich schaue leise aus dem Busfenster. Ort und Lautstärke bleiben gleich. Ob auch die anderen Fahrgäste leise sind, bleibt offen.",
     "grenze": "Ein kurzer Bericht erlaubt keinen Schluss auf den Alltag aller Schulen in England."
   },
   {

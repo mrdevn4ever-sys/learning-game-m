@@ -533,6 +533,48 @@ final class ReiseheftUITests: XCTestCase {
     }
 
 
+    @MainActor func testZweitesFeldEntfernenUndErsteZifferBehalten() {
+        let app = start()
+        tap("station-schreiben", in: app)
+        let ergebnis = app.staticTexts["blatt-bestaetigt"]
+        let entfernen = app.buttons["blatt-zweite-entfernen"]
+        let rückfrage = app.alerts["Zweite Ziffer entfernen?"]
+        let zweite = app.buttons["blatt-feldwahl-2"]
+        tap("blatt-ziffer-0", in: app)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertTrue(ergebnis.waitForExistence(timeout: 8))
+        XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 0 gewählt.")
+
+        tap("blatt-zweite", in: app)
+        tap("blatt-zweite-entfernen", in: app)
+        XCTAssertTrue(zweite.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(rückfrage.exists)
+        XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 0 gewählt.")
+
+        tap("blatt-zweite", in: app)
+        tap("blatt-ziffer-7", in: app)
+        tap("blatt-bestaetigen", in: app)
+        XCTAssertEqual(ergebnis.label, "Deine Ziffern: 07")
+        tap("blatt-zweite-entfernen", in: app)
+        XCTAssertTrue(rückfrage.waitForExistence(timeout: 8))
+        rückfrage.buttons["Beide Felder behalten"].tap()
+        XCTAssertTrue(rückfrage.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(zweite.exists)
+        XCTAssertEqual(ergebnis.label, "Deine Ziffern: 07")
+
+        tap("blatt-zweite-entfernen", in: app)
+        XCTAssertTrue(rückfrage.waitForExistence(timeout: 8))
+        rückfrage.buttons["Entfernen"].tap()
+        XCTAssertTrue(rückfrage.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(entfernen.waitForNonExistence(timeout: 8))
+        XCTAssertFalse(zweite.exists)
+        XCTAssertEqual(ergebnis.label, "Du hast die Ziffer 0 gewählt.")
+        tap("blatt-zweite", in: app)
+        XCTAssertTrue(zweite.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["blatt-bestaetigen"].isEnabled)
+        XCTAssertFalse(ergebnis.exists)
+    }
+
     @MainActor private func bildstart() -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()

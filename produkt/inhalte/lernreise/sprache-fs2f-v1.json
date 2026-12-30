@@ -175,10 +175,10 @@
     "impuls": "Voici Pipo, notre cochon d’Inde. Il a une petite tache noire sur le nez. Il aime les concombres. Il a peur du bruit. Le soir, il se cache dans sa maison en bois.",
     "wort": "une petite tache noire",
     "sinn": "ein kleiner schwarzer Fleck",
-    "auftrag": "Lies Pipos Porträt. Erstelle auf Deutsch einen Steckbrief mit Erkennungszeichen, Lieblingsgemüse, Angst und Versteck am Abend.",
+    "auftrag": "Lies Pipos Porträt. Erstelle auf Deutsch einen Steckbrief. Woran erkennst du Pipo? Welches Gemüse mag er? Wovor hat er Angst? Wo versteckt er sich abends?",
     "tipp": "Jeder Satz nach der Vorstellung liefert einen Eintrag.",
     "schritt": "Suche «sur le nez», auf der Nase. Danach kommen die Gurken, «les concombres».",
-    "beispiel": "Pipo hat einen kleinen schwarzen Fleck auf der Nase. Er mag Gurken, hat Angst vor Lärm und versteckt sich abends in seinem Holzhäuschen.",
+    "beispiel": "Pipo hat einen kleinen schwarzen Fleck auf der Nase. Er mag Gurken, hat Angst vor Lärm und versteckt sich abends in seinem Holzhäuschen. Ob er Gurken am liebsten mag, verrät der Text nicht.",
     "frage": "Was macht die Katze abends bei «Le matin, elle joue. Le soir, elle dort»? «Le soir» bedeutet am Abend.",
     "antworten": [
       "Sie schläft.",
@@ -253,14 +253,14 @@
     "klasse": 5,
     "titel": "Das Programm im Zelt",
     "ziel": "Du überträgst die Suche nach Zeitangaben aus dem Englischunterricht.",
-    "wissen": "Wie in einem englischen Programm kannst du zuerst gleiche Zeitwörter suchen. «À midi» bedeutet um zwölf Uhr mittags.",
+    "wissen": "Wie in einem englischen Programm kannst du zuerst alle Zeitangaben suchen. «À midi» bedeutet um zwölf Uhr mittags.",
     "impuls": "Le spectacle commence à midi. À deux heures, on apprend un tour de magie. À quatre heures, le cirque ferme.",
     "wort": "un tour de magie",
     "sinn": "ein Zaubertrick",
     "auftrag": "Überfliege den Plan zuerst auf Zeiten. Lies dann nur die passende Stelle genauer. Wann kannst du einen Zaubertrick lernen? Erkläre, warum die Suche geholfen hat.",
     "tipp": "«Heures» steht bei zwei Uhrzeiten.",
     "schritt": "Suche den Satz mit «magie» und gehe zurück zum Satzanfang.",
-    "beispiel": "Den Trick lernt man um zwei Uhr. Ich fand die beiden Uhrzeiten rasch und konnte die mit «magie» verbinden. Um vier schliesst der Zirkus.",
+    "beispiel": "Ich finde drei Zeiten. Mittags beginnt die Vorstellung, um zwei lerne ich den Zaubertrick und um vier schliesst der Zirkus. Die Wörter «tour de magie» führen mich zur zweiten Zeit, zu «à deux heures».",
     "frage": "Du suchst in «À huit heures, on danse. À dix heures, on chante» die Uhrzeit, zu der gesungen wird. Welches Tätigkeitswort führt dich zur passenden Uhrzeit? Antworte auf Französisch.",
     "antworten": [
       "danse",
@@ -749,8 +749,8 @@
       "un canard sur le lac"
     ],
     "warum": "«lac» bedeutet See. «forêt» würde die Ente in den Wald versetzen.",
-    "wechsel": "Das Kaninchen sitzt am Abend im Garten. Halte Tier und Tageszeit fest. Nutze «lapin», «soir» und «jardin».",
-    "pruefen": "«Lapin, soir» nennt das Kaninchen und den Abend. Der Garten bleibt als Ort weg.",
+    "wechsel": "Das Kaninchen sitzt am Abend im Garten. Halte nur Tier und Tageszeit auf Französisch fest. Wähle die zwei passenden Wörter aus «lapin», «soir» und «jardin».",
+    "pruefen": "«Lapin, soir» nennt das Kaninchen und den Abend. «Jardin» bedeutet Garten. Das ist der Ort, den ich hier weglasse.",
     "grenze": "Das Übertragen vollständiger Sätze mit eigenen Formulierungen bleibt offen."
   },
   {
@@ -902,10 +902,10 @@
     "impuls": "Je mélange la pâte. Je décore le gâteau.",
     "wort": "Je mélange",
     "sinn": "ich mische",
-    "auftrag": "Du mischst den Teig und verzierst den Kuchen. Spiele die Tätigkeiten mit den Händen. Sprich die Sätze dann im Takt. Welche Hilfe bringt dir mehr? Sag ohne Vorlage, dass du einen Obstkuchen verzierst. Nutze «la tarte».",
+    "auftrag": "Du mischst den Teig und verzierst den Kuchen. Spiele die Tätigkeiten mit den Händen. Sprich die Sätze dann im Takt. Welche Hilfe bringt dir mehr? Sag ohne Vorlage, dass du den Obstkuchen verzierst. Nutze «la tarte aux fruits».",
     "tipp": "Versuche nach jeder Methode einen Satz ohne Hinsehen.",
     "schritt": "Rühre zuerst in einer gedachten Schüssel und sprich den passenden Satz.",
-    "beispiel": "Etwa «Je décore la tarte.» Mir half die Handbewegung beim Verzieren besser als der Takt. Ich prüfe «décore» am zweiten Satz.",
+    "beispiel": "Etwa «Je décore la tarte aux fruits.» Mit «aux fruits» nenne ich das Obst. Mir half die Handbewegung beim Verzieren besser als der Takt. Ich prüfe «décore» am zweiten Satz.",
     "frage": "Nur wenn du das Giessen nachmachst, fällt dir «Je verse» wieder ein. Welche Hilfe hat beim Abrufen funktioniert?",
     "antworten": [
       "Die Bewegung",
@@ -1156,7 +1156,7 @@
     "varianten": [
       "Qui se cache ?"
     ],
-    "warum": "«Qui» fragt nach der Figur und endet hier mit einem Fragezeichen. Der Satz mit «Il» macht eine Aussage.",
+    "warum": "«Qui» fragt nach der versteckten Person. Das Fragezeichen steht am Satzende hinter «caché». Der Satz mit «Il» macht eine Aussage.",
     "wechsel": "Ein Vogel singt. Bilde mit «Qui chante» und «C’est un oiseau» eine Frage und einen begeisterten Ausruf.",
     "pruefen": "«Qui chante ? C’est un oiseau !» Die Antwort verrät den Vogel. Das Ausrufezeichen macht die Freude sichtbar.",
     "grenze": "Eine ganze Geschichte mit wechselnder direkter Rede ist hier noch nicht erprobt."
@@ -1172,8 +1172,8 @@
     "sinn": "ein Eiswürfel",
     "auftrag": "Lies die Wörter für Junge, Eiswürfel und Kreis. Schreibe sie ab und prüfe, welcher Buchstabe jeweils auf «ç» oder «c» folgt. Wo steht der Haken?",
     "tipp": "Achte auf den Buchstaben rechts neben dem Zeichen.",
-    "schritt": "Suche in «garçon» das Zeichen unmittelbar vor «o».",
-    "beispiel": "Bei «garçon» und «glaçon» steht «ç» vor «o». Am Anfang von «cercle» steht vor «e» ein einfaches «c». Alle drei untersuchten Stellen klingen wie S.",
+    "schritt": "Suche in «garçon» das Zeichen unmittelbar vor «o». In «cercle» findest du zwei «c». Prüfe beide Stellen.",
+    "beispiel": "In «garçon» und «glaçon» steht «ç» vor «o». In «cercle» steht das erste «c» vor «e». An diesen drei Stellen höre ich einen S-Laut. Das zweite «c» in «cercle» steht vor «l» und klingt wie K.",
     "frage": "In welchem französischen Wort steht «ç» direkt vor «a»?",
     "antworten": [
       "façade",

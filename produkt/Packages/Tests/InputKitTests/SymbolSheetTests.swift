@@ -247,4 +247,72 @@ struct SymbolSheetTests {
         sheet.confirm()
         #expect(sheet.fields.map(\.shownProposal) == ["1", "6"])
     }
+
+    @Test func bothSheetsRetainTheFirstDigitWhenTheSecondFieldIsRemoved() {
+        for first in 0...9 {
+            for second in 0...9 {
+                for read in [true, false] {
+                    var digits = DigitSheet()
+                    var symbols = SymbolSheet()
+                    if read {
+                        digits.preview(first)
+                        symbols.preview(String(first))
+                    } else {
+                        digits.choose(first)
+                        symbols.choose(String(first))
+                    }
+                    digits.confirm()
+                    symbols.confirm()
+                    let originalDigits = digits
+                    let originalSymbols = symbols
+                    digits.addSecond()
+                    symbols.add()
+                    digits.preview(second)
+                    symbols.preview(String(second))
+                    digits.confirm()
+                    symbols.confirm()
+                    #expect(digits.confirmedText == String(first) + String(second))
+                    #expect(symbols.confirmedText == digits.confirmedText)
+                    digits.removeSecond()
+                    symbols.removeLast()
+                    #expect(digits == originalDigits && symbols == originalSymbols)
+                    digits.removeSecond()
+                    digits.drawingChanged(at: 1)
+                    #expect(digits == originalDigits)
+                    digits.addSecond()
+                    symbols.add()
+                    #expect(digits.active == 1 && symbols.active == 1)
+                    #expect(digits.current == DigitSheet().current && symbols.current == SymbolSheet().current)
+                    #expect(digits.confirmedText == nil && symbols.confirmedText == nil)
+                }
+            }
+        }
+    }
+
+    @Test func removingAnExtraFieldNeverConfirmsAnOpenFirstCorrection() {
+        for correction: Int? in [nil, 0, 7] {
+            var digits = DigitSheet()
+            var symbols = SymbolSheet()
+            digits.choose(6)
+            symbols.choose("6")
+            digits.confirm()
+            symbols.confirm()
+            digits.addSecond()
+            symbols.add()
+            digits.select(0)
+            symbols.select(0)
+            digits.preview(correction)
+            symbols.preview(correction.map(String.init))
+            let pending = digits.current
+            let pendingSymbol = symbols.current
+            digits.removeSecond()
+            symbols.removeLast()
+            #expect(digits.active == 0 && symbols.active == 0)
+            #expect(digits.current == pending && symbols.current == pendingSymbol)
+            #expect(digits.confirmedText == nil && symbols.confirmedText == nil)
+            digits.addSecond()
+            symbols.add()
+            #expect(digits.fields.count == 1 && symbols.fields.count == 1)
+        }
+    }
 }

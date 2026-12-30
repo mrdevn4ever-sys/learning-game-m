@@ -228,4 +228,121 @@ struct TagesimpulsTests {
             #expect(h.sprache.stand(s, r, jetzt: 253_402_300_799) == .fällig)
         }
     }
+
+    private func tagesblatt(_ h: inout Lernreise, _ w: Tagesweg, _ wert: Tagesheft.Angabe?,
+                            art: Tagesweg.Art = .knacknuss) throws {
+        let id = h.tagesheft.nächstes(w, art: art)
+        try #require(h.anwenden(.tageszielV1(id, .beginnen), zeit: 100) == true)
+        if let wert {
+            try #require(h.anwenden(.tageszielV1(id, .vergleichen), zeit: 100) == true)
+            try #require(h.anwenden(.tageszielV1(id, .einschätzen(wert)), zeit: 100) == true)
+        } else {
+            try #require(h.anwenden(.tageszielV1(id, .ablegen), zeit: 100) == true)
+        }
+    }
+
+    @Test func ablegenOhneEinschaetzungAendertKeinenBegruendetenVorschlag() throws {
+        for ort in Reisekanton.allCases {
+            for passt in [false, true] {
+                let w = try #require(Tagesweg.finden(ziel, ort: ort))
+                var h = Lernreise()
+                if ort != h.kanton { try #require(h.anwenden(.profil(ort, 1), zeit: 100) == true) }
+                _ = try kontrollfrage(&h, w, passend: passt)
+                let vorher = try #require(h.tagesideen([w], jetzt: 100).first)
+                #expect(vorher.anlass == .station && vorher.art == (passt ? .knacknuss : .einstieg))
+                try tagesblatt(&h, w, nil, art: passt ? .einstieg : .knacknuss)
+                #expect(h.tagesideen([w], jetzt: 100).first == vorher)
+                #expect(h.tagesheft.blätter.last?.ende == 100)
+                #expect(h.tagesheft.letzterEintrag(ort, ziel: ziel) == nil)
+            }
+        }
+    }
+
+    @Test func neuerTerminUndEigeneAngabeLoeschenKeinenFehlversuch() throws {
+        for ort in Reisekanton.allCases {
+            var h = Lernreise()
+            let w = try #require(Tagesweg.finden(ziel, ort: ort))
+            if ort != h.kanton { try #require(h.anwenden(.profil(ort, 1), zeit: 100) == true) }
+            _ = try kontrollfrage(&h, w, passend: false)
+            let grund = try #require(h.tagesideen([w], jetzt: 100).first?.grund)
+            try tagesblatt(&h, w, .unsicher)
+            try tagesblatt(&h, w, .erklärt)
+            try tagesblatt(&h, w, nil)
+            let rat = try #require(h.tagesideen([w], jetzt: 86_500).first)
+            #expect(rat.art == .einstieg && rat.anlass == .station)
+            #expect(rat.grund.contains(grund) && rat.grund.contains("erklären konntest"))
+            #expect(!rat.grund.contains("unsicher") && rat.tageszielFällig)
+            #expect(rat.tagesfrist == 86_500 && h.stationen.belege.count == 1)
+            var erneut = Lernreise()
+            let daten = try JSONEncoder().encode(h.schritte)
+            for s in try JSONDecoder().decode([Lernreise.Schritt].self, from: daten) {
+                try #require(erneut.anwenden(s.aktion, zeit: s.zeit) == true)
+            }
+            #expect(erneut.tagesideen([w], jetzt: 86_500).first == rat)
+            let anders: Reisekanton = ort == .luzern ? .bern : .luzern
+            try #require(erneut.anwenden(.profil(anders, 1), zeit: 100) == true)
+            let fremd = try #require(Tagesweg.finden(ziel, ort: anders))
+            #expect(erneut.tagesideen([w, fremd], jetzt: 86_500).first?.anlass == .start)
+        }
+    }
+
+    @Test func uebungswunschUndNeueAntwortZaehlenInDerTatsaechlichenReihenfolge() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        for wert in Tagesheft.Angabe.allCases {
+            var h = Lernreise()
+            _ = try kontrollfrage(&h, w)
+            try tagesblatt(&h, w, wert)
+            let neu = try #require(h.tagesideen([w], jetzt: 100).first)
+            #expect(neu.art == (wert == .erklärt ? .knacknuss : .einstieg))
+            if wert != .erklärt {
+                #expect(neu.anlass == .eigeneAngabe)
+                #expect(neu.grund.contains(wert == .unsicher ? "unsicher" : "weiter üben"))
+            }
+            let id = h.zieljournal.nächste(ziel, .anwenden)
+            try #require(h.anwenden(.zielwegV2(id, .beginnen), zeit: 100) == true)
+            try #require(h.anwenden(.zielwegV2(id, .abgeben(.tastatur(.ziel))), zeit: 100) == true)
+            let danach = try #require(h.tagesideen([w], jetzt: 100).first)
+            #expect(danach.anlass == .übung && danach.art == .knacknuss)
+            #expect(danach.grund.contains("passte deine Eingabe") && !danach.grund.contains("Tagesziel"))
+        }
+    }
+
+    @Test func kurzaufgabeModulUndUebungswegBehaltenDenKonkretenGrund() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        for anlass: Tagesidee.Anlass in [.kurz, .modul, .übung] {
+            var h = Lernreise()
+            switch anlass {
+            case .kurz:
+                guard case .erkannt(let wert) = w.frage.prüfen("5") else {
+                    Issue.record("Kurzantwort fehlt")
+                    return
+                }
+                let id = h.freiheft.nächste(ziel, ort: .luzern)
+                for s: Freiheft.Schritt in [.beginnen, .abgeben(wert)] {
+                    try #require(h.anwenden(.freiversuchV1(id, s), zeit: 100) == true)
+                }
+            case .modul:
+                let m = try #require(Modulfrage.paar(ziel).first)
+                try #require(h.anwenden(.modultestV1(.mathematik, [m.id]), zeit: 100) == true)
+                let k = try #require(h.runde?.karte)
+                for s: Lernreise.Aktion in [.tipp, .wählen(k.richtig), .prüfen, .beenden] {
+                    try #require(h.anwenden(s, zeit: 100) == true)
+                }
+            case .übung:
+                let id = h.zieljournal.nächste(ziel, .anwenden)
+                try #require(h.anwenden(.zielwegV2(id, .beginnen), zeit: 100) == true)
+                try #require(h.anwenden(.zielwegV2(id, .abgeben(.tastatur(.alternative))), zeit: 100) == true)
+            default:
+                Issue.record("Unerwarteter Anlass")
+                return
+            }
+            let vorher = try #require(h.tagesideen([w], jetzt: 100).first)
+            #expect(vorher.art == .einstieg && vorher.anlass == anlass)
+            try tagesblatt(&h, w, .erklärt)
+            let neu = try #require(h.tagesideen([w], jetzt: 100).first)
+            #expect(neu.art == .einstieg && neu.anlass == anlass)
+            #expect(neu.grund.contains(vorher.grund) && neu.grund.contains("erklären konntest"))
+            #expect(neu.tagesfrist == 259_300 && neu.wiederaufnahme == vorher.wiederaufnahme)
+        }
+    }
 }

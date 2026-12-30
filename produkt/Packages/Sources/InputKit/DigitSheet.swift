@@ -25,6 +25,13 @@ public struct DigitSheet: Equatable, Sendable {
         active = 1
     }
 
+    /// Am ersten Feld bleibt auch eine noch offene Korrektur unverändert.
+    public mutating func removeSecond() {
+        guard fields.count == 2 else { return }
+        fields.removeLast()
+        active = 0
+    }
+
     public mutating func select(_ index: Int) {
         guard fields.indices.contains(index) else { return }
         active = index

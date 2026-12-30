@@ -86,6 +86,7 @@ struct SchreibblattView: View {
 
     @State private var sheet = DigitSheet()
     @State private var rechnen = false
+    @State private var zuEntfernen: UUID?
     @Environment(\.handschriftAktiv) private var handschrift
     @State private var pages = [Ink(), Ink()]
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -105,6 +106,9 @@ struct SchreibblattView: View {
             inhalt(schmal)
         }
         .fullScreenCover(isPresented: $rechnen) { Rechenblatt() }
+        .onChange(of: phase) {
+            if phase != .active { zuEntfernen = nil }
+        }
         .onChange(of: handschrift) { _, aktiv in
             guard !aktiv else { return }
             let vorher = sheet.active
@@ -163,7 +167,10 @@ struct SchreibblattView: View {
                     .accessibilityFocused($fokus, equals: .folge).id(Blattziel.folge)
             }
             if sheet.fields.count == 1 {
+                let id = pages[1].id
                 Button {
+                    guard phase == .active, sheet.fields.count == 1, sheet.current.confirmed,
+                          pages[1].id == id else { return }
                     let stift = sheet.current.previewed
                     sheet.addSecond()
                     sprung.zeige(stift ? .stift(sheet.active) : .tasten)
@@ -178,34 +185,70 @@ struct SchreibblattView: View {
         }
     }
 
+    private var zweiteEntfernen: some View {
+        let id = pages[1].id
+        return blattknopf("Zweite Ziffer entfernen", "blatt-zweite-entfernen") {
+            guard phase == .active, sheet.fields.count == 2, pages[1].id == id else { return }
+            if pages[1].hatTinte || sheet.fields[1].choice != nil {
+                zuEntfernen = id
+            } else {
+                entferneZweite(id)
+            }
+        }
+        .buttonStyle(.bordered)
+        .accessibilityHint("Die erste Ziffer und ihre Zeichnung bleiben erhalten.")
+        .alert("Zweite Ziffer entfernen?", isPresented: Binding(
+            get: { zuEntfernen == id },
+            set: { if !$0 && zuEntfernen == id { zuEntfernen = nil } }
+        ), presenting: zuEntfernen) { ziel in
+            Button("Beide Felder behalten", role: .cancel) {}
+            Button("Entfernen", role: .destructive) { entferneZweite(ziel) }
+        } message: { _ in
+            Text("Die Zeichnung und die Wahl im zweiten Feld verschwinden. Das erste Feld bleibt so, wie es ist.")
+        }
+    }
+
+    private func entferneZweite(_ id: UUID) {
+        guard phase == .active, sheet.fields.count == 2, pages[1].id == id else { return }
+        // Auch nach erneutem Hinzufügen gilt kein Ereignis des alten Zeichenfelds mehr.
+        pages[1] = Ink()
+        sheet.removeSecond()
+        if sheet.current.confirmed { sprung.zeige(.folge) }
+        else if sheet.current.previewed { sprung.zeige(.rückfrage) }
+        else { sprung.zeige(sheet.current.choice == nil ? .stift(0) : .tasten) }
+    }
+
     private var writingArea: some View {
         let layout = blattanordnung(typeSize.isAccessibilitySize)
+        let index = sheet.active
+        let id = pages[index].id
         return VStack(spacing: 14) {
             layout {
                 field(at: 0)
                 if sheet.fields.count == 2 { field(at: 1) }
             }
             ZeichenLesetaste(titel: "Ziffer lesen", bestätigt: sheet.current.confirmed) {
-                guard phase == .active, let original = pages[sheet.active].drawing else { return }
+                guard phase == .active, sheet.active == index, pages[index].id == id,
+                      let original = pages[index].drawing else { return }
                 guard handschrift else { return }
                 let reading = Self.read(original)
                 sheet.preview(reading)
                 sprung.zeige(.rückfrage)
             }
-            .id("lesen-" + pages[sheet.active].id.uuidString)
-            .disabled(!handschrift || !pages[sheet.active].hatTinte)
+            .id("lesen-" + id.uuidString)
+            .disabled(!handschrift || !pages[index].hatTinte)
             .accessibilityIdentifier("blatt-lesen")
             if !handschrift {
                 Text("Das Lesen der Handschrift ist ausgeschaltet. Du kannst zeichnen und mit den Tasten wählen.")
             }
             blattknopf("Zum Tastenfeld", "blatt-zu-tasten") { sprung.zeige(.tasten) }
             blattknopf("Feld leeren", "blatt-leeren") {
-                let index = sheet.active
+                guard phase == .active, sheet.active == index, pages[index].id == id else { return }
                 pages[index] = Ink()
                 sheet.drawingChanged(at: index)
                 sprung.zeige(.stift(index))
             }
-            .disabled(!pages[sheet.active].hatTinte && sheet.current.choice == nil)
+            .disabled(!pages[index].hatTinte && sheet.current.choice == nil)
             blattknopf("Neues Blatt", "blatt-neu") {
                 pages = [Ink(), Ink()]
                 sheet = DigitSheet()
@@ -226,8 +269,8 @@ struct SchreibblattView: View {
                 .accessibilityFocused($fokus, equals: .stift(index)).id(Blattziel.stift(index))
             AngepasstesZiffernfeld(original: pages[index].drawing) { value in
                 // Ein alter Canvas kann beim Leeren noch eine Änderung melden.
-                guard phase == .active, pages.indices.contains(index), pages[index].id == id,
-                      pages[index].drawing != value else { return }
+                guard phase == .active, sheet.fields.indices.contains(index), pages.indices.contains(index),
+                      pages[index].id == id, pages[index].drawing != value else { return }
                 // Keine Strichlisten während der Geste für die Aktualisierung
                 // der Schaltflächen erstellen. Erst «Ziffer lesen» benötigt sie.
                 pages[index].drawing = value
@@ -246,6 +289,7 @@ struct SchreibblattView: View {
             .accessibilityLabel("Zeichenfeld für die " + (index == 0 ? "erste" : "zweite") + " Ziffer")
             .accessibilityIdentifier(index == 0 ? "blatt-feld" : "blatt-feld-2")
             Button {
+                guard phase == .active, sheet.fields.indices.contains(index), pages[index].id == id else { return }
                 sheet.select(index)
                 sprung.zeige(.tasten)
             } label: {
@@ -263,6 +307,8 @@ struct SchreibblattView: View {
             .accessibilityHint("Wählt dieses Feld und führt zum Tastenfeld.")
             .accessibilityAddTraits(selected ? .isSelected : [])
             .accessibilityIdentifier("blatt-feldwahl-" + String(index + 1))
+            // Hinzufügen und Entfernen nie an derselben Stelle einblenden.
+            if index == 1 { zweiteEntfernen }
         }
         .frame(maxWidth: .infinity)
     }
@@ -279,6 +325,8 @@ struct SchreibblattView: View {
 
     private var keypad: some View {
         let chosen = sheet.current.choice
+        let index = sheet.active
+        let id = pages[index].id
         return VStack(alignment: .leading, spacing: 14) {
             Text("Tasten · Feld \(sheet.active + 1)").font(.headline)
                 .accessibilityAddTraits(.isHeader)
@@ -304,7 +352,8 @@ struct SchreibblattView: View {
                 }
             }
             blattknopf("Das meine ich", "blatt-bestaetigen") {
-                guard phase == .active, handschrift || !sheet.current.previewed else { return }
+                guard phase == .active, sheet.active == index, pages[index].id == id,
+                      handschrift || !sheet.current.previewed else { return }
                 sheet.confirm()
                 sprung.zeige(sheet.confirmedText == nil ? .felder : .folge)
             }
@@ -324,7 +373,10 @@ struct SchreibblattView: View {
 
     private func ziffer(_ number: Int) -> some View {
         let gewählt = sheet.current.choice == number
+        let index = sheet.active
+        let id = pages[index].id
         return Button {
+            guard phase == .active, sheet.active == index, pages[index].id == id else { return }
             sheet.choose(number)
         } label: {
             Text(String(number)).font(.title2.bold()).lineLimit(1).minimumScaleFactor(0.7)

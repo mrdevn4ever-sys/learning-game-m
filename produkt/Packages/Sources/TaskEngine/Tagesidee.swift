@@ -112,6 +112,9 @@ public extension Lernreise {
     func tagesideen(_ wege: [Tagesweg], jetzt: Int64) -> [Tagesidee] {
         typealias Beobachtung = (Tagesidee.Anlass, Tagesweg.Art, String, Int)
         var infos = [String: Beobachtung]()
+        // Die freiwillige Einschätzung entscheidet über den Termin. Sie
+        // liefert keine neue Antwort auf eine frühere Kontrollfrage.
+        var angaben = [String: (wert: Tagesheft.Angabe, folge: Int)]()
         var nachCode = [String: [String]]()
         var wahl = verlauf.makeIterator()
         var gesehen = Set<String>()
@@ -224,20 +227,43 @@ public extension Lernreise {
                 guard id.ort == kanton, gesehen.contains(id.ziel) else { continue }
                 switch s {
                 case .einschätzen(let wert):
-                    let weiter = wert == .erklärt
-                    let grund = weiter
-                        ? "Du hast angegeben, dass du deinen Weg erklären konntest. Du kannst die Knacknuss ausprobieren oder einen anderen Weg suchen."
-                        : "Du hast Übungsbedarf oder Unsicherheit angegeben. Ein kleines Beispiel kann dir helfen."
-                    infos[id.ziel] = (.eigeneAngabe, weiter ? .knacknuss : .einstieg, grund, nr)
+                    angaben[id.ziel] = (wert, nr)
                 case .ablegen:
-                    infos[id.ziel] = (.abgelegt, id.art, "Das letzte Tagesziel hast du ohne Einschätzung beendet. Du darfst es erneut wählen.", nr)
+                    // «Beenden» ohne Einschätzung ist keine Entscheidung
+                    // über die Schwierigkeit der nächsten Aufgabe.
+                    if infos[id.ziel] == nil || infos[id.ziel]?.0 == .abgelegt {
+                        infos[id.ziel] = (.abgelegt, .einstieg, "Du hast das Tagesziel ohne Einschätzung beendet. Du kannst es noch einmal versuchen.", nr)
+                    }
                 default: continue
                 }
             default: continue
             }
         }
         let ergebnis = hier.map { w -> Tagesidee in
-            let info = infos[w.id] ?? (.start, .einstieg, "Hier kannst du mit einer kurzen Aufgabe anfangen.", 0)
+            var info = infos[w.id] ?? (.start, .einstieg, "Hier kannst du mit einer kurzen Aufgabe anfangen.", 0)
+            if let angabe = angaben[w.id],
+               info.0 == .start || info.0 == .abgelegt || angabe.folge > info.3 {
+                let weiter = angabe.wert == .erklärt
+                let grund: String
+                switch angabe.wert {
+                case .erklärt: grund = "Beim Tagesziel hast du angegeben, dass du deinen Weg erklären konntest."
+                case .üben: grund = "Beim Tagesziel hast du angegeben, dass du weiter üben möchtest."
+                case .unsicher: grund = "Beim Tagesziel hast du angegeben, dass du noch unsicher bist."
+                }
+                switch info.0 {
+                case .kurz, .modul, .übung, .station:
+                    // Ein passendes eigenes Urteil kann einen kleinen
+                    // Schritt nicht ersetzen. Ein Übungswunsch zählt sofort.
+                    if info.1 == .einstieg {
+                        info.2 = grund + " " + info.2
+                    } else if !weiter {
+                        info = (.eigeneAngabe, .einstieg, grund + " Versuche zuerst ein kleines Beispiel.", angabe.folge)
+                    }
+                case .start, .abgelegt, .eigeneAngabe:
+                    let rat = weiter ? " Du kannst die Knacknuss ausprobieren." : " Versuche zuerst ein kleines Beispiel."
+                    info = (.eigeneAngabe, weiter ? .knacknuss : .einstieg, grund + rat, angabe.folge)
+                }
+            }
             let frist = Tagesfrist(tagesheft, ort: kanton, ziel: w.id, jetzt: jetzt)
             let kurz = abschlüsse[w.id].flatMap {
                 nachKurzaufgabe($0, beginn: beginn[w.id] ?? [:], jetzt: jetzt)

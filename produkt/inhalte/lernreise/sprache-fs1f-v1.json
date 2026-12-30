@@ -206,7 +206,7 @@
     "auftrag": "Lies den Vers. Tippe auf den wiederholten Anfang. Nenne die beiden Wörter für Wal und Springbrunnen, die sich reimen. Wie klingt ihr Ende?",
     "tipp": "Schau vor die beiden Kommas.",
     "schritt": "Vergleiche «baleine» mit dem letzten Wort des Verses.",
-    "beispiel": "Beide Teile beginnen mit «Belle baleine». Bei «baleine» und «fontaine» höre ich denselben Schlussklang. Die Buchstaben vor dem n sind verschieden.",
+    "beispiel": "Beide Teile beginnen mit «Belle baleine». «baleine» endet auf «eine», «fontaine» auf «aine». Ich höre denselben Schlussklang. Direkt vor dem n steht beide Male ein i.",
     "frage": "Welches Wort aus «Dans la rue, une tortue» reimt sich auf «rue»? Antworte auf Französisch.",
     "antworten": [
       "dans",
@@ -978,8 +978,8 @@
     "sinn": "Tee",
     "auftrag": "Beschrifte drei gedachte Gläser. Schreibe die Ausdrücke für Tee, Honig und Wasser im Wortlaut ab. Kontrolliere jedes Zeichen von hinten nach vorn.",
     "tipp": "Auch der kleine Strich oben zwischen zwei Buchstaben zählt.",
-    "schritt": "Schreibe «du thé» und prüfe das letzte Zeichen.",
-    "beispiel": "Auf den Etiketten steht «du thé», «du miel» und «de l’eau». Ich sehe den Akzent über dem e beim Tee und den Apostroph beim Wasser.",
+    "schritt": "Schreibe «Du thé» ab. Prüfe das grosse D am Anfang und den Akzent am Schluss.",
+    "beispiel": "Meine drei Etiketten lauten «Du thé», «du miel» und «de l’eau». Ich übernehme das grosse D am Anfang der Vorlage. Beim Tee sehe ich den Akzent über dem e, beim Wasser den Apostroph.",
     "frage": "Welcher Ausdruck aus «Du lait et du café» enthält einen Akzent? Antworte auf Französisch.",
     "antworten": [
       "du lait",
@@ -1060,7 +1060,7 @@
     "auftrag": "Lies die Reihe und decke sie ab. Schreibe alle fünf Ausdrücke aus dem Gedächtnis. Vergleiche und verbessere sie. Vermute, wann hier ein Apostroph steht.",
     "tipp": "Prüfe zuerst den Anfang jedes Nomens.",
     "schritt": "Vergleiche den Anfang von «train» mit dem von «avion».",
-    "beispiel": "Meine Kontrollreihe ist «le train, la gare, l’avion, l’école, l’île». Vor a, é und î finde ich hier den Apostroph direkt nach dem l. Ich ergänze fehlende Zeichen.",
+    "beispiel": "Meine Kontrollreihe ist «Le train, la gare, l’avion, l’école, l’île.» Vor a, é und î finde ich hier den Apostroph direkt nach dem l. Ich ergänze fehlende Zeichen.",
     "frage": "Welcher Ausdruck zeigt denselben verkürzten Begleiter wie «l’auto»? Antworte auf Französisch.",
     "antworten": [
       "l’orange",
