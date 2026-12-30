@@ -38,6 +38,8 @@ done
 gh api "repos/$projekt/actions/runs?per_page=100" > "$laufstand/aktuell.json"
 ```
 
+Beide Befehle berücksichtigen auch abgeschlossene Zweignamen der jüngsten 100 Läufe. Das verhindert die erneute Ausgabe bei einem inzwischen gelöschten Zweig. Für ältere Läufe und umbenannte Aufträge bleiben die Zweigliste und der Vergleich der Vorlagen erforderlich. Direkte Pushes sind davon unabhängig. [Gegenprobe mit zwei abgeschlossenen Läufen](../../../../docs/lehrplan/tagesblick-a4a05c4.md)
+
 Ein offener Zweig mit `ci/lernheft-` oder `ci/lernplan-` unterbindet eine zweite Ausgabe, auch mit neuem Namen oder Commit. Zuerst die betroffenen Ergebnisse auswerten und die Änderungen gemeinsam prüfen. Eine laufende iPad-Prüfung allein belegt keinen Linux-Auftrag. Die [getrennte iPad-Sperre](iPad.md) bleibt bestehen. Ein abgeschlossener Lauf mit Fehler erfordert weiterhin eine Ursachenprüfung.
 
 Bei fehlenden Dateien, widersprüchlichen Zuständen oder unvollständigen Statuslisten bleibt die Ausgabe leer. Bei mehr als 100 Treffern pro Status alle Seiten desselben Zustands zusammenführen, die Gesamtzahl dabei nur einmal übernehmen. Verschiebt sich ein Auftrag zwischen zwei Abfragen, alle Antworten neu lesen. Die jüngste ungefilterte Seite dient als Gegenprobe. Die Prüfung kann Alter und Herkunft lokaler Dateien, Starts nach der Abfrage und direkte Aufrufe ausserhalb der beiden Programme nicht absichern.
@@ -62,6 +64,8 @@ Auch nach einer übergebenen Acht-Job-Vorlage erkennt die Einzelprüfung das ide
 Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
 
 ## Testbestand vor dem Start vergleichen
+
+Für [a4a05c4](vorlagen/lernheft-a4a05c4.yml) ist die Vorlagensumme `59f296a8ce81fcb4b7259723b37f57407d11d7116f8c56a49091d350c3cad2d6`. Zehn Pakettests kamen hinzu. Zwei UI-Tests wurden erweitert.
 
 Für [6a7a9b2](vorlagen/lernheft-6a7a9b2.yml) ist die Vorlagensumme `88945b2e16e9bc72bdf4981684ffec145283caebbe3039dcbeee4fcebc32a034`. Beim [Inhaltsvergleich](../../../../docs/lehrplan/hoerauftraege-6a7a9b2.md) änderten sich zwei Methoden ohne Änderung der Gesamtzahl. Die frühere Prüfsumme passt daher nicht mehr.
 

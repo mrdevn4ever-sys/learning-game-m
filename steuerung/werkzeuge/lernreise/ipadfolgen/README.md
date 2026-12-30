@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
+
+[App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../../../../docs/lehrplan/tagesblick-a4a05c4.md)
+
+[Prüfwerkzeuge def8e6c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/def8e6cac92837c39a734400013b76738a0b5f7b) · [Start](vorlagen/start-a4a05c4.yml) · [Gesamtprüfung](vorlagen/ipad-a4a05c4.yml)
+
+Die zwölf Gruppen enthalten weiterhin 57 Speicher- und 266 Bedienproben. Die beiden geänderten Bedienproben betreffen den Hinweis nach einer Modulwahl und die Bestätigung einer kurzen Aussage. Die SHA-256-Summen der beiden inaktiven Vorlagen sind `ffad7addf5ee6790fadf2febcdff9a52cb37ef045c88787f28b96fb456a76e34` und `9ffec0c7a9dda2877c0ba4e38ea5f682c2ce773df9ce19c68ac1cd28ea5cb93c`.
+
 ## Fragen zum Lesetext und offene Aufträge · 30. Dezember 2026
 
 [App e0ba6d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0ba6d643f552af67b3c7aea54792d052161cf4d) · [Prüfplan 45320a4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/45320a493203257f2614ca4c2769f15d22cc713b)

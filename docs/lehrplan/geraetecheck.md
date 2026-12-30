@@ -2,6 +2,12 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
+
+[App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](tagesblick-a4a05c4.md)
+
+Im neuen Profil beim Dosenbeispiel «3» bestätigen und die zweite Karte auslassen. Unter «Mein Tagesziel» den verdeckten Hinweis mit VoiceOver öffnen, die Wahl prüfen und wieder schliessen. Mit grosser Schrift und nach App-Wechsel wiederholen. Bei 2,5 Metern die Eingaben «2,5 cm», «25 cm», «2500 cm» und «25 dm» vergleichen. Nach der Frage zu den 26 Kantonen die kurze Aussage über Wasser eingeben. Ohne Bestätigung darf keine Antwort zur Keimung erscheinen.
+
 ## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
 
 [App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](hoerauftraege-6a7a9b2.md)

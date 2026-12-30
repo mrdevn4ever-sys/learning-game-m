@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand ec94a0d die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-ec94a0d.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-ec94a0d.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand a4a05c4 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-a4a05c4.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-a4a05c4.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
+
+[App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../../../../docs/lehrplan/tagesblick-a4a05c4.md)
+
+Die lokale Vorlage ergibt `ci/ipad-gemeinsam-05127d86057c81955a77`. Keine Probe gestartet. Die UI-Tests für die Wahl im Grundpaar und für den Themenwechsel haben neue Prüfschritte. Die alten Vorlagen bleiben ihren bisherigen Ständen zugeordnet.
 
 ## Zeit und Prüfergebnis getrennt auswerten
 

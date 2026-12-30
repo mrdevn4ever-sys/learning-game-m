@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
+
+[App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](tagesblick-a4a05c4.md)
+
+Bei den Kriterien 2, 3 und 8 prüfen, ob Kinder den Unterschied zwischen damaliger Wahl, Tipp und Vorleseanfrage verstehen, einen Hinweis wieder verdecken und eine unpassende Quellenfrage ablehnen können. Für Kriterium 4 stehen die Ausführungen auf dem neuen Stand aus. Kein Kriterium ist durch die lokalen Modellvergleiche erfüllt.
+
 ## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
 
 [App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](hoerauftraege-6a7a9b2.md)

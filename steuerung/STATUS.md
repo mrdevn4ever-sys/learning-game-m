@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
+
+[App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../docs/lehrplan/tagesblick-a4a05c4.md)
+
+Der Rückblick berücksichtigt die gewählte Antwort. Beim Umrechnen und bei unklaren Aussagen gibt es gezieltere Hilfen. Die lokale Vorprüfung bezieht auch abgeschlossene Zweige ein. 354 lokale Inhalts- und Werkzeugtests bestanden. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
 ## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
 
 [App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](../docs/lehrplan/hoerauftraege-6a7a9b2.md)

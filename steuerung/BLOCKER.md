@@ -1,5 +1,11 @@
 # Blocker
 
+## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
+
+[App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../docs/lehrplan/tagesblick-a4a05c4.md)
+
+[iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · Am 30. Dezember um 17.31 Uhr UTC war der Gerätebuild noch offen. Der Fehler im Schritt mit neun Bedienproben war noch keinem einzelnen Test zuzuordnen. Für a4a05c4 fehlen Swift- und Apple-Ergebnisse. Der gemeinsame Zugang erlaubt keine unabhängige Freigabe. Signierung, Zuordnung und Verarbeitung des internen TestFlight-Builds sind nicht nachgewiesen.
+
 ## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
 
 [App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](../docs/lehrplan/hoerauftraege-6a7a9b2.md)
