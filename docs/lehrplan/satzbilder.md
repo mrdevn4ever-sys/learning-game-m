@@ -1,6 +1,6 @@
 # Welches Bild passt zum Satz?
 
-[Bilder entdecken](bildweg.md) · [Alle Wörter als Bildtafel](bildwoerter.svg) · [Stand c353b7c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c353b7cc9b715d2de0e25344351412cd8499898b)
+[Bilder entdecken](bildweg.md) · [Alle Wörter als Bildtafel](bildwoerter.svg) · [Stand c4151df](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c4151dff17ddae094bef6deecc13c2b92526591c)
 
 Lies einen Satz oder lass ihn dir vorlesen. Wähle aus den sechs Dingen der Gruppe. Wenn du nur zuhören möchtest, kann jemand die Sätze für dich aussuchen. Die Auflösung bleibt zu, bis du bereit bist.
 
