@@ -463,7 +463,7 @@ struct Jahresbericht: View {
     let mappe: Jahresmappe
     var body: some View {
         DisclosureGroup("Jahresaufträge · \(mappe.blätter.count) begonnene Versuche") {
-            Text("Hier stehen die letzten 20 begonnenen Versuche. Der Export enthält alle. Ein eigener Weg, eine Zeichnung oder ein Vortrag werden nicht automatisch geprüft.")
+            Text("Hier stehen die letzten 20 begonnenen Versuche. Wenn du «Jahresaufträge» auswählst, enthält die Datei alle begonnenen Versuche. Ein eigener Weg, eine Zeichnung oder ein Vortrag werden nicht automatisch geprüft.")
                 .font(.callout)
             ForEach(mappe.blätter.suffix(20).reversed()) { b in
                 VStack(alignment: .leading, spacing: 8) {
@@ -1759,7 +1759,7 @@ struct Freibericht: View {
         let werte = heft.kurzberichte
         if !werte.isEmpty {
             DisclosureGroup("Kurzaufgaben ohne Auswahl · \(werte.count) Einträge") {
-                Text("Bis zu 20 Einträge in der Reihenfolge der letzten Abgabe oder des eigenen Vergleichs, die jüngsten zuerst. Eine Übereinstimmung betrifft nur den kurzen Eintrag. Der Export enthält alle Vergleiche. Die Hausaufgabenhilfe führt kein solches Heft.")
+                Text("Bis zu 20 Einträge in der Reihenfolge der letzten Abgabe oder des eigenen Vergleichs, die jüngsten zuerst. Eine Übereinstimmung betrifft nur den kurzen Eintrag. Wenn du «Kurzaufgaben» auswählst, enthält die Datei alle Einträge mit einer Abgabe oder einem eigenen Vergleich. Die Hausaufgabenhilfe führt kein solches Heft.")
                     .font(.callout)
                 ForEach(werte.suffix(20).reversed()) { b in
                     let t = b.berichtszeit

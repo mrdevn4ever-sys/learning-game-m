@@ -20,6 +20,26 @@ public enum Berichtsteil: String, CaseIterable, Sendable, Hashable {
 public struct Berichtsposten: Identifiable, Sendable, Equatable {
     public let id: Berichtsteil
     public let anzahl: Int
+
+    /// Zählt die Einträge der ausgewählten Bereiche vor der Gerätefreigabe.
+    /// Die Vorschau liest weder Antworttexte noch das vollständige Heft.
+    public static func vorschau(_ posten: [Self], für teile: Set<Berichtsteil>) -> String? {
+        guard !teile.isEmpty else { return nil }
+        var gesehen = Set<Berichtsteil>()
+        var summe = 0
+        for eintrag in posten {
+            guard eintrag.anzahl > 0, gesehen.insert(eintrag.id).inserted else { return nil }
+            if teile.contains(eintrag.id) {
+                let (neu, überlauf) = summe.addingReportingOverflow(eintrag.anzahl)
+                guard !überlauf else { return nil }
+                summe = neu
+            }
+        }
+        guard teile.isSubset(of: gesehen) else { return nil }
+        let namen = Berichtsteil.allCases.filter { teile.contains($0) }.map(\.rawValue)
+        let umfang = summe == 1 ? "1 Eintrag" : "\(summe) Einträge"
+        return "In der Datei · \(umfang)\n" + namen.joined(separator: ", ")
+    }
 }
 
 /// Bestätigte Wahlen und getrennt davon ausdrücklich eingetragene
@@ -160,7 +180,7 @@ public extension Lernreise {
         }
         if teile.contains(.sprachen), !sprache.einträge.isEmpty {
             zeilen += ["", "Wortkarten und Nachrichten · einschliesslich Satzbau",
-                       "Ein Wortvergleich erfasst die Form auf der Karte. Beim Satzbau ist nur der Vergleich mit einem Beispiel erfasst. Ein Tonstart belegt kein Zuhören. Weitere Hilfen sind unbekannt."]
+                       "Ein Wortvergleich erfasst die Form auf der Karte. Beim Satzbau sind das Beispiel, der Vergleich, die Art der Eingabe und die Zahl der geöffneten Hilfen vermerkt. Der Eintrag zeigt, ob Satzteile eingeblendet waren. Eigene Sätze stehen nicht in der Datei. Ein Tonstart belegt kein Zuhören. Hilfen ausserhalb der App sind unbekannt."]
             // Der gleiche Heftstand ergibt nach dem Laden denselben Bericht.
             // Das Datum beschreibt den Vorschlag im Heft, keine heutige Fälligkeit.
             let standzeit = schritte.last?.zeit ?? 0

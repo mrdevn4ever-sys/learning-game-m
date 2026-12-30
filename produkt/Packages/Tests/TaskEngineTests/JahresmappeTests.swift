@@ -1153,4 +1153,100 @@ extension JahresmappeTests {
         #expect(profile == 12 && verläufe == 216 && berichte == 1728)
         print("JAHRESTON-V1", profile, verläufe, berichte)
     }
+
+    @Test func jahreshilfenNachUnterbrechungUndVorBestaetigung() throws {
+        let hilfen = [
+            "Keine der drei Hilfen vor der Kontrollfrage geöffnet.",
+            "Hinweis geöffnet.",
+            "Hinweis und Teilschritt geöffnet.",
+            "Hinweis, Teilschritt und Beispiel vor der Kontrollfrage geöffnet."
+        ]
+        let offen = "Noch keine bestätigte Wahl zur Kontrollfrage."
+        let ja = "Die Wahl passt.", nein = "Die Wahl passt noch nicht."
+        var aufgaben = Set<String>(), profile = Set<K>()
+        var geladen = 0, gewählt = 0, passend = 0, abweichend = 0, getrennt = 0
+        for a in Jahresauftrag.alle {
+            for ort in Reisekanton.allCases where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                let id = K(ort, a.id, 1)
+                aufgaben.insert(a.id)
+                profile.insert(id)
+                let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+                defer { try? FileManager.default.removeItem(at: basis) }
+                func speicher() throws -> Reisespeicher {
+                    try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+                }
+                let datei = try speicher()
+                var h = try datei.laden()
+                func sichern(_ aktion: Lernreise.Aktion, _ zeit: Int64) throws {
+                    let alt = h
+                    try #require(h.anwenden(aktion, zeit: zeit) == true)
+                    try datei.speichern(h, nach: alt)
+                }
+                if h.kanton != ort || h.stufe != a.stufe { try sichern(.profil(ort, a.stufe), 1) }
+                let notiz = Lernreise.Aktion.kapitelfrageV1(.init(id: a.bezug, art: .erklärt,
+                                                                  tipp: false, beispiel: false, mitgelesen: false))
+                var allein = h
+                try #require(allein.anwenden(notiz, zeit: 130) == true)
+                let kapitel = try #require(allein.bericht(teile: [.kapitel]))
+                #expect(kapitel.contains("Selbstauskunft · «") && !kapitel.contains(offen))
+
+                func prüfen(_ stand: Lernreise, _ n: Int, wahl: Int? = nil, bestätigt: Bool = false) throws {
+                    let b = try #require(stand.jahresmappe.letzter(a, in: ort))
+                    let jahr = try #require(stand.bericht(teile: [.jahr]))
+                    #expect(b.id == id && b.wahl == wahl && b.hilfe == n)
+                    #expect(b.hilfetext == hilfen[n] && b.angabe == nil && stand.verlauf.isEmpty)
+                    #expect(jahr.contains(b.bericht) && !jahr.contains("Selbstauskunft · «"))
+                    let zeilen = jahr.components(separatedBy: "\n")
+                    let sichtbar = zeilen.filter { zeile in hilfen.contains { zeile.contains($0) } }
+                    #expect(sichtbar == [hilfen[n]])
+                    #expect(b.bericht.components(separatedBy: "\n").contains(hilfen[n]))
+                    let urteile = zeilen.filter { $0.contains(offen) || $0.contains("Kontrollfrage · «") }
+                    if bestätigt {
+                        let i = try #require(wahl)
+                        let richtig = i == a.richtig
+                        let soll = "Kontrollfrage · «" + a.antworten[i] + "» " + (richtig ? ja : nein)
+                        #expect(b.phase == .abgleichen && b.abgabe == 110 && b.passt == richtig)
+                        #expect(b.ergebnis == soll && urteile == [soll] && zeilen.contains(a.frage))
+                        #expect(!jahr.contains(richtig ? nein : ja))
+                        if richtig { passend += 1 } else { abweichend += 1 }
+                    } else {
+                        let phase: Jahresmappe.Phase = wahl == nil ? .arbeiten : .wählen
+                        #expect(b.phase == phase && b.abgabe == nil && b.passt == nil)
+                        #expect(b.ergebnis == offen && urteile == [offen] && !jahr.contains(a.frage))
+                        #expect(!jahr.contains(ja) && !jahr.contains(nein))
+                        let verraten = a.antworten.contains { b.bericht.contains("«" + $0 + "»") }
+                        #expect(!verraten && b.bericht.contains(offen))
+                        if wahl != nil { gewählt += 1 }
+                    }
+                    // Derselbe Kapiteleintrag darf keinen der beiden Einzelauszüge erweitern.
+                    var beide = stand
+                    try #require(beide.anwenden(notiz, zeit: 130) == true)
+                    #expect(beide.bericht(teile: [.jahr]) == jahr)
+                    #expect(beide.bericht(teile: [.kapitel]) == kapitel)
+                    getrennt += 1
+                }
+
+                for n in hilfen.indices {
+                    try sichern(.jahresauftragV1(id, n == 0 ? .öffnen : .hilfe(n)), 100)
+                    let neu = try speicher().laden()
+                    try #require(neu == h)
+                    h = neu
+                    try prüfen(h, n)
+                    geladen += 1
+                    // Beide Wahlen starten am selben wiederhergestellten Stand.
+                    for i in a.antworten.indices {
+                        var versuch = h
+                        tun(&versuch, id, .vorgehen(.planen, nil))
+                        tun(&versuch, id, .wählen(i))
+                        try prüfen(versuch, n, wahl: i)
+                        tun(&versuch, id, .bestätigen, 110)
+                        try prüfen(versuch, n, wahl: i, bestätigt: true)
+                    }
+                }
+            }
+        }
+        #expect(aufgaben.count == 64 && profile.count == 124 && geladen == 496)
+        #expect(gewählt == 992 && passend == 496 && abweichend == 496 && getrennt == 2480)
+        print("JAHRESHILFEPAUSE-V1", aufgaben.count, profile.count, geladen, gewählt, passend, abweichend, getrennt)
+    }
 }

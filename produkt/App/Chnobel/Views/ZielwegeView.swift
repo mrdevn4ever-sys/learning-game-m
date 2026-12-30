@@ -939,7 +939,7 @@ struct FamilienzieleView: View {
         VStack(alignment: .leading, spacing: 14) {
             Label("Lernziele und Ideen für zu Hause", systemImage: "person.2")
                 .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-            Text("Die Auswahl gilt nur für diesen Bericht. Jede Antwort zählt beim Kanton der Abgabe.")
+            Text("Die Filter gelten nur für diese Lernzielansicht. Sie schränken die exportierte Datei nicht ein. Jede Antwort zählt beim Kanton der Abgabe.")
                 .font(.callout)
             Picker("Kanton", selection: $kanton) {
                 ForEach(Reisekanton.allCases, id: \.self) { wert in

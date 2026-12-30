@@ -1172,13 +1172,14 @@ struct LernreiseView: View {
     }
 
     @ViewBuilder private var berichtSichern: some View {
+        let umfang = Berichtsposten.vorschau(posten, für: ausgewählt)
         if posten.isEmpty {
             Text("Wenn ein Eintrag im Reisebuch vorliegt, kannst du hier einen Bericht sichern.")
                 .foregroundStyle(.secondary)
         } else {
             DisclosureGroup {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Wähle die Bereiche für die Textdatei. Die Zahl zeigt die Menge der Einträge. Zu einem Bereich gehören alle seine Einträge aus allen Klassen und beiden Kantonen.")
+                    Text("Wähle die Bereiche für die Textdatei. Jeder gewählte Bereich umfasst alle gespeicherten Einträge dieses Profils aus allen Klassen und beiden Kantonen. Die Filter bei den Lernzielen gelten nur für die Ansicht.")
                         .font(.callout)
                     ForEach(posten) { eintrag in
                         Toggle(isOn: Binding(get: { ausgewählt.contains(eintrag.id) }, set: { wert in
@@ -1192,7 +1193,7 @@ struct LernreiseView: View {
                                         .font(.callout)
                                 }
                                 if eintrag.id == .sprachen {
-                                    Text("Enthält auch Satzbau mit Beispiel, Hilfen und Vergleich. Eigene Sätze bleiben privat.")
+                                    Text("Beim Satzbau enthält die Datei das Beispiel, den Vergleich, die Art der Eingabe und die Zahl der geöffneten Hilfen. Sie zeigt auch, ob Satzteile eingeblendet waren. Eigene Sätze werden nicht exportiert.")
                                         .font(.callout)
                                 }
                                 Text(eintrag.anzahl == 1 ? "1 Eintrag" : "\(eintrag.anzahl) Einträge")
@@ -1216,10 +1217,17 @@ struct LernreiseView: View {
                     Text("Für das Sichern ist eine neue Gerätefreigabe nötig. Eine Kopie bleibt am gewählten Ort bestehen, auch nach dem Löschen in der App.")
                     Text("\(ausgewählt.count) von \(posten.count) Bereichen ausgewählt")
                         .font(.headline)
+                    if let umfang {
+                        Text(umfang)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("lernreise-berichtsumfang")
+                    } else if !ausgewählt.isEmpty {
+                        Text("Die Auswahl ist nicht mehr aktuell. Leere die Auswahl und wähle die Bereiche erneut.")
+                    }
                     Button("Bericht sichern") { geschützt(.exportieren) }
                         .frame(minHeight: 44)
                         .buttonStyle(.borderedProminent)
-                        .disabled(ausgewählt.isEmpty)
+                        .disabled(ausgewählt.isEmpty || umfang == nil)
                         .accessibilityIdentifier("lernreise-export")
                 }
                 .padding(.vertical, 10)
@@ -1251,7 +1259,7 @@ struct LernreiseView: View {
             Denkbericht(buch: heft.denkbuch)
             if !heft.atelier.blätter.isEmpty {
                 DisclosureGroup("Matheatelier · gemerkte Vergleiche") {
-                    Text("Die letzten 20 gemerkten Blätter. Nur die geprüften Zahlenfelder zählen hier. Der eigene Rechenweg und weitere Hilfe bleiben offen. Im Bericht findest du diese Einträge unter «Lernstationen».")
+                    Text("Die letzten 20 gemerkten Blätter. Nur die geprüften Zahlenfelder zählen hier. Der eigene Rechenweg und weitere Hilfe bleiben offen. Wähle «Lernstationen», um alle gemerkten Blätter zu exportieren.")
                     ForEach(Array(heft.atelier.blätter.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
                         Text(b.bericht).fixedSize(horizontal: false, vertical: true)
                     }
@@ -1271,7 +1279,7 @@ struct LernreiseView: View {
             }
             if !heft.sprache.einträge.isEmpty {
                 DisclosureGroup("Wortkarten, Sätze und Nachrichten · \(heft.sprache.einträge.count) Einträge") {
-                    Text("Bis zu 20 Einträge. Beim Satzbau ist nur der Vergleich mit einem Beispiel erfasst. Ein Tonstart belegt kein Zuhören. Andere Hilfen sind unbekannt.")
+                    Text("Bis zu 20 Einträge. Beim Satzbau siehst du das Beispiel, den Vergleich, die Art der Eingabe, die Zahl der geöffneten Hilfen und ob Satzteile eingeblendet waren. Eigene Sätze stehen nicht im Heft. Ein Tonstart belegt kein Zuhören.")
                     ForEach(Array(heft.sprache.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
                         if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
                         Text(e.bericht)
@@ -1289,7 +1297,7 @@ struct LernreiseView: View {
             }
             if !heft.deutschjournal.einträge.isEmpty {
                 DisclosureGroup("Deutsch vertiefen · \(heft.deutschjournal.einträge.count) Aufgabenpaare") {
-                    Text("Die letzten 20 abgeschlossenen Paare. Die Einschätzungen stammen vom Kind. Die Tonanfrage sagt nichts über Wiedergabe oder Hörverstehen aus. Textsuche, freie Notizen und Zeichnungen bleiben ausserhalb des Journals. Die Auswahl «Lernstationen» im Bericht enthält diese Paare.")
+                    Text("Die letzten 20 abgeschlossenen Paare. Die Einschätzungen stammen vom Kind. Die Tonanfrage sagt nichts über Wiedergabe oder Hörverstehen aus. Textsuche, freie Notizen und Zeichnungen bleiben ausserhalb des Journals. Wähle «Lernstationen», um alle abgeschlossenen Deutschpaare zu exportieren.")
                     ForEach(Array(heft.deutschjournal.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
                         if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
                         if let b = Deutschvertiefung.finden(e.blatt.id.code) {
@@ -1306,7 +1314,7 @@ struct LernreiseView: View {
             }
             if !heft.ratsbuch.blätter.isEmpty {
                 DisclosureGroup("Klassenrat · \(heft.ratsbuch.blätter.count) Runden") {
-                    Text("Die letzten 20 Runden. Die Wahl zur Sachfrage, Hilfen und eigene Angaben bleiben getrennt. Im Bericht unter «Lernstationen» stehen alle Runden.")
+                    Text("Die letzten 20 Runden. Die Wahl zur Sachfrage, Hilfen und eigene Angaben bleiben getrennt. Wenn du «Lernstationen» auswählst, enthält die Datei alle Klassenratsrunden.")
                     ForEach(Array(heft.ratsbuch.blätter.suffix(20).reversed())) { b in
                         Divider()
                         if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }
@@ -1316,7 +1324,7 @@ struct LernreiseView: View {
             }
             if !heft.zahlenheft.blätter.isEmpty {
                 DisclosureGroup("Zahlenaufgaben · \(heft.zahlenheft.blätter.count) Versuche") {
-                    Text("Die letzten 20 begonnenen Versuche. Der Bericht unter «Lernstationen» enthält alle Versuche. Das Heft speichert den Vergleich, die benutzten Hilfen und die eigene Einschätzung. Aus einem Treffer kann man den gesuchten Wert ableiten.")
+                    Text("Die letzten 20 begonnenen Versuche. Wenn du «Lernstationen» auswählst, enthält die Datei alle begonnenen Zahlenaufgaben. Das Heft speichert den Vergleich, die benutzten Hilfen und die eigene Einschätzung. Aus einem Treffer kann man den gesuchten Wert ableiten.")
                     ForEach(Array(heft.zahlenheft.blätter.suffix(20).reversed())) { b in
                         if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }
                         if let q = Zahlenauftrag.finden(b.id.code) {
@@ -1328,7 +1336,7 @@ struct LernreiseView: View {
             }
             if !heft.mathejournal.einträge.isEmpty {
                 DisclosureGroup("Mathe vertiefen · \(heft.mathejournal.einträge.count) Aufgabenpaare") {
-                    Text("Die letzten 20 Vergleiche. Die Aussagen stammen vom Kind. Die App kennt die geöffneten Hilfen, prüft aber keine eigenen Rechnungen oder Zeichnungen. Die Pause richtet sich nach der Gerätezeit beim Start. Die Auswahl «Lernstationen» im Bericht enthält die abgeschlossenen Paare.")
+                    Text("Die letzten 20 Vergleiche. Die Aussagen stammen vom Kind. Die App kennt die geöffneten Hilfen, prüft aber keine eigenen Rechnungen oder Zeichnungen. Die Pause richtet sich nach der Gerätezeit beim Start. Wähle «Lernstationen», um alle abgeschlossenen Mathepaare zu exportieren.")
                     ForEach(Array(heft.mathejournal.einträge.suffix(20).reversed().enumerated()), id: \.offset) { _, e in
                         if e.zeit > 0 { Text(Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted()) }
                         if let b = Mathevertiefung.finden(e.blatt.id.code) {
@@ -1353,7 +1361,7 @@ struct LernreiseView: View {
             }
             if !heft.medienmappe.blätter.isEmpty {
                 DisclosureGroup("Medienlabor · \(heft.medienmappe.blätter.count) Kartenrunden") {
-                    Text("Die letzten 20 begonnenen Runden. Der Bericht «Medienlabor» enthält alle Runden. Vorlesen ist eine Anfrage, die eigene Angabe bleibt ungeprüft.")
+                    Text("Die letzten 20 begonnenen Runden. Wenn du «Medienlabor» auswählst, enthält die Datei alle begonnenen Kartenrunden. Vorlesen ist eine Anfrage, die eigene Angabe bleibt ungeprüft.")
                     ForEach(Array(heft.medienmappe.blätter.suffix(20).reversed())) { b in
                         Divider()
                         if b.beginn > 0 { Text(Date(timeIntervalSince1970: TimeInterval(b.beginn)).formatted()) }

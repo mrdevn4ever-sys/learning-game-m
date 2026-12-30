@@ -487,4 +487,67 @@ struct ElternberichtTests {
         let text = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: h, auftrag: ok)
         #expect(text.contains("Wiedervorlage"))
     }
+
+    @Test func vorschauFuerAlleBereicheUndJedeAuswahl() throws {
+        let teile = Berichtsteil.allCases
+        try #require(teile.count == 14)
+        // Die Reihenfolge der Zähler darf die Reihenfolge der Datei nicht ändern.
+        let posten = teile.indices.reversed().map { Berichtsposten(id: teile[$0], anzahl: $0 + 1) }
+        var geprüft = 0
+        for maske in 0..<(1 << teile.count) {
+            var auswahl = [Berichtsteil]()
+            var anzahl = 0
+            for i in teile.indices where maske & (1 << i) != 0 {
+                auswahl.append(teile[i])
+                anzahl += i + 1
+            }
+            let text = Berichtsposten.vorschau(posten, für: Set(auswahl))
+            if auswahl.isEmpty {
+                #expect(text == nil)
+            } else {
+                let zeile = anzahl == 1 ? "1 Eintrag" : "\(anzahl) Einträge"
+                let namen = auswahl.map(\.rawValue).joined(separator: ", ")
+                #expect(text == "In der Datei · " + zeile + "\n" + namen)
+            }
+            geprüft += 1
+        }
+        #expect(geprüft == 16_384)
+        print("BERICHTSUMFANG-V1", teile.count, geprüft)
+    }
+
+    @Test func vorschauPasstZurDateiUndLehntWiderspruecheAb() throws {
+        let jahre = Berichtsposten(id: .jahr, anzahl: 1)
+        let andere = Berichtsposten(id: .kurz, anzahl: 9)
+        #expect(Berichtsposten.vorschau([], für: [.jahr]) == nil)
+        #expect(Berichtsposten.vorschau([jahre], für: [.jahr, .kurz]) == nil)
+        #expect(Berichtsposten.vorschau([jahre, jahre], für: [.jahr]) == nil)
+        for n in [0, -1] {
+            let defekt = Berichtsposten(id: .jahr, anzahl: n)
+            #expect(Berichtsposten.vorschau([defekt], für: [.jahr]) == nil)
+        }
+        let gross = Berichtsposten(id: .jahr, anzahl: Int.max)
+        #expect(Berichtsposten.vorschau([gross, andere], für: [.jahr, .kurz]) == nil)
+        let gruppe = try beispiele().filter { [Berichtsteil.lektionen, .kapitel, .termine].contains($0.0) }
+        let h = try heft(gruppe.flatMap { $0.2 })
+        try #require(h.berichtsposten.count == 3)
+        for maske in 0..<8 {
+            let teile = Set(gruppe.enumerated().compactMap { maske & (1 << $0.offset) == 0 ? nil : $0.element.0 })
+            let datei = h.bericht(teile: teile)
+            let hinweis = Berichtsposten.vorschau(h.berichtsposten, für: teile)
+            if maske == 0 {
+                #expect(datei == nil && hinweis == nil)
+                continue
+            }
+            let text = try #require(datei)
+            let sicht = try #require(hinweis)
+            let zeilen = sicht.components(separatedBy: "\n")
+            try #require(zeilen.count == 2)
+            #expect(text.components(separatedBy: "\n").dropFirst().first == "Ausgewählte Bereiche · " + zeilen[1])
+            for (teil, beispiel, _) in gruppe {
+                #expect(sicht.contains(teil.rawValue) == teile.contains(teil))
+                #expect(text.contains(beispiel) == teile.contains(teil))
+                #expect(!sicht.contains(beispiel))
+            }
+        }
+    }
 }

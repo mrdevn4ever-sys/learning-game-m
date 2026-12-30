@@ -470,4 +470,28 @@ struct SatzbauTests {
         #expect(h.sprache.stand(s, .verstehen, jetzt: 200) == .warten(259_310))
         #expect(try laden(.hase).laden() == Lernreise())
     }
+
+    @Test func exportZeigtSatzhilfeUndEingabeartAberKeinenEntwurf() throws {
+        let privat = "UnveröffentlichterProbeentwurf"
+        var anzahl = 0
+        for n in 0...2 {
+            var runde = try beginn()
+            runde.wechseln()
+            for _ in 0..<n { runde.helfen() }
+            let vergleich = try abschliessen(&runde, privat)
+            var h = Lernreise()
+            try #require(h.anwenden(.profil(.luzern, 3), zeit: 100) == true)
+            try #require(h.anwenden(.spracheV1(.luzern, 3, 1, vergleich), zeit: 101) == true)
+            let text = try #require(h.bericht(teile: [.sprachen]))
+            #expect(text.contains("Eigene Sätze stehen nicht in der Datei."))
+            #expect(text.contains("Getippt · Satzteile eingeblendet · \(n) Hilfen."))
+            #expect(text.contains("Satz 1 · " + runde.vorlage))
+            #expect(!text.contains(privat))
+            let umfang = Berichtsposten.vorschau(h.berichtsposten, für: [.sprachen])
+            #expect(umfang == "In der Datei · 1 Eintrag\nWortkarten und Nachrichten")
+            anzahl += 1
+        }
+        #expect(anzahl == 3)
+        print("SATZAUSZUG-V1", anzahl)
+    }
 }
