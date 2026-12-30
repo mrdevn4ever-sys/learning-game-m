@@ -64,6 +64,29 @@ public struct Wiederblick: Equatable, Sendable {
         }
     }
 
+    /// Die Vorschau besitzt absichtlich keinen Weg zum Öffnen. Erst die
+    /// erneute Auswertung zum Termin entscheidet über die nächste Aufgabe.
+    public struct Ausblick: Equatable, Sendable {
+        public let ab: Int64
+        public let fach: Reisefach?
+        public let thema: String
+        public let art: String
+
+        public var bezeichnung: String {
+            let teile = [fach?.titel, thema, art].compactMap { $0 }.filter { !$0.isEmpty }
+            return teile.joined(separator: " · ")
+        }
+    }
+
+    private let ausblicke: [Reisefach: Ausblick]
+    private let zuerst: Ausblick?
+    public let nächsterWechsel: Int64?
+
+    public func ausblick(_ fach: Reisefach? = nil) -> Ausblick? {
+        guard let fach else { return zuerst }
+        return ausblicke[fach]
+    }
+
     public let punkte: [Punkt]
     /// Der Termin einer anderen Anwendung gehört nicht zum Aufgabentermin.
     public let anwendungen: [Punkt]
@@ -127,6 +150,9 @@ public struct Wiederblick: Equatable, Sendable {
             werkstattUhr = false
             werkstattNeu = 0
             kartenpause = false
+            ausblicke = [:]
+            zuerst = nil
+            nächsterWechsel = nil
             return
         }
         kartenpause = pause
@@ -137,6 +163,33 @@ public struct Wiederblick: Equatable, Sendable {
         werkstattNeu = werkstattUhr ? 0 : termine.filter(\.uhrUnsicher).count
         var unsicher = !gültig || werkstattUhr
         let erlaubt = Set(h.fächer)
+        // Derselbe Termin wie im jeweiligen Heft. Ein Rücksprung, eine
+        // offene Aufgabe oder ein anderes Profil darf keinen Termin erfinden.
+        var nächster: Int64?
+        var proFach = [Reisefach: Ausblick]()
+        var erster: Ausblick?
+        func vormerken(_ ab: Int64?, _ fach: Reisefach?, _ thema: String, _ art: String,
+                       anzeigen: Bool = true) {
+            guard gültig, let ab, jetzt < ab, ab <= 253_402_300_799 else { return }
+            if let fach, !erlaubt.contains(fach) { return }
+            nächster = min(nächster ?? ab, ab)
+            guard anzeigen else { return }
+            let v = Ausblick(ab: ab, fach: fach, thema: thema, art: art)
+            if ab < (erster?.ab ?? Int64.max) { erster = v }
+            if let fach, ab < (proFach[fach]?.ab ?? Int64.max) { proFach[fach] = v }
+        }
+        for t in termine where !t.uhrUnsicher && !t.fällig {
+            if let fall = Forscherfall.alle.first(where: { $0.id == t.id && $0.klasse == klasse }) {
+                vormerken(t.fälligAb, fall.fach, fall.titel, "Meine Werkstätten")
+            } else if let praxis = Praxisangebot.alle.first(where: { $0.id == t.id && $0.klasse == klasse }) {
+                vormerken(t.fälligAb, praxis.fach, praxis.titel, "Meine Werkstätten")
+            } else if let serie = Sprachmittlung.alle.first(where: { $0.id == t.id && $0.stufe == klasse }),
+                      let fach = Reisefach(rawValue: serie.fach) {
+                vormerken(t.fälligAb, fach, serie.titel, "Meine Werkstätten")
+            } else {
+                vormerken(t.fälligAb, nil, "Meine Werkstätten", "")
+            }
+        }
         var ziele = Set<Weg>()
         var liste = [Punkt]()
         var transfer = [Punkt]()
@@ -148,6 +201,7 @@ public struct Wiederblick: Equatable, Sendable {
         }
         if !h.legeeinträge.isEmpty, let v = Legevorschlag(heft: h, jetzt: jetzt) {
             if v.zeitUnklar { unsicher = true }
+            vormerken(v.geschichteAb, .mathematik, Legeweg.Aufgabe.zug.titel, "Eine Geschichte mit zwei Mengen")
             if v.nachPause && v.aufgabe == .zug {
                 transfer.append(Punkt(kanton: k, klasse: klasse, fach: .mathematik,
                                       titel: v.aufgabe.titel, art: "Eine Geschichte mit zwei Mengen",
@@ -172,6 +226,7 @@ public struct Wiederblick: Equatable, Sendable {
                 for a in b.abschnitte {
                     guard let plan = a.plan, plan.tage != nil else { continue }
                     if plan.fälligAb == nil { unsicher = true }
+                    vormerken(plan.fälligAb, fach, a.ziel.titel, "Modulfrage")
                     if plan.fällig { aufnehmen(fach, a.ziel.titel, "Modulfrage", .modul(a.frage.id), bezug: [a.abgaben]) }
                 }
             }
@@ -184,8 +239,10 @@ public struct Wiederblick: Equatable, Sendable {
                 let e = journal.empfehlung(z.id, jetzt: jetzt, kanton: k)
                 if e.zeitOffen { unsicher = true }
                 let offene = journal.spur(z.id).offen
-                if e.fällig && offene[e.teil] == nil && !offene.values.contains(where: { $0.kanton == k })
+                if offene[e.teil] == nil && !offene.values.contains(where: { $0.kanton == k })
                     && journal.fortsetzen(z.id, kanton: k) == nil {
+                    vormerken(e.ab, z.fach, z.titel, "Übungsweg")
+                    guard e.fällig else { continue }
                     aufnehmen(z.fach, z.titel, "Übungsweg", .übungsweg(z.id), bezug: Zielweg.Teil.allCases.map { journal.nächste(z.id, $0).nummer })
                 }
             }
@@ -198,6 +255,8 @@ public struct Wiederblick: Equatable, Sendable {
                     for nr in serie.meldungen.indices {
                         guard let p = h.sprache.poststand(serie.id, nummer: nr, ort: k, jetzt: jetzt) else { continue }
                         if p.stand == .zeitUnklar { unsicher = true }
+                        vormerken(h.sprache.nachrichtentermin(serie.id, nummer: nr, ort: k, jetzt: jetzt)?.ab,
+                                 fach, serie.titel, "Nachricht \(nr + 1) auf Deutsch weitergeben")
                         if p.stand == .fällig {
                             aufnehmen(fach, serie.titel, "Nachricht \(nr + 1) auf Deutsch weitergeben",
                                       .nachricht(serie.id, nr), bezug: [p.index])
@@ -212,10 +271,17 @@ public struct Wiederblick: Equatable, Sendable {
                                   .satz(s.code), weiter: satz == .offen, bezug: [h.sprache.letzterIndex(s)])
                     }
                     if satz == .zeitUnklar { unsicher = true }
+                    if case .warten(let ab) = satz { vormerken(ab, fach, thema, "Sätze bauen") }
+                    if satz == .nochmals {
+                        vormerken(h.sprache.satztermin(s, jetzt: jetzt)?.ab, fach, thema, "Sätze bauen")
+                    }
                     for r in Sprachjournal.Richtung.allCases {
                         switch h.sprache.stand(s, r, jetzt: jetzt) {
                         case .fällig: aufnehmen(fach, thema, "Wortkarte · " + r.titel, .wort(s.code, r), bezug: [h.sprache.letzterIndex(s, richtung: r)])
                         case .zeitUnklar: unsicher = true
+                        case .warten(let ab): vormerken(ab, fach, thema, "Wortkarte · " + r.titel)
+                        case .nochmals:
+                            vormerken(h.sprache.worttermin(s, r, jetzt: jetzt)?.ab, fach, thema, "Wortkarte · " + r.titel)
                         default: break
                         }
                     }
@@ -224,6 +290,7 @@ public struct Wiederblick: Equatable, Sendable {
         }
         for v in h.lektionen.plan(k, klasse, jetzt: jetzt) {
             if v.termin == nil { unsicher = true }
+            vormerken(v.termin, v.eintrag.lektion.fach, v.eintrag.lektion.titel, "Lektionscheck")
             if v.fällig {
                 let l = v.eintrag.lektion
                 aufnehmen(l.fach, l.titel, "Lektionscheck", .lektion(l.id), bezug: [v.eintrag.id])
@@ -232,6 +299,7 @@ public struct Wiederblick: Equatable, Sendable {
         for b in h.freiheft.blätter.reversed() where b.id.ort == k && b.frage.klasse == klasse && b.fertig {
             guard h.freiheft.letztes(b.id.ziel, ort: k)?.id == b.id else { continue }
             guard let ab = h.freiheft.nächsterTag(b, jetzt: jetzt) else { unsicher = true; continue }
+            vormerken(ab, b.frage.fach, b.frage.titel, "Kurzaufgabe")
             if jetzt >= ab { aufnehmen(b.frage.fach, b.frage.titel, "Kurzaufgabe", .kurz(b.id.ziel), bezug: [b.id.nummer]) }
         }
         // Ein Tagesblatt, die Kurzaufgabe und die andere Anwendung haben
@@ -245,6 +313,11 @@ public struct Wiederblick: Equatable, Sendable {
             for idee in h.tagesideen(wege, jetzt: jetzt) {
                 let frage = idee.weg.frage
                 if idee.zeitOffen { unsicher = true }
+                if aktiv == nil { vormerken(idee.tagesfrist, frage.fach, frage.titel, "Tagesziel") }
+                if let a = idee.wiederaufnahme, a.belegtIn == nil,
+                   h.freiheft.letztes(idee.id, ort: k)?.fertig == true {
+                    vormerken(a.ab, frage.fach, frage.titel, "Andere Anwendung nach der Kurzaufgabe")
+                }
                 if aktiv == nil, idee.tageszielFällig {
                     aufnehmen(frage.fach, frage.titel, "Tagesziel", .tag(idee.id), bezug: [h.tagesheft.letzterEintrag(k, ziel: idee.id)?.id.nummer ?? 0])
                 }
@@ -266,10 +339,11 @@ public struct Wiederblick: Equatable, Sendable {
                 aufnehmen(.mathematik, fall.titel, "Matheatelier · andere Zahlen", .atelier(b.nächstes))
             }
         }
-        if (0..<3).compactMap({ h.atelier.blatt(k, klasse, $0) }).contains(where: {
-            !h.atelier.uhrStimmt($0.ziel, jetzt: jetzt)
-        }) {
-            unsicher = true
+        for b in (0..<3).compactMap({ h.atelier.blatt(k, klasse, $0) }) {
+            guard h.atelier.uhrStimmt(b.ziel, jetzt: jetzt) else { unsicher = true; continue }
+            if let fall = b.nächstes.fall {
+                vormerken(b.ab, .mathematik, fall.titel, "Matheatelier · andere Zahlen")
+            }
         }
         var jahre = Set<String>()
         for b in h.jahresmappe.blätter.reversed() where b.id.ort == k && b.aufgabe.stufe == klasse {
@@ -279,13 +353,19 @@ public struct Wiederblick: Equatable, Sendable {
                 aufnehmen(b.aufgabe.fach, b.aufgabe.titel,
                           b.phase == .pause ? "Zweiter Jahresauftrag" : "Jahresauftrag", .jahr(b.id))
             case .zeitOffen: unsicher = true
-            default: break
+            case .inTagen:
+                vormerken(h.jahresmappe.termin(b.id, jetzt: jetzt), b.aufgabe.fach, b.aufgabe.titel,
+                         b.phase == .pause ? "Zweiter Jahresauftrag" : "Jahresauftrag")
+            case nil: break
             }
         }
         for b in h.forschen.abschlüsse.reversed() where b.id.ort == k && b.runde.fall.klasse == klasse {
             let f = b.runde.fall
             guard h.forschen.letzter(k, f.id)?.id == b.id else { continue }
             switch h.forschen.stand(k, f.id, jetzt: jetzt) {
+            case .warten(let ab): vormerken(ab, f.fach, f.titel, "Forscherfall")
+            case .nochmals:
+                vormerken(h.forschen.termin(k, f.id, jetzt: jetzt)?.ab, f.fach, f.titel, "Forscherfall")
             case .fällig: aufnehmen(f.fach, f.titel, "Forscherfall", .forschen(f.id), bezug: [b.id.nummer])
             case .zeitUnklar: unsicher = true
             default: break
@@ -296,6 +376,7 @@ public struct Wiederblick: Equatable, Sendable {
             guard h.fallheft.letzter(k, id.code)?.blatt.id == id, let s = Lernstation.finden(id.code),
                   s.klasse == klasse, s.passt(in: k) else { continue }
             switch h.fallheft.stand(k, id.code, jetzt: jetzt) {
+            case .warten(let ab): vormerken(ab, s.fach, s.begriff ?? s.titel, "Fall noch einmal lösen")
             case .fällig: aufnehmen(s.fach, s.begriff ?? s.titel, "Fall noch einmal lösen", .fallprobe(s.code), bezug: [id.nummer])
             case .zeitUnklar: unsicher = true
             default: break
@@ -305,6 +386,9 @@ public struct Wiederblick: Equatable, Sendable {
             let s = b.blatt.station
             guard h.stationen.letzter(k, s.code)?.id == b.id else { continue }
             switch h.stationen.stand(k, s.code, jetzt: jetzt) {
+            case .warten(let ab): vormerken(ab, s.fach, s.titel, "Lernstation")
+            case .nochmals:
+                vormerken(h.stationen.termin(k, s.code, jetzt: jetzt), s.fach, s.titel, "Lernstation")
             case .fällig: aufnehmen(s.fach, s.titel, "Lernstation", .station(s.code), bezug: [b.id.nummer])
             case .zeitUnklar: unsicher = true
             default: break
@@ -316,7 +400,9 @@ public struct Wiederblick: Equatable, Sendable {
                 guard journal.letzter(k, c)?.blatt.id == e.blatt.id,
                       journal.blatt(k, c) == nil, let s = Lernstation.finden(c),
                       s.klasse == klasse, s.passt(in: k) else { continue }
-                if journal.termin(k, c, jetzt: jetzt) == nil { unsicher = true }
+                let ab = journal.termin(k, c, jetzt: jetzt)
+                if ab == nil { unsicher = true }
+                vormerken(ab, s.fach, s.titel, "Zwei Aufgaben")
                 if journal.fällig(k, c, jetzt: jetzt) {
                     aufnehmen(s.fach, s.titel, "Zwei Aufgaben", .paar(c), bezug: [e.blatt.id.nummer])
                 }
@@ -328,10 +414,12 @@ public struct Wiederblick: Equatable, Sendable {
             let kompass = Lernkompass(heft: h, jetzt: jetzt)
             let inArbeit = h.pausierteSpielkarten
             if kompass.zeitUnklar { unsicher = true }
-            for t in kompass.themen where t.fällig {
+            for t in kompass.themen {
                 let a = t.letzte
                 guard a.kanton == k, a.karte.stufe == klasse, !inArbeit.contains(a.karte.id),
                       Lernkompass.aktiv(a.karte) else { continue }
+                vormerken(t.fälligAb, t.lektion.fach, t.lektion.titel, "Spielkarte")
+                guard t.fällig else { continue }
                 aufnehmen(t.lektion.fach, t.lektion.titel, "Spielkarte", .karte(a.karte.id), bezug: [a.anzeigeSchritt])
             }
         }
@@ -340,7 +428,11 @@ public struct Wiederblick: Equatable, Sendable {
         for g in Denkgebiet.allCases {
             let id = h.denkbuch.kennung(g, ort: k.rawValue, klasse: klasse)
             guard h.denkbuch.fertig(id) else { continue }
-            if h.denkbuch.frist(id, jetzt: jetzt) == nil { unsicher = true }
+            let sicher = h.denkbuch.frist(id, jetzt: jetzt) != nil
+            if !sicher { unsicher = true }
+            // Nach einem Uhrbruch ist ein freiwilliger Vorschlag möglich,
+            // aber der Zeitpunkt dafür ist kein belegter Lernabstand.
+            vormerken(h.denkbuch.vorschlagAb(id, jetzt: jetzt), g.fach, g.titel, "Noch einmal anders", anzeigen: sicher)
             if h.denkbuch.wiederholungFällig(id, jetzt: jetzt) {
                 aufnehmen(g.fach, g.titel, "Noch einmal anders · dieselben drei Aufgaben", .denk(id))
             }
@@ -354,6 +446,9 @@ public struct Wiederblick: Equatable, Sendable {
         punkte = ordnung + rest
         anwendungen = transfer
         zeitUnklar = unsicher
+        nächsterWechsel = nächster
+        zuerst = erster
+        ausblicke = proFach
     }
 }
 

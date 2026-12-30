@@ -650,4 +650,48 @@ struct ElternberichtTests {
         let nurWerkstatt = try #require(h.bericht(teile: [.termine]))
         #expect(!nurWerkstatt.contains("Übungstermin offen") && !nurWerkstatt.contains(code))
     }
+
+    @Test func widerrufSperrtAlteLeseExportUndLoeschauftraegeSofort() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try speicher(basis)
+        let h = try eintragen(ort)
+        try await prüfeWiderruf(Reiseablage.gemeinsam, basis, ort, h)
+    }
+
+    // Derselbe Stand und dieselbe Figur bleiben erhalten. Die Sperre muss
+    // bereits innerhalb der ersten Minute wirken, auch nach neuer Freigabe.
+    private func prüfeWiderruf(_ ablage: isolated Reiseablage, _ basis: URL,
+                               _ ort: Reisespeicher, _ h: Lernreise) throws {
+        let stand = Reisezeichen()
+        var buch = Buchfreigabe()
+        let wert = buch.anfordern(stand, pfad: [])
+        let frage = try #require(wert)
+        buch.antwort(frage, bestätigt: true, aktiv: true, stand: stand, pfad: [])
+        let alt = try #require(buch.sitzung)
+        let ausgabe = try #require(Buchauftrag(profil: .fuchs, zweck: .export([.lektionen]), sitzung: alt))
+        let löschen = try #require(Buchauftrag(profil: .fuchs, zweck: .zurücksetzen, sitzung: alt))
+        buch.abbrechen()
+        let neueFrage = buch.anfordern(stand, pfad: [])
+        let neu = try #require(neueFrage)
+        buch.antwort(neu, bestätigt: true, aktiv: true, stand: stand, pfad: [])
+        let frisch = try #require(buch.sitzung)
+        #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try ablage.öffnen(in: basis, für: .fuchs, freigabe: alt) { daten in
+                Issue.record("Lesen trotz geschlossener Sitzung")
+                return daten.base64EncodedString()
+            }
+        }
+        #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try ablage.ausgeben(ort, erwartet: h, auftrag: ausgabe)
+        }
+        #expect(throws: Reisespeicher.Fehler.geändert) {
+            try ablage.entfernen(ort, erwartet: .bereit(h), auftrag: löschen)
+        }
+        #expect(ContinuousClock.now < alt.ende)
+        #expect(try ort.laden() == h)
+        let erlaubt = try #require(Buchauftrag(profil: .fuchs, zweck: .export([.lektionen]), sitzung: frisch))
+        let text = try ablage.ausgeben(ort, erwartet: h, auftrag: erlaubt)
+        #expect(text.contains("Lektionschecks · Freiwillige"))
+    }
 }

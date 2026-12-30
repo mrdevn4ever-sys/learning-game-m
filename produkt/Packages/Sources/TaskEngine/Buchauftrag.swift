@@ -48,11 +48,13 @@ public final class Buchauftrag: Sendable {
     }
 
     private let erlaubnis = Einmal()
+    private let sitzung: Buchfreigabe.Sitzung
 
     public init?(profil: Bildprofil, zweck: Zweck, sitzung: Buchfreigabe.Sitzung?,
                  jetzt: ContinuousClock.Instant = .now) {
         if case .export(let teile) = zweck, teile.isEmpty { return nil }
         guard let sitzung, sitzung.gültig(für: profil, jetzt: jetzt) else { return nil }
+        self.sitzung = sitzung
         ende = sitzung.ende
         self.profil = profil
         self.zweck = zweck
@@ -65,11 +67,13 @@ public final class Buchauftrag: Sendable {
     /// Der endgültige Dateizugriff und der Abbruch sind gegeneinander gesperrt.
     func einmal(für figur: String, zweck: Zweck, _ ausführen: () throws -> Void) throws {
         try erlaubnis.ausführen {
-            guard !Task.isCancelled, profil.rawValue == figur,
-                  self.zweck == zweck, ContinuousClock.now < ende else {
-                throw Reisespeicher.Fehler.geändert
+            try sitzung.verwenden {
+                guard !Task.isCancelled, profil.rawValue == figur,
+                      self.zweck == zweck else {
+                    throw Reisespeicher.Fehler.geändert
+                }
+                try ausführen()
             }
-            try ausführen()
         }
     }
 }
@@ -79,10 +83,18 @@ public final class Buchauftrag: Sendable {
 public final class Berichtsübergabe: @unchecked Sendable {
     private let sperre = NSLock()
     private let ende: ContinuousClock.Instant
+    private let sitzung: Buchfreigabe.Sitzung?
     private var inhalt: Data?
 
     public init(text: String, ende: ContinuousClock.Instant) {
         self.ende = ende
+        sitzung = nil
+        inhalt = Data(text.utf8)
+    }
+
+    public init(text: String, sitzung: Buchfreigabe.Sitzung) {
+        self.sitzung = sitzung
+        ende = sitzung.ende
         inhalt = Data(text.utf8)
     }
 
@@ -94,7 +106,13 @@ public final class Berichtsübergabe: @unchecked Sendable {
                 inhalt = nil
                 throw CocoaError(.userCancelled)
             }
-            return kopieren(daten)
+            guard let sitzung else { return kopieren(daten) }
+            do {
+                return try sitzung.verwenden { kopieren(daten) }
+            } catch {
+                inhalt = nil
+                throw CocoaError(.userCancelled)
+            }
         }
     }
 }

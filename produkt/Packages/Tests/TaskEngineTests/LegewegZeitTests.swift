@@ -3,6 +3,25 @@ import Foundation
 import Testing
 
 struct LegewegZeitTests {
+    @Test func vorschauDerZuggeschichteErstNachEinerPassendenAbgabe() throws {
+        for k in Reisekanton.allCases {
+            var h = Lernreise()
+            if h.kanton != k { try #require(h.anwenden(.profil(k, 1), zeit: 99) == true) }
+            try schritt([.öffnen(.start), .bestätigen(15, .tastatur), .schliessen], heft: &h, zeit: 100)
+            let vorher = Wiederblick(h, jetzt: 86_499)
+            let v = try #require(vorher.ausblick(.mathematik))
+            #expect(v.ab == 86_500 && vorher.anwendungen.isEmpty)
+            #expect(v.thema == Legeweg.Aufgabe.zug.titel)
+            let jetzt = Wiederblick(h, jetzt: v.ab)
+            #expect(jetzt.anwendungen.map(\.weg) == [.zuggeschichte] && jetzt.ausblick() == nil)
+            try schritt([.öffnen(.zug), .bereitstellen, .hoch, .bestätigen(nil, .ohneZahl), .schliessen],
+                         heft: &h, zeit: 86_502)
+            #expect(Wiederblick(h, jetzt: 86_503).nächsterWechsel == nil)
+            try schritt([.öffnen(.start), .bestätigen(14, .tastatur), .schliessen], heft: &h, zeit: 86_504)
+            #expect(Wiederblick(h, jetzt: 86_505).ausblick() == nil)
+        }
+    }
+
     private func schritt(_ aktionen: [Legeweg.Aktion], heft: inout Lernreise, zeit: Int64) throws {
         for a in aktionen {
             try #require(heft.anwenden(.legewegV1(a), zeit: zeit) == true)

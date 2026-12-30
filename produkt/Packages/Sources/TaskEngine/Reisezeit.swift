@@ -55,6 +55,17 @@ public struct Reisezeit: Codable, Equatable, Sendable {
         fileprivate let tag: Date
     }
 
+    /// Für eine neue Eingabe zählt die verbleibende Lernzeit auch dann,
+    /// wenn die Ansicht den Timer noch nicht verarbeitet hat. Der laufende
+    /// Abschnitt ist bereits verbucht und kommt deshalb zum Rest hinzu.
+    public func eingabeErlaubt(im abschnitt: Abschnitt?, seit beginn: ContinuousClock.Instant?,
+                               jetzt: ContinuousClock.Instant = .now) -> Bool {
+        guard let rest else { return true }
+        guard let abschnitt, let beginn, jetzt >= beginn,
+              tag == abschnitt.tag, sekunden == abschnitt.vorher + abschnitt.dauer else { return false }
+        return jetzt < beginn.advanced(by: .seconds(abschnitt.dauer + rest))
+    }
+
     /// Nur der laufende Abschnitt kann zurückgebucht werden. Die Dauer
     /// stammt aus der monotonen Prozessuhr, nie aus einer Texteingabe.
     public mutating func pausieren(_ abschnitt: Abschnitt, aktiv: TimeInterval) {

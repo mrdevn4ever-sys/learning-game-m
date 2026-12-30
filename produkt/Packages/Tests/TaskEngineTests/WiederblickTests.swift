@@ -3,6 +3,125 @@ import Testing
 @testable import TaskEngine
 
 struct WiederblickTests {
+    @Test func kommendeLektionschecksBleibenBeiKlasseFachUndKanton() throws {
+        for ort in Reisekanton.allCases {
+            for stufe in 1...6 {
+                var h = Lernreise()
+                if ort != h.kanton || stufe != h.stufe { try schritt(&h, .profil(ort, stufe)) }
+                var zeit: Int64 = 100
+                for fach in h.fächer {
+                    let angebot = Lernmaterial.fachthemen(fach: fach, stufe: stufe, kanton: ort)
+                    let l = try #require(angebot.first)
+                    let revision = h.lektionen.revision
+                    try schritt(&h, .lektionscheckV1(ort, stufe, revision, l.id, .schritt, 1), zeit)
+                    zeit += 1
+                }
+                let alt = h
+                let vor = plan(h, tag + 99)
+                #expect(vor.punkte.isEmpty && vor.nächsterWechsel == tag + 100)
+                for (index, fach) in h.fächer.enumerated() {
+                    let termin = try #require(vor.ausblick(fach))
+                    #expect(termin.ab == tag + 100 + Int64(index))
+                    #expect(termin.bezeichnung.contains(fach.titel) && termin.art == "Lektionscheck")
+                    let jetzt = plan(h, termin.ab)
+                    let punkt = try #require(jetzt.bereich(fach).first)
+                    #expect(punkt.titel == termin.thema && punkt.art == termin.art)
+                    #expect(jetzt.ausblick(fach) == nil)
+                    #expect(jetzt.nächsterWechsel == (index + 1 < h.fächer.count ? termin.ab + 1 : nil))
+                }
+                #expect(h == alt)
+                try schritt(&h, .profil(ort == .bern ? .luzern : .bern, stufe), zeit)
+                #expect(plan(h, tag + 99).ausblick() == nil)
+            }
+        }
+    }
+
+    @Test func anstehendeKartenVerbergenDieAntwortUndWechselnDieRichtung() throws {
+        let code = "FS1E.1.A.1.a"
+        var h = Lernreise()
+        try schritt(&h, .profil(.luzern, 3))
+        try schritt(&h, .spracheV1(.luzern, 3, 1, .karte(code, .schreiben, .aufgedeckt)))
+        try schritt(&h, .spracheV1(.luzern, 3, 2, .karte(code, .verstehen, .gleich)), 101)
+        let vorher = plan(h, 100 + tag - 1)
+        let eins = try #require(vorher.ausblick())
+        #expect(eins.ab == 100 + tag && eins.fach == .englisch)
+        #expect(eins.thema.contains("Bewegungsspiel") && eins.art.contains("Selbst schreiben"))
+        #expect(!eins.bezeichnung.contains(code) && !eins.bezeichnung.contains("berühren"))
+        #expect(!eins.bezeichnung.localizedStandardContains("touch"))
+        #expect(vorher.ausblick(.franzoesisch) == nil)
+        let jetzt = plan(h, eins.ab)
+        let zwei = try #require(jetzt.ausblick(.englisch))
+        #expect(jetzt.punkte.map(\.weg) == [.wort(code, .schreiben)])
+        #expect(zwei.art.contains("Verstehen") && zwei.ab == 101 + 3 * tag)
+        #expect(plan(h, zwei.ab).nächsterWechsel == nil)
+        try schritt(&h, .profil(.luzern, 1), 102)
+        #expect(plan(h, 102).ausblick() == nil)
+    }
+
+    @Test func offenesSatzpaarBietetKeinenTerminVorDemAbschluss() throws {
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        var h = Lernreise()
+        try schritt(&h, .profil(.luzern, 3))
+        for i in 1...3 {
+            var r = try #require(h.sprache.satzbeginn(s))
+            let wert = r.abschliessen("", nachschauen: true)
+            let zug = try #require(wert)
+            let zeit = 100 + Int64(i)
+            try schritt(&h, .spracheV1(.luzern, 3, i, zug), zeit)
+            let p = plan(h, zeit)
+            if i == 2 {
+                let v = try #require(p.ausblick())
+                #expect(v.ab == zeit + tag && v.art == "Sätze bauen")
+                #expect(v.thema.contains("Bewegungsspiel") && !v.bezeichnung.contains(s.code))
+            } else {
+                #expect(p.punkte.first?.fortsetzen == true && p.ausblick() == nil)
+                #expect(p.nächsterWechsel == nil)
+            }
+        }
+    }
+
+    @Test func offeneUndFaelligeTageszieleSindKeineVorschau() throws {
+        for k in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var h = Lernreise()
+                if k != h.kanton || klasse != h.stufe { try schritt(&h, .profil(k, klasse)) }
+                let w = try #require(Tagesweg.angebot(k, klasse: klasse).first)
+                let id = h.tagesheft.nächstes(w, art: .einstieg)
+                try schritt(&h, .tageszielV1(id, .beginnen))
+                #expect(plan(h, 100).ausblick() == nil)
+                try schritt(&h, .tageszielV1(id, .vergleichen))
+                try schritt(&h, .tageszielV1(id, .einschätzen(.üben)))
+                let vor = try #require(plan(h, 99 + tag).ausblick())
+                #expect(vor.ab == tag + 100 && vor.thema == w.frage.titel)
+                #expect(vor.fach == w.frage.fach && vor.art == "Tagesziel")
+                #expect(plan(h, vor.ab).ausblick() == nil)
+            }
+        }
+    }
+
+    @Test func nurBelegteTermineAuchBeiFrueherStationUndEigenerWerkstatt() throws {
+        var h = Lernreise()
+        let code = "MA.1.A.4.a"
+        try schritt(&h, .werkstattV1("nmg-1-fruchtteller-forschen-v1", .tag))
+        for zeit: Int64 in [101, 102] {
+            let id = h.stationen.nächste(.luzern, code)
+            let aktionen: [Stationsjournal.Schritt] = [.öffnen, .zurFrage, .abgeben(.zahl(zeit == 101 ? .anderer : .passend))]
+            for z in aktionen { try schritt(&h, .stationV1(id, z), zeit) }
+        }
+        let planVorher = plan(h, 99 + tag)
+        #expect(planVorher.ausblick()?.art == "Meine Werkstätten")
+        #expect(planVorher.ausblick(.nmg)?.ab == 100 + tag)
+        #expect(planVorher.ausblick(.mathematik)?.ab == 101 + tag)
+        #expect(plan(h, 100 + tag).nächsterWechsel == 101 + tag)
+        #expect(plan(h, 101 + tag).ausblick() == nil)
+        let rücksprung = plan(h, 90)
+        #expect(rücksprung.zeitUnklar && rücksprung.nächsterWechsel == nil)
+        for zeit: Int64 in [0, .min, .max, 253_402_300_800] {
+            let p = plan(h, zeit)
+            #expect(p.ausblick() == nil && p.nächsterWechsel == nil)
+        }
+    }
+
     @Test func dreiWegeEinerKarteSagenThemaUndArtOhneKennungAn() throws {
         var h = Lernreise()
         let code = "FS1E.1.A.1.a"

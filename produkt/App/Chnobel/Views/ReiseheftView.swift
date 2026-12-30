@@ -158,6 +158,9 @@ struct ReiseheftView: View {
     }
     private var erschöpft: Bool { abschnitt == nil && bookmark.zeit.rest == 0 }
     private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern && !zugang.pausiert && !unterbrochen && !entfernen }
+    private var lernzeitOffen: Bool {
+        bereit && phase == .active && bookmark.zeit.eingabeErlaubt(im: abschnitt, seit: beginn)
+    }
     @State private var warning: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.horizontalSizeClass) private var width
@@ -239,13 +242,19 @@ struct ReiseheftView: View {
                 Group {
                     switch station {
                     case .lernreise:
-                        LernreiseView(profil: profile, basis: basis, auftrag: .lernen(reisebuchÖffnen),
-                                      reisewunsch: bookmark.weg, rechenstart: rechenstart)
+                        let kind = profile
+                        let kennung = pausenkennung
+                        LernreiseView(profil: kind, basis: basis, auftrag: .lernen(reisebuchÖffnen),
+                                      reisewunsch: bookmark.weg, rechenstart: rechenstart,
+                                      eingabeErlaubt: {
+                                          kind == profile && kennung == pausenkennung &&
+                                              path == [.lernreise] && lernzeitOffen
+                                      })
                             .environment(\.zeitpause, zeitpuffer)
                     case .rechnen:
                         let kind = profile
                         Phase0RootView(profile: kind, rechenreise: { ziel in
-                            guard kind == profile, path == [.rechnen], bereit, phase == .active else { return }
+                            guard kind == profile, path == [.rechnen], lernzeitOffen else { return }
                             bookmark.seiten[kind] = .lernreise
                             persist()
                             guard loaded else { return }
@@ -456,7 +465,7 @@ struct ReiseheftView: View {
         ForEach(Reiseweg.allCases, id: \.self) { weg in
             let selected = bookmark.weg == weg
             Button {
-                guard bereit, phase == .active, bookmark.weg != weg else { return }
+                guard lernzeitOffen, bookmark.weg != weg else { return }
                 bookmark.weg = weg
                 persist()
             } label: {
@@ -554,7 +563,7 @@ struct ReiseheftView: View {
     }
 
     private func open(_ station: Station) {
-        guard bereit, phase == .active else { return }
+        guard lernzeitOffen else { return }
         rechenstart = nil
         bookmark.seiten[profile] = station
         persist()

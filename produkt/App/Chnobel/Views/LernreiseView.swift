@@ -1,3 +1,4 @@
+import Combine
 import CryptoKit
 import LocalAuthentication
 import Security
@@ -44,6 +45,7 @@ struct LernreiseView: View {
     let auftrag: Auftrag
     var reisewunsch: Reiseweg? = nil
     var rechenstart: Rechenstart? = nil
+    var eingabeErlaubt: @MainActor () -> Bool = { false }
     @State private var rechenwahlErledigt = false
     @State private var ausflug = false
     @State private var verdeckt = false
@@ -1904,7 +1906,10 @@ struct LernreiseView: View {
     /// Erst lokal sichern, dann die bestätigte Rückmeldung zeigen.
     private func ändern(_ aktion: Lernreise.Aktion, danach: String? = nil, lernhilfe: Lernlektion? = nil,
                         ton: (Kartenstimme.Bezug, String, String)? = nil) {
-        guard sitzung == nil, status == .bereit, !beschäftigt, let ort = schreibort else {
+        // Auch ein noch sichtbares Blatt kann nach dem Zeitstopp einen
+        // Tastendruck liefern. Bereits angenommene Sicherungen laufen weiter.
+        guard sitzung == nil, phase == .active, eingabeErlaubt(),
+              status == .bereit, !beschäftigt, let ort = schreibort else {
             if case .kapitelfrageV1 = aktion { kapitelFehler = true }
             return
         }
@@ -2017,7 +2022,7 @@ struct LernreiseView: View {
                     let text = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: stand, auftrag: aufgabe)
                     guard sichtbar, abfrage === kontext, phase == .active else { schliessen(); return }
                     guard let sitzung, sitzung.gültig(für: profil) else { schliessen(); return }
-                    export = Reisedokument(text: text, ende: sitzung.ende)
+                    export = Reisedokument(text: text, sitzung: sitzung)
                     exportieren = true
                 }
             } catch {
@@ -2181,8 +2186,8 @@ private struct Reisedokument: FileDocument {
     static var readableContentTypes: [UTType] { [.plainText] }
     private let puffer: Berichtsübergabe
 
-    init(text: String, ende: ContinuousClock.Instant) {
-        puffer = Berichtsübergabe(text: text, ende: ende)
+    init(text: String, sitzung: Buchfreigabe.Sitzung) {
+        puffer = Berichtsübergabe(text: text, sitzung: sitzung)
     }
 
     init(configuration: ReadConfiguration) throws {
@@ -3122,6 +3127,14 @@ private struct Wiederleiste: View {
     @State private var offen = false
     @State private var fach: Reisefach?
     @State private var anzahl = 6
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.timeZone) private var zeitzone
+    @State private var anker = Date()
+
+    private struct Wechsel: Equatable {
+        let anker: Date
+        let ab: Int64?
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -3144,14 +3157,37 @@ private struct Wiederleiste: View {
             .accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
             .accessibilityIdentifier("rueckblick-oeffnen")
             if offen {
-                TimelineView(.periodic(from: .now, by: 60)) { t in
-                    liste(Wiederblick(heft, jetzt: Int64(t.date.timeIntervalSince1970)))
+                TimelineView(.periodic(from: anker, by: 60)) { _ in
+                    let plan = Wiederblick(heft, jetzt: Int64(Date().timeIntervalSince1970))
+                    let ab = phase == .active ? plan.nächsterWechsel : nil
+                    liste(plan)
+                        .task(id: Wechsel(anker: anker, ab: ab)) {
+                            guard let ab else { return }
+                            let rest = Date(timeIntervalSince1970: TimeInterval(ab)).timeIntervalSinceNow
+                            if rest > 0 {
+                                do { try await Task.sleep(for: .seconds(rest)) } catch { return }
+                            }
+                            guard !Task.isCancelled, phase == .active, offen else { return }
+                            anker = Date()
+                        }
+                }
+                .onChange(of: phase) { _, neu in
+                    if neu == .active { anker = Date() }
+                }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                    anker = Date()
                 }
             }
         }
         .padding(.horizontal, 16).padding(.vertical, 5)
         .background(.background, in: RoundedRectangle(cornerRadius: 17))
         .privacySensitive()
+    }
+
+    private func vorschau(_ termin: Wiederblick.Ausblick) -> String {
+        let format = Date.FormatStyle(date: .long, time: .standard, locale: Locale(identifier: "de_CH"), timeZone: zeitzone)
+        let datum = Date(timeIntervalSince1970: TimeInterval(termin.ab)).formatted(format)
+        return "Wieder üben ab " + datum + " · " + termin.bezeichnung
     }
 
     @ViewBuilder private func liste(_ plan: Wiederblick) -> some View {
@@ -3161,7 +3197,15 @@ private struct Wiederleiste: View {
         let aktiv = fach.flatMap { fächer.contains($0) ? $0 : nil }
         let punkte = plan.bereich(aktiv)
         let anwendungen = plan.anwendungen.filter { aktiv == nil || $0.fach == aktiv }
-        ton.deutsch("Übersicht hören", plan.ansage(aktiv), id: "rueckblick-plan")
+        let nachher = plan.ausblick(aktiv).map { vorschau($0) }
+        let ansage = plan.ansage(aktiv) + (nachher.map { " " + $0 + "." } ?? "")
+        ton.deutsch("Übersicht hören", ansage, id: "rueckblick-plan")
+        if let nachher {
+            Label(nachher, systemImage: "calendar")
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("rueckblick-ausblick")
+        }
         if plan.zeitUnklar {
             Text("Bei einigen Aufgaben ist die Uhrzeit unklar. Dafür zeigen wir keinen Termin. Du kannst jederzeit üben.")
                 .font(.callout).accessibilityIdentifier("rueckblick-uhr")

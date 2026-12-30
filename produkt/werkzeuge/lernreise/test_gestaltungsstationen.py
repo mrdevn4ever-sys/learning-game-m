@@ -1,4 +1,5 @@
 from copy import deepcopy
+import re
 import unittest
 
 import gestaltungsstationen as n
@@ -15,6 +16,53 @@ class Gestaltungsstationen(unittest.TestCase):
         self.assertEqual(len(self.daten), 95)
         for i, path in enumerate(n.ZIELE, 1):
             self.assertEqual(path.read_bytes(), n.erzeugen(self.daten, i).encode())
+
+    def station(self, code):
+        return next(t for t in self.daten if t["code"] == code)
+
+    def test_beobachtung_auch_ohne_wolke(self):
+        t = self.station("BG.1.A.2.2c")
+        self.assertIn("Wolke weg", t["beispiel"])
+        self.assertRegex(t["auftrag"], r"Wolke.*zu sehen.*Dach.*ohne Wolke")
+        self.assertNotIn("Skizziere die Wolke auf jedem Foto", t["auftrag"])
+
+    def test_karussell_mit_zwei_zahnzahlen(self):
+        t = self.station("TTG.2.B.1.4d")
+        text = t["beispiel"]
+        self.assertRegex(text, r"Motor.*\d+ Zähnen.*\d+ Zähnen am Drehteller")
+        self.assertRegex(text, r"zweimal.*einmal")
+        motor, teller, vorbei = map(int, re.findall(r"(\d+) Zähne", text))
+        self.assertGreater(teller, motor)
+        self.assertEqual(2 * motor, vorbei)
+        self.assertEqual(vorbei, teller)
+        self.assertTrue(any(f"{motor} und {teller} Zähnen" in idee for idee in t["ideen"]))
+
+    def test_zwei_berge_mit_eigenem_umriss(self):
+        t = self.station("TTG.2.D.1.1a")
+        self.assertRegex(t["auftrag"], r"zwei Blätter.*auf jedes Blatt einen Berg.*beide Berge")
+
+    def test_flechtmuster_wechselt_in_jeder_reihe(self):
+        t = self.station("TTG.2.D.1.4a")
+        self.assertIn("vier Streifen quer", t["auftrag"])
+        fehler, korrektur = t["beispiel"].split(".", 1)
+        self.assertIn("ersten beiden Reihen", fehler)
+        starts = re.findall(r"\b(?:oben|unten)\b", korrektur)
+        self.assertEqual(len(starts), 4)
+        self.assertEqual(starts[0], "oben")
+        for vorher, danach in zip(starts, starts[1:]):
+            self.assertNotEqual(vorher, danach)
+
+    def test_schwammdruck_mit_zweiter_probe(self):
+        t = self.station("TTG.2.D.1.5a")
+        self.assertIn("vier Ränder", t["merkmal"])
+        self.assertRegex(t["beispiel"], r"zweiten.*weniger Farbe.*vier Ränder")
+
+    def test_beide_fransenplaene_enden_vor_der_linie(self):
+        t = self.station("TTG.2.E.1.2a")
+        self.assertIn("Nur die Lehrperson schneidet", t["auftrag"])
+        for idee in t["ideen"]:
+            with self.subTest(idee=idee):
+                self.assertRegex(idee, r"kurz vor der .*Linie")
 
     def test_keine_fremden_oder_doppelten_stufen(self):
         for code in ("BG.1.A.2.2d", "BG.1.B.1.1z", "TTG.2.B.1.2a", self.gruppen[0][1]["code"]):

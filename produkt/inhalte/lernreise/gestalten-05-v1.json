@@ -352,7 +352,7 @@
     "merkmal": "Liegt das Rad mit mehr Zähnen in meinem Plan am langsameren Drehteller?",
     "tipp": "Suche zuerst die Stelle, an der die Drehung beginnt.",
     "schritt": "Wie viele Zähne kommen bei einer Runde am Berührungspunkt vorbei?",
-    "beispiel": "Der Motor dreht das Rad mit 12 Zähnen zweimal. Dann sind 24 Zähne vorbeigelaufen. Das grosse Rad am Teller dreht sich also nur einmal.",
+    "beispiel": "Am Motor sitzt ein Rad mit 12 Zähnen. Es greift direkt in das Rad mit 24 Zähnen am Drehteller. Dreht sich das kleine Rad zweimal, laufen 24 Zähne am Berührungspunkt vorbei. Der Drehteller dreht sich dabei einmal.",
     "frage": "Zwei verzahnte Räder haben je 20 Zähne. Wie oft dreht sich das zweite, wenn das erste drei Runden macht?",
     "antworten": [
       "Es dreht sich dreimal.",
@@ -618,7 +618,7 @@
     "titel": "Berge aus zwei Rissen",
     "ziel": "Du reisst Papier unter Anleitung so, dass der Rand einer geplanten Linie folgt.",
     "wissen": "Eine Reisskante entsteht beim Trennen mit den Händen. Greifst du nah am Riss, kannst du seine Richtung leichter ändern.",
-    "auftrag": "Zeichne einen Berg auf dünnes Papier. Lass dir von der Lehrperson zeigen, wie du den Umriss reissen kannst. Probiere es zweimal und lege aus beiden Bergen eine Landschaft.",
+    "auftrag": "Nimm zwei Blätter dünnes Papier. Zeichne auf jedes Blatt einen Berg. Lass dir von der Lehrperson zeigen, wie du am Umriss entlang reissen kannst. Reisse beide Berge aus. Lege daraus eine Landschaft.",
     "ideen": [
       "Ich zeichne einen breiten Hügel und reisse in kleinen Bögen.",
       "Ich zeichne einen spitzen Berg und ändere am Gipfel die Richtung."
@@ -718,7 +718,7 @@
     "merkmal": "Wechseln sich oben und unten auch zwischen zwei benachbarten Reihen ab?",
     "tipp": "Schau nur auf das erste Feld jeder Reihe.",
     "schritt": "Führe den ersten Streifen über, unter, über und unter die vier Streifen. Beginne die nächste Reihe genau umgekehrt.",
-    "beispiel": "Zwei Reihen begannen oben. Ich löste die zweite und begann unten. Jetzt wechseln sich die langen und die quer liegenden Streifen ab.",
+    "beispiel": "Die ersten beiden Reihen begannen oben. Ich löste die zweite Reihe und legte sie neu. Dann flocht ich weiter. Ich prüfe den Anfang jeder Reihe. Ich sehe oben, unten, oben und unten.",
     "frage": "Die erste Reihe läuft links unter dem ersten Streifen durch. Wo beginnt die nächste Reihe für einen Wechsel?",
     "antworten": [
       "Sie beginnt wieder unter dem ersten Streifen.",
@@ -749,7 +749,7 @@
     "merkmal": "Kann ich an jedem Haus die vier Ränder des Schwamms erkennen?",
     "tipp": "Schau auf die Ecken des ersten Hauses.",
     "schritt": "Probiere auf einem Rest Papier. Setze den Schwamm flach auf. Hebe ihn gerade ab.",
-    "beispiel": "Mein erster Turm hatte einen verschmierten Rand. Ich hielt den Schwamm beim zweiten Mal still und hob ihn gerade hoch. Jetzt sehe ich beide Seiten deutlich.",
+    "beispiel": "Beim ersten Turm quoll Farbe über den Rand. Für den zweiten Druck nahm ich weniger Farbe. Jetzt sehe ich alle vier Ränder deutlich.",
     "frage": "Ein Stempel trägt nur am Rand Farbe. Wo zeigt der erste Abdruck Farbe?",
     "antworten": [
       "Auf der ganzen Fläche.",
@@ -804,8 +804,8 @@
     "wissen": "Eine Stopplinie zeigt, wo ein Schnitt enden soll. Bei Fransen bleibt das Papier dahinter ganz.",
     "auftrag": "Zeichne eine Stopplinie und die Wege zu den Fransen einer Papierfigur. Nur die Lehrperson schneidet. Beobachte den letzten Schnitt oder prüfe ein fertiges Beispiel. Ändere deine Zeichnung, falls ein Weg zu weit geht.",
     "ideen": [
-      "Ich plane breite Fransen für eine Papiermähne bis zu einer geraden Linie.",
-      "Ich zeichne schmale Fransen für eine Papierwiese bis zu einer gebogenen Linie."
+      "Ich plane breite Fransen für eine Papiermähne. Meine Striche enden kurz vor der geraden Linie.",
+      "Ich zeichne schmale Fransen für eine Papierwiese. Die Wege enden kurz vor der gebogenen Linie."
     ],
     "merkmal": "Enden alle eingezeichneten Schnittwege vor der Stopplinie?",
     "tipp": "Wo muss das Papier ganz bleiben?",

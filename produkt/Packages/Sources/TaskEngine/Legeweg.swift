@@ -411,7 +411,8 @@ public struct Legevorschlag: Equatable, Sendable {
     public let aufgabe: Legeweg.Aufgabe
     public let grund: String
     public let nachPause: Bool
-
+    /// Nur wenn der Zeitablauf allein die Geschichte anbieten wird.
+    public private(set) var geschichteAb: Int64? = nil
     public let zeitUnklar: Bool
     /// Bindet eine Schaltfläche an die damals letzte Abgabe im Heft.
     public let bezug: Int
@@ -472,6 +473,10 @@ public struct Legevorschlag: Equatable, Sendable {
                 }
             }
             unklar = !zeitKlar || (!erledigt && ab > grenze)
+            if !unklar && !erledigt && jetzt < ab && start.anschlussMöglich
+                && (erneut || letzte.anschlussMöglich) {
+                geschichteAb = ab
+            }
             if !unklar && !erledigt && erneut && jetzt >= ab && start.anschlussMöglich {
                 ziel = .zug
                 pause = true

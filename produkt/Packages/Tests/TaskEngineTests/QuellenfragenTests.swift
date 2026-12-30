@@ -795,4 +795,82 @@ struct QuellenfragenTests {
             }
         }
     }
+
+    @Test func einzelneBitteBleibtAnDerVollstaendigenLesefrage() throws {
+        var anzahl = 0
+        for k in Wissensbibliothek.karten {
+            for n in Quellenweg.nachfragen(k) {
+                let satz = String(n.frage.dropLast())
+                for f in ["Bitte, " + n.frage, satz + ", bitte?", satz + " bitte ?"] {
+                    #expect(Quellenweg.finden(f) == n, "\(f)")
+                    #expect(Quellenweg.fragevorschläge(f).isEmpty, "\(f)")
+                }
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 360)
+        let original = "Wirft der Mond Sonnenlicht zurück?"
+        for suche in [Self.be, Self.lu] {
+            let f = try #require(suche.auskunft(original).faden)
+            #expect(suche.auskunft("Bitte, " + original).faden == f)
+            #expect(suche.auskunft("Wirft der Mond Sonnenlicht zurück, bitte?").faden == f)
+            for text in ["Bitte, wirft der Mond Sonennlicht zurück?", "Wirft der Mond Sonennlicht zurück, bitte?"] {
+                let fund = suche.auskunft(text, nach: f)
+                #expect(fund.faden == nil && !fund.fortsetzung && fund.lesefragen.map(\.frage) == [original])
+            }
+        }
+    }
+
+    @Test func tastaturOhneUmlauteFuehrtErstZurWahlDerLesefrage() throws {
+        var anzahl = 0
+        for k in Wissensbibliothek.karten {
+            for n in Quellenweg.nachfragen(k) {
+                let klein = n.frage.lowercased()
+                let text = klein.replacingOccurrences(of: "ä", with: "ae")
+                    .replacingOccurrences(of: "ö", with: "oe")
+                    .replacingOccurrences(of: "ü", with: "ue")
+                guard text != klein else { continue }
+                #expect(Quellenweg.finden(text) == nil)
+                #expect(Quellenweg.fragevorschläge(text) == [n.frage], "\(text)")
+                #expect(Quellenweg.fragevorschläge(text + " Und warum?").isEmpty)
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 212)
+        let alt = try #require(Self.be.auskunft("Hat die Schweiz 26 Kantone?").faden)
+        let fund = Self.be.auskunft("Wirft der Mond gar kein Sonnenlicht zurueck, bitte?", nach: alt)
+        #expect(fund.antwort == .unbekannt && fund.faden == nil && !fund.fortsetzung)
+        #expect(fund.lesefragen.map(\.frage) == ["Wirft der Mond gar kein Sonnenlicht zurück?"])
+        let wahl = try #require(fund.lesefragen.first)
+        #expect(Self.lu.bestätigen(wahl) == nil)
+        let f = try #require(Self.be.bestätigen(wahl)?.faden)
+        #expect(f.karte?.id == "natur-mond" && f.nachfrage?.urteil == .widerspricht)
+        let beleg = try #require(Self.be.auskunft("Wo steht das?", nach: f).faden)
+        #expect(beleg.nachfrage == f.nachfrage && beleg.quelle == f.quelle && beleg.quelle != alt.quelle)
+        let frage = "Hatten alle Räume im Römerbad von Augusta Raurica die gleiche Bodenheizung?"
+        let teil = frage.replacingOccurrences(of: "Räume", with: "Raeume")
+        #expect(Quellenweg.fragevorschläge(teil) == [frage])
+    }
+
+    @Test func ersatzschreibungLaesstZahlenVerneinungenUndZweiteFragenUnberuehrt() throws {
+        let alt = try #require(Self.lu.auskunft("Hat die Schweiz 26 Kantone?").faden)
+        for text in ["Erklaert das Schweizer Bundesarchiv die Gewaltenteilung von 1847?",
+                     "Erklaert das Schweizer Bundesarchiv die Gewaltenteilung von -1848?",
+                     "Wirft der Mond nicht Sonnenlicht zurueck?", "Wirft der Mond Sonennlicht zurueck?",
+                     "Bitte, wirft der Mond Sonnenlicht zurueck oder nicht?",
+                     "Wirft der Mond Sonnenlicht zurueck? Und die Erde?",
+                     "Wirft der Mond Sonnenlicht zurück? Bitte?", "Bitte, wirft der Mond Sonnenlicht zurück, bitte?",
+                     "Daürt die Puppenzeit bei diesem Schmetterling genau zwoelf Tage?"] {
+            #expect(Quellenweg.finden(text) == nil && Quellenweg.fragevorschläge(text).isEmpty, "\(text)")
+            let fund = Self.lu.auskunft(text, nach: alt)
+            #expect(fund.lesefragen.isEmpty && fund.faden?.nachfrage == nil && !fund.fortsetzung, "\(text)")
+        }
+        let text = "Bitte, wirft der Mond Sonnenlicht zurueck?"
+        for (anhang, erwartet) in [(" Ich habe Angst.", Lernsuche.Ergebnis.hilfe),
+                                    (" Meine Adresse", .persönlich), (" Heute?", .zeitabhängig),
+                                    (String(repeating: " ", count: 161), .zuLang)] {
+            let fund = Self.lu.auskunft(text + anhang, nach: alt)
+            #expect(fund.antwort == erwartet && fund.faden == nil && fund.lesefragen.isEmpty)
+        }
+    }
 }

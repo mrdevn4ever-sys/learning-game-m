@@ -89,4 +89,35 @@ struct ReisezeitTests {
         zeit.pausieren(zweiter, aktiv: 1)
         #expect(zeit.rest == 299)
     }
+
+    @Test func eingabeWartetAufReservierungUndEndetGenauAnDerZeitgrenze() throws {
+        var zeit = Reisezeit()
+        let start = ContinuousClock.now
+        #expect(zeit.eingabeErlaubt(im: nil, seit: nil, jetzt: start))
+        zeit.grenze = .fünf
+        #expect(!zeit.eingabeErlaubt(im: nil, seit: start, jetzt: start))
+        let wert = zeit.reservieren(am: jetzt)
+        let erster = try #require(wert)
+        #expect(!zeit.eingabeErlaubt(im: erster, seit: nil, jetzt: start))
+        #expect(!zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start.advanced(by: .seconds(-1))))
+        #expect(zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start))
+        // Ein verspäteter Timer darf weder am Ende der ersten fünf Sekunden
+        // die Eingabe sperren noch nach fünf Minuten weitere Zeit gewähren.
+        #expect(zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start.advanced(by: .seconds(5))))
+        #expect(!zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start.advanced(by: .seconds(300))))
+        zeit.pausieren(erster, aktiv: 1.25)
+        #expect(!zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start))
+        #expect(!zeit.eingabeErlaubt(im: nil, seit: nil, jetzt: start))
+        for _ in 0..<59 { _ = zeit.reservieren(am: jetzt) }
+        let letzteBuchung = zeit.reservieren(am: jetzt)
+        let schluss = try #require(letzteBuchung)
+        #expect(zeit.rest == 0 && schluss.dauer == 3.75)
+        let ende = start.advanced(by: .milliseconds(3750))
+        #expect(zeit.eingabeErlaubt(im: schluss, seit: start, jetzt: ende.advanced(by: .nanoseconds(-1))))
+        #expect(!zeit.eingabeErlaubt(im: schluss, seit: start, jetzt: ende))
+        #expect(!zeit.eingabeErlaubt(im: schluss, seit: start, jetzt: ende.advanced(by: .seconds(1))))
+        #expect(!zeit.eingabeErlaubt(im: nil, seit: nil, jetzt: ende))
+        _ = zeit.reservieren(am: jetzt.addingTimeInterval(86_400))
+        #expect(!zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start))
+    }
 }

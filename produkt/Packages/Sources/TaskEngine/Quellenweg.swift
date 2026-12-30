@@ -340,6 +340,19 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         return satz
     }
 
+    /// Eine einzelne Bitte am Rand ist für die genaue Suche und den
+    /// Korrekturvorschlag gleich. Eine zweite Frage bleibt Teil der Eingabe.
+    private static func anfrage(_ text: String) -> String {
+        let satz = wortlaut(text)
+        for anfang in ["bitte, ", "bitte "] where satz.hasPrefix(anfang) {
+            return String(satz.dropFirst(anfang.count))
+        }
+        for ende in [", bitte", " bitte"] where satz.hasSuffix(ende) {
+            return String(satz.dropLast(ende.count))
+        }
+        return satz
+    }
+
     private static func buch(_ text: String) -> Fragenbuch? {
         guard let register else { return nil }
         var themen = [String: [Nachfrage]](), index = [String: Nachfrage]()
@@ -388,6 +401,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
     // Im Index liegen ausschliesslich Fragen aus dem geprüften Lesebuch.
     private struct Fragenindex: Sendable {
         var muster = [[String]: [(wort: String, frage: String)]]()
+        var umschriften = [String: [String]]()
         var bekannt: Set<String> = [
             "kein", "keine", "keiner", "keinen", "keinem", "keines", "niemals", "nicht", "nichts",
             "ohne", "weder", "noch", "sondern", "mehr", "weniger", "alle", "immer", "nie", "heute",
@@ -396,11 +410,37 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         ]
     }
 
+    // Nur in Richtung der Tastaturschreibung. Ein vorhandenes «ue»
+    // im Originalwort (etwa in «Feuer») darf nicht zu «ü» werden.
+    private static let ersatz: [Character: String] = ["ä": "ae", "ö": "oe", "ü": "ue"]
+
+    private static func tastatur(_ satz: String) -> String {
+        var text = ""
+        for zeichen in satz {
+            if let folge = ersatz[zeichen] { text += folge }
+            else { text.append(zeichen) }
+        }
+        return text
+    }
+
+    private static func istUmschrift(_ satz: String, von frage: String) -> Bool {
+        var rest = satz[...]
+        for zeichen in wortlaut(frage) {
+            if rest.first == zeichen { rest.removeFirst() }
+            else if let folge = ersatz[zeichen], rest.hasPrefix(folge) { rest.removeFirst(folge.count) }
+            else { return false }
+        }
+        return rest.isEmpty
+    }
+
     private static let fragenindex: Fragenindex = {
         var buch = Fragenindex()
         guard let fragenbuch else { return buch }
         for gruppe in fragenbuch.themen.values {
             for n in gruppe {
+                let original = wortlaut(n.frage)
+                let schlüssel = tastatur(original)
+                if schlüssel != original { buch.umschriften[schlüssel, default: []].append(n.frage) }
                 let wörter = n.frage.dropLast().split(separator: " ")
                 var maske = wörter.map { $0.lowercased() }
                 buch.bekannt.formUnion(n.frage.lowercased().split { !$0.isLetter }.map(String.init))
@@ -420,10 +460,15 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
 
     static func fragevorschläge(_ eingabe: String) -> [String] {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return [] }
-        var satz = wortlaut(eingabe)
-        if satz.hasPrefix("bitte ") { satz.removeFirst(6) }
+        let satz = anfrage(eingabe)
+        guard fragenbuch?.wortlaut[satz] == nil else { return [] }
+        // Keine Kombination mit einer weiteren Korrektur. Auch bei nur einem
+        // Treffer muss das Kind erst die vollständige Lesefrage bestätigen.
+        if let fragen = fragenindex.umschriften[tastatur(satz)] {
+            return fragen.filter { istUmschrift(satz, von: $0) }.sorted()
+        }
         var maske = satz.split(separator: " ").map(String.init)
-        guard maske.count >= 3, fragenbuch?.wortlaut[satz] == nil else { return [] }
+        guard maske.count >= 3 else { return [] }
         var wahl = Set<String>()
         for i in maske.indices.dropFirst() {
             let wort = maske[i]
@@ -439,12 +484,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
 
     static func finden(_ eingabe: String) -> Nachfrage? {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
-        let schlüssel = wortlaut(eingabe)
-        if let n = fragenbuch?.wortlaut[schlüssel] { return n }
-        if schlüssel.hasPrefix("bitte ") {
-            return fragenbuch?.wortlaut[String(schlüssel.dropFirst(6))]
-        }
-        return nil
+        return fragenbuch?.wortlaut[anfrage(eingabe)]
     }
 
     private static let folgen: [[Urteil]] = [
