@@ -1,0 +1,232 @@
+name: Chnobel · Profiltest unter Apple Swift prüfen und Paketberichte abgleichen
+on:
+  push:
+    branches: [ci/hausfund-definition-b8889ab]
+concurrency:
+  group: chnobel-lernreise-ipad-zusatzdiagnose-v1
+  cancel-in-progress: false
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  pakete:
+    runs-on: macos-26
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'b8889ab9226c1544f61ddd5e573b3ead607cf2e4'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Produktquelle und vollständige Swift-Inventare binden
+        id: binding
+        run: |
+          test "$(git rev-parse HEAD)" = 'b8889ab9226c1544f61ddd5e573b3ead607cf2e4'
+          test -z "$(git status --porcelain)"
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          xcrun swift --version
+          python -m pip install -r produkt/werkzeuge/ci/phase0-requirements.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib
+          from produkt.werkzeuge.ci.phase0_snapshot import inventory
+          from produkt.werkzeuge.ci.phase0_evidence import expected_rows
+          tests = inventory()
+          for lane in tests.values():
+              expected_rows(lane)
+          raw = json.dumps(tests, sort_keys=True).encode()
+          counts = {k: v["expected"] for k, v in tests.items()}
+          import subprocess
+          import tempfile
+          with tempfile.TemporaryDirectory() as td:
+              verzeichnis = pathlib.Path(td)
+              archiv = verzeichnis/"vergleich.tar"
+              subprocess.run(["git","archive","-o",str(archiv),"254c649a70d28f296963037d9c9ab3a5fdc1f282","produkt/Packages/Tests","produkt/App/ChnobelTests","produkt/App/ChnobelUITests"],check=True)
+              subprocess.run(["tar","-xf",str(archiv),"-C",td],check=True)
+              alt = inventory(verzeichnis)
+          datei = 'produkt/Packages/Tests/TaskEngineTests/HausfundTests.swift'
+          if subprocess.check_output(["git","diff","--name-only","254c649a70d28f296963037d9c9ab3a5fdc1f282","HEAD","--","produkt"]).decode().splitlines() != [datei]:
+              raise SystemExit("Weitere Produktänderung")
+          referenz = json.dumps(alt, sort_keys=True).encode()
+          def ziel(stand):
+              return next(x for x in stand['packages']['definitions'] if x['suite']=='HausfundTests' and x['name']=='nurKatalogdatenImPassendenProfil' and x['file']==datei)
+          if ziel(alt)['definitionSha256'] == ziel(tests)['definitionSha256']:
+              raise SystemExit("Unveränderte Testfunktion")
+          ziel(alt)['definitionSha256'] = ziel(tests)['definitionSha256']
+          if alt != tests:
+              raise SystemExit("Abweichende Testliste")
+          if counts != {"packages": 2545, "swiftdata": 57, "ui": 266} or hashlib.sha256(referenz).hexdigest() != "45e70cdabfd9fded4262262a7762c0cde1f788b810ab87f60b5c1273ff7a661f":
+              raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
+          print("Quellstand b8889ab9226c1544f61ddd5e573b3ead607cf2e4", counts, hashlib.sha256(raw).hexdigest())
+          with open(os.environ["GITHUB_ENV"],"a") as env:
+              print("PRUEFSUMME="+hashlib.sha256(raw).hexdigest(),file=env)
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)
+          PY
+          cat > "$RUNNER_TEMP/leser.py" <<'PY'
+          """Nur offene Diagnose. Die verbindlichen Produktprüfer bleiben unverändert."""
+          from collections import Counter
+          from copy import deepcopy
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          import xml.etree.ElementTree as ET
+
+          from produkt.werkzeuge.ci.phase0_evidence import (
+              expected_rows, resolve_identity, validate_ipad, validate_swiftpm, xml_cases,
+          )
+
+
+          def pakete(xctest, testing, gruppe):
+              # SwiftPM fügt die TestResults-Elemente der einzelnen Testprodukte unter
+              # einer gemeinsamen testsuites-Wurzel zusammen. Jede Suite muss den
+              # vollständigen alten Prüfer einzeln und ohne fehlende Zähler bestehen.
+              root = ET.parse(testing).getroot()
+              if root.tag != "testsuites" or root.attrib or len(root) <= 1:
+                  return validate_swiftpm(xctest, testing, gruppe)
+              soll = expected_rows(gruppe)
+              module = {row["module"] for row in soll}
+              if (len(root) != len(module) or any(row["framework"] != "swift-testing" for row in soll)
+                      or (root.text or "").strip()):
+                  raise ValueError("Unbekannte Verteilung der Swift-Testprodukte")
+              if xml_cases(xctest, "xctest"):
+                  raise ValueError("Unerwartete XCTest-Paketfälle")
+              gesehen = set()
+              ids = []
+              with TemporaryDirectory() as temp:
+                  path = Path(temp) / "modul.xml"
+                  for suite in root:
+                      if suite.tag != "testsuite" or not len(suite) or (suite.tail or "").strip():
+                          raise ValueError("Fehlende oder ungültige Swift-Testsuite")
+                      einzel = ET.Element("testsuites")
+                      einzel.append(suite)
+                      ET.ElementTree(einzel).write(path, encoding="utf-8")
+                      zeilen = xml_cases(path, "swift-testing")
+                      if not zeilen:
+                          raise ValueError("Leeres Swift-Testprodukt")
+                      identitaet = resolve_identity(*zeilen[0], soll)
+                      modul = identitaet.split(".", 1)[0]
+                      if modul in gesehen:
+                          raise ValueError("Doppeltes Swift-Testprodukt")
+                      gesehen.add(modul)
+                      teil = [row for row in soll if row["module"] == modul]
+                      beleg = validate_swiftpm(xctest, path, {"definitions": teil, "expected": len(teil)})
+                      ids.extend(beleg["executedTestIds"])
+              if gesehen != module or Counter(ids) != Counter(row["id"] for row in soll):
+                  raise ValueError("Abweichende Gesamtmenge der Swift-Testfälle")
+              return {"expected": len(soll), "executed": len(ids), "executedTestIds": sorted(ids),
+                      "frameworks": {"xctest": 0, "swift-testing": len(ids)}, "passed": True}
+
+
+          def ipad(summary, tree, gruppen):
+              # Warnungen sind kein zweiter Test. Die Identitäten erst vollständig
+              # prüfen, danach für jede beobachtete Laufzeitwarnung die Probe sperren.
+              pruefbaum = deepcopy(tree)
+              warnungen = []
+
+              def lesen(knoten):
+                  kinder = knoten.get("children", [])
+                  if not isinstance(kinder, list):
+                      raise ValueError("Ungültige iPad-Kinderliste")
+                  for kind in list(kinder):
+                      if kind.get("nodeType") == "Runtime Warning":
+                          if (knoten.get("nodeType") != "Test Case" or set(kind) != {"nodeType", "name"}
+                                  or not isinstance(kind["name"], str) or not kind["name"].strip()):
+                              raise ValueError("Unerwarteter Warnungsknoten")
+                          grund = kind["name"].lower()
+                          art = "Priorität" if ("priority inversion" in grund or "quality-of-service" in grund) else (
+                              "Hauptthread" if "main thread" in grund else "sonstige Laufzeitwarnung")
+                          warnungen.append(knoten.get("nodeIdentifier", knoten.get("name")) + " (" + art + ")")
+                          kinder.remove(kind)
+                      else:
+                          lesen(kind)
+
+              for wurzel in pruefbaum["testNodes"]:
+                  lesen(wurzel)
+              beleg = validate_ipad(summary, pruefbaum, gruppen)
+              if warnungen:
+                  raise ValueError("Laufzeitwarnungen nach vollständigem Identitätsabgleich: " + ", ".join(warnungen))
+              return beleg
+          PY
+      - name: Ausgangsfall und Testgruppe mit gleichem Apple Swift prüfen
+        run: |
+          set -euo pipefail
+          export PATH="$(dirname "$(xcrun --find swift)"):$PATH"
+          test "$(git diff --name-only 254c649a70d28f296963037d9c9ab3a5fdc1f282 HEAD -- produkt)" = 'produkt/Packages/Tests/TaskEngineTests/HausfundTests.swift'
+          q='produkt/Packages/Tests/TaskEngineTests/HausfundTests.swift'
+          test "$(git rev-parse 254c649a70d28f296963037d9c9ab3a5fdc1f282:$q)" = 'ba0a98540c5f5d4572a084ee7b43b2c72e5201ec'
+          tmp="$RUNNER_TEMP/vergleich"
+          mkdir "$tmp"
+          cp -R produkt/Packages "$tmp/Packages"
+          file="$tmp/Packages/Tests/TaskEngineTests/HausfundTests.swift"
+          git show "254c649a70d28f296963037d9c9ab3a5fdc1f282:$q" > "$file"
+          paket=(--package-path "$tmp/Packages" --scratch-path "$tmp/build" --jobs 4)
+          testen=(--skip-build --disable-xctest --enable-swift-testing --no-parallel)
+          bauen() {
+            if ! swift build --build-tests "${paket[@]}" > "$tmp/bau.log" 2>&1; then
+              grep -m 12 'error:' "$tmp/bau.log" | cut -c1-225 || true
+              exit 1
+            fi
+          }
+          bauen
+          if swift test "${paket[@]}" "${testen[@]}" --filter 'HausfundTests/nurKatalogdatenImPassendenProfil' > "$tmp/vorher" 2>&1; then
+            grep -F 'nurKatalogdatenImPassendenProfil() passed' "$tmp/vorher"
+          else
+            grep -F 'nurKatalogdatenImPassendenProfil() started' "$tmp/vorher"
+            grep -F 'unexpected signal code 10' "$tmp/vorher" || { tail -10 "$tmp/vorher"; exit 1; }
+            echo 'HAUSFUND-V1 Ausgangsfehler einzeln bestätigt'
+          fi
+          cp "$q" "$file"
+          diff -rq produkt/Packages/Sources "$tmp/Packages/Sources"
+          diff -rq produkt/Packages/Tests "$tmp/Packages/Tests"
+          cmp produkt/Packages/Package.swift "$tmp/Packages/Package.swift"
+          bauen
+          swift test "${paket[@]}" "${testen[@]}" --filter HausfundTests
+          diff -rq produkt/Packages/Sources "$tmp/Packages/Sources"
+          diff -rq produkt/Packages/Tests "$tmp/Packages/Tests"
+          cmp produkt/Packages/Package.swift "$tmp/Packages/Package.swift"
+      - name: Sämtliche Pakettests einschliesslich der Kontrollen unter Apple Swift
+        run: |
+          set -euo pipefail
+          export PATH="$(dirname "$(xcrun --find swift)"):$PATH"
+          test "$(swift --version)" = "$(xcrun swift --version)"
+          tmp="$RUNNER_TEMP/vergleich"
+          diff -rq produkt/Packages/Sources "$tmp/Packages/Sources"
+          diff -rq produkt/Packages/Tests "$tmp/Packages/Tests"
+          cmp produkt/Packages/Package.swift "$tmp/Packages/Package.swift"
+          skript="$PWD/steuerung/werkzeuge/lernreise/sammelprobe/paketlauf.sh"
+          echo "353bc2794c4ede206cf9bde581dcbb6d95857da3eb21bb75de546546157bdc25  $skript" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/Swiftberichte"
+          (
+            cd produkt/Packages
+            export PATH="$(dirname "$(xcrun --find swift)"):$PATH"
+            test "$(swift --version)" = "$(xcrun swift --version)"
+            if ! bash "$skript" "$RUNNER_TEMP/Swiftberichte" > "$tmp/gesamt.log" 2>&1; then
+              grep -m 18 -E 'error:|✘' "$tmp/gesamt.log" | cut -c1-225 || true
+              tail -14 "$tmp/gesamt.log" | cut -c1-230
+              exit 1
+            fi
+            tail -2 "$tmp/gesamt.log"
+          )
+          PYTHONPATH="$RUNNER_TEMP" python - <<'PY'
+          import hashlib, json, os, pathlib, xml.etree.ElementTree as ET
+          from leser import pakete
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          raw = (temp / "inventar.json").read_bytes()
+          if hashlib.sha256(raw).hexdigest() != os.environ["PRUEFSUMME"]:
+              raise SystemExit("Geändertes Paket-Inventar")
+          ordner = temp / "Swiftberichte"
+          for path in sorted(ordner.glob("gesamt*.xml")):
+              root = ET.parse(path).getroot()
+              print(path.name, root.tag, sorted(root.attrib), [(s.tag, sorted(s.attrib), len(s)) for s in root][:16])
+          result = pakete(ordner / "gesamt.xml", ordner / "gesamt-swift-testing.xml", json.loads(raw)["packages"])
+          print("Vollständig geprüfte Swift-Pakete", result["executed"], result["frameworks"])
+          PY
+          test -z "$(git status --porcelain)"
