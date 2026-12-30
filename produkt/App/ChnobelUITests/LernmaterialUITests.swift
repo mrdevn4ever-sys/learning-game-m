@@ -2383,6 +2383,7 @@ final class LernmaterialUITests: XCTestCase {
         direktErreichbar("haus-skizze", app)
         XCTAssertEqual(finde("haus-skizze", app).label, "Platz für deine eigene Skizze")
         XCTAssertTrue(skizze.waitForExistence(timeout: 8))
+        hausstriche(app, "1 Strich", zurück: true, vor: false)
         tippe("haus-skizze-entfernen", app)
         let leeren = app.alerts.buttons["Skizze leeren"]
         XCTAssertTrue(leeren.waitForExistence(timeout: 8))
