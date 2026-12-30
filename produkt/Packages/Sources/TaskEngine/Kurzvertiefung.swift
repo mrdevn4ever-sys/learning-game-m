@@ -15,6 +15,8 @@ public extension Lernsuche.Treffer {
         case (.franzoesisch, "le matin — der Morgen"): return "le matin"
         case (.englisch, "a request — eine Bitte"): return "a request"
         case (.franzoesisch, "une demande — eine Bitte"): return "une demande"
+        case (.englisch, "please — bitte"): return "please"
+        case (.franzoesisch, "s’il te plaît — bitte"): return "s’il te plaît"
         default: return nil
         }
     }
@@ -79,6 +81,17 @@ public extension Lernsuche.Treffer {
                 grund: "Der Artikel «der» kündigt hier ein Nomen an. Bei «wir kommen morgen» beschreibt das Wort, wann etwas geschieht.",
                 auftrag: "In welchem Satz ist die Tageszeit gemeint? «Am Morgen lese ich.» Oder «Ich lese morgen.»",
                 probe: "Im ersten Satz ist es die Tageszeit. Im zweiten geht es um den nächsten Tag.")
+        case ("englisch-6-request-zusatz", "please — bitte"),
+             ("franzoesisch-5-aide-zusatz", "s’il te plaît — bitte"):
+            guard let wort = originalton else { return nil }
+            let englisch = lektion.fach == .englisch
+            let stift = englisch ? "A pencil" : "Un crayon"
+            let apfel = englisch ? "An apple" : "Une pomme"
+            return Vertiefung(
+                beispiel: "«\(stift), \(wort).» heisst «Einen Bleistift, bitte.»",
+                grund: "Mit «\(wort)» bittest du jemanden höflich um etwas. Auf Deutsch schreibst du «bitte» hier klein.",
+                auftrag: "Du möchtest von einer Freundin einen Apfel. Wie bittest du sie höflich darum? Ergänze «\(apfel), …».",
+                probe: "«\(apfel), \(wort).» heisst «Einen Apfel, bitte.»")
         case (_, "a request — eine Bitte"), (_, "une demande — eine Bitte"):
             guard lektion.fach == .englisch || lektion.fach == .franzoesisch else { return nil }
             return Vertiefung(

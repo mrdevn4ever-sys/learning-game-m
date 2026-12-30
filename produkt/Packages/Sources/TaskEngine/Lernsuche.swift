@@ -334,6 +334,11 @@ public struct Lernsuche: Sendable {
             if ausdruck.last == "auf" { ausdruck.removeLast() }
         }
         let ausdruckEnde = ausdruck.count
+        // «Bitte, übersetze …» hat eine Einleitung. In «Bitte auf Englisch»
+        // bleibt dagegen das gesuchte Wort selbst erhalten.
+        if ausdruck.first == "bitte", Self.übersetzen.contains(where: {
+            ausdruck.count > $0.count + 1 && ausdruck.dropFirst().starts(with: $0)
+        }) { ausdruck.removeFirst() }
         for anfang in Self.übersetzen where ausdruck.starts(with: anfang) {
             ausdruck.removeFirst(anfang.count)
             break
@@ -357,25 +362,27 @@ public struct Lernsuche: Sendable {
             return .gefunden(Treffer(lektion: eintrag.lektion, art: .thema))
         }
         if sprachvorsatz && ausdruckEnde != teile.count { return .unbekannt }
-        // Ohne Artikel kann «Morgen» die Tageszeit oder den nächsten Tag meinen.
-        // Nur das vollständige Wort in der ursprünglichen Schreibung zählt.
-        let morgenOffen = rest == "morgen" &&
-            text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).prefix(ausdruckEnde).last == "Morgen"
-        if morgenOffen || ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
-            guard übersetzung || morgenOffen, !alle.contains("deutsch"),
+        // «Morgen» und «Bitte» können am Satzanfang auch ohne Artikel
+        // gross sein. Nur die Schreibung des gesuchten Wortes zählt.
+        let schreibung = text.split(whereSeparator: { !$0.isLetter && !$0.isNumber }).prefix(ausdruckEnde).last
+        let offen = (rest == "morgen" && schreibung == "Morgen") || (rest == "bitte" && schreibung == "Bitte")
+        let nurHöflich = übersetzung && rest == "bitte" && schreibung == "bitte"
+        if offen || nurHöflich || ["der morgen", "ein morgen", "die bitte", "eine bitte"].contains(rest) {
+            guard übersetzung || offen, !alle.contains("deutsch"),
                   alle.intersection(sprachen).count <= 1 else { return .unbekannt }
             let morgen = rest.hasSuffix("morgen")
             let basis = morgen ? "morgen" : "bitte"
             var paare = (wörter[basis] ?? []).flatMap { fund -> [Treffer] in
                 guard case .wort(let paar) = fund.art, paar.deutsch == basis,
                       sprache == nil || sprache == fund.lektion.fach else { return [] }
+                if nurHöflich { return [fund] }
                 let fremd = fund.lektion.fach == .englisch
                 let titel = morgen ? (fremd ? "morning — der Morgen" : "le matin — der Morgen") :
                     (fremd ? "a request — eine Bitte" : "une demande — eine Bitte")
                 let regel = morgen ? "Der Morgen ist die Tageszeit nach der Nacht. «Morgen» im Sinn von «am nächsten Tag» heisst dagegen «" + paar.original + "»." :
                     "Eine Bitte ist ein Wunsch, den du jemandem sagst. Das höfliche Wort «bitte» heisst dagegen «" + paar.original + "»."
                 let zusatz = Treffer(lektion: fund.lektion, buchtitel: titel, erklärung: titel + ". " + regel)
-                return morgenOffen ? [fund, zusatz] : [zusatz]
+                return offen ? [fund, zusatz] : [zusatz]
             }
             // Die zweite Fremdsprache beginnt im jeweiligen Kanton in
             // Klasse 5. Eine Seite aus Klasse 4 ist dort nicht im Index.
@@ -388,6 +395,13 @@ public struct Lernsuche: Sendable {
                     guard let seite = seiten.first(where: { $0.lektion.id == id }) else { continue }
                     let titel = englisch ? "a request — eine Bitte" : "une demande — eine Bitte"
                     let höflich = englisch ? "please" : "s’il te plaît"
+                    if offen || nurHöflich {
+                        let wort = höflich + " — bitte"
+                        let beispiel = englisch ? "Water, please." : "De l’eau, s’il te plaît."
+                        let satz = "So bittest du eine Freundin oder einen Freund höflich um Wasser. «" + beispiel + "» heisst «Wasser, bitte.»"
+                        paare.append(Treffer(lektion: seite.lektion, buchtitel: wort, erklärung: satz))
+                    }
+                    if nurHöflich { continue }
                     let regel = "Eine Bitte ist ein Wunsch, den du jemandem sagst. Um eine Freundin höflich zu bitten, kannst du «" + höflich + "» sagen."
                     paare.append(Treffer(lektion: seite.lektion, buchtitel: titel, erklärung: titel + ". " + regel))
                 }

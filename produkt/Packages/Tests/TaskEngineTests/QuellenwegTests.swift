@@ -3,6 +3,37 @@ import Testing
 @testable import TaskEngine
 
 struct QuellenwegTests {
+    @Test func hoerenWarntVorDerAussageUndStelltDieSchlussfrageErstNachDemLetztenUrteil() throws {
+        let mond = try #require(Wissensbibliothek.nachID["natur-mond"])
+        var r = try #require(Quellenweg(mond, reihenfolge: 2))
+        let anfang = Quellenweg.anleitung + "\nLesetext von Chnobel.\n" + mond.beleg
+        #expect(Quellenweg.anleitung.contains("Manche Aussagen sind absichtlich falsch."))
+        #expect(r.aussage.contains("kein Sonnenlicht"))
+        #expect(r.lesetext.hasPrefix(anfang + "\n" + r.titel + ".\n" + r.aussage))
+        r.wählen(.belegt)
+        r.prüfen()
+        let rückfrage = try #require(r.rückfrage)
+        #expect(r.lesetext.contains(rückfrage) && r.schlussfrage == nil)
+        for urteil in [Quellenweg.Urteil.widerspricht, .belegt] {
+            r.wählen(urteil)
+            r.prüfen()
+            #expect(r.weitere && r.schlussfrage == nil && !r.lesetext.contains("Erfinde selbst"))
+            r.weiter()
+            #expect(r.lesetext.hasPrefix(anfang) && !r.lesetext.contains(rückfrage))
+        }
+        #expect(r.nummer == 3 && r.schlussfrage == nil && !r.lesetext.contains("Erfinde selbst"))
+        var aufgedeckt = r
+        for _ in 0..<3 { aufgedeckt.helfen() }
+        r.wählen(.offen)
+        r.prüfen()
+        for ende in [r, aufgedeckt] {
+            let grund = try #require(ende.grund)
+            let frage = try #require(ende.schlussfrage)
+            #expect(frage.contains("Wo könntest du die fehlende Angabe finden?"))
+            #expect(ende.lesetext.hasSuffix(grund + "\n" + frage))
+        }
+    }
+
     @Test func alleDreiBaendeMitEigenemBelegUndDreiAussagen() throws {
         let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
         var aussagen = Set<String>(), lücken = Set<String>()

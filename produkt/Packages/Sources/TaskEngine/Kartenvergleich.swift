@@ -8,6 +8,42 @@ public struct Kartenvergleich: Equatable, Sendable {
         public let frage, lösung: String
     }
 
+    /// Nur die in diesem Vergleich geöffneten Abschnitte.
+    public struct Hilfen: Equatable, Sendable {
+        public var tipps = false
+        public var antwort = false
+        public var ersterBeleg = false
+        public var zweiterBeleg = false
+
+        public init() {}
+    }
+
+    /// Ein Rücksprung von der Einzelkarte. Die Reihenfolge im Vergleich
+    /// und der Weg zur Ausgangskarte dürfen sich dabei nicht ändern.
+    public struct Rückkehr: Sendable {
+        public let paar: Kartenvergleich
+        public let hilfen: Hilfen
+        public let start: Fragefaden?
+        public let rückweg: Wissensrückweg
+        private let ziel: Wissenskarte
+
+        public init?(_ paar: Kartenvergleich, zu faden: Fragefaden, hilfen: Hilfen,
+                     start: Fragefaden?, rückweg: Wissensrückweg) {
+            guard paar.eindeutig, let ziel = faden.karte,
+                  ziel == paar.erste.first || ziel == paar.zweite.first else { return nil }
+            if let start {
+                guard let k = start.karte, Wissensbibliothek.nachID[k.id] == k else { return nil }
+            }
+            self.paar = paar
+            self.hilfen = hilfen
+            self.start = start
+            self.rückweg = rückweg
+            self.ziel = ziel
+        }
+
+        public func gilt(für faden: Fragefaden) -> Bool { faden.karte == ziel }
+    }
+
     public let erste, zweite: [Wissenskarte]
 
     private init(_ erste: [Wissenskarte], _ zweite: [Wissenskarte]) {

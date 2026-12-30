@@ -114,6 +114,76 @@ struct LernsucheTests {
         }
     }
 
+    @Test func bitteOhneArtikelBietetBeideLesartenJeZielsprache() throws {
+        for kanton in Reisekanton.allCases {
+            let suche = Lernsuche(kanton: kanton, stufe: 6)
+            for (sprache, wort, nomen) in [("Englisch", "please — bitte", "a request — eine Bitte"),
+                                           ("Französisch", "s’il te plaît — bitte", "une demande — eine Bitte")] {
+                let höflich = try #require(suche.auskunft("Wie heisst bitte auf \(sprache)?").faden?.seite)
+                let wunsch = try #require(suche.auskunft("Wie heisst eine Bitte auf \(sprache)?").faden?.seite)
+                #expect(höflich.titel == wort && wunsch.titel == nomen)
+                #expect(höflich.id != wunsch.id)
+                let original = sprache == "Englisch" ? "please" : "s’il te plaît"
+                #expect(höflich.originalton == original)
+                #expect(wunsch.originalton == (sprache == "Englisch" ? "a request" : "une demande"))
+                #expect(Fragefaden(höflich).lesefach == .deutsch)
+                #expect(Fragefaden(wunsch).lesefach == .deutsch)
+                if case .kurzantwort = höflich.art {
+                    let übung = try #require(höflich.vertiefung)
+                    #expect(übung.beispiel.contains(original))
+                    #expect(!übung.auftrag.contains(original))
+                    #expect(übung.probe.contains(original))
+                }
+                #expect(suche.frage("Wie sagt man auf \(sprache) «die Bitte»?") == .gefunden(wunsch))
+                #expect(suche.frage("Bitte übersetze «bitte» auf \(sprache).") == .gefunden(höflich))
+                for frage in ["Wie heisst «Bitte» auf \(sprache)?", "Wie sagt man auf \(sprache) «Bitte»?",
+                              "Bitte auf \(sprache)", "Bitte, wie heisst Bitte auf \(sprache)?"] {
+                    let fund = suche.auskunft(frage)
+                    #expect(fund.faden == nil, "\(frage)")
+                    #expect(fund.antwort == .nachfragen([höflich, wunsch]), "\(frage)")
+                }
+            }
+        }
+    }
+
+    @Test func bitteBleibtBeiDenImProfilVorhandenenSprachen() {
+        for kanton in Reisekanton.allCases {
+            for stufe in [2, 3, 4, 5] {
+                let suche = Lernsuche(kanton: kanton, stufe: stufe)
+                let fächer = kanton.fächer(stufe: stufe)
+                for fach in [Reisefach.englisch, .franzoesisch] {
+                    let frage = "Wie heisst Bitte auf \(fach.titel)?"
+                    let fund = suche.frage(frage)
+                    if fächer.contains(fach) {
+                        let paare = hits(fund)
+                        #expect(paare.count == 2)
+                        #expect(paare.allSatisfy { $0.lektion.fach == fach })
+                        #expect(paare.first?.titel.hasSuffix(" — bitte") == true)
+                        #expect(paare.last?.titel.hasSuffix(" — eine Bitte") == true)
+                    } else {
+                        #expect(fund == .unbekannt)
+                        #expect(suche.frage("Wie heisst bitte auf \(fach.titel)?") == .unbekannt)
+                        #expect(suche.frage("Wie heisst die Bitte auf \(fach.titel)?") == .unbekannt)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func bitteAlsEinleitungUndBeiGeschütztenEingaben() {
+        let suche = Self.suche
+        #expect(suche.frage("Bitte, wie heisst gelb auf Englisch?") == suche.frage("Wie heisst gelb auf Englisch?"))
+        #expect(suche.frage("Bitte übersetze «der Morgen» auf Englisch.") == suche.frage("Wie heisst der Morgen auf Englisch?"))
+        for frage in ["Wie heisst Bitte auf Deutsch?", "Wie heisst das Bitte auf Englisch?",
+                      "Wie heisst Bitte nicht auf Englisch?", "Wie heisst Bitte auf Englisch und Französisch?"] {
+            #expect(suche.frage(frage) == .unbekannt, "\(frage)")
+        }
+        for frage in ["Bitte hilf mir", "Bitte hilf mir! Wie heisst Bitte auf Englisch?", "Bitte, ich habe Angst"] {
+            #expect(suche.auskunft(frage).antwort == .hilfe, "\(frage)")
+        }
+        #expect(suche.auskunft("Bitte übersetze mein Passwort auf Englisch.").antwort == .persönlich)
+    }
+
     @Test func ungewissheitUndSchutz() {
         let suche = Self.suche
         for text in ["Scahtten", "Schaten", "Schattden", "Schutten"] {

@@ -25,11 +25,14 @@ struct LernsucheView: View {
     @State private var listenanker: String?
     @State private var rückweg = Wissensrückweg()
     @State private var vergleichsstart: Fragefaden?
+    @State private var vergleichshilfen = Kartenvergleich.Hilfen()
+    @State private var zumVergleich: Kartenvergleich.Rückkehr?
     @State private var faden: Fragefaden?
     @State private var vergleich: Kartenvergleich?
     @State private var bild: Bildfund?
     @State private var bildseite = BildfundView.Seite.wörter
     @State private var auswahl = [Fragefaden]()
+    @State private var lesefragen = [Lernsuche.Lesefrage]()
     @State private var fortsetzung = false
     private var zeigtAussage: Bool { faden?.istHeftfrage == true }
 
@@ -53,8 +56,13 @@ struct LernsucheView: View {
                 .onChange(of: nummer) {
                     guard phase == .active else { return }
                     if entdecken && listenanker != nil { return }
+                    if !lesefragen.isEmpty, frage.isEmpty {
+                        scroll.scrollTo("lesefrage-wahl", anchor: .top)
+                        textFokus = "lesefrage-wahl"
+                        return
+                    }
                     if zeigtKarte, faden?.karte != nil, bildseite == .wörter {
-                        scroll.scrollTo("wissen-anfang", anchor: .top)
+                        scroll.scrollTo(zumVergleich == nil ? "wissen-anfang" : "wissen-zum-vergleich", anchor: .top)
                         textFokus = "wissen-anfang"
                         return
                     }
@@ -175,6 +183,13 @@ struct LernsucheView: View {
 
     @ViewBuilder private var ausgabe: some View {
         if bildseite == .wörter, zeigtKarte, let faden {
+            if let weg = zumVergleich, weg.gilt(für: faden) {
+                Button { vergleichZeigen() } label: {
+                    Label("Zurück zum Vergleich", systemImage: "arrow.left.arrow.right")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("wissen-zum-vergleich").id("wissen-zum-vergleich")
+            }
             FragekarteView(faden: faden, wählen: öffnen, vergleichen: vergleichen,
                             lesestart: $lesestart, textFokus: $textFokus).id("karte-\(nummer)")
         }
@@ -189,6 +204,34 @@ struct LernsucheView: View {
         // Beim Raten oder vor der Bestätigung auch die übrigen Antworten
         // verdecken. Der Sachfaden bleibt zum Weiterfragen erhalten.
         if bildseite == .wörter { weitereTreffer }
+    }
+
+    private var rückfrage: some View {
+        let stand = nummer
+        return Section {
+            Text(lesefragen.count == 1 ? "Meinst du diese Frage?" : "Welche Frage meinst du?")
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($textFokus, equals: "lesefrage-wahl")
+                .id("lesefrage-wahl")
+            ForEach(lesefragen, id: \.frage) { v in
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(v.frage).font(.title3).accessibilityIdentifier("lesefrage-wortlaut")
+                    Zielton(text: v.frage, fach: .deutsch, freigegeben: true,
+                            kennung: "lesefrage-ton", bezeichnung: v.frage) {}
+                        .buttonStyle(.borderless)
+                    Button("Ja, diese Frage") {
+                        guard phase == .active, geladen == profil, stand == nummer, frage.isEmpty,
+                              lesefragen.contains(v), let index, let neu = index.bestätigen(v) else { return }
+                        anzeigen(neu)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .frame(minHeight: 44)
+                    .accessibilityLabel(Text("Diese Frage öffnen. " + v.frage))
+                    .accessibilityIdentifier("lesefrage-bestaetigen")
+                }
+            }
+        }
     }
 
     @ViewBuilder private var weitereTreffer: some View {
@@ -273,7 +316,7 @@ struct LernsucheView: View {
             if index == nil {
                 ProgressView("Lernseiten ordnen …")
             } else if frage.isEmpty, let vergleich {
-                KartenvergleichView(wahl: vergleich, wechseln: vergleichen, öffnen: öffnen)
+                KartenvergleichView(wahl: vergleich, wechseln: vergleichen, öffnen: öffnen, hilfen: $vergleichshilfen)
                     .id("vergleich-\(nummer)")
             } else if frage.isEmpty {
                 ausgabe
@@ -498,7 +541,9 @@ struct LernsucheView: View {
         case .zeitabhängig:
             Text("Was gerade passiert, kann ich hier nicht prüfen. Schau mit einer erwachsenen Person nach, von welchem Tag und Ort eine Nachricht stammt.")
         case .unbekannt:
-            if let waage {
+            if !lesefragen.isEmpty {
+                rückfrage
+            } else if let waage {
                 Section("Welche Zahl fehlt?") {
                     NavigationLink {
                         RechenwaageView(start: waage)
@@ -625,7 +670,7 @@ struct LernsucheView: View {
         guard let index else { return }
         anzeigen(index.auskunft(text, nach: faden))
         // Rechnungen werden nur bei direkter Eingabe in der Fragehilfe übernommen.
-        if waage == nil && vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty {
+        if waage == nil && vergleich == nil && bild == nil && ergebnis == .unbekannt && faden == nil && auswahl.isEmpty && lesefragen.isEmpty {
             bruchfehler = Bruchwerkstatt.vergleichsfehler(text)
             zählerOffen = Lernsuche.Rechenweg.unklarerZähler(text)
             bruchaufgabe = try? Bruchwerkstatt(text)
@@ -634,8 +679,10 @@ struct LernsucheView: View {
 
     private func anzeigen(_ fund: Lernsuche.Auskunft) {
         vergleichsstart = nil
+        vergleichshilfen = Kartenvergleich.Hilfen()
         let selbeFragekarte = faden?.karte != nil && faden?.karte == fund.faden?.karte
         if !selbeFragekarte || (!fund.fortsetzung && fund.faden?.nachfrage == nil) {
+            zumVergleich = nil
             liste = Wissensbibliothek.Frageliste()
             entdecken = false
             filterOffen = false
@@ -650,6 +697,7 @@ struct LernsucheView: View {
         vergleich = fund.vergleich
         bild = fund.bild
         bildseite = fund.bild?.istVorschlag == true ? .vorschlag : .wörter
+        lesefragen = fund.lesefragen
         auswahl = fund.vorschläge
         fortsetzung = fund.fortsetzung
         ergebnis = fund.antwort
@@ -678,10 +726,30 @@ struct LernsucheView: View {
         ergebnis = .unbekannt
     }
 
+    private func vergleichZeigen() {
+        guard phase == .active, geladen == profil, frage.isEmpty,
+              let weg = zumVergleich, let faden, weg.gilt(für: faden) else { return }
+        let vorher = liste
+        schreibt = false
+        zurücksetzen()
+        liste = vorher
+        vergleichsstart = weg.start
+        rückweg = weg.rückweg
+        vergleich = weg.paar
+        vergleichshilfen = weg.hilfen
+        ergebnis = .unbekannt
+    }
+
     private func öffnen(_ neu: Fragefaden) {
+        var weg = zumVergleich
+        if let vergleich {
+            weg = Kartenvergleich.Rückkehr(vergleich, zu: neu, hilfen: vergleichshilfen,
+                                           start: vergleichsstart, rückweg: rückweg)
+        }
         var pfad = rückweg
         pfad.wechseln(von: faden ?? vergleichsstart, zu: neu)
         karteZeigen(neu)
+        if let weg, weg.gilt(für: neu) { zumVergleich = weg }
         rückweg = pfad
     }
 
@@ -703,6 +771,8 @@ struct LernsucheView: View {
 
     private func zurücksetzen() {
         vergleichsstart = nil
+        vergleichshilfen = Kartenvergleich.Hilfen()
+        zumVergleich = nil
         liste = Wissensbibliothek.Frageliste()
         filterOffen = false
         listenanker = nil
@@ -714,6 +784,7 @@ struct LernsucheView: View {
         vergleich = nil
         bild = nil
         bildseite = .wörter
+        lesefragen = []
         auswahl = []
         fortsetzung = false
         frage = ""
@@ -1868,8 +1939,7 @@ private struct KartenvergleichView: View {
     let wahl: Kartenvergleich
     let wechseln: (Kartenvergleich) -> Void
     let öffnen: (Fragefaden) -> Void
-    @State private var aufgelöst = false
-    @State private var hilfe = false
+    @Binding var hilfen: Kartenvergleich.Hilfen
     @State private var bereichA = Wissensbibliothek.Bereich.alle
     @State private var bereichB = Wissensbibliothek.Bereich.alle
 
@@ -1887,13 +1957,13 @@ private struct KartenvergleichView: View {
             if let übung = wahl.aufgabe {
                 Section("Erst selbst überlegen") {
                     lesetext(übung.frage, a, "paar-frage")
-                    Wissensschalter(titel: "Ein Tipp zu jeder Karte", kennung: "paar-tipps", offen: $hilfe)
-                    if hilfe {
+                    Wissensschalter(titel: "Ein Tipp zu jeder Karte", kennung: "paar-tipps", offen: $hilfen.tipps)
+                    if hilfen.tipps {
                         lesetext(a.anders, a, "paar-tipp-eins")
                         lesetext(b.anders, b, "paar-tipp-zwei")
                     }
-                    Wissensschalter(titel: "Eine mögliche Antwort", kennung: "paar-auflösen", offen: $aufgelöst)
-                    if aufgelöst {
+                    Wissensschalter(titel: "Eine mögliche Antwort", kennung: "paar-auflösen", offen: $hilfen.antwort)
+                    if hilfen.antwort {
                         lesetext(übung.lösung, a, "paar-antwort")
                     }
                 }
@@ -1903,8 +1973,8 @@ private struct KartenvergleichView: View {
                         .accessibilityIdentifier("paar-getrennt")
                 }
             }
-            Vergleichskarte(karte: a, platz: "eins", öffnen: öffnen)
-            Vergleichskarte(karte: b, platz: "zwei", öffnen: öffnen)
+            Vergleichskarte(karte: a, platz: "eins", öffnen: öffnen, belegt: $hilfen.ersterBeleg)
+            Vergleichskarte(karte: b, platz: "zwei", öffnen: öffnen, belegt: $hilfen.zweiterBeleg)
             andereKarte(true)
             andereKarte(false)
         } else {
@@ -1973,7 +2043,7 @@ private struct Vergleichskarte: View {
     let karte: Wissenskarte
     let platz: String
     let öffnen: (Fragefaden) -> Void
-    @State private var belegt = false
+    @Binding var belegt: Bool
 
     var body: some View {
         Section(platz == "eins" ? "Erste Karte" : "Zweite Karte") {
@@ -2013,7 +2083,7 @@ private struct QuellenwegView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         Text(runde.karte.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                        Text("Lies zuerst den kurzen Text. Prüfe jede Aussage nur mit dem, was hier steht. Manche Aussagen sind absichtlich falsch.")
+                        Text(Quellenweg.anleitung)
                         VStack(alignment: .leading, spacing: 10) {
                             Label("Lesetext von Chnobel", systemImage: "book").font(.headline)
                             Text(runde.karte.beleg).font(.title3).lineSpacing(4)
@@ -2103,7 +2173,7 @@ private struct QuellenwegView: View {
             Button("Nächste Aussage") { runde.weiter() }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-weiter")
         } else {
-            Text("Erfinde selbst eine Frage, die der Lesetext offenlässt. Wo könntest du die fehlende Angabe finden?")
+            if let frage = runde.schlussfrage { Text(frage) }
             Button("Zurück zur Wissenskarte") { schliessen() }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-fertig")
         }

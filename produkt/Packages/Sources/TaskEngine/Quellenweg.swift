@@ -162,6 +162,59 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         return (fragenbuch?.themen[karte.id] ?? []).sorted { $0.frage < $1.frage }
     }
 
+    // Der ganze Satz bis auf ein einziges Nomen ist der Schlüssel.
+    // Im Index liegen ausschliesslich Fragen aus dem geprüften Lesebuch.
+    private struct Fragenindex: Sendable {
+        var muster = [[String]: [(wort: String, frage: String)]]()
+        var bekannt: Set<String> = [
+            "kein", "keine", "keiner", "keinen", "keinem", "keines", "niemals", "nicht", "nichts",
+            "ohne", "weder", "noch", "sondern", "mehr", "weniger", "alle", "immer", "nie", "heute",
+            "gestern", "morgen", "jetzt", "null", "eins", "zwei", "drei", "vier", "fünf", "sechs",
+            "sieben", "acht", "neun", "zehn", "elf", "zwölf", "hundert", "tausend"
+        ]
+    }
+
+    private static let fragenindex: Fragenindex = {
+        var buch = Fragenindex()
+        guard let fragenbuch else { return buch }
+        for gruppe in fragenbuch.themen.values {
+            for n in gruppe {
+                let wörter = n.frage.dropLast().split(separator: " ")
+                var maske = wörter.map { $0.lowercased() }
+                buch.bekannt.formUnion(n.frage.lowercased().split { !$0.isLetter }.map(String.init))
+                for i in wörter.indices.dropFirst() {
+                    let wort = wörter[i]
+                    guard wort.first?.isUppercase == true, wort.count >= 4,
+                          wort.allSatisfy(\.isLetter) else { continue }
+                    let soll = maske[i]
+                    maske[i] = ""
+                    buch.muster[maske, default: []].append((soll, n.frage))
+                    maske[i] = soll
+                }
+            }
+        }
+        return buch
+    }()
+
+    static func fragevorschläge(_ eingabe: String) -> [String] {
+        guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return [] }
+        var satz = wortlaut(eingabe)
+        if satz.hasPrefix("bitte ") { satz.removeFirst(6) }
+        var maske = satz.split(separator: " ").map(String.init)
+        guard maske.count >= 3, fragenbuch?.wortlaut[satz] == nil else { return [] }
+        var wahl = Set<String>()
+        for i in maske.indices.dropFirst() {
+            let wort = maske[i]
+            guard wort.count >= 4, wort.allSatisfy(\.isLetter), !fragenindex.bekannt.contains(wort) else { continue }
+            maske[i] = ""
+            for eintrag in fragenindex.muster[maske] ?? [] where Lernsuche.ähnlich(wort, eintrag.wort) {
+                wahl.insert(eintrag.frage)
+            }
+            maske[i] = wort
+        }
+        return wahl.sorted()
+    }
+
     static func finden(_ eingabe: String) -> Nachfrage? {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
         let schlüssel = wortlaut(eingabe)
@@ -244,10 +297,19 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         }
     }
 
+    public static let anleitung = "Lies zuerst den kurzen Text. Prüfe jede Aussage nur mit dem, was hier steht. Manche Aussagen sind absichtlich falsch."
+
+    public var schlussfrage: String? {
+        guard fertig, !weitere else { return nil }
+        return "Erfinde selbst eine Frage, die der Lesetext offenlässt. Wo könntest du die fehlende Angabe finden?"
+    }
+
     public var lesetext: String {
-        var teile = ["Lesetext von Chnobel.", karte.beleg, titel + ".", aussage]
-        if let ergebnis, let grund { teile += [ergebnis, grund] }
-        else {
+        var teile = [Self.anleitung, "Lesetext von Chnobel.", karte.beleg, titel + ".", aussage]
+        if let ergebnis, let grund {
+            teile += [ergebnis, grund]
+            if let schlussfrage { teile.append(schlussfrage) }
+        } else {
             if let rückfrage { teile.append(rückfrage) }
             if let spur { teile.append(spur) }
             if let schritt { teile.append(schritt) }

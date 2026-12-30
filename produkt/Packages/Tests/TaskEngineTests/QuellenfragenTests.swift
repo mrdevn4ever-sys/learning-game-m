@@ -449,4 +449,112 @@ struct QuellenfragenTests {
         }
         #expect(geprüft == 120 && ergänzt == 12)
     }
+
+    @Test func lesefrageMitDreherErstNachBestaetigungBeantworten() throws {
+        let frage = "Wirft der Mond Sonnenlicht zurück?"
+        let fund = Self.lu.auskunft("Wirft der Mond Sonennlicht zurück?")
+        #expect(fund.antwort == .unbekannt && fund.faden == nil && !fund.fortsetzung)
+        #expect(fund.vorschläge.isEmpty && fund.bild == nil && fund.waage == nil && fund.vergleich == nil)
+        #expect(fund.stellen.isEmpty && fund.sprache.isEmpty && fund.sachwissen.isEmpty)
+        #expect(fund.lesefragen.map(\.frage) == [frage])
+        let vorschlag = try #require(fund.lesefragen.first)
+        let neu = try #require(Self.lu.bestätigen(vorschlag))
+        #expect(neu == Self.lu.auskunft(frage) && neu.lesefragen.isEmpty)
+        #expect(neu.faden?.nachfrage?.urteil == .belegt && neu.faden?.karte?.id == "natur-mond")
+        #expect(Lernsuche(kanton: .bern, stufe: 6).bestätigen(vorschlag) == nil)
+        #expect(Lernsuche(kanton: .luzern, stufe: 5).bestätigen(vorschlag) == nil)
+    }
+
+    @Test func lesefrageMitDreherLoestAlteFrageAbUndBehaeltVerneinung() throws {
+        let alt = try #require(Self.be.auskunft("Hat die Schweiz 26 Kantone?").faden)
+        let frage = "Wirft der Mond gar kein Sonnenlicht zurück?"
+        let fund = Self.be.auskunft("Wirft der Mond gar kein Sonennlicht zurück?", nach: alt)
+        #expect(fund.antwort == .unbekannt && fund.faden == nil && !fund.fortsetzung)
+        #expect(fund.lesefragen.map(\.frage) == [frage])
+        let wahl = try #require(fund.lesefragen.first)
+        let mond = try #require(Self.be.bestätigen(wahl)?.faden)
+        #expect(mond.nachfrage?.frage == frage && mond.nachfrage?.urteil == .widerspricht)
+        let warum = Self.be.auskunft("Warum?", nach: mond)
+        let f = try #require(warum.faden)
+        #expect(warum.fortsetzung && f.sicht == .warum && f.nachfrage == mond.nachfrage)
+        #expect(f.quelle == mond.quelle && f.quelle != alt.quelle)
+    }
+
+    @Test func hausblattUebergibtNurDieZuBestaetigendeLesefrage() throws {
+        var b = Hausblatt(kanton: .luzern, klasse: 6)
+        b.auftrag = "Wirft der Mond Sonennlicht zurück?"
+        b.weg = "Ich zeichne einen gelben Pfeil."
+        let alt = b
+        let fund = try #require(Lernsuche.Hausfund(b, in: Self.lu))
+        #expect(fund.öffnen(.bern, 6) == nil && fund.öffnen(.luzern, 5) == nil)
+        let offen = try #require(fund.öffnen(.luzern, 6))
+        #expect(offen == Self.lu.auskunft(b.auftrag) && offen.faden == nil && offen.antwort == .unbekannt)
+        #expect(offen.lesefragen.map(\.frage) == ["Wirft der Mond Sonnenlicht zurück?"])
+        let wahl = try #require(offen.lesefragen.first)
+        #expect(Self.lu.bestätigen(wahl) == Self.lu.auskunft("Wirft der Mond Sonnenlicht zurück?"))
+        #expect(b == alt && fund.öffnen(.luzern, 6) == offen)
+        b.weg = "Ich habe Angst."
+        #expect(Lernsuche.Hausfund(b, in: Self.lu) == nil)
+    }
+
+    @Test func schutzGehtAuchBeiEinemLesefragendreherVor() throws {
+        let text = "Wirft der Mond Sonennlicht zurück?"
+        let vorher = try #require(Self.lu.auskunft("Wirft der Mond Sonnenlicht zurück?").faden)
+        for (eingabe, art) in [("Meine Adresse. " + text, Lernsuche.Ergebnis.persönlich),
+                              (text + " Ich habe Angst.", .hilfe),
+                              (String(repeating: " ", count: 161) + text, .zuLang)] {
+            let fund = Self.lu.auskunft(eingabe, nach: vorher)
+            #expect(fund.antwort == art && fund.lesefragen.isEmpty && fund.faden == nil && !fund.fortsetzung)
+        }
+        for klasse in [0, 7] {
+            #expect(Lernsuche(kanton: .luzern, stufe: klasse).auskunft(text).lesefragen.isEmpty)
+        }
+    }
+
+    @Test func keineLesefrageBeiGeaenderterAussageOderAnhang() throws {
+        let alt = try #require(Self.be.auskunft("Hat die Schweiz 26 Kantone?").faden)
+        for text in ["Hat die Schweiz 62 Kantone?", "Hat die Schweiz 27 Kantnoe?",
+                     "Hat die Schweiz -26 Kantnoe?", "Hat die Schweiz 2,6 Kantnoe?",
+                     "Hat die Schweiz nicht 26 Kantnoe?", "Hat Frankreich 26 Kantnoe?",
+                     "Wirft der Mond gar kien Sonnenlicht zurück?", "Wirft der Mond nicht Sonennlicht zurück?",
+                     "Wirft der Mond Sonennlicht zurück? Und Seen?", "Wirft der Mond Sonennlicht zurück? 4",
+                     "Wirft der Mond Sonennlicht zurcük?", "Sonennlicht zurück?"] {
+            let fund = Self.be.auskunft(text, nach: alt)
+            #expect(fund.lesefragen.isEmpty && fund.faden?.nachfrage == nil, "\(text)")
+        }
+    }
+
+    @Test func alleLesefragenBietenBeiEinemFremdbuchstabenNurDenWortlautAn() throws {
+        var anzahl = 0
+        for k in Wissensbibliothek.karten {
+            for n in Quellenweg.nachfragen(k) {
+                #expect(Quellenweg.fragevorschläge(n.frage).isEmpty)
+                var wörter = n.frage.dropLast().split(separator: " ").map(String.init)
+                let i = try #require(wörter.indices.dropFirst().first {
+                    let wort = wörter[$0]
+                    return wort.count >= 4 && wort.first?.isUppercase == true && wort.allSatisfy(\.isLetter)
+                })
+                wörter[i] = "x" + wörter[i]
+                let versuch = wörter.joined(separator: " ") + "?"
+                #expect(Quellenweg.fragevorschläge(versuch) == [n.frage], "\(versuch)")
+                #expect(Quellenweg.fragevorschläge(versuch + " Und hier?").isEmpty)
+                #expect(Quellenweg.finden(versuch) == nil)
+                let auskunft = Self.lu.auskunft(versuch)
+                #expect(auskunft.lesefragen.map(\.frage) == [n.frage] && auskunft.faden == nil, "\(versuch)")
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 360)
+    }
+
+    @Test func lesefrageErlaubtGenauEineLokaleKorrektur() {
+        for wort in ["Sonnenlich", "Sonennlicht", "Sonnenlichtt", "Sonnenlixht"] {
+            #expect(Quellenweg.fragevorschläge("Bitte  wirft der Mond " + wort + "  .") ==
+                    ["Wirft der Mond Sonnenlicht zurück?"])
+        }
+        for wort in ["Sonnnlict", "Sonn3nlicht", "Sonnen-licht", "Sonnen licht", "Sonnenlicht?"] {
+            #expect(Quellenweg.fragevorschläge("Wirft der Mond " + wort + " zurück?").isEmpty)
+        }
+        #expect(Quellenweg.fragevorschläge("Hat die Schweiz 26 Kantnoe?") == ["Hat die Schweiz 26 Kantone?"])
+    }
 }

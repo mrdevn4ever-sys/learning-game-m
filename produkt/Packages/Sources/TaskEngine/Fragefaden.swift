@@ -556,6 +556,12 @@ private extension Quellenweg.Nachfrage {
 }
 
 public extension Lernsuche {
+    struct Lesefrage: Equatable, Sendable {
+        public let frage: String
+        fileprivate let ort: Reisekanton
+        fileprivate let klasse: Int
+    }
+
     struct Auskunft: Equatable, Sendable {
         public let antwort: Ergebnis
         public let sprache, sachwissen: [Lernstation]
@@ -566,12 +572,13 @@ public extension Lernsuche {
         public let fortsetzung: Bool
         public let bild: Bildfund?
         public let vergleich: Kartenvergleich?
+        public let lesefragen: [Lesefrage]
         public let waage: Rechenwaage?
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
                          stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
                          fortsetzung: Bool = false, bild: Bildfund? = nil, vergleich: Kartenvergleich? = nil,
-                         waage: Rechenwaage? = nil) {
+                         waage: Rechenwaage? = nil, lesefragen: [Lesefrage] = []) {
             self.antwort = antwort
             self.sprache = sprache
             self.sachwissen = sachwissen
@@ -582,6 +589,7 @@ public extension Lernsuche {
             self.bild = bild
             self.vergleich = vergleich
             self.waage = waage
+            self.lesefragen = lesefragen
         }
     }
 
@@ -608,6 +616,12 @@ public extension Lernsuche {
             guard blatt.hinweis == nil, blatt.kanton == suche.ort, blatt.klasse == suche.klasse,
                   !blatt.auftrag.isEmpty else { return nil }
             var antwort = suche.auskunft(blatt.auftrag)
+            if !antwort.lesefragen.isEmpty {
+                ort = blatt.kanton
+                stufe = blatt.klasse
+                fund = Auskunft(.unbekannt, lesefragen: antwort.lesefragen)
+                return
+            }
             // Eine höfliche Einleitung darf zur selben Karte nicht andere
             // Begleitbilder oder Belegstellen liefern. Erst die ganze Eingabe
             // prüfen, dann nur einen genau passenden Katalogbegriff einsetzen.
@@ -677,6 +691,7 @@ public extension Lernsuche {
                 }
                 return "Begriffe für den Vergleich wählen"
             }
+            if !fund.lesefragen.isEmpty { return "Frage im Lernmaterial prüfen" }
             if !fund.vorschläge.isEmpty || fund.bild?.istVorschlag == true { return "Vorschläge im Lernmaterial prüfen" }
             if let f = fund.faden, f.istHeftfrage { return f.titel }
             if let k = fund.faden?.karte { return "Nachlesen · " + k.titel }
@@ -703,7 +718,7 @@ public extension Lernsuche {
             default: return basis
             }
         }
-        if basis.faden?.nachfrage != nil || Heftfrage.kennung(text) != nil { return basis }
+        if !basis.lesefragen.isEmpty || basis.faden?.nachfrage != nil || Heftfrage.kennung(text) != nil { return basis }
         // «Was bedeutet teilen?» liegt nur einen Buchstaben neben
         // «Was bedeutet Teiler?». Die drei ausdrücklichen Lesarten des
         // Verbs gehen einem Tippvorschlag und einem ähnlichen Bild vor.
@@ -739,6 +754,14 @@ public extension Lernsuche {
         return Auskunft(neu.antwort, sprache: neu.sprache, sachwissen: neu.sachwissen,
                         stellen: neu.stellen, faden: neu.faden, vorschläge: neu.vorschläge,
                         bild: bild, vergleich: neu.vergleich)
+    }
+
+    func bestätigen(_ vorschlag: Lesefrage) -> Auskunft? {
+        guard vorschlag.ort == ort, vorschlag.klasse == klasse,
+              Quellenweg.finden(vorschlag.frage)?.frage == vorschlag.frage else { return nil }
+        let neu = auskunft(vorschlag.frage)
+        guard neu.faden?.nachfrage?.frage == vorschlag.frage else { return nil }
+        return neu
     }
 
     private func grundauskunft(_ text: String, nach vorher: Fragefaden?) -> Auskunft {
@@ -777,6 +800,11 @@ public extension Lernsuche {
         if let vergleich = Kartenvergleich.suchen(text),
            !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
             return Auskunft(.unbekannt, vergleich: vergleich)
+        }
+        let fragen = Quellenweg.fragevorschläge(text)
+        if !fragen.isEmpty, !Wissenskarte.exakterEintrag(text), !exakteLernseite(text, in: fund.antwort) {
+            let wahl = fragen.map { Lesefrage(frage: $0, ort: ort, klasse: klasse) }
+            return Auskunft(.unbekannt, lesefragen: wahl)
         }
         // Ohne aktiven Faden bleibt «Ich verstehe nicht» im Wortschatz.
         let anders = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()

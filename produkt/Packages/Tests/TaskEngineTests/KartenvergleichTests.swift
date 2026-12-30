@@ -3,6 +3,38 @@ import Testing
 @testable import TaskEngine
 
 struct KartenvergleichTests {
+    @Test func rueckkehrBehaeltReihenfolgeHilfenUndUrsprungNurAufDerGeoeffnetenKarte() throws {
+        let kreis = try #require(Wissensbibliothek.nachID["rund-kreis"])
+        let radius = try #require(Wissensbibliothek.nachID["rund-radius"])
+        let durchmesser = try #require(Wissensbibliothek.nachID["rund-durchmesser"])
+        let paar = try #require(Kartenvergleich(radius, durchmesser))
+        let start = Fragefaden(radius, sicht: .zeigen)
+        let ziel = Fragefaden(durchmesser, sicht: .warum)
+        let vorher = Fragefaden(kreis, sicht: .anders)
+        var weg = Wissensrückweg()
+        weg.wechseln(von: vorher, zu: start)
+        var hilfen = Kartenvergleich.Hilfen()
+        hilfen.tipps = true
+        hilfen.ersterBeleg = true
+        let zurück = try #require(Kartenvergleich.Rückkehr(paar.getauscht, zu: ziel, hilfen: hilfen,
+                                                          start: start, rückweg: weg))
+        weg.wechseln(von: start, zu: ziel)
+        hilfen.antwort = true
+        #expect(zurück.start == start && zurück.rückweg.vorher == vorher)
+        #expect(zurück.paar.erste == [durchmesser] && zurück.paar.zweite == [radius])
+        #expect(zurück.hilfen.tipps && zurück.hilfen.ersterBeleg)
+        #expect(!zurück.hilfen.antwort && !zurück.hilfen.zweiterBeleg)
+        #expect(zurück.gilt(für: ziel.wechseln(.anders)))
+        #expect(!zurück.gilt(für: start) && !zurück.gilt(für: vorher))
+
+        let direkt = try #require(Kartenvergleich.Rückkehr(paar, zu: ziel, hilfen: hilfen,
+                                                           start: nil, rückweg: Wissensrückweg()))
+        #expect(direkt.start == nil && direkt.paar == paar && direkt.hilfen.antwort)
+        #expect(Kartenvergleich.Rückkehr(paar, zu: vorher, hilfen: hilfen, start: nil, rückweg: weg) == nil)
+        let gleich = try #require(paar.wählen(durchmesser, zuerst: true))
+        #expect(Kartenvergleich.Rückkehr(gleich, zu: ziel, hilfen: hilfen, start: nil, rückweg: weg) == nil)
+    }
+
     @Test func allePaareInBeidenRichtungenInJedemProfil() throws {
         var zähler = 0
         for ort in [Reisekanton.luzern, .bern] {
