@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
+
+[Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-a3af9aa.md)
+
+Die Testversion erkennt jetzt auch eine ganz fehlende Store-Option, wenn eine Testvorgabe übrig bleibt. Bei sieben Optionen mit je drei unvollständigen Aufrufen stoppte der Heftleser vor dem ersten Zugriff auf die Anwendungsdaten. In den 21 Gegenproben ausserhalb des Debug-Modus las er das reguläre künstliche Heft. Mit gültiger Kennung griff er 14 Mal auf den vorgesehenen Testordner zu. Die vorher und nachher gelesene Profildatei war bytegleich.
+
+Die neue Kurzdiagnose verwendet bekannte Testschritte, Fallpositionen, begrenzte Zeilenangaben und Zähler. Sie übernimmt keine frei eingegebenen Antworten oder Profilinhalte in diese Meldungen. Für die Nachbildung wurden Testgrenzen und Ergebnisse des älteren Laufs verwendet. Die Änderung fügt der App weder eine neue Netzverbindung noch ein neues Feld für Lernende hinzu. Die unabhängige Prüfung bleibt offen.
+
 ## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
 
 [Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-b80cd9f.md)

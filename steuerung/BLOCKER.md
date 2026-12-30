@@ -1,5 +1,15 @@
 # Blocker
 
+## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
+
+[Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a3af9aa.md)
+
+In acht ausgewerteten Gruppen des [älteren iPad-Laufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) für 3a5cb7c bestanden 21 von 192 Bedienfällen. Von 171 Fehlern endeten 152 beim Versuch, die Lernreise zu öffnen. Das ist die Stelle des Abbruchs. Die Ursache bleibt offen. Aus diesen Daten ergibt sich weder eine Betroffenheit echter Profile noch ein Zusammenhang mit der fehlenden Testkennung.
+
+Bei einem Prozessfehler liest die Auswertung zusätzlich die Zusammenfassung und den Ergebnisbaum von Xcode, soweit vorhanden. Beide Abfragen sind zeitlich begrenzt. Sie trennt die Ergebnisse pro Fall und meldet fehlende, doppelte und fremde Einträge. Ein Fehler des Prozesses bleibt auch dann ein Fehler, wenn der Baum bestandene Fälle enthält. Daraus wird kein Freigabenachweis erzeugt.
+
+Für a3af9aa stehen 54 native Speicherfälle und 264 Bedienfälle auf der Apple-Plattform aus. Um 08:14:20 UTC waren 4 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und getrennte Zuständigkeiten sind offen. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht nachgewiesen. Ein verarbeiteter interner TestFlight-Build fehlt. Die vier Pflichtprüfungen des Hauptzweigs sind unverändert.
+
 ## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
 
 [Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b80cd9f.md)

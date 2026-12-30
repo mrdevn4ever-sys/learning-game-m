@@ -2,6 +2,19 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
+
+[Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](jahresrueckmeldung-a3af9aa.md)
+
+Nur künstliche Profile verwenden. Den Ausgangsstand des regulären Hefts festhalten.
+
+1. Testversion mit leerer Store-Option, ungültiger Kennung und zuletzt mit der Zeitpause ohne Store-Option starten. Die App zwischen den Versuchen ganz beenden. Jedes Mal die sichtbare Profilsperre sowie die fehlenden Zugänge zum Heft prüfen.
+2. Den Doppelaufruf einmal mit gleicher und einmal mit verschiedener Kennung prüfen. Der Zugriff muss jeweils gesperrt bleiben.
+3. Mit einer gültigen Testkennung starten, die Lernreise öffnen und die Rückkehr prüfen. Danach das reguläre Heft ohne Testvorgaben öffnen und den gespeicherten Zustand mit dem Ausgangsstand vergleichen.
+4. Bei einem Abbruch Gerät, Versuch und Fallposition im Ergebnisbaum abgleichen. Einen fehlenden Startschritt als unbekannt belassen. Auch bei einzelnen bestandenen Fällen darf ein Prozessfehler keine Freigabe erzeugen.
+
+Für a3af9aa stehen 54 native Speicherfälle und 264 Bedienfälle auf der Apple-Plattform aus. Um 08:14:20 UTC waren 4 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und getrennte Zuständigkeiten sind offen. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht nachgewiesen. Ein verarbeiteter interner TestFlight-Build fehlt. Die vier Pflichtprüfungen des Hauptzweigs sind unverändert.
+
 ## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
 
 [Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](jahresrueckmeldung-b80cd9f.md)

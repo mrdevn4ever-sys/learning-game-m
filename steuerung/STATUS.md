@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
+
+[Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a3af9aa.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52708983730) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52709772398) bestanden im ersten Versuch. Darin enthalten sind [2’350 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52708983730/job/163126263052) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52709772398/job/163128862604).
+
+Die Testversion erkennt jetzt auch eine ganz fehlende Store-Option, wenn eine Testvorgabe übrig bleibt. Bei sieben Optionen mit je drei unvollständigen Aufrufen stoppte der Heftleser vor dem ersten Zugriff auf die Anwendungsdaten. In den 21 Gegenproben ausserhalb des Debug-Modus las er das reguläre künstliche Heft. Mit gültiger Kennung griff er 14 Mal auf den vorgesehenen Testordner zu. Die vorher und nachher gelesene Profildatei war bytegleich.
+
+In acht ausgewerteten Gruppen des [älteren iPad-Laufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) für 3a5cb7c bestanden 21 von 192 Bedienfällen. Von 171 Fehlern endeten 152 beim Versuch, die Lernreise zu öffnen. Das ist die Stelle des Abbruchs. Die Ursache bleibt offen. Aus diesen Daten ergibt sich weder eine Betroffenheit echter Profile noch ein Zusammenhang mit der fehlenden Testkennung.
+
+Für a3af9aa stehen 54 native Speicherfälle und 264 Bedienfälle auf der Apple-Plattform aus. Um 08:14:20 UTC waren 4 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und getrennte Zuständigkeiten sind offen. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht nachgewiesen. Ein verarbeiteter interner TestFlight-Build fehlt. Die vier Pflichtprüfungen des Hauptzweigs sind unverändert.
+
 ## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
 
 [Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b80cd9f.md)

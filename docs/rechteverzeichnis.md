@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
+
+[Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-a3af9aa.md)
+
+Die Profilprüfungen verwenden künstliche lokale Daten und die vorhandenen Testoptionen von Chnobel. Die Auswertung der iPad-Abbrüche verwendet die eigenen Testnamen und zusammengefasste Ergebnisse. Die verlinkten Protokolle bleiben bei GitHub. Es kamen keine externen Texte, Bilder oder Tonaufnahmen in die App. Die unabhängige Prüfung bleibt offen.
+
 ## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
 
 [Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-b80cd9f.md)
