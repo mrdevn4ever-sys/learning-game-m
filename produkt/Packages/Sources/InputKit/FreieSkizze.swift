@@ -9,6 +9,24 @@ public struct FreieSkizze<Strich> {
 
     public init() {}
 
+    /// Beim Öffnen zählen die einzelnen sichtbaren Striche. Verworfene
+    /// Striche und Meldungen der vorigen Fläche gehören nicht zum Blatt.
+    public init(striche: [Strich]) {
+        self.striche = striche
+    }
+
+    public enum Richtung { case zurück, vor }
+
+    /// Eine noch sichtbare Taste darf keine andere Blattfassung ändern.
+    @discardableResult
+    public mutating func berichtigen(_ richtung: Richtung, von quelle: UUID, erlaubt: Bool) -> Bool {
+        guard erlaubt, quelle == fassung else { return false }
+        switch richtung {
+        case .zurück: return zurück()
+        case .vor: return vor()
+        }
+    }
+
     public var kannZurück: Bool { !striche.isEmpty }
     public var kannVor: Bool { !entfernt.isEmpty }
     public var beschreibung: String {

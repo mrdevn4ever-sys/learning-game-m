@@ -241,4 +241,41 @@ struct HausablageTests {
         }
         #expect(try Data(contentsOf: url) == riesig)
     }
+
+    @Test func skizzeBerichtigenOderEntfernenBewahrtBeideTexte() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ziel = ort(basis)
+        let original = entwurf(.luzern)
+        var stand = try await queue.hausblatt(ziel)
+        for bild in [original.skizze, Data([0, 1, 254]), nil, original.skizze] {
+            var neu = original
+            neu.skizze = bild
+            stand = try await queue.hausblatt(ziel, ersetzen: neu, nach: stand)
+            let gelesen = try await queue.hausblatt(ort(basis))
+            #expect(gelesen.blatt == neu && !gelesen.beschädigt)
+            #expect(gelesen.blatt?.weg == original.weg && gelesen.blatt?.fassung == original.fassung)
+        }
+    }
+
+    @Test func nachUebergrosserSkizzeOhneVerlustBerichtigen() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ziel = ort(basis)
+        let leer = try await queue.hausblatt(ziel)
+        let original = entwurf()
+        let alt = try await queue.hausblatt(ziel, ersetzen: original, nach: leer)
+        var neu = original
+        neu.skizze = Data(repeating: 47, count: 1_048_577)
+        #expect(neu.hinweis == .zuGross)
+        await #expect(throws: Hausablage.Fehler.inhalt) {
+            try await queue.hausblatt(ziel, ersetzen: neu, nach: alt)
+        }
+        let gelesen = try await queue.hausblatt(ziel)
+        #expect(gelesen.blatt == original)
+        neu.skizze = Data([47, 48])
+        #expect(neu.hinweis == nil)
+        let berichtigt = try await queue.hausblatt(ziel, ersetzen: neu, nach: alt)
+        #expect(berichtigt.blatt == neu && berichtigt.blatt?.fassung == original.fassung)
+    }
 }

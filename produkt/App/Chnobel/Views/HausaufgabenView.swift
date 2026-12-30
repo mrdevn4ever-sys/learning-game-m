@@ -1,6 +1,7 @@
 import SwiftUI
 import PencilKit
 import CryptoKit
+import InputKit
 import TaskEngine
 
 @MainActor
@@ -30,8 +31,14 @@ struct HausaufgabenView: View {
     @State private var bisherigesWort: Auftragswort?
     @State private var bisherigesThema: Lernlektion?
     @State private var wegwahl = Hausblatt.Wegwahl()
-    @State private var generation = UUID()
-    @State private var zeichnung: PKDrawing?
+    @State private var skizze = FreieSkizze<PKStroke>()
+    private var generation: UUID { skizze.fassung }
+    private var zeichnung: PKDrawing? {
+        skizze.striche.isEmpty ? nil : PKDrawing(strokes: skizze.striche)
+    }
+    private var darfZeichnen: Bool {
+        sichtbar && skizzeOffen && phase == .active && !beschäftigt && aktion == nil
+    }
     @State private var skizzeOffen = false
     @AccessibilityFocusState private var skizzenfokus: Bool
     @AccessibilityFocusState private var sachfokus: Bool
@@ -93,6 +100,7 @@ struct HausaufgabenView: View {
                 .onAppear { sichtbar = true }
                 .onDisappear {
                     sichtbar = false
+                    zeichenflächeAblösen()
                     fokusziel = nil
                     suchfokus = nil
                 }
@@ -153,6 +161,7 @@ struct HausaufgabenView: View {
         .task { if ort == nil { laden() } }
         .onChange(of: phase) {
             if phase != .active {
+                zeichenflächeAblösen()
                 fokusziel = nil
                 schreibt = nil
                 aktion = nil
@@ -279,7 +288,7 @@ struct HausaufgabenView: View {
             if !meldung.isEmpty {
                 Text(meldung).accessibilityIdentifier("haus-status")
             }
-            if !blatt.leer || blatt != leer {
+            if !blatt.leer || blatt != leer || skizze.kannVor {
                 Button("Leeres Blatt beginnen") { if geändert { aktion = .neu } else { wechseln(auf: leer) } }
                     .accessibilityIdentifier("haus-neu")
             }
@@ -559,7 +568,7 @@ struct HausaufgabenView: View {
                 } else {
                     sprung = nil
                     skizzenfokus = false
-                    generation = UUID()
+                    skizze.wechseln()
                 }
             } label: {
                 Label(skizzeOffen ? "Meine Skizze zuklappen" : "Meine Skizze öffnen",
@@ -573,6 +582,7 @@ struct HausaufgabenView: View {
             if skizzeOffen {
                 Text("Zeichne mit dem Finger oder Stift. Du kannst deine Idee auch in «Mein erster Weg» beschreiben.")
                 skizzenfeld.frame(height: 220).id("haus-skizzenbereich")
+                strichwerkzeuge
                 if blatt.skizze != nil {
                     Button("Skizze entfernen", role: .destructive) { aktion = .skizze }
                         .accessibilityIdentifier("haus-skizze-entfernen")
@@ -603,25 +613,82 @@ struct HausaufgabenView: View {
         }
     }
 
+    private func zeichenflächeAblösen() {
+        guard skizzeOffen else { return }
+        skizzenfokus = false
+        skizze.wechseln()
+        if case .skizze? = sprung { sprung = .skizze(blattID, generation) }
+        if case .skizze? = fokusziel { fokusziel = nil }
+    }
+
     private var skizzenfeld: some View {
-        let id = generation
-        return AngepasstesZiffernfeld(original: zeichnung, hausaufgabe: true) { bild in
-            guard id == generation, skizzeOffen, phase == .active, !beschäftigt, bild != zeichnung else { return }
-            zeichnung = bild
-            blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
+        let id = generation, seite = blattID
+        return ZStack {
+            AngepasstesZiffernfeld(original: zeichnung, hausaufgabe: true) { bild in
+                guard seite == blattID, id == generation, darfZeichnen,
+                      bild != (zeichnung ?? PKDrawing()),
+                      skizze.zeichnen(bild.strokes, von: id, erlaubt: darfZeichnen) else { return }
+                blatt.skizze = bild.strokes.isEmpty ? nil : bild.dataRepresentation()
+            }
+            .id(id)
+            .accessibilityHidden(true)
         }
-        .id(id)
         .frame(maxWidth: 240, maxHeight: 220)
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay {
             RoundedRectangle(cornerRadius: 12).strokeBorder(Color.indigo, lineWidth: 2)
                 .allowsHitTesting(false).accessibilityHidden(true)
         }
+        // Nur das innere Stiftfeld wechselt. Name und Fokus gehören zum
+        // sichtbaren Rahmen, auch wenn der letzte Strich verschwindet.
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel("Platz für deine eigene Skizze")
+        .accessibilityValue(Text(skizze.beschreibung))
         .accessibilityIdentifier("haus-skizze")
         .accessibilityHint("Du kannst auch in «Mein erster Weg» schreiben.")
         .accessibilityFocused($skizzenfokus)
-        .task(id: fokusziel) { await fokussieren(.skizze(blattID, id)) }
+        .task(id: fokusziel) { await fokussieren(.skizze(seite, id)) }
+    }
+
+    private var strichwerkzeuge: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(skizze.beschreibung).font(.callout).accessibilityIdentifier("haus-striche")
+            ViewThatFits(in: .horizontal) {
+                HStack { strichtasten }.fixedSize(horizontal: true, vertical: false)
+                VStack(alignment: .leading) { strichtasten }
+            }
+            .buttonStyle(.bordered)
+            if skizze.kannVor {
+                Text("Wenn du neu zeichnest, kannst du die zurückgenommenen Striche nicht mehr holen.")
+                    .font(.callout).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    @ViewBuilder private var strichtasten: some View {
+        let id = generation
+        Button { berichtigen(.zurück, von: id) } label: {
+            Label("Strich zurück", systemImage: "arrow.uturn.backward").frame(minHeight: 44)
+        }
+        .disabled(!darfZeichnen || !skizze.kannZurück).accessibilityIdentifier("haus-strich-zurueck")
+        Button { berichtigen(.vor, von: id) } label: {
+            Label("Wiederherstellen", systemImage: "arrow.uturn.forward").frame(minHeight: 44)
+        }
+        .disabled(!darfZeichnen || !skizze.kannVor).accessibilityIdentifier("haus-strich-vor")
+    }
+
+    private func berichtigen(_ richtung: FreieSkizze<PKStroke>.Richtung, von id: UUID) {
+        guard skizze.berichtigen(richtung, von: id, erlaubt: darfZeichnen) else { return }
+        schreibt = nil
+        guard let bild = zeichnung else { blatt.skizze = nil; return }
+        // Beim Rückweg zum gespeicherten Bild dieselben Daten behalten.
+        // Eine erneute Kodierung muss nicht bytegleich ausfallen.
+        if let daten = ursprung.skizze, let alt = try? PKDrawing(data: daten),
+           bild == PKDrawing(strokes: alt.strokes) {
+            blatt.skizze = daten
+        } else {
+            blatt.skizze = bild.dataRepresentation()
+        }
     }
 
     private func speicherknopf(_ id: String) -> some View {
@@ -674,7 +741,9 @@ struct HausaufgabenView: View {
             switch wahl {
             case .ersetzen: schreiben(löschen: false)
             case .löschen: schreiben(löschen: true)
-            case .skizze: generation = UUID(); zeichnung = nil; blatt.skizze = nil
+            case .skizze:
+                skizze = FreieSkizze()
+                blatt.skizze = nil
             case .schliessen: beenden()
             case .öffnen: laden(öffnen: true)
             case .neu: wechseln(auf: leer)
@@ -710,8 +779,7 @@ struct HausaufgabenView: View {
         bisherigesThema = nil
         übungswort = nil
         skizzeOffen = false
-        generation = UUID()
-        zeichnung = bild
+        skizze = FreieSkizze(striche: bild?.strokes ?? [])
         meldung = ""
         return true
     }
@@ -754,6 +822,7 @@ struct HausaufgabenView: View {
 
     private func laden(öffnen: Bool = false) {
         guard !beschäftigt else { return }
+        zeichenflächeAblösen()
         beschäftigt = true
         meldung = ""
         Task {
@@ -784,6 +853,7 @@ struct HausaufgabenView: View {
         guard !beschäftigt, phase == .active, let ort, let vorher = stand else { return }
         guard löschen || (geändert && vorher.blatt != blatt) else { return }
         wegwahl.verwerfen()
+        zeichenflächeAblösen()
         let neu = blatt
         beschäftigt = true
         Task {

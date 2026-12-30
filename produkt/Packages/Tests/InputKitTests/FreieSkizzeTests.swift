@@ -121,4 +121,116 @@ struct FreieSkizzeTests {
         b.vor()
         #expect(b.striche == [5, 5, 5])
     }
+
+    @Test func geladenesBildStrichweiseEntfernenUndZurueckholen() {
+        let original = ["Rand", "Punkt", "Punkt", "Kreis"]
+        var b = FreieSkizze(striche: original)
+        #expect(b.beschreibung == "4 Striche" && !b.kannVor)
+        for i in (0..<original.count).reversed() {
+            let id = b.fassung
+            let ok = b.berichtigen(.zurück, von: id, erlaubt: true)
+            #expect(ok && b.fassung != id && b.striche == Array(original.prefix(i)))
+        }
+        #expect(b.beschreibung == "Leeres Blatt" && b.kannVor && !b.kannZurück)
+        for i in 1...original.count {
+            let id = b.fassung
+            let ok = b.berichtigen(.vor, von: id, erlaubt: true)
+            #expect(ok && b.fassung != id && b.striche == Array(original.prefix(i)))
+        }
+        #expect(!b.kannVor)
+    }
+
+    @Test func berichtigungNurAufDemOffenenBlatt() {
+        var b = FreieSkizze(striche: [1, 2])
+        b.zurück()
+        let alt = b.fassung
+        b.wechseln()
+        let jetzt = b.fassung
+        for richtung in [FreieSkizze<Int>.Richtung.zurück, .vor] {
+            let gesperrt = b.berichtigen(richtung, von: jetzt, erlaubt: false)
+            let spät = b.berichtigen(richtung, von: alt, erlaubt: true)
+            #expect(!gesperrt && !spät && b.fassung == jetzt && b.striche == [1] && b.kannVor)
+        }
+        b.berichtigen(.vor, von: jetzt, erlaubt: true)
+        #expect(b.striche == [1, 2])
+    }
+
+    @Test func doppelteTasteKannNichtZweiStricheAendern() {
+        var b = FreieSkizze(striche: [3, 4, 5])
+        let id = b.fassung
+        b.berichtigen(.zurück, von: id, erlaubt: true)
+        let zweiter = b.berichtigen(.zurück, von: id, erlaubt: true)
+        let fremder = b.berichtigen(.vor, von: id, erlaubt: true)
+        let strich = b.zeichnen([8], von: id, erlaubt: true)
+        #expect(!zweiter && !fremder && !strich && b.striche == [3, 4])
+        b.berichtigen(.vor, von: b.fassung, erlaubt: true)
+        #expect(b.striche == [3, 4, 5])
+    }
+
+    @Test func gespeicherteStricheOhneVerworfenenRest() {
+        var b = FreieSkizze(striche: [1, 2, 3])
+        b.zurück()
+        let id = b.fassung
+        let sichtbar = b.striche
+        b = FreieSkizze(striche: sichtbar)
+        let fremd = b.berichtigen(.zurück, von: id, erlaubt: true)
+        let rest = b.berichtigen(.vor, von: b.fassung, erlaubt: true)
+        #expect(!fremd && !rest && !b.kannVor && b.striche == [1, 2])
+        b.berichtigen(.zurück, von: b.fassung, erlaubt: true)
+        #expect(b.striche == [1])
+    }
+
+    @Test func nachNeustartAuchLeereZeichnungOhneVerlauf() {
+        var b = FreieSkizze(striche: [7])
+        b.zurück()
+        let alt = b.fassung
+        b = FreieSkizze(striche: [])
+        let id = b.fassung
+        let falsch = b.berichtigen(.vor, von: alt, erlaubt: true)
+        let leer = b.berichtigen(.zurück, von: id, erlaubt: true)
+        let vor = b.berichtigen(.vor, von: id, erlaubt: true)
+        #expect(!falsch && !leer && !vor && id != alt && id == b.fassung)
+        #expect(b.striche.isEmpty && !b.kannVor && !b.kannZurück)
+    }
+
+    @Test func alleKurzenWegeGegenEineListeMitLeseposition() {
+        // Das Vergleichsmodell verschiebt nur die Grenze einer Liste.
+        // 6 mögliche Aktionen, jede der 6 hoch 5 Folgen wird geprüft.
+        for folge in 0..<7_776 {
+            var code = folge
+            var liste = [1, 2], ende = liste.count
+            var b = FreieSkizze(striche: liste)
+            for schritt in 0..<5 {
+                let id = b.fassung
+                switch code % 6 {
+                case 0:
+                    b.berichtigen(.zurück, von: id, erlaubt: true)
+                    ende = max(0, ende - 1)
+                case 1:
+                    b.berichtigen(.vor, von: id, erlaubt: true)
+                    ende = min(liste.count, ende + 1)
+                case 2:
+                    b.zeichnen(b.striche + [10 + schritt], von: id, erlaubt: true)
+                    liste = Array(liste.prefix(ende)) + [10 + schritt]
+                    ende += 1
+                case 3:
+                    b.wechseln()
+                    b.zeichnen([99], von: id, erlaubt: true)
+                    b.berichtigen(.vor, von: id, erlaubt: true)
+                case 4:
+                    b = FreieSkizze(striche: b.striche)
+                    liste = Array(liste.prefix(ende))
+                default:
+                    b.berichtigen(.zurück, von: id, erlaubt: false)
+                    b.berichtigen(.vor, von: id, erlaubt: false)
+                }
+                code /= 6
+                guard b.striche == Array(liste.prefix(ende)), b.kannVor == (ende < liste.count),
+                      b.kannZurück == (ende > 0) else {
+                    Issue.record("Abweichung bei Folge \(folge) nach Schritt \(schritt + 1)")
+                    return
+                }
+            }
+        }
+    }
 }
