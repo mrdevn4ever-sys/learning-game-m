@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
+
+[Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](../docs/lehrplan/sprachpause-3a9e342.md)
+
+Beim Weiterüben unterscheiden sich erste Abgabe und spätere Hilfen. Vor dem Wechsel einer Nachricht kann das Kind einen noch nicht verglichenen Text behalten. In der Sprachprobe passten 48 Formulierungen, 16 Verwechslungen erhielten einen gezielten Hinweis und 16 verneinte Antworten blieben offen.
+
+[2’416 Pakettests in 198 Sammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52760138021/job/163298529344) bestanden. 54 Speicher- und 264 Bedienfälle bleiben auf Apple-Plattformen offen. Der lokale Vergleich erkannte [84 frühere Abweichungen](../docs/lehrplan/altstand-2026-12-29.json) ohne erneuten Start. Es gab keine Änderung der Pflichtprüfungen.
+
 ## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
 
 [Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](../docs/lehrplan/berichtsauswahl-c67f555.md)

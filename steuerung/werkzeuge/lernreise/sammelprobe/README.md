@@ -8,6 +8,29 @@ Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Di
 2. Gehören Quellprüfung und Lernplan zusammen und sind beide geprüften Vorlagen vollständig vorhanden, lassen sich die Jobs lokal bündeln. Wenn der neue Testbestand bereits lokal vorliegt, kann auch der Bereichsabgleich zum selben Versuch gehören. Den Erhaltungsbericht dazu im Job aus den gebundenen Quellen erzeugen und unabhängig abgleichen. Vor dem abschliessenden Git-Vergleich die temporäre Kopie entfernen. Der Stand ae3a394 lief in diesen zwei Stufen.
 3. Vor dem Start auch die noch offenen Mac-Aufträge und den [letzten Zuteilungsabbruch](iPad.md#ausfall-des-mac-dienstes) prüfen. Die Linux-Gruppe führt keine Apple-Tests aus. Für einen unveränderten Prüfumfang keinen weiteren Lauf auf Vorrat einreihen.
 
+## Bekannte Abweichung vor einem weiteren Diagnosezweig erkennen
+
+Bei 84 [fehlgeschlagenen Diagnosen vom 29. Dezember](../../../../docs/lehrplan/startbefund-d8ce758.md) unterschieden sich App und Pakete von der historischen Vorgabe. Die [Zuordnung](../../../../docs/lehrplan/altstand-2026-12-29.json) enthält 84 verschiedene Produktstände. Ein neuer Commit allein löst den Befund deshalb nicht.
+
+Vor einer zusätzlichen Diagnose mit dem ursprünglichen Vergleich den [Erhaltungsbericht](../quellen/erhaltung.py) zum gebundenen Produkt lokal erstellen und die geplante Datei prüfen. Ein Bericht aus einem anderen Commit lässt die Zuordnung offen.
+
+```sh
+python3 -B steuerung/werkzeuge/lernreise/sammelprobe/altstand.py "$VORLAGE" "$ERHALTUNG"
+```
+
+Der Leser prüft direkte Aufrufe mit der Zeichenfolge `phase0-ci` in den Shellschritten der bekannten Vorlagen. Er prüft die gebundene Checkout-Quelle und alle sechs Baumkennungen. Bei einer Abweichung oder mehrdeutigen Zuordnung endet er mit Fehler und leerer Standardausgabe. Die Ursache vor einem weiteren Diagnosezweig klären. Bei unbekannten Programmen, Variablen, indirekten Aufrufen oder mehreren Quellen den Ablauf zusätzlich lesen. Das Ergebnis bestätigt weder das Änderungsverzeichnis noch den Ursprung des Berichts. Die unveränderten Pflichtprüfungen bleiben für die Integration erforderlich.
+
+## Einen einzelnen Paketlauf vergleichen
+
+Für die Vorlage mit genau einem Job `inventar` die vorhandenen und geplanten Zweige in einer Textdatei sammeln. Jede zum Vergleich benötigte frühere Vorlage mit `--vorher` übergeben. Mindestens eine Datei ist erforderlich. Die Prüfsumme muss aus der vorab geprüften Fassung stammen.
+
+```sh
+python3 -B steuerung/werkzeuge/lernreise/sammelprobe/einzelprobe.py "$VORLAGE" \
+    --geprueft "$SUMME" --zweige "$LISTE" --vorher "$VORHER"
+```
+
+Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung. Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
+
 ## Testbestand vor dem Start vergleichen
 
 Der [lokale Abgleich](bestand.py) liest den gebündelten Ablauf und das mit der Projektfunktion `phase0_snapshot.inventory()` für dieselben Quellen ermittelte Testinventar. Er prüft beide Zahlenvorgaben, Dateizugehörigkeit und Kennungen der drei Gruppen sowie die Prüfsumme im Bereichsabgleich. Auch eine Änderung an einer einzelnen Definition bei unveränderter Anzahl muss zum neuen Inventar passen.
@@ -64,7 +87,7 @@ python3 -B steuerung/werkzeuge/lernreise/sammelprobe/buendeln.py kern.yml plan.y
 
 Die Prüfsummen beziehen sich auf die gesichteten Dateien einschliesslich der Shellprogramme. Bei anderen Vorlagen die Programme und alle Quellbindungen erneut prüfen. Eine Prüfsumme allein belegt keine Vertrauenswürdigkeit. Das Werkzeug liest nur lokale Dateien und schreibt die gemeinsame Vorlage auf die Standardausgabe. Es startet keine Workflows und ändert keine Einstellungen. Es ist kein Ersatz für eine unabhängige Prüfung, eine Sperre gegen gleichzeitige Starts oder eine Abfrage bei GitHub.
 
-Die beiden Jobs namens `teilprobe` bleiben vollständig erhalten. Der Job aus der zweiten Vorlage erhält den Schlüssel `teilprobe_werkstatt`. Die lokalen Werkzeugstände der Jobs haben Vorrang. Der erzeugte Zweigname hängt von der gemeinsamen Vorlage ab. Wenn der Gesamtzweig oder bereits einer der beiden Einzelzweige in der Liste steht, bleibt die Ausgabe leer. Die Liste muss deshalb sowohl die Zweige mit `ci/lernheft-` als auch jene mit `ci/lernplan-` enthalten. Kurze Namen und vollständige Namen mit `refs/heads/` gelten als derselbe Zweig. Für die noch fehlende Gruppe den zugehörigen Einzelablauf prüfen. Bei einer umbenannten Einzelvorlage zusätzlich die früheren Quellstände, Jobs und Werkzeuge vergleichen. Für umbenannte Zweige dient zusätzlich die Option `--vorher datei.yml`. Für jede bereits gestartete Vorlage einmal angeben. Gleicher Stand, gleiche Umgebung, gleicher Runner und dieselben Schritte eines einzelnen Jobs stoppen die Ausgabe auch dann, wenn der Titel, der Zweigname oder die Jobkennung anders ist. Ohne übergebene Datei beschränkt sich der Vergleich auf die Namen aus der Liste. Geänderte Programme und unbekannte frühere Vorlagen müssen separat beurteilt werden. Auch das blosse Umbenennen der Eingabezweige führt zum selben Namen.
+Die beiden Jobs namens `teilprobe` bleiben vollständig erhalten. Der Job aus der zweiten Vorlage erhält den Schlüssel `teilprobe_werkstatt`. Die lokalen Werkzeugstände der Jobs haben Vorrang. Der erzeugte Zweigname hängt von der gemeinsamen Vorlage ab. Wenn der Gesamtzweig oder bereits einer der beiden Einzelzweige in der Liste steht, bleibt die Ausgabe leer. Die Liste muss deshalb sowohl die Zweige mit `ci/lernheft-` als auch jene mit `ci/lernplan-` enthalten. Kurze Namen und vollständige Namen mit `refs/heads/` gelten als derselbe Zweig. Für die noch fehlende Gruppe den zugehörigen Einzelablauf prüfen. Bei einer umbenannten Einzelvorlage zusätzlich die früheren Quellstände, Jobs und Werkzeuge vergleichen. Für umbenannte Zweige dient zusätzlich die Option `--vorher datei.yml`. Für jede bereits gestartete Vorlage einmal angeben. Gleicher Stand, gleiche Umgebung, gleicher Runner und dieselben Schritte eines einzelnen Jobs stoppen die Ausgabe auch dann, wenn der Titel, der Zweigname, die Jobkennung oder die Beschriftung eines Schritts anders ist. Ohne übergebene Datei beschränkt sich der Vergleich auf die Namen aus der Liste. Geänderte Programme und unbekannte frühere Vorlagen müssen separat beurteilt werden. Auch das blosse Umbenennen der Eingabezweige führt zum selben Namen.
 
 ## Lokaler Befund für ae3a394
 

@@ -133,9 +133,33 @@ def vorlage(roh, soll, namen):
     return d, text.split("\njobs:\n")[1]
 
 
+def pruefschritte(job):
+    # Die fest gebundenen Checkout-Referenzen sind in den Schritten enthalten.
+    # Geänderte Beschriftungen und Namen der Jobs ändern die Prüfung nicht.
+    fordere(isinstance(job, dict) and job.get("runs-on") and isinstance(job.get("steps"), list)
+            and job["steps"], "Früherer Job unvollständig")
+    schritte = []
+    for schritt in job["steps"]:
+        fordere(isinstance(schritt, dict) and ("uses" in schritt) != ("run" in schritt),
+                "Prüfschritt unvollständig")
+        eintrag = {k: v for k, v in schritt.items() if k != "name"}
+        if "run" in eintrag:
+            fordere(isinstance(eintrag["run"], str) and eintrag["run"].strip(),
+                    "Prüfschritt unvollständig")
+            eintrag["run"] = eintrag["run"].strip()
+        else:
+            fordere(isinstance(eintrag["uses"], str) and eintrag["uses"].strip(),
+                    "Prüfschritt unvollständig")
+        schritte.append(eintrag)
+    return job["runs-on"], schritte
+
+
 def ohne_wiederholung(aktuell, vorher):
     # Bereits gestartete Vorlagen werden nur gelesen. Kein Schritt wird
     # ausgeführt. Namen und Auslöser können sich bei einer Kopie ändern.
+    gemeinsam = {}
+    for teil in aktuell:
+        gemeinsam.update(teil["env"])
     for roh in vorher:
         alt = lesen(roh.decode("utf-8"))
         fordere(isinstance(alt, dict) and isinstance(alt.get("jobs"), dict)
@@ -146,9 +170,10 @@ def ohne_wiederholung(aktuell, vorher):
             fordere(isinstance(job, dict) and isinstance(job.get("env", {}), dict)
                     and isinstance(job.get("steps"), list) and job["steps"],
                     "Früherer Job unvollständig")
+            schritte = pruefschritte(job)
             for vorlage in aktuell:
                 for neu in vorlage["jobs"].values():
-                    if job["steps"] != neu["steps"] or job.get("runs-on") != neu["runs-on"]:
+                    if schritte != pruefschritte(neu):
                         continue
                     zuvor = alt["env"] | job.get("env", {})
                     jetzt = vorlage["env"] | neu.get("env", {})
@@ -156,7 +181,7 @@ def ohne_wiederholung(aktuell, vorher):
                     # Bei abweichenden Quellen ist es eine andere Prüfung.
                     if zuvor.get("STAND") != jetzt["STAND"]:
                         continue
-                    gruppe = aktuell[0]["env"] | aktuell[1]["env"] | neu.get("env", {})
+                    gruppe = gemeinsam | neu.get("env", {})
                     if zuvor == jetzt or zuvor == gruppe:
                         raise ValueError("Prüfschritte für dieselbe Quelle bereits vorhanden")
 

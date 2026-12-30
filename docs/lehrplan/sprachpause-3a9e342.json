@@ -1,0 +1,134 @@
+{
+  "produkt": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+  "ausführungen": [
+    {
+      "produkt": "5b32d1090417bc2ca32173100e6e85fa15a3bfab",
+      "wurzelbaum": "1df119858dc953613c21946ce34fcdeaa540c36d",
+      "produktbaum": "c98a935fc62bfb454cd7f74ab9adc7a3abc1f646",
+      "inventar": "4c66bfe5879093aa594031d6161577ba7b260eb4ded7f89fc45820dea1467f91",
+      "workflow": "65bc5746a98241919e7a5ba28cdbf22b6b5f7c25",
+      "auslöser": "push",
+      "zweig": "ci/lernheft-sprachpause-5b32d1090417",
+      "lauf": 52758008513,
+      "versuch": 1,
+      "auftrag": 163291274322,
+      "quelle": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52758008513/job/163291274322",
+      "start": "2026-12-30T13:17:21Z",
+      "ende": "2026-12-30T13:27:18Z",
+      "erfolgreicheSchritte": 16,
+      "logTextSha256": "891d546062b54b60320292bf422833ae352da249b356c24c1fb795f7cf9b3d63",
+      "pakete": 2413,
+      "sammlungen": 198,
+      "kennungen": [
+        "QUELLINVENTAR-V1 5b32d1090417bc2ca32173100e6e85fa15a3bfab 4c66bfe5879093aa594031d6161577ba7b260eb4ded7f89fc45820dea1467f91",
+        "SWIFTPM-V1 2413 {'xctest': 0, 'swift-testing': 2413}",
+        "FORMPAUSE-V1 18 36",
+        "KAPITELVORSCHLAG-V1 124 496",
+        "KAPITELEINTRAG-V1 3 2",
+        "SPRACHFRIST-V1 30",
+        "POSTLESEN-V1 16 64",
+        "POSTENTWURF-V1 32 128",
+        "JAHRESHILFEPAUSE-V1 64 124 496 992 496 496 2480",
+        "BERICHTSUMFANG-V1 14 16384",
+        "SATZAUSZUG-V1 3",
+        "BUCHZEIT-V1 59 60 61",
+        "JAHRESRUECKBLICK-V1 124 248 248 496 4",
+        "JAHRESTON-V1 12 216 1728",
+        "BILDWEG-V1 8 9"
+      ]
+    },
+    {
+      "produkt": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+      "wurzelbaum": "11a7310dda2f57a871216308e037d54309c84ee5",
+      "produktbaum": "7e57879c148022735e7d50c8a4770c1de793528e",
+      "inventar": "f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8",
+      "workflow": "b8917c286977f43e131786ae840ab1983c5dcf9a",
+      "auslöser": "push",
+      "zweig": "ci/lernheft-wortlaut-3a9e3426ba2f",
+      "lauf": 52760138021,
+      "versuch": 1,
+      "auftrag": 163298529344,
+      "quelle": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52760138021/job/163298529344",
+      "start": "2026-12-30T13:30:11Z",
+      "ende": "2026-12-30T13:40:05Z",
+      "erfolgreicheSchritte": 16,
+      "logTextSha256": "8791f952e2407a3aed7d095a1185bde5fd6c67e030d9afc3de39d14ce0426f25",
+      "pakete": 2416,
+      "sammlungen": 198,
+      "kennungen": [
+        "QUELLINVENTAR-V1 3a9e3426ba2f4af3a03652ac4696834cf18fb9dc f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8",
+        "SWIFTPM-V1 2416 {'xctest': 0, 'swift-testing': 2416}",
+        "FORMPAUSE-V1 18 36",
+        "KAPITELVORSCHLAG-V1 124 496",
+        "KAPITELEINTRAG-V1 3 2",
+        "SPRACHFRIST-V1 30",
+        "POSTLESEN-V1 16 64",
+        "POSTENTWURF-V1 32 128",
+        "JAHRESHILFEPAUSE-V1 64 124 496 992 496 496 2480",
+        "BERICHTSUMFANG-V1 14 16384",
+        "SATZAUSZUG-V1 3",
+        "BUCHZEIT-V1 59 60 61",
+        "JAHRESRUECKBLICK-V1 124 248 248 496 4",
+        "JAHRESTON-V1 12 216 1728",
+        "BILDWEG-V1 8 9",
+        "POSTWORTLAUT-V1 16 32 16 64",
+        "POSTNEIN-V1 16 16"
+      ]
+    }
+  ],
+  "hinweis": "SHA-256 des über die GitHub-Anbindung erhaltenen Protokolltexts in UTF-8. Die Kennungen stammen aus dem jeweiligen Auftrag. Separate Paketstände, keine Addition der Testzahlen.",
+  "quellprüfung": {
+    "steuerung/werkzeuge/lernreise/sprachprobe/test_postsaetze.py": "aac6c3095467171dad88e11247854f6afeca5e17",
+    "steuerung/werkzeuge/lernreise/sprachprobe/postsaetze.json": "19ca45acf7587225bb661c09373dcff488183be7",
+    "steuerung/werkzeuge/lernreise/ausgabe/test_fortsetzung.py": "d7e44d74e3d10102aeed8f632f007bd5e76765f5"
+  },
+  "proben": {
+    "offeneBeispiele": true,
+    "synthetisch": true,
+    "nachrichten": 16,
+    "kurz": 16,
+    "frei": 16,
+    "weitereWortfolge": 16,
+    "einzelneAbweichung": 16,
+    "verneinung": 16,
+    "zusätzlicheGegenproben": 64
+  },
+  "wortbestand": {
+    "vorher": [
+      294,
+      245,
+      108
+    ],
+    "jetzt": [
+      350,
+      271,
+      179
+    ],
+    "felder": [
+      "Formen",
+      "Verwechslungen",
+      "Satzrahmen"
+    ]
+  },
+  "bausteinvergleich": {
+    "art": "Python, aus den vorhandenen Teilangaben generierte Kombinationen",
+    "passend": 45831,
+    "verwechselt": 136698,
+    "fehlend": 3816,
+    "weg": 173
+  },
+  "vorprüfung": {
+    "werkzeugtests": 92,
+    "kopienAbgelehnt": 14,
+    "frühereAbweichungen": "altstand-2026-12-29.json",
+    "lokal": true,
+    "serverseitig": false
+  },
+  "appleNichtAusgeführt": {
+    "swiftdata": 54,
+    "ui": 264
+  },
+  "unabhängigGeprüft": false,
+  "internerBuildVerarbeitet": false,
+  "freigabe": false
+}

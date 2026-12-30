@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
+
+[Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](sprachpause-3a9e342.md)
+
+1. «Hören und weitergeben» für eine einzelne Nachricht starten. Hören, eine Angabe verwechseln und vergleichen. Beim Nachhören den Text aufklappen. Zurückkehren und korrigieren. Beim neuen Vergleich muss Mitlesen erfasst sein. Der erste Vergleich muss unverändert bleiben. Auch mit fehlender lokaler Stimme und abgebrochener Wiedergabe prüfen.
+2. Nach dem Vergleich den Text ändern. «Eine neue Nachricht» und beim letzten Text «Runde beenden» getrennt prüfen. «Weiterschreiben» muss den Text behalten. Ein Hintergrundwechsel oder eine neue Änderung muss die alte Bestätigung ungültig machen. Nur «Text verwerfen und weiter» darf den aktuellen Entwurf beim Wechsel verwerfen. Rückfrage, Fokus und Eingabefeld mit VoiceOver, grosser Schrift und externer Tastatur in beiden Ausrichtungen prüfen.
+3. Bei der Kurzaufgabe nach einer ersten Abgabe die Eingabehilfe öffnen, das Heft schliessen und neu laden. In der Aufgabe muss die spätere Hilfe sichtbar sein. Im datierten Bericht darf sie erst nach Korrektur oder Selbstvergleich erscheinen. Im Kapitel je mit und ohne sichtbare Lösung und Tipp weiterüben.
+4. Bei Wortkarten, Satzbau und Nachrichten kurz vor dem Termin in den Hintergrund wechseln. Am Termin zurückkehren, Ansage und Sortierung prüfen. Einen lokalen Tageswechsel, eine Zeitumstellung und eine unplausible Uhr getrennt prüfen. Nach Profilwechsel die Anzeigen und die Berichtsdatei des anderen Profils kontrollieren.
+
 ## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
 
 [Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](berichtsauswahl-c67f555.md)

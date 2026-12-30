@@ -10,7 +10,7 @@ import yaml
 
 import macstand
 
-from buendeln import fordere, lesen
+from buendeln import fordere, lesen, pruefschritte
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
 PRODUKT = "49b8e9ad7fdf8870b08dda94dd4e370c667cd296"
@@ -188,22 +188,6 @@ def verbinden(start, ipad, produkt=PRODUKT):
 
 def zweigname(name):
     return re.fullmatch(r"ci/ipad-[a-z0-9][a-z0-9-]*", name)
-
-
-def pruefschritte(job):
-    # Die fest gebundenen Checkout-Referenzen sind in den Schritten enthalten.
-    # Geänderte Beschriftungen und Namen der Jobs ändern die Prüfung nicht.
-    fordere(isinstance(job, dict) and job.get("runs-on") and isinstance(job.get("steps"), list)
-            and job["steps"], "Früherer Job unvollständig")
-    schritte = []
-    for schritt in job["steps"]:
-        fordere(isinstance(schritt, dict) and ("uses" in schritt) != ("run" in schritt),
-                "Prüfschritt unvollständig")
-        eintrag = {k: v for k, v in schritt.items() if k != "name"}
-        if "run" in eintrag:
-            eintrag["run"] = eintrag["run"].strip()
-        schritte.append(eintrag)
-    return job["runs-on"], schritte
 
 
 def abgleichen(bekannt, aktuell, vorher):

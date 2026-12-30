@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
+
+[Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](lehrplan/sprachpause-3a9e342.md)
+
+Die deutschen Satzvarianten, die Rückfrage zum Entwurf und die geänderten Hinweise für Kurzaufgabe, Kapitel und Wiederholung wurden für Chnobel verfasst. Die öffentlichen Testantworten sind synthetisch. Die englischen und französischen Ausgangsnachrichten blieben gleich. Es kamen keine fremden Sprachaufnahmen, Kindertexte oder neuen Medien hinzu.
+
 ## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
 
 [Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](lehrplan/berichtsauswahl-c67f555.md)

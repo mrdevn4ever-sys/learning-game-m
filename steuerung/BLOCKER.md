@@ -1,5 +1,11 @@
 # Blocker
 
+## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
+
+[Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](../docs/lehrplan/sprachpause-3a9e342.md)
+
+Der [letzte Mac-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) auf einem früheren Stand erhielt keinen Runner. Xcode, SwiftData und die iPad-Bedienung sind für 3a9e342 offen. Die [lokale Vorprüfung](werkzeuge/lernreise/sammelprobe/README.md) erkennt den bekannten historischen Unterschied. Die Integrationssperre und alle vier Pflichtprüfungen bestehen fort. Der verfügbare Zugang kann in Entwicklung und Prüfung schreiben. Getrennte Prüfberechtigungen, unabhängige Abnahme, Apple-Signierung, App Store Connect und ein verarbeiteter interner Build sind unbestätigt.
+
 ## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
 
 [Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](../docs/lehrplan/berichtsauswahl-c67f555.md)

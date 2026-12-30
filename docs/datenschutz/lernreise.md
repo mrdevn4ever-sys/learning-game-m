@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
+
+[Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](../lehrplan/sprachpause-3a9e342.md)
+
+Die geänderte Nachricht bleibt während der Rückfrage in der offenen Ansicht. Die Kennungen für Seite, Vergleich und Rückfrage dienen nur der Zuordnung laufender Aktionen. Sie sind keine Profilkennungen. Das Journal übernimmt den ersten Vergleich und die zugehörigen Hilfsmerkmale. Der eingegebene Nachrichtentext und die Kennungen der Rückfrage werden dabei nicht ins Journal oder den Elternbericht übernommen. Eine Wiederherstellung des offenen Entwurfs nach einem App-Abbruch ist nicht zugesagt. Die Prüfung von Gerätespeicher, Systemvorschau und tatsächlicher Ausgabedatei steht aus.
+
 ## Vor dem Sichern sehen, was in der Datei steht · 30. Dezember 2026
 
 [Produkt c67f555](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c67f555bccd9a9bbb5ddbeab45dc0a92559a2d6f) · [Prüfung](../lehrplan/berichtsauswahl-c67f555.md)

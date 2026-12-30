@@ -251,6 +251,69 @@ class BuendelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "bereits"):
                 b.buendeln(a, p, vorher=[roh])
 
+    def test_schrittbezeichnung_allein_aendert_die_pruefung_nicht(self):
+        a, p = eingabe(self.a), eingabe(self.b)
+        for quelle in (self.a, self.b, b.buendeln(a, p).encode()):
+            alt = b.lesen(quelle)
+            for name, job in alt["jobs"].items():
+                for nr, schritt in enumerate(job["steps"]):
+                    schritt["name"] = "Anderer Titel " + str(nr)
+                roh = yaml.safe_dump(dict(alt, jobs={"kopie": job})).encode()
+                with self.subTest(job=name), self.assertRaisesRegex(ValueError, "bereits"):
+                    b.buendeln(a, p, vorher=[roh])
+
+    def test_argumentnamen_und_bedingungen_bleiben_erhalten(self):
+        job = b.lesen(self.a)["jobs"]["inventar"]
+        schritt = job["steps"][0]
+        schritt["with"]["name"] = "alt"
+        soll = b.pruefschritte(job)
+        schritt["name"] = "Nur eine Beschriftung"
+        self.assertEqual(b.pruefschritte(job), soll)
+        for feld, inhalt in (("with", dict(schritt["with"], name="neu")),
+                             ("id", "anders"), ("if", "false"), ("env", {"X": "1"})):
+            neu = dict(job, steps=[schritt | {feld: inhalt}, *job["steps"][1:]])
+            with self.subTest(feld=feld):
+                self.assertNotEqual(b.pruefschritte(neu), soll)
+        for falsch in (None, {}, {"name": "leer"}, {"run": 1}, {"uses": ""},
+                       {"run": "  "}, {"run": "test", "uses": "a"}):
+            with self.subTest(falsch=falsch), self.assertRaisesRegex(ValueError, "unvollst"):
+                b.pruefschritte(dict(job, steps=[falsch]))
+
+    def test_einzelprobe_liefert_nur_bei_geaendertem_inhalt_eine_kennung(self):
+        import einzelprobe
+        neu = b.lesen(self.a)
+        neu["jobs"] = {"inventar": neu["jobs"]["inventar"]}
+        daten = eingabe(yaml.safe_dump(neu, sort_keys=False).encode())
+        kopie = b.lesen(daten[0])
+        kopie["jobs"]["inventar"]["steps"][-1]["name"] = "Anderer Titel"
+        kopie["jobs"] = {"anders": kopie["jobs"]["inventar"]}
+        alt = yaml.safe_dump(kopie).encode()
+        for zweige, vergleich in (([], [alt]), ([], [self.a]), ([], []),
+                                    (["refs/heads/ci/lernplan-probe"], [self.b])):
+            with self.subTest(zweige=zweige), self.assertRaises(ValueError):
+                einzelprobe.pruefen(*daten, zweige, vergleich)
+        for vergleich in ([beispiel(b.KERN, "c" * 40)], [alt.replace(b"echo ", b"echo anders ")]):
+            self.assertEqual(einzelprobe.pruefen(*daten, [], vergleich), P)
+
+    def test_einzelprobe_ohne_ausgabe_bei_umbenanntem_schritt(self):
+        import einzelprobe
+        with TemporaryDirectory() as ordner:
+            neu, alt, liste = [Path(ordner) / n for n in ("neu.yml", "alt.yml", "liste")]
+            daten = b.lesen(self.a)
+            daten["jobs"] = {"inventar": daten["jobs"]["inventar"]}
+            neu.write_bytes(yaml.safe_dump(daten, sort_keys=False).encode())
+            liste.write_text("")
+            alt.write_bytes(self.a.replace(b"Beide XML-Berichte", b"Andere Beschriftung"))
+            cmd = [sys.executable, "-B", einzelprobe.__file__, neu, "--geprueft",
+                   eingabe(neu.read_bytes())[1], "--zweige", liste, "--vorher", alt]
+            ergebnis = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(ergebnis.returncode, 0)
+            self.assertEqual(ergebnis.stdout, b"")
+            self.assertIn(b"bereits", ergebnis.stderr)
+            alt.write_bytes(beispiel(b.KERN, "c" * 40))
+            ergebnis = subprocess.run(cmd, check=True, capture_output=True)
+            self.assertEqual(ergebnis.stdout, ("EINZELPROBE-V1 " + P + "\n").encode())
+
     def test_andere_quellen_und_geaenderte_schritte_bleiben_moeglich(self):
         a, p = eingabe(self.a), eingabe(self.b)
         anders = beispiel(b.KERN, "c" * 40)
