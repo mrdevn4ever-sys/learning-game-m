@@ -41,6 +41,27 @@ class Bestand(unittest.TestCase):
     def test_alle_drei_gruppen(self):
         self.assertEqual(self.auswerten(), [self.stand, self.hash, "1", "1", "1"])
 
+    def test_namen_vor_dem_start_mit_dem_berichtsformat_abgleichen(self):
+        for art in bestand.ORTE:
+            z = self.daten[art]["definitions"][0]
+            for gruppe, name, erlaubt in [
+                    ("", "_probe2", True), ("Teil.Untergruppe", "testA", True),
+                    ("Fall", "einschätzen", False), ("Fall", "behält", False),
+                    ("Fall", "2probe", False), ("Fall", "mehr.teile", False),
+                    ("Fälle", "testA", False), ("Fall..Gruppe", "testA", False),
+                    ("Fall", "testA()", False)]:
+                with self.subTest(art=art, gruppe=gruppe, name=name):
+                    lokal = ".".join(filter(None, [gruppe, name]))
+                    z.update(suite=gruppe, name=name, testId=lokal, id=z["module"] + "." + lokal)
+                    if erlaubt:
+                        self.assertEqual(bestand.inventarwerte({}, self.daten, self.stand, ())[-3:],
+                                         ["1", "1", "1"])
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Berichtsformat.*Beispiel.swift"):
+                            bestand.inventarwerte({}, self.daten, self.stand, ())
+            z.update(suite="Fall", name="probe", testId="Fall.probe", id=z["module"] + ".Fall.probe")
+        self.assertEqual(self.auswerten()[1], self.hash)
+
     def test_zwei_getrennte_zaehler(self):
         for name in ("inventar", "antwortfolgen"):
             block = self.plan["jobs"][name]["steps"]

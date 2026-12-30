@@ -13,6 +13,9 @@ from buendeln import KERN, LERNPLAN, fordere, lesen, paketlauf, vorlage
 
 ORTE = {"packages": "produkt/Packages/Tests/", "swiftdata": "produkt/App/ChnobelTests/",
         "ui": "produkt/App/ChnobelUITests/"}
+# Dieselben einzelnen Namen wie in phase0_evidence.expected_rows.
+# Auch bei passender Anzahl und Prüfsumme kann die XML-Zuordnung scheitern.
+KENNUNG = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 ZAHL = re.compile(r"if zahlen != (\{[^\n]+\}):")
 QUELLE = re.compile(r'PYTHONPATH=\. python -B "\$q/erhaltung.py" "\$PRODUKT" --inventar "([0-9a-f]{64})" > "\$RUNNER_TEMP/erhaltung.json"')
 
@@ -73,6 +76,12 @@ def inventarwerte(jobs, inventar, produkt, namen):
             fordere(pfad.startswith(ordner) and pfad.endswith(".swift")
                     and ".." not in Path(pfad).parts and "\\" not in pfad, "Fremde Quelle")
             modul = pfad.split("/")[3] if art == "packages" else ordner.split("/")[2]
+            teile = [modul, z["name"]]
+            if z["suite"] != "":
+                fordere(isinstance(z["suite"], str), "Ungültiger Gruppenname")
+                teile.extend(z["suite"].split("."))
+            fordere(all(isinstance(w, str) and KENNUNG.fullmatch(w) for w in teile),
+                    "Kennung nicht im Berichtsformat in " + pfad + " (" + str(z["id"]) + ")")
             test = ".".join(filter(None, [z["suite"], z["name"]]))
             fordere(z["module"] == modul and z["testId"] == test
                     and z["id"] == modul + "." + test and z["name"]
