@@ -1,6 +1,6 @@
 'use strict';
 
-// Fünfzehn einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
+// Neunzehn einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
 // Ausgabe ohne Gerätemerkmale, Textinhalte, Pfade oder Xcode-Rohprotokoll.
 const { einzeltest } = require('./simulator.cjs');
 const { existsSync, readFileSync } = require('node:fs');
@@ -22,7 +22,11 @@ const proben = [
     'LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern',
     'LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch',
     'LernmaterialUITests/testZaehlbilderVergleichenUndErneutProbieren',
-    'LernmaterialUITests/testFreiePlaetzeBleibenNachDerWahlPruefbar'
+    'LernmaterialUITests/testFreiePlaetzeBleibenNachDerWahlPruefbar',
+    'LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen',
+    'LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung',
+    'LernmaterialUITests/testHausKurzaufgabeMitFachwechselUndFrischemBlatt',
+    'LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema'
 ].map(t => 'ChnobelUITests/' + t);
 
 // Gleiche Grenze wie im vollständigen iPad-Abgleich. Kinder eines
@@ -98,12 +102,16 @@ function zeilen(fall, lauf, datei) {
     return fehlerorte(fall, lauf, datei, new Set()).zeilen;
 }
 
-function befehl(programm, args) {
-    return spawnSync(programm, args, { encoding: 'utf8', timeout: programm === 'xcodebuild' ? 600000 : 40000,
-        maxBuffer: 64 * 1024 * 1024 });
+function befehl(programm, args, timeout) {
+    return spawnSync(programm, args, { encoding: 'utf8', timeout, maxBuffer: 64 * 1024 * 1024 });
 }
 
-function ausführen(sha, temp, ziel, start) {
+function ausführen(sha, temp, ziel, aufruf) {
+    // 19 Einzelproben mit je zwei Auswertungen und vier Git-Aufrufe
+    // ergeben zusammen höchstens 218 Minuten Prozessbudget.
+    function start(programm, args) {
+        return aufruf(programm, args, programm === 'xcodebuild' ? 600000 : 40000);
+    }
     function git(...args) {
         const r = start('git', args);
         if (r.status !== 0 || r.error || r.signal) throw new Error('Git');
@@ -115,14 +123,23 @@ function ausführen(sha, temp, ziel, start) {
     if (!/^[0-9a-f]{40}$/.test(sha) || !temp?.startsWith('/') ||
         !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(ziel)) throw new Error('Konfiguration');
     quelle();
-    const helfer = startstellen(readFileSync('produkt/App/ChnobelUITests/LernreiseUITests.swift', 'utf8').split(/\r?\n/));
-    const resultate = [];
-    for (const [nr, fall] of proben.entries()) {
-        const quelleTest = 'produkt/App/ChnobelUITests/' + fall.split('/')[1] + '.swift';
-        const inhalt = readFileSync(quelleTest, 'utf8').split('\n');
-        if (inhalt.filter(s => s.includes('func ' + fall.split('/')[2] + '(')).length !== 1) {
+    // Erst bei vollständiger Zuordnung aller Methoden den Simulator starten.
+    const dateien = new Map();
+    for (const fall of proben) {
+        const [, suite, name] = fall.split('/');
+        if (!dateien.has(suite)) {
+            const quelleTest = 'produkt/App/ChnobelUITests/' + suite + '.swift';
+            dateien.set(suite, readFileSync(quelleTest, 'utf8').split(/\r?\n/));
+        }
+        const treffer = dateien.get(suite).filter(s => s.includes('func ' + name + '('));
+        if (treffer.length !== 1 || !treffer[0].trim().replace(/^@MainActor\s+/, '').startsWith('func ' + name + '()')) {
             throw new Error('Test fehlt');
         }
+    }
+    const helfer = startstellen(dateien.get('LernreiseUITests'));
+    const resultate = [];
+    for (const [nr, fall] of proben.entries()) {
+        const inhalt = dateien.get(fall.split('/')[1]);
         const pfad = join(temp, 'bildprobe-' + nr + '.xcresult');
         if (existsSync(pfad)) throw new Error('Bündel schon vorhanden');
         const eintrag = { fall, bestanden: false, schritt: 'xcodebuild', zeilen: [] };
@@ -147,12 +164,12 @@ function ausführen(sha, temp, ziel, start) {
             eintrag.bestanden = !eintrag.zuordnungUnklar && !eintrag.startzeilen &&
                 eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle fünfzehn
+            // Nur der feste Schrittname gelangt in den Bericht. Alle neunzehn
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 15 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === 19 && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 
