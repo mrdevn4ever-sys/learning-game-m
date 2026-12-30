@@ -66,3 +66,24 @@ python3 -I -B -m unittest discover -s steuerung/werkzeuge/lernreise/testflight
 ```
 
 Die Tests verwenden temporäre synthetische Dateien. Sie prüfen auch ein fremdes Team, unpassende Archiv- und IPA-Werte, zwei Apps, verlinkte Pfade und unzulässige Exportoptionen. Künstliche Mach-O-Köpfe prüfen zusätzlich fehlende und mehrfache Ladebefehle, beschädigte Längen, Simulatorprogramme sowie abweichende UUIDs und SDKs.
+
+## Eine einzelne Build-Antwort prüfen
+
+[apple_status.py](apple_status.py) vergleicht eine eng begrenzte JSON-Antwort mit den separat erwarteten Werten. Es macht keinen Netzaufruf. Der Aufrufer muss die Herkunft der Antwort, das aktuelle Datum und die Zuordnung von Build-ID und App-ID zu Uploadauftrag und IPA selbst absichern. Die App-ID ist die numerische Kennung aus App Store Connect. Die Build-ID bezeichnet die Ressource bei Apple. Die Buildnummer steht im Feld version des Builds, die Marketingversion in der zugehörigen Vorabversion.
+
+Als Eingang dient eine einzelne Antwort auf [Build lesen](https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_). Die Eingabe gehört nur in den isolierten Dienst, nie ins öffentliche Repository oder in dessen Protokolle. Keine Namen, Kontaktdaten oder Zugangsdaten mitgeben.
+
+- Als Beziehungen werden ausschliesslich app, preReleaseVersion, buildBetaDetail, betaGroups und individualTesters erwartet. Für beide Empfängerlisten sind eine leere Liste, die Gesamtzahl null und keine Verweise auf weitere Seiten erforderlich. Fehlen die Angaben zur Gesamtzahl, bleibt die Prüfung offen. Das begrenzte Format muss noch mit dem tatsächlichen Antwortumfang abgeglichen werden.
+- Die drei eingebetteten Datensätze brauchen zum Verweis passende Kennungen und Typen. Nur die benötigten Attribute anfordern. Die App braucht bundleId, die Vorabversion version und platform, der Betastatus genau internalBuildState und autoNotifyEnabled. Zusätzliche Rückverweise werden zurückgewiesen.
+- Die [Build-Felder](https://developer.apple.com/documentation/appstoreconnectapi/build/attributes-data.dictionary) müssen zur erwarteten Nummer und zur getrennt ermittelten Exportangabe passen. Das Werkzeug prüft weder das Programm auf Verschlüsselung noch eine Exportgenehmigung. Es setzt einen gültig verarbeiteten, [ausschliesslich internen Build](https://developer.apple.com/documentation/appstoreconnectapi/buildaudiencetype) vor Ablauf und ein Zeitfenster von höchstens [90 Tagen](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/) voraus.
+- Als [interner Zustand](https://developer.apple.com/documentation/appstoreconnectapi/internalbetastate) ist ausschliesslich READY_FOR_BETA_TESTING vorgesehen. Die [automatische Benachrichtigung](https://developer.apple.com/documentation/appstoreconnectapi/buildbetadetail/attributes-data.dictionary) muss ausgeschaltet sein. Die Kontrolle der Zuweisungen ersetzt keine Prüfung automatischer Gruppenzugänge vor dem Upload.
+
+Der Aufruf liest die Antwort über die Standardeingabe. Bei unbekannter Exportangabe nicht ausführen. Die Vorgabe für `--nicht-befreit` ist genau `ja` oder `nein` entsprechend der unabhängig festgestellten Verwendung nicht ausgenommener Verschlüsselung.
+
+```sh
+python3 -I -B steuerung/werkzeuge/lernreise/testflight/apple_status.py \
+    --app-id "$APP_DATENSATZ" --build-id "$BUILD_DATENSATZ" \
+    --version "$VERSION" --build "$NUMMER" --nicht-befreit "$EXPORTANGABE"
+```
+
+Selbst bei Übereinstimmung bleiben Herkunft und Freigabe unbestätigt. Eine abweichende oder unvollständige Antwort darf nie eine erneute Übertragung auslösen. Die zwölf neuen lokalen Tests prüfen künstliche Antworten, einschliesslich fremder Rückverweise, Doppelwerten, fehlenden Empfängerlisten und Zeitgrenzen.
