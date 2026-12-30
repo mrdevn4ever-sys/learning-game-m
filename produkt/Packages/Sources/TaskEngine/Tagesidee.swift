@@ -38,6 +38,42 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
     }
 }
 
+/// Auswahl aus dem aktuellen Profil. Die Vorschläge und der Filter
+/// verwenden denselben Zeitpunkt. Die Rangfolge bleibt beim Filtern erhalten.
+public struct Tagesauswahl: Sendable, Equatable {
+    public let passend: [Tagesidee]
+    public let gewählt: Tagesidee?
+    public let hinweis: String?
+    public let ausserhalb: Int
+    public let nächste: Int64?
+
+    public init(_ alle: [Tagesidee], fach: Reisefach?, wiederholen: Bool, auswahl: String?, jetzt: Int64) {
+        let imFach = alle.filter { fach == nil || $0.weg.frage.fach == fach }
+        let treffer = wiederholen ? imFach.filter { $0.fällig } : imFach
+        passend = treffer
+        gewählt = treffer.first { $0.id == auswahl } ?? treffer.first
+
+        // Ein Thema kann zwei fällige Termine haben. Es zählt nur einmal.
+        ausserhalb = alle.filter { fach != nil && $0.weg.frage.fach != fach && $0.fällig }.count
+        // Das frühere Ereignis kann schon fällig sein, während das zweite
+        // erst bevorsteht. Daher beide Fristen vor der Minimumsuche prüfen.
+        nächste = imFach.flatMap { [$0.tagesfrist, $0.wiederaufnahme?.ab] }
+            .compactMap { $0 }.filter { $0 > jetzt }.min()
+
+        if !treffer.isEmpty {
+            hinweis = nil
+        } else if alle.isEmpty {
+            hinweis = "Die Tagesziele konnten nicht geladen werden. Die übrigen Bereiche bleiben verfügbar."
+        } else if imFach.isEmpty {
+            hinweis = "Für dieses Fach gibt es hier noch kein Tagesziel. Wähle ein anderes Fach."
+        } else {
+            let offen = imFach.contains { $0.zeitOffen }
+            hinweis = "Für diese Auswahl gibt es gerade keine fälligen Wiederholungen. " +
+                (offen ? "Bei mindestens einer Aufgabe ist die Zeit unklar. " : "") + "Du kannst auch frei üben."
+        }
+    }
+}
+
 public extension Lernreise {
     /// Die Reihenfolge der bestätigten Schritte bleibt auch bei verstellter
     /// Uhr eindeutig. Erklärungen beziehen sich auf den genannten Versuch.

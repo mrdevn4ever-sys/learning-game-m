@@ -96,4 +96,101 @@ struct TagesfristTests {
         #expect(h.tagesheft.termin(neu, jetzt: ende) == nil)
         #expect(h.tagesideen([neu.weg], jetzt: ende).first?.tagesfristOffen == true)
     }
+
+    @Test func fachwahlBleibtImProfilUndVeraetKeineLoesung() throws {
+        var alle = [Tagesweg]()
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 { alle += Tagesweg.angebot(ort, klasse: klasse) }
+        }
+        var zahl = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var h = Lernreise()
+                h.anwenden(.profil(ort, klasse), zeit: 10)
+                let ideen = h.tagesideen(alle + alle, jetzt: 10)
+                let wege = Tagesweg.angebot(ort, klasse: klasse)
+                #expect(ideen.map(\.weg) == wege)
+                for w in wege {
+                    zahl += 1
+                    let fach = w.frage.fach
+                    let frei = Tagesauswahl(ideen, fach: fach, wiederholen: false, auswahl: w.id, jetzt: 10)
+                    let erwartet = wege.filter { $0.frage.fach == fach }
+                    #expect(frei.passend.map(\.weg) == erwartet && frei.gewählt?.weg == w)
+                    #expect(frei.hinweis == nil && frei.nächste == nil && frei.ausserhalb == 0)
+                    let leer = Tagesauswahl(ideen, fach: fach, wiederholen: true, auswahl: w.id, jetzt: 10)
+                    #expect(leer.passend.isEmpty && leer.gewählt == nil)
+                    #expect(leer.hinweis == "Für diese Auswahl gibt es gerade keine fälligen Wiederholungen. Du kannst auch frei üben.")
+                }
+            }
+        }
+        #expect(zahl == 285)
+    }
+
+    @Test func zweiTermineZumSelbenThemaBleibenEinEintrag() throws {
+        var h = Lernreise()
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let id = h.freiheft.nächste(ziel, ort: .luzern)
+        guard case .erkannt(let richtig) = w.frage.prüfen("1") else {
+            Issue.record("Kurzantwort fehlt")
+            return
+        }
+        try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: 70) == true)
+        try #require(h.anwenden(.freiversuchV1(id, .abgeben(richtig)), zeit: 70) == true)
+        _ = try abschliessen(&h, .erklärt, beginn: 80)
+        let zuerst = 70 + tag
+        let danach = 80 + 3 * tag
+        let wege = Tagesweg.angebot(.luzern, klasse: 1)
+        for zeit in [zuerst - 1, zuerst, danach - 1, danach] {
+            let ideen = h.tagesideen(wege, jetzt: zeit)
+            let plan = Tagesauswahl(ideen, fach: nil, wiederholen: true, auswahl: nil, jetzt: zeit)
+            let nächste: Int64? = zeit < zuerst ? zuerst : (zeit < danach ? danach : nil)
+            #expect(plan.nächste == nächste && plan.ausserhalb == 0)
+            #expect(plan.passend.count == (zeit < zuerst ? 0 : 1))
+            let tageszielFällig: Bool? = zeit < zuerst ? nil : (zeit >= danach)
+            #expect(plan.gewählt?.tageszielFällig == tageszielFällig)
+            let sprache = Tagesauswahl(ideen, fach: .deutsch, wiederholen: true, auswahl: ziel, jetzt: zeit)
+            #expect(sprache.gewählt == nil && sprache.nächste == nil)
+            #expect(sprache.ausserhalb == (zeit < zuerst ? 0 : 1))
+        }
+    }
+
+    @Test func fachwechselBeachtetNurSeineFristUndErhaeltDieReihenfolge() throws {
+        var h = Lernreise()
+        let a = try abschliessen(&h, .erklärt, beginn: 100)
+        let b = try #require(Tagesweg.finden("deutsch-1-laute-zusatz", ort: .luzern))
+        let id = h.tagesheft.nächstes(b, art: .einstieg)
+        for schritt: Tagesheft.Schritt in [.beginnen, .vergleichen, .einschätzen(.üben)] {
+            try #require(h.anwenden(.tageszielV1(id, schritt), zeit: 110) == true)
+        }
+        let wege = [a.weg, b]
+        let jetzt = 110 + tag
+        let ideen = h.tagesideen(wege, jetzt: jetzt)
+        let mathe = Tagesauswahl(ideen, fach: .mathematik, wiederholen: true, auswahl: b.id, jetzt: jetzt)
+        #expect(mathe.nächste == 100 + 3 * tag && mathe.ausserhalb == 1 && mathe.gewählt == nil)
+        let alle = Tagesauswahl(ideen, fach: nil, wiederholen: true, auswahl: ziel, jetzt: jetzt)
+        #expect(alle.gewählt?.weg == b && alle.passend.count == 1 && alle.hinweis == nil)
+        let später = 100 + 3 * tag
+        let beide = h.tagesideen(wege, jetzt: später)
+        let wahl = Tagesauswahl(beide, fach: nil, wiederholen: true, auswahl: ziel, jetzt: später)
+        #expect(wahl.passend.map(\.id) == [b.id, ziel] && wahl.gewählt?.id == ziel && wahl.nächste == nil)
+        try #require(h.anwenden(.profil(.bern, 1), zeit: später) == true)
+        let dort = h.tagesideen(wege + Tagesweg.angebot(.bern, klasse: 1), jetzt: später)
+        let bern = Tagesauswahl(dort, fach: .mathematik, wiederholen: true, auswahl: ziel, jetzt: später)
+        #expect(bern.gewählt == nil && bern.nächste == nil && bern.ausserhalb == 0)
+    }
+
+    @Test func unklareZeitFehlendesFachUndLeereDatenUnterscheiden() throws {
+        var h = Lernreise()
+        let a = try abschliessen(&h, .üben, beginn: 100)
+        for zeit in [Int64.min, 0, 99, Int64.max] {
+            let ideen = h.tagesideen([a.weg], jetzt: zeit)
+            let plan = Tagesauswahl(ideen, fach: nil, wiederholen: true, auswahl: ziel, jetzt: zeit)
+            #expect(plan.passend.isEmpty && plan.gewählt == nil && plan.nächste == nil)
+            #expect(plan.hinweis?.contains("Zeit unklar") == true)
+            let fach = Tagesauswahl(ideen, fach: .deutsch, wiederholen: false, auswahl: ziel, jetzt: zeit)
+            #expect(fach.gewählt == nil && fach.hinweis?.contains("noch kein Tagesziel") == true)
+            let leer = Tagesauswahl([], fach: nil, wiederholen: true, auswahl: ziel, jetzt: zeit)
+            #expect(leer.gewählt == nil && leer.hinweis?.contains("nicht geladen") == true)
+        }
+    }
 }

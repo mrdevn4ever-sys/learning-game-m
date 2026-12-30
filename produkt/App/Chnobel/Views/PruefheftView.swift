@@ -1484,35 +1484,103 @@ private struct Bildzeichen: View {
 /// Der Inhalt des eigenen Hausblatts wird hier weder gelesen noch verändert.
 @MainActor
 struct FreieThemen: View {
-    let ort: Reisekanton
-    let klasse: Int
+    @State private var liste: FreieThemenwahl
+    @State private var ziel: FreieThemenwahl.Besuch?
+    @AccessibilityFocusState private var fokus: String?
 
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text("\(ort.rawValue) · \(klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
-                ForEach(ort.fächer(stufe: klasse), id: \.self) { fach in
-                    let fragen = Lernpfad(fach: fach, stufe: klasse, kanton: ort).map { Freifrage.angebot($0) } ?? []
-                    Text(fach.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
-                    if fragen.isEmpty {
-                        Text("Hier sind gerade keine Kurzaufgaben verfügbar. Wähle ein anderes Fach.")
-                    }
-                    ForEach(fragen) { frage in
-                        NavigationLink {
-                            FreifrageView.zuhause(frage, ort: ort)
-                        } label: {
-                            Text(frage.titel).multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                                .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityIdentifier("haus-frei-" + frage.id)
-                    }
+    init(ort: Reisekanton, klasse: Int) {
+        _liste = State(initialValue: FreieThemenwahl(ort: ort, klasse: klasse))
+    }
+
+    private var filter: some View {
+        Menu {
+            Button("Alle Fächer") { _ = liste.filtern(nil) }
+                .accessibilityAddTraits(liste.fach == nil ? .isSelected : [])
+            ForEach(liste.fächer, id: \.self) { fach in
+                Button(fach.titel) { _ = liste.filtern(fach) }
+                    .accessibilityAddTraits(liste.fach == fach ? .isSelected : [])
+            }
+        } label: {
+            Label(liste.fach?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityHint("Zeigt die Aufgaben eines Fachs oder aller Fächer.")
+        .accessibilityIdentifier("haus-frei-fach")
+    }
+
+    private func thema(_ frage: Freifrage) -> some View {
+        let zuletzt = liste.zuletzt == frage.id
+        return Button {
+            guard ziel == nil, liste.öffnen(frage.id) else { return }
+            fokus = nil
+            ziel = liste.offen
+        } label: {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(frage.titel).font(.headline)
+                if zuletzt {
+                    Label("Zuletzt geöffnet · wieder mit leerem Blatt", systemImage: "arrow.counterclockwise")
+                        .font(.callout)
                 }
             }
-            .frame(maxWidth: 680, alignment: .leading)
-            .padding(20)
-        }.navigationTitle("Selbst antworten")
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel(Text(frage.titel))
+        .accessibilityValue(Text(zuletzt ? "Zuletzt geöffnet. Du beginnst mit einem leeren Blatt." : ""))
+        .accessibilityFocused($fokus, equals: frage.id)
+        .accessibilityIdentifier("haus-frei-" + frage.id)
+        .id(frage.id)
+    }
+
+    var body: some View {
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("\(liste.ort.rawValue) · \(liste.klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
+                    filter.id("haus-filter")
+                    Text(liste.anzahl == 1 ? "Eine Kurzaufgabe" : "\(liste.anzahl) Kurzaufgaben")
+                        .font(.callout).accessibilityIdentifier("haus-frei-anzahl")
+                    ForEach(liste.sichtbar, id: \.self) { fach in
+                        let fragen = liste.fragen(fach)
+                        Text(fach.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                        if fragen.isEmpty {
+                            Text("Hier sind gerade keine Kurzaufgaben verfügbar. Wähle ein anderes Fach.")
+                        }
+                        ForEach(fragen) { frage in thema(frage) }
+                    }
+                }
+                .frame(maxWidth: 680, alignment: .leading)
+                .padding(20)
+            }
+            .navigationTitle("Selbst antworten")
+            .navigationDestination(item: $ziel) { besuch in
+                if let frage = Freifrage.finden(besuch.ziel) {
+                    FreifrageView.zuhause(frage, ort: liste.ort).id(besuch)
+                }
+            }
+            .onChange(of: liste.fach) {
+                fokus = nil
+                scroll.scrollTo("haus-filter", anchor: .top)
+            }
+            .onChange(of: ziel) { alt, neu in
+                if neu == nil, let alt { liste.zurück(alt) }
+            }
+            .task(id: ziel) {
+                guard ziel == nil else { return }
+                // Auch beim Zurückwischen kann die Liste bereits wieder da
+                // sein, bevor die Navigation den Wechsel gemeldet hat.
+                if let offen = liste.offen { liste.zurück(offen) }
+                guard let id = liste.zuletzt else { return }
+                await Task.yield()
+                guard !Task.isCancelled, ziel == nil,
+                      let f = Freifrage.finden(id), liste.fragen(f.fach).contains(f) else { return }
+                scroll.scrollTo(id, anchor: .center)
+                fokus = id
+            }
+        }
     }
 }
 
@@ -1602,6 +1670,15 @@ struct FreifrageView: View {
         }
     }
 
+    @ViewBuilder private var abschlussHinweis: some View {
+        if protokoll == nil {
+            Text("Du kannst sofort noch einmal üben. Beim Verlassen verschwindet dein Versuch. Es wird kein Termin eingetragen.")
+                .accessibilityIdentifier("frei-ohne-termin")
+        } else {
+            Text(buch.hinweis(frage.id, ort: ort)).accessibilityIdentifier("frei-termin")
+        }
+    }
+
     private var wiederholen: some View {
         Button {
             wechseln(.wiederholen)
@@ -1629,7 +1706,7 @@ struct FreifrageView: View {
                         if b.fertig && rückblick != b.id {
                             Text("Du hast diese Aufgabe schon abgeschlossen. Du kannst neu anfangen, ohne die letzte Lösung anzusehen.")
                                 .accessibilityIdentifier("frei-rueckkehr")
-                            Text(buch.hinweis(frage.id, ort: ort))
+                            abschlussHinweis
                             wiederholen
                             Button {
                                 rückblick = b.id
@@ -1644,7 +1721,7 @@ struct FreifrageView: View {
                             Freiarbeit(blatt: b, beschäftigt: beschäftigt || !verfügbar, offen: $offen) { senden(b.id, $0) }
                             if b.fertig {
                                 Divider()
-                                Text(buch.hinweis(frage.id, ort: ort))
+                                abschlussHinweis
                                 wiederholen
                             }
                         }

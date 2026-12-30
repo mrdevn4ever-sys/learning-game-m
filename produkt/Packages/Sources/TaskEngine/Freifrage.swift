@@ -262,3 +262,64 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         return finden(ziel.id)
     }
 }
+
+/// Die Themenliste im Hausbereich merkt sich nur das Thema für die Rückkehr.
+/// Eingaben, Vergleiche und Skizzen gehören ausschliesslich ins offene Blatt.
+public struct FreieThemenwahl: Sendable {
+    public struct Besuch: Hashable, Sendable {
+        public let ziel: String
+        public let nummer: Int
+        fileprivate let ort: Reisekanton
+        fileprivate let klasse: Int
+    }
+
+    public let ort: Reisekanton
+    public let klasse: Int
+    public let fächer: [Reisefach]
+    private let angebot: [Reisefach: [Freifrage]]
+    public private(set) var fach: Reisefach?
+    public private(set) var offen: Besuch?
+    public private(set) var zuletzt: String?
+    private var nummer = 0
+
+    public init(ort: Reisekanton, klasse: Int) {
+        self.ort = ort
+        self.klasse = klasse
+        let hier = ort.fächer(stufe: klasse)
+        fächer = hier
+        var fragen = [Reisefach: [Freifrage]]()
+        for f in hier {
+            guard let pfad = Lernpfad(fach: f, stufe: klasse, kanton: ort) else { continue }
+            fragen[f] = Freifrage.angebot(pfad).filter { $0.klasse == klasse && $0.fach == f }
+        }
+        angebot = fragen
+    }
+
+    public var sichtbar: [Reisefach] { fach.map { [$0] } ?? fächer }
+    public func fragen(_ f: Reisefach) -> [Freifrage] {
+        guard fach == nil || fach == f else { return [] }
+        return angebot[f] ?? []
+    }
+    public var anzahl: Int { sichtbar.reduce(0) { $0 + fragen($1).count } }
+
+    @discardableResult public mutating func filtern(_ neu: Reisefach?) -> Bool {
+        guard offen == nil, neu.map({ fächer.contains($0) }) ?? true else { return false }
+        fach = neu
+        return true
+    }
+
+    @discardableResult public mutating func öffnen(_ id: String) -> Bool {
+        guard offen == nil, nummer < Int.max, let f = Freifrage.finden(id),
+              fragen(f.fach).contains(where: { $0.id == id }) else { return false }
+        nummer += 1
+        offen = Besuch(ziel: id, nummer: nummer, ort: ort, klasse: klasse)
+        return true
+    }
+
+    @discardableResult public mutating func zurück(_ besuch: Besuch) -> Bool {
+        guard offen == besuch else { return false }
+        zuletzt = besuch.ziel
+        offen = nil
+        return true
+    }
+}

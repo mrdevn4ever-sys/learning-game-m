@@ -402,4 +402,113 @@ struct FreifrageTests {
         #expect(mengen.count == 55)
         for f in mengen { #expect(f.prüfen("0001") == f.prüfen("1")) }
     }
+
+    @Test func freieThemenInBeidenProfilenGenauEinmalAngeboten() throws {
+        var besuche = 0, fächer = 0
+        var alle = Set<String>()
+        for ort in Reisekanton.allCases {
+            var imKanton = Set<String>()
+            for klasse in 1...6 {
+                var liste = FreieThemenwahl(ort: ort, klasse: klasse)
+                let fragen = Freifrage.alle.values.filter { $0.klasse == klasse && ort.fächer(stufe: klasse).contains($0.fach) }
+                #expect(liste.anzahl == fragen.count && liste.sichtbar == ort.fächer(stufe: klasse))
+                for fach in liste.fächer {
+                    fächer += 1
+                    try #require(liste.filtern(fach) == true)
+                    let soll = fragen.filter { $0.fach == fach }
+                    let sichtbar = liste.fragen(fach)
+                    #expect(liste.sichtbar == [fach] && liste.anzahl == soll.count)
+                    #expect(Set(sichtbar.map(\.id)) == Set(soll.map(\.id)))
+                    for f in sichtbar {
+                        try #require(liste.öffnen(f.id) == true)
+                        let b = try #require(liste.offen)
+                        let neu = imKanton.insert(f.id).inserted
+                        #expect(b.ziel == f.id && neu)
+                        try #require(liste.zurück(b) == true)
+                        #expect(liste.zuletzt == f.id && liste.fach == fach)
+                        besuche += 1
+                    }
+                }
+            }
+            #expect(imKanton.count == (ort == .luzern ? 142 : 143))
+            alle.formUnion(imKanton)
+        }
+        #expect(besuche == 285 && fächer == 120 && alle.count == 147)
+    }
+
+    @Test func freieThemenVerwerfenVeralteteRueckkehrUndFremdeKlasse() throws {
+        let id = "deutsch-1-laute-zusatz"
+        var a = FreieThemenwahl(ort: .luzern, klasse: 1)
+        var b = FreieThemenwahl(ort: .bern, klasse: 1)
+        try #require(a.öffnen(id) == true)
+        try #require(b.öffnen(id) == true)
+        let alt = try #require(a.offen)
+        #expect(b.zurück(alt) == false)
+        #expect(b.offen?.ziel == id && b.zuletzt == nil)
+        #expect(a.öffnen(id) == false)
+        #expect(a.filtern(.mathematik) == false)
+        try #require(a.zurück(alt) == true)
+        try #require(a.öffnen(id) == true)
+        #expect(a.zurück(alt) == false)
+        let neu = try #require(a.offen)
+        #expect(neu.nummer == alt.nummer + 1 && neu.ziel == alt.ziel)
+        try #require(a.zurück(neu) == true)
+        for klasse in [Int.min, 0, 2, 6, 7, Int.max] {
+            var liste = FreieThemenwahl(ort: .luzern, klasse: klasse)
+            #expect(liste.öffnen(id) == false)
+            #expect(liste.offen == nil && liste.zuletzt == nil)
+        }
+    }
+
+    @Test func hausfragenBleibenBeiFachwechselAufDasAngebotBegrenzt() throws {
+        let id = "deutsch-1-laute-zusatz"
+        var liste = FreieThemenwahl(ort: .luzern, klasse: 1)
+        try #require(liste.filtern(.deutsch) == true)
+        try #require(liste.öffnen(id) == true)
+        let erstes = try #require(liste.offen)
+        let frage = try #require(Freifrage.finden(id))
+        #expect(frage.prüfen("Fisch") == .offen)
+        try #require(liste.zurück(erstes) == true)
+        try #require(liste.filtern(.mathematik) == true)
+        #expect(liste.fragen(.deutsch).isEmpty)
+        #expect(liste.öffnen(id) == false)
+        #expect(liste.filtern(.franzoesisch) == false)
+        #expect(liste.fach == .mathematik)
+        try #require(liste.öffnen("ma-1-doppelt") == true)
+        let lift = try #require(liste.offen)
+        try #require(liste.zurück(lift) == true)
+        try #require(liste.filtern(nil) == true)
+        #expect(liste.zuletzt == lift.ziel)
+        try #require(liste.öffnen(id) == true)
+        #expect(liste.offen?.nummer == 3)
+    }
+
+    @Test func richtigeBillettzahlUndBerichtigteStockzahlBegruendenVerschiedeneVorschlaege() throws {
+        for (ziel, eingaben) in [("mathematik-1-paare-zusatz", ["1"]), ("ma-1-doppelt", ["7", "6"])] {
+            var h = Lernreise()
+            let wege = Tagesweg.angebot(.luzern, klasse: 1)
+            let w = try #require(wege.first { $0.id == ziel })
+            let id = h.freiheft.nächste(ziel, ort: .luzern)
+            try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: 20) == true)
+            for text in eingaben {
+                guard case .erkannt(let b) = w.frage.prüfen(text) else {
+                    Issue.record("Kurzantwort nicht erkannt")
+                    return
+                }
+                try #require(h.anwenden(.freiversuchV1(id, .abgeben(b)), zeit: 21) == true)
+            }
+            let ideen = h.tagesideen(wege, jetzt: 22)
+            let frei = Tagesauswahl(ideen, fach: .mathematik, wiederholen: false, auswahl: ziel, jetzt: 22)
+            let thema = try #require(frei.gewählt)
+            #expect(thema.weg == w && thema.anlass == .kurz)
+            if eingaben.count == 1 {
+                #expect(thema.art == .knacknuss)
+                #expect(thema.grund == "Deine erste gewertete Antwort in der Kurzaufgabe passte. Versuche eine andere Anwendung.")
+            } else {
+                #expect(thema.art == .einstieg && thema.grund.contains("erster Eintrag mit Wertung ab"))
+            }
+            let später = Tagesauswahl(ideen, fach: .mathematik, wiederholen: true, auswahl: ziel, jetzt: 22)
+            #expect(später.gewählt == nil && später.nächste == 21 + 86_400)
+        }
+    }
 }

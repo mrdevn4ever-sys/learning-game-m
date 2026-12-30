@@ -259,6 +259,8 @@ struct TageszieleView: View {
 
     @State private var wege: [Tagesweg]?
     @State private var fach: Reisefach?
+    @AccessibilityFocusState private var fokus: Fokus?
+    private enum Fokus: Hashable { case leer, thema }
     @State private var wiederholen = false
     @State private var auswahl: String?
     @State private var besuch: Besuch?
@@ -297,7 +299,10 @@ struct TageszieleView: View {
                     rückblick(b)
                 } else if let wege {
                     TimelineView(.periodic(from: .now, by: 60)) { _ in
-                        liste(heft.tagesideen(wege, jetzt: Int64(Date().timeIntervalSince1970)))
+                        let jetzt = Int64(Date().timeIntervalSince1970)
+                        let alle = heft.tagesideen(wege, jetzt: jetzt)
+                        liste(Tagesauswahl(alle, fach: fach, wiederholen: wiederholen,
+                                          auswahl: auswahl, jetzt: jetzt), geladen: !alle.isEmpty)
                     }
                 } else { ProgressView("Aufgaben holen …") }
             }
@@ -363,16 +368,63 @@ struct TageszieleView: View {
         }
     }
 
-    private func liste(_ alle: [Tagesidee]) -> some View {
-        let passend = alle.filter { (fach == nil || $0.weg.frage.fach == fach) && (!wiederholen || $0.fällig) }
-        let gewählt = passend.first { $0.id == auswahl } ?? passend.first
+    private var fachwahl: some View {
+        Menu {
+            Button("Alle Fächer") { fach = nil }
+                .accessibilityAddTraits(fach == nil ? .isSelected : [])
+            ForEach(heft.fächer, id: \.self) { f in
+                Button(f.titel) { fach = f }
+                    .accessibilityAddTraits(fach == f ? .isSelected : [])
+            }
+        } label: {
+            Label(fach?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityHint("Wähle ein Fach für dein Tagesziel.")
+        .accessibilityIdentifier("tag-fach")
+    }
+
+    @ViewBuilder private func leereAuswahl(_ plan: Tagesauswahl, geladen: Bool) -> some View {
+        if let text = plan.hinweis {
+            Text(text)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier(geladen ? "tag-leer" : "tag-ladefehler")
+                .accessibilityFocused($fokus, equals: .leer)
+                .id("tag-leerstand")
+        }
+        if let termin = plan.nächste {
+            let zeit = Date(timeIntervalSince1970: TimeInterval(termin))
+            Text("Nächste Wiederholung laut Geräteuhr ab " +
+                 zeit.formatted(date: .abbreviated, time: .standard))
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("tag-naechster-termin")
+        }
+        if wiederholen && geladen {
+            Button("Jetzt frei üben") { wiederholen = false }
+                .frame(minHeight: 44)
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("tag-frei")
+        }
+        if plan.ausserhalb > 0 {
+            Button {
+                fach = nil
+            } label: {
+                Text(plan.ausserhalb == 1 ? "Ein fälliges Thema aus einem anderen Fach zeigen" :
+                     "\(plan.ausserhalb) fällige Themen aus anderen Fächern zeigen")
+                    .frame(minHeight: 44).multilineTextAlignment(.leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("tag-andere-faecher")
+        }
+    }
+
+    private func liste(_ plan: Tagesauswahl, geladen: Bool) -> some View {
+        let passend = plan.passend
         return ScrollViewReader { proxy in
             List {
                 Section {
-                    Picker("Fach", selection: $fach) {
-                        Text("Alle Fächer").tag(nil as Reisefach?)
-                        ForEach(heft.fächer, id: \.self) { f in Text(f.titel).tag(Optional(f)) }
-                    }.accessibilityIdentifier("tag-fach")
+                    fachwahl
                     Button {
                         wiederholen.toggle()
                     } label: {
@@ -391,21 +443,12 @@ struct TageszieleView: View {
                 } footer: {
                     Text("Wähle eine kurze Aufgabe. Du kannst eine Pause machen und auch an einem anderen Tag weiterlernen.")
                 }
-                if let gewählt {
+                if let gewählt = plan.gewählt {
                     Section(auswahl == gewählt.id ? "Dein Thema" : "Mein Vorschlag") {
                         vorschlag(gewählt).id("tag-oben")
                     }
-                } else if alle.isEmpty {
-                    Text("Die Tagesziele konnten nicht geladen werden. Die übrigen Bereiche bleiben verfügbar.")
-                } else if wiederholen {
-                    Text("Für diese Auswahl gibt es gerade keine fälligen Wiederholungen. Du kannst auch frei üben.")
-                        .accessibilityIdentifier("tag-leer")
-                    Button("Jetzt frei üben") { wiederholen = false }
-                        .frame(minHeight: 44)
-                        .buttonStyle(.bordered)
-                        .accessibilityIdentifier("tag-frei")
                 } else {
-                    Text("Für dieses Fach gibt es hier noch kein Tagesziel. Wähle ein anderes Fach.")
+                    Section { leereAuswahl(plan, geladen: geladen) }
                 }
                 if passend.count > 1 {
                     Section("Ein anderes Thema wählen") {
@@ -413,6 +456,7 @@ struct TageszieleView: View {
                             Button {
                                 auswahl = idee.id
                                 proxy.scrollTo("tag-oben", anchor: .top)
+                                fokus = .thema
                             } label: {
                                 VStack(alignment: .leading, spacing: 6) {
                                     Text(idee.weg.frage.fach.titel).font(.caption)
@@ -425,8 +469,18 @@ struct TageszieleView: View {
                 }
             }
             .buttonStyle(.borderless)
-            .onChange(of: fach) { auswahl = nil }
-            .onChange(of: wiederholen) { auswahl = nil }
+            // Der Filter ändert keine Wahl. Gibt es gerade keinen Treffer,
+            // kommt das selbst ausgesuchte Thema beim freien Üben zurück.
+            .onChange(of: plan.gewählt == nil) { _, leer in
+                guard phase == .active, kurzweg == nil, besuch == nil else { return }
+                if leer {
+                    proxy.scrollTo("tag-leerstand", anchor: .center)
+                    fokus = .leer
+                } else {
+                    proxy.scrollTo("tag-oben", anchor: .top)
+                    fokus = .thema
+                }
+            }
         }
     }
 
@@ -436,6 +490,7 @@ struct TageszieleView: View {
             Text(w.frage.fach.titel).font(.callout)
             Text(w.frage.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("tag-ziel")
+                .accessibilityFocused($fokus, equals: .thema)
             Text(idee.grund).accessibilityIdentifier("tag-grund")
             kurzaufgabe(w)
             if let kurz = idee.wiederaufnahme {
