@@ -260,6 +260,49 @@ struct HausblattTests {
         #expect(Auftragswort.ideen("Zähle die Bücher auf dem Tisch auf.") == [.nennen])
     }
 
+    @Test func trennbareVerbenVorNebensatzUndInAufzaehlungen() {
+        #expect(Auftragswort.ideen("Fasse zusammen, was du gelesen hast.") == [.zusammenfassen])
+        #expect(Auftragswort.ideen("Fass die Geschichte zusammen, beschreibe danach die Hauptfigur.") ==
+                [.zusammenfassen, .beschreiben])
+        #expect(Auftragswort.ideen("Zähle auf, welche Tiere du kennst.") == [.nennen])
+        #expect(Auftragswort.ideen("Zaehlt die Farben Rot, Gelb und Blau auf.") == [.nennen])
+        #expect(Auftragswort.ideen("Zähl drei Dinge auf,zeichne eines.") == [.nennen, .zeichnen])
+        #expect(Auftragswort.ideen("Zähle die Bücher auf Tisch 2 auf.") == [.nennen])
+    }
+
+    @Test func zahlenUndAndereVerbenHabenEigeneZusaetze() {
+        for text in ["Zähle von 1 auf 10.", "Zählt auf 20!", "Zähle die Bücher auf 3 Tischen.",
+                     "Zähle die Punkte und schreibe die Anzahl auf.", "Zähle bis zehn, steh dann auf.",
+                     "Fasse den Ball an und spiele mit den anderen zusammen.",
+                     "Zähle auf, welche Tiere du nicht kennst.", "Fass zusammen oder beschreibe das Bild."] {
+            #expect(Auftragswort.ideen(text).isEmpty, "\(text)")
+        }
+        #expect(Auftragswort.ideen("Übersetze «Fasse zusammen, was du liest.»") == [.übersetzen])
+    }
+
+    @Test func rechenauftraegeBietenEineHilfeOhneAutomatischeWahl() {
+        let beispiele = ["Addiere 8 und 7.", "Subtrahiere 3 von 12.", "Multipliziere 4 mit 6.", "Dividiere 12 durch 3."]
+        for kanton in Reisekanton.allCases {
+            var blatt = Hausblatt(kanton: kanton, klasse: 4)
+            for text in beispiele {
+                blatt.auftrag = text
+                #expect(blatt.auftragswörter == [.berechnen])
+                #expect(blatt.schlüssel == nil)
+                blatt.schlüssel = .berechnen
+            }
+            blatt.auftrag = "Addiere die beiden Zahlen und prüfe das Ergebnis."
+            #expect(blatt.auftragswörter == [.berechnen, .prüfen])
+            blatt.weg = "Mein Name"
+            #expect(blatt.auftragswörter.isEmpty)
+        }
+        for text in ["Die Addition", "Teile die Karten aus.", "Dividiere nicht.", "Addiere meine Telefonnummer."] {
+            #expect(Auftragswort.ideen(text).isEmpty, "\(text)")
+        }
+        #expect(Auftragswort.ideen("Dividiere nicht4 durch 2.").isEmpty)
+        #expect(Auftragswort.ideen("Markiere «Multipliziere 6 mit 7».") == [.markieren])
+        #expect(Auftragswort.ideen("Addiere 2 und 3, dann multipliziere mit 5.") == [.berechnen])
+    }
+
     @Test func reineWortwahlOhneAutomatischeDeutung() {
         #expect(Auftragswort.ideen("Nenne zwei Seen, vergleiche ihre Lage und begründe deine Wahl.") ==
             [.nennen, .vergleichen, .begründen])

@@ -3,6 +3,145 @@ import Testing
 @testable import TaskEngine
 
 struct QuellenwegTests {
+    @Test func achtMusterAusHinweisKorrekturUndAufdeckenJeLesekarte() throws {
+        let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
+        var läufe = 0
+        for k in Wissensbibliothek.karten {
+            let s = try #require(register[k.id])
+            let fragen = Quellenweg.nachfragen(k)
+            for maske in 0..<8 {
+                var r = try #require(Quellenweg(k, reihenfolge: maske % 6))
+                var geplant = Set<String>()
+                for i in 0..<3 {
+                    let vorher = r
+                    r.alsFragenÜben()
+                    #expect(r == vorher && r.anzahlZumÜben == 0 && r.einladung == nil)
+                    let index = try #require(s.aussagen.firstIndex(of: r.aussage))
+                    let u = try #require(Quellenweg.Urteil(rawValue: index))
+                    if maske & (1 << i) != 0 {
+                        let n = try #require(fragen.first { $0.urteil == u })
+                        geplant.insert(n.frage)
+                        switch i {
+                        case 0: r.helfen()
+                        case 1:
+                            r.wählen(u == .offen ? .belegt : .offen)
+                            r.prüfen()
+                            #expect(r.versucht && !r.fertig)
+                        default:
+                            for _ in 0..<3 { r.helfen() }
+                            #expect(r.aufgedeckt)
+                        }
+                    }
+                    if !r.fertig {
+                        r.wählen(u)
+                        r.prüfen()
+                    }
+                    if i != 2 {
+                        #expect(r.einladung == nil && r.anzahlZumÜben == 0)
+                        r.weiter()
+                    }
+                }
+                #expect(r.anzahlZumÜben == geplant.count)
+                let ef = r
+                r.alsFragenÜben()
+                if geplant.isEmpty {
+                    #expect(r == ef && !r.zweiteRunde)
+                } else {
+                    let info = try #require(ef.einladung)
+                    #expect(ef.lesetext.contains(info))
+                    for i in 1...geplant.count {
+                        let n = try #require(fragen.first { $0.frage == r.aussage })
+                        let entfernt = geplant.remove(n.frage)
+                        #expect(entfernt == n.frage && r.karte == k && r.nummer == i)
+                        #expect(r.zweiteRunde && !r.fertig && r.wahl == nil && r.vorher == nil)
+                        #expect(r.hilfen == 0 && !r.aufgedeckt && r.grund == nil && r.rückfrage == nil)
+                        #expect(r.ergebnis == nil && r.einladung == nil && r.schlussfrage == nil)
+                        #expect(r.lesetext.contains(n.frage) && r.lesetext.contains(k.beleg))
+                        #expect(!r.lesetext.contains(n.nachsehen) && !r.lesetext.contains(info))
+                        r.wählen(n.urteil)
+                        r.prüfen()
+                        #expect(r.fertig && r.ergebnis?.contains(r.beschriftung(n.urteil)) == true)
+                        let grund = try #require(r.grund)
+                        #expect(n.antwort == n.frage + "\n\n" + grund)
+                        #expect(r.weitere == !geplant.isEmpty)
+                        r.weiter()
+                    }
+                    #expect(geplant.isEmpty && r.fertig && !r.weitere && r.anzahlZumÜben == 0)
+                    let fertig = r
+                    r.alsFragenÜben()
+                    #expect(fertig == r && r.schlussfrage != nil)
+                }
+                läufe += 1
+            }
+        }
+        #expect(läufe == 960)
+    }
+
+    @Test func rueckfrageNachVergleichssatzMitGegenbelegUndOffenerFrage() throws {
+        let k = try #require(Wissensbibliothek.nachID["weltall-mars"])
+        for u in Quellenweg.Urteil.allCases {
+            var r = try #require(Quellenweg(k, reihenfolge: 0))
+            for n in Quellenweg.Urteil.allCases {
+                if n == u { r.helfen(); r.helfen() }
+                r.wählen(n)
+                r.prüfen()
+                r.weiter()
+            }
+            #expect(r.anzahlZumÜben == 1)
+            r.alsFragenÜben()
+            #expect(r.titel == "Frage 1 von 1")
+            for falsch in Quellenweg.Urteil.allCases where falsch != u {
+                var z = r
+                z.wählen(falsch)
+                z.prüfen()
+                #expect(z.vorher == falsch && z.wahl == nil && z.rückfrage != nil && z.grund == nil)
+                z.wählen(u)
+                z.prüfen()
+                #expect(z.ergebnis?.contains("neuen Versuch") == true && z.einladung == nil)
+                #expect(z.grund?.contains("Missionsbericht") == (u == .offen))
+                #expect(z.grund?.contains("Sauerstoff") == (u == .widerspricht))
+            }
+            r.helfen()
+            #expect(r.spur != nil && r.schritt == nil)
+            r.helfen()
+            #expect(r.schritt?.contains("Vermutung") == true && r.ergebnis == nil)
+            r.helfen()
+            #expect(r.aufgedeckt && r.fertig && !r.weitere && r.einladung == nil)
+            let alt = r
+            r.alsFragenÜben()
+            r.weiter()
+            #expect(alt == r)
+        }
+    }
+
+    @Test func leserundeBleibtBeiDerKarteUndWertetDenVersuchNichtUm() throws {
+        for k in Wissensbibliothek.karten {
+            var p = try #require(Wissensprobe(k, tauschen: true))
+            let leer = p.zurQuelle()
+            #expect(leer == nil && !p.mitBeleg)
+            p.wählen(0)
+            p.prüfen()
+            p.wählen(1)
+            let falsch = p.zurQuelle(reihenfolge: -1)
+            #expect(falsch == nil && !p.mitBeleg)
+            let start = p.zurQuelle(reihenfolge: 0)
+            var r = try #require(start)
+            #expect(r.karte == k && p.mitBeleg && !p.mitTipp && p.stand == .nochmals)
+            #expect(p.antwort == nil && p.wahl == 1)
+            let vorher = p
+            for _ in 0..<3 { r.helfen() }
+            #expect(r.aufgedeckt && p == vorher)
+            p.prüfen()
+            #expect(p.stand == .verbessert && p.mitBeleg)
+            var direkt = try #require(Wissensprobe(k, tauschen: false))
+            direkt.wählen(0)
+            direkt.prüfen()
+            let fertig = direkt
+            let nachher = direkt.zurQuelle()
+            #expect(nachher?.karte == k && direkt == fertig && !direkt.mitBeleg)
+        }
+    }
+
     @Test func hoerenWarntVorDerAussageUndStelltDieSchlussfrageErstNachDemLetztenUrteil() throws {
         let mond = try #require(Wissensbibliothek.nachID["natur-mond"])
         var r = try #require(Quellenweg(mond, reihenfolge: 2))

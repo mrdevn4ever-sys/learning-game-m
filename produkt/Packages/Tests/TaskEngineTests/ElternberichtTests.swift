@@ -47,6 +47,96 @@ struct ElternberichtTests {
         ]
     }
 
+    private func post(_ ort: Reisekanton, _ nr: Int, eintrag: Int,
+                      beispiel: Bool = false, text: String? = nil) throws -> Aktion {
+        let serie = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: ort))
+        var runde = try #require(Nachrichtenrunde(serie, einzeln: nr))
+        runde.mitlesen()
+        if beispiel { runde.zeigen() }
+        let eingabe = text ?? runde.aktuell.beispiel
+        let ergebnis = runde.prüfen(eingabe)
+        let v = try #require(ergebnis)
+        return .spracheV1(ort, 6, eintrag, .nachricht(serie.id, nr, v))
+    }
+
+    @Test func posttermineGehoerenZurLetztenNachrichtJeKantonUndPosition() throws {
+        let h = try heft([.profil(.luzern, 6),
+            post(.luzern, 0, eintrag: 1), post(.luzern, 1, eintrag: 2, beispiel: true),
+            post(.luzern, 0, eintrag: 3, beispiel: true), post(.luzern, 1, eintrag: 4),
+            .profil(.bern, 6), post(.bern, 0, eintrag: 5)])
+        let text = try #require(h.bericht(teile: [.sprachen]))
+        let abschnitte = text.components(separatedBy: "\n\n").filter { $0.contains("Erster Vergleich dieser Runde") }
+        let vorschlag = "Dieselbe Nachricht erneut üben ab "
+        try #require(abschnitte.count == 5)
+        #expect(!abschnitte[0].contains(vorschlag) && !abschnitte[1].contains(vorschlag))
+        #expect(abschnitte[2].contains("Luzern") && abschnitte[2].contains("Nachricht 1"))
+        #expect(abschnitte[2].hasSuffix(vorschlag + "1970-01-02T00:01:43Z"))
+        #expect(abschnitte[3].contains("Nachricht 2") && abschnitte[3].hasSuffix(vorschlag + "1970-01-02T00:01:42Z"))
+        #expect(abschnitte[4].contains("Bern") && abschnitte[4].hasSuffix(vorschlag + "1970-01-04T00:01:46Z"))
+        #expect(text.components(separatedBy: "Hörverstehen, Aussprache").count == 2)
+        #expect(text.contains("selbstständiges Formulieren und Behalten bleiben offen"))
+        #expect(h.berichtsposten == [Berichtsposten(id: .sprachen, anzahl: 5)])
+        #expect(h.bericht(teile: [.termine]) == nil)
+    }
+
+    @Test func uhrwechselMachtPostterminOffenBisZumNeuenVergleich() throws {
+        let a = try post(.luzern, 1, eintrag: 1)
+        var h = try heft([.profil(.luzern, 6), a])
+        #expect(h.bericht().contains("Dieselbe Nachricht erneut üben ab 1970-01-04T00:01:41Z"))
+        for aktion in [Aktion.profil(.bern, 6), .profil(.luzern, 6)] {
+            let ok = h.anwenden(aktion, zeit: 90)
+            try #require(ok)
+        }
+        let text = try #require(h.bericht(teile: [.sprachen]))
+        #expect(text.contains("Übungstermin offen") && !text.contains("1970-01-04"))
+        let b = try post(.luzern, 1, eintrag: 2)
+        let ok = h.anwenden(b, zeit: 110)
+        try #require(ok)
+        #expect(!h.bericht().contains("Übungstermin offen"))
+        #expect(h.bericht().contains("Dieselbe Nachricht erneut üben ab 1970-01-04T00:01:50Z"))
+    }
+
+    @Test func keinPostterminBeiFehlenderOderNichtDarstellbarerZeit() throws {
+        let a = try post(.luzern, 0, eintrag: 1)
+        for zeit: Int64 in [0, 253_402_300_799] {
+            var h = Lernreise()
+            for aktion in [Aktion.profil(.luzern, 6), a] {
+                let ok = h.anwenden(aktion, zeit: zeit)
+                try #require(ok)
+            }
+            let text = h.bericht()
+            #expect(text.contains("Übungstermin offen"))
+            #expect(!text.contains("Dieselbe Nachricht erneut üben ab"))
+            #expect(!text.contains("1970-01-01"))
+        }
+    }
+
+    @Test func postberichtNachNeustartOhneRohtextUndNurImSprachteil() throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try speicher(basis)
+        let privat = "Meine ganz eigene Antwort"
+        let a = try post(.luzern, 1, eintrag: 1, text: privat)
+        var h = Lernreise()
+        for aktion: Aktion in [.werkstattV1("sport-1-praxisweg-v1", .tag), .profil(.luzern, 6), a] {
+            let alt = h
+            let ok = h.anwenden(aktion, zeit: 110)
+            try #require(ok)
+            try ort.speichern(h, nach: alt)
+        }
+        let neu = try ort.laden()
+        let nurPost = try #require(neu.bericht(teile: [.sprachen]))
+        let nurTermin = try #require(neu.bericht(teile: [.termine]))
+        #expect(h.bericht() == neu.bericht())
+        #expect(nurPost.contains("Dieselbe Nachricht erneut üben ab 1970-01-02T00:01:50Z"))
+        #expect(!nurPost.contains("Nachricht 1") && !nurPost.contains("sport-1-praxisweg-v1"))
+        #expect(!nurTermin.contains("Nachricht") && !neu.bericht().contains(privat))
+        let nurWort = try heft([.profil(.luzern, 3),
+            .spracheV1(.luzern, 3, 1, .karte("FS1E.1.A.1.a", .verstehen, .gleich))])
+        #expect(!nurWort.bericht().contains("Hörverstehen, Aussprache"))
+        #expect(!nurWort.bericht().contains("Dieselbe Nachricht erneut üben ab"))
+    }
+
     @Test func jederEinzelbereichIstAlleinAusgebbar() throws {
         let liste = try beispiele()
         #expect(liste.map { $0.0 } == Berichtsteil.allCases)

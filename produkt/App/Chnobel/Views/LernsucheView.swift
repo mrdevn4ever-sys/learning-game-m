@@ -1394,6 +1394,7 @@ private struct Wissensschalter: View {
 @MainActor
 private struct WissensprobeView: View {
     @State var probe: Wissensprobe
+    @State private var leserunde: Quellenweg?
     @State private var belegOffen = false
     let anwenden: () -> Void
     @Environment(\.dismiss) private var schliessen
@@ -1414,6 +1415,16 @@ private struct WissensprobeView: View {
                             ergebnis(antwort)
                         } else {
                             auswahl
+                        }
+                        if probe.stand != .offen {
+                            Button {
+                                guard phase == .active, leserunde == nil else { return }
+                                leserunde = probe.zurQuelle()
+                            } label: {
+                                Label("Drei Aussagen zum Text prüfen", systemImage: "text.magnifyingglass")
+                                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+                            }
+                            .buttonStyle(.bordered).accessibilityIdentifier("wissen-fall-leserunde")
                         }
                         Wissensschalter(titel: "Lesetext zur Quelle", kennung: "wissen-fall-herkunft", offen: $belegOffen)
                             .onChange(of: belegOffen) {
@@ -1457,6 +1468,10 @@ private struct WissensprobeView: View {
             .background(Color(uiColor: .systemGroupedBackground))
             .navigationTitle("Deine Idee")
             .navigationBarTitleDisplayMode(.inline)
+            .disabled(phase != .active)
+            .sheet(item: $leserunde) { r in
+                QuellenwegView(runde: r, zurück: "Zurück zu meiner Idee")
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") { schliessen() }.accessibilityIdentifier("wissen-fall-zu")
@@ -2080,6 +2095,7 @@ private struct Vergleichskarte: View {
 @MainActor
 private struct QuellenwegView: View {
     @State var runde: Quellenweg
+    var zurück = "Zurück zur Wissenskarte"
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
     private enum Ort: Hashable { case aussage, hilfe, ausgang }
@@ -2091,7 +2107,7 @@ private struct QuellenwegView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
                         Text(runde.karte.titel).font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                        Text(Quellenweg.anleitung)
+                        Text(runde.auftrag)
                         VStack(alignment: .leading, spacing: 10) {
                             Label("Lesetext von Chnobel", systemImage: "book").font(.headline)
                             Text(runde.karte.beleg).font(.title3).lineSpacing(4)
@@ -2122,7 +2138,7 @@ private struct QuellenwegView: View {
                 }
                 .onChange(of: runde) { vorher, neu in
                     let ort: Ort
-                    if vorher.nummer != neu.nummer { ort = .aussage }
+                    if vorher.nummer != neu.nummer || vorher.zweiteRunde != neu.zweiteRunde { ort = .aussage }
                     else if neu.fertig || (neu.vorher != nil && neu.wahl == nil && vorher.wahl != nil) { ort = .ausgang }
                     else if vorher.hilfen != neu.hilfen { ort = .hilfe }
                     else { return }
@@ -2159,7 +2175,7 @@ private struct QuellenwegView: View {
         ForEach(Quellenweg.Urteil.allCases, id: \.rawValue) { urteil in
             let gewählt = runde.wahl == urteil
             Button { runde.wählen(urteil) } label: {
-                Label(urteil.titel, systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                Label(runde.beschriftung(urteil), systemImage: gewählt ? "checkmark.circle.fill" : "circle")
                     .multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }
             .buttonStyle(.bordered).accessibilityAddTraits(gewählt ? .isSelected : [])
@@ -2178,11 +2194,15 @@ private struct QuellenwegView: View {
             .id(Ort.ausgang).accessibilityIdentifier("beleg-ergebnis")
         Text(grund).lineSpacing(4).accessibilityIdentifier("beleg-grund")
         if runde.weitere {
-            Button("Nächste Aussage") { runde.weiter() }
+            Button(runde.zweiteRunde ? "Nächste Frage" : "Nächste Aussage") { runde.weiter() }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-weiter")
         } else {
             if let frage = runde.schlussfrage { Text(frage) }
-            Button("Zurück zur Wissenskarte") { schliessen() }
+            if runde.anzahlZumÜben > 0 {
+                Button("Als Frage üben") { runde.alsFragenÜben() }
+                    .buttonStyle(.bordered).frame(minHeight: 44).accessibilityIdentifier("beleg-nochmals")
+            }
+            Button(zurück) { schliessen() }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44).accessibilityIdentifier("beleg-fertig")
         }
     }

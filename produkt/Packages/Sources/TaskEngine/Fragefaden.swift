@@ -234,17 +234,40 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         fragen[kern(text).joined(separator: " ")] != nil
     }
 
+    /// Die Wortsuche allein entfernt auch Vorzeichen und Dezimalzeichen.
+    /// Darum muss nach einer höflichen Einleitung der ganze Fragesatz
+    /// einschliesslich der Zahl unverändert vorliegen.
+    private static func primzahlfrage(_ text: String, kern: String) -> Fragefaden? {
+        var original = text.lowercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        while let letztes = original.last, " .!?".contains(letztes) { original.removeLast() }
+        if original.hasSuffix(" bitte") { original.removeLast(6) }
+        guard original == kern || original.hasSuffix(" " + kern) || original.hasSuffix("," + kern),
+              let karte = Wissensbibliothek.nachID["zahlreihe-primzahl"] else { return nil }
+
+        for zahl in ["1", "die 1", "eins", "die eins"] {
+            if kern == "ist " + zahl + " eine primzahl" || kern == "ob " + zahl + " eine primzahl ist" {
+                guard let frage = Quellenweg.finden("Ist die Eins eine Primzahl?") else { return nil }
+                return Fragefaden(karte).nachlesen(frage)
+            }
+            for wort in ["warum", "wieso", "weshalb"] {
+                if kern == wort + " ist " + zahl + " keine primzahl" ||
+                   kern == wort + " " + zahl + " keine primzahl ist" {
+                    return Fragefaden(karte, sicht: .warum)
+                }
+            }
+        }
+        return nil
+    }
+
     static func suche(_ text: String, ähnlich: Bool) -> (funde: [Fragefaden], fragen: [Fragefaden]) {
         guard text.utf8.count <= 600, text.count <= 160,
               text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/„“”\"".contains($0) })
         else { return ([], []) }
         let teile = kern(text)
         let satz = teile.joined(separator: " ")
-        if ["warum", "wieso", "weshalb"].contains(teile.first ?? ""),
-           ["ist 1 keine primzahl", "ist die 1 keine primzahl"].contains(teile.dropFirst().joined(separator: " ")),
-           !text.contains("-"), !text.contains("/"), !text.contains(where: { $0 == "," || $0 == "." }),
-           let k = Wissensbibliothek.nachID["zahlreihe-primzahl"] {
-            return ([Fragefaden(k, sicht: .warum)], [])
+        if teile.contains("primzahl"), teile.contains("1") || teile.contains("eins") {
+            guard let f = primzahlfrage(text, kern: satz) else { return ([], []) }
+            return ([f], [])
         }
         if let wert = fragen[satz] {
             // Die Wortfolge allein würde einen anderen Beispielsatz oder

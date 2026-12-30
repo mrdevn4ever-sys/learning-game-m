@@ -1841,6 +1841,13 @@ final class LernmaterialUITests: XCTestCase {
         tippe(tasten[i], app)
         prüftasteImMondbeispiel(app, wahl: i)
         XCTAssertTrue(finde("wissen-fall-grund", app).label.contains("von uns weg"))
+        tippe("wissen-fall-leserunde", app)
+        warteAufText("beleg-lesetext", "Mond", app)
+        XCTAssertEqual(finde("beleg-quelle", app).label, quelle)
+        XCTAssertFalse(finde("beleg-pruefen", app).isEnabled)
+        tippe("beleg-zu", app)
+        XCTAssertTrue(element("beleg-lesetext", app).waitForNonExistence(timeout: 8))
+        XCTAssertTrue(finde("wissen-fall-grund", app).label.contains("von uns weg"))
         prüftasteImMondbeispiel(app, wahl: nil)
         XCTAssertFalse(element("wissen-fall-antwort", app).exists)
         tippe(tasten[1 - i], app)
@@ -4880,8 +4887,36 @@ final class LernmaterialUITests: XCTestCase {
             tippe("beleg-hilfe", app)
             warteAufText("beleg-ergebnis", "aufgedeckt", app)
             XCTAssertTrue(finde("beleg-grund", app).exists)
+            if nummer < 3 {
+                XCTAssertFalse(element("beleg-nochmals", app).exists)
+                tippe("beleg-weiter", app)
+            }
+        }
+        tippe("beleg-nochmals", app)
+        var fragen = Set<String>()
+        for nummer in 1...3 {
+            warteAufText("beleg-nummer", "Frage " + String(nummer) + " von 3", app)
+            XCTAssertEqual(finde("beleg-lesetext", app).label, beleg)
+            let frage = finde("beleg-aussage", app).label
+            XCTAssertTrue(frage.hasSuffix("?") && fragen.insert(frage).inserted)
+            XCTAssertFalse(finde("beleg-pruefen", app).isEnabled)
+            XCTAssertFalse(element("beleg-hinweis", app).exists)
+            XCTAssertFalse(element("beleg-grund", app).exists)
+            let nr: Int
+            switch frage {
+            case "Trägt Eisen im Marsboden zur rötlichen Farbe des Mars bei?": nr = 0
+            case "Hat die rote Farbe des Mars laut Text gar nichts mit seinem Boden zu tun?": nr = 1
+            case "Dauert eine Reise zum Mars genau sieben Monate?": nr = 2
+            default: return XCTFail("Frage gehört nicht zum Mars.")
+            }
+            tippe("beleg-wahl-" + String(nr), app)
+            tippe("beleg-pruefen", app)
+            warteAufText("beleg-ergebnis", "Deine Wahl passt", app)
+            XCTAssertTrue(finde("beleg-grund", app).exists)
+            XCTAssertFalse(element("beleg-nochmals", app).exists)
             tippe(nummer < 3 ? "beleg-weiter" : "beleg-fertig", app)
         }
+        XCTAssertEqual(fragen.count, 3)
         XCTAssertTrue(element("beleg-lesetext", app).waitForNonExistence(timeout: 8))
         tippe("lesefenster-fragehilfe", app)
         XCTAssertTrue(finde("streifen-teil", app).label.contains("Mars"))

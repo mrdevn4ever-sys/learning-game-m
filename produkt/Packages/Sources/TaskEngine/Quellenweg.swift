@@ -113,7 +113,9 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         public let urteil: Urteil
         let stelle, belegt, lücke, nachsehen: String
 
-        public var antwort: String {
+        public var antwort: String { frage + "\n\n" + auskunftstext }
+
+        fileprivate var auskunftstext: String {
             let erklärung: String
             switch urteil {
             case .belegt:
@@ -123,7 +125,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
             case .offen:
                 erklärung = "Das lässt sich mit diesem Text nicht entscheiden. " + lücke + "\n\n" + nachsehen
             }
-            return frage + "\n\n" + erklärung
+            return erklärung
         }
 
         func begründung(_ karte: Wissenskarte) -> String {
@@ -282,10 +284,61 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         folge = Self.folgen[reihenfolge]
     }
 
-    private var lösung: Urteil { folge[nummer - 1] }
-    public var aussage: String { satz.aussagen[lösung.rawValue] }
-    public var titel: String { "Aussage \(nummer) von \(folge.count)" }
-    public var weitere: Bool { fertig && nummer < folge.count }
+    // Nur in der offenen Ansicht. Bereits entschiedene Stellen kehren als
+    // Fragen zurück, ohne die alte Antwort oder einen Hinweis vorzugeben.
+    private var üben = [Urteil]()
+    private var fragen = [Nachfrage]()
+    public var zweiteRunde: Bool { !fragen.isEmpty }
+    private var aktuell: Nachfrage? { zweiteRunde ? fragen[nummer - 1] : nil }
+    private var lösung: Urteil { aktuell?.urteil ?? folge[nummer - 1] }
+    public var aussage: String { aktuell?.frage ?? satz.aussagen[lösung.rawValue] }
+    public var titel: String {
+        zweiteRunde ? "Frage \(nummer) von \(fragen.count)" : "Aussage \(nummer) von \(folge.count)"
+    }
+    public var weitere: Bool { fertig && nummer < (zweiteRunde ? fragen.count : folge.count) }
+    public var anzahlZumÜben: Int { fertig && !weitere && !zweiteRunde ? üben.count : 0 }
+
+    public var auftrag: String {
+        zweiteRunde
+            ? "Prüfe die Vermutung in jeder Frage mit dem Lesetext. Manche Fragen lassen sich damit nicht entscheiden."
+            : Self.anleitung
+    }
+
+    public func beschriftung(_ u: Urteil) -> String {
+        guard zweiteRunde else { return u.titel }
+        switch u {
+        case .belegt: return "Der Text bestätigt die Vermutung"
+        case .widerspricht: return "Der Text widerspricht der Vermutung"
+        case .offen: return "Dazu fehlt eine Angabe"
+        }
+    }
+
+    public var einladung: String? {
+        guard anzahlZumÜben > 0 else { return nil }
+        let wie = "Du hast eine Hilfe genutzt, deine Wahl geändert oder eine Lösung geöffnet."
+        return wie + (anzahlZumÜben == 1
+            ? " Prüfe denselben Gedanken jetzt als Frage."
+            : " Prüfe diese Gedanken jetzt in \(anzahlZumÜben) Fragen.")
+    }
+
+    /// Ein zweiter Durchgang darf nur auf die zuvor abgeschlossenen
+    /// Aussagen dieser Karte zugreifen. Keine dritte Runde in der Schleife.
+    public mutating func alsFragenÜben() {
+        guard anzahlZumÜben > 0 else { return }
+        let angebote = Self.nachfragen(karte)
+        let passend = üben.compactMap { u in angebote.first { $0.urteil == u } }
+        guard passend.count == üben.count else { return }
+        fragen = passend.shuffled()
+        üben.removeAll()
+        nummer = 1
+        zurücksetzen()
+    }
+
+    private mutating func abschliessen() {
+        if !zweiteRunde && (versucht || hilfen > 0 || aufgedeckt) { üben.append(lösung) }
+        fertig = true
+    }
+
     public var spur: String? {
         guard hilfen >= 1, !fertig else { return nil }
         return "Schau auf diese Stelle im Text. «" + satz.stelle + "»"
@@ -296,7 +349,8 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         // schon durch seine Länge verraten.
         let spur = satz.gegenbeleg == satz.aussagen[0]
             ? "" : " Lies im Text auch die Stelle «" + satz.stelle + "»."
-        return "Vergleiche die Aussage mit diesem Satz. «" + satz.aussagen[0] + "»" + spur +
+        let thema = zweiteRunde ? "Vermutung in der Frage" : "Aussage"
+        return "Vergleiche die " + thema + " mit diesem Satz. «" + satz.aussagen[0] + "»" + spur +
             " Sagen beide dasselbe? Widersprechen sie sich? Oder brauchst du noch eine Angabe?"
     }
     public var rückfrage: String? {
@@ -315,10 +369,11 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         let art = aufgedeckt ? "Zum Vergleichen aufgedeckt." :
             versucht ? "Beim neuen Versuch passt es." : "Deine Wahl passt."
         let hilfe = hilfen == 0 ? "" : hilfen == 1 ? " Die Textstelle war offen." : " Der Vergleichssatz war offen."
-        return art + hilfe + " " + lösung.titel + "."
+        return art + hilfe + " " + beschriftung(lösung) + "."
     }
     public var grund: String? {
         guard fertig else { return nil }
+        if let aktuell { return aktuell.auskunftstext }
         switch lösung {
         case .belegt:
             return "Im Lesetext findest du «" + satz.stelle + "». Die Aussage gibt das mit eigenen Worten wieder."
@@ -333,11 +388,13 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
 
     public var schlussfrage: String? {
         guard fertig, !weitere else { return nil }
-        return "Erfinde selbst eine Frage, die der Lesetext offenlässt. Wo könntest du die fehlende Angabe finden?"
+        let ende = "Erfinde selbst eine Frage, die der Lesetext offenlässt. Wo könntest du die fehlende Angabe finden?"
+        if let einladung { return ende + "\n\n" + einladung }
+        return ende
     }
 
     public var lesetext: String {
-        var teile = [Self.anleitung, "Lesetext von Chnobel.", karte.beleg, titel + ".", aussage]
+        var teile = [auftrag, "Lesetext von Chnobel.", karte.beleg, titel + ".", aussage]
         if let ergebnis, let grund {
             teile += [ergebnis, grund]
             if let schlussfrage { teile.append(schlussfrage) }
@@ -345,7 +402,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
             if let rückfrage { teile.append(rückfrage) }
             if let spur { teile.append(spur) }
             if let schritt { teile.append(schritt) }
-            teile += Urteil.allCases.map { $0.titel + "." }
+            teile += Urteil.allCases.map { beschriftung($0) + "." }
         }
         return teile.joined(separator: "\n")
     }
@@ -356,19 +413,23 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
 
     public mutating func prüfen() {
         guard !fertig, let wahl else { return }
-        if wahl == lösung { fertig = true }
+        if wahl == lösung { abschliessen() }
         else { vorher = wahl; self.wahl = nil }
     }
 
     public mutating func helfen() {
         guard !fertig else { return }
         if hilfen < 2 { hilfen += 1 }
-        else { aufgedeckt = true; fertig = true; wahl = nil }
+        else { aufgedeckt = true; wahl = nil; abschliessen() }
     }
 
     public mutating func weiter() {
         guard weitere else { return }
         nummer += 1
+        zurücksetzen()
+    }
+
+    private mutating func zurücksetzen() {
         wahl = nil
         hilfen = 0
         vorher = nil

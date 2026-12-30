@@ -52,6 +52,14 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
         if !fertig { mitBeleg = true }
     }
 
+    /// Nach der ersten Rückmeldung kann das Kind an der Quelle üben.
+    /// Weder ein neuer Versuch noch ein Abschluss der Ausgangsfrage.
+    public mutating func zurQuelle(reihenfolge: Int = Int.random(in: 0..<6)) -> Quellenweg? {
+        guard stand != .offen, let runde = Quellenweg(karte, reihenfolge: reihenfolge) else { return nil }
+        nachlesen()
+        return runde
+    }
+
     private var standtext: String {
         switch stand {
         case .offen: return "Wähle eine Antwort."

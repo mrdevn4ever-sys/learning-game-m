@@ -161,9 +161,28 @@ public extension Lernreise {
         if teile.contains(.sprachen), !sprache.einträge.isEmpty {
             zeilen += ["", "Wortkarten und Nachrichten · einschliesslich Satzbau",
                        "Ein Wortvergleich erfasst die Form auf der Karte. Beim Satzbau ist nur der Vergleich mit einem Beispiel erfasst. Ein Tonstart belegt kein Zuhören. Weitere Hilfen sind unbekannt."]
-            for e in sprache.einträge {
+            // Der gleiche Heftstand ergibt nach dem Laden denselben Bericht.
+            // Das Datum beschreibt den Vorschlag im Heft, keine heutige Fälligkeit.
+            let standzeit = schritte.last?.zeit ?? 0
+            let mitNachrichten = sprache.einträge.contains { e in
+                if case .nachricht = e.inhalt { return true }
+                return false
+            }
+            if mitNachrichten {
+                zeilen.append("Je Nachricht und Runde ist nur der erste Vergleich erfasst. Hörverstehen, Aussprache, selbstständiges Formulieren und Behalten bleiben offen.")
+                zeilen.append("Die App plant die Wiederholung für jede Nachricht und jeden Kanton getrennt. Passen alle Angaben und ist vor dem Vergleich weder eine Hilfe noch ein Beispiel vermerkt, sind drei Tage vorgesehen. Sonst ist es ein Tag. Frühes Üben kann den Termin vorziehen.")
+            }
+            for (index, e) in sprache.einträge.enumerated() {
                 let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen += ["", zeit, e.bericht]
+                guard case .nachricht(let id, let nr, _) = e.inhalt,
+                      sprache.poststand(id, nummer: nr, ort: e.kanton, jetzt: standzeit)?.index == index else { continue }
+                if let t = sprache.nachrichtentermin(id, nummer: nr, ort: e.kanton, jetzt: standzeit) {
+                    let datum = format.string(from: Date(timeIntervalSince1970: TimeInterval(t.ab)))
+                    zeilen.append("Dieselbe Nachricht erneut üben ab " + datum)
+                } else {
+                    zeilen.append("Übungstermin offen. Aus der Gerätezeit lässt sich kein verlässlicher Termin ableiten.")
+                }
             }
         }
         if teile.contains(.stationen), !atelier.blätter.isEmpty {
