@@ -63,4 +63,113 @@ struct MatheatelierTests {
             #expect(wert.lesen(wert.zeigen(minute)) == minute)
         }
     }
+
+    @Test func jedeDenkfrageIstAnDenAusgangsfallGebunden() throws {
+        var fragen = Set<String>()
+        for klasse in 1...6 {
+            let serien = Matheatelier.serien(klasse)
+            try #require(serien.count == 3)
+            for reihe in serien {
+                try #require(reihe.count == 6)
+                for fall in reihe {
+                    let frage = fall.vertiefung
+                    #expect(fragen.insert(frage).inserted)
+                    #expect(frage.contains("?"))
+                    #expect(frage != fall.frage && frage != fall.hilfe.weiter.frage)
+                    #expect(frage != fall.hilfe.zwischen.frage)
+                    #expect(!frage.contains("Optional("))
+                    #expect(fall.weg.contains(fall.lösung))
+                }
+            }
+        }
+        #expect(fragen.count == 108)
+    }
+
+    @Test func stuehleBandUndStimmenUnterscheidenAenderungUndErhaltung() throws {
+        for i in 0..<6 {
+            let platz = Matheatelier.serien(1)[0][i]
+            let sitze = try #require(Int(platz.hilfe.zwischen.lösung))
+            let fehlen = try #require(Int(platz.lösung))
+            let kinder = sitze + fehlen
+            #expect(platz.vertiefung.contains("\(kinder) Kinder und \(sitze) Stühle"))
+            #expect(platz.vertiefung.contains("ein Kind und ein Stuhl"))
+            #expect(kinder + 1 - (sitze + 1) == fehlen)
+            #expect(platz.hilfe.weiter.lösung == String(fehlen + 1))
+
+            let band = Matheatelier.serien(2)[1][i]
+            let länge = 10 - i
+            #expect(band.vertiefung.contains("\(länge) cm lang und endet bei 15 cm"))
+            #expect(band.hilfe.weiter.lösung == String(länge + 2))
+            #expect(band.weg.contains("von \(3 + i) um \(länge) weiter und erreiche 13"))
+
+            let wahl = Matheatelier.serien(3)[2][i]
+            let rot = 2 + i, blau = 9 - i, gelb = i % 3 + 1
+            #expect(wahl.vertiefung.contains("Rot hat \(rot) Stimmen, Blau \(blau), Gelb \(gelb)"))
+            #expect(wahl.vertiefung.contains("wechselt von Blau zu Rot"))
+            #expect(wahl.lösung == String((rot + 1) + (blau - 1) + gelb))
+            #expect(wahl.hilfe.weiter.frage.contains("weitere Personen"))
+            #expect(wahl.hilfe.weiter.lösung == String(rot + blau + gelb + 2))
+        }
+    }
+
+    @Test func denkfragenZuFahrzeitRestmengeUndLaengendifferenz() throws {
+        let reste = [0, 100, 100, 0, 250, 0]
+        let unterschiede = [30, 13, -4, -21, -38, -55]
+        for i in 0..<6 {
+            let fahrt = Matheatelier.serien(4)[0][i]
+            let ankunft = try #require(fahrt.format.lesen(fahrt.lösung))
+            let dauer = 22 + 4 * i
+            #expect(fahrt.vertiefung.contains("um \(fahrt.lösung) Uhr ankommen"))
+            #expect(fahrt.vertiefung.contains("fünf Minuten länger"))
+            #expect(fahrt.vertiefung.contains("\(dauer) Minuten"))
+            #expect(ankunft - dauer - 5 == 458 + 60 * i)
+            #expect(fahrt.hilfe.weiter.lösung == fahrt.format.zeigen(ankunft + 10))
+
+            let ton = Matheatelier.serien(4)[2][i]
+            let gewicht = 250 + 50 * i
+            let weitere = try #require(Int(ton.hilfe.weiter.lösung))
+            #expect(ton.vertiefung.contains("Pakete zu \(gewicht) g"))
+            #expect(ton.vertiefung.contains("übrig"))
+            #expect((weitere + 3) * gewicht - 2000 == reste[i])
+            #expect((weitere + 2) * gewicht < 2000)
+
+            let band = Matheatelier.serien(5)[1][i]
+            let anfang = try #require(Int(band.hilfe.zwischen.lösung))
+            let rest = 45 + i * 4
+            #expect(band.vertiefung.contains("\(band.format.zeigen(anfang)) m langes Band"))
+            #expect(band.vertiefung.contains("\(rest) cm langes Band"))
+            #expect(band.vertiefung.contains("anfügen oder abschneiden"))
+            #expect(200 - anfang - rest == unterschiede[i])
+            #expect(band.hilfe.weiter.lösung == String((anfang + rest) * 10))
+        }
+    }
+
+    @Test func flaecheMedianUndZufallBrauchenVerschiedeneBegruendungen() throws {
+        for i in 0..<6 {
+            let garten = Matheatelier.serien(5)[0][i]
+            let länge = 4 + i, breite = 2 + i % 3
+            #expect(garten.frage.contains("rechteckiger Garten"))
+            #expect(garten.vertiefung.contains("von \(länge) m mal \(breite) m"))
+            #expect(garten.vertiefung.contains("kürzer und einen Meter breiter"))
+            #expect(garten.lösung == String(2 * ((länge - 1) + (breite + 1))))
+            #expect(länge * breite < (länge - 1) * (breite + 1))
+
+            let ordnung = Matheatelier.serien(6)[1][i]
+            let alt = [9 + i, 40 + 4 * i, 5 + i, 8 + i, 7 + i]
+            var neu = alt
+            neu[1] = 6 + i
+            #expect(ordnung.vertiefung.contains("\(alt[1]) durch \(neu[1])"))
+            #expect(ordnung.lösung == String(alt.sorted()[2]))
+            #expect(ordnung.hilfe.weiter.lösung == ordnung.lösung)
+            #expect(neu.sorted()[2] == alt.sorted()[2] - 1)
+            #expect(neu.reduce(0, +) < alt.reduce(0, +))
+
+            let zufall = Matheatelier.serien(6)[2][i]
+            let anzahl = i == 0 ? "Eine Kugel ist gestreift" : "\(i + 1) Kugeln sind gestreift"
+            #expect(zufall.frage.contains(anzahl) && zufall.vertiefung.contains(anzahl))
+            #expect(zufall.vertiefung.contains("jedes Mal zurück"))
+            #expect(zufall.weg.contains("\(90 - i * 10) Prozent"))
+            #expect(zufall.hilfe.weiter.lösung == String((i + 1) * 5))
+        }
+    }
 }

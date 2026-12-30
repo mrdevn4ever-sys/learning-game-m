@@ -1,4 +1,5 @@
 from copy import deepcopy
+import re
 import unittest
 
 import parallelstationen as z
@@ -10,6 +11,58 @@ class Parallelstationen(unittest.TestCase):
         cls.gruppen = [z.laden(p) for p in z.QUELLEN]
         cls.plan = z.fassungen()
         cls.quellen = z.laden(z.NACHWEIS)
+
+    def test_medienbeispiele_verraten_keine_befehlsfolge_oder_antwort(self):
+        medien = self.gruppen[z.NAMES.index("medien")]
+        self.assertEqual({t["klasse"] for t in medien}, set(range(1, 7)))
+        for t in medien:
+            with self.subTest(code=t["code"]):
+                beispiel = z.norm(t["beispiel"]).casefold()
+                kandidaten = t["antworten"] + re.findall("«([^»]+)»", t["frage"])
+                for s in kandidaten:
+                    if len(s.split()) >= 3:
+                        self.assertNotIn(z.norm(s).casefold(), beispiel)
+                if t["code"] == "MI.2.3.d":
+                    self.assertNotIn("bild", beispiel)
+                    self.assertNotIn("text", beispiel)
+
+    def test_medien_stift_beide_punkte_ohne_spur_in_der_mitte(self):
+        t = next(t for g in self.gruppen for t in g if t["code"] == "MI.2.2.e")
+        befehle, = re.findall("«([^»]+)»", t["pruefen"])
+        ort, punkte = 0, []
+        for schritt in befehle.split(", "):
+            if schritt == "Punkt":
+                punkte.append(ort)
+            else:
+                ort += {"links": -1, "rechts": 1}[schritt]
+                self.assertTrue(-2 <= ort <= 2)
+        self.assertCountEqual(punkte, [-1, 1])
+
+    def test_medien_indextreffer_und_fehler_bei_fehlendem_eintrag(self):
+        t = next(t for g in self.gruppen for t in g if t["code"] == "MI.2.3.i")
+        karten = dict(re.findall("Karte ([A-C]) (?:mit |heisst )?«([^»]+)»", t["impuls"]))
+        (titel, zeichen), = re.findall("Karte «([^»]+)» mit dem Buchstaben ([A-Z])", t["wechsel"])
+        karten[zeichen] = titel
+        self.assertEqual(set(karten), set("ABCE"))
+        see, berge = [{k for k, s in karten.items() if wort in s.split()} for wort in ("See", "Berge")]
+        self.assertEqual(see & berge, {zeichen})
+        self.assertIn("Nur " + zeichen + " gehört zu beiden Listen.", t["pruefen"])
+        self.assertFalse(see & (berge - {zeichen}))
+
+    def test_medien_rundentabelle_und_fehlender_speicherplatz(self):
+        mi = {t["code"]: t for g in self.gruppen for t in g if t["code"].startswith("MI.")}
+        t = mi["MI.2.2.f"]
+        zahlen = [int(x) for x in re.findall(r"\b[0-9]+\b", t["beispiel"])]
+        start, ungerade, gerade, ohne, *werte = zahlen
+        self.assertEqual(start, ohne)
+        self.assertEqual(len(werte), 3)
+        for runde, wert in enumerate(werte, 1):
+            start += ungerade if runde % 2 else gerade
+            self.assertEqual(start, wert)
+        t = mi["MI.2.3.k"]
+        platz, film = map(int, re.findall("([0-9]+) MB", t["wechsel"]))
+        self.assertGreater(film, platz)
+        self.assertIn(f"noch {film - platz} MB", t["pruefen"])
 
     def test_eingebettete_daten(self):
         daten = z.daten()

@@ -149,6 +149,37 @@ class Nachrichtentest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 messen(WURZEL, tausch)
 
+    def test_zeitangaben_bei_zuegen_brauchen_eine_tageszeit(self):
+        for nr in (0, 1):
+            name = f"englisch-6-post-v1-{nr}"
+            m = self.texte[name]
+            self.assertIn("Vormittag", m["auftrag"])
+            ohne = [dict(p, auftrag=p["auftrag"].removeprefix("Der Zug fährt am Vormittag. "))
+                    if p["id"] == name else p for p in self.fälle]
+            with self.assertRaisesRegex(ValueError, "Geänderter Auftrag"):
+                messen(WURZEL, ohne)
+
+    def test_zeitangaben_und_verwechslungen_bleiben_getrennt(self):
+        ziele = [
+            ("englisch-6-post-v1-0", "ab Gleis drei", "08.40", "08.14", 0),
+            ("englisch-6-post-v1-1", "Gleis fünf", "09:50", "09:15", 1),
+            ("franzoesisch-5-post-v1-0", "Mittwoch, sechs Kinder", "16:00", "06:00", 1),
+            ("franzoesisch-5-post-v1-1", "Sieben Kinder, Freitag", "17.00", "07.00", 2),
+            ("franzoesisch-6-post-v1-0", "Dienstag vor der Bibliothek", "16:00", "17:00", 1),
+            ("franzoesisch-6-post-v1-1", "Vor dem Bahnhof am Donnerstag", "17:00", "16:00", 2),
+        ]
+        for kennung, rest, ziel, irrtum, stelle in ziele:
+            lese = self.erkennen[kennung]
+            with self.subTest(kennung=kennung):
+                self.assertEqual(lese(rest), "fehlt")
+                for endung in ("", " Uhr"):
+                    for zeit, soll in ((ziel, "passt"), (irrtum, f"prüfe {stelle}")):
+                        angabe = "um " + zeit + endung
+                        self.assertEqual(lese(rest + " " + angabe), soll)
+                        self.assertEqual(lese(angabe + " " + rest), soll)
+                        self.assertEqual(lese(rest + " nicht " + angabe), "offen")
+                        self.assertEqual(lese(rest + " " + angabe + " oder " + ziel), "offen")
+
     def test_kein_treffer_durch_blosses_kopieren(self):
         for id_, m in self.texte.items():
             erkennen = self.erkennen[id_]

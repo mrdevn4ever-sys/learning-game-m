@@ -1697,6 +1697,7 @@ private struct FragekarteView: View {
     @State private var vergleichOffen = false
     @State private var probe: Wissensprobe?
     @State private var quellenweg: Quellenweg?
+    @State private var alsVermutung = false
     @State private var anwenden = false
     private var tonwechsel: Int { probe != nil || quellenweg != nil ? 1 : 0 }
 
@@ -1812,19 +1813,28 @@ private struct FragekarteView: View {
                     .accessibilityIdentifier("wissen-zum-thema")
             }
             Section("Was sagt der Text?") {
+                Button { alsVermutung.toggle() } label: {
+                    Label(alsVermutung ? "Als direkte Fragen lesen" : "Mit «Stimmt es, dass …?» fragen",
+                          systemImage: "arrow.left.arrow.right")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }
+                .buttonStyle(.borderless)
+                .accessibilityIdentifier("wissen-als-vermutung")
                 ForEach(Quellenweg.nachfragen(karte)) { frage in
                     if frage != faden.nachfrage, let neu = faden.nachlesen(frage) {
+                        let wortlaut = alsVermutung ? frage.vermutung : frage.frage
                         VStack(alignment: .leading, spacing: 8) {
                             Button { wählen(neu) } label: {
-                                Label(frage.frage, systemImage: "text.magnifyingglass")
+                                Label(wortlaut, systemImage: "text.magnifyingglass")
                                     .multilineTextAlignment(.leading)
                                     .fixedSize(horizontal: false, vertical: true)
                                     .frame(minHeight: 44)
                             }
                             .buttonStyle(.borderless)
                             .accessibilityIdentifier("wissen-nachfrage-" + frage.id)
-                            Zielton(text: frage.frage, fach: .deutsch, freigegeben: true,
+                            Zielton(text: wortlaut, fach: .deutsch, freigegeben: true,
                                     kennung: "wissen-nachfrage-ton-" + frage.id,
+                                    bezeichnung: alsVermutung ? "Vermutung" : "Lesefrage",
                                     stoppSignal: tonwechsel) {}
                                 .buttonStyle(.borderless)
                         }

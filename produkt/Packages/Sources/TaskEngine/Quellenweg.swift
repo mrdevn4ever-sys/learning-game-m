@@ -301,6 +301,46 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         public let urteil: Urteil
         let stelle, belegt, lücke, nachsehen: String
 
+        /// Es werden ausschliesslich die geprüften Entscheidungsfragen aus
+        /// dem Lesebuch umgestellt. Eine Kindereingabe wird nie umgeschrieben.
+        fileprivate var nebensatz: String {
+            let teile = frage.dropLast().split(separator: " ", maxSplits: 1)
+            guard teile.count == 2 else { return "" }
+            let verb = teile[0].lowercased()
+            let rest = teile[1]
+            // Beim Eisschrank ist der Relativsatz eingeschoben. In den
+            // anderen Sätzen folgt dem ersten Komma ein Nachsatz.
+            let grenze = id == "alltag-eisschrank-0" ? rest.endIndex :
+                (rest.firstIndex(of: ",") ?? rest.endIndex)
+            let kern = rest[..<grenze]
+            let letztes = kern.split(separator: " ").last ?? ""
+            let zusammen: Bool
+            switch letztes {
+            case "ab", "an", "auf", "aus", "bei", "ein", "hinauf", "mit", "statt",
+                 "vor", "weg", "zu", "zurück": zusammen = true
+            case "zusammen": zusammen = verb != "assen"
+            case "gross", "klein": zusammen = verb == "schreibt"
+            default: zusammen = false
+            }
+            return String(kern) + (zusammen ? "" : " ") + verb + String(rest[grenze...])
+        }
+
+        public var vermutung: String { "Stimmt es, dass " + nebensatz + "?" }
+
+        // Nach dem Subjekt ist «sich» ebenfalls möglich. Nur vollständige
+        // bekannte Subjekte des Lesebuchs haben diese zweite Fassung.
+        fileprivate var weitereStellung: String? {
+            let satz = nebensatz
+            for subjekt in ["die Erde", "die alte Haut einer Raupe", "die Raupe im Garten",
+                            "die verhakten Gesteinsblöcke", "Homonyme"] {
+                let anfang = "sich " + subjekt + " "
+                if satz.hasPrefix(anfang) {
+                    return subjekt + " sich " + String(satz.dropFirst(anfang.count))
+                }
+            }
+            return nil
+        }
+
         public var antwort: String { frage + "\n\n" + auskunftstext }
 
         fileprivate var auskunftstext: String {
@@ -482,9 +522,33 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         return wahl.sorted()
     }
 
+    /// Ein Nebensatz bezeichnet genau eine Frage. Weder Teiltreffer noch
+    /// unscharfe Vergleiche dürfen ein Urteil aus dem Lesebuch liefern.
+    private static let vermutungen: [String: Nachfrage] = {
+        guard let fragenbuch else { return [:] }
+        var nachschlagen = [String: Nachfrage]()
+        for gruppe in fragenbuch.themen.values {
+            for frage in gruppe {
+                let satz = frage.nebensatz.lowercased()
+                guard !satz.isEmpty, frage.vermutung.count <= 160,
+                      nachschlagen.updateValue(frage, forKey: satz) == nil else { return [:] }
+                if let zweite = frage.weitereStellung {
+                    guard nachschlagen.updateValue(frage, forKey: zweite.lowercased()) == nil else { return [:] }
+                }
+            }
+        }
+        return nachschlagen
+    }()
+
     static func finden(_ eingabe: String) -> Nachfrage? {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
-        return fragenbuch?.wortlaut[anfrage(eingabe)]
+        let satz = anfrage(eingabe)
+        if let direkt = fragenbuch?.wortlaut[satz] { return direkt }
+        for anfang in ["stimmt es, dass ", "stimmt es dass ", "ist es wahr, dass ", "ist es wahr dass "]
+            where satz.hasPrefix(anfang) {
+            return vermutungen[String(satz.dropFirst(anfang.count))]
+        }
+        return nil
     }
 
     private static let folgen: [[Urteil]] = [

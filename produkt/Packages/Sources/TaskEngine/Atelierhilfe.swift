@@ -104,7 +104,7 @@ extension Atelierhilfe {
             "Tippe für jeden Sprung zweimal auf den Tisch. Beginne bei der letzten Zahl.",
             [(a + 5, "Das ist der erste Schritt nach \(a + 4). Ein Sprung hat zwei Schritte."),
              (a + 4, "Dort stehst du vor dem letzten Sprung."),
-             (a + 8, "Prüfe, wie oft du ab \(a + 4) gesprungen bist. Ein Sprung reicht.")], bild: .sprünge(a))
+             (a + 8, "Beginne wieder bei \(a + 4). Tippe für jeden Schritt einmal. Wie viele Schritte hat ein Sprung?")], bild: .sprünge(a))
     }
 
     static func steine(_ n: Int) -> Self {
@@ -155,7 +155,7 @@ extension Atelierhilfe {
                     "Links und rechts liegen jetzt je \(a + 1) Punkte. Mit dem Punkt in der Mitte sind es \(2 * a + 3)."),
             "Finde alle Paare. Welcher Punkt bleibt auf der Faltlinie allein?",
             [(2 * a, "Damit hast du die beiden Seiten. Auf der Faltlinie liegt noch ein Punkt."),
-             (2 * a + 2, "Beim Falten bleibt der Punkt auf der Achse an seinem Platz. Zähle ihn nur einmal."),
+             (2 * a + 2, "Falte ein Blatt an der Achse. Bleibt der Punkt auf der Falte an seiner Stelle? Wie oft zählst du ihn?"),
              (a + 1, "Links und in der Mitte liegen so viele Punkte. Ergänze noch die rechte Seite.")], bild: .achse(a))
     }
 
@@ -191,8 +191,8 @@ extension Atelierhilfe {
         return Self(
             Schritt("Wie viele Stimmen haben Rot und Blau zusammen?", .zahl("Stimmen"), a + b,
                     "Lege die ersten beiden Balken hintereinander.", "Rot hat \(a), Blau hat \(b). Zusammen sind das \(a + b)."),
-            Schritt("Zwei Personen stimmen neu für Gelb. Wie viele Stimmen haben nun alle Farben zusammen?",
-                    .zahl("Stimmen"), gesamt + 2, "Nur Gelb bekommt zwei weitere Stimmen.",
+            Schritt("Zwei weitere Personen stimmen zum ersten Mal ab. Beide wählen Gelb. Wie viele Stimmen haben alle Farben jetzt zusammen?",
+                    .zahl("Stimmen"), gesamt + 2, "Alle bisherigen Stimmen bleiben. Lege zwei neue Plättchen zu Gelb.",
                     "Die bisherigen \(gesamt) Stimmen und zwei neue ergeben \(gesamt + 2)."),
             "Jede Person zählt genau einmal. Sind alle drei Farben in deiner Summe?",
             [(a + b, "Das sind Rot und Blau zusammen. Gelb gehört auch dazu."),
@@ -239,7 +239,7 @@ extension Atelierhilfe {
             "Wie viel fehlt von den drei Paketen bis zu 2 000 Gramm?",
             [(3 * p, "So viel wiegt der Ton, der schon bereitliegt. Gesucht ist, was noch fehlt."),
              (2000 - p, "Das wäre die fehlende Menge nach einem Paket. Drei Pakete sind schon da."),
-             (2000, "Das ist die Zielmenge in Gramm. Ein Teil liegt schon bereit.")])
+             (2000, "Das ist die Zielmenge in Gramm. Zeichne einen Balken für 2 kg, markiere die drei Pakete und suche die Lücke.")])
     }
 
     static func zaun(_ a: Int, _ b: Int) -> Self {
@@ -249,7 +249,7 @@ extension Atelierhilfe {
             Schritt("Der Garten wird einen Meter länger. Die Breite bleibt gleich. Wie lang ist der neue Zaun?", .zahl("m"), 2 * (a + b + 1),
                     "Welche beiden Seiten werden länger?", "Die beiden langen Seiten wachsen um je einen Meter. Der Zaun misst nun \(2 * (a + b + 1)) Meter."),
             "Gehe einmal am äusseren Rand entlang, bis du wieder am Start bist. Zähle vier Seiten.",
-            [(a * b, "Die Zahl passt zur Fläche in Quadratmetern. Gehe für den Zaun am Rand entlang."),
+            [(a * b, "Die Zahl passt zur Fläche in Quadratmetern. Fahre mit dem Finger am Zaun entlang. Zähle die Randstücke statt der Kästchen."),
              (a + b, "Damit erreichst du die gegenüberliegende Ecke. Zwei Seiten fehlen bis zum Start."),
              (2 * a, "Das sind die beiden langen Seiten. Auch die beiden kurzen Seiten brauchen Zaun.")])
     }
@@ -261,7 +261,7 @@ extension Atelierhilfe {
             Schritt("Wie viele Millimeter messen beide Bänder zusammen?", .zahl("mm"), 10 * (cm + mehr),
                     "Jeder Zentimeter besteht aus zehn Millimetern.", "\(cm + mehr) Zentimeter mal zehn ergeben \(10 * (cm + mehr)) Millimeter."),
             "Bringe beide Längen auf Zentimeter. Wie viele ganze Meter stecken in der Summe?",
-            [(100 * (cm + mehr), "Das wäre die Anzahl Zentimeter. Im Feld sind Meter gefragt."),
+            [(100 * (cm + mehr), "Diese Zahl passt zu den Zentimetern. Je 100 Zentimeter ergeben einen Meter. Wie viele ganze Meter kannst du bündeln?"),
              (cm + 100 * mehr, "Die zweite Länge ist in Zentimetern angegeben. Teile sie vor dem Addieren durch hundert."),
              (cm, "Das ist die Länge des ersten Bandes. Das zweite kommt noch dazu.")])
     }
@@ -286,7 +286,7 @@ extension Atelierhilfe {
             Schritt("Ein zweiter Weg ist auf derselben Karte einen Zentimeter länger. Wie lang ist er in Wirklichkeit?", .zahl("m"), meter + faktor / 100,
                     "Ein weiterer Zentimeter auf der Karte steht wieder für die gleiche Strecke.",
                     "\(a + 1) mal \(faktor / 100) Meter ergeben \(meter + faktor / 100) Meter."),
-            "Wie viele Meter zeigt ein Zentimeter auf der Karte? Wie oft brauchst du sie?",
+            "Zeichne für jeden Kartenzentimeter einen Strich. Wie viele Meter in Wirklichkeit gehören zu jedem Strich?",
             [(a * faktor, "Das ist die wirkliche Strecke in Zentimetern. Gefragt sind Meter."),
              (faktor / 100, "So viele Meter zeigt ein Zentimeter auf der Karte. Wie viele Zentimeter misst der Weg?"),
              (a * faktor / 1000, "Von Zentimetern zu Metern geht es in Hundertergruppen. Prüfe die Anzahl Nullen.")])
@@ -300,20 +300,21 @@ extension Atelierhilfe {
                     .zahl("Zahl"), m, "Bleibt der grösste Wert an derselben Stelle?",
                     "Geordnet sind es \(m - 3), \(m - 1), \(m), \(m + 1), \(hoch * 2). Der Median bleibt \(m)."),
             "Ordne die Werte von klein nach gross. Bei fünf Werten gibt es zwei links und zwei rechts vom Median.",
-            [(m - 3, "Das ist die dritte Zahl im Text. Ordne zuerst alle fünf Zahlen der Grösse nach."),
+            [(m - 3, "Diese Zahl steht im Text an dritter Stelle. Wo steht sie, wenn du die Werte der Grösse nach ordnest?"),
              (hoch, "Das ist der grösste Wert. Welcher steht nach dem Sortieren an dritter Stelle?"),
              (m - 1, "In der geordneten Reihe steht dieser Wert an zweiter Stelle. Gehe einen Platz weiter.")])
     }
 
     static func kugeln(_ g: Int) -> Self {
-        Self(
+        let anteil = g == 1 ? "Eine Kugel von zwanzig ist gestreift." : "\(g) von zwanzig Kugeln sind gestreift."
+        return Self(
             Schritt("Wie viele Kugeln sind insgesamt im Beutel?", .zahl("Kugeln"), 10,
                     "Zähle beide Muster zusammen.", "\(g) plus \(10 - g) sind zehn Kugeln."),
             Schritt("Zu den zehn Kugeln kommen zehn gepunktete. Wie gross ist die Chance auf eine gestreifte Kugel jetzt in Prozent?",
                     .zahl("Prozent"), 5 * g, "Wie oft passen zwanzig Kugeln in hundert?",
-                    "Es bleiben \(g) gestreifte von nun zwanzig. Auf hundert hochgerechnet sind das \(5 * g) Prozent."),
+                    "\(anteil) Auf hundert hochgerechnet sind das \(5 * g) Prozent."),
             "Stelle dir zehn gleiche Beutel vor. Wie viele gestreifte Kugeln sind dann unter hundert Kugeln?",
-            [(g, "Das ist die Anzahl gestreifter Kugeln von zehn. Rechne sie auf hundert Kugeln hoch."),
+            [(g, "Die Zahl sagt, wie viele von zehn Kugeln gestreift sind. Für Prozent brauchst du hundert Kugeln. Wie viele gleiche Zehnergruppen sind das?"),
              ((10 - g) * 10, "Das ist die Chance für eine gepunktete Kugel. Welcher Anteil bleibt für gestreifte?"),
              (100, "Hundert Prozent würde bedeuten, dass alle Kugeln gestreift sind. Prüfe beide Muster.")])
     }

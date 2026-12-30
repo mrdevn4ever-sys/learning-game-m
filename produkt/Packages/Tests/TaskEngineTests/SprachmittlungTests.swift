@@ -744,4 +744,64 @@ struct SprachmittlungTests {
         #expect(geprüft.count == 16)
         print("POSTNEIN-V1", geprüft.count, paare.count)
     }
+
+    @Test func zeitangabenInBeidenSprachenMitUndOhneUhr() throws {
+        let fälle: [(String, Int, Int, String, String, String, String)] = [
+            ("franzoesisch-5-post-v1", 0, 1, "Mittwoch,", "16:00", "06:00", "sechs Kinder"),
+            ("franzoesisch-5-post-v1", 1, 2, "Sieben Kinder, Freitag", "17.00", "07.00", ""),
+            ("franzoesisch-6-post-v1", 0, 1, "Dienstag", "16h00", "17h00", "vor der Bibliothek"),
+            ("franzoesisch-6-post-v1", 1, 2, "Vor dem Bahnhof am Donnerstag", "17:00", "16:00", ""),
+            ("englisch-6-post-v1", 0, 0, "", "08.40", "08.14", "ab Gleis drei"),
+            ("englisch-6-post-v1", 1, 1, "Gleis fünf,", "09:50", "09:15", "")
+        ]
+        for (id, nr, stelle, anfang, neu, andere, ende) in fälle {
+            let s = try #require(Sprachmittlung.alle.first { $0.id == id })
+            var r = try #require(Nachrichtenrunde(s, einzeln: nr))
+            r.mitlesen()
+            let m = r.aktuell
+            let vorher = r.prüfen(anfang + " um " + andere + " " + ende)
+            let erster = try #require(vorher)
+            #expect(erster.stand == .vergleichen(stelle))
+            let genauer = try #require(r.nachhören(folge: 0))
+            #expect(genauer.name == m.teile[stelle].name)
+            let ergebnis = r.prüfen(anfang + " um " + neu + " " + ende)
+            #expect(ergebnis?.stand == .passend && ergebnis?.nachRückmeldung == true)
+            #expect(r.erste == erster)
+            if !neu.contains("h") {
+                #expect(m.vergleichen(anfang + " um " + neu + " Uhr " + ende) == .passend)
+                #expect(m.vergleichen(anfang + " um " + andere + " Uhr " + ende) == .vergleichen(stelle))
+            }
+            for unsicher in ["nicht um " + neu, "um -" + neu, "um " + neu + " oder " + andere,
+                             "um " + neu + "?", "um " + neu + " und " + neu] {
+                #expect(m.vergleichen(anfang + " " + unsicher + " " + ende) == .offen)
+            }
+            #expect(m.vergleichen(anfang + " " + ende) == .teilweise([stelle]))
+        }
+    }
+
+    @Test func abfahrtMitGleisUndAenderungNichtVerwechseln() throws {
+        let s = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .bern))
+        let erste = s.meldungen[0], zweite = s.meldungen[1]
+        #expect(s.meldungen.allSatisfy { $0.auftrag.contains("Vormittag") })
+        #expect(erste.vergleichen("Um 8.40 ab Perron drei.") == .passend)
+        #expect(erste.vergleichen("Um 08:40 Uhr ab Gleis vier.") == .vergleichen(1))
+        #expect(erste.vergleichen("Um 08:14 Uhr ab Gleis vier.") == .offen)
+        #expect(zweite.vergleichen("Ab Gleis fünf um 9.50.") == .passend)
+        #expect(zweite.vergleichen("Gleis 5, um 09:15 Uhr.") == .vergleichen(1))
+        #expect(zweite.vergleichen("Gleis 5, um 09:5 Uhr.") == .offen)
+        #expect(zweite.vergleichen("Gleis 5, um 21:50 Uhr.") == .offen)
+        #expect(zweite.vergleichen("Gleis 5, um 9,50 Uhr.") == .offen)
+    }
+
+    @Test func beiTreffpunktenGehtEsUmZeitUndOrtStattKinderzahl() throws {
+        let einladung = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 5, kanton: .luzern))
+        let ort = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 6, kanton: .luzern))
+        for i in 0...1 {
+            let gruppe = try #require(einladung.meldungen[i].teile.first { $0.name == "Uhrzeit" })
+            let treffen = try #require(ort.meldungen[i].teile.first { $0.name == "Uhrzeit" })
+            #expect(gruppe.hilfe.contains("enfants") && gruppe.hilfe.contains("heures"))
+            #expect(!treffen.hilfe.contains("Anzahl") && !treffen.hilfe.contains("enfants"))
+            #expect(treffen.hilfe.contains(i == 0 ? "mardi" : "jeudi"))
+        }
+    }
 }

@@ -6,6 +6,87 @@ struct QuellenfragenTests {
     private static let lu = Lernsuche(kanton: .luzern, stufe: 6)
     private static let be = Lernsuche(kanton: .bern, stufe: 1)
 
+    @Test func vermutungenBleibenAmBelegUndAmUrteilDerDirektenFrage() throws {
+        var gesehen = Set<String>()
+        for karte in Wissensbibliothek.karten {
+            for frage in Quellenweg.nachfragen(karte) {
+                let satz = frage.vermutung
+                #expect(satz.hasPrefix("Stimmt es, dass ") && satz.last == "?" && satz.count <= 160)
+                let neu = gesehen.insert(satz.lowercased()).inserted
+                #expect(neu)
+                let inhalt = String(satz.dropFirst("Stimmt es, dass ".count))
+                for anfang in ["Stimmt es, dass ", "Stimmt es dass ", "Ist es wahr, dass ", "Ist es wahr dass "] {
+                    #expect(Quellenweg.finden(anfang + inhalt) == frage)
+                    #expect(Quellenweg.finden("Bitte, " + anfang + inhalt) == frage)
+                }
+                let fund = Self.lu.auskunft(satz)
+                let f = try #require(fund.faden, "Fehlende Vermutung \(frage.id)")
+                #expect(f.nachfrage == frage && f.karte == karte && f.text == frage.antwort)
+                #expect(f.quelle == karte.herkunft && !fund.fortsetzung && fund.vorschläge.isEmpty)
+                #expect(f.wechseln(.warum).text.contains(karte.beleg))
+                #expect(f.wechseln(.anders).wechseln(.irrtum) == f)
+                #expect(Quellenweg.finden("Stimmt es nicht, dass " + inhalt) == nil)
+                #expect(Quellenweg.finden(satz + " Und warum?") == nil)
+            }
+        }
+        #expect(gesehen.count == 360)
+    }
+
+    @Test func wortstellungBeiGetrenntenVerbenUndEinschueben() throws {
+        let beispiele = [
+            "natur-mond-0": "der Mond Sonnenlicht zurückwirft",
+            "natur-mond-1": "der Mond gar kein Sonnenlicht zurückwirft",
+            "weltall-mars-2": "eine Reise zum Mars genau sieben Monate dauert",
+            "technik-seilrolle-1": "der Vergleich der Seilrollen die Reibung ausdrücklich ausschliesst",
+            "kultur-hypokaust-2": "im römischen Speisesaal mit der Bodenheizung zehn Personen zusammen assen",
+            "natur-licht-1": "die Seite alle Lichtquellen in einer einzigen Gruppe zusammenfasst",
+            "alltag-eisschrank-0": "Eis, das man im Winter aus Seen holte, noch im Sommer kühlen konnte",
+            "geschichte-quelle-0": "es von unserer Frage abhängt, was wir aus einer historischen Quelle lernen",
+            "wortart-nomen-0": "man auch Nomen für Gefühle grossschreibt",
+            "wortart-nomen-1": "man Nomen für Gefühle ausnahmsweise immer kleinschreibt",
+            "natur-spiegel-0": "die beiden Winkel am Spiegel gleich gross sind, wenn man sie zum Lot misst",
+            "natur-tag-0": "die Erde sich jeden Tag um ihre eigene Achse dreht",
+            "natur-tag-1": "sich die Erde nur einmal im Jahr um ihre eigene Achse dreht"
+        ]
+        for (id, satz) in beispiele {
+            let frage = "Ist es wahr, dass " + satz + "?"
+            let f = try #require(Self.be.auskunft(frage).faden)
+            #expect(f.nachfrage?.id == id)
+        }
+    }
+
+    @Test func dieOffeneVermutungErhaeltKeineErfundeneAntwort() throws {
+        let auftrag = "Stimmt es, dass eine Reise zum Mars genau sieben Monate dauert?"
+        let f = try #require(Self.lu.auskunft(auftrag).faden)
+        #expect(f.nachfrage?.urteil == .offen && f.text.contains("Reisezeit fehlt"))
+        let herkunft = try #require(Self.lu.auskunft("Woher weisst du das?", nach: f).faden)
+        #expect(herkunft.nachfrage == f.nachfrage && herkunft.text.contains("Missionsbericht"))
+        var blatt = Hausblatt(kanton: .luzern, klasse: 6)
+        blatt.auftrag = auftrag
+        let fund = try #require(Lernsuche.Hausfund(blatt, in: Self.lu))
+        #expect(fund.öffnen(.luzern, 6)?.faden == f)
+        #expect(fund.öffnen(.bern, 6) == nil && fund.öffnen(.luzern, 5) == nil)
+    }
+
+    @Test func vermutungDarfKeineVorzeichenVerneinungenOderWarnungenVerlieren() throws {
+        let f = try #require(Self.be.auskunft("Stimmt es, dass die Schweiz 26 Kantone hat?").faden)
+        #expect(f.nachfrage?.urteil == .belegt)
+        let widerspruch = Self.be.auskunft("Stimmt es dass die Schweiz 24 Kantone hat?", nach: f)
+        #expect(widerspruch.faden?.nachfrage?.urteil == .widerspricht && !widerspruch.fortsetzung)
+        for zahl in ["27", "-26", "+26", "2,6", "2.6", "2/6", "nicht 26", "26 oder 24"] {
+            let text = "Stimmt es, dass die Schweiz " + zahl + " Kantone hat?"
+            let auskunft = Self.be.auskunft(text, nach: f)
+            #expect(auskunft.faden?.nachfrage == nil && !auskunft.fortsetzung)
+        }
+        let basis = "Stimmt es, dass der Mond Sonnenlicht zurückwirft?"
+        for (zusatz, erwartet) in [(" Ich habe Angst.", Lernsuche.Ergebnis.hilfe),
+                                   (" a@b.ch", .persönlich), (" Heute?", .zeitabhängig),
+                                   (String(repeating: " ", count: 161), .zuLang)] {
+            let fund = Self.be.auskunft(basis + zusatz, nach: f)
+            #expect(fund.antwort == erwartet && fund.faden == nil && !fund.fortsetzung)
+        }
+    }
+
     @Test func dreiUnterschiedlicheLesefragenProKarte() throws {
         try #require(Quellenweg.vollständigeFragen(Quellenweg.fragentext))
         var ids = Set<String>(), fragen = Set<String>(), wege = Set<String>()

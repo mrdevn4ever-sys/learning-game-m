@@ -5084,6 +5084,25 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(element("streifen-teil", app).waitForNonExistence(timeout: 8))
         let marsfrage = "Dauert eine Reise zum Mars genau sieben Monate?"
         warteAufText("wissen-nachfrage-weltall-mars-2", marsfrage, app)
+        tippe("wissen-als-vermutung", app)
+        let vermutung = "Stimmt es, dass eine Reise zum Mars genau sieben Monate dauert?"
+        warteAufText("wissen-nachfrage-weltall-mars-2", vermutung, app)
+        let ton = "wissen-nachfrage-ton-weltall-mars-2"
+        let zustand = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier IN %@", [ton, ton + "-fehlt"] as NSArray)
+        ).firstMatch
+        XCTAssertTrue(zustand.waitForExistence(timeout: 12))
+        if element(ton, app).exists {
+            warteAufText(ton, "Vermutung vorlesen", app)
+            tippe(ton, app)
+            tippe(ton + "-stopp", app)
+        } else {
+            warteAufText(ton + "-fehlt", "Vermutung", app)
+        }
+        tippe("wissen-als-vermutung", app)
+        warteAufText("wissen-nachfrage-weltall-mars-2", marsfrage, app)
+        tippe("wissen-als-vermutung", app)
+        warteAufText("wissen-nachfrage-weltall-mars-2", vermutung, app)
         tippe("wissen-nachfrage-weltall-mars-2", app)
         warteAufText("wissen-text-irrtum", "Reisezeit", app)
         XCTAssertTrue(finde("wissen-text-irrtum", app).label.contains(marsfrage))

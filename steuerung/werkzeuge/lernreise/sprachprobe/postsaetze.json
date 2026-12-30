@@ -134,7 +134,7 @@
   {
     "id": "englisch-6-post-v1-0",
     "ton": "The train leaves at eight forty instead of eight fourteen. Please go to platform three.",
-    "auftrag": "Gib nur die neue Abfahrtszeit und das Gleis auf Deutsch weiter.",
+    "auftrag": "Der Zug fährt am Vormittag. Gib nur die neue Abfahrtszeit und das Gleis auf Deutsch weiter.",
     "kurz": "8.40 Uhr, Gleis 3",
     "frei": "Der Zug fährt um 8 Uhr 40 auf Gleis drei ab.",
     "falsch": "8.14 Uhr, Gleis 3",
@@ -145,7 +145,7 @@
   {
     "id": "englisch-6-post-v1-1",
     "ton": "Platform five for the nine fifteen train. The new departure time is nine fifty.",
-    "auftrag": "Welche Angaben schreibst du jetzt auf die Tafel? Nenne Gleis und neue Zeit.",
+    "auftrag": "Der Zug fährt am Vormittag. Schreibe Gleis und neue Abfahrtszeit auf die Tafel.",
     "kurz": "Gleis 5, 9.50 Uhr",
     "frei": "Auf Gleis fünf fährt der Zug neu um zehn vor zehn ab.",
     "falsch": "Gleis 5, 9.15 Uhr",

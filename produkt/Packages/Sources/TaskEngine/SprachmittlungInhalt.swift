@@ -1131,9 +1131,14 @@ extension Sprachmittlung {
        "16h",
        "16 Uhr nachmittags",
        "um vier Uhr nachmittags treffen wir uns",
-       "um 16 Uhr treffen wir uns"
+       "um 16 Uhr treffen wir uns",
+       "um 16.00",
+       "um 16:00",
+       "16h00",
+       "um 16h",
+       "um 16h00"
       ],
-      "hilfe": "Welche Zahl steht bei «heures»? Sie nennt die Zeit. Trenne sie von der Anzahl.",
+      "hilfe": "Zeichne eine Uhr und ein Kind. Welche Zahl hörst du bei «heures» und welche bei «enfants»? Höre auf den Unterschied zwischen «six» und «seize».",
       "name": "Uhrzeit",
       "verwechselt": [
        "6 Uhr",
@@ -1155,7 +1160,39 @@ extension Sprachmittlung {
        "um siebzehn Uhr",
        "siebzehn.00",
        "siebzehn:00",
-       "um siebzehn.00 Uhr"
+       "um siebzehn.00 Uhr",
+       "6.00 Uhr",
+       "um 6.00",
+       "6:00 Uhr",
+       "um 6:00",
+       "um 6:00 Uhr",
+       "6h",
+       "6h00",
+       "um 6h",
+       "um 6h00",
+       "06.00",
+       "06.00 Uhr",
+       "um 06.00",
+       "um 06.00 Uhr",
+       "06:00",
+       "06:00 Uhr",
+       "um 06:00",
+       "um 06:00 Uhr",
+       "06 Uhr",
+       "06h",
+       "06h00",
+       "um 06 Uhr",
+       "um 06h",
+       "um 06h00",
+       "17.00 Uhr",
+       "um 17.00",
+       "17:00 Uhr",
+       "um 17:00",
+       "um 17:00 Uhr",
+       "17h",
+       "17h00",
+       "um 17h",
+       "um 17h00"
       ]
      },
      {
@@ -1331,9 +1368,14 @@ extension Sprachmittlung {
        "17h",
        "17 Uhr nachmittags",
        "um fünf Uhr nachmittags treffen wir uns",
-       "um 17 Uhr treffen wir uns"
+       "um 17 Uhr treffen wir uns",
+       "um 17.00",
+       "um 17:00",
+       "17h00",
+       "um 17h",
+       "um 17h00"
       ],
-      "hilfe": "Welche Zahl steht bei «heures»? Sie nennt die Zeit. Trenne sie von der Anzahl.",
+      "hilfe": "Bei «enfants» hörst du «sept». Kommt bei «heures» davor noch «dix»? Dann musst du zehn dazuzählen.",
       "name": "Uhrzeit",
       "verwechselt": [
        "7 Uhr",
@@ -1355,7 +1397,39 @@ extension Sprachmittlung {
        "um sechzehn Uhr",
        "sechzehn.00",
        "sechzehn:00",
-       "um sechzehn.00 Uhr"
+       "um sechzehn.00 Uhr",
+       "7.00 Uhr",
+       "um 7.00",
+       "7:00 Uhr",
+       "um 7:00",
+       "um 7:00 Uhr",
+       "7h",
+       "7h00",
+       "um 7h",
+       "um 7h00",
+       "07.00",
+       "07.00 Uhr",
+       "um 07.00",
+       "um 07.00 Uhr",
+       "07:00",
+       "07:00 Uhr",
+       "um 07:00",
+       "um 07:00 Uhr",
+       "07 Uhr",
+       "07h",
+       "07h00",
+       "um 07 Uhr",
+       "um 07h",
+       "um 07h00",
+       "16.00 Uhr",
+       "um 16.00",
+       "16:00 Uhr",
+       "um 16:00",
+       "um 16:00 Uhr",
+       "16h",
+       "16h00",
+       "um 16h",
+       "um 16h00"
       ]
      }
     ],
@@ -1377,7 +1451,7 @@ extension Sprachmittlung {
   "id": "englisch-6-post-v1",
   "meldungen": [
    {
-    "auftrag": "Gib nur die neue Abfahrtszeit und das Gleis auf Deutsch weiter.",
+    "auftrag": "Der Zug fährt am Vormittag. Gib nur die neue Abfahrtszeit und das Gleis auf Deutsch weiter.",
     "beispiel": "Um 8.40 Uhr ab Gleis 3.",
     "ordnung": "Notiere zwei Zeiten und streiche die abgelöste durch. Zeichne ein Gleisschild daneben.",
     "rahmen": [
@@ -1465,9 +1539,15 @@ extension Sprachmittlung {
        "fährt der Zug um 8.40 Uhr ab",
        "fährt der Zug neu um 8.40 Uhr ab",
        "fährt der Zug um 8:40 Uhr ab",
-       "fährt der Zug neu um 8:40 Uhr ab"
+       "fährt der Zug neu um 8:40 Uhr ab",
+       "um 8.40",
+       "8h40",
+       "um 8h40",
+       "um 08.40",
+       "08h40",
+       "um 08h40"
       ],
-      "hilfe": "Die Minuten vor und nach «instead of» klingen ähnlich. Welche Zeit ersetzt die andere?",
+      "hilfe": "Schreibe die Stunde einmal auf und höre auf die Minuten. Vor «instead of» steht die neue Zeit. Hörst du am Ende «-ty» oder «-teen»?",
       "name": "Neue Zeit",
       "verwechselt": [
        "8.14 Uhr",
@@ -1480,7 +1560,20 @@ extension Sprachmittlung {
        "Abfahrt um 8.14 Uhr",
        "neu um 8.14 Uhr",
        "Abfahrt um 08:14 Uhr",
-       "neu um 08:14 Uhr"
+       "neu um 08:14 Uhr",
+       "um 8.14",
+       "8:14 Uhr",
+       "um 8:14",
+       "um 8:14 Uhr",
+       "8h14",
+       "um 8h14",
+       "08.14",
+       "um 08.14",
+       "um 08.14 Uhr",
+       "08:14 Uhr",
+       "um 08:14",
+       "08h14",
+       "um 08h14"
       ]
      },
      {
@@ -1493,14 +1586,34 @@ extension Sprachmittlung {
        "ab Gleis 3",
        "vom Gleis 3",
        "Bahnsteig 3",
-       "Perron 3"
+       "Perron 3",
+       "ab Perron 3",
+       "von Gleis drei",
+       "ab Gleis drei",
+       "vom Gleis drei",
+       "Bahnsteig drei",
+       "Perron drei",
+       "ab Perron drei"
       ],
       "hilfe": "Die Zahl nach «platform» gehört zum Gleis.",
       "name": "Gleis",
       "verwechselt": [
        "Gleis 4",
        "auf Gleis 4",
-       "von Gleis 4"
+       "von Gleis 4",
+       "ab Gleis 4",
+       "vom Gleis 4",
+       "Bahnsteig 4",
+       "Perron 4",
+       "ab Perron 4",
+       "Gleis vier",
+       "auf Gleis vier",
+       "von Gleis vier",
+       "ab Gleis vier",
+       "vom Gleis vier",
+       "Bahnsteig vier",
+       "Perron vier",
+       "ab Perron vier"
       ]
      }
     ],
@@ -1508,7 +1621,7 @@ extension Sprachmittlung {
     "ton": "The train leaves at eight forty instead of eight fourteen. Please go to platform three."
    },
    {
-    "auftrag": "Welche Angaben schreibst du jetzt auf die Tafel? Nenne Gleis und neue Zeit.",
+    "auftrag": "Der Zug fährt am Vormittag. Schreibe Gleis und neue Abfahrtszeit auf die Tafel.",
     "beispiel": "Gleis 5. Um 9.50 Uhr.",
     "ordnung": "Schreibe die erste Zeit mit Bleistift. Radiere sie nach der Änderung weg. Das Schild mit der Gleisnummer bleibt stehen.",
     "rahmen": [
@@ -1561,14 +1674,34 @@ extension Sprachmittlung {
        "ab Gleis 5",
        "vom Gleis 5",
        "Bahnsteig 5",
-       "Perron 5"
+       "Perron 5",
+       "ab Perron 5",
+       "von Gleis fünf",
+       "ab Gleis fünf",
+       "vom Gleis fünf",
+       "Bahnsteig fünf",
+       "Perron fünf",
+       "ab Perron fünf"
       ],
       "hilfe": "Die Zahl nach «platform» gehört zum Gleis.",
       "name": "Gleis",
       "verwechselt": [
        "Gleis 3",
        "auf Gleis 3",
-       "von Gleis 3"
+       "von Gleis 3",
+       "ab Gleis 3",
+       "vom Gleis 3",
+       "Bahnsteig 3",
+       "Perron 3",
+       "ab Perron 3",
+       "Gleis drei",
+       "auf Gleis drei",
+       "von Gleis drei",
+       "ab Gleis drei",
+       "vom Gleis drei",
+       "Bahnsteig drei",
+       "Perron drei",
+       "ab Perron drei"
       ]
      },
      {
@@ -1613,9 +1746,17 @@ extension Sprachmittlung {
        "fährt der Zug um 9.50 Uhr ab",
        "fährt der Zug neu um 9.50 Uhr ab",
        "fährt der Zug um 9:50 Uhr ab",
-       "fährt der Zug neu um 9:50 Uhr ab"
+       "fährt der Zug neu um 9:50 Uhr ab",
+       "um 9.50",
+       "um 9:50",
+       "9h50",
+       "um 9h50",
+       "um 09.50",
+       "um 09:50",
+       "09h50",
+       "um 09h50"
       ],
-      "hilfe": "Die ursprüngliche Zeit gehört zum ersten Satz. Die Änderung folgt im zweiten.",
+      "hilfe": "Vergleiche die Enden von «fifteen» und «fifty». Welche Minutenzahl kommt nach «new departure time»?",
       "name": "Neue Zeit",
       "verwechselt": [
        "9:15",
@@ -1626,7 +1767,20 @@ extension Sprachmittlung {
        "09.15 Uhr",
        "09:15 Uhr",
        "Abfahrt um 9.15 Uhr",
-       "neu um 9.15 Uhr"
+       "neu um 9.15 Uhr",
+       "um 9.15",
+       "9:15 Uhr",
+       "um 9:15",
+       "um 9:15 Uhr",
+       "9h15",
+       "um 9h15",
+       "09.15",
+       "um 09.15",
+       "um 09.15 Uhr",
+       "um 09:15",
+       "um 09:15 Uhr",
+       "09h15",
+       "um 09h15"
       ]
      }
     ],
@@ -1636,7 +1790,7 @@ extension Sprachmittlung {
   ],
   "stufe": 6,
   "titel": "Änderung am Bahnhof",
-  "vorwissen": "«Instead of» bedeutet anstelle von. «Platform» nennt bei diesen Durchsagen das Gleis.",
+  "vorwissen": "«Instead of» bedeutet anstelle von. «Platform» nennt bei diesen Durchsagen das Gleis. Bei «ten twenty» hörst du zuerst die Stunde und dann die Minuten. Auf der Tafel steht 10.20 Uhr.",
   "ziel": "Zeit und Gleis aus einer geänderten Durchsage auswählen."
  },
  {
@@ -1733,9 +1887,14 @@ extension Sprachmittlung {
        "um vier Uhr nachmittags",
        "vier Uhr nachmittags",
        "16h",
-       "16 Uhr nachmittags"
+       "16 Uhr nachmittags",
+       "um 16.00",
+       "um 16:00",
+       "16h00",
+       "um 16h",
+       "um 16h00"
       ],
-      "hilfe": "Welche Zahl steht bei «heures»? Sie nennt die Zeit. Trenne sie von der Anzahl.",
+      "hilfe": "Hör nach «mardi» auf das Wort vor «heures». Hörst du «six» für sechs oder «seize» für sechzehn?",
       "name": "Uhrzeit",
       "verwechselt": [
        "6 Uhr",
@@ -1757,7 +1916,39 @@ extension Sprachmittlung {
        "um siebzehn Uhr",
        "siebzehn.00",
        "siebzehn:00",
-       "um siebzehn.00 Uhr"
+       "um siebzehn.00 Uhr",
+       "6.00 Uhr",
+       "um 6.00",
+       "6:00 Uhr",
+       "um 6:00",
+       "um 6:00 Uhr",
+       "6h",
+       "6h00",
+       "um 6h",
+       "um 6h00",
+       "06.00",
+       "06.00 Uhr",
+       "um 06.00",
+       "um 06.00 Uhr",
+       "06:00",
+       "06:00 Uhr",
+       "um 06:00",
+       "um 06:00 Uhr",
+       "06 Uhr",
+       "06h",
+       "06h00",
+       "um 06 Uhr",
+       "um 06h",
+       "um 06h00",
+       "17.00 Uhr",
+       "um 17.00",
+       "17:00 Uhr",
+       "um 17:00",
+       "um 17:00 Uhr",
+       "17h",
+       "17h00",
+       "um 17h",
+       "um 17h00"
       ]
      },
      {
@@ -1890,9 +2081,14 @@ extension Sprachmittlung {
        "um fünf Uhr nachmittags",
        "fünf Uhr nachmittags",
        "17h",
-       "17 Uhr nachmittags"
+       "17 Uhr nachmittags",
+       "um 17.00",
+       "um 17:00",
+       "17h00",
+       "um 17h",
+       "um 17h00"
       ],
-      "hilfe": "Welche Zahl steht bei «heures»? Sie nennt die Zeit. Trenne sie von der Anzahl.",
+      "hilfe": "Hör die Zahl nach «jeudi» bis zum Ende. Beginnt sie mit «dix»? Dann zählen zehn und die Zahl danach zusammen.",
       "name": "Uhrzeit",
       "verwechselt": [
        "7 Uhr",
@@ -1914,7 +2110,39 @@ extension Sprachmittlung {
        "um sechzehn Uhr",
        "sechzehn.00",
        "sechzehn:00",
-       "um sechzehn.00 Uhr"
+       "um sechzehn.00 Uhr",
+       "7.00 Uhr",
+       "um 7.00",
+       "7:00 Uhr",
+       "um 7:00",
+       "um 7:00 Uhr",
+       "7h",
+       "7h00",
+       "um 7h",
+       "um 7h00",
+       "07.00",
+       "07.00 Uhr",
+       "um 07.00",
+       "um 07.00 Uhr",
+       "07:00",
+       "07:00 Uhr",
+       "um 07:00",
+       "um 07:00 Uhr",
+       "07 Uhr",
+       "07h",
+       "07h00",
+       "um 07 Uhr",
+       "um 07h",
+       "um 07h00",
+       "16.00 Uhr",
+       "um 16.00",
+       "16:00 Uhr",
+       "um 16:00",
+       "um 16:00 Uhr",
+       "16h",
+       "16h00",
+       "um 16h",
+       "um 16h00"
       ]
      }
     ],
@@ -1924,7 +2152,7 @@ extension Sprachmittlung {
   ],
   "stufe": 6,
   "titel": "Ein neuer Treffpunkt",
-  "vorwissen": "«Devant» bedeutet vor. Mit «finalement» kann jemand eine Änderung ankündigen.",
+  "vorwissen": "«Devant» bedeutet vor. Mit «finalement» kann jemand eine Änderung ankündigen. «À quinze heures» bedeutet um 15 Uhr.",
   "ziel": "Bei einem Wechsel des Treffpunkts alle weiterhin gültigen Angaben übermitteln."
  }
 ]
