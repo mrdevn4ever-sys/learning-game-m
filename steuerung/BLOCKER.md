@@ -1,5 +1,11 @@
 # Blocker
 
+## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
+
+[Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-958524c.md)
+
+Der [Mac-Auftrag für 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) bestand die Bau- und Paketprüfung mit 2’069 Tests in 196 Testsammlungen. Am 30. Dezember um 09:36:32 UTC war dieser ältere Auftrag noch offen. Für 958524c wurde kein zweiter Mac-Auftrag eingereiht. Die 54 nativen Speicherfälle und 264 Bedienfälle auf dem aktuellen Produkt stehen aus. Die gemeinsame Schreibberechtigung für Entwicklung und Prüfbereich besteht weiter. Der Zugriff auf Signierung und App Store Connect ist unbestätigt. Die unabhängigen fachlichen und technischen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
 
 [Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b61f8d9.md)

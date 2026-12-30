@@ -38,7 +38,7 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
+Für 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
 
 ### Schutz vor umbenannten iPad-Prüfungen
 

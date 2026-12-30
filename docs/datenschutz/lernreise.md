@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
+
+[Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-958524c.md)
+
+Die kurze Leselänge ist eine flüchtige Wahl der offenen Frageliste. Bei einer unklaren Aussage bleibt nur die redaktionelle Ausgangskarte zum Zurückkehren erhalten. Die Auswahl verwendet vorformulierte Fragen. Die Erklärhilfe benötigt kein Mikrofon und speichert keine mündlichen Antworten. Das Vorlesen nutzt die eingebauten Texte. Bei der Zuordnung werden die eingetragenen Zahlen nicht in die Rückfrage übernommen. Der Bericht orientiert sich am letzten akzeptierten Zeitpunkt im lokalen Heft.
+
 ## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
 
 [Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-b61f8d9.md)

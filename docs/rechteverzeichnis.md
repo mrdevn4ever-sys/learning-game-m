@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
+
+[Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-958524c.md)
+
+Die neuen Rollenfragen, die Satzanfänge für Erklärungen und die Beschriftungen sind für Chnobel formuliert. Die Lernwege greifen auf bereits enthaltene Texte und Quellenangaben der 120 Wissenskarten sowie die 48 vorhandenen Geschichten zurück. Keine zusätzlichen fremden Textauszüge, Bilder oder Aufnahmen. Die unabhängige Prüfung ist offen.
+
 ## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
 
 [Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-b61f8d9.md)

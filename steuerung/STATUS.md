@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
+
+[Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-958524c.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52722141389) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52722537394) bestanden im ersten Versuch. Darin enthalten sind [2’367 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52722141389/job/163170300908) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52722537394/job/163171630570).
+
+Ein Kind liest den Text über den Mars und fragt «Ist das belegt?». Solange offen ist, welche Aussage gemeint ist, zeigt Chnobel die drei Fragen zu dieser Quelle. Das Kind kann zur ursprünglichen Lesestelle zurückkehren. Erst eine bestätigte Frage öffnet die zugehörige Antwort. Fehlt im Text die Reisezeit, bleibt diese Angabe offen. Bei einer schon gewählten Frage führt die Rückfrage direkt zur Erläuterung.
+
+Nach der Übung zu einer Wissenskarte kann ein Kind den Unterschied zwischen zwei Antworten laut oder leise erklären. Beim Mondbeispiel geht es darum, weshalb die schmale Sichel keinen Beweis für einen schmalen beleuchteten Streifen liefert. Ein Tipp lenkt die Aufmerksamkeit auf die helle Hälfte. Bei Bedarf folgen eine andere Darstellung, ein Vergleich und der Lesetext zum Thema. Das Kind kann danach erneut ohne die eingeblendete Hilfe erklären. Der Versuch auf der Karte bleibt unverändert.
+
+Eine Geschichte nennt 32 Fenster pro Haus und 18 Häuser. In den Feldern wird zuerst nach der Zahl der Häuser gefragt. Bei vertauschten Angaben erklärt Chnobel, warum das Ergebnis gleich bleibt, obwohl die Mengen verschiedene Rollen haben. Ein passender Eintrag im ersten Feld führt zu einer anderen Rückfrage als zwei gleiche Zahlen. Beim Zusammenzählen bleiben beide Reihenfolgen erlaubt.
+
+Bei einer zurückgestellten oder fehlenden Gerätezeit soll ein Werkstatttermin im Elternbericht genauso offen bleiben wie in der Übungsübersicht. Erreicht die Uhr den vorigen Stand wieder, kann die bisherige Frist wieder gelten. Nach einem ausdrücklich gewählten Neustart der Fristen muss der betroffene Termin neu gewählt werden.
+
+Der [Mac-Auftrag für 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) bestand die Bau- und Paketprüfung mit 2’069 Tests in 196 Testsammlungen. Am 30. Dezember um 09:36:32 UTC war dieser ältere Auftrag noch offen. Für 958524c wurde kein zweiter Mac-Auftrag eingereiht. Die 54 nativen Speicherfälle und 264 Bedienfälle auf dem aktuellen Produkt stehen aus. Die gemeinsame Schreibberechtigung für Entwicklung und Prüfbereich besteht weiter. Der Zugriff auf Signierung und App Store Connect ist unbestätigt. Die unabhängigen fachlichen und technischen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
 
 [Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b61f8d9.md)

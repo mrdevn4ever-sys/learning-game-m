@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
+
+[Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](jahresrueckmeldung-958524c.md)
+
+Auf dem iPad offen. Die Abläufe in beiden Ausrichtungen und mit grosser Schrift und VoiceOver prüfen.
+
+1. Unter «Fragen entdecken» die Frage zum Nadelwehr öffnen und zurückkehren. «Kurze Antwort zuerst» wählen und die Frage erneut öffnen. Über «Warum?» die ausführliche Erklärung und dieselbe Quelle prüfen. Die Rückkehr muss zum zuletzt gewählten Eintrag führen.
+2. «Mars» suchen, «Woher weiss Chnobel das?» und danach «Ist das belegt?» eingeben. Die Auswahl darf keine Antwort vorwegnehmen. Zurückgehen und den unveränderten Text prüfen. Die Frage nach der Reisezeit wählen. Der Text darf keine Dauer bestätigen. Bei «Teilen» jede Bedeutung einzeln anhören, ohne dadurch eine Seite zu öffnen.
+3. Im Mondbeispiel zuerst die unpassende, dann die passende Antwort wählen. Unter «Erklären üben» Tipp, andere Darstellung, Vergleich, Quelle und neuen Versuch prüfen. Nach dem Schliessen muss die ursprüngliche Rückmeldung erhalten sein. Einen Schritt bei laufendem Ton wechseln und ohne installierte Stimme mitlesen.
+4. In Klasse 4 bei der Fenstergeschichte die beiden Zahlen zuerst vertauschen. Nach der Rückfrage pausieren, fortsetzen, korrekt einsetzen und erst dann das Rechenzeichen auswählen.
+5. Im getrennten Prüfprofil eine Werkstattfrist vor und nach einer verstellten Uhr im Elternbericht mit der Übungsübersicht vergleichen. Danach die Uhr bestätigen und nur einen von zwei Terminen neu wählen.
+
 ## Offene Aufgaben finden und Rechenwege fortsetzen · 30. Dezember 2026
 
 [Produkt b61f8d9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b61f8d91ab356ec1375c4070b7b742a3a676863f) · [Prüfergebnisse](jahresrueckmeldung-b61f8d9.md)
