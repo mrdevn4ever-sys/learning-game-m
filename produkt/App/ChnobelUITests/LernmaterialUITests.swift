@@ -4848,6 +4848,19 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("wissen-thema", app).exists)
     }
 
+    @MainActor private func belegton(_ titel: String, _ app: XCUIApplication) {
+        let bereit = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier IN %@", ["beleg-ton", "beleg-ton-fehlt"] as NSArray)
+        ).firstMatch
+        XCTAssertTrue(bereit.waitForExistence(timeout: 12))
+        if element("beleg-ton", app).exists {
+            warteAufText("beleg-ton", titel + " vorlesen", app)
+            warteAufText("beleg-ton-stopp", titel + " stoppen", app)
+        } else {
+            warteAufText("beleg-ton-fehlt", titel, app)
+        }
+    }
+
     @MainActor func testNeuesWissenMitBelegLesefensterUndThemenwechsel() {
         let app = start()
         tippe("lernreise-material", app)
@@ -4876,6 +4889,7 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(beleg.contains("https"))
         tippe("wissen-beleg-start", app)
         warteAufText("beleg-lesetext", "Mars", app)
+        belegton("Text und Aussage", app)
         XCTAssertEqual(finde("beleg-lesetext", app).label, beleg)
         for nummer in 1...3 {
             warteAufText("beleg-nummer", "Aussage " + String(nummer), app)
@@ -4897,6 +4911,7 @@ final class LernmaterialUITests: XCTestCase {
         for nummer in 1...3 {
             warteAufText("beleg-nummer", "Frage " + String(nummer) + " von 3", app)
             XCTAssertEqual(finde("beleg-lesetext", app).label, beleg)
+            if nummer == 1 { belegton("Text und Frage", app) }
             let frage = finde("beleg-aussage", app).label
             XCTAssertTrue(frage.hasSuffix("?") && fragen.insert(frage).inserted)
             XCTAssertFalse(finde("beleg-pruefen", app).isEnabled)

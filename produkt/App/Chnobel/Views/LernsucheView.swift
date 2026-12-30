@@ -1439,7 +1439,8 @@ private struct WissensprobeView: View {
                                 .accessibilityFocused($fokus, equals: .beleg).id(Ziel.beleg)
                             Lesefenster(text: probe.karte.beleg, fach: .deutsch, ort: "wissen-fall-beleg")
                             Zielton(text: probe.karte.beleg, fach: .deutsch, freigegeben: true,
-                                    kennung: "wissen-fall-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
+                                    kennung: "wissen-fall-beleg-ton", bezeichnung: "Lesetext zur Quelle",
+                                    stoppSignal: leserunde == nil ? 0 : 1) {}
                         }
                         if probe.mitBeleg && !probe.fertig {
                             Text("Der Lesetext war als Hilfe offen.").font(.callout)
@@ -1489,7 +1490,7 @@ private struct WissensprobeView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("wissen-fall-quelle")
             Zielton(text: probe.lesetext, fach: .nmg, freigegeben: true,
-                    kennung: "wissen-fall-ton", anfragen: {})
+                    kennung: "wissen-fall-ton", stoppSignal: leserunde == nil ? 0 : 1, anfragen: {})
                 .buttonStyle(.bordered).id(probe.lesetext)
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
@@ -1589,6 +1590,7 @@ private struct FragekarteView: View {
     @State private var probe: Wissensprobe?
     @State private var quellenweg: Quellenweg?
     @State private var anwenden = false
+    private var tonwechsel: Int { probe != nil || quellenweg != nil ? 1 : 0 }
 
     var body: some View {
         Section {
@@ -1609,7 +1611,7 @@ private struct FragekarteView: View {
                         .accessibilityFocused(textFokus, equals: "wissen-beleg").id("wissen-beleg")
                     Lesefenster(text: fenster.text, fach: .deutsch, ort: "wissen-beleg").buttonStyle(.borderless)
                     Zielton(text: fenster.text, fach: .deutsch, freigegeben: true,
-                            kennung: "wissen-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
+                            kennung: "wissen-beleg-ton", bezeichnung: "Lesetext zur Quelle", stoppSignal: tonwechsel) {}
                         .buttonStyle(.borderless)
                     Button { quellenweg = Quellenweg(k) } label: {
                         Label("Was belegt der Text? Drei Aussagen prüfen", systemImage: "text.magnifyingglass")
@@ -1618,7 +1620,7 @@ private struct FragekarteView: View {
                 }
             }
             Zielton(text: faden.text, fach: faden.lesefach, freigegeben: true,
-                    bezeichnung: faden.überschrift, anfragen: {}).buttonStyle(.borderless)
+                    bezeichnung: faden.überschrift, stoppSignal: tonwechsel, anfragen: {}).buttonStyle(.borderless)
             if faden.sicht == .zeigen {
                 Wissensschalter(titel: "Meine Idee zeichnen", kennung: "wissen-zeichnen", offen: $bildOffen)
                 if bildOffen {
@@ -1648,7 +1650,7 @@ private struct FragekarteView: View {
                         .environment(\.locale, sprache.sprachort)
                     Zielton(text: vergleich, fach: sprache, freigegeben: true, kennung: "wissen-probe-ton",
                             originalsprache: sprache == .englisch || sprache == .franzoesisch,
-                            bezeichnung: "Vergleich auf " + sprache.titel) {}
+                            bezeichnung: "Vergleich auf " + sprache.titel, stoppSignal: tonwechsel) {}
                         .buttonStyle(.borderless)
                 }
             }
@@ -2124,7 +2126,7 @@ private struct QuellenwegView: View {
                         Text(runde.aussage).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("beleg-aussage")
                         Zielton(text: runde.lesetext, fach: .deutsch, freigegeben: true,
-                                kennung: "beleg-ton", bezeichnung: "Text und Aussage") {}
+                                kennung: "beleg-ton", bezeichnung: runde.zweiteRunde ? "Text und Frage" : "Text und Aussage") {}
                             .id(runde.lesetext)
                         if let stand = runde.ergebnis, let grund = runde.grund {
                             ergebnis(stand, grund)
