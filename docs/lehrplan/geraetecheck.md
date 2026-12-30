@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](schreibpause-14f3fe0.md)
+
+1. Ein Testprofil wählen und bei «Mein Tagesziel» einen Weg schreiben und zeichnen. Auf «Pause» tippen, den Abbruch der Pause wählen und Text und Striche vergleichen. Nach dem Rückgängigmachen des letzten Strichs den Schutz erneut prüfen.
+2. Den Text ins Schreibheft mitnehmen. Noch vor dem Sichern schliessen und prüfen, ob die erste Fassung im Tagesziel erhalten ist. Beim nächsten Öffnen zwei Fassungen sichern. Das Ersetzen eines vorhandenen Blatts einmal ablehnen. Bei einem Speicherfehler muss das bisherige Blatt erhalten und das Schliessen weiterhin möglich sein.
+3. Pausieren, das Verwerfen des offenen Entwurfs bestätigen und die App neu starten. Die Aufgabe wieder aufnehmen. Im Schreibheft das gesicherte Blatt öffnen und zuerst die neue Fassung wählen. Danach den Text verändern und den Ersatz durch die erste Fassung zunächst ablehnen. Bei Bestätigung muss die Zeichnung im Tagesziel bleiben.
+4. Bildprofil, Klasse und Kanton einzeln wechseln. Keine Übernahme aus einem fremden Profil, einer anderen Stufe, einem anderen Kanton oder einem Aufgabenblatt. Für die Löschung auch einen zuvor geöffneten Editor prüfen.
+5. Die Schritte mit VoiceOver und grosser Schrift wiederholen. Bei eingeblendeter Tastatur und nach dem Hintergrundwechsel Fokus, Hinweise und Erreichbarkeit von «Sichern» prüfen. In Klasse 6 bei der ersten Medianfrage 13,8 und danach 8 eingeben. In Englisch «Were ready» mit «We’re ready» vergleichen. Die Hinweise dürfen keine gespeicherten Antworten vortäuschen.
+
 ## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
 
 [App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](tagesblick-a4a05c4.md)

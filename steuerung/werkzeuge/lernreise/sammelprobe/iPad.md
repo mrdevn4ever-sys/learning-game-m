@@ -1,6 +1,16 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand a4a05c4 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-a4a05c4.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-a4a05c4.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 14f3fe0 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-14f3fe0.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-14f3fe0.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../../../../docs/lehrplan/schreibpause-14f3fe0.md)
+
+Die aktuelle lokale Kombination ergibt `ci/ipad-gemeinsam-90432e4f471e23141c6a`. Sie wurde nicht gestartet. Beim [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) endete der Schritt mit den neun Proben erfolglos. Der Mac verlor später die Verbindung. Der [Laufbefund](Laufstand.md) trennt den Schrittfehler von fehlenden Endständen.
+
+In der neuen Startvorlage erzeugt der Zeitmesser nach vollständigem Abgleich aller neun Positionen höchstens einen Hinweis zu fehlenden Erfolgsnachweisen. Die Reihenfolge steht in [zeitspur.py](zeitspur.py). Als Grund nennt der Hinweis Zeitgrenze, Abbruch, Xcode-Fehler, Ergebnislesen oder Abgleich. Der erste passende Grund hat Vorrang. Ein Hinweis ändert weder das Ergebnis noch die Zeitgrenze. Er enthält keine Eingaben, Kennungen des Geräts oder Xcode-Texte. Bricht der Rechner vor der Auswertung oder Übermittlung ab, kann auch der Hinweis fehlen.
+
+Zeigt ein beendeter, fehlgeschlagener macos-26-Auftrag noch unfertige Schritte oder keine Schritte, reicht ein älterer erfolgreicher Auftrag für die lokale Ausgabe nicht mehr aus. Ein normal beendeter roter Test ist für sich kein Beleg eines Zuteilungsfehlers. Der Intel-Auftrag zählt nicht für den ARM64-Nachweis.
 
 ## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
 

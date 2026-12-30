@@ -44,18 +44,28 @@ Ein offener Zweig mit `ci/lernheft-` oder `ci/lernplan-` unterbindet eine zweite
 
 Bei fehlenden Dateien, widersprüchlichen Zuständen oder unvollständigen Statuslisten bleibt die Ausgabe leer. Bei mehr als 100 Treffern pro Status alle Seiten desselben Zustands zusammenführen, die Gesamtzahl dabei nur einmal übernehmen. Verschiebt sich ein Auftrag zwischen zwei Abfragen, alle Antworten neu lesen. Die jüngste ungefilterte Seite dient als Gegenprobe. Die Prüfung kann Alter und Herkunft lokaler Dateien, Starts nach der Abfrage und direkte Aufrufe ausserhalb der beiden Programme nicht absichern.
 
+## Sprachlektionen vor dem Swift-Lauf prüfen
+
+Mit [lesestimmen.py](lesestimmen.py) lassen sich die 48 aktiven Sprachlektionen in einer lokalen Produktkopie prüfen. Bei einem vorhandenen Git-Stand liest der folgende Befehl Dateien und Testvorgaben direkt aus dem angegebenen Commit. Er benötigt die lokalen Git-Objekte. Ohne `--stand` wird die Arbeitskopie geprüft. Nur in diesem Modus lässt sich über `--test` eine abweichende Testdatei als Gegenprobe angeben.
+
+```sh
+python3 -B steuerung/werkzeuge/lernreise/sammelprobe/lesestimmen.py "$PROJEKT" --stand "$STAND"
+```
+
+Die Reihenfolge der acht Felder, die deutschen Ausnahmen, die Fremdzitate pro Feld und die drei ausgewählten Sprachproben werden vorab verglichen. Die 16 kurzen Prüfsummen erfassen die Reihenfolge und die Zuordnung zu den Lektionen. Wenn sich ein Zitat bewusst ändert, zuerst die Sprachauswahl, die aktuelle Zuordnung und den Wortlaut prüfen. Ein geändertes Textformat erfordert einen neuen Abgleich mit der Swift-Logik. Die Kontrolle führt keine Sprachwiedergabe aus.
+
 ## Einen einzelnen Paketlauf vergleichen
 
 Für die Vorlage mit genau einem Job `inventar` die vorhandenen und geplanten Zweige in einer Textdatei sammeln. Jede zum Vergleich benötigte frühere Vorlage mit `--vorher` übergeben. Mindestens eine Datei ist erforderlich. Die Prüfsumme muss aus der vorab geprüften Fassung stammen.
 
 ```sh
 python3 -B steuerung/werkzeuge/lernreise/sammelprobe/einzelprobe.py "$VORLAGE" \
-    --geprueft "$SUMME" --laufstand "$laufstand" --zweige "$LISTE" --vorher "$VORHER"
+    --geprueft "$SUMME" --laufstand "$laufstand" --zweige "$LISTE" --vorher "$VORHER" --sprachquelle "$PROJEKT"
 python3 -B steuerung/werkzeuge/lernreise/sammelprobe/bestand.py "$VORLAGE" "$INVENTAR" "$STAND" \
     --einzel-summe "$SUMME"
 ```
 
-Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Vorlage für ec94a0d](vorlagen/lernheft-ec94a0d.yml) mit dem ergänzten Skizzentest ist inaktiv. Der [Befund](../../../../docs/lehrplan/wechselhilfe-ec94a0d.md) trennt ihre lokalen Vergleiche von den schon ausgeführten Prüfungen. Die [Einzelvorlage für e0ba6d6](vorlagen/lernheft-e0ba6d6.yml) enthält diese Prüfung. Die Datei unter diesem Pfad ist inaktiv. [Der separate Linux-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52788787469) hat diese Fassung bereits ausgeführt. Für denselben Auftrag den vorhandenen Befund verwenden. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
+Der Zusatz `--sprachquelle` bindet die lokale Sprachprüfung an den Produktstand der Vorlage. Bei einer Abweichung gibt die Einzelprobe keine Kennung aus. Historische Vorlagen bleiben ohne diesen Zusatz einzeln vergleichbar. Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Vorlage für ec94a0d](vorlagen/lernheft-ec94a0d.yml) mit dem ergänzten Skizzentest ist inaktiv. Der [Befund](../../../../docs/lehrplan/wechselhilfe-ec94a0d.md) trennt ihre lokalen Vergleiche von den schon ausgeführten Prüfungen. Die [Einzelvorlage für e0ba6d6](vorlagen/lernheft-e0ba6d6.yml) enthält diese Prüfung. Die Datei unter diesem Pfad ist inaktiv. [Der separate Linux-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52788787469) hat diese Fassung bereits ausgeführt. Für denselben Auftrag den vorhandenen Befund verwenden. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
 
 Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung.
 
@@ -64,6 +74,8 @@ Auch nach einer übergebenen Acht-Job-Vorlage erkennt die Einzelprüfung das ide
 Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
 
 ## Testbestand vor dem Start vergleichen
+
+Für den [ersten Versuch](vorlagen/lernheft-daf099c.yml) ist die Summe `5dfb23748ce9eb1a15c4e30932fb15669d5b27accb9d67e5d8bca5fa8f37c07e`. Die zwei roten Tests und die getrennte Nachprüfung sind im [Bericht](../../../../docs/lehrplan/schreibpause-14f3fe0.md) dokumentiert. Für [14f3fe0](vorlagen/lernheft-14f3fe0.yml) ist die Vorlagensumme `878290b791161c5b78f5d305d6b0f00580af81b4cffb910ca77db74536f47275`. Die [gemeinsame Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52807841318) umfasst die Lerntexte und den Stand mit 2’500 Pakettests. Alle 2’500 Swift-Pakettests bestanden auf Linux. Die Vorlage ist für die Nachprüfung abgelegt. Keinen neuen Zweig für dieselbe Prüfung erzeugen.
 
 Für [a4a05c4](vorlagen/lernheft-a4a05c4.yml) ist die Vorlagensumme `59f296a8ce81fcb4b7259723b37f57407d11d7116f8c56a49091d350c3cad2d6`. Zehn Pakettests kamen hinzu. Zwei UI-Tests wurden erweitert.
 

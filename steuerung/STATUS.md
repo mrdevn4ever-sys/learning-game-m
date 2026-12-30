@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../docs/lehrplan/schreibpause-14f3fe0.md)
+
+Ein Entwurf lässt sich aus dem Tagesziel ins Schreibheft mitnehmen und nach einer Pause gezielt zurückholen. Sechs Medianaufgaben unterscheiden den Durchschnitt vom mittleren Wert. Vier Wortkarten enthalten neue Hilfen zu Kurzformen und Bedeutung. Die 354 lokalen Prüfungen zu Inhalt und Werkzeugen bestanden. [Linux-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52807841318/job/163461672221) · Alle 2’500 Swift-Pakettests bestanden auf Linux. Für dieses Produkt wurde keine iPad-Probe gestartet. Alle [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
 ## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
 
 [App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../docs/lehrplan/tagesblick-a4a05c4.md)

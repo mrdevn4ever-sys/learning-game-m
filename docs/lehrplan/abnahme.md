@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](schreibpause-14f3fe0.md)
+
+Die Kriterien 1 bis 3 betreffen hier den Median, Kurzformen und die Unterscheidung zwischen freiwilligem Nachsehen und einer eigenen Antwort. Für 4 bis 6 liegt ein erweiterter UI-Fall vor. Alle 2’500 Swift-Pakettests bestanden auf Linux. Die Apple-Tests sind offen. Die [Geräteproben](geraetecheck.md) prüfen Entwurfsschutz, erneutes Öffnen und Zugang. Für 7 bis 10 fehlen insbesondere native Strichproben, VoiceOver, getrennte Profile und Löschung auf dem Gerät. Für 11 bis 13 fehlen unabhängige Prüfung, vollständiger Belegabgleich und der verarbeitete signierte interne TestFlight-Build desselben Stands. Kein Kriterium ist hiermit abgenommen.
+
 ## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
 
 [App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](tagesblick-a4a05c4.md)

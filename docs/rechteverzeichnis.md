@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](lehrplan/schreibpause-14f3fe0.md)
+
+Die Texte für Entwurfsschutz, Schreibheft und Rückkehr zum Tagesziel, die Hinweise zu Durchschnitt und Median und die deutschen Erklärungen zu den englischen und französischen Beispielen sind eigene Formulierungen. Die kurzen Sprachbeispiele gehören zu den bereits erfassten Wortkarten. Keine zusätzlichen Aufnahmen, Bilder, Schriften oder externen Dienste. Die unabhängige Prüfung bleibt offen.
+
 ## Übungszeiten und Elternzugang · 30. Dezember 2026
 
 [App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](lehrplan/uebungszeiten-da9fc87.md)

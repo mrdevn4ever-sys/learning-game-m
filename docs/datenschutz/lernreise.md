@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../lehrplan/schreibpause-14f3fe0.md)
+
+Die Pause merkt sich die Aufgabe. Das Bildprofil enthält den freien Entwurf nicht automatisch. «Text ins Schreibheft mitnehmen» öffnet den Editor mit einer Kopie. Erst «Sichern» schreibt in die bestehende lokale Ablage mit einem Blatt pro Bildprofil. Vorhandene Fassungen können durch bestätigtes Ersetzen verloren gehen. Wer das Bildprofil öffnet, kann sein Blatt lesen. Persönliche Angaben gehören nicht in die Übung. Die Eingabeprüfung bietet keinen vollständigen Schutz vor persönlichen Angaben.
+
+Nach einem Neustart erfordert das Kopieren ins Tagesziel die Auswahl eines gesicherten, unveränderten freien Blatts und einer Fassung. Bildprofil, Kanton und Klasse müssen passen. Eine Zeichnung aus der Aufgabe wird nicht ins Schreibheft übernommen. Eine vorhandene Zeichnung im Tagesziel bleibt beim Einfügen erhalten. Die Kopie enthält keinen Verweis auf die konkrete Tagesaufgabe. Die Auswahl selbst erzeugt weder einen Prüfversuch noch einen Bericht über die Qualität des Texts. Das Ablageformat bleibt unverändert. Auf einem Testgerät sind Profilwechsel, Löschung, Wiederherstellung und der Umgang mit Unterbrechungen zu prüfen.
+
 ## Tipp als Frage und gespeicherte Aufgaben · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Gerätecheck](../lehrplan/geraetecheck.md)

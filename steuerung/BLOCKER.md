@@ -1,5 +1,11 @@
 # Blocker
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../docs/lehrplan/schreibpause-14f3fe0.md)
+
+[iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · Der Mac verlor die Verbindung zum Server. Der Schritt mit neun Bedienproben war vorher fehlgeschlagen. Der unsignierte Gerätebuild hat keinen Endstand. Es fehlt das Einzelprotokoll. Der Intel-Auftrag belegt keine neue Zuteilung auf macos-26 für ARM64. Für 14f3fe0 fehlen die Ausführungen der 57 SwiftData- und 266 UI-Fälle auf der Apple-Plattform. Die drei alten Integrationsfehler, der gemeinsame Schreibzugang zu Produkt und Prüfung sowie die fehlenden Nachweise zu Signierung, Apple-Zuordnung und Verarbeitung des internen Builds bleiben offen.
+
 ## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
 
 [App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../docs/lehrplan/tagesblick-a4a05c4.md)

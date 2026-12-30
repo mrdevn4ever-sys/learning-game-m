@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
+
+[App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../../../../docs/lehrplan/schreibpause-14f3fe0.md)
+
+[Prüfwerkzeuge 5d7fb58](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5d7fb584966fe6354d579020164de0a0a6add028) · [Start](vorlagen/start-14f3fe0.yml) · [Gesamtprüfung](vorlagen/ipad-14f3fe0.yml) · [Zusammenführung und Befund](../sammelprobe/iPad.md)
+
+Das Inventar enthält 2’500 Pakettests und 323 Apple-Fälle. Der geänderte Tageszieltest umfasst das Sichern, einen Neustart und das erneute Einfügen. Die neun Eingangsproben gehören zur Vorbereitung. Ihr Ergebnis ersetzt keinen der 323 Fälle. Die Vorlagen sind inaktiv.
+
 ## Tagesziel, Umrechnen und Quellenfragen · 30. Dezember 2026
 
 [App a4a05c4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a4a05c4dcfbadb4082e1a976669ef53439526d83) · [Prüfbericht](../../../../docs/lehrplan/tagesblick-a4a05c4.md)
