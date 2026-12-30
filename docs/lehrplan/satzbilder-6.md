@@ -1,6 +1,6 @@
 # Zu Hause · Sätze und Bilder
 
-[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt dded5a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/dded5a7eae1434748e1fb2a96c099bd326412c8c)
+[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38)
 
 Welche dieser sechs Möglichkeiten passt? Nenne sie oder zeige auf ihr Bild.
 
