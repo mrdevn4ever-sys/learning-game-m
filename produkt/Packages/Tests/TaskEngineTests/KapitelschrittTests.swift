@@ -207,4 +207,84 @@ struct KapitelschrittTests {
         #expect(besuche == 3 && h.kapitelnotizen.count == 2)
         print("KAPITELEINTRAG-V1", besuche, h.kapitelnotizen.count)
     }
+
+    @Test func kleineFragenBegleitenAlleAuftraegeOhneLoesung() throws {
+        var ids = Set<String>(), fragen = Set<String>()
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            var lokal = Set<String>()
+            for klasse in 1...6 {
+                for fach in ort.fächer(stufe: klasse) {
+                    for a in Transferaufgabe.angebote(fach, stufe: klasse) {
+                        let frage = try #require(a.fragetipp)
+                        #expect(frage.contains("?") && (35...175).contains(frage.count))
+                        #expect(![a.frage, a.tipp, a.beispiel, a.prüfpunkt, a.weiter].contains(frage))
+                        #expect(!frage.contains(a.beispiel) && !frage.contains(a.weiter))
+                        #expect(a.sprechstücke(frage).map(\.text).joined() == frage)
+                        #expect(a.sprechstücke(frage).allSatisfy { $0.sprache == .deutsch })
+                        if ids.insert(a.id).inserted { fragen.insert(frage) }
+                        lokal.insert(a.id)
+                        anzahl += 1
+                    }
+                }
+            }
+            #expect(lokal.count == 62)
+        }
+        #expect(anzahl == 124 && ids.count == 64 && fragen.count == 64)
+        let reim = try #require(Transferaufgabe.angebote(.deutsch, stufe: 1).first)
+        let laut = try #require(reim.fragetipp)
+        #expect(laut.contains("erste Geräusch") && !laut.contains("Maus") && !laut.contains("Hut"))
+        let beide = Transferaufgabe.angebote(.mathematik, stufe: 1)
+        #expect(beide.count == 2)
+        #expect(beide.contains { $0.fragetipp?.contains("Kreise") == true })
+        #expect(beide.contains { $0.fragetipp?.contains("Wagen") == true })
+    }
+
+    @Test func kleineFrageOhneEinschätzungBleibtFreiwillig() throws {
+        let a = try #require(Transferaufgabe.angebote(.musik, stufe: 3).first)
+        var hilfe = KapitelFragetipp()
+        #expect(!hilfe.geöffnet && !hilfe.sichtbar)
+        hilfe.wechseln(für: a)
+        #expect(hilfe.geöffnet && hilfe.sichtbar)
+        hilfe.zudecken()
+        #expect(hilfe.geöffnet && !hilfe.sichtbar)
+        hilfe.wechseln(für: a)
+        #expect(hilfe.sichtbar)
+        hilfe.wechseln(für: a)
+        #expect(hilfe.geöffnet && !hilfe.sichtbar)
+        #expect(!KapitelFragetipp().geöffnet)
+    }
+
+    @Test func nurBestaetigteFragehilfeBleibtImBericht() throws {
+        let id = "deutsch-1-praxis-v1"
+        let alt = Kapitelnotiz.Angabe(id: id, art: .offen, tipp: false, beispiel: false, mitgelesen: false)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        let daten = try encoder.encode(alt)
+        #expect(!String(decoding: daten, as: UTF8.self).contains("fragetipp"))
+        let original = try JSONDecoder().decode(Kapitelnotiz.Angabe.self, from: daten)
+        #expect(original.fragetipp == nil && original == alt)
+        let wieder = try encoder.encode(original)
+        #expect(wieder == daten)
+
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let ort = try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+        let vorher = try ort.laden()
+        var h = vorher
+        let angabe = Kapitelnotiz.Angabe(id: id, art: .offen, tipp: false, beispiel: false,
+                                         mitgelesen: false, fragetipp: true)
+        #expect(h.kapitelnotizen.isEmpty && h.bericht(teile: [.kapitel]) == nil)
+        let gespeichert = h.anwenden(.kapitelfrageV1(angabe), zeit: 100)
+        try #require(gespeichert)
+        try ort.speichern(h, nach: vorher)
+        let neu = try ort.laden()
+        let zeile = try #require(neu.kapitelnotizen.first)
+        #expect(neu == h && zeile.angabe == angabe && zeile.angabe.fragetipp == true)
+        #expect(!zeile.angabe.tipp && !zeile.angabe.beispiel && zeile.angabe.folgehilfe == nil)
+        let bericht = try #require(neu.bericht(teile: [.kapitel]))
+        #expect(bericht.contains("Auf dieser Seite geöffnet · Tipp als Frage (erste Aufgabe)."))
+        #expect(!bericht.contains("erste Geräusch") && !bericht.contains("kein Tipp, Beispiel"))
+        #expect(neu.verlauf.isEmpty && neu.rundenZahl == 0)
+    }
 }

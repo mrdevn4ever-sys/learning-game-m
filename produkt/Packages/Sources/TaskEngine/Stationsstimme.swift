@@ -254,8 +254,8 @@ public extension Stationsjournal.Blatt {
     internal func mitSchreibweise(_ text: String) -> String {
         let s = station
         if s.fremdsprache { return fremdeSchreibweise(text) }
-        guard fragtAktuell, s.fach == .deutsch, let h = Lernstation.deutschhilfen[s.code],
-              h.gehört(zu: s, frage: fragestellung), h.antworten.contains(text) else { return text }
+        guard fragtAktuell, s.fach == .deutsch, let h = s.deutschhilfe(zur: fragestellung),
+              h.antworten.contains(text) else { return text }
         switch (s.code, text) {
         case ("D.5.E.1.d", "Hände"): return "Hände, zweiter Buchstabe A mit zwei Punkten"
         case ("D.5.E.1.d", "Hende"): return "Hende, zweiter Buchstabe E wie Emil"

@@ -94,8 +94,10 @@ public struct Kapitelnotiz: Sendable, Equatable {
         /// Nur die höchste tatsächlich geöffnete Stufe zur Zusatzfrage.
         /// Frühere Angaben enthalten keine Information über diese Hilfen.
         public let folgehilfe: Kapitelhilfe?
+        // nil belässt ältere Einträge unverändert und behauptet keine Nutzung.
+        public let fragetipp: Bool?
         public init(id: String, art: Art, tipp: Bool, beispiel: Bool, mitgelesen: Bool,
-                    ton: Kapitelton.Beleg? = nil, folgehilfe: Kapitelhilfe? = nil) {
+                    ton: Kapitelton.Beleg? = nil, folgehilfe: Kapitelhilfe? = nil, fragetipp: Bool = false) {
             self.id = id
             self.art = art
             self.tipp = tipp
@@ -103,10 +105,12 @@ public struct Kapitelnotiz: Sendable, Equatable {
             self.mitgelesen = mitgelesen
             self.ton = ton
             self.folgehilfe = folgehilfe
+            self.fragetipp = fragetipp ? true : nil
         }
         public var hilfen: String {
             var teile = [String]()
             if tipp { teile.append("Tipp") }
+            if fragetipp == true { teile.append("Tipp als Frage") }
             if beispiel { teile.append("Beispiel") }
             if mitgelesen { teile.append("Lesefassung") }
             // Die Angabe kennt nur diesen Besuch. Früher geöffnete Hilfen können fehlen.
@@ -127,6 +131,9 @@ public struct Kapitelnotiz: Sendable, Equatable {
         guard let aufgabe = kandidaten.first(where: { $0.id == angabe.id }),
               (!angabe.mitgelesen && angabe.ton == nil) || aufgabe.hörtext != nil || Musikbeispiel.beispiel(id: angabe.id) != nil
         else { return nil }
+        if let geöffnet = angabe.fragetipp {
+            guard geöffnet, aufgabe.fragetipp != nil else { return nil }
+        }
         if let ton = angabe.ton {
             guard ton.gültig, !ton.ohneStimme || aufgabe.hörtext != nil else { return nil }
         }

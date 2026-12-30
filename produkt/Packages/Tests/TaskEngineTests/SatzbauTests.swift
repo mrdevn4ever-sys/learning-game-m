@@ -494,4 +494,58 @@ struct SatzbauTests {
         #expect(anzahl == 3)
         print("SATZAUSZUG-V1", anzahl)
     }
+
+    @Test func beideHilfenLassenImZweitenSatzEigeneWoerterOffen() throws {
+        func wörter(_ text: String) -> [String] {
+            Lernstation.schreibform(text).lowercased()
+                .split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
+        }
+        let v = Satzrunde.Versuch(befund: .vorlage, gelegt: true, teileGesehen: true, hilfen: 0)
+        var kurz = Set<String>(), fortsetzung = Set<String>()
+        for s in Lernstation.wortschatz {
+            let k = try #require(Satzbau.finden(s.code))
+            var r = Satzrunde(k, nummer: 2, vorher: v)
+            r.helfen()
+            r.helfen()
+            #expect(r.hilfen == 2 && !r.teileGesehen && r.ergebnis == nil)
+            let karte = try #require(r.ausdruckImSatz)
+            let anfang = wörter(r.teile[0])
+            var offen = wörter(r.vorlage)
+            if wörter(karte).starts(with: anfang) {
+                #expect(!r.zweiteHilfe.contains("ergänze dann den Rest"))
+                fortsetzung.insert(s.code)
+            }
+            let zitate = r.zweiteHilfe.split(separator: "«").dropFirst().flatMap {
+                wörter(String($0.prefix(while: { $0 != "»" })))
+            }
+            // In «Et ça, comment ça s’appelle ?» steht «ça» zweimal.
+            for wort in wörter(karte) + zitate {
+                if let i = offen.firstIndex(of: wort) { offen.remove(at: i) }
+            }
+            #expect(!offen.isEmpty)
+            if !r.zweiteHilfe.contains("«" + r.teile[0] + "»") {
+                kurz.insert(s.code)
+                #expect(r.zweiteHilfe.contains("«" + String(r.teile[0].prefix(while: { !$0.isWhitespace })) + "»"))
+            }
+        }
+        let erwartet: Set<String> = ["FS1F.3.B.2.a", "FS1F.3.C.1.a", "FS1F.5.A.1.a",
+                                     "FS1F.5.F.1.b", "FS2E.2.A.2.a", "FS2E.3.A.1.b"]
+        #expect(kurz == erwartet)
+        #expect(fortsetzung.count == 51)
+    }
+
+    @Test func kurzerAnfangBleibtBeimWiederholenErhalten() throws {
+        let v = Satzrunde.Versuch(befund: .folge, gelegt: true, teileGesehen: true, hilfen: 0)
+        for (code, anfang, wort) in [("FS1F.3.C.1.a", "Et", "Komma"),
+                                      ("FS2E.2.A.2.a", "It’s", "Punkt")] {
+            let k = try #require(Satzbau.finden(code))
+            for nr in [2, 4] {
+                let r = Satzrunde(k, nummer: nr, vorher: v)
+                #expect(r.ersteHilfe.contains("Gruppen"))
+                #expect(r.zweiteHilfe.contains("«" + anfang + "»"))
+                #expect(r.zweiteHilfe.contains(wort))
+                #expect(!r.zweiteHilfe.contains(r.teile[0]))
+            }
+        }
+    }
 }

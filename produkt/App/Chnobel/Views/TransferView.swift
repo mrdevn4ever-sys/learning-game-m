@@ -23,6 +23,7 @@ struct TransferView: View {
     @State private var fehlt = false
     @State private var hörprobe = Kapitelton()
     @State private var folge = Kapitelversuch()
+    @State private var fragetipp = KapitelFragetipp()
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
@@ -52,7 +53,11 @@ struct TransferView: View {
             }
             .onChange(of: tippOffen) { if tippOffen { verschiebe(scroll, "tipp") } }
             .onChange(of: lösungOffen) { if lösungOffen { verschiebe(scroll, "lösung") } }
+            .onChange(of: fragetipp.sichtbar) {
+                if fragetipp.sichtbar { verschiebe(scroll, "fragetipp") }
+            }
             .onChange(of: prüfung.einschätzung) {
+                fragetipp.zudecken()
                 if prüfung.einschätzung == .selbst { verschiebe(scroll, "zweite") }
                 else if prüfung.einschätzung != nil { verschiebe(scroll, "idee") }
             }
@@ -94,9 +99,9 @@ struct TransferView: View {
                 if zweite == nil { hörprobe.stimmeFehlt() }
             }
         }
-        .onDisappear { anhalten(); folge.zudecken() }
+        .onDisappear { anhalten(); fragetipp.zudecken(); folge.zudecken() }
         .onChange(of: schrift) { if schrift { lesefassungGeöffnet = true } }
-        .onChange(of: phase) { if phase != .active { anhalten(); folge.zudecken() } }
+        .onChange(of: phase) { if phase != .active { anhalten(); fragetipp.zudecken(); folge.zudecken() } }
     }
 
     private func eintrag(_ speichern: @escaping (Kapitelnotiz.Angabe) -> Void) -> some View {
@@ -117,7 +122,8 @@ struct TransferView: View {
             if let art = eigeneAngabe {
                 let eintrag = Kapitelnotiz.Angabe(id: aufgabe.id, art: art, tipp: prüfung.tippGenutzt,
                       beispiel: prüfung.beispielGesehen, mitgelesen: lesefassungGeöffnet || schrift,
-                      ton: hörprobe.stand, folgehilfe: folge.genutzt)
+                      ton: hörprobe.stand, folgehilfe: folge.genutzt,
+                      fragetipp: fragetipp.geöffnet)
                 Text(eintrag.hilfen).font(.callout)
                 Button("Angabe eintragen und schliessen") {
                     anhalten()
@@ -289,6 +295,20 @@ struct TransferView: View {
                let idee = prüfung.vorschlag(zu: aufgabe, tippOffen: tippOffen, beispielOffen: lösungOffen) {
                 hinweis("Probier das", idee, "idee")
             }
+            if let frage = aufgabe.fragetipp {
+                Button(fragetipp.sichtbar ? "Frage zudecken" : "Tipp als Frage öffnen") {
+                    guard phase == .active else { return }
+                    anhalten()
+                    fragetipp.wechseln(für: aufgabe)
+                    if !fragetipp.sichtbar { fokus = "fragetipp-taste" }
+                }
+                .frame(minHeight: 44).buttonStyle(.bordered)
+                .accessibilityFocused($fokus, equals: "fragetipp-taste")
+                .accessibilityIdentifier("transfer-fragetipp-taste")
+                if fragetipp.sichtbar {
+                    hinweis("Tipp als Frage", frage, "fragetipp")
+                }
+            }
             if folge.begonnen {
                 neueFrage
             } else {
@@ -308,7 +328,7 @@ struct TransferView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Neue Frage").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($fokus, equals: "zweite").id("zweite")
-            if prüfung.tippGenutzt || prüfung.beispielGesehen {
+            if prüfung.tippGenutzt || prüfung.beispielGesehen || fragetipp.geöffnet {
                 Text("Bei der ersten Aufgabe war eine Hilfe offen. Probier jetzt deinen eigenen Weg.")
             }
             Text(aufgabe.weiter).font(.title3).fixedSize(horizontal: false, vertical: true)

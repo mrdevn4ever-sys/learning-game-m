@@ -758,6 +758,51 @@ struct FreifrageTests {
         print("FREILUECKE-V1", fälle.count, "Aufgaben", formen, "Formen", abgaben, "Abgaben")
     }
 
+    @Test func liedErklaertDasDoppelteWeiterOhneWeitereHilfeOderWertung() throws {
+        let id = "informatik-1-vertiefung-ton-v1"
+        let f = try #require(Freifrage.finden(id))
+        #expect(f.frage.hasSuffix("Das Lied … weiter.") && f.format == "Schreibe nur das fehlende Wort.")
+        for (form, verb) in [("läuft weiter", "läuft"), ("laeuft weiter", "läuft"), ("spielt weiter", "spielt")] {
+            guard case .erkannt(let gut) = f.prüfen(form), gut.passt else {
+                Issue.record("Inhaltlich richtige Antwort fehlt bei \(form)")
+                continue
+            }
+            let hinweis = try #require(f.schreibvergleich(form))
+            #expect(hinweis.contains("«weiter»") && hinweis.contains("«" + verb + "»"))
+            #expect(f.eingabehinweis(form) == nil && f.hinweis(gut) == nil)
+            let gross = "  " + form.uppercased().replacingOccurrences(of: " ", with: "  ") + "! "
+            #expect(f.schreibvergleich(gross) == hinweis && f.prüfen(gross) == .erkannt(gut))
+            for ort in Reisekanton.allCases {
+                var h = Freiheft()
+                let nr = h.nächste(id, ort: ort)
+                try #require(h.anwenden(nr, .beginnen, ort: ort, klasse: 1, zeit: 10) == true)
+                try #require(h.anwenden(nr, .abgeben(gut), ort: ort, klasse: 1, zeit: 11) == true)
+                let blatt = try #require(h.letztes(id, ort: ort))
+                let a = try #require(blatt.abgaben.first)
+                #expect(blatt.fertig && blatt.abgaben.count == 1 && a.befund == gut)
+                #expect(a.ohneHilfe && !a.formhinweis && !blatt.bericht.contains(hinweis))
+            }
+        }
+    }
+
+    @Test func liedFormhinweisGiltNurFuerPassendeAntwortenMitWeiter() throws {
+        let f = try #require(Freifrage.finden("informatik-1-vertiefung-ton-v1"))
+        for form in ["läuft", "laeuft", "spielt", "klingt", "geht", "tönt", "toent", "erklingt",
+                     "läuft wieder", "laeuft wieder", "klingt wieder"] {
+            guard case .erkannt(let gut) = f.prüfen(form), gut.passt else {
+                Issue.record("Bisher passende Antwort fehlt bei \(form)")
+                continue
+            }
+            #expect(f.schreibvergleich(form) == nil)
+        }
+        for form in ["stoppt", "hält an", "weiter", "geht weiter", "nicht läuft weiter",
+                     "läuft weiter weiter", "spielt weiter oder stoppt", "läuft weiter 12345",
+                     "spielt weiter a@b.ch", "Ich habe Angst. Läuft weiter"] {
+            #expect(f.schreibvergleich(form) == nil)
+            if case .erkannt(let befund) = f.prüfen(form) { #expect(!befund.passt) }
+        }
+    }
+
     @Test func einPassendesWortDarfEineAndereAbschriftHaben() throws {
         for (id, form, ziel) in [
             ("deutsch-2-ablauf-v1", "Schält", "schält"), ("deutsch-3-verb-v1", "BAUT", "baut"),

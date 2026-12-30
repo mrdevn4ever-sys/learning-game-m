@@ -16,7 +16,7 @@ public struct Stationsjournal: Equatable, Sendable {
         case öffnen, hilfe(Int), zurFrage, zurück, auswahl, vorlesen, material
         // Die alten Ereignisse bleiben für gespeicherte Reisen unverändert.
         case zurFrageV2, auswahlV2(vertauscht: Bool)
-        case zurFrageV3
+        case zurFrageV3, zurFrageV4
         case selbstSchreibenV1, auswahlWiederZeigenV1
         case lesefassung, worthilfe
         case forschen(UUID)
@@ -52,7 +52,7 @@ public struct Stationsjournal: Equatable, Sendable {
         public fileprivate(set) var hilfenBeimVergleich: Int?
         public fileprivate(set) var stimme = Stationsstimme()
         public fileprivate(set) var material = false
-        fileprivate enum Fassung: Equatable, Sendable { case erste, zweite, dritte }
+        fileprivate enum Fassung: Equatable, Sendable { case erste, zweite, dritte, vierte }
         fileprivate var fassung: Fassung?
         fileprivate var umgekehrt: Bool?
         public fileprivate(set) var nachAuswahl = false
@@ -63,20 +63,23 @@ public struct Stationsjournal: Equatable, Sendable {
             switch fassung {
             case .erste: .zurFrage
             case .zweite: .zurFrageV2
-            case .dritte, nil: .zurFrageV3
+            case .dritte: .zurFrageV3
+            case .vierte: .zurFrageV4
+            case nil: station.anlauthilfe == nil ? .zurFrageV3 : .zurFrageV4
             }
         }
 
         public var fragestellung: String {
             switch fassung {
-            case .dritte: station.kontrollfrage
+            case .vierte: station.kontrollfrage
+            case .dritte: station.frageV3
             case .zweite: station.frageV2
             default: station.frage
             }
         }
 
-        var fragtAktuell: Bool { fassung == .zweite || fassung == .dritte }
-        var dritteFassung: Bool { fassung == .dritte }
+        var fragtAktuell: Bool { fassung == .zweite || abDritterFassung }
+        var abDritterFassung: Bool { fassung == .dritte || fassung == .vierte }
 
         private var vertauscht: Bool {
             umgekehrt ?? id.nummer.isMultiple(of: 2)
@@ -139,7 +142,7 @@ public struct Stationsjournal: Equatable, Sendable {
         }
         var grund: String {
             switch blatt.fassung {
-            case .dritte: blatt.station.antwortgrund
+            case .dritte, .vierte: blatt.station.antwortgrund
             case .zweite: blatt.station.antwortgrundV2
             default: blatt.station.warum
             }
@@ -338,14 +341,20 @@ public struct Stationsjournal: Equatable, Sendable {
             b.hilfenBeimVergleich = b.tipps
         case .hilfe(let stufe) where !b.prüft && (!s.forschen || b.ersteIdee != nil) && (1...3).contains(stufe) && stufe == b.tipps + 1:
             b.tipps = stufe
-        case .zurFrage, .zurFrageV2, .zurFrageV3:
+        case .zurFrage, .zurFrageV2, .zurFrageV3, .zurFrageV4:
+            guard schritt != .zurFrageV4 || b.frageAufruf == .zurFrageV4 else { return false }
             guard !b.prüft, !s.forschen || b.ersteIdee != nil,
                   !s.sportplanung || b.plan?.fertig == true,
                   !s.musikstation || b.musik?.fertig == true,
                   !s.werkstation || b.werk?.fertig == true else { return false }
             // Auch nach «Zurück zum Auftrag» bleibt die erste Fassung bestehen.
             if b.fassung == nil {
-                b.fassung = schritt == .zurFrageV3 ? .dritte : (schritt == .zurFrageV2 ? .zweite : .erste)
+                switch schritt {
+                case .zurFrageV4: b.fassung = .vierte
+                case .zurFrageV3: b.fassung = .dritte
+                case .zurFrageV2: b.fassung = .zweite
+                default: b.fassung = .erste
+                }
             }
             b.prüft = true
         case .zurück where b.prüft: b.prüft = false

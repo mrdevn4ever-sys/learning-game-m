@@ -406,11 +406,13 @@ struct EigenwegTests: Stationsprobe {
                         // muss zur tatsächlich geöffneten Version gehören.
                         let start = h
                         if s.antwortgrundV2 != s.antwortgrund { andereGründe += 1 }
-                        for fassung: Schritt in [.zurFrageV2, .zurFrageV3] {
+                        var fassungen: [Schritt] = [.zurFrageV2, .zurFrageV3]
+                        if s.anlauthilfe != nil { fassungen.append(.zurFrageV4) }
+                        for fassung in fassungen {
                             h = start
                             let früher = fassung == .zurFrageV2
                             let grund = früher ? s.antwortgrundV2 : s.antwortgrund
-                            let frage = früher ? s.frageV2 : s.kontrollfrage
+                            let frage = früher ? s.frageV2 : (fassung == .zurFrageV3 ? s.frageV3 : s.kontrollfrage)
                             for a: Schritt in [fassung, .auswahlV2(vertauscht: true), .abgeben(.wahl(s.richtig))] {
                                 try setze(&h, nr, a)
                             }

@@ -252,7 +252,7 @@ public extension Stationsjournal.Beleg {
             bezug = "Vergleiche deine Wahl mit der Frage."
         default: return nil
         }
-        let (impuls, schritt) = s.denkanstoss(zur: blatt.fragestellung, bisher: !blatt.dritteFassung)
+        let (impuls, schritt) = s.denkanstoss(zur: blatt.fragestellung, bisher: !blatt.abDritterFassung)
         return .init(impuls: impuls, schritt: schritt, bezug: bezug, vergleich: grund)
     }
 
@@ -278,7 +278,7 @@ extension Lernstation {
     var fragenhinweis: Fragenhinweis? {
         switch fach {
         case .mathematik: Self.rechenhilfen[code]
-        case .deutsch: Self.deutschhilfen[code]
+        case .deutsch: anlauthilfe ?? Self.deutschhilfen[code]
         case .englisch, .franzoesisch: Self.sprachhilfen[code]
         case .gestalten: Self.bildhilfen[code]
         case .technik: Self.werkhilfen[code]
@@ -291,7 +291,8 @@ extension Lernstation {
     }
 
     func denkanstoss(zur wortlaut: String, bisher: Bool = false) -> (String, String) {
-        let hinweis = bisher ? (Self.frühereHinweise[code] ?? fragenhinweis) : fragenhinweis
+        let passend = fach == .deutsch ? deutschhilfe(zur: wortlaut) : fragenhinweis
+        let hinweis = bisher ? (Self.frühereHinweise[code] ?? passend) : passend
         if let h = hinweis, h.gehört(zu: self, frage: wortlaut) {
             return (h.impuls, h.schritt)
         }
@@ -326,7 +327,7 @@ extension Lernstation {
     var frageV2: String {
         switch code {
         case "BS.1.A.1.2c", "MU.1.B.1.2b": frage
-        default: kontrollfrage
+        default: frageV3
         }
     }
 

@@ -502,6 +502,15 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return [] }
         let satz = anfrage(eingabe)
         guard fragenbuch?.wortlaut[satz] == nil else { return [] }
+        // Ein vollständiger Nebensatz darf nur nach einem bekannten
+        // Frageanfang zur Auswahl führen. Bestätigt wird wie bisher die
+        // direkte Frage der Karte, niemals der freie Eingabetext.
+        if let teil = vermutungsinhalt(satz) {
+            guard vermutungen[teil] == nil,
+                  let möglich = umschriftenDerVermutungen[tastatur(teil)] else { return [] }
+            return möglich.filter { istUmschrift(teil, von: $0) }
+                .compactMap { vermutungen[$0]?.frage }.sorted()
+        }
         // Keine Kombination mit einer weiteren Korrektur. Auch bei nur einem
         // Treffer muss das Kind erst die vollständige Lesefrage bestätigen.
         if let fragen = fragenindex.umschriften[tastatur(satz)] {
@@ -540,15 +549,29 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         return nachschlagen
     }()
 
+    private static let umschriftenDerVermutungen: [String: [String]] = {
+        var index = [String: [String]]()
+        for teil in vermutungen.keys {
+            let schlüssel = tastatur(teil)
+            if teil != schlüssel { index[schlüssel, default: []].append(teil) }
+        }
+        return index
+    }()
+
+    private static func vermutungsinhalt(_ satz: String) -> String? {
+        for anfang in ["stimmt es, dass ", "stimmt es dass ", "ist es wahr, dass ", "ist es wahr dass "]
+            where satz.hasPrefix(anfang) {
+            return String(satz.dropFirst(anfang.count))
+        }
+        return nil
+    }
+
     static func finden(_ eingabe: String) -> Nachfrage? {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
         let satz = anfrage(eingabe)
         if let direkt = fragenbuch?.wortlaut[satz] { return direkt }
-        for anfang in ["stimmt es, dass ", "stimmt es dass ", "ist es wahr, dass ", "ist es wahr dass "]
-            where satz.hasPrefix(anfang) {
-            return vermutungen[String(satz.dropFirst(anfang.count))]
-        }
-        return nil
+        guard let teil = vermutungsinhalt(satz) else { return nil }
+        return vermutungen[teil]
     }
 
     private static let folgen: [[Urteil]] = [

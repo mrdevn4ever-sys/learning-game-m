@@ -5,6 +5,25 @@ import Foundation
 /// abgeschlossene Versuche sowie deren Vorlese- und Berichtstexte wichtig.
 extension Lernstation {
     public var kontrollfrage: String {
+        anlauthilfe?.frage ?? frageV3
+    }
+
+    // V4 gilt nur, wenn sowohl die ursprüngliche Frage als auch beide
+    // Antworttexte und der Lösungsschlüssel zur selben Station gehören.
+    var anlauthilfe: Fragenhinweis? {
+        guard fach == .deutsch, let neu = Self.anlauthilfen[code],
+              let alt = Self.deutschhilfen[code], alt.gehört(zu: self, frage: frageV3),
+              neu.gehört(zu: self, frage: neu.frage), neu.frage != alt.frage else { return nil }
+        return neu
+    }
+
+    func deutschhilfe(zur wortlaut: String) -> Fragenhinweis? {
+        if let hilfe = anlauthilfe, hilfe.frage == wortlaut { return hilfe }
+        guard let alt = Self.deutschhilfen[code], alt.gehört(zu: self, frage: wortlaut) else { return nil }
+        return alt
+    }
+
+    var frageV3: String {
         switch (code, frage) {
         case ("BG.2.C.1.1d", "Zwei Felder haben gleich dicke schwarze Linien auf Weiss. Welches wirkt dunkler?"):
             "Zwei gleich grosse weisse Felder sind ganz mit gleich dicken schwarzen Linien schraffiert. Nur die Abstände sind verschieden. Welches Feld wirkt dunkler?"
@@ -306,6 +325,15 @@ extension Lernstation {
         ]
         """#)
 
+    static let anlauthilfen = hinweise(#"""
+        [
+        {"code":"D.4.A.1.c","frage":"Zeig, womit du riechst. Sag den Namen dieses Körperteils ohne «die». Welchen Buchstaben schreibst du für den ersten Laut?","antworten":["Den Buchstaben M wie bei Mond.","Den Buchstaben N wie bei Nest."],"richtig":1,"impuls":"Berühren sich deine Lippen beim ersten Laut?","schritt":"Sag «Mond» und «Nest» langsam. Achte auf deine Lippen und deine Zunge. Welches Wort beginnt so wie dein Wort?"},
+        {"code":"D.4.F.1.b","frage":"Er leuchtet nachts am Himmel. Du malst ihn mit fünf Zacken. Sein Name endet auf «ern». Am Anfang hörst du «sch» und «t». Welche Buchstaben schreibst du vor «ern»?","antworten":["Ich schreibe die vier Buchstaben S, c, h und t.","Ich schreibe die beiden Buchstaben S und t."],"richtig":1,"impuls":"Kennst du ein anderes Wort, bei dem du nach dem Zischen ein «t» hörst? Wie schreibst du seinen Anfang?","schritt":"Schreibe «Stein» auf. Decke «ein» ab und setze «ern» hinter die übrigen Buchstaben. Lies das neue Wort."},
+        {"code":"D.5.E.1.b","frage":"Ihr würfelt und zieht eure Figuren. Ergänze «Das ist ein lustiges …». Du hörst am Anfang «sch» und «p». Welche Buchstaben schreibst du vor «iel»?","antworten":["Ich schreibe S und dann p.","Ich schreibe S, c, h und dann p."],"richtig":0,"impuls":"Denk an ein anderes Wort, bei dem du nach dem Zischen ein «p» hörst. Wie schreibst du seinen Anfang?","schritt":"Sprich «Spatz». Schreibe das Wort auf und decke «atz» ab. Hänge «iel» an die übrigen Buchstaben. Lies das neue Wort."}
+        ]
+        """#)
+
+    // Die bekannten Wortlaute und Hilfen bleiben für bestehende Hefte erhalten.
     static let deutschhilfen = hinweise(#"""
         [
         {"code":"D.1.A.1.a","frage":"«Ich öffne meine Dose. Darin liegt eine Nuss», erzählt Tom. Was hat Tom in der Dose entdeckt?","antworten":["Tom hat eine Dose entdeckt.","Tom hat eine Nuss entdeckt."],"richtig":1,"impuls":"Was liegt in Toms Dose?","schritt":"Mach eine Hand zur Dose. Öffne sie. Was kannst du aus ihr herausnehmen?"},

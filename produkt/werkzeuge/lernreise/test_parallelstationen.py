@@ -12,6 +12,31 @@ class Parallelstationen(unittest.TestCase):
         cls.plan = z.fassungen()
         cls.quellen = z.laden(z.NACHWEIS)
 
+    def test_deutsch_satzgrenzen_ohne_vorgezaehlte_antwort(self):
+        t = next(t for g in self.gruppen for t in g if t["code"] == "D.5.C.1.b")
+        satz, = re.findall("«([^»]+)»", t["frage"])
+        beispiele = re.findall("«([^»]+[.])»", t["beispiel"])
+        self.assertEqual(len(beispiele), 2)
+        self.assertEqual(t["impuls"], beispiele[0].replace(" ", "") + " " + beispiele[1])
+        self.assertEqual([len(s.split()) for s in beispiele], [4, 2])
+        self.assertEqual(len(satz.split()), 3)
+        self.assertEqual(t["antworten"][t["richtig"]], "Drei Wörter.")
+        for feld in ("impuls", "tipp", "schritt", "beispiel"):
+            self.assertNotIn("drei", t[feld].casefold())
+            self.assertNotIn(satz, t[feld])
+        self.assertNotIn(beispiele[0].strip("."), t["tipp"])
+
+    def test_deutsch_verb_und_nomen_nicht_als_einzahl_mehrzahl_paar(self):
+        t = next(t for g in self.gruppen for t in g if t["code"] == "D.5.E.1.d")
+        self.assertNotIn("Einzahl", t["impuls"])
+        self.assertIn("Nomen «Traum» und «Wald»", t["impuls"])
+        aufgabe = re.findall("«([^»]+)»", t["impuls"])[0]
+        berichtigt = aufgabe.replace("treume", "träume").replace("Weldern", "Wäldern")
+        self.assertIn("«" + berichtigt + "»", t["beispiel"])
+        self.assertIn("«träume» ein Verb", t["beispiel"])
+        self.assertIn("Einzahl «Wald»", t["beispiel"])
+        self.assertEqual(t["antworten"][t["richtig"]], "Hände")
+
     def test_medienbeispiele_verraten_keine_befehlsfolge_oder_antwort(self):
         medien = self.gruppen[z.NAMES.index("medien")]
         self.assertEqual({t["klasse"] for t in medien}, set(range(1, 7)))

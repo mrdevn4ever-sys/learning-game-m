@@ -8,7 +8,7 @@ ORT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ORT.parents[2] / "produkt/werkzeuge/lernreise"))
 import parallelstationen as l
 
-FRAGEN = "4757d14b15714f8f4a87777c915ba301f6edf0501984552170d2368b747b837f"
+FRAGEN = "23c5c944349a9e4475822ff86e7eea53a641f0804e554b583eec9c664981c6c8"
 ANTWORTEN = "91c8c1ec6525ad7b232c277f390f3eb74f19639876d6fb7da1faf9357aed25a2"
 
 

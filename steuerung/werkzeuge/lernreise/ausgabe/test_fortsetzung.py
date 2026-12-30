@@ -80,9 +80,15 @@ def prüfen(quellen):
         'hinweis("Probier das", idee, "idee")',
         'if let art = eigeneAngabe { let eintrag = Kapitelnotiz.Angabe(id: aufgabe.id, art: art, '
         'tipp: prüfung.tippGenutzt, beispiel: prüfung.beispielGesehen, mitgelesen: lesefassungGeöffnet || schrift, '
-        'ton: hörprobe.stand, folgehilfe: folge.genutzt)',
+        'ton: hörprobe.stand, folgehilfe: folge.genutzt, fragetipp: fragetipp.geöffnet)',
+        'if let frage = aufgabe.fragetipp {',
+        'guard phase == .active else { return } anhalten() fragetipp.wechseln(für: aufgabe) if !fragetipp.sichtbar { fokus = "fragetipp-taste" }',
+        'if fragetipp.sichtbar { hinweis("Tipp als Frage", frage, "fragetipp") }',
+        '.onChange(of: prüfung.einschätzung) { fragetipp.zudecken()',
+        '.accessibilityFocused($fokus, equals: "fragetipp-taste") .accessibilityIdentifier("transfer-fragetipp-taste")',
+        'if prüfung.tippGenutzt || prüfung.beispielGesehen || fragetipp.geöffnet {',
         'Button("Angabe eintragen und schliessen") { anhalten() speichern(eintrag) }',
-        'if phase != .active { anhalten(); folge.zudecken() }')
+        'if phase != .active { anhalten(); fragetipp.zudecken(); folge.zudecken() }')
 
 
 GEGENPROBEN = (
@@ -114,8 +120,16 @@ GEGENPROBEN = (
     (SEITE, 'beispielOffen: lösungOffen', 'beispielOffen: prüfung.beispielGesehen'),
     (SEITE, 'tipp: prüfung.tippGenutzt', 'tipp: tippOffen'),
     (SEITE, 'beispiel: prüfung.beispielGesehen', 'beispiel: lösungOffen'),
+    (SEITE, 'fragetipp: fragetipp.geöffnet', 'fragetipp: fragetipp.sichtbar'),
+    (SEITE, 'if let frage = aufgabe.fragetipp', 'if prüfung.einschätzung == .unsicher, let frage = aufgabe.fragetipp'),
+    (SEITE, 'if fragetipp.sichtbar {\n                    hinweis', 'if fragetipp.geöffnet {\n                    hinweis'),
+    (SEITE, '.onChange(of: prüfung.einschätzung) {\n                fragetipp.zudecken()', '.onChange(of: prüfung.einschätzung) {'),
+    (SEITE, 'fokus = "fragetipp-taste"', 'fokus = "fragetipp"'),
+    (SEITE, 'equals: "fragetipp-taste"', 'equals: "fragetipp"'),
+    (SEITE, 'anhalten()\n                    fragetipp.wechseln', 'anhalten()\n                    fragetipp.zudecken'),
+    (SEITE, 'if phase != .active { anhalten(); fragetipp.zudecken(); folge', 'if phase != .active { anhalten(); folge'),
     (SEITE, 'folgehilfe: folge.genutzt', 'folgehilfe: folge.sichtbar'),
-    (SEITE, 'if phase != .active { anhalten(); folge.zudecken()', 'if phase != .active { anhalten(); folge = Kapitelversuch()'),
+    (SEITE, 'if phase != .active { anhalten(); fragetipp.zudecken(); folge.zudecken()', 'if phase != .active { anhalten(); fragetipp.zudecken(); folge = Kapitelversuch()'),
 )
 
 

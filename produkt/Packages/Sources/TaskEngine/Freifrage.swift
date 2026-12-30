@@ -130,6 +130,14 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
             if id == "franzoesisch-6-verneinung-v1" &&
                 ["Sonntagmorgen", "Sonntagvormittag"].contains(ohneAm) { return nil }
             return "Der Tag stimmt. Im Kalender steht der einzelne Wochentag so geschrieben · «" + ziel + "»."
+        case "informatik-1-vertiefung-ton-v1" where ziel == "läuft":
+            let verb: String
+            switch form.lowercased() {
+            case "läuft weiter", "laeuft weiter": verb = "läuft"
+            case "spielt weiter": verb = "spielt"
+            default: return nil
+            }
+            return "Das stimmt. «weiter» steht schon da. Schreib nur «" + verb + "» in die Lücke."
         case "informatik-4-daten-v1":
             return "Die Textdatei stimmt. Schau beim Abschreiben auch auf die grossen und kleinen Buchstaben und den Punkt in «Wald.txt»."
         default: return nil

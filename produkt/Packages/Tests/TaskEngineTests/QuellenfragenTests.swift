@@ -933,6 +933,103 @@ struct QuellenfragenTests {
         #expect(Quellenweg.fragevorschläge(teil) == [frage])
     }
 
+    @Test func indirekteFragenOhneUmlauteBietenNurDieGepruefteFrageAn() {
+        var anzahl = 0
+        for karte in Wissensbibliothek.karten {
+            for n in Quellenweg.nachfragen(karte) {
+                let satz = String(n.vermutung.dropFirst("Stimmt es, dass ".count))
+                let teil = satz.lowercased().replacingOccurrences(of: "ä", with: "ae")
+                    .replacingOccurrences(of: "ö", with: "oe")
+                    .replacingOccurrences(of: "ü", with: "ue")
+                #expect(Quellenweg.fragevorschläge(n.vermutung).isEmpty)
+                guard teil != satz.lowercased() else { continue }
+                for anfang in ["Stimmt es, dass ", "Stimmt es dass ", "Ist es wahr, dass ", "Ist es wahr dass "] {
+                    let text = anfang + teil
+                    #expect(Quellenweg.finden(text) == nil, "\(text)")
+                    #expect(Quellenweg.fragevorschläge(text) == [n.frage], "\(text)")
+                    #expect(Quellenweg.fragevorschläge(text + " Und warum?").isEmpty)
+                }
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 212)
+    }
+
+    @Test func auchGemischteSchreibungUndAndereStellungVonSichBrauchenEineWahl() {
+        let paare = [
+            ("alle Raeume im Römerbad von Augusta Raurica die gleiche Bodenheizung hatten",
+             "Hatten alle Räume im Römerbad von Augusta Raurica die gleiche Bodenheizung?"),
+            ("die alte Haut einer Raupe sich nur ein Stueck weit dehnen kann",
+             "Kann sich die alte Haut einer Raupe nur ein Stück weit dehnen?"),
+            ("die Raupe im Garten sich am Montag haeutet",
+             "Häutet sich die Raupe im Garten am Montag?"),
+            ("die verhakten Gesteinsbloecke sich bei einem Erdbeben plötzlich bewegen",
+             "Bewegen sich die verhakten Gesteinsblöcke bei einem Erdbeben plötzlich?"),
+            ("Homonyme sich in ihrer sprachlichen Form unterscheiden muessen",
+             "Müssen sich Homonyme in ihrer sprachlichen Form unterscheiden?")
+        ]
+        for (teil, frage) in paare {
+            for text in ["Bitte, stimmt es, dass " + teil + "?", "Ist es wahr dass " + teil + ", bitte?"] {
+                #expect(Quellenweg.finden(text) == nil)
+                #expect(Quellenweg.fragevorschläge(text) == [frage], "\(text)")
+            }
+        }
+    }
+
+    @Test func indirekteUmschriftBehältUrteilQuelleUndProfilErstNachBestaetigung() throws {
+        let paare = [
+            ("Ist es wahr dass man auch Nomen fuer Gefühle grossschreibt?", "wortart-nomen-0"),
+            ("Stimmt es, dass der Mond gar kein Sonnenlicht zurueckwirft?", "natur-mond-1"),
+            ("Bitte, stimmt es dass der Stoff fuer die Tasche zehn Kettfaeden hat?", "textil-weben-2")
+        ]
+        for suche in [Self.be, Self.lu] {
+            let alt = try #require(suche.auskunft("Hat die Schweiz 26 Kantone?").faden)
+            for (text, id) in paare {
+                let fund = suche.auskunft(text, nach: alt)
+                #expect(fund.antwort == .unbekannt && fund.faden == nil && !fund.fortsetzung)
+                #expect(fund.leseursprung == nil && fund.lesefragen.count == 1)
+                let wahl = try #require(fund.lesefragen.first)
+                let neu = try #require(suche.bestätigen(wahl)?.faden)
+                #expect(neu.nachfrage?.id == id && neu == suche.auskunft(wahl.frage).faden)
+                let beleg = try #require(suche.auskunft("Wo steht das?", nach: neu).faden)
+                #expect(beleg.nachfrage == neu.nachfrage && beleg.quelle == neu.quelle && beleg.quelle != alt.quelle)
+            }
+        }
+        var blatt = Hausblatt(kanton: .bern, klasse: 1)
+        blatt.auftrag = paare[1].0
+        let haus = try #require(Lernsuche.Hausfund(blatt, in: Self.be))
+        let fund = try #require(haus.öffnen(.bern, 1))
+        #expect(fund.faden == nil && fund.lesefragen.map(\.frage) == ["Wirft der Mond gar kein Sonnenlicht zurück?"])
+        let wahl = try #require(fund.lesefragen.first)
+        #expect(Lernsuche(kanton: .luzern, stufe: 1).bestätigen(wahl) == nil)
+        #expect(Lernsuche(kanton: .bern, stufe: 6).bestätigen(wahl) == nil)
+        #expect(Self.be.bestätigen(wahl)?.faden?.nachfrage?.urteil == .widerspricht)
+    }
+
+    @Test func indirekteUmschriftDarfKeineWeitereAenderungVerdecken() throws {
+        let alt = try #require(Self.lu.auskunft("Hat die Schweiz 26 Kantone?").faden)
+        for text in ["Stimmt es, dass das Schweizer Bundesarchiv die Gewaltenteilung von -1848 erklaert?",
+                     "Ist es wahr dass das Schweizer Bundesarchiv die Gewaltenteilung von 1847 erklaert?",
+                     "Stimmt es nicht, dass der Mond Sonnenlicht zurueckwirft?",
+                     "Stimmt es, dass der Mond nicht Sonnenlicht zurueckwirft?",
+                     "Ist es wahr, dass der Mond Sonennlicht zurueckwirft?",
+                     "Stimmt es, dass der Mond Sonnenlicht zurueckwirft oder nicht?",
+                     "Bitte, stimmt es, dass der Mond Sonnenlicht zurueckwirft, bitte?",
+                     "Der Mond Sonnenlicht zurueckwirft?",
+                     "Stimmt es, dass die Puppenzeit bei diesem Schmetterling genau zwoelf Tage daürt?"] {
+            #expect(Quellenweg.finden(text) == nil && Quellenweg.fragevorschläge(text).isEmpty, "\(text)")
+            let fund = Self.lu.auskunft(text, nach: alt)
+            #expect(fund.lesefragen.isEmpty && fund.faden?.nachfrage == nil && !fund.fortsetzung, "\(text)")
+        }
+        let text = "Stimmt es, dass der Mond Sonnenlicht zurueckwirft?"
+        for (zusatz, erwartet) in [(" Ich habe Angst.", Lernsuche.Ergebnis.hilfe),
+                                   (" a@b.ch", .persönlich), (" Heute?", .zeitabhängig),
+                                   (String(repeating: " ", count: 161), .zuLang)] {
+            let fund = Self.lu.auskunft(text + zusatz, nach: alt)
+            #expect(fund.antwort == erwartet && fund.faden == nil && fund.lesefragen.isEmpty && !fund.fortsetzung)
+        }
+    }
+
     @Test func ersatzschreibungLaesstZahlenVerneinungenUndZweiteFragenUnberuehrt() throws {
         let alt = try #require(Self.lu.auskunft("Hat die Schweiz 26 Kantone?").faden)
         for text in ["Erklaert das Schweizer Bundesarchiv die Gewaltenteilung von 1847?",
