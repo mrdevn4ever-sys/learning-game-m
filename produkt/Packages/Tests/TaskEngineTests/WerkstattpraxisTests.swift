@@ -413,7 +413,14 @@ struct WerkstattpraxisTests {
                     try werkRunde(&h, karte: k, beginn: 102, wahl: andere)
                     let drei = try technikWeg(h, id)
                     let neu = try #require(drei.werkRückfrage)
-                    #expect(!drei.grund.contains("zweimal") && neu != erste && neu != erneut)
+                    // Im Sportplan gehört «zweimal» zur Aufgabe selbst. Prüfe die
+                    // Rückmeldung getrennt von der wörtlichen Frage zur Wahl.
+                    let wechsel = "Die letzten beiden Antworten zum Thema passten noch nicht. "
+                    #expect(drei.grund == wechsel + neu)
+                    #expect(neu != erste && neu != erneut)
+                    if id == "sport-6-plan-v2" && andere == "Beide Male direkt nach vorne passen" {
+                        #expect(neu.contains("zweimal einen freien Weg"))
+                    }
                     #expect(drei.einstieg == .verstehen && !h.verfügbar(zwei))
                 }
             }
