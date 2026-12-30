@@ -60,11 +60,13 @@ final class XCUIElement {
 typealias XCUIApplication = XCUIElement
 
 struct Listensuche {
-    func weiter(_ app: XCUIApplication, _ id: String, nachLabel: Bool = false,
+    private var schritte = 0
+    mutating func weiter(_ app: XCUIApplication, _ id: String, nachLabel: Bool = false,
                 bisVorhanden: XCUIElement? = nil) -> Bool {
+        schritte += 1
         app.wischen += 1
-        if app.wischen == app.existiertAb { app.vorhanden = true }
-        if app.wischen == app.gefundenAb { app.sichtbar = true }
+        if schritte == app.existiertAb { app.vorhanden = true }
+        if schritte == app.gefundenAb { app.sichtbar = true }
         return true
     }
 }
