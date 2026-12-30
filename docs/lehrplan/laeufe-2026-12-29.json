@@ -23,7 +23,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084/job/162098212664",
       "start": "2026-12-28T22:57:02Z",
-      "zweig": "ci/lernheft-abgleich-130b"
+      "zweig": "ci/lernheft-abgleich-130b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3ca6c5f68848673e2a565430a36425801de4e2dd"
     },
     {
       "lauf": 52407995212,
@@ -31,7 +34,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52407995212/job/162112696048",
       "start": "2026-12-28T23:25:01Z",
-      "zweig": "ci/lernheft-abgleich-131a"
+      "zweig": "ci/lernheft-abgleich-131a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "9958f012e365cb3a9b66f22cdb6b3fb48ff09b07"
     },
     {
       "lauf": 52409513561,
@@ -39,7 +45,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52409513561/job/162117773831",
       "start": "2026-12-28T23:35:07Z",
-      "zweig": "ci/lernheft-abgleich-131b"
+      "zweig": "ci/lernheft-abgleich-131b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "305e9258aa2a5136da74d558131a206ddfffa745"
     },
     {
       "lauf": 52413271868,
@@ -47,7 +56,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52413271868/job/162130320612",
       "start": "2026-12-29T00:01:25Z",
-      "zweig": "ci/lernheft-abgleich-132a"
+      "zweig": "ci/lernheft-abgleich-132a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "47fb8212ca81d0553f9ce915fcbb013fadb17318"
     },
     {
       "lauf": 52414126210,
@@ -55,7 +67,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216530",
       "start": "2026-12-29T00:07:15Z",
-      "zweig": "ci/lernheft-abgleich-132b"
+      "zweig": "ci/lernheft-abgleich-132b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "fa22065e9cd8607446ef77029b80c9d12d594a21"
     },
     {
       "lauf": 52417227749,
@@ -63,7 +78,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52417227749/job/162143825752",
       "start": "2026-12-29T00:29:19Z",
-      "zweig": "ci/lernheft-abgleich-133a"
+      "zweig": "ci/lernheft-abgleich-133a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8c8921762b9b27c6c26d9a29092a70517cb6726e"
     },
     {
       "lauf": 52417902983,
@@ -71,7 +89,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52417902983/job/162146106743",
       "start": "2026-12-29T00:34:00Z",
-      "zweig": "ci/lernheft-abgleich-133b"
+      "zweig": "ci/lernheft-abgleich-133b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8f0dfe58d1dbf7679d34f62b4827b6e3fb2a444e"
     },
     {
       "lauf": 52418977192,
@@ -79,7 +100,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52418977192/job/162149762304",
       "start": "2026-12-29T00:41:46Z",
-      "zweig": "ci/lernheft-abgleich-133c"
+      "zweig": "ci/lernheft-abgleich-133c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7e38b2e38276ec00a37b5449e442ccc608bd417a"
     },
     {
       "lauf": 52422395538,
@@ -87,7 +111,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52422395538/job/162161306203",
       "start": "2026-12-29T01:06:40Z",
-      "zweig": "ci/lernheft-abgleich-134a"
+      "zweig": "ci/lernheft-abgleich-134a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "b98841e9d04b08f36ab1769bbb2d6041d8d0bdf9"
     },
     {
       "lauf": 52423336787,
@@ -95,7 +122,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52423336787/job/162164567970",
       "start": "2026-12-29T01:13:30Z",
-      "zweig": "ci/lernheft-abgleich-134b"
+      "zweig": "ci/lernheft-abgleich-134b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "772f026f92d061403b7ae35ecf6e8b0367a4b980"
     },
     {
       "lauf": 52426125650,
@@ -103,7 +133,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52426125650/job/162173971242",
       "start": "2026-12-29T01:34:15Z",
-      "zweig": "ci/lernheft-abgleich-135a"
+      "zweig": "ci/lernheft-abgleich-135a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "768deec02b597a597f4c81997dd3392b99ac4e4e"
     },
     {
       "lauf": 52429440982,
@@ -133,7 +166,10 @@
         }
       ],
       "start": "2026-12-29T01:59:15Z",
-      "zweig": "ci/lernheft-abgleich-136a"
+      "zweig": "ci/lernheft-abgleich-136a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7ce5f8cf0a70d2bdcc8b5808ed69ae4d7fe876c1"
     },
     {
       "lauf": 52430127808,
@@ -141,7 +177,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52430127808/job/162187221793",
       "start": "2026-12-29T02:04:11Z",
-      "zweig": "ci/lernheft-abgleich-136b"
+      "zweig": "ci/lernheft-abgleich-136b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "09e0286d16f5a98d8980336195f2938a311480f3"
     },
     {
       "lauf": 52431230556,
@@ -149,7 +188,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190951927",
       "start": "2026-12-29T02:12:30Z",
-      "zweig": "ci/lernheft-abgleich-136c"
+      "zweig": "ci/lernheft-abgleich-136c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "169b859a0a5908dd4c90e3164c312dacfdb0245a"
     },
     {
       "lauf": 52435414881,
@@ -157,7 +199,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52435414881/job/162205147956",
       "start": "2026-12-29T02:44:29Z",
-      "zweig": "ci/lernheft-abgleich-137a"
+      "zweig": "ci/lernheft-abgleich-137a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "4bbf2e034406b2015d57dc2a19180a826895ecab"
     },
     {
       "lauf": 52436454361,
@@ -165,7 +210,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52436454361/job/162208623969",
       "start": "2026-12-29T02:52:29Z",
-      "zweig": "ci/lernheft-abgleich-137b"
+      "zweig": "ci/lernheft-abgleich-137b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "746299647832f1f2e1f301e6ee62d0b6577ad287"
     },
     {
       "lauf": 52288626305,
@@ -180,7 +228,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52288626305",
       "start": "2026-12-28T11:48:35Z",
-      "zweig": "ci/ipad-stufen-110b"
+      "zweig": "ci/ipad-stufen-110b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5268b43a5b50b55b5820168d89d97dfdc5cc6f4c"
     },
     {
       "lauf": 52440420701,
@@ -188,7 +239,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52440420701/job/162221821722",
       "start": "2026-12-29T03:22:30Z",
-      "zweig": "ci/lernheft-abgleich-138a"
+      "zweig": "ci/lernheft-abgleich-138a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "20c6c15199d9dc8a441026a9f82b5c6d890f674d"
     },
     {
       "lauf": 52443467131,
@@ -206,7 +260,10 @@
         }
       ],
       "start": "2026-12-29T03:45:49Z",
-      "zweig": "ci/lernplan-folgen-139p"
+      "zweig": "ci/lernplan-folgen-139p",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "4e9d0c1d71c52e3c9457e1d7f877ce3ac6d6d7b2"
     },
     {
       "lauf": 52443256646,
@@ -214,7 +271,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443256646/job/162231261833",
       "start": "2026-12-29T03:44:12Z",
-      "zweig": "ci/lernheft-abgleich-139a"
+      "zweig": "ci/lernheft-abgleich-139a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "36f0d33f8b6504b6c0b896d9a4472c80d0e3ca70"
     },
     {
       "lauf": 52446328882,
@@ -232,7 +292,10 @@
         }
       ],
       "start": "2026-12-29T04:08:00Z",
-      "zweig": "ci/lernplan-folgen-140b"
+      "zweig": "ci/lernplan-folgen-140b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5be5770546bdf8a10831d93194d33909a0396657"
     },
     {
       "lauf": 52445575193,
@@ -240,7 +303,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52445575193/job/162238874456",
       "start": "2026-12-29T04:02:14Z",
-      "zweig": "ci/lernheft-fallhilfe-140a"
+      "zweig": "ci/lernheft-fallhilfe-140a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "c79d3cd4a0205fee150666fff38056107300d56c"
     },
     {
       "lauf": 52445895611,
@@ -248,7 +314,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52445895611/job/162239925530",
       "start": "2026-12-29T04:04:43Z",
-      "zweig": "ci/lernheft-fallhilfe-140b"
+      "zweig": "ci/lernheft-fallhilfe-140b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "461697b392da67e5d413bee306b30ff93f7e7aaa"
     },
     {
       "lauf": 52306161180,
@@ -263,7 +332,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52306161180",
       "start": "2026-12-28T13:35:40Z",
-      "zweig": "ci/ipad-satzbau-113c"
+      "zweig": "ci/ipad-satzbau-113c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "4b7373d7d154316d512dfc11907e5e1f700e3bd9"
     },
     {
       "lauf": 52448473794,
@@ -271,7 +343,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52448473794/job/162248446776",
       "start": "2026-12-29T04:24:45Z",
-      "zweig": "ci/lernheft-kern-141a"
+      "zweig": "ci/lernheft-kern-141a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "aa4f0cd12c684d56eecfc0d005cdff6f72a16032"
     },
     {
       "lauf": 52449581813,
@@ -289,7 +364,10 @@
         }
       ],
       "start": "2026-12-29T04:33:19Z",
-      "zweig": "ci/lernplan-folgen-141b"
+      "zweig": "ci/lernplan-folgen-141b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "cec9610a879768876b52c5ff8c7a2a9e253c4da0"
     },
     {
       "lauf": 52449399866,
@@ -297,7 +375,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449399866/job/162251516938",
       "start": "2026-12-29T04:31:56Z",
-      "zweig": "ci/lernheft-kern-141b"
+      "zweig": "ci/lernheft-kern-141b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "27e1defed89e62f32878fafa6010f0422d17ae3f"
     },
     {
       "lauf": 52449853570,
@@ -305,7 +386,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449853570/job/162253008828",
       "start": "2026-12-29T04:35:26Z",
-      "zweig": "ci/lernheft-kern-141c"
+      "zweig": "ci/lernheft-kern-141c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7ced302ad51a15a0b7b2addbc0273af9fcab4f54"
     },
     {
       "lauf": 52452502607,
@@ -313,7 +397,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52452502607/job/162261781650",
       "start": "2026-12-29T04:56:16Z",
-      "zweig": "ci/lernheft-kern-142a"
+      "zweig": "ci/lernheft-kern-142a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "0aa737c91edcb40610c78e58088a32d7e1020409"
     },
     {
       "lauf": 52452829720,
@@ -321,7 +408,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52452829720/job/162262852618",
       "start": "2026-12-29T04:58:49Z",
-      "zweig": "ci/lernheft-kern-142b"
+      "zweig": "ci/lernheft-kern-142b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7f941dcd1e380970935080937658dbd0cac3e0e8"
     },
     {
       "lauf": 52205886906,
@@ -404,7 +494,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52205886906",
       "start": "2026-12-28T01:57:28Z",
-      "zweig": "ci/ipad-bildfund-87"
+      "zweig": "ci/ipad-bildfund-87",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3b4b90139cb47f2356430a868f44c4e68ead5141"
     },
     {
       "lauf": 52202654201,
@@ -487,7 +580,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202654201",
       "start": "2026-12-28T01:30:07Z",
-      "zweig": "ci/ipad-fortsetzung-85"
+      "zweig": "ci/ipad-fortsetzung-85",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "fe21bc70b2f3ae230d88a9975c5cc1aac8ad7b1e"
     },
     {
       "lauf": 52186819265,
@@ -534,7 +630,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52186819265",
       "start": "2026-12-27T23:16:23Z",
-      "zweig": "ci/ipad-modultest-76"
+      "zweig": "ci/ipad-modultest-76",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5dfdf8097041ca48a4bd8b2123b9151f9aee6786"
     },
     {
       "lauf": 52455810623,
@@ -542,7 +641,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52455810623/job/162272629673",
       "start": "2026-12-29T05:21:46Z",
-      "zweig": "ci/lernheft-kern-143a"
+      "zweig": "ci/lernheft-kern-143a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "48d54c15c12afd41db50f62296b35dfac31875cd"
     },
     {
       "lauf": 52456177441,
@@ -550,7 +652,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52456177441/job/162273834157",
       "start": "2026-12-29T05:24:31Z",
-      "zweig": "ci/lernheft-kern-143b"
+      "zweig": "ci/lernheft-kern-143b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5b016df31cfa9c0141b7f2a0f6c5ec4be6ba916b"
     },
     {
       "lauf": 52456759855,
@@ -558,7 +663,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52456759855/job/162275765942",
       "start": "2026-12-29T05:29:05Z",
-      "zweig": "ci/lernheft-kern-143c"
+      "zweig": "ci/lernheft-kern-143c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "35080c693cf97b119a12c75f1df00e2de686ebe1"
     },
     {
       "lauf": 52457281265,
@@ -566,7 +674,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457281265/job/162277436472",
       "start": "2026-12-29T05:32:59Z",
-      "zweig": "ci/lernheft-kern-143d"
+      "zweig": "ci/lernheft-kern-143d",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "fc5754a617b11ac9661b814a57f71f28aa323187"
     },
     {
       "lauf": 52457648923,
@@ -574,7 +685,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457648923/job/162278655040",
       "start": "2026-12-29T05:35:51Z",
-      "zweig": "ci/lernheft-kern-143e"
+      "zweig": "ci/lernheft-kern-143e",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "650cce08fd3535dbc017ddd53f74d4f2a7f39208"
     },
     {
       "lauf": 52459841584,
@@ -592,7 +706,10 @@
         }
       ],
       "start": "2026-12-29T05:52:46Z",
-      "zweig": "ci/lernheft-probe-144a"
+      "zweig": "ci/lernheft-probe-144a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8f2ff5de164bc048246adfea699dc15955892500"
     },
     {
       "lauf": 52188723508,
@@ -651,7 +768,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508",
       "start": "2026-12-27T23:33:09Z",
-      "zweig": "ci/ipad-kartenstimme-77"
+      "zweig": "ci/ipad-kartenstimme-77",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f2d98e6e85ba089e47457eb4d7a31c0fb3566013"
     },
     {
       "lauf": 52460377214,
@@ -669,7 +789,10 @@
         }
       ],
       "start": "2026-12-29T05:56:58Z",
-      "zweig": "ci/lernplan-folgen-144b"
+      "zweig": "ci/lernplan-folgen-144b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "a7fbf0fb842e7691300143c22fac7228d2baebb5"
     },
     {
       "lauf": 52459830702,
@@ -677,7 +800,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52459830702/job/162285782591",
       "start": "2026-12-29T05:52:40Z",
-      "zweig": "ci/lernheft-kern-144a"
+      "zweig": "ci/lernheft-kern-144a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "a7ca9c0f2e84b63462e7bb7c5f20c0184173c5cc"
     },
     {
       "lauf": 52460143818,
@@ -685,7 +811,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52460143818/job/162286801912",
       "start": "2026-12-29T05:55:09Z",
-      "zweig": "ci/lernheft-kern-144b"
+      "zweig": "ci/lernheft-kern-144b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "80087c0de200cf998fbb58a7d97909360d85b4aa"
     },
     {
       "lauf": 52461279795,
@@ -693,7 +822,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461279795/job/162290537963",
       "start": "2026-12-29T06:03:59Z",
-      "zweig": "ci/lernheft-kern-145a"
+      "zweig": "ci/lernheft-kern-145a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8610ad67adf932bf9b180042af33288f5aeda2a7"
     },
     {
       "lauf": 52463743781,
@@ -711,7 +843,10 @@
         }
       ],
       "start": "2026-12-29T06:22:04Z",
-      "zweig": "ci/lernplan-folgen-146a"
+      "zweig": "ci/lernplan-folgen-146a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "a5b9ee5f64348297aaee27af25d6a7132103bb6e"
     },
     {
       "lauf": 52463522387,
@@ -719,7 +854,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52463522387/job/162297893261",
       "start": "2026-12-29T06:20:29Z",
-      "zweig": "ci/lernheft-kern-146a"
+      "zweig": "ci/lernheft-kern-146a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "438e64c5d26b172cecd8e7085e7eb20d0254d75a"
     },
     {
       "lauf": 52464905869,
@@ -737,7 +875,10 @@
         }
       ],
       "start": "2026-12-29T06:30:33Z",
-      "zweig": "ci/lernplan-folgen-146b"
+      "zweig": "ci/lernplan-folgen-146b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8df8a26ac85ceb8e8ccebfe7a59539f5ba767fef"
     },
     {
       "lauf": 52464693062,
@@ -745,7 +886,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52464693062/job/162301744210",
       "start": "2026-12-29T06:29:02Z",
-      "zweig": "ci/lernheft-kern-146b"
+      "zweig": "ci/lernheft-kern-146b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "b8d06dac83d9c55ee13789f276580d3955656030"
     },
     {
       "lauf": 52207555099,
@@ -836,7 +980,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099",
       "start": "2026-12-28T02:10:59Z",
-      "zweig": "ci/ipad-bruchweg-88"
+      "zweig": "ci/ipad-bruchweg-88",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "13c04cb99fccaf45b4592fa4be2866c24333c4e5"
     },
     {
       "lauf": 52465381644,
@@ -854,7 +1001,10 @@
         }
       ],
       "start": "2026-12-29T06:33:56Z",
-      "zweig": "ci/lernplan-folgen-146c"
+      "zweig": "ci/lernplan-folgen-146c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f9d6e42d5926dec9cc6566bfd1ada3005285013c"
     },
     {
       "lauf": 52465180094,
@@ -862,7 +1012,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465180094/job/162303328798",
       "start": "2026-12-29T06:32:28Z",
-      "zweig": "ci/lernheft-kern-146c"
+      "zweig": "ci/lernheft-kern-146c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "9a9e7f002c84ef8eff7d230a4ccb4c23df2d47dd"
     },
     {
       "lauf": 52319221181,
@@ -877,7 +1030,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319221181",
       "start": "2026-12-28T14:50:21Z",
-      "zweig": "ci/ipad-startseite-115b"
+      "zweig": "ci/ipad-startseite-115b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "ba0bf750c1e9ba12e9c2df6f52ad661e529daa12"
     },
     {
       "lauf": 52293830160,
@@ -892,7 +1048,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293830160",
       "start": "2026-12-28T12:21:13Z",
-      "zweig": "ci/ipad-mathepaare-111c"
+      "zweig": "ci/ipad-mathepaare-111c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "40bec6a2436025b253cec35406a2d64f2ea6a205"
     },
     {
       "lauf": 52467673132,
@@ -900,7 +1059,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52467673132/job/162311512317",
       "start": "2026-12-29T06:50:32Z",
-      "zweig": "ci/lernheft-kern-147a"
+      "zweig": "ci/lernheft-kern-147a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "68fad632fb6edca2186b3d4ab29988fb6278863e"
     },
     {
       "lauf": 52468674096,
@@ -908,7 +1070,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52468674096/job/162314798955",
       "start": "2026-12-29T06:57:53Z",
-      "zweig": "ci/lernheft-kern-147b"
+      "zweig": "ci/lernheft-kern-147b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "38fcf5150f928b660bfbdcbb146b7f53060d6b17"
     },
     {
       "lauf": 52471381970,
@@ -926,7 +1091,10 @@
         }
       ],
       "start": "2026-12-29T07:16:47Z",
-      "zweig": "ci/lernplan-folgen-148a"
+      "zweig": "ci/lernplan-folgen-148a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8cf5a4048eafb36df9871faf2681f7b99214978c"
     },
     {
       "lauf": 52471158252,
@@ -934,7 +1102,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52471158252/job/162322901859",
       "start": "2026-12-29T07:15:17Z",
-      "zweig": "ci/lernheft-kern-148a"
+      "zweig": "ci/lernheft-kern-148a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "84ab45f9c05eede5195923ad01bd2921d1bc3c0a"
     },
     {
       "lauf": 52472160759,
@@ -942,7 +1113,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472160759/job/162326183239",
       "start": "2026-12-29T07:22:13Z",
-      "zweig": "ci/lernheft-kern-148b"
+      "zweig": "ci/lernheft-kern-148b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7a95368ed596b2f0741fc9e038be0a9afd3a67ed"
     },
     {
       "lauf": 52474324636,
@@ -950,7 +1124,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474324636/job/162333251048",
       "start": "2026-12-29T07:37:16Z",
-      "zweig": "ci/lernheft-kern-149a"
+      "zweig": "ci/lernheft-kern-149a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "b9036f37efa100052f489e443a5dad69dfbada5e"
     },
     {
       "lauf": 52476887306,
@@ -958,7 +1135,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686054",
       "start": "2026-12-29T07:55:27Z",
-      "zweig": "ci/lernheft-kern-150a"
+      "zweig": "ci/lernheft-kern-150a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "4cbe9f6cdcb554cf1214ed79a376895389155fd0"
     },
     {
       "lauf": 52204190914,
@@ -1049,7 +1229,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52204190914",
       "start": "2026-12-28T01:43:00Z",
-      "zweig": "ci/ipad-voruebungen-86"
+      "zweig": "ci/ipad-voruebungen-86",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5c0cd5f9309d54cfff91d9458598a107fa131a51"
     },
     {
       "lauf": 52481103410,
@@ -1067,7 +1250,10 @@
         }
       ],
       "start": "2026-12-29T08:23:41Z",
-      "zweig": "ci/lernheft-spannen-151a"
+      "zweig": "ci/lernheft-spannen-151a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "6a4c9ca4ba5bebaefd0d102ff132cec8937d2665"
     },
     {
       "lauf": 52481070634,
@@ -1085,7 +1271,10 @@
         }
       ],
       "start": "2026-12-29T08:23:28Z",
-      "zweig": "ci/lernplan-folgen-151a"
+      "zweig": "ci/lernplan-folgen-151a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3a963bfb803e89602ff83d9618b2de919498fe70"
     },
     {
       "lauf": 52480786188,
@@ -1093,7 +1282,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52480786188/job/162354539325",
       "start": "2026-12-29T08:21:37Z",
-      "zweig": "ci/lernheft-kern-151a"
+      "zweig": "ci/lernheft-kern-151a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "e91f42471013d3e42133832e85c53dba27f75eac"
     },
     {
       "lauf": 52484304725,
@@ -1101,7 +1293,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484304725/job/162366347738",
       "start": "2026-12-29T08:44:30Z",
-      "zweig": "ci/lernheft-kern-152a"
+      "zweig": "ci/lernheft-kern-152a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "50abeca5d860b439ab7ef30c1df5ff90f83daf89"
     },
     {
       "lauf": 52210096100,
@@ -1192,7 +1387,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100",
       "start": "2026-12-28T02:31:23Z",
-      "zweig": "ci/ipad-betrieb-89"
+      "zweig": "ci/ipad-betrieb-89",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8f90e02f7b2d708aa41f1331f3e9e7d40f363411"
     },
     {
       "lauf": 52488412939,
@@ -1200,7 +1398,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52488412939/job/162380145358",
       "start": "2026-12-29T09:10:47Z",
-      "zweig": "ci/lernheft-kern-153a"
+      "zweig": "ci/lernheft-kern-153a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "27a0a3b8177a5e3f220653a835318fc8e4955703"
     },
     {
       "lauf": 52489980172,
@@ -1208,7 +1409,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52489980172/job/162385404568",
       "start": "2026-12-29T09:20:26Z",
-      "zweig": "ci/lernheft-kern-153b"
+      "zweig": "ci/lernheft-kern-153b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3fe1aaa61733a0b12b35591548a56499685bb562"
     },
     {
       "lauf": 52493863697,
@@ -1216,7 +1420,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52493863697/job/162398535857",
       "start": "2026-12-29T09:44:11Z",
-      "zweig": "ci/lernheft-kern-154a"
+      "zweig": "ci/lernheft-kern-154a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "ff669064c08facd78f44b3b335f0d90d06dfd4d2"
     },
     {
       "lauf": 52494419635,
@@ -1224,7 +1431,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52494419635/job/162400403816",
       "start": "2026-12-29T09:47:37Z",
-      "zweig": "ci/lernheft-kern-154b"
+      "zweig": "ci/lernheft-kern-154b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "2a559b175b0c101db4b3eccb043da7ff3e12fb2c"
     },
     {
       "lauf": 52495102245,
@@ -1232,7 +1442,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52495102245/job/162402686355",
       "start": "2026-12-29T09:51:51Z",
-      "zweig": "ci/lernheft-kern-154c"
+      "zweig": "ci/lernheft-kern-154c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "32557d35f216282c08369ec2b5f74c2a2e9ee6c8"
     },
     {
       "lauf": 52327880419,
@@ -1247,7 +1460,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419",
       "start": "2026-12-28T15:38:02Z",
-      "zweig": "ci/ipad-wortkarten-116e"
+      "zweig": "ci/ipad-wortkarten-116e",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "cf10c380e5c137ee7c569fae1ed8ea1f79e417f7"
     },
     {
       "lauf": 52499508255,
@@ -1255,7 +1471,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52499508255/job/162417505377",
       "start": "2026-12-29T10:18:37Z",
-      "zweig": "ci/lernheft-kern-155a"
+      "zweig": "ci/lernheft-kern-155a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "508d5ef762823be2d6623241b19059cfabe917e2"
     },
     {
       "lauf": 52501535080,
@@ -1273,7 +1492,10 @@
         }
       ],
       "start": "2026-12-29T10:31:01Z",
-      "zweig": "ci/lernplan-folgen-155b"
+      "zweig": "ci/lernplan-folgen-155b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7a10db5b76be66e6565cd35dc3d97791b78e49f2"
     },
     {
       "lauf": 52501215864,
@@ -1281,7 +1503,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52501215864/job/162423354794",
       "start": "2026-12-29T10:29:06Z",
-      "zweig": "ci/lernheft-kern-155b"
+      "zweig": "ci/lernheft-kern-155b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5f9ac7bf5ab4f3dac6be1b12c22341bcdc174adf"
     },
     {
       "lauf": 52496577304,
@@ -1304,7 +1529,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304",
       "start": "2026-12-29T10:01:00Z",
-      "zweig": "ci/ipad-rechenpaar-154c"
+      "zweig": "ci/ipad-rechenpaar-154c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8237cbcb43f3b6e79a330f4c4dfad0df655aa933"
     },
     {
       "lauf": 52503468238,
@@ -1312,7 +1540,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52503468238/job/162430982401",
       "start": "2026-12-29T10:42:57Z",
-      "zweig": "ci/lernheft-kern-156a"
+      "zweig": "ci/lernheft-kern-156a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "dbe22d5c9399be77f0f28cbf8f1452107a6df622"
     },
     {
       "lauf": 52505002605,
@@ -1320,7 +1551,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52505002605/job/162436244717",
       "start": "2026-12-29T10:52:32Z",
-      "zweig": "ci/lernheft-kern-156b"
+      "zweig": "ci/lernheft-kern-156b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "a34376dbe2e7eea47a682f38664db28ed8cb9879"
     },
     {
       "lauf": 52505828443,
@@ -1328,7 +1562,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52505828443/job/162439081457",
       "start": "2026-12-29T10:57:44Z",
-      "zweig": "ci/lernheft-kern-156c"
+      "zweig": "ci/lernheft-kern-156c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "395900376f0c928d20d6ef34123035534136f57d"
     },
     {
       "lauf": 52509782270,
@@ -1346,7 +1583,10 @@
         }
       ],
       "start": "2026-12-29T11:21:35Z",
-      "zweig": "ci/lernheft-probe-157a"
+      "zweig": "ci/lernheft-probe-157a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5d43da66ed14709046ae69f1c5111cef670c76c7"
     },
     {
       "lauf": 52509767938,
@@ -1375,7 +1615,10 @@
         }
       ],
       "start": "2026-12-29T11:21:29Z",
-      "zweig": "ci/lernheft-kern-157a"
+      "zweig": "ci/lernheft-kern-157a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5323981cdcf865dc8bc0e4572194c89192b36f11"
     },
     {
       "lauf": 52510293673,
@@ -1403,7 +1646,10 @@
         }
       ],
       "start": "2026-12-29T11:24:44Z",
-      "zweig": "ci/lernheft-kern-157b"
+      "zweig": "ci/lernheft-kern-157b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "fdec55021a9d62a4cc583b80c7ffae3b75713b11"
     },
     {
       "lauf": 52511781252,
@@ -1411,7 +1657,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52511781252/job/162459082860",
       "start": "2026-12-29T11:33:54Z",
-      "zweig": "ci/lernheft-kern-157c"
+      "zweig": "ci/lernheft-kern-157c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f1f34c7f0dd557ea51ac5248f216710d441a9636"
     },
     {
       "lauf": 52513802614,
@@ -1419,7 +1668,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52513802614/job/162465828961",
       "start": "2026-12-29T11:46:28Z",
-      "zweig": "ci/lernheft-kern-157d"
+      "zweig": "ci/lernheft-kern-157d",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "2cfbe146423f03f004460be975d896ad1cfaf7cc"
     },
     {
       "lauf": 52515533929,
@@ -1427,7 +1679,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52515533929/job/162471686407",
       "start": "2026-12-29T11:57:34Z",
-      "zweig": "ci/lernheft-kern-157e"
+      "zweig": "ci/lernheft-kern-157e",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "9031009e76f9d1696c81baed4a69e97de8327c92"
     },
     {
       "lauf": 52516708277,
@@ -1435,7 +1690,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628350",
       "start": "2026-12-29T12:04:52Z",
-      "zweig": "ci/lernheft-kern-157f"
+      "zweig": "ci/lernheft-kern-157f",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "e5dcfd1cfc2c4d6a09c7544d2738c1f476b98ed5"
     },
     {
       "lauf": 52520342448,
@@ -1443,7 +1701,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487907608",
       "start": "2026-12-29T12:26:44Z",
-      "zweig": "ci/lernheft-kern-158a"
+      "zweig": "ci/lernheft-kern-158a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f4cef1ec8a1092e2174a3be46e56ba6ba7faf81e"
     },
     {
       "lauf": 52524807382,
@@ -1451,7 +1712,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503066215",
       "start": "2026-12-29T12:53:30Z",
-      "zweig": "ci/lernheft-kern-159a"
+      "zweig": "ci/lernheft-kern-159a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "10426680c3d6e19c57715e67b71e7bff537dfb41"
     },
     {
       "lauf": 52528488021,
@@ -1459,7 +1723,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52528488021/job/162515558922",
       "start": "2026-12-29T13:15:08Z",
-      "zweig": "ci/lernheft-kern-160a"
+      "zweig": "ci/lernheft-kern-160a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5eeae074379f5ec3df85db88267156998c260b18"
     },
     {
       "lauf": 52530069791,
@@ -1467,7 +1734,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935990",
       "start": "2026-12-29T13:24:15Z",
-      "zweig": "ci/lernheft-kern-160b"
+      "zweig": "ci/lernheft-kern-160b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "b2a3c377a73aee4d2e2a41a0ddc5e963550c527d"
     },
     {
       "lauf": 52533639885,
@@ -1475,7 +1745,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52533639885/job/162533206335",
       "start": "2026-12-29T13:44:54Z",
-      "zweig": "ci/lernheft-kern-161a"
+      "zweig": "ci/lernheft-kern-161a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "486a411534792460f3024ad00bb21bbc95d1d956"
     },
     {
       "lauf": 52534626788,
@@ -1483,7 +1756,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536583353",
       "start": "2026-12-29T13:50:33Z",
-      "zweig": "ci/lernheft-kern-161b"
+      "zweig": "ci/lernheft-kern-161b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "010f15b8aad226ed4574dc177f63ae75bd68ae02"
     },
     {
       "lauf": 52200864841,
@@ -1570,7 +1846,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52200864841",
       "start": "2026-12-28T01:15:19Z",
-      "zweig": "ci/ipad-bildweg-84"
+      "zweig": "ci/ipad-bildweg-84",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "0449c2e2d4f416b0dea36e06af213262abf501d3"
     },
     {
       "lauf": 52213483907,
@@ -1589,7 +1868,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52213483907",
       "start": "2026-12-28T02:59:37Z",
-      "zweig": "ci/ipad-wortkarte-90"
+      "zweig": "ci/ipad-wortkarte-90",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "14ea8b4a24d35f26d97ec16b0954bc2febc07c43"
     },
     {
       "lauf": 52192200605,
@@ -1640,7 +1922,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52192200605",
       "start": "2026-12-28T00:04:25Z",
-      "zweig": "ci/ipad-tagesziele-79"
+      "zweig": "ci/ipad-tagesziele-79",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f729795fe83a7f9eecf7c2c7808cc6bae07d1e92"
     },
     {
       "lauf": 52539343649,
@@ -1658,7 +1943,10 @@
         }
       ],
       "start": "2026-12-29T14:16:51Z",
-      "zweig": "ci/lernheft-probe-162a"
+      "zweig": "ci/lernheft-probe-162a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "cff21efb37442d9c3783b5c6afb8f6a525cb6745"
     },
     {
       "lauf": 52539590836,
@@ -1666,7 +1954,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539590836/job/162553638067",
       "start": "2026-12-29T14:18:12Z",
-      "zweig": "ci/lernheft-kern-162b"
+      "zweig": "ci/lernheft-kern-162b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f56d9e32e0a493eb84d9c533b7820d3a8fc6d833"
     },
     {
       "lauf": 52539325694,
@@ -1674,7 +1965,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539325694/job/162552714808",
       "start": "2026-12-29T14:16:45Z",
-      "zweig": "ci/lernheft-kern-162a"
+      "zweig": "ci/lernheft-kern-162a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "4d2be256c42623f6d2c730cabe1e69da322a0924"
     },
     {
       "lauf": 52541102829,
@@ -1682,7 +1976,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839503",
       "start": "2026-12-29T14:26:28Z",
-      "zweig": "ci/lernheft-kern-162c"
+      "zweig": "ci/lernheft-kern-162c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "6c5e3b605d05feb6c3d2713d811f9150863b388d"
     },
     {
       "lauf": 52546412346,
@@ -1690,7 +1987,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52546412346/job/162577170635",
       "start": "2026-12-29T14:55:36Z",
-      "zweig": "ci/lernheft-kern-163a"
+      "zweig": "ci/lernheft-kern-163a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3c926f26d26cfae3a59ed56158402246cbe5c9b7"
     },
     {
       "lauf": 52547230545,
@@ -1698,7 +1998,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030739",
       "start": "2026-12-29T15:00:11Z",
-      "zweig": "ci/lernheft-kern-163b"
+      "zweig": "ci/lernheft-kern-163b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "44eb4e4d6e2d9c8f0a86087bcef0f65e415efb01"
     },
     {
       "lauf": 52552895369,
@@ -1716,7 +2019,10 @@
         }
       ],
       "start": "2026-12-29T15:30:05Z",
-      "zweig": "ci/lernplan-folgen-164a"
+      "zweig": "ci/lernplan-folgen-164a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f2d03b7a231e8eea83d992b1dcf6250e2a99d589"
     },
     {
       "lauf": 52552145693,
@@ -1724,7 +2030,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52552145693/job/162596988639",
       "start": "2026-12-29T15:26:01Z",
-      "zweig": "ci/lernheft-kern-164a"
+      "zweig": "ci/lernheft-kern-164a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "e9f716a0c719449c09380f4e46c11d64aa3f83dd"
     },
     {
       "lauf": 52553815240,
@@ -1732,7 +2041,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52553815240/job/162602812295",
       "start": "2026-12-29T15:34:52Z",
-      "zweig": "ci/lernheft-kern-164c"
+      "zweig": "ci/lernheft-kern-164c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "79e04ac5fb9f7181820178429823b082edbdf57c"
     },
     {
       "lauf": 52555929706,
@@ -1740,7 +2052,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610221962",
       "start": "2026-12-29T15:46:09Z",
-      "zweig": "ci/lernheft-kern-164d"
+      "zweig": "ci/lernheft-kern-164d",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f37e066545e1dda92deaf4b519bd1e1b1bd31225"
     },
     {
       "lauf": 52190474987,
@@ -1795,7 +2110,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987",
       "start": "2026-12-27T23:48:56Z",
-      "zweig": "ci/ipad-freifragen-78"
+      "zweig": "ci/ipad-freifragen-78",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "2ed7a888d177bf665d306c69af29949913ab167d"
     },
     {
       "lauf": 52195553150,
@@ -1854,7 +2172,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52195553150",
       "start": "2026-12-28T00:31:55Z",
-      "zweig": "ci/ipad-wissensband-81"
+      "zweig": "ci/ipad-wissensband-81",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "ef530bcccf238b321450a05b12ee317be97274cd"
     },
     {
       "lauf": 52560872284,
@@ -1862,7 +2183,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52560872284/job/162627457209",
       "start": "2026-12-29T16:12:21Z",
-      "zweig": "ci/lernheft-kern-165a"
+      "zweig": "ci/lernheft-kern-165a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8dd2f9dbc5e744698a34c49efcda5c4f1f73516c"
     },
     {
       "lauf": 52230939401,
@@ -1872,7 +2196,10 @@
       "fehler": [],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230939401",
       "start": "2026-12-28T05:21:48Z",
-      "zweig": "ci/ipad-eigenweg-96b"
+      "zweig": "ci/ipad-eigenweg-96b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f111a4985dcda1b9e23cb6a9ad564801e54d7256"
     },
     {
       "lauf": 52562615373,
@@ -1880,7 +2207,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52562615373/job/162633526765",
       "start": "2026-12-29T16:21:32Z",
-      "zweig": "ci/lernheft-kern-165b"
+      "zweig": "ci/lernheft-kern-165b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8e95396a398d9879673c93c2d09f92fa93e319e1"
     },
     {
       "lauf": 52265452631,
@@ -1991,7 +2321,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52265452631",
       "start": "2026-12-28T09:23:34Z",
-      "zweig": "ci/ipad-wiederaufnahme-106b"
+      "zweig": "ci/ipad-wiederaufnahme-106b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3877aa01d0ae9c83ccaa48f8cf508f20e644d12d"
     },
     {
       "lauf": 52567618164,
@@ -1999,7 +2332,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52567618164/job/162650968446",
       "start": "2026-12-29T16:48:27Z",
-      "zweig": "ci/lernheft-kern-166a"
+      "zweig": "ci/lernheft-kern-166a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3995f1fbc3c282d743d78d79b11793e05c493ce7"
     },
     {
       "lauf": 52569105108,
@@ -2007,7 +2343,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569105108/job/162656163979",
       "start": "2026-12-29T16:56:34Z",
-      "zweig": "ci/lernheft-kern-166b"
+      "zweig": "ci/lernheft-kern-166b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "715a1a1fdeaacfcbd1c75f75ddc3be8c32dcef83"
     },
     {
       "lauf": 52221957826,
@@ -2017,7 +2356,10 @@
       "fehler": [],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52221957826",
       "start": "2026-12-28T04:08:55Z",
-      "zweig": "ci/ipad-kurzantwort-93c"
+      "zweig": "ci/ipad-kurzantwort-93c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "24df874807796ead281ddab4fe5bcd0769e4419b"
     },
     {
       "lauf": 52502546318,
@@ -2040,7 +2382,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502546318",
       "start": "2026-12-29T10:37:16Z",
-      "zweig": "ci/ipad-satzdiktat-155c"
+      "zweig": "ci/ipad-satzdiktat-155c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "51139931f781da63729c9e3e931fd790e031bfd1"
     },
     {
       "lauf": 52572569741,
@@ -2048,7 +2393,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52572569741/job/162668220460",
       "start": "2026-12-29T17:15:10Z",
-      "zweig": "ci/lernheft-kern-167a"
+      "zweig": "ci/lernheft-kern-167a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "d93f6eab720e6b673e8042b1af257a7350a30cb8"
     },
     {
       "lauf": 52574261056,
@@ -2056,7 +2404,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574261056/job/162674124976",
       "start": "2026-12-29T17:24:20Z",
-      "zweig": "ci/lernheft-kern-167b"
+      "zweig": "ci/lernheft-kern-167b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "326d7fa8629a58129b56690c419f2af7713d8d7a"
     },
     {
       "lauf": 52580512919,
@@ -2074,7 +2425,10 @@
         }
       ],
       "start": "2026-12-29T17:58:53Z",
-      "zweig": "ci/lernheft-spannen-168b"
+      "zweig": "ci/lernheft-spannen-168b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "1f7b39400dd7e8ffbbd57223aa8d504b3e5853ee"
     },
     {
       "lauf": 52579184786,
@@ -2093,7 +2447,10 @@
         }
       ],
       "start": "2026-12-29T17:51:20Z",
-      "zweig": "ci/lernheft-kern-168a"
+      "zweig": "ci/lernheft-kern-168a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "72217c926464afbcc7d2bf7e852690f805c5d0af"
     },
     {
       "lauf": 52580014826,
@@ -2101,7 +2458,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195019",
       "start": "2026-12-29T17:56:00Z",
-      "zweig": "ci/lernheft-kern-168b"
+      "zweig": "ci/lernheft-kern-168b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "4baad1df5e1769da4fcdce7492294aa413af27ff"
     },
     {
       "lauf": 52214654367,
@@ -2111,7 +2471,10 @@
       "fehler": [],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52214654367",
       "start": "2026-12-28T03:08:58Z",
-      "zweig": "ci/ipad-lesestellen-91"
+      "zweig": "ci/ipad-lesestellen-91",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "5a1770849d9f1a1b3794f3278ea723ea021f3853"
     },
     {
       "lauf": 52234687241,
@@ -2138,7 +2501,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52234687241",
       "start": "2026-12-28T05:50:33Z",
-      "zweig": "ci/ipad-wiederaufnahme-97d"
+      "zweig": "ci/ipad-wiederaufnahme-97d",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "c54bc29627d459d54df8866c97f714d90dde3443"
     },
     {
       "lauf": 52586160810,
@@ -2146,7 +2512,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52586160810/job/162715502026",
       "start": "2026-12-29T18:29:54Z",
-      "zweig": "ci/lernheft-kern-169a"
+      "zweig": "ci/lernheft-kern-169a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "ec670a949555ee73cf1aee6c92d26568d2643371"
     },
     {
       "lauf": 52521499889,
@@ -2161,7 +2530,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889",
       "start": "2026-12-29T12:33:36Z",
-      "zweig": "ci/ipad-vertiefen-158a"
+      "zweig": "ci/ipad-vertiefen-158a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "44b9410e0a520a903b4068600b67ecb35e2107de"
     },
     {
       "lauf": 52581420402,
@@ -2171,7 +2543,10 @@
       "fehler": [],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581420402",
       "start": "2026-12-29T18:03:50Z",
-      "zweig": "ci/ipad-betrieb-168b"
+      "zweig": "ci/ipad-betrieb-168b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "ad37d6e389ccb6b11658a269d232b777a83d4d03"
     },
     {
       "lauf": 52588262178,
@@ -2179,7 +2554,10 @@
       "gruppe": "Altstand",
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417",
       "start": "2026-12-29T18:41:25Z",
-      "zweig": "ci/lernheft-kern-169b"
+      "zweig": "ci/lernheft-kern-169b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "f9b0e3e0eb1a833f86b974ec6127269ce6c8935d"
     },
     {
       "lauf": 52267923239,
@@ -2206,7 +2584,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239",
       "start": "2026-12-28T09:38:34Z",
-      "zweig": "ci/ipad-wiederaufnahme-106c"
+      "zweig": "ci/ipad-wiederaufnahme-106c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "e82529b12cbcfeb6687dff541b0db7b91b2ca004"
     },
     {
       "lauf": 52228455546,
@@ -2297,7 +2678,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52228455546",
       "start": "2026-12-28T05:02:13Z",
-      "zweig": "ci/ipad-bewegung-95c"
+      "zweig": "ci/ipad-bewegung-95c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "652135ad36b8b02f56484b000ce0997a90293edb"
     },
     {
       "lauf": 52225571153,
@@ -2384,7 +2768,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52225571153",
       "start": "2026-12-28T04:38:01Z",
-      "zweig": "ci/ipad-schreibblatt-94c"
+      "zweig": "ci/ipad-schreibblatt-94c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "d3aa120cf97dcc88874abb7956e0f7649f3a430a"
     },
     {
       "lauf": 52594423354,
@@ -2402,7 +2789,10 @@
         }
       ],
       "start": "2026-12-29T19:16:01Z",
-      "zweig": "ci/lernplan-deutsch-170c"
+      "zweig": "ci/lernplan-deutsch-170c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "8702ea56aa1018d070c00c3044534ddce938ca87"
     },
     {
       "lauf": 52236849162,
@@ -2461,7 +2851,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162",
       "start": "2026-12-28T06:07:30Z",
-      "zweig": "ci/ipad-wiederaufnahme-98"
+      "zweig": "ci/ipad-wiederaufnahme-98",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "ed20b8daffa7e3811b9701242f61146665de90a8"
     },
     {
       "lauf": 52604099367,
@@ -2479,7 +2872,10 @@
         }
       ],
       "start": "2026-12-29T20:11:03Z",
-      "zweig": "ci/lernheft-antwortbelege-173a"
+      "zweig": "ci/lernheft-antwortbelege-173a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "2e1f3c63703c0156ce742427a590480d4ae4a71d"
     },
     {
       "lauf": 52218292519,
@@ -2498,7 +2894,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52218292519",
       "start": "2026-12-28T03:38:04Z",
-      "zweig": "ci/ipad-fragehilfe-92c"
+      "zweig": "ci/ipad-fragehilfe-92c",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "7039f366765afc1fd972c96621eb70ea03e41b82"
     },
     {
       "lauf": 52606066366,
@@ -2525,7 +2924,10 @@
         }
       ],
       "start": "2026-12-29T20:21:58Z",
-      "zweig": "ci/lernheft-fassungen-174a"
+      "zweig": "ci/lernheft-fassungen-174a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "fe1cb7f01d87ddd843947980ec319adce3241e7f"
     },
     {
       "lauf": 52606475129,
@@ -2543,7 +2945,10 @@
         }
       ],
       "start": "2026-12-29T20:24:15Z",
-      "zweig": "ci/lernplan-fassungen-174a"
+      "zweig": "ci/lernplan-fassungen-174a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "bd096453013267eda777b0af7a29b096c7e7529b"
     },
     {
       "lauf": 52606590123,
@@ -2561,7 +2966,10 @@
         }
       ],
       "start": "2026-12-29T20:24:54Z",
-      "zweig": "ci/lernheft-fassungen-174b"
+      "zweig": "ci/lernheft-fassungen-174b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "3081f0fe8ff775bc1e91012bdef9db1a99417b8e"
     },
     {
       "lauf": 52274175023,
@@ -2576,7 +2984,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023",
       "start": "2026-12-28T10:17:18Z",
-      "zweig": "ci/ipad-wiederaufnahme-107d"
+      "zweig": "ci/ipad-wiederaufnahme-107d",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "eaa3f8762239ea17bd56597098a1702ebbbe6c7d"
     },
     {
       "lauf": 52260370210,
@@ -2586,7 +2997,10 @@
       "fehler": [],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210",
       "start": "2026-12-28T08:51:31Z",
-      "zweig": "ci/ipad-wiederaufnahme-105b"
+      "zweig": "ci/ipad-wiederaufnahme-105b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "66edd22a634494b0752a79b62f6deab9e4ebc47c"
     },
     {
       "lauf": 52251671266,
@@ -2637,7 +3051,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266",
       "start": "2026-12-28T07:53:40Z",
-      "zweig": "ci/ipad-wiederaufnahme-103"
+      "zweig": "ci/ipad-wiederaufnahme-103",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "654803bb0382d5b3dabcec87b180102d6127a33d"
     },
     {
       "lauf": 52245342943,
@@ -2668,7 +3085,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943",
       "start": "2026-12-28T07:09:16Z",
-      "zweig": "ci/ipad-wiederaufnahme-101b"
+      "zweig": "ci/ipad-wiederaufnahme-101b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "a880c43dd81329476cb93094a6ee94af8d9b9a43"
     },
     {
       "lauf": 52202418245,
@@ -2759,7 +3179,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202418245",
       "start": "2026-12-28T01:28:02Z",
-      "zweig": "ci/ipad-weiterlernen-85"
+      "zweig": "ci/ipad-weiterlernen-85",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "eae5d8b10f1b49fcb49be4a7718152a425a4a62b"
     },
     {
       "lauf": 52589571726,
@@ -2774,7 +3197,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726",
       "start": "2026-12-29T18:48:42Z",
-      "zweig": "ci/ipad-betrieb-169b"
+      "zweig": "ci/ipad-betrieb-169b",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "1be9281b8adb0fbb48d231eef4656994b9d9350a"
     },
     {
       "lauf": 52621810029,
@@ -2792,7 +3218,10 @@
         }
       ],
       "start": "2026-12-29T21:53:25Z",
-      "zweig": "ci/lernplan-quellenfragen-178a"
+      "zweig": "ci/lernplan-quellenfragen-178a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "071df8e810f4bfb396832708a512db2b36dd7787"
     },
     {
       "lauf": 52601986825,
@@ -2807,7 +3236,10 @@
       ],
       "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825",
       "start": "2026-12-29T19:59:06Z",
-      "zweig": "ci/ipad-fachhilfe-mess-172a"
+      "zweig": "ci/ipad-fachhilfe-mess-172a",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "cfb18565fb9eb4f36af71072cc4664cb92840cc5"
     },
     {
       "lauf": 52627544905,
@@ -2825,7 +3257,10 @@
         }
       ],
       "start": "2026-12-29T22:28:18Z",
-      "zweig": "ci/lernplan-bildweg-180a-ansicht"
+      "zweig": "ci/lernplan-bildweg-180a-ansicht",
+      "event": "push",
+      "run_attempt": 1,
+      "head_sha": "b2ab48be737c3407c3d1c368377e62675e03f55c"
     }
   ],
   "freigabe": false,
@@ -2854,5 +3289,108 @@
       "28": 0,
       "29": 5
     }
+  },
+  "auslöser": {
+    "quelle": "GitHub Actions, Informationen zum Workflow-Lauf",
+    "pfad": ".github/workflows/geraeteprobe.yml",
+    "verschiedeneZweige": 145,
+    "verschiedeneWorkflowCommits": 145,
+    "push": 145,
+    "ersterVersuch": 145,
+    "spätereVersuche": 0,
+    "ersteFehlermeldungZumAltstand": 52403669084,
+    "danachGestartetMitGleichemBefund": 83
+  },
+  "nachStartdatum": {
+    "abfrage": "2026-12-30 12.36 UTC",
+    "zeitraum": "2026-12-28T23:00:00Z..2026-12-29T22:59:59Z",
+    "feld": "created_at",
+    "gesamt": 377,
+    "success": 217,
+    "cancelled": 38,
+    "failure": 122,
+    "amStarttagFehlgeschlagen": 112,
+    "amFolgetagFehlgeschlagen": [
+      {
+        "id": 52628292225,
+        "created_at": "2026-12-29T22:32:56Z",
+        "updated_at": "2026-12-30T02:55:24Z",
+        "head_branch": "ci/ipad-bildweg-mess-180a",
+        "head_sha": "2d132d2ef3ac67575aaba81117493a18eb8c486a",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52628292225"
+      },
+      {
+        "id": 52619122815,
+        "created_at": "2026-12-29T21:37:12Z",
+        "updated_at": "2026-12-30T02:15:48Z",
+        "head_branch": "ci/ipad-eingabehilfe-mess-177b",
+        "head_sha": "b3b4532e3257df1ae0a34d13697104ed3a3b0039",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52619122815"
+      },
+      {
+        "id": 52614798113,
+        "created_at": "2026-12-29T21:12:01Z",
+        "updated_at": "2026-12-30T01:42:29Z",
+        "head_branch": "ci/ipad-heftschutz-mess-176a",
+        "head_sha": "e5c5acd38ad0070f8729d6588ed5f216f8dd272b",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614798113"
+      },
+      {
+        "id": 52614751983,
+        "created_at": "2026-12-29T21:11:44Z",
+        "updated_at": "2026-12-30T11:29:32Z",
+        "head_branch": "ci/ipad-heftschutz-ipad-176a",
+        "head_sha": "9d2b9e4026e5ad570195114a0cb85f61e0a96b60",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983"
+      },
+      {
+        "id": 52609434681,
+        "created_at": "2026-12-29T20:41:04Z",
+        "updated_at": "2026-12-30T01:02:52Z",
+        "head_branch": "ci/ipad-fassungen-mess-174c",
+        "head_sha": "3262ae12d7be45871b04bbb91d0837997a1f19fe",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609434681"
+      },
+      {
+        "id": 52609398623,
+        "created_at": "2026-12-29T20:40:52Z",
+        "updated_at": "2026-12-30T09:04:52Z",
+        "head_branch": "ci/ipad-fassungen-ipad-174c",
+        "head_sha": "efce24c45cc02c875851c70688dad0a5cc39814e",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623"
+      },
+      {
+        "id": 52602037803,
+        "created_at": "2026-12-29T19:59:24Z",
+        "updated_at": "2026-12-30T08:49:34Z",
+        "head_branch": "ci/ipad-fachhilfe-ipad-172a",
+        "head_sha": "add79ad229b456357b8fe5a3cf8e069082708aed",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803"
+      },
+      {
+        "id": 52589627008,
+        "created_at": "2026-12-29T18:49:02Z",
+        "updated_at": "2026-12-30T08:34:17Z",
+        "head_branch": "ci/ipad-fragen-169b",
+        "head_sha": "159f20db329a1f4ce356914cfe4d40e9e16e5c66",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008"
+      },
+      {
+        "id": 52581473425,
+        "created_at": "2026-12-29T18:04:07Z",
+        "updated_at": "2026-12-30T05:49:59Z",
+        "head_branch": "ci/ipad-heftstart-168b",
+        "head_sha": "72630a33235435a3d4072e4f1b39836a2d018f43",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581473425"
+      },
+      {
+        "id": 52575580835,
+        "created_at": "2026-12-29T17:31:29Z",
+        "updated_at": "2026-12-30T03:03:40Z",
+        "head_branch": "ci/ipad-bildwirkung-167b",
+        "head_sha": "769f76da1e6af3366312ee3f1d77944515fcc81b",
+        "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835"
+      }
+    ]
   }
 }

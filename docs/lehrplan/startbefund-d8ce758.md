@@ -2,7 +2,30 @@
 
 **145 verschiedene GitHub-Läufe** endeten am 29. Dezember 2026 nach Schweizer Zeit mit einem Fehler. 112 starteten an diesem Tag, 33 schon am 28. Dezember. Jeder lief auf einem eigenen Diagnosezweig. Viele Zwischenstände wurden separat gestartet, obwohl dieselbe Prüfung bereits fehlgeschlagen war. Das hat die Anzahl Meldungen erhöht.
 
-[Alle 145 Läufe mit Startzeit, Abschlusszeit und GitHub-Beleg](laeufe-2026-12-29.json) · [Prüfung des aktuellen Produkts](lernwegwechsel-d8ce758.md) · [13 Kriterien](abnahme.md)
+[Alle 145 Läufe mit Startzeit, Abschlusszeit und GitHub-Beleg](laeufe-2026-12-29.json) · [Prüfung des damaligen Produkts](lernwegwechsel-d8ce758.md) · [13 Kriterien](abnahme.md)
+
+## Was die Läufe ausgelöst hat
+
+Der Abgleich der GitHub-Felder `event`, `run_attempt`, `head_branch` und `head_sha` zeigt 145 Push-Ereignisse auf 145 verschiedenen Diagnosezweigen. Jeder Lauf hat die Versuchsnummer 1 und einen anderen Workflow-Commit. Alle verwendeten `.github/workflows/geraeteprobe.yml`. Die Commit-Kennung bezeichnet die Workflow-Datei und ihren Quellbaum. Mehrere Abläufe können dieselbe App-Version prüfen.
+
+Die vielen Meldungen entstanden durch die einzelnen Starts. Als die [erste Abweichung am alten App-Baum](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084) feststand, waren die übrigen 83 Läufe mit demselben Befund noch gar nicht gestartet. Diese Wiederholungen hätten sich durch einen Vergleich der Prüfvoraussetzungen vor dem nächsten Start vermeiden lassen.
+
+Der [Lauf zur Eingabeübung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239) zum Commit `e82529b` begann am 28. Dezember um 10.38 Uhr Schweizer Zeit. GitHub aktualisierte ihn abschliessend am 29. Dezember um 19.50 Uhr. Er zählt zur iPad-Gruppe.
+
+Die Anzahl der Meldungen im Postfach lässt sich aus den Laufdaten allein nicht bestimmen.
+
+## Start und Ergebnis fallen teils auf verschiedene Tage
+
+Am 29. Dezember starteten 377 Läufe auf 377 verschiedenen Prüfzweigen. In der Abfrage am 30. Dezember waren davon 217 erfolgreich, 38 abgebrochen und 122 fehlgeschlagen. Die beiden Zählungen haben 112 Läufe gemeinsam. Die [zehn erst am Folgetag abgeschlossenen iPad-Läufe](laeufe-2026-12-29.json) stehen unter `nachStartdatum`.
+
+| Auswahl der Fehlerläufe in Schweizer Zeit | Ergebnis am 29. | Ergebnis am 30. | Gesamt |
+| --- | ---: | ---: | ---: |
+| Start am 29. Dezember | 112 | 10 | 122 |
+| Start am 28. Dezember, Ergebnis am 29. | 33 | – | 33 |
+
+Die 145 am 29. Dezember erfassten Fehler ergeben sich aus der ersten Zahlenspalte. Für den Starttag gilt `created_at`, für die zeitliche Zuordnung des abgeschlossenen Laufs `updated_at`. Weder die Anzahl der Testfälle noch die Anzahl der betroffenen App-Funktionen lässt sich durch Zählen der Workflow-Läufe bestimmen.
+
+## Gruppen nach Starttag
 
 | Gemeldete Prüfung | Start am 28. | Start am 29. | Summe |
 | --- | ---: | ---: | ---: |
