@@ -62,6 +62,10 @@ private struct Arbeitsstand {
     var schritt = false
     var prüfung: Matheatelier.Abgleich?
     var notiz = Lernnotiz()
+    var zaun: Matheatelier.Bauprobe?
+    var platten: Matheatelier.Bauprobe?
+    var zaunnotiz = Lernnotiz()
+    var plattennotiz = Lernnotiz()
 }
 
 @MainActor
@@ -100,7 +104,10 @@ struct Atelierserie: View {
         self.reihe = reihe
         self.thema = thema
         self.start = start
-        _blätter = State(initialValue: reihe.map { Arbeitsstand(spur: Ateliervergleich($0)) })
+        _blätter = State(initialValue: reihe.map {
+            Arbeitsstand(spur: Ateliervergleich($0), zaun: $0.bauprobe(platten: false),
+                         platten: $0.bauprobe(platten: true))
+        })
     }
 
     var body: some View {
@@ -344,6 +351,7 @@ private struct Atelierantwort: View {
     @Binding var sprung: String?
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreiben: Bool
+    @State private var werkstatt: Bool?
     @AccessibilityFocusState private var ergebnis: Bool
 
     private var wert: Binding<String> {
@@ -452,6 +460,11 @@ private struct Atelierantwort: View {
             }
             Text(aufgabe.vertiefung).font(.title3)
             ton.taste("Denkfrage hören", aufgabe.vertiefung, "atelier-denkfrage-ton")
+            if let zaun = Binding<Matheatelier.Bauprobe>($stand.zaun),
+               let platten = Binding<Matheatelier.Bauprobe>($stand.platten) {
+                Paarwerkstatt(probe: zaun, auswahl: $werkstatt, notiz: $stand.zaunnotiz, ton: ton, sprung: $sprung)
+                Paarwerkstatt(probe: platten, auswahl: $werkstatt, notiz: $stand.plattennotiz, ton: ton, sprung: $sprung)
+            }
         }
     }
 
@@ -671,5 +684,121 @@ private struct Anfangsbild: View {
             }.accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(n) Punkte links und ein Punkt genau auf der Spiegelachse. Rechts fehlt noch das Spiegelbild.")
         }
+    }
+}
+
+@MainActor
+private struct Paarwerkstatt: View {
+    @Binding var probe: Matheatelier.Bauprobe
+    @Binding var auswahl: Bool?
+    @Binding var notiz: Lernnotiz
+    let ton: Atelierlesen
+    @Binding var sprung: String?
+    @Environment(\.scenePhase) private var phase
+    private var offen: Bool { auswahl == probe.platten }
+    @State private var stufe = 0
+    @State private var erklären = false
+    @AccessibilityFocusState private var fokus: String?
+
+    private var id: String { probe.platten ? "atelier-platten" : "atelier-zaun" }
+    private var titel: String { probe.platten ? "Gleiche Fläche · zwei Plätze" : "Gleicher Rand · zwei Gärten" }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button {
+                guard phase == .active else { return }
+                ton.stoppen()
+                let öffnen = !offen
+                auswahl = öffnen ? probe.platten : nil
+                if öffnen { sprung = id + "-auftrag" }
+            } label: {
+                Label(titel, systemImage: offen ? "chevron.up" : "chevron.down")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }.accessibilityIdentifier(id).accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+            if offen {
+                Text(probe.auftrag).font(.headline).id(id + "-auftrag")
+                ton.taste("Behauptung hören", probe.auftrag, id + "-ton")
+                form("A", $probe.paar.a)
+                form("B", $probe.paar.b)
+                vergleich
+                hilfe
+            }
+        }
+        .padding(12).background(Color.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func form(_ name: String, _ beet: Binding<Gartenvergleich.Beet>) -> some View {
+        let seiten = beet.wrappedValue
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Rechteck " + name).font(.headline)
+            Atelierskizze(bild: .rechteck(seiten.breite, seiten.höhe))
+            seite(name, beet, quer: true)
+            seite(name, beet, quer: false)
+        }
+    }
+
+    private func seite(_ name: String, _ beet: Binding<Gartenvergleich.Beet>, quer: Bool) -> some View {
+        let art = quer ? "Breite" : "Höhe"
+        let wert = Binding<Int>(get: {
+            quer ? beet.wrappedValue.breite : beet.wrappedValue.höhe
+        }, set: { länge in
+            guard phase == .active else { return }
+            var b = beet.wrappedValue
+            let x = quer ? länge : b.breite, y = quer ? b.höhe : länge
+            guard b.setzen(x, y) else { return }
+            ton.stoppen()
+            erklären = false
+            beet.wrappedValue = b
+        })
+        return Stepper("\(art) von \(name) · \(wert.wrappedValue) m", value: wert, in: 1...10)
+            .frame(minHeight: 44).accessibilityLabel(art + " von " + name)
+            .accessibilityValue("\(wert.wrappedValue) Meter").accessibilityIdentifier(id + "-" + name + "-" + art)
+    }
+
+    @ViewBuilder private var vergleich: some View {
+        Button("Meine Rechtecke prüfen") {
+            guard phase == .active else { return }
+            ton.stoppen()
+            probe.vergleichen()
+            sprung = id + "-befund"
+            fokus = id + "-befund"
+        }.frame(minHeight: 44).buttonStyle(.borderedProminent).accessibilityIdentifier(id + "-prüfen")
+        if let text = probe.rückmeldung {
+            let a = "A · " + probe.paar.a.rechnung
+            let b = "B · " + probe.paar.b.rechnung
+            Text(text).font(.headline).id(id + "-befund").accessibilityIdentifier(id + "-befund")
+                .accessibilityFocused($fokus, equals: id + "-befund")
+            Text(a)
+            Text(b)
+            ton.taste("Vergleich hören", text + " " + a + " " + b, id + "-vergleich-ton")
+            if let weg = probe.begründung {
+                Text("Erzähle oder zeichne deinen Grund. Nur die Rechtecke werden verglichen. Dein Entwurf bleibt auf diesem Blatt.").font(.callout)
+                Lernentwurf(notiz: $notiz, mitSchreibknopf: false, wahlaufgabe: true)
+                Button(erklären ? "Erklärung zudecken" : "Mit einer Erklärung vergleichen") {
+                    ton.stoppen()
+                    erklären.toggle()
+                    if erklären { sprung = id + "-weg" }
+                }.frame(minHeight: 44).accessibilityIdentifier(id + "-erklären")
+                if erklären {
+                    Text(weg).id(id + "-weg").accessibilityIdentifier(id + "-weg")
+                    ton.taste("Erklärung hören", weg, id + "-weg-ton")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private var hilfe: some View {
+        let tipps = probe.tipps
+        if stufe > 0 {
+            ForEach(0..<min(stufe, tipps.count), id: \.self) { i in
+                Text(tipps[i])
+                ton.taste("Tipp \(i + 1) hören", tipps[i], id + "-tipp-\(i)-ton")
+            }
+        }
+        Button(stufe == tipps.count ? "Tipps zudecken" : (stufe == 2 ? "Anderes Beispiel zeigen" : "Tipp \(stufe + 1) öffnen")) {
+            ton.stoppen()
+            stufe = stufe < tipps.count ? stufe + 1 : 0
+        }.frame(minHeight: 44).accessibilityIdentifier(id + "-hilfe")
     }
 }

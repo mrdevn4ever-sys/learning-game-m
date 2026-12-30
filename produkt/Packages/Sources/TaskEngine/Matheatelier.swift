@@ -209,3 +209,91 @@ public struct Matheatelier: Identifiable, Equatable, Sendable {
         }
     }
 }
+
+extension Matheatelier {
+    /// Zwei unabhängige Versuche auf demselben Blatt. Zur zweiten Behauptung
+    /// gibt es für jede Plattenzahl wenigstens zwei verschiedene Formen im Raster.
+    public func bauprobe(platten: Bool) -> Bauprobe? {
+        guard case .rechteck(let x, let y) = bild, format == .zahl("m") else { return nil }
+        let anzahl = [6, 8, 12, 16, 18, 24]
+        guard anzahl.indices.contains(nummer - 1) else { return nil }
+        return Bauprobe(platten: platten, ziel: platten ? anzahl[nummer - 1] : 2 * (x + y))
+    }
+
+    /// Der Vergleich betrifft nur die eingestellten Seiten. Weder der
+    /// Entwurf noch die Erklärung ändern den Termin der Zahlenaufgabe.
+    public struct Bauprobe: Equatable, Sendable {
+        public let platten: Bool
+        public let ziel: Int
+        public private(set) var verglichen = false
+        public var paar = Gartenvergleich() {
+            didSet { if paar != oldValue { verglichen = false } }
+        }
+
+        fileprivate init(platten: Bool, ziel: Int) {
+            self.platten = platten
+            self.ziel = ziel
+            paar.a.setzen(2, 2)
+            paar.b.setzen(2, 2)
+        }
+
+        public var auftrag: String {
+            if platten {
+                return "«Gleich viele Bodenplatten bedeuten immer einen gleich langen Rand.» Das sagt Noa. Lege für jeden Platz genau \(ziel) ganze Platten. Jede ist einen Meter lang und einen Meter breit. Kannst du Noas Satz widerlegen?"
+            }
+            return "«Bei gleich viel Zaun ist auch die Fläche immer gleich gross.» Das sagt Lea. Baue zwei Gärten mit je \(ziel) Metern Zaun. Ein Kästchen ist ein Quadratmeter. Stimmt Leas Satz?"
+        }
+
+        public var tipps: [String] {
+            if platten {
+                return ["Zähle die Platten innen. Wo würdest du eine Schnur um den Platz legen?",
+                        "Verteile die Platten gleichmässig auf \(ziel == 24 ? 3 : 2) Reihen. Mit wie vielen Reihen geht es auch ohne Rest?",
+                        "Bei 20 Platten kann ich 2 Reihen zu 10 oder 4 Reihen zu 5 legen. Die Ränder messen 24 und 18 Meter. Wie geht das mit \(ziel) Platten?"]
+            }
+            return ["Gehe von einer Ecke zur gegenüberliegenden am Rand entlang. Was fehlt noch bis zum Start?",
+                    "Für eine Länge und eine Breite hast du \(ziel / 2) Meter. Mache eine Seite länger und die andere um gleich viel kürzer.",
+                    "Bei 14 Metern Zaun passen 5 mal 2 und 4 mal 3 Meter. Innen zähle ich 10 und 12 Kästchen. Probiere es jetzt mit \(ziel) Metern Zaun."]
+        }
+
+        public mutating func vergleichen() { verglichen = true }
+
+        private func mass(_ beet: Gartenvergleich.Beet) -> Int {
+            platten ? beet.fläche : beet.umfang
+        }
+
+        public var gegenbeispiel: Bool {
+            guard verglichen, mass(paar.a) == ziel, mass(paar.b) == ziel else { return false }
+            return platten ? paar.a.umfang != paar.b.umfang : paar.gegenbeispiel
+        }
+
+        public var rückmeldung: String? {
+            guard verglichen else { return nil }
+            let a = paar.a, b = paar.b
+            if mass(a) != ziel || mass(b) != ziel {
+                let teil = mass(a) == ziel ? "B" : (mass(b) == ziel ? "A" : "A und B")
+                let einheit = platten ? "Platten" : "Meter Zaun"
+                let regel = platten ? "Zähle die Reihen und die Platten je Reihe." : "Zähle alle vier Seiten."
+                return "A hat \(mass(a)), B hat \(mass(b)). Gesucht sind jeweils \(ziel) \(einheit). Ändere \(teil). \(regel)"
+            }
+            if !gegenbeispiel {
+                let grund = a == b ? "Die beiden Formen sind gleich." : "Du hast die Seiten vertauscht. Drehe eines der Rechtecke."
+                return "\(grund) Ein solches Paar beweist noch kein «immer». Suche eine andere Form."
+            }
+            let frage = platten ? "Woher kommt der Unterschied am Rand?" : "Woher kommt der Unterschied im Inneren?"
+            return "Dein Paar ist ein Gegenbeispiel. \(frage) Erkläre mit den Zahlen von A und B, warum ein Paar genügt."
+        }
+
+        public var begründung: String? {
+            guard gegenbeispiel else { return nil }
+            let a = paar.a, b = paar.b
+            if platten {
+                return "Beide Plätze haben \(ziel) Platten. Bei A messen zwei benachbarte Seiten zusammen \(a.breite + a.höhe) Meter, bei B sind es \(b.breite + b.höhe) Meter. Verdoppeln ergibt \(a.umfang) und \(b.umfang) Meter. Schon diese beiden verschiedenen Ränder widerlegen Noas «immer»."
+            }
+            // Lege das schmalere Rechteck mit der langen Seite waagrecht.
+            let (schmal, breit) = a.fläche < b.fläche ? (a, b) : (b, a)
+            let x = max(schmal.breite, schmal.höhe), y = min(schmal.breite, schmal.höhe)
+            let u = max(breit.breite, breit.höhe), d = x - u
+            return "Drehe den schmaleren Garten so, dass die lange Seite unten liegt. Beim Garten mit \(x) mal \(y) Metern nehme ich rechts \(d) mal \(y) Kästchen weg. Oben kommen \(d) mal \(u) Kästchen dazu. Der Zaun bleibt \(ziel) Meter lang. Die Fläche wächst von \(schmal.fläche) auf \(breit.fläche) Quadratmeter. Damit ist Leas «immer» widerlegt."
+        }
+    }
+}

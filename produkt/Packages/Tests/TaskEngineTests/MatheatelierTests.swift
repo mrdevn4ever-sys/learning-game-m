@@ -173,3 +173,90 @@ struct MatheatelierTests {
         }
     }
 }
+
+extension MatheatelierTests {
+    @Test func nurGartenaufgabenHabenZweiUnabhaengigeBauproben() throws {
+        let rand = [12, 16, 20, 18, 22, 26]
+        let platten = [6, 8, 12, 16, 18, 24]
+        for klasse in 1...6 {
+            for (thema, reihe) in Matheatelier.serien(klasse).enumerated() {
+                for (i, frage) in reihe.enumerated() {
+                    for umgekehrt in [false, true] {
+                        let aufgabe = frage.bauprobe(platten: umgekehrt)
+                        guard klasse == 5 && thema == 0 else {
+                            #expect(aufgabe == nil)
+                            continue
+                        }
+                        let fall = try #require(aufgabe)
+                        let ziel = umgekehrt ? platten[i] : rand[i]
+                        #expect(fall.ziel == ziel)
+                        #expect(fall.auftrag.contains(String(ziel)))
+                        #expect(fall.tipps.count == 3)
+                        #expect(Set(fall.tipps).count == 3)
+                        #expect(fall.tipps.last?.contains(umgekehrt ? "20 Platten" : "14 Metern") == true)
+                        #expect(fall.rückmeldung == nil)
+                        #expect(fall.begründung == nil)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func beideRichtungenAkzeptierenAlleEinstellbarenGegenbeispiele() throws {
+        for frage in Matheatelier.serien(5)[0] {
+            for umgekehrt in [false, true] {
+                var probe = try #require(frage.bauprobe(platten: umgekehrt))
+                var gefunden = 0
+                var fehler = 0
+                for i in 0..<100 {
+                    let x = i / 10 + 1, y = i % 10 + 1
+                    probe.paar.a.setzen(x, y)
+                    for j in 0..<100 {
+                        let u = j / 10 + 1, v = j % 10 + 1
+                        probe.paar.b.setzen(u, v)
+                        probe.vergleichen()
+                        let randA = x + y + x + y, randB = u + v + u + v
+                        let soll = umgekehrt
+                            ? (x * y == probe.ziel && u * v == probe.ziel && randA != randB)
+                            : (randA == probe.ziel && randB == probe.ziel && x * y != u * v)
+                        if probe.gegenbeispiel != soll || (probe.begründung != nil) != soll { fehler += 1 }
+                        if soll { gefunden += 1 }
+                    }
+                }
+                #expect(fehler == 0)
+                #expect(gefunden > 0)
+            }
+        }
+    }
+
+    @Test func pruefungUnterscheidetDrehungFalschesMassUndNeuenEntwurf() throws {
+        let fall = Matheatelier.serien(5)[0][0]
+        var zaun = try #require(fall.bauprobe(platten: false))
+        var platz = try #require(fall.bauprobe(platten: true))
+        zaun.paar.a.setzen(4, 2)
+        zaun.vergleichen()
+        #expect(zaun.rückmeldung?.contains("Ändere B.") == true)
+        zaun.paar.b.setzen(2, 4)
+        #expect(zaun.rückmeldung == nil)
+        zaun.vergleichen()
+        #expect(zaun.rückmeldung?.contains("vertauscht") == true)
+        #expect(zaun.begründung == nil)
+        zaun.paar.b.setzen(3, 3)
+        #expect(!zaun.gegenbeispiel)
+        zaun.vergleichen()
+        #expect(zaun.begründung?.contains("von 8 auf 9 Quadratmeter") == true)
+        let geändert = zaun.paar.b.setzen(0, 11)
+        #expect(!geändert)
+        #expect(zaun.gegenbeispiel)
+        platz.paar.a.setzen(2, 3)
+        platz.paar.b.setzen(1, 6)
+        #expect(platz.rückmeldung == nil)
+        platz.vergleichen()
+        #expect(platz.begründung?.contains("10 und 14 Meter") == true)
+        #expect(zaun.gegenbeispiel)
+        platz.paar.a.setzen(1, 6)
+        #expect(platz.begründung == nil)
+        platz.vergleichen()
+        #expect(platz.rückmeldung?.contains("Formen sind gleich") == true)
+    }
+}

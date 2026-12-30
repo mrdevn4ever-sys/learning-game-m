@@ -498,6 +498,10 @@ private struct HörspurView: View {
 @MainActor
 private struct PostwechselView: View {
     @State var runde: Postwechsel
+    @State private var antwortOffen = false
+    @State private var stimme: String?
+    @State private var tonID: UUID?
+    @State private var fehlt = false
     @State private var gruppe = Vorlesegruppe()
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
@@ -517,8 +521,7 @@ private struct PostwechselView: View {
                         Zielton(text: runde.aktuell.auftrag, fach: .deutsch, freigegeben: true,
                                 kennung: "wechsel-auftrag-ton", bezeichnung: "Auftrag") {}
                         Text("Höre oder lies die Nachricht. Sag sie dann auf Deutsch weiter oder schreibe sie auf Papier.")
-                        Zielton(text: runde.aktuell.ton, fach: runde.fach, freigegeben: true,
-                                kennung: "wechsel-ton", originalsprache: true, bezeichnung: "Nachricht") {}
+                        originalton
                         Button(runde.lesen ? "Nachricht verdecken" : "Nachricht lesen") {
                             runde.mitlesen()
                         }.accessibilityIdentifier("wechsel-lesen")
@@ -547,7 +550,16 @@ private struct PostwechselView: View {
                             Zielton(text: grund, fach: .deutsch, freigegeben: true,
                                     kennung: "wechsel-grund-ton", bezeichnung: "Erklärung") {}
                             Text("Was hast du anders gesagt? Prüft zusammen, ob alle wichtigen Angaben noch stimmen.")
-                            if runde.mitgelesen { Text("Du hast die Nachricht eingeblendet.") }
+                            if let zugang = runde.zugangBeimVergleich {
+                                Text("Vor dem Aufdecken · " + zugang.rawValue + ".")
+                                    .font(.callout).accessibilityIdentifier("wechsel-zugang")
+                            }
+                            if runde.antwort != nil {
+                                Button(runde.fach == .englisch ? "Auf Englisch antworten" : "Auf Französisch antworten") {
+                                    gruppe.stoppen()
+                                    antwortOffen = true
+                                }.accessibilityIdentifier("wechsel-antwort")
+                            }
                             Button(runde.nummer == 0 ? "Nächste Nachricht" : "Beide nochmals üben") {
                                 gruppe.stoppen()
                                 runde.wechseln()
@@ -581,7 +593,158 @@ private struct PostwechselView: View {
             }
         }
         .environment(\.vorlesegruppe, gruppe)
-        .onDisappear { gruppe.stoppen() }
+        .sheet(isPresented: $antwortOffen) {
+            if let aufgabe = runde.antwort { PostantwortView(aufgabe: aufgabe, fach: runde.fach) }
+        }
+        .task(id: runde.fach) {
+            let id = await gruppe.ton.stimme(für: runde.fach.sprachstimmen)
+            guard !Task.isCancelled else { return }
+            stimme = id
+            fehlt = id == nil
+        }
+        .beiTonunterbruch { anhalten() }
+        .onChange(of: phase) { if phase != .active { anhalten() } }
+        .onDisappear { anhalten() }
         .disabled(phase != .active)
+    }
+
+    @ViewBuilder private var originalton: some View {
+        if let stimme {
+            Button {
+                guard phase == .active, !gruppe.ton.bearbeitet(runde.aktuell.ton, stimmenID: stimme) else { return }
+                let id = runde.anfordern()
+                tonID = id
+                gruppe.wählen(id)
+                fehlt = false
+                gruppe.ton.sprich(runde.aktuell.ton, stimmenID: stimme, gestartet: {
+                    guard phase == .active, gruppe.zuständig == id else { return }
+                    runde.tonstart(id)
+                }, fehlt: {
+                    guard gruppe.zuständig == id else { return }
+                    runde.abbrechen()
+                    fehlt = true
+                })
+            } label: {
+                Label("Nachricht vorlesen", systemImage: "speaker.wave.2")
+            }.accessibilityIdentifier("wechsel-ton")
+            Button("Nachricht stoppen") {
+                if let tonID { gruppe.stoppen(von: tonID) }
+                runde.abbrechen()
+            }.accessibilityIdentifier("wechsel-ton-stopp")
+        }
+        if fehlt {
+            Text("Kein Ton verfügbar. Du kannst die Nachricht lesen oder dir vorlesen lassen.")
+                .accessibilityIdentifier("wechsel-ton-fehlt")
+        }
+    }
+
+    private func anhalten() {
+        runde.abbrechen()
+        gruppe.stoppen()
+    }
+}
+
+@MainActor
+private struct PostantwortView: View {
+    let aufgabe: Postwechsel.Antwort
+    let fach: Reisefach
+    @State private var gruppe = Vorlesegruppe()
+    @State private var entwurf = ""
+    @State private var mitTipp = false
+    @State private var mitBeispielen = false
+    @State private var rückfrage = false
+    @FocusState private var schreibt: Bool
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { seite in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(aufgabe.auftrag).font(.title3.bold()).accessibilityIdentifier("antwort-auftrag")
+                        Zielton(text: aufgabe.auftrag, fach: .deutsch, freigegeben: true,
+                                kennung: "antwort-auftrag-ton", bezeichnung: "Auftrag") {}
+                        Text("Sag deine Antwort laut oder schreibe sie hier. Lass private Angaben weg. Dein Text bleibt auf dieser Seite. Es wird nichts aufgenommen oder verschickt.")
+                        TextField("Deine Antwort", text: $entwurf, axis: .vertical)
+                            .lineLimit(2...6).focused($schreibt).autocorrectionDisabled()
+                            .writingToolsBehavior(.disabled).textFieldStyle(.roundedBorder)
+                            .accessibilityIdentifier("antwort-entwurf")
+                        if mitTipp {
+                            Text(aufgabe.tipp).id("tipp").accessibilityFocused($fokus, equals: "tipp")
+                                .accessibilityIdentifier("antwort-tipp")
+                        } else if !mitBeispielen {
+                            Button("Ein Tipp zum Antworten") {
+                                schreibt = false
+                                mitTipp = true
+                            }.accessibilityIdentifier("antwort-hilfe")
+                        }
+                        if mitBeispielen {
+                            beispiele
+                        } else {
+                            Button("Meine Antwort selbst vergleichen") {
+                                gruppe.stoppen()
+                                schreibt = false
+                                mitBeispielen = true
+                            }.buttonStyle(.borderedProminent).accessibilityIdentifier("antwort-muster")
+                        }
+                    }.buttonStyle(.bordered).controlSize(.large)
+                        .frame(maxWidth: 640, alignment: .leading).padding().frame(maxWidth: .infinity)
+                }
+                .scrollDismissesKeyboard(.interactively)
+                .onChange(of: mitTipp) { if mitTipp { seite.scrollTo("tipp", anchor: .center); fokus = "tipp" } }
+                .onChange(of: mitBeispielen) {
+                    if mitBeispielen { seite.scrollTo("frage", anchor: .top); fokus = "frage" }
+                    else { schreibt = true }
+                }
+            }
+            .navigationTitle(fach == .englisch ? "Auf Englisch antworten" : "Auf Französisch antworten")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Schliessen") {
+                        gruppe.stoppen()
+                        schreibt = false
+                        if entwurf.isEmpty { schliessen() } else { rückfrage = true }
+                    }.accessibilityIdentifier("antwort-zu")
+                }
+            }
+            .alert("Deinen Entwurf verwerfen?", isPresented: $rückfrage) {
+                Button("Text verwerfen", role: .destructive) {
+                    entwurf = ""
+                    schliessen()
+                }.accessibilityIdentifier("antwort-verwerfen")
+                Button("Weiterschreiben", role: .cancel) { schreibt = true }
+            }
+        }
+        .interactiveDismissDisabled(!entwurf.isEmpty)
+        .environment(\.vorlesegruppe, gruppe)
+        .privacySensitive()
+        .accessibilityHidden(phase != .active)
+        .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+        .disabled(phase != .active)
+        .onChange(of: phase) { if phase != .active { gruppe.stoppen(); schreibt = false } }
+        .onDisappear { gruppe.stoppen(); entwurf = "" }
+    }
+
+    @ViewBuilder private var beispiele: some View {
+        Text(aufgabe.prüffrage).font(.headline).id("frage").accessibilityFocused($fokus, equals: "frage")
+            .accessibilityIdentifier("antwort-fragen")
+        Zielton(text: aufgabe.prüffrage, fach: .deutsch, freigegeben: true,
+                kennung: "antwort-fragen-ton", bezeichnung: "Zum Vergleichen") {}
+        Text("Zwei Möglichkeiten").font(.headline).accessibilityAddTraits(.isHeader)
+        ForEach(aufgabe.beispiele.indices, id: \.self) { i in
+            Text(aufgabe.beispiele[i]).font(.title3).environment(\.locale, fach.sprachort)
+                .accessibilityIdentifier("antwort-beispiel-\(i)")
+            Zielton(text: aufgabe.beispiele[i], fach: fach, freigegeben: true,
+                    kennung: "antwort-ton-\(i)", originalsprache: true, bezeichnung: "Antwort \(i + 1)") {}
+        }
+        Text("Andere Wörter können genauso gut passen. Prüfe den Sinn deiner Antwort. Chnobel bewertet sie nicht.")
+        Button("Noch einmal selbst formulieren") {
+            gruppe.stoppen()
+            mitTipp = false
+            mitBeispielen = false
+        }.accessibilityIdentifier("antwort-verbessern")
     }
 }

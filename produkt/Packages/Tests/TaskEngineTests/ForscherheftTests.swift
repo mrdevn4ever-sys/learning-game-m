@@ -255,4 +255,134 @@ struct ForscherheftTests {
         await #expect(throws: Hausablage.Fehler.datei) { try await ablage.forscherheft(m) }
         #expect(try Data(contentsOf: fremd) == bytes)
     }
+
+    @Test func beispielErstNachDerSpurUndNurFuerDiesesBlatt() throws {
+        let id = Stationsjournal.Kennung("NMG.1.1.a", .luzern, 1)
+        var reise = Lernreise()
+        _ = reise.anwenden(.profil(.luzern, 1), zeit: 100)
+        let token = UUID()
+        try #require(reise.anwenden(.stationV1(id, .forschen(token)), zeit: 100) == true)
+        let verdeckt = try #require(reise.stationen.blatt(.luzern, id.code))
+        #expect(Spurvergleich(verdeckt, befundZweitens: false, planZweitens: false) == nil)
+        try #require(reise.anwenden(.stationV1(id, .aufdecken(.notiz)), zeit: 101) == true)
+        let offen = try #require(reise.stationen.blatt(.luzern, id.code))
+        let probe = try #require(Spurvergleich(offen, befundZweitens: true, planZweitens: false))
+        #expect(probe.lesetext(verdeckt) == nil)
+        let fremd = try blatt(.bern)
+        #expect(probe.passt(fremd) == false)
+        var neu = Lernreise()
+        _ = neu.anwenden(.profil(.luzern, 1), zeit: 100)
+        try #require(neu.anwenden(.stationV1(id, .forschen(UUID())), zeit: 100) == true)
+        try #require(neu.anwenden(.stationV1(id, .aufdecken(.notiz)), zeit: 101) == true)
+        let anders = try #require(neu.stationen.blatt(.luzern, id.code))
+        #expect(probe.lesetext(anders) == nil)
+        try #require(reise.anwenden(.stationV1(id, offen.frageAufruf), zeit: 102) == true)
+        let prüfung = try #require(reise.stationen.blatt(.luzern, id.code))
+        #expect(probe.lesetext(prüfung) == nil)
+        #expect(Spurvergleich(prüfung, befundZweitens: true, planZweitens: true) == nil)
+    }
+
+    @Test func erfundeneBeispieleFuerJedeForschungsstationInBeidenKantonen() throws {
+        let liste = Lernstation.liste(.nmg) + Lernstation.liste(.informatik)
+        try #require(liste.count == 392 && Set(liste.map(\.code)).count == 392)
+        try #require(Spurvergleich.beispiele.count == 41)
+        var benutzt = Set<String>()
+        for s in liste {
+            let fall = try #require(Spurvergleich.beispiel(s))
+            benutzt.insert(fall.id)
+            #expect(fall.spur != s.befund)
+            #expect(fall.erkannt != fall.idee && fall.abweg != fall.plan)
+            for k in Reisekanton.allCases {
+                var buch = Stationsjournal()
+                let id = Stationsjournal.Kennung(s.code, k, 1)
+                let ok = buch.anwenden(id, .forschen(UUID()), kanton: k, klasse: s.klasse, zeit: 100)
+                try #require(ok)
+                let auf = buch.anwenden(id, .aufdecken(.ausgelassen), kanton: k, klasse: s.klasse, zeit: 101)
+                try #require(auf)
+                let b = try #require(buch.blatt(k, s.code))
+                let vorher = buch
+                for i in 0...1 {
+                    for j in 0...1 {
+                        var p = try #require(Spurvergleich(b, befundZweitens: i == 1, planZweitens: j == 1))
+                        #expect(p.antworten[i] == fall.erkannt)
+                        #expect(p.tipp == nil && p.rückmeldung == nil)
+                        #expect(p.lesetext(b)?.contains(fall.plan) == false)
+                        p.wählen(i)
+                        p.prüfen()
+                        try #require(p.passtZurFrage)
+                        p.weiter()
+                        try #require(p.schritt == .untersuchen)
+                        #expect(p.antworten[j] == fall.plan)
+                        #expect(p.lesetext(b)?.contains(fall.grund) == false)
+                        p.wählen(j)
+                        p.prüfen()
+                        try #require(p.rückmeldung == fall.grund)
+                        p.weiter()
+                        #expect(p.schritt == .anwenden && p.antworten.isEmpty)
+                        let quelle = try #require(s.befund)
+                        #expect(p.zurückZumBlatt(b)?.hasPrefix(quelle) == true)
+                        #expect(p.lesetext(b)?.contains(fall.grund) == false)
+                    }
+                }
+                #expect(buch == vorher)
+            }
+        }
+        #expect(benutzt.count == 41)
+        #expect(Lernstation.liste(.mathematik).allSatisfy { Spurvergleich.beispiel($0) == nil })
+    }
+
+    @Test func erstNachEigenemVersuchDieNaechsteFrageUndDenGrundAnzeigen() throws {
+        for urteil in Forschervergleich.allCases {
+            var buch = Stationsjournal()
+            let id = Stationsjournal.Kennung("NMG.1.1.a", .luzern, 1)
+            for zug: Stationsjournal.Schritt in [.forschen(UUID()), .aufdecken(.ohneText), .einschätzen(urteil)] {
+                let ok = buch.anwenden(id, zug, kanton: .luzern, klasse: 1, zeit: 100)
+                try #require(ok)
+            }
+            let b = try #require(buch.blatt(.luzern, id.code))
+            var notiz = Forschernotiz(b)
+            #expect(notiz.notieren(.erklärung, "Privater Entwurf im Heft", bei: b) == true)
+            var p = try #require(Spurvergleich(b, befundZweitens: false, planZweitens: true))
+            for i in [0, 1] {
+                let anfang = p
+                p.wählen(-1)
+                p.wählen(2)
+                p.prüfen()
+                p.weiter()
+                #expect(p == anfang)
+                #expect(p.zurückZumBlatt(b) == nil)
+                #expect(p.lesetext(b)?.contains(notiz.erklärung) == false)
+                p.wählen(1 - i)
+                p.prüfen()
+                #expect(!p.passtZurFrage && p.rückmeldung != nil)
+                let gesehen = p
+                p.helfen()
+                p.wählen(i)
+                p.prüfen()
+                #expect(p == gesehen)
+                p.weiter()
+                #expect(p.schritt == anfang.schritt && p.auswahl == nil)
+                #expect(p.tipp != nil && p.rückmeldung == nil)
+                p.wählen(i)
+                p.prüfen()
+                #expect(p.passtZurFrage)
+                p.weiter()
+                #expect(p.auswahl == nil && p.tipp == nil)
+            }
+            let ende = p
+            p.wählen(1)
+            p.helfen()
+            p.prüfen()
+            p.weiter()
+            #expect(p == ende)
+            let text = try #require(p.lesetext(b))
+            #expect(!text.contains(notiz.erklärung))
+            switch urteil {
+            case .passt: #expect(text.contains("zu deiner Idee passen"))
+            case .ändern: #expect(text.contains("verändert"))
+            case .offen: #expect(text.contains("Wie würdest du es prüfen"))
+            }
+        }
+    }
+
 }

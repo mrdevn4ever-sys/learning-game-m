@@ -27,10 +27,81 @@ public struct Lesespur: Sendable, Equatable {
     public let absätze: [String]
     public let ideen: [Lesart]
     public let weiter: String
+    fileprivate let doppelstelle: Doppelstelle
+
+    /// Die Stelle stammt aus der Geschichte. Die möglichen Fortsetzungen
+    /// sind erfunden und dürfen nicht als zusätzliche Belege zählen.
+    fileprivate struct Doppelstelle: Equatable, Sendable {
+        let zitat: String
+        let deutungen: [Int: String]
+        let varianten: [Zusatz]
+        let auftrag: String
+    }
+
+    fileprivate struct Zusatz: Equatable, Sendable {
+        let satz: String
+        let idee: Int?
+        let gedanke: String
+    }
+
+    public struct Blickwechsel: Equatable, Sendable {
+        public let abschnitt: Int
+        public let zitat: String
+        public let deutungen: [String]
+        public let antworten: [String]
+        public let auftrag: String
+        fileprivate let reihenfolge: [Int]
+        fileprivate let varianten: [Zusatz]
+
+        public var sätze: [String] { varianten.map(\.satz) }
+
+        /// Die Wahl bezieht sich auf die Reihenfolge des Kindes. Nur der
+        /// neue Satz wird besprochen, nie eine frei formulierte Begründung.
+        public func rückfrage(satz: Int, wahl: Int) -> String? {
+            guard varianten.indices.contains(satz), antworten.indices.contains(wahl) else { return nil }
+            let zusatz = varianten[satz]
+            let gewählt = reihenfolge.indices.contains(wahl) ? reihenfolge[wahl] : nil
+            let frage: String
+            if gewählt == zusatz.idee {
+                frage = gewählt == nil
+                    ? "Welches Wort könntest du ergänzen, damit eine Idee stärker wird?"
+                    : "Wie könnte die andere Idee trotzdem mitspielen?"
+            } else if zusatz.idee == nil {
+                frage = "Welches Wort aus dem neuen Satz hilft dir bei deiner Wahl? Oder bleibt der Grund offen?"
+            } else if gewählt == nil {
+                frage = "Was ist neu? Welches Detail könnte für eine der beiden Ideen sprechen? Was bleibt offen?"
+            } else {
+                frage = "Was ist neu? Erzähle, wie dieses Detail zu deiner Idee passt. Was spricht für die andere?"
+            }
+            return zusatz.gedanke + " " + frage
+        }
+    }
+
+    private func gemeinsameStelle(_ a: Wahl, _ b: Wahl) -> Bool {
+        a.idee != b.idee && a.absatz == b.absatz && absätze.indices.contains(a.absatz)
+            && absätze[a.absatz].contains(doppelstelle.zitat)
+            && doppelstelle.deutungen[a.idee] != nil && doppelstelle.deutungen[b.idee] != nil
+    }
+
+    public func blickwechsel(_ a: Wahl, _ b: Wahl) -> Blickwechsel? {
+        guard let ergebnis = vergleichen(a, b), ergebnis != .andereIdee,
+              let i = absätze.firstIndex(where: { $0.contains(doppelstelle.zitat) }),
+              let erste = doppelstelle.deutungen[a.idee],
+              let zweite = doppelstelle.deutungen[b.idee] else { return nil }
+        if case .offen = ergebnis, !gemeinsameStelle(a, b) { return nil }
+        return Blickwechsel(abschnitt: i + 1, zitat: doppelstelle.zitat,
+                            deutungen: [erste, zweite],
+                            antworten: [ideen[a.idee].gedanke, ideen[b.idee].gedanke, "Der neue Satz lässt beides offen."],
+                            auftrag: doppelstelle.auftrag, reihenfolge: [a.idee, b.idee],
+                            varianten: doppelstelle.varianten)
+    }
 
     public func vergleichen(_ a: Wahl, _ b: Wahl) -> Vergleich? {
         guard [a, b].allSatisfy({ ideen.indices.contains($0.idee) && absätze.indices.contains($0.absatz) }) else { return nil }
         if a.idee == b.idee { return .andereIdee }
+        if gemeinsameStelle(a, b) {
+            return .offen("Du hast für beide Ideen dieselbe Stelle gefunden. Sie lässt mehrere Deutungen zu. Was steht dort genau? Was vermutest du? Suche für jede Idee noch einen Hinweis im Text.")
+        }
         guard let erste = ideen[a.idee].belege[a.absatz] else {
             return .offen("Erste Spur · " + ideen[a.idee].tipp)
         }
@@ -60,7 +131,22 @@ public struct Lesespur: Sendable, Equatable {
                 Lesart(gedanke: "Pip will wissen, was raschelt.",
                        belege: [2: "Pip spitzt die Ohren, als es draussen raschelt."],
                        tipp: "Finde die Stelle mit Pips Ohren. Was hört sie?")
-             ], weiter: "Spiele Pip zweimal. Zeige erst mit der Nase und dann mit den Ohren, was Pip anlockt."),
+             ], weiter: "Spiele Pip zweimal. Zeige erst mit der Nase und dann mit den Ohren, was Pip anlockt.",
+             doppelstelle: Doppelstelle(
+                zitat: "Pip spitzt die Ohren und geht zum Fenster.",
+                deutungen: [
+                    0: "Pip geht zum Fenster. Dort steht der Fisch. Vielleicht lockt sie sein Duft.",
+                    2: "Pip spitzt die Ohren. Vielleicht sucht sie das raschelnde Blatt."
+                ],
+                varianten: [
+                    Zusatz(satz: "Mit der Pfote tippt sie gegen die Scheibe, genau dort, wo das Blatt tanzt.", idee: 2,
+                           gedanke: "Die Pfote folgt dem Blatt. Pip scheint ihm nachzujagen."),
+                    Zusatz(satz: "Ein Sonnenstrahl fällt auf Pips Rücken.", idee: nil,
+                           gedanke: "Die Sonne scheint auf Pip. Wir sehen noch nicht, wohin sie schaut."),
+                    Zusatz(satz: "Pip leckt sich das Maul und streckt die Nase zum Teller.", idee: 0,
+                           gedanke: "Die Nase zeigt zum Teller. Vielleicht möchte Pip den Fisch kosten.")
+                ],
+                auftrag: "Zeige mit dem Kopf, was Pip tut. Lass jemanden raten, was Pip will. Was könnte Pip noch tun?")),
         Self(titel: "Der schiefe Turm", frage: "Warum lässt Noa den Turm stehen?",
              absätze: [
                 "Noch fünf Minuten bis zum Aufräumen. Noa drückt den letzten Holzklotz auf das Dach. Jedes Mal, wenn jemand an den Tisch stösst, wackelt der Turm.",
@@ -77,7 +163,22 @@ public struct Lesespur: Sendable, Equatable {
                 Lesart(gedanke: "Der Turm soll Teil des Bahnhofs werden.",
                        belege: [2: "Noa macht Platz und legt die Schienen bis an den Turm. Das passt zu Kims Idee."],
                        tipp: "Schau nach, was Noa nach Kims Ruf mit der Lampe macht.")
-             ], weiter: "Schreibe zwei verschiedene nächste Sätze. In einem kommt der Bruder herein. Im anderen bekommt Kim eine Antwort."),
+             ], weiter: "Schreibe zwei verschiedene nächste Sätze. In einem kommt der Bruder herein. Im anderen bekommt Kim eine Antwort.",
+             doppelstelle: Doppelstelle(
+                zitat: "Noa greift nach dem Schild, schaut zur Tür und lässt es doch stehen.",
+                deutungen: [
+                    1: "Vielleicht wartet Noa auf den Bruder und lässt das Schild stehen, bis er den Turm sieht.",
+                    2: "Das Schild schützt auch den künftigen Bahnhof. Vielleicht denkt Noa jetzt an Kims Plan."
+                ],
+                varianten: [
+                    Zusatz(satz: "Auf dem Gang klappern Schritte.", idee: nil,
+                           gedanke: "Man hört Schritte. Wer kommt und warum Noa das Schild stehen lässt, wissen wir noch nicht."),
+                    Zusatz(satz: "Noa malt eine kleine Lok unter die Bitte auf dem Schild.", idee: 2,
+                           gedanke: "Die Lok neben der Bitte verbindet den Turm mit den Schienen und Kims Bahnhof."),
+                    Zusatz(satz: "Noa stellt sich vor, wie der Bruder die Klötze bis zur Spitze zählen wird.", idee: 1,
+                           gedanke: "Noa denkt an den Bruder und an die Höhe. Vielleicht soll er selbst nachzählen.")
+                ],
+                auftrag: "Erfinde einen Satz, in dem Noa beides wichtig ist. Woran könnte Kim das merken?")),
         Self(titel: "Der letzte Platz im Boot", frage: "Warum gibt Sam den eigenen Platz ab?",
              absätze: [
                 "Am Steg lagen die Boote dicht nebeneinander. Vor einer Woche hatte Sam als Erste den Namen auf die Liste für die Nachtfahrt gesetzt. Jetzt hielt sie die Karte so fest, dass ihre Finger einen hellen Rand in den Karton drückten. Unter dem Steg schlug das Wasser gegen die Pfosten.",
@@ -97,7 +198,22 @@ public struct Lesespur: Sendable, Equatable {
                        tipp: "Suche eine körperliche Reaktion auf das Boot oder Sams eigenen Satz am Morgen."),
                 Lesart(gedanke: "Sam weiss, dass die Fahrt abgesagt wurde.", belege: [:],
                        tipp: "Beachte, was nach der Übergabe passiert. Nel steigt ein und das Boot fährt los. Das spricht gegen eine Absage.")
-             ], weiter: "Verfasse einen Eintrag für Sams Heft. Verbinde beide Deutungen mit je einem Textdetail und nenne eine Stelle, die mehrere Erklärungen zulässt. Was verändert sich, wenn du den letzten Absatz weglässt?")
+             ], weiter: "Verfasse einen Eintrag für Sams Heft. Verbinde beide Deutungen mit je einem Textdetail und nenne eine Stelle, die mehrere Erklärungen zulässt. Was verändert sich, wenn du den letzten Absatz weglässt?",
+             doppelstelle: Doppelstelle(
+                zitat: "Sie atmete langsam aus.",
+                deutungen: [
+                    0: "Vielleicht hat Sam gerade einen Weg gefunden, Nel ihren Wunsch zu erfüllen. Das könnte sie erleichtern.",
+                    1: "Vielleicht beruhigt Sam sich nach der Erinnerung an den kalten See. Daran könnte das Ausatmen liegen."
+                ],
+                varianten: [
+                    Zusatz(satz: "Schon sah Sam vor sich, wie Nel endlich die fehlende Seite der Insel zeichnete.", idee: 0,
+                           gedanke: "Sam stellt sich Nels Bild vor. Die Karte könnte Nel zu genau diesem Blick verhelfen."),
+                    Zusatz(satz: "Erst als Sam sich vom schwankenden Boot abwandte, hörten ihre Hände auf zu zittern.", idee: 1,
+                           gedanke: "Das Zittern lässt nach, als Sam wegschaut. Das spricht für Anspannung beim Anblick des Boots."),
+                    Zusatz(satz: "Vom anderen Ufer blinkte dreimal ein Licht.", idee: nil,
+                           gedanke: "Das Licht ist ein neues Detail der Umgebung. Wie Sam darauf reagiert, erfahren wir nicht.")
+                ],
+                auftrag: "Schreibe Sams Gedanken so auf, dass beide Gründe zusammenpassen. Welche Wörter hast du ergänzt? Was ist im Text belegt?"))
     ]
 }
 

@@ -899,7 +899,8 @@ private struct Stationsblatt: View {
                     if s.forschen {
                         Forschertisch(blatt: blatt, nurSichern: nurSichern, ungesichert: $ungesichert,
                                       arbeitet: $schreibtHeft, brauchtKorrektur: $forschungKorrigieren,
-                                      senden: { schritt in anhalten(); senden(schritt) }, hören: hören)
+                                      senden: { schritt in anhalten(); senden(schritt) }, hören: hören,
+                                      beispielton: spurVorlesen)
                     }
                     if !nurSichern {
                         if let beleg { rückmeldung(beleg) }
@@ -1566,6 +1567,19 @@ extension Stationsblatt {
             klanglauf = UUID()
             meldung = "Die Stimme liest vor."
         }, fehlt: { meldung = "Die Stimme fehlt. Lies den Text mit." })
+    }
+
+    private func spurVorlesen(_ probe: Spurvergleich?) {
+        anhalten()
+        guard phase == .active, beleg == nil, !nurSichern, let probe,
+              let text = probe.lesetext(blatt) else { return }
+        guard let id = stimmenID else { meldung = "Deutsche Stimme fehlt. Lies den Text mit."; return }
+        meldung = "Ton wird vorbereitet …"
+        ton.sprich(text, stimmenID: id, gestartet: {
+            guard phase == .active, beleg == nil, !nurSichern, probe.passt(blatt) else { return }
+            klanglauf = UUID()
+            meldung = "Ton gestartet"
+        }, fehlt: { meldung = "Der Ton konnte nicht starten." })
     }
 
     fileprivate func anhalten() {

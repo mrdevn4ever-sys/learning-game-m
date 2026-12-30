@@ -804,4 +804,96 @@ struct SprachmittlungTests {
             #expect(treffen.hilfe.contains(i == 0 ? "mardi" : "jeudi"))
         }
     }
+
+    @Test func antwortAufDieNeueNachrichtErstNachDemAufdecken() throws {
+        var alle = Set<String>()
+        for serie in Sprachmittlung.alle {
+            var post = try #require(Postwechsel(serie))
+            for nummer in 0...1 {
+                #expect(post.nummer == nummer)
+                #expect(post.antwort == nil)
+                post.mitlesen()
+                post.helfen()
+                #expect(post.antwort == nil)
+                post.zeigen()
+                let antwort = try #require(post.antwort)
+                #expect(!antwort.auftrag.isEmpty && !antwort.tipp.isEmpty && antwort.prüffrage.contains("?"))
+                #expect(antwort.beispiele.count == 2)
+                for beispiel in antwort.beispiele {
+                    #expect(!beispiel.isEmpty && !post.beispiele.contains(beispiel))
+                    #expect(!antwort.tipp.contains(beispiel))
+                    alle.insert(beispiel)
+                }
+                post.wechseln()
+                #expect(post.antwort == nil)
+            }
+        }
+        #expect(alle.count == 32)
+    }
+
+    @Test func einladungenZusagenOderAbsagenMitGeaendertemTermin() throws {
+        for kanton in [Reisekanton.luzern, .bern] {
+            for klasse in 5...6 {
+                let serie = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: klasse, kanton: kanton))
+                var post = try #require(Postwechsel(serie))
+                let daten = klasse == 5 ? ["mercredi à quinze heures", "lundi à dix-huit heures"]
+                                       : ["jeudi à quinze heures devant le musée", "vendredi à dix-huit heures devant la poste"]
+                for (nr, termin) in daten.enumerated() {
+                    let ton = post.aktuell.ton.lowercased()
+                    #expect(ton.contains(termin) && ton.contains("?"))
+                    if nr == 1 {
+                        #expect(ton.contains("finalement"))
+                        #expect(ton.contains(klasse == 5 ? "mercredi" : "jeudi"))
+                    }
+                    post.zeigen()
+                    let antwort = try #require(post.antwort)
+                    let möglich = antwort.beispiele
+                    #expect(möglich.count == 2)
+                    for (i, text) in möglich.enumerated() {
+                        let satz = text.lowercased()
+                        #expect(satz.contains(termin) && satz.contains("merci"))
+                        #expect(satz.contains("je ne peux pas") == (i == 1))
+                    }
+                    post.wechseln()
+                }
+            }
+        }
+    }
+
+    @Test func zugangVorDemSelbstvergleichBleibtAuchNachDemWeiterhoerenErhalten() throws {
+        let wege: [Nachrichtenrunde.Zugang] = [.ohneTon, .ton, .lesen, .mitlesen]
+        for serie in Sprachmittlung.alle {
+            for weg in wege {
+                var post = try #require(Postwechsel(serie))
+                for _ in 0...1 {
+                    #expect(post.zugangBeimVergleich == nil && !post.tonGestartet && !post.mitgelesen)
+                    let aufgegeben = post.anfordern()
+                    post.abbrechen()
+                    post.tonstart(aufgegeben)
+                    let alt = post.anfordern()
+                    let neu = post.anfordern()
+                    post.tonstart(alt)
+                    #expect(!post.tonGestartet)
+                    if weg == .ton || weg == .mitlesen { post.tonstart(neu) }
+                    if weg == .lesen || weg == .mitlesen {
+                        post.mitlesen()
+                        post.mitlesen()
+                    }
+                    post.zeigen()
+                    post.tonstart(neu)
+                    #expect(post.tonGestartet == (weg == .ton || weg == .mitlesen))
+                    #expect(post.zugangBeimVergleich == weg)
+                    let nochmals = post.anfordern()
+                    post.tonstart(nochmals)
+                    post.mitlesen()
+                    post.zeigen()
+                    #expect(post.zugangBeimVergleich == weg)
+                    let verspätet = post.anfordern()
+                    post.wechseln()
+                    post.tonstart(verspätet)
+                    #expect(!post.tonGestartet && post.zugangBeimVergleich == nil)
+                }
+            }
+        }
+    }
 }

@@ -57,6 +57,10 @@ struct LesespurView: View {
                             }
                             .accessibilityIdentifier("lesespur-zurueck-\(i)")
                         }
+                        if let wechsel = spur.blickwechsel(gewählt[0], gewählt[1]) {
+                            Deutungsprobe(probe: wechsel, scroll: scroll)
+                                .id(idee + stelle)
+                        }
                     }
                     Text("Deine Deutung").font(.title2.bold())
                     Text(spur.weiter)
@@ -69,6 +73,11 @@ struct LesespurView: View {
                 if zeigen { scroll.scrollTo("deutung", anchor: .center); fokus = .vergleich }
             }
             .onChange(of: gewählt) { zeigen = false }
+            .onChange(of: spur) {
+                zeigen = false
+                idee = [-1, -1]
+                stelle = [-1, -1]
+            }
         }
         .navigationTitle("Lesespuren")
         .navigationBarTitleDisplayMode(.inline)
@@ -100,6 +109,88 @@ struct LesespurView: View {
             if spur.absätze.indices.contains(stelle[i]) { Text(spur.absätze[stelle[i]]).italic() }
         }
         .padding(14).background(.teal.opacity(0.09), in: RoundedRectangle(cornerRadius: 14))
+    }
+}
+
+/// Ein zusätzlicher Satz verändert den Blick auf dieselbe Stelle.
+/// Der Vergleich bleibt an die gewählten Spuren dieser Ansicht gebunden.
+@MainActor
+private struct Deutungsprobe: View {
+    let probe: Lesespur.Blickwechsel
+    let scroll: ScrollViewProxy
+    @State private var satz = 0
+    @State private var wahl: Int?
+    @State private var offen = false
+    @State private var hilfe = false
+    private enum Ort: Hashable { case satz, antwort }
+    @AccessibilityFocusState private var fokus: Ort?
+
+    private let frage = "Welche Idee stützt der neue Satz stärker? Oder bleibt der Grund offen?"
+    private var antwort: String? {
+        guard offen, let wahl else { return nil }
+        return probe.rückfrage(satz: satz, wahl: wahl)
+    }
+    private var hörtext: String {
+        var teile = ["Aus der Geschichte.", probe.zitat]
+        if hilfe { teile += probe.deutungen }
+        teile += ["Nur erfunden.", probe.sätze[satz], frage]
+        teile += probe.antworten
+        if let antwort { teile += [antwort, probe.auftrag] }
+        return teile.joined(separator: " … ")
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Eine Stelle, zwei Ideen").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            Text("So steht es in Abschnitt \(probe.abschnitt)").font(.headline)
+            Text("«\(probe.zitat)»").accessibilityIdentifier("lesespur-zitat")
+            Text("Erzähle die Stelle zweimal. Wie passt sie zu jeder deiner Ideen?")
+            DisclosureGroup("Zwei mögliche Erklärungen", isExpanded: $hilfe) {
+                ForEach(probe.deutungen.indices, id: \.self) { i in
+                    Text(probe.deutungen[i]).frame(maxWidth: .infinity, alignment: .leading).padding(.top, 6)
+                }
+            }
+            .accessibilityIdentifier("lesespur-sichtweisen")
+            Divider()
+            Text("Nur erfunden · Satz \(satz + 1) von \(probe.sätze.count)")
+                .font(.headline).id(Ort.satz).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($fokus, equals: .satz)
+            Text("Stell dir vor, direkt danach steht noch dieser Satz.")
+            Text("«\(probe.sätze[satz])»").italic().accessibilityIdentifier("lesespur-neu")
+            Zielton(text: hörtext, fach: .deutsch, freigegeben: true,
+                    kennung: "lesespur-wechsel-ton", bezeichnung: "Stelle und Aufgabe") {}
+            Text(frage).font(.headline)
+            ForEach(probe.antworten.indices, id: \.self) { i in
+                Button {
+                    if wahl != i { offen = false; wahl = i }
+                } label: {
+                    Label(probe.antworten[i], systemImage: wahl == i ? "checkmark.circle.fill" : "circle")
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityAddTraits(wahl == i ? .isSelected : [])
+                .accessibilityIdentifier("lesespur-deutung-\(i)")
+            }
+            Button("Eine Erklärung ansehen") { offen = true }
+                .buttonStyle(.borderedProminent).disabled(wahl == nil)
+                .accessibilityIdentifier("lesespur-einordnen")
+            if let antwort {
+                Text(antwort).font(.headline).id(Ort.antwort)
+                    .accessibilityFocused($fokus, equals: .antwort)
+                    .accessibilityIdentifier("lesespur-rueckfrage")
+                Text(probe.auftrag)
+            }
+            Button(satz + 1 == probe.sätze.count ? "Wieder zum ersten Satz" : "Anderen Satz ausprobieren") {
+                offen = false
+                wahl = nil
+                satz = (satz + 1) % probe.sätze.count
+            }.accessibilityIdentifier("lesespur-weiter")
+        }
+        .padding(14).background(.indigo.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+        .onChange(of: offen) {
+            if offen { scroll.scrollTo(Ort.antwort, anchor: .center); fokus = .antwort }
+        }
+        .onChange(of: satz) { scroll.scrollTo(Ort.satz, anchor: .top); fokus = .satz }
     }
 }
 

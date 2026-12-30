@@ -112,6 +112,100 @@ struct DeutschwerkstattTests {
         }
     }
 
+    @Test func blickwechselBeiZweiBelegtenSpurenOderGemeinsamerStelleInBeidenReihenfolgen() throws {
+        let stellen = ["Pip spitzt die Ohren und geht zum Fenster.",
+                       "Noa greift nach dem Schild, schaut zur Tür und lässt es doch stehen.",
+                       "Sie atmete langsam aus."]
+        let nummern = [3, 4, 3]
+        let deutungen = [[0, 2], [1, 2], [0, 1]]
+        var anzahl = 0
+        var gemeinsam = 0
+        for klasse in 1...6 {
+            let s = try #require(Lesespur.für(klasse))
+            let stufe = (klasse - 1) / 2
+            let paare = s.ideen.indices.flatMap { i in s.absätze.indices.map { Lesespur.Wahl(i, $0) } }
+            for a in paare {
+                for b in paare {
+                    let probe = s.blickwechsel(a, b)
+                    let vergleich = try #require(s.vergleichen(a, b))
+                    if a.absatz == nummern[stufe] - 1 && b.absatz == a.absatz
+                        && [a.idee, b.idee].sorted() == deutungen[stufe] {
+                        guard case .offen(let hinweis) = vergleich else {
+                            Issue.record("Eine mehrdeutige Stelle ist noch kein zweiter Beleg.")
+                            continue
+                        }
+                        #expect(hinweis.contains("dieselbe Stelle"))
+                        gemeinsam += 1
+                    } else if case .zwei = vergleich {
+                        anzahl += 1
+                    } else {
+                        #expect(probe == nil)
+                        continue
+                    }
+                    let p = try #require(probe)
+                    let rückwärts = try #require(s.blickwechsel(b, a))
+                    #expect(p.abschnitt == nummern[stufe])
+                    #expect(p.zitat == stellen[stufe])
+                    #expect(s.absätze[p.abschnitt - 1].contains(p.zitat))
+                    #expect(p.deutungen == Array(rückwärts.deutungen.reversed()))
+                    #expect(Set(p.deutungen).count == 2)
+                    #expect(p.antworten == [s.ideen[a.idee].gedanke, s.ideen[b.idee].gedanke, "Der neue Satz lässt beides offen."])
+                    #expect(p.auftrag.contains("?") && !p.auftrag.isEmpty)
+                    let vorlage = s.absätze.joined(separator: " ")
+                    #expect(p.sätze.count == 3 && Set(p.sätze).count == 3)
+                    for satz in p.sätze.indices {
+                        #expect(!vorlage.contains(p.sätze[satz]))
+                        for wahl in p.antworten.indices {
+                            let text = try #require(p.rückfrage(satz: satz, wahl: wahl))
+                            let andereWahl = wahl == 2 ? 2 : 1 - wahl
+                            #expect(text == rückwärts.rückfrage(satz: satz, wahl: andereWahl))
+                            #expect(text.hasSuffix("?"))
+                        }
+                    }
+                }
+            }
+        }
+        #expect(anzahl == 40)
+        #expect(gemeinsam == 12)
+    }
+
+    @Test func erfundeneSaetzeStaerkenJeEineIdeeOderLassenBeideOffen() throws {
+        let spuren = [[(0, 1), (2, 2)], [(1, 1), (2, 2)], [(0, 3), (1, 2)]]
+        let zuordnung = [[1, 2, 0], [2, 1, 0], [0, 1, 2]]
+        for i in spuren.indices {
+            let s = try #require(Lesespur.für(i * 2 + 1))
+            let w = spuren[i].map { Lesespur.Wahl($0.0, $0.1) }
+            let p = try #require(s.blickwechsel(w[0], w[1]))
+            for satz in 0..<3 {
+                for wahl in 0..<3 {
+                    let text = try #require(p.rückfrage(satz: satz, wahl: wahl))
+                    if wahl != zuordnung[i][satz] {
+                        #expect(text.contains("Welches Wort aus") || text.contains("Was ist neu?"))
+                        if wahl == 2 {
+                            #expect(text.contains("Was bleibt offen?") && !text.contains("zu deiner Idee"))
+                        }
+                    } else if wahl == 2 {
+                        #expect(text.contains("ergänzen"))
+                    } else {
+                        #expect(text.contains("trotzdem mitspielen"))
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func blickwechselWeistFremdeStellenSaetzeUndAntwortenAb() throws {
+        let s = try #require(Lesespur.für(1))
+        let a = Lesespur.Wahl(0, 0), b = Lesespur.Wahl(2, 2)
+        let p = try #require(s.blickwechsel(a, b))
+        for wert in [Int.min, -1, 3, Int.max] {
+            #expect(s.blickwechsel(.init(wert, 0), b) == nil)
+            #expect(s.blickwechsel(a, .init(2, wert)) == nil)
+            #expect(p.rückfrage(satz: wert, wahl: 0) == nil)
+            #expect(p.rückfrage(satz: 1, wahl: wert) == nil)
+        }
+    }
+
     @Test func tonUndLesefassungDurchJedenSpeicherschritt() throws {
         let u = try neu()
         defer { try? FileManager.default.removeItem(at: u) }

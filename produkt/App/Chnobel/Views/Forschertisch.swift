@@ -19,6 +19,7 @@ struct Forschertisch<Ton: View>: View {
     @Binding var brauchtKorrektur: Bool
     let senden: (Stationsjournal.Schritt) -> Void
     let hören: (Stationsstimme.Ziel) -> Ton
+    let beispielton: (Spurvergleich?) -> Void
 
     @Environment(\.schreibrahmen) private var rahmen
     @Environment(\.scenePhase) private var phase
@@ -114,7 +115,7 @@ struct Forschertisch<Ton: View>: View {
     @ViewBuilder private func beobachten(_ start: Forscherstart) -> some View {
         if entwurf.hatIdee {
             Text("Meine Vermutung").font(.headline)
-            Text(entwurf.vermutung).accessibilityIdentifier("nmg-erste-idee")
+            Text(entwurf.vermutung).privacySensitive().accessibilityIdentifier("nmg-erste-idee")
         } else if start == .notiz {
             Text("Beim Aufdecken war eine Notiz da. Ihr Text ist hier nicht mehr verfügbar.")
         } else { Text(start.bericht).font(.callout) }
@@ -126,6 +127,8 @@ struct Forschertisch<Ton: View>: View {
             hören(.befund)
         }.frame(maxWidth: .infinity, alignment: .leading).padding(14)
             .background(.indigo.opacity(0.1), in: RoundedRectangle(cornerRadius: 14)).id("nmg-spur")
+        Spurübung(blatt: blatt, ton: beispielton, tastaturSchliessen: { schreibt = nil })
+            .id(blatt.forschungsID)
         feld(.beobachtung)
         Text("3 · Erklären").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         if let entscheid = blatt.vergleich {
@@ -170,6 +173,7 @@ struct Forschertisch<Ton: View>: View {
             TextField(feld.titel, text: bindung, axis: .vertical)
                 .lineLimit(2...8).focused($schreibt, equals: feld.rawValue)
                 .autocorrectionDisabled().textInputAutocapitalization(.never)
+                .writingToolsBehavior(.disabled)
                 .textFieldStyle(.roundedBorder).privacySensitive().accessibilityLabel(feld.titel)
                 .accessibilityIdentifier("nmg-text-\(feld.rawValue)")
             Text("\(entwurf[feld].count) von 400 Zeichen").font(.caption)
@@ -357,6 +361,113 @@ struct Forscherarchiv: View {
                 self.stand = nil
                 meldung = "Löschen nicht bestätigt. Lade das Heft neu."
             }
+        }
+    }
+}
+
+/// Nur der aufgedeckten Stationsspur zugeordnet. Kein eigenes Textfeld und
+/// kein Zugriff auf Notizen oder den Schlüssel der Kontrollfrage.
+@MainActor
+private struct Spurübung: View {
+    let blatt: Stationsjournal.Blatt
+    let ton: (Spurvergleich?) -> Void
+    let tastaturSchliessen: () -> Void
+    @Environment(\.scenePhase) private var phase
+    @State private var probe: Spurvergleich?
+    @AccessibilityFocusState private var fokus: Ort?
+    private enum Ort: Hashable { case frage, rückmeldung, öffnen }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let p = probe, p.passt(blatt) {
+                Label("Andere Geschichte", systemImage: "text.magnifyingglass")
+                    .font(.headline)
+                if p.schritt != .anwenden {
+                    Text(p.geschichte).accessibilityIdentifier("spur-geschichte")
+                }
+                Text(p.frage).font(.headline).accessibilityAddTraits(.isHeader)
+                    .accessibilityFocused($fokus, equals: .frage)
+                    .accessibilityIdentifier("spur-frage")
+                if let text = p.zurückZumBlatt(blatt) {
+                    Text(text).accessibilityIdentifier("spur-eigene")
+                } else {
+                    vergleich(p)
+                }
+                Button {
+                    guard phase == .active, probe == p else { return }
+                    tastaturSchliessen()
+                    ton(p)
+                } label: {
+                    Label("Diesen Schritt hören", systemImage: "speaker.wave.2")
+                        .frame(minHeight: 48)
+                }.accessibilityIdentifier("spur-hoeren")
+                Button("Ton stoppen") { ton(nil) }.frame(minHeight: 44)
+                    .accessibilityIdentifier("spur-ton-stopp")
+                Button("Zurück zur Notiz") {
+                    ton(nil)
+                    probe = nil
+                    fokus = .öffnen
+                }.frame(minHeight: 48).accessibilityIdentifier("spur-schliessen")
+                Text("Deine Wahl in dieser Übung wird nicht gespeichert.").font(.callout)
+            } else {
+                Button {
+                    guard phase == .active, probe == nil else { return }
+                    tastaturSchliessen()
+                    ton(nil)
+                    probe = Spurvergleich(blatt, befundZweitens: Bool.random(), planZweitens: Bool.random())
+                    fokus = .frage
+                } label: {
+                    Label("Beobachtung oder Vermutung? Am Beispiel üben", systemImage: "magnifyingglass")
+                        .multilineTextAlignment(.leading).frame(minHeight: 48)
+                }.accessibilityIdentifier("spur-oeffnen").accessibilityFocused($fokus, equals: .öffnen)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12).background(.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+        .buttonStyle(.bordered)
+        .onChange(of: blatt.vergleich) { if probe?.schritt == .anwenden { ton(nil) } }
+        .beiTonunterbruch { if probe != nil { ton(nil) } }
+    }
+
+    private func ändern(_ p: Spurvergleich, _ aktion: (inout Spurvergleich) -> Void) {
+        guard phase == .active, probe == p, p.passt(blatt) else { return }
+        tastaturSchliessen()
+        ton(nil)
+        var neu = p
+        aktion(&neu)
+        probe = neu
+    }
+
+    @ViewBuilder private func vergleich(_ p: Spurvergleich) -> some View {
+        ForEach(p.antworten.indices, id: \.self) { i in
+            Button { ändern(p) { $0.wählen(i) } } label: {
+                Label(p.antworten[i], systemImage: p.auswahl == i ? "checkmark.circle.fill" : "circle")
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+            }.disabled(p.geprüft)
+                .accessibilityAddTraits(p.auswahl == i ? .isSelected : [])
+                .accessibilityIdentifier("spur-wahl-\(i)")
+        }
+        if let tipp = p.tipp {
+            Text(tipp).accessibilityIdentifier("spur-hilfe")
+        }
+        if let text = p.rückmeldung {
+            Text(text).font(.body.bold()).accessibilityFocused($fokus, equals: .rückmeldung)
+                .accessibilityIdentifier("spur-rueckmeldung")
+            Button(p.passtZurFrage ? (p.schritt == .belegen ? "Vermutung prüfen" : "Meine Spur ansehen") : "Neu überlegen") {
+                ändern(p) { $0.weiter() }
+                fokus = .frage
+            }.frame(minHeight: 48).accessibilityIdentifier("spur-weiter")
+        } else {
+            if !p.tippOffen {
+                Button("Tipp zum Beispiel") { ändern(p) { $0.helfen() } }
+                    .frame(minHeight: 48).accessibilityIdentifier("spur-tipp")
+            }
+            Button("Wahl prüfen") {
+                ändern(p) { $0.prüfen() }
+                fokus = .rückmeldung
+            }.frame(minHeight: 48).disabled(p.auswahl == nil)
+                .buttonStyle(.borderedProminent).accessibilityIdentifier("spur-pruefen")
         }
     }
 }

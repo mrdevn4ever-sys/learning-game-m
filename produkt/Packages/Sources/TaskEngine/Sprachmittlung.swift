@@ -524,6 +524,9 @@ public struct Postwechsel: Sendable, Identifiable {
     public private(set) var nummer = 0
     public private(set) var lesen = false
     public private(set) var mitgelesen = false
+    public private(set) var tonGestartet = false
+    public private(set) var zugangBeimVergleich: Nachrichtenrunde.Zugang?
+    private var tonauftrag: UUID?
     public private(set) var mitTipp = false
     public private(set) var aufgedeckt = false
     private let aufgaben: [Aufgabe]
@@ -548,15 +551,44 @@ public struct Postwechsel: Sendable, Identifiable {
         aufgaben = paar
     }
 
+    /// Nur der tatsächlich gestartete Originalton zählt. Andere Vorlesetasten,
+    /// ein fehlender Ton oder ein später Rückruf wechseln den Zugang nicht.
+    public mutating func anfordern() -> UUID {
+        let id = UUID()
+        tonauftrag = id
+        return id
+    }
+
+    public mutating func tonstart(_ id: UUID) {
+        guard tonauftrag == id else { return }
+        tonauftrag = nil
+        tonGestartet = true
+    }
+
+    public mutating func abbrechen() { tonauftrag = nil }
+
     public mutating func mitlesen() {
         lesen.toggle()
         if lesen { mitgelesen = true }
     }
 
     public mutating func helfen() { mitTipp = true }
-    public mutating func zeigen() { aufgedeckt = true }
+    public mutating func zeigen() {
+        guard !aufgedeckt else { return }
+        abbrechen()
+        switch (tonGestartet, mitgelesen) {
+        case (true, false): zugangBeimVergleich = .ton
+        case (false, true): zugangBeimVergleich = .lesen
+        case (true, true): zugangBeimVergleich = .mitlesen
+        default: zugangBeimVergleich = .ohneTon
+        }
+        aufgedeckt = true
+    }
     public mutating func wechseln() {
         guard aufgedeckt else { return }
+        abbrechen()
+        tonGestartet = false
+        zugangBeimVergleich = nil
         nummer = 1 - nummer
         lesen = false
         mitgelesen = false
@@ -577,12 +609,120 @@ public struct Postwechsel: Sendable, Identifiable {
       {"id":"franzoesisch-4-post-v1","nummer":1,"auftrag":"Was ist jetzt noch da? Gib die beiden Gemüsesorten mit den Mengen weiter.","ton":"Il y avait huit tomates. Il en reste trois, et il reste six carottes.","tipp":"Zeichne eine Spalte für früher und eine für jetzt.","erst":"Noch 3 Tomaten und 6 Karotten.","auch":"Sechs Rüebli sind noch da und drei Tomaten.","grund":"«Il y avait» erzählt von früher. Das «en» in «il en reste trois» bezieht sich auf die Tomaten."},
       {"id":"englisch-5-post-v1","nummer":0,"auftrag":"Nenne zuerst den Ort, an dem du vorbeigehst, und dann das Ziel.","ton":"The playground is closed. Go past the school to reach the pool.","tipp":"Zeichne einen Pfeil vom Ort hinter «past» hin zum Ziel.","erst":"An der Schule vorbei zum Schwimmbad.","auch":"Geh an der Schule vorbei. Dann kommst du zum Schwimmbad.","grund":"Der Spielplatz ist geschlossen. «Past the school» beschreibt den Weg und «the pool» das Ziel."},
       {"id":"englisch-5-post-v1","nummer":1,"auftrag":"Gib den Weg weiter. Was kommt unterwegs und was am Schluss?","ton":"To get to the zoo, walk past the bakery. The bridge is closed.","tipp":"Am Anfang der Nachricht steht schon, wo du ankommen möchtest.","erst":"An der Bäckerei vorbei zum Zoo.","auch":"Geh zuerst an der Bäckerei vorbei. Dein Ziel ist der Zoo.","grund":"«To get to» kündigt das Ziel an. «Past the bakery» nennt den Ort, den du vorher passierst."},
-      {"id":"franzoesisch-5-post-v1","nummer":0,"auftrag":"Gib den Wochentag, die Uhrzeit und die Zahl der Kinder weiter.","ton":"Mercredi, on se retrouve à quinze heures. Nous serons huit enfants.","tipp":"Schreibe über drei Felder die Wörter Tag, Uhr und Kinder.","erst":"Mittwoch um 15 Uhr. Acht Kinder kommen.","auch":"Wir sind acht Kinder und treffen uns am Mittwoch um drei Uhr nachmittags.","grund":"«Quinze heures» nennt die Uhrzeit. Bei «huit enfants» geht es um die Gruppengrösse."},
-      {"id":"franzoesisch-5-post-v1","nummer":1,"auftrag":"Wie viele Kinder treffen sich an welchem Tag und um welche Zeit?","ton":"Nous serons neuf enfants. On se voit lundi à dix-huit heures.","tipp":"Welche Zahl steht gleich vor «enfants»? Die andere gehört zur Uhr.","erst":"Neun Kinder treffen sich am Montag um 18 Uhr.","auch":"Montag um sechs Uhr abends. Wir sind neun Kinder.","grund":"«Neuf» gehört zu den Kindern. «Dix-huit heures» bedeutet achtzehn Uhr."},
+      {"id":"franzoesisch-5-post-v1","nummer":0,"auftrag":"Gib den Wochentag, die Uhrzeit und die Zahl der Kinder weiter.","ton":"Tu viens mercredi à quinze heures ? Nous serons huit enfants.","tipp":"Schreibe über drei Felder die Wörter Tag, Uhr und Kinder.","erst":"Mittwoch um 15 Uhr. Acht Kinder kommen.","auch":"Wir sind acht Kinder und treffen uns am Mittwoch um drei Uhr nachmittags.","grund":"«Quinze heures» nennt die Uhrzeit. Bei «huit enfants» geht es um die Gruppengrösse."},
+      {"id":"franzoesisch-5-post-v1","nummer":1,"auftrag":"Wie viele Kinder treffen sich an welchem Tag und um welche Zeit?","ton":"Nous serons neuf enfants. Finalement, on se voit lundi à dix-huit heures, pas mercredi. Tu viens ?","tipp":"Welche Zahl steht gleich vor «enfants»? Die andere gehört zur Uhr.","erst":"Neun Kinder treffen sich am Montag um 18 Uhr.","auch":"Montag um sechs Uhr abends. Wir sind neun Kinder.","grund":"«Neuf» gehört zu den Kindern. «Pas mercredi» schliesst Mittwoch aus. «Dix-huit heures» bedeutet achtzehn Uhr."},
       {"id":"englisch-6-post-v1","nummer":0,"auftrag":"Die Durchsage gilt für den Vormittag. Gib neue Zeit und Gleis weiter.","ton":"The train leaves at ten thirty instead of ten thirteen. Please go to platform two.","tipp":"«Instead of» heisst «anstatt». Welche Zeit hörst du davor?","erst":"Um 10.30 Uhr auf Gleis 2.","auch":"Der Zug fährt um halb elf ab Gleis zwei.","grund":"Vor «instead of» steht die neue Zeit. Die alte war 10.13 Uhr. «Platform two» nennt das Gleis."},
       {"id":"englisch-6-post-v1","nummer":1,"auftrag":"Es ist früh am Morgen. Schreibe die neue Abfahrtszeit und das Gleis auf.","ton":"Platform six for the seven fifty train. It will now leave at eight ten.","tipp":"Achte auf «now». Welcher Teil der Ansage bleibt unverändert?","erst":"Gleis 6, Abfahrt um 8.10 Uhr.","auch":"Der Zug fährt um zehn nach acht ab Gleis sechs.","grund":"«Seven fifty» war die ursprüngliche Zeit. Jetzt gilt «eight ten». Das Gleis hat sich nicht geändert."},
-      {"id":"franzoesisch-6-post-v1","nummer":0,"auftrag":"Sag Tag, Uhrzeit und den genauen Treffpunkt weiter.","ton":"Jeudi à quinze heures, on se retrouve devant le musée. La piscine est fermée.","tipp":"Hör auf «devant». Merke dir, vor welchem Gebäude ihr wartet.","erst":"Donnerstag um 15 Uhr vor dem Museum.","auch":"Wir treffen uns vor dem Museum. Am Donnerstag um drei Uhr nachmittags.","grund":"«Devant le musée» bedeutet vor dem Museum. Das Schwimmbad ist geschlossen."},
-      {"id":"franzoesisch-6-post-v1","nummer":1,"auftrag":"Wo und wann ist der Treffpunkt? Nenne den Tag, die Zeit und den genauen Ort.","ton":"Le parc est fermé. Finalement, on se retrouve vendredi à dix-huit heures devant la poste.","tipp":"Die Verabredung kommt nach «finalement». Achte auch auf das Wort vor «la poste».","erst":"Freitag um 18 Uhr vor der Post.","auch":"Wir treffen uns vor der Post, am Freitag um sechs Uhr abends.","grund":"«Vendredi» nennt den Freitag. «Dix-huit heures» meint 18 Uhr. Der Park ist geschlossen."}
+      {"id":"franzoesisch-6-post-v1","nummer":0,"auftrag":"Sag Tag, Uhrzeit und den genauen Treffpunkt weiter.","ton":"Jeudi à quinze heures devant le musée, ça te va ? La piscine est fermée.","tipp":"Hör auf «devant». Merke dir, vor welchem Gebäude ihr wartet.","erst":"Donnerstag um 15 Uhr vor dem Museum.","auch":"Wir treffen uns vor dem Museum. Am Donnerstag um drei Uhr nachmittags.","grund":"«Devant le musée» bedeutet vor dem Museum. Das Schwimmbad ist geschlossen."},
+      {"id":"franzoesisch-6-post-v1","nummer":1,"auftrag":"Wo und wann ist der Treffpunkt? Nenne den Tag, die Zeit und den genauen Ort.","ton":"Le parc est fermé. On avait dit jeudi. Finalement, on se retrouve vendredi à dix-huit heures devant la poste. Tu peux venir ?","tipp":"Die Verabredung kommt nach «finalement». Achte auch auf das Wort vor «la poste».","erst":"Freitag um 18 Uhr vor der Post.","auch":"Wir treffen uns vor der Post, am Freitag um sechs Uhr abends.","grund":"«On avait dit jeudi» erinnert an den alten Plan. Nach «finalement» gilt Freitag um 18 Uhr vor der Post."}
     ]
     """#
+}
+
+extension Postwechsel {
+    /// Rollenspiel nach der Übertragung. Die Varianten sind Beispiele,
+    /// keine Antwortschlüssel. Freie Entwürfe gehören nur der Ansicht.
+    public struct Antwort: Sendable {
+        public let auftrag, tipp, prüffrage: String
+        public let beispiele: [String]
+
+        fileprivate init(_ auftrag: String, _ tipp: String, _ a: String, _ b: String, _ prüffrage: String) {
+            self.auftrag = auftrag
+            self.tipp = tipp
+            self.beispiele = [a, b]
+            self.prüffrage = prüffrage
+        }
+    }
+
+    public var antwort: Antwort? {
+        guard aufgedeckt, let paar = Self.antworten[id], paar.indices.contains(nummer) else { return nil }
+        return paar[nummer]
+    }
+
+    private static let antworten: [String: [Antwort]] = [
+        "englisch-3-post-v1": [
+            Antwort("Der Schal gefällt dir. Frag freundlich, ob du ihn ausleihen darfst. Nenne seine Farbe.",
+                    "«Can I borrow» heisst «Darf ich ausleihen».",
+                    "Can I borrow the blue scarf, please?", "Please, can I borrow your blue scarf?",
+                    "Weiss dein Gegenüber, welche Farbe der Schal hat? Wie klingt deine Bitte freundlich?"),
+            Antwort("Sag freundlich zu und nenne die beiden Sachen mit ihren Farben.",
+                    "«Sure» heisst hier «Klar». Danach kannst du die Sachen nennen.",
+                    "Sure! A green ball and a white shirt.", "OK, I’ll pack the white shirt and the green ball.",
+                    "Hast du jedem Ding die passende Farbe gegeben?")
+        ],
+        "franzoesisch-3-post-v1": [
+            Antwort("Bitte freundlich um das Lineal. Nenne seine Farbe.",
+                    "«S’il te plaît» heisst «bitte» bei einem Kind.",
+                    "La règle rouge, s’il te plaît !", "Tu me prêtes la règle rouge, s’il te plaît ?",
+                    "Hast du das Lineal genannt und danach die Farbe? Wie klingt deine Bitte freundlich?"),
+            Antwort("Bedanke dich und sag, dass die Mütze dir gehört. Nenne die Farbe.",
+                    "«C’est ma» bedeutet hier «Das ist meine».",
+                    "Merci ! C’est ma casquette jaune.", "La casquette jaune, c’est la mienne. Merci !",
+                    "Ist klar, dass dir die gelbe Mütze gehört?")
+        ],
+        "englisch-4-post-v1": [
+            Antwort("Frag höflich nach, ob du die berichtigte Zahl der Tassen richtig verstanden hast.",
+                    "«Did you say» heisst «Hast du gesagt».",
+                    "Sorry, did you say sixteen cups?", "Excuse me, do we need sixteen cups?",
+                    "Fragst du nach der neuen Menge? Sprich das Ende von «sixteen» deutlich."),
+            Antwort("Sag zu und wiederhole zur Sicherheit die endgültige Bestellung.",
+                    "«I’ll bring» bedeutet «Ich bringe mit».",
+                    "Sure, I’ll bring four pens and eighty cards.", "OK! Eighty cards and four pens.",
+                    "Weiss die andere Person, wie viele Karten und wie viele Stifte du mitbringst?")
+        ],
+        "franzoesisch-4-post-v1": [
+            Antwort("Bitte höflich um eine Banane und beide Orangen.",
+                    "«Je voudrais» bedeutet «Ich hätte gern».",
+                    "Je voudrais une banane et deux oranges, s’il te plaît.", "Les deux oranges et une banane, s’il te plaît !",
+                    "Bestellst du nur eine Banane? Wie machst du deine Bitte freundlich?"),
+            Antwort("Bedanke dich und frag nach, ob du die Zahl der übrigen Tomaten richtig verstanden hast.",
+                    "«Il reste» sagt, was übrig ist.",
+                    "Merci ! Il reste trois tomates ?", "Il reste bien trois tomates ? Merci !",
+                    "Fragst du nach der Menge von jetzt oder nach der von früher?")
+        ],
+        "englisch-5-post-v1": [
+            Antwort("Bedanke dich für den Weg und frage, ob du an der Schule vorbeigehen sollst.",
+                    "«Do I go past» fragt, ob du an etwas vorbeigehst.",
+                    "Thanks! Do I go past the school?", "So I walk past the school, right? Thank you!",
+                    "Ist die Schule unterwegs oder dein Ziel?"),
+            Antwort("Bestätige den Weg und bedanke dich. Nenne Zwischenstation und Ziel.",
+                    "«To get to» erklärt, wohin du möchtest.",
+                    "So I walk past the bakery to get to the zoo. Thanks!", "Past the bakery and then to the zoo. Thank you!",
+                    "Kommt die Bäckerei vor dem Zoo? Wo hörst du den Dank?")
+        ],
+        "franzoesisch-5-post-v1": [
+            Antwort("Bedanke dich für die Einladung. Sage zu oder ab. Nenne Tag und Zeit.",
+                    "«Je viens» heisst «Ich komme». Mit «Je ne peux pas» sagst du, dass du nicht kannst.",
+                    "Merci ! Je viens mercredi à quinze heures.", "Merci, mais je ne peux pas venir mercredi à quinze heures.",
+                    "Sind Tag und Zeit klar? Kann man hören, ob du kommst?"),
+            Antwort("Der Tag hat sich geändert. Bedanke dich und sage für den neuen Termin zu oder ab.",
+                    "«Avec plaisir» heisst «sehr gerne». Zum Absagen kannst du mit «Merci, mais» beginnen.",
+                    "Avec plaisir, merci ! À lundi à dix-huit heures !", "Merci, mais lundi à dix-huit heures, je ne peux pas.",
+                    "Nennst du den neuen Tag und die Uhrzeit? Weiss die Gruppe, ob du dabei bist?")
+        ],
+        "englisch-6-post-v1": [
+            Antwort("Du fragst am Schalter höflich nach. Nenne die neue Abfahrtszeit und das Gleis.",
+                    "Mit «Excuse me» kannst du ein Gespräch beginnen.",
+                    "Excuse me, does the train leave at ten thirty from platform two?",
+                    "Platform two at half past ten, is that right? Thank you!",
+                    "Hast du nach der Zeit vor «instead of» gefragt? Ist das Gleis dabei?"),
+            Antwort("Jemand hat die Änderung verpasst. Sag freundlich, wann und wo der Zug jetzt abfährt.",
+                    "«Now» macht die Änderung deutlich.",
+                    "Don’t worry! It now leaves at eight ten from platform six.",
+                    "We still have time. The train leaves from platform six at ten past eight.",
+                    "Hast du die neue Zeit genannt und das Gleis beibehalten?")
+        ],
+        "franzoesisch-6-post-v1": [
+            Antwort("Bedanke dich für die Einladung. Sage zu oder ab. Nenne Tag, Zeit und Treffpunkt.",
+                    "«Merci pour l’invitation» ist ein Dank für die Einladung. Mit «devant» sagst du, wo ihr euch trefft.",
+                    "Merci pour l’invitation ! On se retrouve jeudi à quinze heures devant le musée.",
+                    "Merci, mais je ne peux pas venir jeudi à quinze heures devant le musée.",
+                    "Wissen die anderen, ob du kommst? Stehen Tag, Zeit und der Platz vor dem Gebäude in deiner Antwort?"),
+            Antwort("Antworte auf die geänderte Einladung. Bedanke dich und sage für den neuen Termin zu oder ab. Nenne auch den Ort.",
+                    "«Vendredi» steht nach «finalement». Was hat sich gegenüber dem ersten Plan geändert?",
+                    "Merci ! À vendredi à dix-huit heures devant la poste !",
+                    "Merci pour l’invitation, mais je ne peux pas venir vendredi à dix-huit heures devant la poste.",
+                    "Gelten in deiner Antwort der neue Tag, die neue Uhrzeit und der neue Ort? Ist deine Entscheidung klar?")
+        ]
+    ]
 }
