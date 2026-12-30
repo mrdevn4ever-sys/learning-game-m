@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](tagesempfehlung-775827c.md)
+
+1. Im freien Schreibblatt 0 eingeben und bestätigen. Zweites Feld leer entfernen. Die 0 bleibt bestätigt. Bei 07 «Beide Felder behalten» wählen, danach entfernen. Erneutes Hinzufügen lässt das zweite Feld leer. Den gleichen Weg mit einer Zeichnung, einer offenen Korrektur im ersten Feld und mit ausgeschalteter Erkennung prüfen.
+2. Mit dem Stift das zweite Feld ändern und die App während der Rückfrage verlassen. Beim Wiederöffnen bleiben die Felder bestehen, sofern das Blatt offen geblieben ist. Keine veraltete Rückmeldung darf die erste Ziffer ändern. Nach dem Schliessen des Blatts sind alle Zeichnungen weg. Bei grosser Schrift, mit VoiceOver, Schaltersteuerung und Tastatur beide Anordnungen durchgehen. Fokus nach Entfernung auf Ergebnis, offene Lesart, Stift oder Taste prüfen.
+3. Bei einer Kurzaufgabe, Station, Übung und Modulfrage einen kleinen Schritt auslösen. Danach eine Knacknuss ohne Angabe schliessen. Anschliessend «Ich konnte meinen Weg erklären» wählen. Der Grund für den kleinen Schritt bleibt sichtbar, beide Stufen sind wählbar. Bei passender Antwort und eigenem Übungswunsch erscheint der einfache Einstieg. Termin, Profilwechsel, Kantonswechsel und Wiederöffnung vergleichen.
+4. In Bern und Luzern die [14 betroffenen Sprachstationen](tagesempfehlung-775827c.json) in beiden Sprachfolgen prüfen. Besonders auf Pipos Steckbrief, die drei Zeiten im Zirkusprogramm, Satzanfänge und die beiden c in «cercle» achten. Hör- und Lesemodus sowie Vergleich nach Neustart einbeziehen.
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](lernzugang-ba9ea06.md)

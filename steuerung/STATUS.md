@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../docs/lehrplan/tagesempfehlung-775827c.md)
+
+Das freie Schreibblatt schützt die erste Ziffer beim Entfernen des zweiten Felds. Der Tagesvorschlag unterscheidet Antworten, eigene Angaben und Ablegen. 14 Sprachstationen wurden korrigiert. 285 lokale Python-Tests bestanden. Alle 2’746 bisherigen Testdefinitionen blieben erhalten. Die Vorzählung erfasst zusätzlich sechs Pakettests und einen UI-Fall. Die 323 Gerätefälle sind [zwölf Gruppen](werkzeuge/lernreise/ipadfolgen/README.md) zugeordnet.
+
+Die [ältere iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) lief um 15:06:37 UTC bei den neun Einstiegen für 3a9e342. Der neue Produktstand hat keinen eigenen GitHub-Lauf. Vor einem weiteren Auftrag das laufende Ergebnis auswerten, betroffene Schritte und offene Aufträge abgleichen. Die [Prüfvorlagen](werkzeuge/lernreise/sammelprobe/README.md) sind inaktiv. Für den Abgleich der Aufgabenansicht wurden 70, 950 und 99 gezählt. [Abnahme](../docs/lehrplan/abnahme.md) und Apple-Nachweise offen.
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../docs/lehrplan/lernzugang-ba9ea06.md)

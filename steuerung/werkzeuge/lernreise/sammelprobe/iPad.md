@@ -1,6 +1,14 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand ba9ea06 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-ba9ea06.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-ba9ea06.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 775827c die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-775827c.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-775827c.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../../../../docs/lehrplan/tagesempfehlung-775827c.md)
+
+Für 775827c sind die [neun Einstiege](../ipadfolgen/vorlagen/start-775827c.yml) und die [vollständige Reihe](../ipadfolgen/vorlagen/ipad-775827c.yml) mit dem Prüfplan ddf976c verbunden. Die Paketprüfung steht vor den neun Einstiegen und zwölf Gruppen. Die 15 Jobs enthalten 63 Shellprogramme. Der Schlussvergleich umfasst 323 Gerätefälle. Die zwölf Gruppen für ba9ea06 bleiben separat an ihre 322 Fälle gebunden.
+
+Die 102 lokalen Tests schliessen die Ablehnung geänderter Eingaben und doppelter Starts ein. Für den [einzelnen Linux-Lauf](README.md) gilt eine eigene Inhaltsprüfung. Vor der Wahl eines Ablaufs vorhandene Prüfergebnisse und offene Aufträge vergleichen. Diese Vorlagen führen selbst keine Tests auf GitHub aus.
 
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 

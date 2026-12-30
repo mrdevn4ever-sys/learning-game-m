@@ -1,5 +1,13 @@
 # Blocker
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../docs/lehrplan/tagesempfehlung-775827c.md)
+
+Die [ältere iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) betrifft einen anderen Produktstand. Für 775827c fehlen der offizielle Swift-Inventarwert sowie die tatsächliche Ausführung der Paket- und Gerätefälle. Die lokale Prüfung mit offener iPad-Arbeit verweigerte die Ausgabe. Die GitHub-Pflichtprüfungen und der historische Vergleich blieben unverändert.
+
+Der verfügbare GitHub-Zugang kann in beiden Projekten schreiben. Die unabhängige Prüfung braucht getrennte Berechtigungen. Die passende Signierberechtigung und der Zugriff auf App Store Connect sind nicht bestätigt. Es liegt kein Beleg für den verarbeiteten signierten internen TestFlight-Build vor.
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../docs/lehrplan/lernzugang-ba9ea06.md)

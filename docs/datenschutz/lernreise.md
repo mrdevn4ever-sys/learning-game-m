@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../lehrplan/tagesempfehlung-775827c.md)
+
+Das freie Schreibblatt hält die beiden Zeichnungen und die Kennung des zu entfernenden Felds im Arbeitsspeicher. Abbruch der Rückfrage belässt beide Felder. Beim Entfernen wird nur das zweite Feld ersetzt. Beim Verlassen des Blatts werden keine Zeichnungen in die Lernreise übernommen. Die Tagesempfehlung wird aus den bestehenden Schritten für das aktive Profil, den Kanton und die Klasse berechnet. Keine zusätzlichen gespeicherten Felder, Exporte oder Netzaufrufe. Die Geräteprüfung bei Unterbruch, Schliessen und Profilwechsel bleibt offen.
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../lehrplan/lernzugang-ba9ea06.md)

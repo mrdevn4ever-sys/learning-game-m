@@ -1,5 +1,27 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](tagesempfehlung-775827c.md)
+
+Die 13 Kriterien bleiben offen. Diese Entwicklungsbefunde gehören zum Produkt 775827c.
+
+| Nr. | Befund | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | 14 Sprachstationen in vier Profilen präzisiert. 285 kantonale Tageswege mit Klassen und Quellen abgeglichen. | Tiefe und fachliche Zuordnung aller Bereiche unabhängig prüfen. |
+| 2 | Der Tagesvorschlag nennt den beobachteten Anlass für einen kleinen Schritt auch nach einer eigenen Einschätzung. | Vollständiger Vergleich mit den tatsächlich sichtbaren Rückmeldungen. |
+| 3 | Reines Ablegen verdrängt keine begründete Empfehlung. In Pipos Porträt bleibt die Vorliebe offen. | Fälle ohne ausreichende Belege in allen Lernwegen prüfen. |
+| 4 | 285 lokale Python-Tests bestanden. Vorzählung mit 2’430 Paket-, 57 nativen und 266 UI-Tests. | Alle Pflichtjobs einschliesslich der offiziellen Swift-Messung für denselben Stand. |
+| 5 | Vier zusätzliche Sprachtests zeigen die früheren Fehler. | Beide Fehlerrichtungen verdeckt und unter den festgelegten Grenzen messen. |
+| 6 | 1’240 Veränderungen am Abgleich der Sprachhefte erkannt. | Unabhängiger Bildschirmabgleich und manipulierte App-Kandidaten. |
+| 7 | Zwei Pakettests zur Rücknahme des zweiten Ziffernfelds hinzugefügt. | Ausführung am Gerät und verdeckte Erkennungsprüfung nach Gruppen. |
+| 8 | Fokusziel nach Entfernen des zweiten Felds richtet sich nach dem ersten Feld. Test für «07» ergänzt. | Alle Zugangsarten und die Audits auf dem iPad. |
+| 9 | Tagesplan nutzt bestehende Ereignisse, Zeichnungen bleiben flüchtig. | Migration, Wiederherstellung, Löschen und Offlinebetrieb. |
+| 10 | [Rechte](../rechteverzeichnis.md) und [Datenfluss](../datenschutz/lernreise.md) fortgeschrieben. | Unabhängige Datenschutz- und Kinderkategorieprüfung. |
+| 11 | Gemeinsamer Schreibzugang in beiden Projekten. | Rollentrennung und Nachprüfung aller offenen schwerwiegenden Befunde. |
+| 12 | Sprachhefte und Antwortwerte mit den eingebauten Daten abgeglichen. | Vollständiges Beleginventar einschliesslich Text, Ton und Berichten. |
+| 13 | Die [ältere iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) betrifft 3a9e342. Kein Upload für 775827c. | Signierung, App Store Connect und bestätigte Verarbeitung des internen Kandidaten. |
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](lernzugang-ba9ea06.md)

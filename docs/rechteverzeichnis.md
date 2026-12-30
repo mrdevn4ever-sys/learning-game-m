@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](lehrplan/tagesempfehlung-775827c.md)
+
+24 Textfelder in bereits vorhandenen eigenen Sprachaufträgen angepasst. Die Texte zu den Ziffernfeldern und Tageszielen sowie die synthetischen Prüfbeispiele sind Eigenformulierungen. Die Swift-Fassungen der Sprachaufträge stammen aus den vier zugehörigen JSON-Dateien. Keine neuen Bilder, Tonaufnahmen, Fremdtexte oder Dienste. Die unabhängige Prüfung bleibt offen.
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](lehrplan/lernzugang-ba9ea06.md)

@@ -1,5 +1,11 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Tagesziele und Ziffern · 30. Dezember 2026
+
+[App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../../../../docs/lehrplan/tagesempfehlung-775827c.md)
+
+Die Gruppen enthalten zusammen 57 native und 266 UI-Fälle. In Gruppe zwölf kommt der Fall zum zweiten Ziffernfeld dazu. Die ersten neun Gruppen enthalten je 24 UI-Fälle, dann folgen 18, 17 und 15. Bei allen 322 bisherigen Fällen sind Prüfsumme, Gruppe und Testkennung unverändert. Der [Abgleich](nachpruefen.py) verlangt 323 unterschiedliche Fälle und den früheren Bestand von 249 gemessenen Fällen. Die 138 lokalen Tests nutzten ein vorgezähltes Inventar und nachgebildete Xcode-Ausgaben.
+
 ## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
 
 [App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../../../../docs/lehrplan/lernzugang-ba9ea06.md)

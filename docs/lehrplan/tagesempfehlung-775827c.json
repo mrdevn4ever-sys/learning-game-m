@@ -1,0 +1,290 @@
+{
+  "produkt": "775827cc498714f7cfccf4585a687d1f4a9487e7",
+  "baum": "ae2f124ae199cd39aad542a9d1c2d111a939bcfa",
+  "produktverzeichnis": "9955536fbbd0a48c0426527b6605117ed7b44388",
+  "vorher": "ba9ea062078e2a2f747af4a418a09e449751ac84",
+  "werkzeug": "ddf976c0ba0f055d59d5e28de917fb1efb54280d",
+  "vorlagen": "d3b0e382f6bf795972f5f8e9ff951129c59ef038",
+  "zugang": "Öffentliche Entwicklungsprüfung",
+  "freigabe": false,
+  "unabhängigeAbnahme": false,
+  "signiert": false,
+  "hochgeladen": false,
+  "neueLäufe": 0,
+  "aktiverAuftrag": {
+    "standAm": "2026-12-30T15:06:37.138Z",
+    "nummer": 52764742965,
+    "job": 163314184757,
+    "geprüft": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "schritt": 10,
+    "status": "in_progress"
+  },
+  "sprachen": {
+    "änderungen": [
+      {
+        "code": "FS1E.5.D.1.b",
+        "klasse": 5,
+        "felder": [
+          "beispiel",
+          "wechsel",
+          "pruefen"
+        ]
+      },
+      {
+        "code": "FS1E.6.A.1.c",
+        "klasse": 6,
+        "felder": [
+          "auftrag",
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS1E.6.C.1.b",
+        "klasse": 5,
+        "felder": [
+          "wechsel",
+          "pruefen"
+        ]
+      },
+      {
+        "code": "FS1F.2.A.2.a",
+        "klasse": 4,
+        "felder": [
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS1F.5.E.1.a",
+        "klasse": 3,
+        "felder": [
+          "schritt",
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS1F.5.E.2.b",
+        "klasse": 6,
+        "felder": [
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS2E.2.A.2.a",
+        "klasse": 5,
+        "felder": [
+          "warum"
+        ]
+      },
+      {
+        "code": "FS2E.5.E.1.a",
+        "klasse": 5,
+        "felder": [
+          "schritt"
+        ]
+      },
+      {
+        "code": "FS2F.2.A.1.c",
+        "klasse": 6,
+        "felder": [
+          "auftrag",
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS2F.2.B.1.a",
+        "klasse": 5,
+        "felder": [
+          "wissen",
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS2F.4.C.1.a",
+        "klasse": 6,
+        "felder": [
+          "wechsel",
+          "pruefen"
+        ]
+      },
+      {
+        "code": "FS2F.5.B.2.b",
+        "klasse": 6,
+        "felder": [
+          "auftrag",
+          "beispiel"
+        ]
+      },
+      {
+        "code": "FS2F.5.E.1.b",
+        "klasse": 6,
+        "felder": [
+          "warum"
+        ]
+      },
+      {
+        "code": "FS2F.5.E.2.a",
+        "klasse": 5,
+        "felder": [
+          "schritt",
+          "beispiel"
+        ]
+      }
+    ],
+    "sprachstationen": 201,
+    "kontrollfragen": 248,
+    "hilfen": 496,
+    "hefte": 12,
+    "gegenproben": 1240
+  },
+  "tagesziele": {
+    "ziele": 147,
+    "aufgabenpaare": 155,
+    "kantonaleWege": {
+      "LU": 142,
+      "BE": 143
+    }
+  },
+  "vorzählung": {
+    "aussage": "Zwei lokale Lesungen der Swift-Quellen. Die offizielle Ausführung und die Grammatikprüfung fehlen.",
+    "dateien": 214,
+    "sha256": "9a323e4ab690936ba32456ed1b92d7245411bf236f1fdc3d635ac5edb276f893",
+    "bisherigeMethodenUnverändert": 2746,
+    "packages": 2430,
+    "swiftdata": 57,
+    "ui": 266,
+    "zusätze": {
+      "packages": [
+        {
+          "definitionSha256": "3429de44af63bf4343b45ff5a6507f40c6e4ec7635d6c7d3736644357d07e362",
+          "file": "produkt/Packages/Tests/InputKitTests/SymbolSheetTests.swift",
+          "framework": "swift-testing",
+          "id": "InputKitTests.SymbolSheetTests.bothSheetsRetainTheFirstDigitWhenTheSecondFieldIsRemoved",
+          "module": "InputKitTests",
+          "name": "bothSheetsRetainTheFirstDigitWhenTheSecondFieldIsRemoved",
+          "suite": "SymbolSheetTests",
+          "testId": "SymbolSheetTests.bothSheetsRetainTheFirstDigitWhenTheSecondFieldIsRemoved"
+        },
+        {
+          "definitionSha256": "dcc944d305b1637f1eff5095298e51379903d3c587351525bb6a688c39fee3a6",
+          "file": "produkt/Packages/Tests/InputKitTests/SymbolSheetTests.swift",
+          "framework": "swift-testing",
+          "id": "InputKitTests.SymbolSheetTests.removingAnExtraFieldNeverConfirmsAnOpenFirstCorrection",
+          "module": "InputKitTests",
+          "name": "removingAnExtraFieldNeverConfirmsAnOpenFirstCorrection",
+          "suite": "SymbolSheetTests",
+          "testId": "SymbolSheetTests.removingAnExtraFieldNeverConfirmsAnOpenFirstCorrection"
+        },
+        {
+          "definitionSha256": "cf94f41ad4633b6616d76999648b436c9d554bec5d8e9e3caf5bff0c6828dd69",
+          "file": "produkt/Packages/Tests/TaskEngineTests/TagesimpulsTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.TagesimpulsTests.ablegenOhneEinschaetzungAendertKeinenBegruendetenVorschlag",
+          "module": "TaskEngineTests",
+          "name": "ablegenOhneEinschaetzungAendertKeinenBegruendetenVorschlag",
+          "suite": "TagesimpulsTests",
+          "testId": "TagesimpulsTests.ablegenOhneEinschaetzungAendertKeinenBegruendetenVorschlag"
+        },
+        {
+          "definitionSha256": "c4712cd7b53f5c0a981cb02e710d9ed0f59b54d57873b434497f8a5838e73eee",
+          "file": "produkt/Packages/Tests/TaskEngineTests/TagesimpulsTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.TagesimpulsTests.kurzaufgabeModulUndUebungswegBehaltenDenKonkretenGrund",
+          "module": "TaskEngineTests",
+          "name": "kurzaufgabeModulUndUebungswegBehaltenDenKonkretenGrund",
+          "suite": "TagesimpulsTests",
+          "testId": "TagesimpulsTests.kurzaufgabeModulUndUebungswegBehaltenDenKonkretenGrund"
+        },
+        {
+          "definitionSha256": "a20574f00dab040abee78037684932d8883eb65b0c4f7a3045ac2b81d4649e78",
+          "file": "produkt/Packages/Tests/TaskEngineTests/TagesimpulsTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.TagesimpulsTests.neuerTerminUndEigeneAngabeLoeschenKeinenFehlversuch",
+          "module": "TaskEngineTests",
+          "name": "neuerTerminUndEigeneAngabeLoeschenKeinenFehlversuch",
+          "suite": "TagesimpulsTests",
+          "testId": "TagesimpulsTests.neuerTerminUndEigeneAngabeLoeschenKeinenFehlversuch"
+        },
+        {
+          "definitionSha256": "b17078e88367c697b3672eb349b95e88394280456a9628229db581f0644086e8",
+          "file": "produkt/Packages/Tests/TaskEngineTests/TagesimpulsTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.TagesimpulsTests.uebungswunschUndNeueAntwortZaehlenInDerTatsaechlichenReihenfolge",
+          "module": "TaskEngineTests",
+          "name": "uebungswunschUndNeueAntwortZaehlenInDerTatsaechlichenReihenfolge",
+          "suite": "TagesimpulsTests",
+          "testId": "TagesimpulsTests.uebungswunschUndNeueAntwortZaehlenInDerTatsaechlichenReihenfolge"
+        }
+      ],
+      "swiftdata": [],
+      "ui": [
+        {
+          "definitionSha256": "b625663393e6bd4b5ffe272d6513fe00d456ab2eebdfdd8803898b66ebbd43a8",
+          "file": "produkt/App/ChnobelUITests/ReiseheftUITests.swift",
+          "framework": "xctest",
+          "id": "ChnobelUITests.ReiseheftUITests.testZweitesFeldEntfernenUndErsteZifferBehalten",
+          "module": "ChnobelUITests",
+          "name": "testZweitesFeldEntfernenUndErsteZifferBehalten",
+          "suite": "ReiseheftUITests",
+          "testId": "ReiseheftUITests.testZweitesFeldEntfernenUndErsteZifferBehalten"
+        }
+      ]
+    }
+  },
+  "gruppen": {
+    "bisherigeGerätefälleUnverändert": 322,
+    "ui": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      18,
+      17,
+      15
+    ],
+    "swiftdata": [
+      13,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "lokalePrüfung": {
+    "sprache": 14,
+    "tageswege": 8,
+    "textinventar": 7,
+    "jahresangaben": 7,
+    "lernzugang": 4,
+    "registrierung": 5,
+    "ipadfolgenMitVorzählungUndNachgebildetenErgebnissen": 138,
+    "sammelprobe": 102
+  },
+  "vorlagensummen": {
+    "start": "50c01ca5f5251d17cfaf87533738ceca1511f5e87f681a80453124b236608933",
+    "ipad": "f2c14aef2e816143df89679360edad9051a7c808251628aba171e727b855d89f",
+    "einzeln": "a810f41315d4baffaee636eb3309c9734450f5d745eecd3fbeb383226fa39a75"
+  },
+  "gitAuswahl": {
+    "produkt": 317,
+    "werkzeug": 372,
+    "vorlagen": 69
+  },
+  "aufgabenansicht": [
+    70,
+    950,
+    99
+  ],
+  "reiseheft": 9
+}
