@@ -97,6 +97,7 @@ public struct Lernreise: Equatable, Sendable {
         case modulAuslassenV1
         case beenden
         case fortsetzen(Int)
+        case pausenwechselV1(von: Int, zu: Int)
     }
 
     struct Schritt: Codable, Equatable, Sendable {
@@ -156,6 +157,35 @@ public struct Lernreise: Equatable, Sendable {
         pausen.first { r in
             !r.istModultest && r.kanton == kanton && r.stufe == stufe && r.vertiefung == vertiefung &&
             (fach == nil ? r.wiederholung : !r.wiederholung && r.karten.first?.fach == fach)
+        }
+    }
+
+    /// Eine angefangene Fachrunde hat Vorrang. Andernfalls darf auch
+    /// die erste Karte einer neuen Runde keinen offenen Versuch ersetzen.
+    public func passendePause(fach: Reisefach?, vertiefung: Bool = false) -> Runde? {
+        if let alt = pause(fach: fach, vertiefung: vertiefung) { return alt }
+        guard let fach, let r = pause(fach: nil), r.abgabe == nil,
+              let offen = r.karte, offen.fach == fach else { return nil }
+        let erste: Reisekarte?
+        if vertiefung {
+            erste = ReiseVertiefung.aktuell.first { $0.fach == fach && $0.stufe == stufe }
+        } else if fach == .mathematik {
+            erste = ReiseMathe.klassenfolge(stufe: stufe, ab: matheSeeds[stufe, default: 0])?.karten.first
+        } else {
+            erste = karten(fach: fach, grundkarten: ReiseKarten.aktuell).first
+        }
+        return erste?.id == offen.id ? r : nil
+    }
+
+    /// Nach dem Bestätigen kann die folgende Karte in einer anderen
+    /// Runde bereits offen sein. Bis dahin bleiben beide Runden spielbar.
+    public var pauseVorNächsterKarte: Runde? {
+        guard let r = runde, !r.istModultest, r.abgabe != nil,
+              r.karten.indices.contains(r.index + 1) else { return nil }
+        let id = r.karten[r.index + 1].id
+        return pausen.first {
+            $0.kanton == r.kanton && $0.stufe == r.stufe && !$0.istModultest &&
+            $0.abgabe == nil && $0.karte?.id == id
         }
     }
 
@@ -221,6 +251,11 @@ public struct Lernreise: Equatable, Sendable {
                           antworten: folge.map { karte.antworten[$0] },
                           richtig: folge.firstIndex(of: karte.richtig) ?? -1,
                           tipp: karte.tipp, grund: karte.grund)
+    }
+
+    private mutating func fachstart(_ karten: [Reisekarte], wiedergabe: Bool) -> Bool {
+        guard let erste = karten.first, wiedergabe || !pausierteSpielkarten.contains(erste.id) else { return false }
+        return starten(karten, wiederholung: false)
     }
 
     private mutating func starten(_ karten: [Reisekarte], wiederholung: Bool) -> Bool {
@@ -372,20 +407,20 @@ public struct Lernreise: Equatable, Sendable {
         case .klassenmathe:
             guard runde == nil, pause(fach: .mathematik) == nil,
                   let folge = ReiseMathe.klassenfolge(stufe: stufe, ab: matheSeeds[stufe, default: 0]),
-                  starten(folge.karten, wiederholung: false) else { return false }
+                  fachstart(folge.karten, wiedergabe: wiedergabe) else { return false }
             matheSeeds[stufe] = folge.danach
         case .vertiefen(let fach), .zusatzrunde(let fach):
             guard runde == nil, vertiefungsfächer.contains(fach),
                   pause(fach: fach, vertiefung: true) == nil else { return false }
             let quelle = aktion == .zusatzrunde(fach) ? ReiseVertiefung.aktuell : ReiseVertiefung.alle
             let neu = quelle.filter { $0.stufe == stufe && $0.fach == fach }
-            guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
+            guard neu.count == 3, fachstart(neu, wiedergabe: wiedergabe) else { return false }
         case .starten(let fach), .fachrunde(let fach):
             let aktuell = aktion == .fachrunde(fach)
             guard runde == nil, fächer.contains(fach), pause(fach: fach) == nil,
                   !aktuell || fach != .mathematik else { return false }
             let neu = karten(fach: fach, grundkarten: aktuell ? ReiseKarten.aktuell : ReiseKarten.alle)
-            guard neu.count == 3, starten(neu, wiederholung: false) else { return false }
+            guard neu.count == 3, fachstart(neu, wiedergabe: wiedergabe) else { return false }
             if fach == .mathematik { matheSeeds[stufe, default: 0] += 3 }
         case .kompass(let id):
             guard runde == nil, pause(fach: nil) == nil,
@@ -405,7 +440,17 @@ public struct Lernreise: Equatable, Sendable {
         case .fachwiederholenV2:
             guard runde == nil, pause(fach: nil) == nil,
                   starten(Array(fachmerkliste.prefix(3)), wiederholung: true) else { return false }
+        case .pausenwechselV1(let von, let zu):
+            // Ein einziger Journalschritt. Die bestätigte Seite bleibt erhalten,
+            // die angefangene Karte behält ihre erste Anzeige, Wahl und Hilfe.
+            guard var alt = runde, alt.nummer == von, pauseVorNächsterKarte?.nummer == zu,
+                  let i = pausen.firstIndex(where: { $0.nummer == zu }) else { return false }
+            alt.kartenstimme.unterbrechen()
+            runde = pausen.remove(at: i)
+            pausen.append(alt)
         case .fortsetzen(let nummer):
+            // Auch in älteren Heften mit gleichzeitig begonnenen Karten
+            // bleiben beide Versuche unter ihrer eigenen Nummer erreichbar.
             guard runde == nil, let i = pausen.firstIndex(where: { $0.nummer == nummer }) else { return false }
             let alt = pausen.remove(at: i)
             kanton = alt.kanton
@@ -429,7 +474,7 @@ public struct Lernreise: Equatable, Sendable {
                     guard aktuell.istModultest, aktuell.abgabe == nil else { return false }
                     aktuell.ausgelassen += 1
                 } else {
-                    guard aktuell.abgabe != nil else { return false }
+                    guard aktuell.abgabe != nil, wiedergabe || pauseVorNächsterKarte == nil else { return false }
                 }
                 aktuell.index += 1
                 aktuell.anzeigeSchritt = schritte.count

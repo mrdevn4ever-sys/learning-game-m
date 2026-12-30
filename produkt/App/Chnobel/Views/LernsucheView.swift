@@ -1586,14 +1586,14 @@ private struct FragekarteView: View {
             if faden.seite?.art == .bruchvergleich { Brotvergleich() }
             Text(faden.quelle).font(.footnote)
                 .accessibilityIdentifier("wissen-quelle")
-            if let k = faden.karte {
-                Wissensschalter(titel: "Woher weiss Chnobel das?", kennung: "wissen-herkunft", offen: $quelleOffen)
+            if let k = faden.karte, let fenster = faden.quellenfenster {
+                Wissensschalter(titel: fenster.titel, kennung: "wissen-herkunft", offen: $quelleOffen)
                 if quelleOffen {
-                    Text(k.beleg).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                    Text(fenster.text).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("wissen-beleg")
                         .accessibilityFocused(textFokus, equals: "wissen-beleg").id("wissen-beleg")
-                    Lesefenster(text: k.beleg, fach: .deutsch, ort: "wissen-beleg").buttonStyle(.borderless)
-                    Zielton(text: k.beleg, fach: .deutsch, freigegeben: true,
+                    Lesefenster(text: fenster.text, fach: .deutsch, ort: "wissen-beleg").buttonStyle(.borderless)
+                    Zielton(text: fenster.text, fach: .deutsch, freigegeben: true,
                             kennung: "wissen-beleg-ton", bezeichnung: "Lesetext zur Quelle") {}
                         .buttonStyle(.borderless)
                     Button { quellenweg = Quellenweg(k) } label: {
@@ -1886,7 +1886,7 @@ private struct Fragewechsel: View {
 
     var body: some View {
         Section("Mehr dazu") {
-            ForEach(faden.auswahl.filter { $0 != faden.sicht }, id: \.rawValue) { sicht in
+            ForEach(faden.weitereSichten, id: \.rawValue) { sicht in
                 Button { wählen(faden.wechseln(sicht)) } label: {
                     Label(sicht == .irrtum && faden.nachfrage != nil ? "Zur Frage im Text" : sicht.titel,
                           systemImage: sicht.symbol).frame(minHeight: 44)

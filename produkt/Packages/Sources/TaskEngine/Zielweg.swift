@@ -173,6 +173,9 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         public let kanton: Reisekanton
         public let start: Int64
         fileprivate let abschnitt: Int
+        // Nur ein vollständig mit der alten Kennung geführter Versuch darf
+        // einen früher erlaubten Kantonswechsel im Verlauf enthalten.
+        fileprivate var bisherNurV1: Bool
         public fileprivate(set) var auswahl = false
         public fileprivate(set) var zurückZurEingabe = false
         public fileprivate(set) var darstellung = false
@@ -388,13 +391,15 @@ public struct Zieljournal: Equatable, Sendable {
         if let b = spur.letzteAntwort(id.teil, kanton: kanton), proben[b.id]?.offen != nil { return false }
         if schritt == .beginnen {
             guard spur.offen[id.teil] == nil, spur.nächste(id.ziel, teil: id.teil) == id else { return false }
-            spur.offen[id.teil] = Zielweg.Versuch(id: id, kanton: kanton, start: jetzt, abschnitt: epoche)
+            spur.offen[id.teil] = Zielweg.Versuch(id: id, kanton: kanton, start: jetzt, abschnitt: epoche,
+                                                    bisherNurV1: übernahmeV1)
             spuren[id.ziel] = spur
             return true
         }
-        // Frühere Hefte konnten einen begonnenen Versuch nach einem
-        // Kantonswechsel fortschreiben. Nur deren Wiedergabe lässt das zu.
-        guard var v = spur.offen[id.teil], v.id == id, v.kanton == kanton || übernahmeV1 else { return false }
+        guard var v = spur.offen[id.teil], v.id == id,
+              v.kanton == kanton || (übernahmeV1 && v.bisherNurV1) else { return false }
+        // Ein fehlgeschlagener Schritt verwirft die lokale Kopie unverändert.
+        if !übernahmeV1 { v.bisherNurV1 = false }
         switch schritt {
         case .beginnen, .probeV1: return false
         case .grundlageV1(let zug):

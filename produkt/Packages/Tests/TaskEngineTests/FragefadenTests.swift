@@ -244,6 +244,13 @@ struct FragefadenTests {
                 let f = try #require(auskunft.faden, "\(frage.id)")
                 #expect(auskunft.fortsetzung && auskunft.lesefragen.isEmpty && auskunft.stellen.isEmpty)
                 #expect(f == start.wechseln(.warum) && f.wechseln(.irrtum) == start)
+                #expect(!f.weitereSichten.contains(.warum) && f.quellenfenster?.text == karte.beleg)
+                for sicht in [Fragefaden.Sicht.kurz, .anders, .irrtum, .zeigen] {
+                    let davor = start.wechseln(sicht)
+                    #expect(davor.weitereSichten.contains(.warum) && !davor.weitereSichten.contains(sicht))
+                    #expect(davor.quellenfenster?.titel == "Woher weiss Chnobel das?")
+                    #expect(davor.quellenfenster?.text == f.text)
+                }
                 #expect(f.nachfrage == frage && f.quelle == karte.herkunft && f.vergleich == nil)
                 #expect(f.text.hasPrefix(frage.frage + "\n\n") && f.text.contains(karte.beleg))
                 #expect(f.text.contains("Quelle des Lesetexts\n" + karte.quelle) && !f.text.contains("://"))
@@ -299,6 +306,12 @@ struct FragefadenTests {
         #expect(quelle.text.contains(karte.beleg) && !quelle.text.contains("Vermutung"))
         #expect(suche.auskunft("Ist das belegt?", nach: quelle).faden == nil)
         #expect(suche.auskunft("Warum?", nach: quelle).faden == mars.wechseln(.warum))
+        #expect(quelle.weitereSichten == Fragefaden.Sicht.allCases)
+        #expect(quelle.quellenfenster?.text == karte.beleg)
+        let erklärung = quelle.wechseln(.warum)
+        #expect(erklärung.text.contains(karte.warum) && erklärung.text != quelle.text)
+        #expect(!erklärung.weitereSichten.contains(.warum))
+        #expect(erklärung.quellenfenster?.text == karte.beleg)
         let f = try #require(suche.auskunft("Hat die Schweiz 24 Kantone?").faden)
         for text in ["Wo steht das nicht?", "Wo steht das? Und Bern?", "Wo steht das im Text 2?",
                      "Wo steht das im Text + 1?", "Ist das eine Vermutung über den Mars?", "Wo? Steht das?"] {

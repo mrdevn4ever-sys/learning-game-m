@@ -153,6 +153,12 @@ struct ZielabstandTests {
                         for schritt in schritte {
                             let ok = kopie.anwenden(.zielwegV2(id, schritt), zeit: 0)
                             #expect(!ok && kopie == vor)
+                            if !alt || auswahl {
+                                // Auch ein später zugespielter V1-Schritt darf bei einem
+                                // neuen oder bereits übernommenen Blatt nichts ändern.
+                                let rückgriff = kopie.anwenden(.zielwegV1(id, schritt), zeit: 0)
+                                #expect(!rückgriff && kopie == vor)
+                            }
                         }
                         try setze(&kopie, .profil(ort, 1), 102)
                         #expect(kopie.weiterlernen.map(\.weg) == [.ziel(id)])
@@ -162,6 +168,12 @@ struct ZielabstandTests {
                         #expect(b.versuch.kanton == ort && b.kanton == ort)
                         #expect(b.versuch.hilfe == auswahl && kopie.weiterlernen.isEmpty)
                         #expect(kopie.zieljournal.imAktuellenAbschnitt(b))
+                        var geladen = Lernreise()
+                        for schritt in kopie.schritte {
+                            let ok = geladen.wiedergeben(schritt)
+                            try #require(ok)
+                        }
+                        #expect(geladen == kopie)
                     }
                 }
             }

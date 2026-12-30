@@ -1503,7 +1503,7 @@ struct LernreiseView: View {
     }
 
     private func fachKnopf(_ fach: Reisefach) -> some View {
-        let fortsetzen = heft.pause(fach: fach, vertiefung: vertiefung) != nil
+        let fortsetzen = heft.passendePause(fach: fach, vertiefung: vertiefung) != nil
         return Button { starten(fach) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
@@ -1575,12 +1575,24 @@ struct LernreiseView: View {
                     .accessibilityIdentifier("lernreise-rechenspur")
                 lernstimmen.tasten("Deine Wahl prüfen", tipp, karte)
             }
-            Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
-                stoppen()
-                ändern(.weiter)
+            if let pause = heft.pauseVorNächsterKarte {
+                Text("Die nächste Karte hast du in einer anderen Runde angefangen. Deine Antwort hier bleibt gespeichert.")
+                Button {
+                    stoppen()
+                    ändern(.pausenwechselV1(von: runde.nummer, zu: pause.nummer))
+                } label: {
+                    Label("Angefangene Karte fortsetzen", systemImage: "play.circle.fill").frame(minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-pausenwechsel")
+            } else {
+                Button(runde.index + 1 == runde.karten.count ? "Runde abschliessen" : "Nächste Karte") {
+                    stoppen()
+                    ändern(.weiter)
+                }
+                .buttonStyle(.borderedProminent).controlSize(.large)
+                .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-weiter")
             }
-            .buttonStyle(.borderedProminent).controlSize(.large)
-            .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-weiter")
         } else {
             if karte.fach == .mathematik {
                 let art = Rechenwahl.stellen(unter: karte.antworten)
@@ -1768,7 +1780,7 @@ struct LernreiseView: View {
     private func starten(_ fach: Reisefach?) {
         stoppen()
         let extra = fach != nil && vertiefung
-        if let runde = heft.pause(fach: fach, vertiefung: extra) { ändern(.fortsetzen(runde.nummer)) }
+        if let runde = heft.passendePause(fach: fach, vertiefung: extra) { ändern(.fortsetzen(runde.nummer)) }
         else if let fach, extra { ändern(.zusatzrunde(fach)) }
         else if fach == .mathematik { ändern(.klassenmathe) }
         else if let fach { ändern(.fachrunde(fach)) }

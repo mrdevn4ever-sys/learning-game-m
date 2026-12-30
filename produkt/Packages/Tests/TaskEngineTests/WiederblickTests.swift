@@ -550,4 +550,196 @@ struct WiederblickTests {
             #expect(neu.pausen == h.pausen && neu.verlauf == h.verlauf)
         }
     }
+
+    private func gespielt(_ start: Lernreise.Aktion, tipp: Int? = nil, alle: Bool = false) throws -> Lernreise {
+        var h = Lernreise()
+        try schritt(&h, start)
+        while let k = h.runde?.karte {
+            if alle || h.runde?.index == tipp { try schritt(&h, .tipp) }
+            try schritt(&h, .wählen(k.richtig))
+            try schritt(&h, .prüfen)
+            try schritt(&h, .weiter)
+        }
+        try schritt(&h, .beenden)
+        return h
+    }
+
+    private func geladenesSpiel(_ h: Lernreise) throws -> Lernreise {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let speicher = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        var kopie = Lernreise()
+        for s in h.schritte {
+            let vor = kopie
+            let akzeptiert = kopie.wiedergeben(s)
+            try #require(akzeptiert)
+            try speicher.speichern(kopie, nach: vor)
+        }
+        let geladen = try speicher.laden()
+        #expect(geladen == h)
+        return geladen
+    }
+
+    @Test func fachstartSetztOffeneWiederholungBeiGleicherErsterKarteFort() throws {
+        for extra in [false, true] {
+            let fach: Reisefach = extra ? .musik : .deutsch
+            let start: Lernreise.Aktion = extra ? .zusatzrunde(fach) : .fachrunde(fach)
+            // Deutsch beginnt nach zwei Runden bei Karte 3. Musik behält die Reihenfolge.
+            let index = extra ? 0 : 2
+            for kompass in [false, true] {
+                var h = try gespielt(start, tipp: index)
+                try #require(h.verlauf.count == 3)
+                let k = h.verlauf[index].karte
+                try schritt(&h, kompass ? .kompass(k.id) : .fachwiederholenV2, 120)
+                try schritt(&h, .tipp, 122)
+                try schritt(&h, .wählen(1), 124)
+                let offen = try #require(h.runde)
+                try schritt(&h, .beenden, 130)
+                #expect(h.passendePause(fach: fach, vertiefung: extra) == offen)
+                #expect(h.passendePause(fach: fach, vertiefung: !extra) == nil)
+                let vor = h
+                let neu = h.anwenden(start, zeit: 0)
+                #expect(!neu && h == vor)
+                var dort = h
+                try schritt(&dort, .profil(.bern, 1), 140)
+                #expect(dort.passendePause(fach: fach, vertiefung: extra) == nil)
+                try schritt(&dort, start, 145)
+                #expect(dort.runde?.karte?.id == k.id && dort.runde?.tipp == false)
+                try schritt(&h, .fortsetzen(offen.nummer), 160)
+                #expect(h.kanton == .luzern && h.runde == offen)
+                try schritt(&h, .prüfen, 162)
+                #expect(h.verlauf.last?.mitTipp == true && h.verlauf.last?.wahl == 1)
+                #expect(h.verlauf.last?.anzeigeSchritt == offen.anzeigeSchritt)
+                try schritt(&h, .beenden, 165)
+                #expect(h.passendePause(fach: fach, vertiefung: extra) == nil)
+                try schritt(&h, start, 170)
+                #expect(h.runde?.karte?.id == k.id && h.runde?.abgabe == nil)
+            }
+        }
+    }
+
+    private func vorWechsel(_ start: Lernreise.Aktion) throws -> Lernreise {
+        var h = try pausierteRunde(start, mitTipp: false)
+        let r = try #require(h.pausen.first)
+        let jetzt = 100 + tag
+        try schritt(&h, .kompass(r.karten[1].id), jetzt)
+        try schritt(&h, .tipp, jetzt)
+        try schritt(&h, .wählen(2), jetzt)
+        try schritt(&h, .beenden, jetzt)
+        try schritt(&h, .fortsetzen(r.nummer), jetzt)
+        try schritt(&h, .wählen(0), jetzt)
+        #expect(h.pauseVorNächsterKarte == nil)
+        let nummer = h.rundenZahl
+        let zuFrüh = h.anwenden(.pausenwechselV1(von: r.nummer, zu: nummer), zeit: jetzt)
+        #expect(!zuFrüh)
+        try schritt(&h, .prüfen, jetzt)
+        return h
+    }
+
+    @Test func weiterUndFortsetzenBewahrenBeideRundenUndDieErsteAnzeige() throws {
+        for start in [Lernreise.Aktion.fachrunde(.deutsch), .zusatzrunde(.musik)] {
+            var h = try vorWechsel(start)
+            let alt = try #require(h.runde)
+            let offen = try #require(h.pausen.first)
+            #expect(h.pauseVorNächsterKarte == offen)
+            let wechsel = Lernreise.Aktion.pausenwechselV1(von: alt.nummer, zu: offen.nummer)
+            for a in [Lernreise.Aktion.weiter, .fortsetzen(offen.nummer),
+                      .pausenwechselV1(von: 0, zu: offen.nummer), .pausenwechselV1(von: alt.nummer, zu: 0)] {
+                let vor = h
+                let erlaubt = h.anwenden(a, zeit: 0)
+                #expect(!erlaubt && h == vor)
+            }
+            let jetzt = 200 + tag
+            try schritt(&h, .beenden, jetzt)
+            try schritt(&h, .profil(.bern, 2), jetzt)
+            try schritt(&h, .fortsetzen(alt.nummer), jetzt)
+            #expect(h.kanton == .luzern && h.stufe == 1 && h.pauseVorNächsterKarte == offen)
+            let vor = h
+            try schritt(&h, wechsel, jetzt)
+            #expect(h.runde == offen && h.pausen == [alt] && h.verlauf == vor.verlauf)
+            #expect(h.schritte.count == vor.schritte.count + 1 && h.rundenZahl == vor.rundenZahl)
+            let wiederholt = h.anwenden(wechsel, zeit: jetzt)
+            #expect(!wiederholt)
+            h = try geladenesSpiel(h)
+            try schritt(&h, .prüfen, jetzt)
+            #expect(h.verlauf.last?.anzeigeSchritt == offen.anzeigeSchritt)
+            #expect(h.verlauf.last?.mitTipp == true && h.verlauf.last?.wahl == 2)
+            try schritt(&h, .weiter, jetzt)
+            try schritt(&h, .beenden, jetzt)
+            #expect(h.weiterlernen.map(\.weg) == [.runde(alt.nummer)])
+            #expect(h.weiterlernen.first?.hinweis.contains("geprüft") == true)
+            try schritt(&h, .fortsetzen(alt.nummer), jetzt)
+            #expect(h.runde == alt && h.pauseVorNächsterKarte == nil)
+            try schritt(&h, .weiter, jetzt)
+            #expect(h.runde?.index == 1 && h.pausen.isEmpty && h.verlauf.count == vor.verlauf.count + 1)
+        }
+    }
+
+    @Test func wiederholungTrifftBeimWeiterblaetternAufPausierteFachkarte() throws {
+        var h = try gespielt(.fachrunde(.deutsch), alle: true)
+        try schritt(&h, .fachwiederholenV2)
+        let wieder = try #require(h.runde)
+        try #require(wieder.karten.count == 3)
+        try schritt(&h, .tipp)
+        try schritt(&h, .beenden)
+        // In der Wiederholung liegt Karte 1 offen. Die Fachrunde darf bei Karte 3 beginnen.
+        #expect(h.passendePause(fach: .deutsch) == nil)
+        try schritt(&h, .fachrunde(.deutsch))
+        try schritt(&h, .tipp)
+        try schritt(&h, .wählen(1))
+        try schritt(&h, .beenden)
+        let fach = try #require(h.pausen.last)
+        #expect(fach.karte?.id == wieder.karten[2].id)
+        try schritt(&h, .fortsetzen(wieder.nummer))
+        try schritt(&h, .wählen(0))
+        try schritt(&h, .prüfen)
+        #expect(h.pauseVorNächsterKarte == nil)
+        try schritt(&h, .weiter)
+        try schritt(&h, .wählen(0))
+        try schritt(&h, .prüfen)
+        #expect(h.pauseVorNächsterKarte == fach)
+        let vor = h
+        let erlaubt = h.anwenden(.weiter, zeit: 0)
+        #expect(!erlaubt && vor == h)
+        try schritt(&h, .pausenwechselV1(von: wieder.nummer, zu: fach.nummer))
+        #expect(h.runde == fach && h.pausen.first == vor.runde)
+        #expect(h.runde?.tipp == true && h.runde?.wahl == 1)
+        try schritt(&h, .beenden)
+        h = try geladenesSpiel(h)
+        #expect(h.weiterlernen.map(\.weg) == [.runde(fach.nummer), .runde(wieder.nummer)])
+    }
+
+    @Test func historischeDoppelstartsUndWeiterBleibenImSpeicherLesbar() throws {
+        for start in [Lernreise.Aktion.zusatzrunde(.musik), .fachrunde(.deutsch)] {
+            var h = try gespielt(start)
+            try #require(h.verlauf.count == 3)
+            let id = h.verlauf[start == .fachrunde(.deutsch) ? 2 : 0].karte.id
+            try schritt(&h, .kompass(id))
+            try schritt(&h, .tipp)
+            try schritt(&h, .beenden)
+            let offen = try #require(h.pausen.first)
+            let alt = h.wiedergeben(.init(aktion: start, zeit: 120, karte: nil))
+            try #require(alt)
+            let zweit = try #require(h.runde)
+            #expect(zweit.karte?.id == id && !zweit.tipp)
+            try schritt(&h, .beenden, 121)
+            h = try geladenesSpiel(h)
+            #expect(h.pausen == [offen, zweit])
+            for r in [offen, zweit] {
+                var kopie = h
+                try schritt(&kopie, .fortsetzen(r.nummer), 123)
+                #expect(kopie.runde == r && kopie.pausen.count == 1)
+                #expect(kopie.pausen.first?.nummer != r.nummer)
+            }
+        }
+        var w = try vorWechsel(.zusatzrunde(.musik))
+        let b = try #require(w.pauseVorNächsterKarte)
+        let vor = w
+        let falsch = w.wiedergeben(.init(aktion: .weiter, zeit: 130 + tag, karte: b.karte?.id))
+        #expect(!falsch && w == vor)
+        let früher = w.wiedergeben(.init(aktion: .weiter, zeit: 130 + tag, karte: vor.runde?.karte?.id))
+        try #require(früher)
+        w = try geladenesSpiel(w)
+        #expect(w.runde?.karte?.id == b.karte?.id && w.runde?.tipp == false && w.pausen == [b])
+    }
 }

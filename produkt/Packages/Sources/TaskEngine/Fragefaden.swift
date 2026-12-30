@@ -403,6 +403,22 @@ public struct Fragefaden: Sendable, Equatable {
         return sichten + [.zeigen]
     }
 
+    /// Die reine Textstelle belegt die Herkunft. Die Erklärung zum Thema
+    /// bleibt auch dann über «Warum?» erreichbar, wenn beide die Sicht teilen.
+    public var weitereSichten: [Sicht] {
+        nurLesetext ? auswahl : auswahl.filter { $0 != sicht }
+    }
+
+    /// Bei einer gewählten Frage erklärt der Schalter genau diese Frage.
+    /// Ist die Quelle schon sichtbar, kann der Lesetext einzeln geübt werden.
+    public var quellenfenster: (titel: String, text: String)? {
+        guard let karte else { return nil }
+        if nurLesetext || (nachfrage != nil && sicht == .warum) {
+            return ("Nur den Text lesen und üben", karte.beleg)
+        }
+        return ("Woher weiss Chnobel das?", nachfrage?.mitQuelle(karte) ?? karte.beleg)
+    }
+
     public init(_ karte: Wissenskarte, sicht: Sicht = .kurz) {
         self.karte = karte
         self.sicht = sicht

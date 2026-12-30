@@ -92,7 +92,8 @@ extension Lernreise {
     /// Heft bleibt eindeutig, auch wenn die Geräteuhr verstellt wurde.
     mutating func merke(_ aktion: Aktion, karteOffen: Bool) {
         switch aktion {
-        case .beenden:
+        case .beenden, .pausenwechselV1:
+            if case .pausenwechselV1(_, let zu) = aktion { unterbrüche[.runde(zu)] = nil }
             guard karteOffen, let b = pausen.last, let k = b.karte else { return }
             let art = b.istModultest ? "Modultest" : b.wiederholung ? "Wiederholen" :
                 b.vertiefung ? "Vertiefen" : "Karten"
