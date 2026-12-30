@@ -35,7 +35,11 @@ python3 -B steuerung/werkzeuge/lernreise/sammelprobe/bestand.py "$VORLAGE" "$INV
 
 Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Einzelvorlage für da9fc87](vorlagen/lernheft-da9fc87.yml) enthält diese Prüfung. Sie ist inaktiv. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
 
-Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung. Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
+Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung.
+
+Auch nach einer übergebenen Acht-Job-Vorlage erkennt die Einzelprüfung das identische Inventar. Die drei zusätzlichen Variablen `PRODUKT`, `WERKZEUG` und `WERKZEUGE` dürfen dafür nur die übliche Ergänzung des Gesamtplans sein. Bei einem direkten Zugriff des Jobs auf diese Namen, anderen Varianten oder abweichenden Schritten muss der Unterschied geprüft werden. Eine Matrix ist in den vorbereiteten Linux-Vorlagen ausgeschlossen. So wird aus einem Einzelauftrag keine unbemerkte Serie. Diese Schutzmassnahmen ergänzen den historischen Vergleich. Aus den Laufdaten vom 29. Dezember folgt keine Matrix als Ursache.
+
+Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
 
 ## Testbestand vor dem Start vergleichen
 
