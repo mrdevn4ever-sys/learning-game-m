@@ -5,6 +5,43 @@ import Testing
 
 @MainActor
 struct ProfilverwaltungTests {
+    @Test func alleVierStartkartenSindUnabhaengigVomSichtbarenAusschnittVorhanden() {
+        let ziele: [Heftseite] = [.rechnen, .lesen, .zeigen, .schreiben]
+        for breite in [Double.nan, -.infinity, .infinity, -20, 0, 1, 180, 280, 487.9, 488, 960, 993.9, 994, 1120] {
+            for gross in [false, true] {
+                let tafel = Hefttafel(breite: breite, grosseSchrift: gross)
+                #expect(tafel.zeilen.flatMap { $0 } == ziele)
+                #expect(tafel.zeilen.last?.last == .schreiben)
+                if gross || !breite.isFinite || breite < 488 {
+                    #expect(tafel.zeilen == [[.rechnen], [.lesen], [.zeigen], [.schreiben]])
+                } else if breite < 994 {
+                    #expect(tafel.zeilen == [[.rechnen, .lesen], [.zeigen, .schreiben]])
+                } else {
+                    #expect(tafel.zeilen == [ziele])
+                }
+            }
+        }
+    }
+
+    @Test func startkartenBleibenBeimDrehenUndVergroessernGeordnet() {
+        // Je 34 Punkte Rand. Unter 994 Punkten Platz keine einzelne
+        // vierte Karte auf einer eigenen Zeile.
+        let quer = Hefttafel(breite: 1024 - 68, grosseSchrift: false)
+        let hoch = Hefttafel(breite: 768 - 68, grosseSchrift: false)
+        let geteilt = Hefttafel(breite: 375 - 36, grosseSchrift: false)
+        let gross = Hefttafel(breite: 1120, grosseSchrift: true)
+        #expect(quer == hoch && geteilt == gross)
+        #expect(quer.zeilen.map(\.count) == [2, 2])
+        #expect(geteilt.zeilen.map(\.count) == [1, 1, 1, 1])
+        #expect(Hefttafel(breite: 1120, grosseSchrift: false).zeilen.map(\.count) == [4])
+        for breite in 0...1120 {
+            let tafel = Hefttafel(breite: Double(breite), grosseSchrift: false)
+            for zeile in tafel.zeilen where zeile.count > 1 {
+                #expect(zeile.count * 235 + (zeile.count - 1) * Hefttafel.abstand <= breite)
+            }
+        }
+    }
+
     private func ordner() throws -> URL {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)

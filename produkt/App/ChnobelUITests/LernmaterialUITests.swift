@@ -2206,8 +2206,17 @@ final class LernmaterialUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft", "--uitest-ohne-erkennung"]
+        print("ChnobelEinstieg1|start")
         app.launch()
+        app.prüfeReiseheftStart()
         let elemente = app.descendants(matching: .any)
+        // Vor dem Scrollen müssen alle vier Tasten eindeutig vorhanden sein.
+        for id in ["station-rechnen", "station-lesen", "station-zeigen", "station-schreiben"] {
+            let tasten = app.buttons.matching(identifier: id)
+            XCTAssertTrue(tasten.firstMatch.waitForExistence(timeout: 8), id)
+            XCTAssertEqual(tasten.count, 1, id)
+            XCTAssertTrue(tasten.firstMatch.isEnabled, id)
+        }
         tippe("station-schreiben", app)
         let feld = finde("blatt-feld", app)
         let oben = feld.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.18))

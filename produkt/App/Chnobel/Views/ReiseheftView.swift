@@ -16,7 +16,10 @@ private extension View {
     /// geöffnete Seite oder ihren Entwurf aus dem Ansichtsbaum zu entfernen.
     func reiseheftVerdecken(_ verdeckt: Bool) -> some View {
         privacySensitive()
-            .accessibilityHidden(verdeckt)
+            // Den Schutz nur ausserhalb der aktiven Szene auf den
+            // gesamten Navigationsbaum anwenden. Die einzelnen Symbole
+            // behalten ihre eigenen Sichtbarkeitsregeln.
+            .accessibilityHidden(true, isEnabled: verdeckt)
             .allowsHitTesting(!verdeckt)
             .overlay {
                 if verdeckt {
@@ -121,6 +124,7 @@ struct ReiseheftView: View {
     @State private var loaded = false
     @State private var basis: URL?
     @State private var erstmalsAktiv = false
+    @State private var tafel = Hefttafel(breite: 0, grosseSchrift: false)
     @State private var ladeID = UUID()
     private var ladeauftrag: UUID? {
         !loaded && warning == nil && phase == .active ? ladeID : nil
@@ -328,11 +332,23 @@ struct ReiseheftView: View {
         panorama
 
         Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
-                  alignment: .leading, spacing: 18) {
-            ForEach(Station.allCases.filter { $0 != .lernreise }, id: \.self) { station in
-                page(station)
+        // Vier Ziele genügen. Auch die letzte Zeile soll bereits vor
+        // der ersten Wischgeste für die Bedienungshilfen vorhanden sein.
+        let abstand = CGFloat(Hefttafel.abstand)
+        Grid(alignment: .topLeading, horizontalSpacing: abstand, verticalSpacing: abstand) {
+            ForEach(tafel.zeilen, id: \.self) { zeile in
+                GridRow {
+                    ForEach(zeile, id: \.self) { station in
+                        page(station)
+                    }
+                }
             }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onGeometryChange(for: Hefttafel.self) { [gross = untereinander] rahmen in
+            Hefttafel(breite: Double(rahmen.size.width), grosseSchrift: gross)
+        } action: { neu in
+            tafel = neu
         }
     }
 
@@ -381,6 +397,7 @@ struct ReiseheftView: View {
         return anordnung {
             Label("Chnobel", systemImage: "book.closed.fill").font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("heft-titel")
             if !untereinander { Spacer() }
             HStack(spacing: 12) {
                 if bereit {

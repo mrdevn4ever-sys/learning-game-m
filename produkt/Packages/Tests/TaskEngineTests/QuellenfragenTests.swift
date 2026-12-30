@@ -447,7 +447,7 @@ struct QuellenfragenTests {
             #expect(tipps.count == 1)
             geprüft += 1
         }
-        #expect(geprüft == 120 && ergänzt == 12)
+        #expect(geprüft == 120 && ergänzt == 28)
     }
 
     @Test func lesefrageMitDreherErstNachBestaetigungBeantworten() throws {
@@ -557,5 +557,85 @@ struct QuellenfragenTests {
             #expect(Quellenweg.fragevorschläge("Wirft der Mond " + wort + " zurück?").isEmpty)
         }
         #expect(Quellenweg.fragevorschläge("Hat die Schweiz 26 Kantnoe?") == ["Hat die Schweiz 26 Kantone?"])
+    }
+
+    @Test func gegenbelegeErklaerenDenUnterschiedAnDerPassendenTextstelle() throws {
+        let stellen = [
+            ("natur-tag", "tägliche Drehung der Erde um ihre Achse vom jährlichen Umlauf um die Sonne", "jeden Tag um ihre Achse"),
+            ("technik-hebel", "Produkt aus Kraft und Hebelarm auf jeder Seite", "Kraft mal Länge des Hebelarms"),
+            ("weltall-mars", "Oxidation eisenhaltiger Minerale im Boden", "Eisen in Mineralen im Boden"),
+            ("karte-legende", "Signaturen, Farben und Abkürzungen", "Kartenzeichen und Abkürzungen"),
+            ("zahlreihe-primzahl", "natürliche Zahlen über eins", "nur einen positiven Teiler"),
+            ("flaeche-rechteck", "Produkt aus Länge und Breite in derselben Einheit", "multiplizierst du Länge und Breite"),
+            ("flaeche-dreieck", "durch die Diagonale gewonnenes Dreieck besitzt die Hälfte der Fläche", "je der Hälfte der Fläche"),
+            ("rund-radius", "Verbindung vom Mittelpunkt zur Kreislinie", "nur das andere liegt auf der Kreislinie"),
+            ("daten-anzahl", "Anzahl der Beobachtungen, auf die ein bestimmtes Ergebnis zutrifft", "jeden Treffer genau einmal"),
+            ("wortart-verb", "Einzahl oder Mehrzahl gemeint ist", "das Subjekt in der Einzahl oder Mehrzahl steht"),
+            ("wortart-adjektiv", "mit einem Verb wie «sein» stehen", "nach «ist» ganz am Ende"),
+            ("wortbau-grundwort", "die Grundbedeutung vor. Der linke schränkt sie ein", "der linke Teil grenzt sie näher ein"),
+            ("sinn-synonym", "wenn ihre Bedeutungen gleich oder ähnlich genug sind", "ihre Bedeutungen dort ähnlich genug sind"),
+            ("sinn-doppelt", "sprachlichen Form überein, bezeichnen jedoch unterschiedliche Dinge", "gleiche Form und verschiedene Bedeutungen"),
+            ("luzern-spreuerbruecke", "Name mit der Spreu aus den Mühlen erklärt", "Spreu aus den Mühlen"),
+            ("seen-genfersee", "fliesst bei Genf weiter in Richtung Mittelmeer", "fliesst bei Genf weiter")
+        ]
+        #expect(Set(stellen.map { $0.0 }).count == 16)
+        for (id, stelle, kern) in stellen {
+            let k = try #require(Wissensbibliothek.nachID[id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .widerspricht })
+            let ja = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .belegt })
+            #expect(k.beleg.contains(stelle) && n.belegt.contains(kern) && n.belegt != ja.belegt, "\(id)")
+            #expect(n.belegt.count < k.beleg.count && n.belegt.filter { $0 == "." }.count == 1)
+            for suche in [Self.be, Self.lu] {
+                let f = try #require(suche.auskunft(n.frage).faden)
+                #expect(f.nachfrage == n && f.text.contains(kern), "\(id)")
+                #expect(f.wechseln(.kurz).text.contains(kern) && f.wechseln(.anders).text.contains(kern))
+                #expect(f.wechseln(.warum).text.contains(stelle) && f.quelle == k.herkunft)
+            }
+        }
+    }
+
+    @Test func offeneAngabeLaesstSichMitDemVorgeschlagenenSchrittPruefen() throws {
+        let stellen = [
+            ("natur-schatten", "Massstab der Zeichnung", "mit dem Massstab um"),
+            ("kultur-klickkoeder", "Zahl der Klicks", "aller Aufrufe"),
+            ("geschichte-frauenstimmrecht", "Teilnehmerzahl", "das Dorf einzeln"),
+            ("wald-laub", "über acht Wochen", "Ende der achten Woche"),
+            ("tierwelt-storch", "ganzen Winter", "Beginn bis zum Ende des Winters"),
+            ("zahlreihe-teiler", "Die 24 kennen wir schon", "positive ganze Zahl"),
+            ("zahlreihe-primzahl", "letzte Zahl der ersten Zeile", "zwei verschiedene positive Teiler"),
+            ("flaeche-rand", "beiden Seitenlängen", "verdopple das Ergebnis"),
+            ("flaeche-dreieck", "eines passenden Rechtecks", "derselben Grundseite und Höhe"),
+            ("rund-radius", "beim Zeichnen", "Mittelpunkt des gezeichneten Kreises"),
+            ("alpen-rigi", "sitzenden Personen", "besetzten Sitzplätze"),
+            ("saiten-klavier", "Farbe und Material", "Beschreibung dieses Klaviers"),
+            ("luzern-kapellbruecke", "wer die Bilder wann", "genaue Branddatum"),
+            ("textil-weben", "Zahl der Kettfäden", "ganze Stoffbreite"),
+            ("zeichen-komma", "Satz über den Einkauf", "Wörter nach «und»"),
+            ("alltag-eisschrank", "Gewichtsangabe für den grössten Eisblock", "für genau diesen Block")
+        ]
+        #expect(Set(stellen.map { $0.0 }).count == 16)
+        for (id, fehlt, schritt) in stellen {
+            let k = try #require(Wissensbibliothek.nachID[id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .offen })
+            #expect(n.lücke.contains(fehlt) && n.nachsehen.contains(schritt), "\(id)")
+            let f = try #require(Self.lu.auskunft(n.frage).faden)
+            #expect(f.nachfrage == n && f.text.contains(fehlt) && f.text.contains(schritt))
+            #expect(f.wechseln(.kurz).text.contains(fehlt) && f.wechseln(.zeigen).text.contains(schritt))
+            var runde = try #require(Quellenweg(k, reihenfolge: 4))
+            runde.wählen(.offen)
+            runde.prüfen()
+            #expect(runde.fertig && runde.grund?.contains(fehlt) == true, "\(id)")
+        }
+    }
+
+    @Test func beiTeilernDieBekannteVierundzwanzigUndDieUnbekannteZahlTrennen() throws {
+        let f = try #require(Self.be.auskunft("Ist die gesuchte Zahl in unserer Aufgabe ein Teiler von 24?").faden)
+        let n = try #require(f.nachfrage)
+        #expect(n.urteil == .offen && n.lücke.contains("die Zahl, durch die wir 24 teilen sollen"))
+        #expect(n.nachsehen.contains("positive ganze Zahl") && n.nachsehen.contains("Durch null darfst du nie teilen"))
+        let anders = try #require(Self.be.auskunft("Sag es anders", nach: f).faden)
+        #expect(anders.nachfrage == n && anders.text.contains(n.nachsehen))
+        let regel = try #require(Self.be.auskunft("Bleibt beim Teilen einer Zahl durch einen ihrer Teiler immer der Rest eins?", nach: anders).faden)
+        #expect(regel.nachfrage?.urteil == .widerspricht && regel.text.contains("ohne Rest"))
     }
 }

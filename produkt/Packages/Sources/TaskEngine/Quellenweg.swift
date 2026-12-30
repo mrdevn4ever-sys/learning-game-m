@@ -65,6 +65,38 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
                 gegenbeleg = "Am deutschen Ufer liegen Bayern und Baden-Württemberg."
             case "schlag-xylophon":
                 gegenbeleg = "Beim Wirbel schlägst du mit beiden Schlägeln schnell abwechselnd auf denselben Stab."
+            case "natur-tag":
+                gegenbeleg = "Die Erde dreht sich jeden Tag um ihre Achse und braucht ein Jahr für den Weg um die Sonne."
+            case "technik-hebel":
+                gegenbeleg = "Für das Gleichgewicht vergleichst du auf beiden Seiten Kraft mal Länge des Hebelarms."
+            case "weltall-mars":
+                gegenbeleg = "Der Mars erscheint rötlich, weil sich Eisen in Mineralen im Boden mit Sauerstoff verbindet."
+            case "karte-legende":
+                gegenbeleg = "Die Legende erklärt neben den Farben auch Kartenzeichen und Abkürzungen."
+            case "zahlreihe-primzahl":
+                gegenbeleg = "Die Eins hat nur einen positiven Teiler, doch eine Primzahl hat zwei verschiedene."
+            case "flaeche-rechteck":
+                gegenbeleg = "Für die Fläche multiplizierst du Länge und Breite in derselben Einheit miteinander."
+            case "flaeche-dreieck":
+                gegenbeleg = "Die Diagonale teilt das Rechteck in zwei Dreiecke mit je der Hälfte der Fläche."
+            case "rund-radius":
+                gegenbeleg = "Ein Ende des Radius liegt im Mittelpunkt, nur das andere liegt auf der Kreislinie."
+            case "daten-anzahl":
+                gegenbeleg = "Für die absolute Häufigkeit der Treffer zählst du jeden Treffer genau einmal."
+            case "wortart-verb":
+                gegenbeleg = "Die Form des Verbs richtet sich danach, ob das Subjekt in der Einzahl oder Mehrzahl steht."
+            case "wortart-adjektiv":
+                gegenbeleg = "In «Der Drache ist müde» steht das Adjektiv «müde» nach «ist» ganz am Ende."
+            case "wortbau-grundwort":
+                gegenbeleg = "Der rechte Teil gibt die Grundbedeutung vor, der linke Teil grenzt sie näher ein."
+            case "sinn-synonym":
+                gegenbeleg = "Zwei Wörter können im Satz füreinander stehen, wenn ihre Bedeutungen dort ähnlich genug sind."
+            case "sinn-doppelt":
+                gegenbeleg = "Homonyme haben die gleiche Form und verschiedene Bedeutungen."
+            case "luzern-spreuerbruecke":
+                gegenbeleg = "Die Brücke hat ihren Namen von der Spreu aus den Mühlen."
+            case "seen-genfersee":
+                gegenbeleg = "Die Rhone beginnt am Rhonegletscher und fliesst bei Genf weiter in Richtung Mittelmeer."
             default: gegenbeleg = f[2]
             }
             liste[k.id] = Satz(stelle: f[1], aussagen: Array(f[2...4]), lücke: f[5], gegenbeleg: gegenbeleg)

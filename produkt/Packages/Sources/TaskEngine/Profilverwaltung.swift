@@ -8,6 +8,25 @@ public enum Bildprofil: String, CaseIterable, Codable, Sendable {
 public enum Heftseite: String, CaseIterable, Codable, Sendable {
     case rechnen, lesen, zeigen, schreiben, lernreise
 }
+/// Die Lernreise hat eine eigene Taste. Die vier weiteren Ziele stehen
+/// in Leserichtung vollständig im Raster, auch unterhalb des Ausschnitts.
+public struct Hefttafel: Equatable, Sendable {
+    public static let abstand = 18
+    public let zeilen: [[Heftseite]]
+
+    public init(breite: Double, grosseSchrift: Bool) {
+        let alle = Heftseite.allCases.filter { $0 != .lernreise }
+        let spalten: Int
+        if !breite.isFinite || grosseSchrift { spalten = 1 }
+        else if breite >= Double(4 * 235 + 3 * Self.abstand) { spalten = 4 }
+        else if breite >= Double(2 * 235 + Self.abstand) { spalten = 2 }
+        else { spalten = 1 }
+        zeilen = stride(from: 0, to: alle.count, by: spalten).map { i in
+            Array(alle[i...].prefix(spalten))
+        }
+    }
+}
+
 public enum Heftroute: String, CaseIterable, Codable, Sendable {
     case zug, schiff
 }

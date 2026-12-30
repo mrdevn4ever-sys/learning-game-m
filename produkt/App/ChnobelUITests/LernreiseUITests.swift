@@ -406,11 +406,25 @@ extension XCUIApplication {
         print("ChnobelEinstieg1|profil")
         let profil = buttons["profil-wechseln"]
         guard profil.waitForExistence(timeout: 20) else {
-            if staticTexts["testprofil-gesperrt"].exists {
-                return XCTFail("Testprofil ist beim regulären Start gesperrt")
+            // Nach einem Abbruch zuerst den Prozess prüfen. Eine weitere
+            // Elementabfrage könnte bereits selbst den Test beenden.
+            if state == .notRunning {
+                return XCTFail("Die App beendete sich während des Heftstarts")
             }
             if state != .runningForeground {
                 return XCTFail("Die App verliess während des Heftstarts den Vordergrund")
+            }
+            if staticTexts["testprofil-gesperrt"].exists {
+                return XCTFail("Testprofil ist beim regulären Start gesperrt")
+            }
+            if !windows.firstMatch.exists {
+                return XCTFail("App im Vordergrund ohne zugängliches Fenster")
+            }
+            if alerts.firstMatch.exists {
+                return XCTFail("Dialog vor dem Profilwechsel")
+            }
+            if descendants(matching: .any).matching(identifier: "profil-wechseln").firstMatch.exists {
+                return XCTFail("Profil vorhanden, aber nicht als Taste verfügbar")
             }
             if descendants(matching: .any)["reise-laedt"].exists {
                 return XCTFail("Beim Laden fehlt der Profilknopf")
@@ -420,6 +434,15 @@ extension XCUIApplication {
             }
             if buttons["station-lernreise"].exists {
                 return XCTFail("Startseite mit Lernreise, aber ohne Profilknopf")
+            }
+            if descendants(matching: .any).matching(identifier: "heft-titel").firstMatch.exists {
+                return XCTFail("Titel des Hefts vorhanden, aber Profil fehlt")
+            }
+            if buttons["reise-bericht"].exists || buttons["reise-erwachsene"].exists {
+                return XCTFail("Startansicht ohne Kopfzeile")
+            }
+            if !buttons.firstMatch.exists {
+                return XCTFail("Fenster im Vordergrund ohne zugängliche Taste")
             }
             return XCTFail("Startansicht ohne Profilknopf")
         }
