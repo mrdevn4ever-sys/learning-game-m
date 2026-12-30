@@ -183,16 +183,18 @@ struct KontrasttafelView: View {
             } label: {
                 HStack {
                     kachel(f).frame(width: 48)
-                    Text(f.rawValue)
-                    if f == farbe { Image(systemName: "checkmark") }
+                    Text(f.rawValue).multilineTextAlignment(.leading)
+                    Spacer(minLength: 2)
+                    Image(systemName: farbe == f ? "checkmark.circle.fill" : "circle")
+                        .accessibilityHidden(true)
                 }
                 .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                 .contentShape(Rectangle())
             }
                 .buttonStyle(.bordered)
-                .accessibilityElement(children: .ignore)
-                .accessibilityAddTraits(f == farbe ? .isSelected : [])
                 .accessibilityLabel(Text(f.zeichen + " · " + f.rawValue))
+                .accessibilityValue(Text(f == farbe ? "Gewählt" : ""))
+                .accessibilityAddTraits(f == farbe ? .isSelected : [])
                 .accessibilityIdentifier("hell-farbe-" + f.zeichen)
         }
         Text("Gewählt · " + farbe.rawValue).font(.headline).accessibilityIdentifier("hell-auswahl")

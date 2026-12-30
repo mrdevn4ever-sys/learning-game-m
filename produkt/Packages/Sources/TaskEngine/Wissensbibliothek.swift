@@ -100,4 +100,54 @@ public enum Wissensbibliothek {
 
     public static let karten = themen().flatMap(\.karten)
     static let nachID = Dictionary(uniqueKeysWithValues: karten.map { ($0.id, $0) })
+
+    /// Nur die offene Fragehilfe besitzt diese Auswahl. Sie verweist auf
+    /// feste Karten im Katalog, nie auf Suchtext oder eigene Antworten.
+    public struct Frageliste: Sendable {
+        public private(set) var bereich: Bereich = .alle
+        public private(set) var offen = Set<String>()
+        public private(set) var start: String?
+        public private(set) var fassung = UUID()
+
+        public init() {}
+
+        public var themen: [Wissenskarte.Thema] { Wissensbibliothek.themen(bereich) }
+        public var umfang: String {
+            let liste = themen
+            let anzahl = liste.reduce(0) { $0 + $1.karten.count }
+            return "\(liste.count) Themen · \(anzahl) Fragen"
+        }
+
+        /// Ein Antippen des bereits gewählten Bereichs behält die Lesestelle.
+        public mutating func wählen(_ neu: Bereich) {
+            guard neu != bereich else { return }
+            bereich = neu
+            offen.removeAll()
+            start = nil
+            fassung = UUID()
+        }
+
+        @discardableResult
+        public mutating func umschalten(_ id: String, in stand: UUID) -> Bool {
+            guard stand == fassung, let thema = themen.first(where: { $0.id == id }) else { return false }
+            if offen.remove(id) == nil {
+                offen.insert(id)
+            } else if let start, thema.karten.contains(where: { $0.id == start }) {
+                self.start = nil
+            }
+            fassung = UUID()
+            return true
+        }
+
+        /// Auch bei einem schnellen Wechsel zwischen «Alle Themen» und
+        /// einer einzelnen Gruppe muss die Taste zur sichtbaren Liste gehören.
+        public mutating func öffnen(_ id: String, thema: String, in stand: UUID) -> Wissenskarte? {
+            guard stand == fassung, offen.contains(thema),
+                  let gruppe = themen.first(where: { $0.id == thema }),
+                  let karte = gruppe.karten.first(where: { $0.id == id }) else { return nil }
+            start = karte.id
+            fassung = UUID()
+            return karte
+        }
+    }
 }

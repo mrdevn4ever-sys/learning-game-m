@@ -189,4 +189,134 @@ struct BauatelierTests {
             }
         }
     }
+
+    @Test func auftragUndProbeBleibenVonDerAusfuehrungGetrennt() throws {
+        var anleitungen = Set<String>()
+        for k in 1...6 {
+            var r = try atelier(k)
+            for zweite in [false, true] {
+                #expect(r.zweite == zweite && !r.probeOffen && !r.probeGesehen)
+                #expect(!r.handprobe.isEmpty)
+                anleitungen.insert(r.handprobe)
+                if k == 2 { #expect(r.handprobe.contains("Papier")) }
+                let leer = r.wahl
+                r.probieren()
+                #expect(r.probeOffen && r.probeGesehen && r.hilfen == 0)
+                #expect(r.wahl == leer && !r.zurückMöglich && r.notiz == nil)
+                r.probieren()
+                #expect(!r.probeOffen && r.probeGesehen)
+                let plan = r.beispiel
+                setzen(plan, in: &r)
+                let probe = try #require(r.aktuell)
+                #expect(probe.passt && probe.probeGesehen && probe.herkunft.contains("Anleitung"))
+                #expect(probe.ausVorlage.isEmpty && r.ausführung == .unknown)
+                r.berichten(.probiert)
+                #expect(r.werkzeuggebrauch == .unknown && r.belastbarkeit == .unknown)
+                r.weiter()
+            }
+            r.probieren()
+            #expect(r.fertig && !r.probeOffen && r.notiz == .probiert)
+        }
+        #expect(anleitungen.count == 12)
+    }
+
+    @Test func freieFelderUndSichtbareWahlNachRuecknahmeUndWechsel() throws {
+        for k in 1...6 {
+            var r = try atelier(k)
+            for zweite in [false, true] {
+                let felder = r.felder
+                #expect(r.zweite == zweite && r.ersterPlan == nil && r.vergleich.isEmpty)
+                #expect(r.wahltext(Int.min) == nil && r.wahltext(Int.max) == nil)
+                #expect(r.nächstesFeld == 0 && r.stand == "0 von \(felder.count) Feldern gewählt")
+                for i in felder.indices.reversed() {
+                    #expect(r.wahltext(i) == felder[i].titel + " noch frei.")
+                    r.wählen(i, 0)
+                    #expect(r.wahltext(i) == felder[i].titel + " · " + felder[i].werte[0] + ".")
+                    #expect(r.stand == "\(felder.count - i) von \(felder.count) Feldern gewählt")
+                    if i != 0 {
+                        r.prüfen()
+                        #expect(r.aktuell == nil && r.nächstesFeld == 0)
+                    }
+                }
+                #expect(r.nächstesFeld == nil)
+                r.zurück()
+                #expect(r.nächstesFeld == 0 && r.wahltext(0) == felder[0].titel + " noch frei.")
+                r.wählen(0, 1)
+                r.prüfen()
+                #expect(r.ersterPlan == r.beschreibung(r.wahl))
+                r.weiter()
+            }
+            #expect(r.fertig && r.nächstesFeld == nil)
+        }
+    }
+
+    @Test func erstePruefstelleZeigtInJedemPlanAufEinErreichbaresFeld() throws {
+        var anzahl = 0
+        for k in 1...6 {
+            for zweite in [false, true] {
+                let start = try atelier(k, zweite: zweite)
+                var pläne = [[Int]()]
+                for feld in start.felder {
+                    pläne = pläne.flatMap { p in feld.werte.indices.map { p + [$0] } }
+                }
+                for plan in pläne {
+                    var r = start
+                    setzen(plan, in: &r)
+                    let probe = try #require(r.aktuell)
+                    if probe.passt {
+                        #expect(probe.prüfstelle == nil)
+                    } else {
+                        let i = try #require(probe.prüfstelle)
+                        try #require(r.felder.indices.contains(i))
+                        if k == 2 { #expect(i == (plan[0] == 0 ? 0 : 1)) }
+                        if k == 3 { #expect(probe.text.contains("Kreuzung \(i + 1)")) }
+                        if k == 4 { #expect(i == (plan[1] == 0 ? 1 : 2)) }
+                        if k == 5 && plan[0] == plan[2] { #expect(i == 2) }
+                        if k == 6 { #expect(i == 1) }
+                        let andere = (plan[i] + 1) % r.felder[i].werte.count
+                        r.wählen(i, andere)
+                        #expect(r.aktuell == nil && r.vergleich.isEmpty && r.ersteProbe == probe)
+                        r.prüfen()
+                        #expect(r.vergleich.filter { $0.verändert }.map(\.id) == [i])
+                        #expect(r.vergleich.count == plan.count)
+                        let zeile = r.vergleich[i]
+                        #expect(zeile.vorher == r.felder[i].werte[plan[i]])
+                        #expect(zeile.jetzt == r.felder[i].werte[andere])
+                        #expect(!zeile.vorherGeladen && !zeile.jetztGeladen)
+                    }
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 232)
+    }
+
+    @Test func gleicherRandVerschiedeneHerkunftUndSpaeteAnleitung() throws {
+        var r = try atelier(2)
+        setzen([1, 0], in: &r)
+        let bild = r.aussenansicht
+        let erster = try #require(r.aktuell)
+        #expect(r.ersterPlan == "Boden · Falten. Deckel · Offen.")
+        r.probieren()
+        #expect(!erster.probeGesehen && !erster.herkunft.contains("Anleitung") && r.aktuell == erster)
+        for _ in 0..<3 { r.helfen() }
+        r.laden()
+        #expect(r.wahltext(0) == "Boden · Falten. Aus der Vorlage.")
+        r.prüfen()
+        #expect(r.vergleich.count == 2 && r.änderung?.contains("wieder") == true)
+        #expect(r.vergleich.allSatisfy { !$0.verändert && !$0.vorherGeladen && $0.jetztGeladen })
+        r.wählen(0, 2)
+        r.prüfen()
+        #expect(r.wahltext(0) == "Boden · Kleben." && r.aussenansicht == bild)
+        let boden = try #require(r.vergleich.first)
+        #expect(boden.verändert && boden.vorher == "Falten" && boden.jetzt == "Kleben")
+        #expect(!boden.jetztGeladen && r.vergleich.last?.jetztGeladen == true)
+        #expect(r.aktuell?.probeGesehen == true && r.ersteProbe == erster)
+        r.zurück()
+        r.prüfen()
+        #expect(r.vergleich.allSatisfy { !$0.verändert && $0.jetztGeladen })
+        r.weiter()
+        #expect(r.zweite && r.vergleich.isEmpty && r.ersterPlan == nil && !r.probeGesehen)
+        #expect(r.wahltext(0) == "Boden noch frei." && !r.zurückMöglich)
+    }
 }

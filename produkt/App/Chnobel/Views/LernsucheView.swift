@@ -19,10 +19,9 @@ struct LernsucheView: View {
     @State private var geladen: String?
     @State private var einstiegOffen = true
     @State private var frage = ""
-    @State private var wissensbereich = Wissensbibliothek.Bereich.alle
+    @State private var liste = Wissensbibliothek.Frageliste()
     @State private var entdecken = false
-    @State private var gruppen = Set<String>()
-    @State private var gestartetBei: String?
+    @State private var filterOffen = false
     @State private var listenanker: String?
     @State private var rückweg = Wissensrückweg()
     @State private var vergleichsstart: Fragefaden?
@@ -53,12 +52,7 @@ struct LernsucheView: View {
             inhalt
                 .onChange(of: nummer) {
                     guard phase == .active else { return }
-                    if entdecken, let listenanker {
-                        scroll.scrollTo(listenanker, anchor: .center)
-                        textFokus = listenanker
-                        self.listenanker = nil
-                        return
-                    }
+                    if entdecken && listenanker != nil { return }
                     if zeigtKarte, faden?.karte != nil, bildseite == .wörter {
                         scroll.scrollTo("wissen-anfang", anchor: .top)
                         textFokus = "wissen-anfang"
@@ -73,6 +67,18 @@ struct LernsucheView: View {
                     default:
                         scroll.scrollTo("suche-start", anchor: .top)
                     }
+                }
+                .task(id: listenanker) { [ziel = listenanker] in
+                    guard let ziel else { return }
+                    // Erst nach dem Einfügen der Liste zum sichtbaren Ziel wechseln.
+                    await Task.yield()
+                    guard !Task.isCancelled, ziel == listenanker else { return }
+                    guard listeAktiv, entdecken else { listenanker = nil; return }
+                    scroll.scrollTo(ziel, anchor: filterOffen ? .top : .center)
+                    await Task.yield()
+                    guard !Task.isCancelled, ziel == listenanker else { return }
+                    if listeAktiv && entdecken { textFokus = ziel }
+                    listenanker = nil
                 }
                 .onChange(of: lesestart) { _, ziel in
                     guard let ziel else { return }
@@ -129,13 +135,14 @@ struct LernsucheView: View {
                                 .multilineTextAlignment(.leading).frame(minHeight: 44)
                         }.accessibilityIdentifier("wissen-zurueck")
                     }
-                    if frage.isEmpty, let eintrag = gestartetBei {
+                    if frage.isEmpty, let eintrag = liste.start {
                         Button {
-                            let offen = gruppen
+                            guard phase == .active, eintrag == liste.start else { return }
+                            let vorher = liste
                             zurücksetzen()
-                            gruppen = offen
+                            liste = vorher
                             entdecken = true
-                            listenanker = eintrag
+                            listenanker = "wissen-start-" + eintrag
                         } label: {
                             Label("Zurück zur Frageliste", systemImage: "list.bullet").frame(minHeight: 44)
                         }.accessibilityIdentifier("wissen-zur-liste")
@@ -329,44 +336,137 @@ struct LernsucheView: View {
         }
     }
 
-    @ViewBuilder private var antwort: some View {
-        switch ergebnis {
-        case .leer:
-            Section {
-                Button {
-                    entdecken.toggle()
-                } label: {
-                    Label("Fragen entdecken", systemImage: entdecken ? "chevron.down" : "chevron.right")
-                        .frame(minHeight: 44)
-                }.accessibilityValue(entdecken ? "Geöffnet" : "Geschlossen")
-                    .accessibilityIdentifier("wissen-entdecken")
-                if entdecken {
-                    Themenwahl(bereich: $wissensbereich, ort: "wissen-filter")
-                        .onChange(of: wissensbereich) { gruppen = [] }
-                    ForEach(Wissensbibliothek.themen(wissensbereich)) { thema in
-                        DisclosureGroup(isExpanded: Binding(
-                            get: { gruppen.contains(thema.id) },
-                            set: { offen in
-                                if offen { gruppen.insert(thema.id) } else { gruppen.remove(thema.id) }
-                            }
-                        )) {
-                            ForEach(thema.karten) { karte in
-                                let anker = "wissen-start-" + karte.id
-                                Button(karte.frage) {
-                                    gestartetBei = anker
-                                    öffnen(Fragefaden(karte, sicht: .warum))
-                                }
-                                .multilineTextAlignment(.leading).frame(minHeight: 44)
-                                .accessibilityIdentifier(anker)
-                                .accessibilityFocused($textFokus, equals: anker).id(anker)
-                            }
-                        } label: {
-                            Text(thema.titel).frame(minHeight: 44)
-                                .accessibilityIdentifier("wissen-gruppe-" + thema.id)
-                        }
+    private var listeAktiv: Bool {
+        phase == .active && geladen == profil && frage.isEmpty && ergebnis == .leer
+    }
+
+    private var frageliste: some View {
+        Section {
+            Button {
+                guard listeAktiv else { return }
+                schreibt = false
+                entdecken.toggle()
+                filterOffen = false
+                textFokus = nil
+                listenanker = entdecken ? "wissen-filter" : nil
+            } label: {
+                Label("Fragen entdecken", systemImage: entdecken ? "chevron.down" : "chevron.right")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityValue(entdecken ? "Geöffnet" : "Geschlossen")
+            .accessibilityIdentifier("wissen-entdecken")
+            if entdecken {
+                themenfilter
+                if !filterOffen {
+                    Text(liste.umfang).font(.callout)
+                        .accessibilityIdentifier("wissen-umfang")
+                    ForEach(liste.themen) { thema in
+                        fragengruppe(thema)
                     }
                 }
             }
+        }
+    }
+
+    // Eine eigene Taste bleibt beim Auf- und Zuklappen dieselbe Listenzeile.
+    // Auch grosse Schrift darf den gewählten Bereich auf mehrere Zeilen verteilen.
+    @ViewBuilder private var themenfilter: some View {
+        let stand = liste.fassung
+        Button {
+            guard listeAktiv, entdecken, stand == liste.fassung else { return }
+            filterOffen.toggle()
+            textFokus = nil
+            listenanker = "wissen-filter"
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Themenbereich").font(.callout)
+                    Text(liste.bereich.rawValue).font(.headline)
+                }.multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: filterOffen ? "chevron.up" : "chevron.down")
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.bordered)
+        .accessibilityLabel("Themenbereich")
+        .accessibilityValue(Text(liste.bereich.rawValue))
+        .accessibilityHint(filterOffen ? "Schliesst die Auswahl." : "Zeigt die Themenbereiche.")
+        .accessibilityIdentifier("wissen-filter")
+        .accessibilityFocused($textFokus, equals: "wissen-filter")
+        .id("wissen-filter")
+        if filterOffen {
+            ForEach(Wissensbibliothek.Bereich.allCases) { b in
+                Button {
+                    guard listeAktiv, entdecken, filterOffen, stand == liste.fassung else { return }
+                    liste.wählen(b)
+                    filterOffen = false
+                    textFokus = nil
+                    listenanker = "wissen-filter"
+                } label: {
+                    HStack {
+                        Text(b.rawValue).multilineTextAlignment(.leading)
+                        Spacer()
+                        if b == liste.bereich { Image(systemName: "checkmark").accessibilityHidden(true) }
+                    }
+                    .frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text(b.rawValue))
+                .accessibilityAddTraits(b == liste.bereich ? .isSelected : [])
+            }
+        }
+    }
+
+    @ViewBuilder private func fragengruppe(_ thema: Wissenskarte.Thema) -> some View {
+        let stand = liste.fassung
+        let offen = liste.offen.contains(thema.id)
+        let kopf = "wissen-gruppe-" + thema.id
+        Button {
+            guard listeAktiv, entdecken, !filterOffen,
+                  liste.umschalten(thema.id, in: stand) else { return }
+            textFokus = nil
+            listenanker = kopf
+        } label: {
+            Label(thema.titel, systemImage: offen ? "chevron.down" : "chevron.right")
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .accessibilityValue(offen ? "Geöffnet" : "Geschlossen")
+        .accessibilityIdentifier(kopf)
+        .accessibilityFocused($textFokus, equals: kopf).id(kopf)
+        if offen {
+            ForEach(thema.karten) { karte in
+                let anker = "wissen-start-" + karte.id
+                Button {
+                    guard listeAktiv, entdecken, !filterOffen,
+                          let ziel = liste.öffnen(karte.id, thema: thema.id, in: stand) else { return }
+                    öffnen(Fragefaden(ziel, sicht: .warum))
+                } label: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if liste.start == karte.id {
+                            Label("Zuletzt geöffnet", systemImage: "bookmark.fill").font(.callout)
+                        }
+                        Text(karte.frage)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityLabel(Text(karte.frage))
+                .accessibilityValue(Text(liste.start == karte.id ? "Zuletzt geöffnet" : ""))
+                .accessibilityIdentifier(anker)
+                .accessibilityFocused($textFokus, equals: anker).id(anker)
+            }
+        }
+    }
+
+    @ViewBuilder private var antwort: some View {
+        switch ergebnis {
+        case .leer:
+            frageliste
             Section("Probier eine Frage aus") {
                 beispiel("Warum entsteht ein Schatten?", "sun.max")
                 beispiel("Zeig mir die Katze", "cat")
@@ -536,8 +636,9 @@ struct LernsucheView: View {
         vergleichsstart = nil
         let selbeFragekarte = faden?.karte != nil && faden?.karte == fund.faden?.karte
         if !selbeFragekarte || (!fund.fortsetzung && fund.faden?.nachfrage == nil) {
-            gruppen = []
-            gestartetBei = nil
+            liste = Wissensbibliothek.Frageliste()
+            entdecken = false
+            filterOffen = false
             listenanker = nil
             rückweg = Wissensrückweg()
         }
@@ -564,14 +665,12 @@ struct LernsucheView: View {
 
     private func vergleichen(_ neu: Kartenvergleich) {
         let quelle = faden ?? vergleichsstart
-        let offen = gruppen
-        let anker = gestartetBei
+        let vorher = liste
         let pfad = rückweg
         schreibt = false
         zurücksetzen()
         if let quelle, quelle.karte != nil {
-            gruppen = offen
-            gestartetBei = anker
+            liste = vorher
             vergleichsstart = quelle
             rückweg = pfad
         }
@@ -587,13 +686,11 @@ struct LernsucheView: View {
     }
 
     private func karteZeigen(_ neu: Fragefaden) {
-        let eintrag = gestartetBei
-        let offen = gruppen
+        let vorher = liste
         schreibt = false
         zurücksetzen()
         if neu.karte != nil {
-            gestartetBei = eintrag
-            gruppen = offen
+            liste = vorher
         }
         faden = neu
         if let seite = neu.seite, neu.sicht == .kurz {
@@ -606,8 +703,8 @@ struct LernsucheView: View {
 
     private func zurücksetzen() {
         vergleichsstart = nil
-        gruppen = []
-        gestartetBei = nil
+        liste = Wissensbibliothek.Frageliste()
+        filterOffen = false
         listenanker = nil
         rückweg = Wissensrückweg()
         lesestart = nil

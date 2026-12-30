@@ -23,7 +23,12 @@ private struct Werkbank: View {
     @State private var ton = Vorleseauftrag()
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Ort?
-    private enum Ort: Hashable { case oben, plan, tipp(Int), bericht }
+    @Environment(\.dynamicTypeSize) private var grösse
+    @Environment(\.horizontalSizeClass) private var breite
+    @State private var ziel: Ort = .oben
+    @State private var wechsel = 0
+    private enum Ort: Hashable { case oben, feld(Int), plan, probe, tipp(Int), bericht, prüfen }
+    private var schmal: Bool { breite == .compact || grösse >= .xxLarge }
 
     init(_ start: Bauatelier) {
         _runde = State(initialValue: start)
@@ -37,17 +42,28 @@ private struct Werkbank: View {
                         .font(.headline).foregroundStyle(.secondary)
                         .accessibilityAddTraits(.isHeader).id(Ort.oben)
                         .accessibilityFocused($fokus, equals: .oben)
+                    Text(runde.auftrag).font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("bau-auftrag")
+                    vorlesen("Auftrag hören", runde.auftrag + " " + runde.wissen)
                     if !runde.fertig {
-                        Text(runde.auftrag).font(.title2.bold())
-                        Text(runde.wissen)
-                        vorlesen("Auftrag hören", runde.auftrag + " " + runde.wissen)
+                        // Das erste Feld steht direkt beim Auftrag. Keine
+                        // hohe Skizze oder erst nachgeladene Zeile davor.
+                        feldwahl(0)
+                        Text(runde.stand).font(.headline).accessibilityIdentifier("bau-stand")
+                        Button { zeige(.plan) } label: {
+                            Label("Zur Skizze und zur Probe", systemImage: "pencil.and.ruler")
+                                .frame(minHeight: 44)
+                        }.accessibilityIdentifier("bau-zum-plan")
+                        ForEach(runde.felder.indices.dropFirst(), id: \.self) { i in
+                            feldwahl(i)
+                        }
                     }
                     skizze
                     if !runde.fertig {
-                        bearbeiten(seite)
+                        bearbeiten()
                     }
                     if let ergebnis = runde.aktuell {
-                        bericht(ergebnis, seite)
+                        bericht(ergebnis)
                     }
                     if gesucht && stimme == nil {
                         Text("Keine Stimme gefunden. Lies zusammen mit jemandem.").font(.callout)
@@ -58,11 +74,34 @@ private struct Werkbank: View {
                 .padding(20)
                 .frame(maxWidth: .infinity)
             }
+            .onChange(of: wechsel) {
+                guard phase == .active else { return }
+                seite.scrollTo(ziel, anchor: ziel == .prüfen ? .center : .top)
+                fokus = ziel
+            }
         }
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(runde.angebot.titel)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button("Auftrag") { zeige(.oben) }
+                    if !runde.fertig {
+                        ForEach(runde.felder.indices, id: \.self) { i in
+                            Button(runde.felder[i].titel) { zeige(.feld(i)) }
+                                .keyboardShortcut(KeyEquivalent(Character(String(i + 1))), modifiers: .command)
+                        }
+                    }
+                    Button("Skizze") { zeige(.plan) }
+                    if runde.aktuell != nil {
+                        Button("Vergleich") { zeige(.bericht) }
+                    } else {
+                        Button("Zur Prüftaste") { zeige(.prüfen) }
+                    }
+                } label: { Label("Im Plan springen", systemImage: "list.bullet") }
+                .accessibilityIdentifier("bau-sprung")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { ton.stoppe() } label: { Label("Ton stoppen", systemImage: "stop.circle") }
             }
@@ -96,6 +135,7 @@ private struct Werkbank: View {
             Label("Meine Skizze", systemImage: "pencil.and.ruler").font(.headline)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($fokus, equals: .plan).id(Ort.plan)
+            Text(runde.wissen).fixedSize(horizontal: false, vertical: true)
             Bauzeichnung(runde: runde)
             Text(runde.beschreibung(runde.wahl)).font(.callout)
             vorlesen("Skizze hören", skizzenton)
@@ -104,37 +144,70 @@ private struct Werkbank: View {
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
     }
 
-    @ViewBuilder private func bearbeiten(_ seite: ScrollViewProxy) -> some View {
-        ForEach(runde.felder.indices, id: \.self) { i in
-            let feld = runde.felder[i]
-            VStack(alignment: .leading, spacing: 8) {
-                Text(feld.titel).font(.headline).accessibilityAddTraits(.isHeader)
-                vorlesen("Möglichkeiten hören", feld.titel + ". " + feld.werte.joined(separator: ". "))
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 155), spacing: 8)], alignment: .leading) {
-                    ForEach(feld.werte.indices, id: \.self) { j in
-                        let gewählt = runde.wahl[i] == j
-                        Button {
-                            ton.stoppe()
-                            runde.wählen(i, j)
-                        } label: {
-                            Label(feld.werte[j], systemImage: gewählt ? "checkmark.circle.fill" : "circle")
-                                .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                        }
-                        .buttonStyle(.bordered)
-                        .accessibilityLabel(Text(feld.titel + ", " + feld.werte[j]))
-                        .accessibilityAddTraits(gewählt ? .isSelected : [])
-                        .accessibilityIdentifier("bau-feld-\(i)-\(j)")
+    private func feldwahl(_ i: Int) -> some View {
+        let feld = runde.felder[i]
+        let layout = schmal || runde.klasse == 6
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: 8))
+        return VStack(alignment: .leading, spacing: 8) {
+            Text(feld.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($fokus, equals: .feld(i)).id(Ort.feld(i))
+            layout {
+                ForEach(feld.werte.indices, id: \.self) { j in
+                    let gewählt = runde.wahl[i] == j
+                    Button {
+                        ton.stoppe()
+                        runde.wählen(i, j)
+                    } label: {
+                        Label(feld.werte[j], systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                            .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                            .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
+                    .buttonStyle(.bordered)
+                    .accessibilityLabel(Text(feld.titel + ", " + feld.werte[j]))
+                    .accessibilityAddTraits(gewählt ? .isSelected : [])
+                    .accessibilityIdentifier("bau-feld-\(i)-\(j)")
                 }
             }
+            if let text = runde.wahltext(i) {
+                Text(text).font(.callout).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("bau-wahl-\(i)")
+                vorlesen("Möglichkeiten hören", feld.titel + ". " + feld.werte.joined(separator: ". ") + ". " + text)
+            }
         }
-        Button { zeige(.plan, seite) } label: {
-            Label("Zur Skizze", systemImage: "arrow.up.circle").frame(minHeight: 44)
+        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    @ViewBuilder private func bearbeiten() -> some View {
+        Button {
+            ton.stoppe()
+            runde.probieren()
+            if runde.probeOffen { zeige(.probe) }
+        } label: {
+            Label(runde.probeOffen ? "Anleitung schliessen" : "Selbst ausprobieren",
+                  systemImage: runde.probeOffen ? "chevron.up" : "hand.point.up.left")
+                .frame(minHeight: 44).multilineTextAlignment(.leading)
+        }
+        .buttonStyle(.bordered).accessibilityIdentifier("bau-probe")
+        if runde.probeOffen {
+            Text(runde.handprobe).fixedSize(horizontal: false, vertical: true)
+                .accessibilityFocused($fokus, equals: .probe).id(Ort.probe)
+                .accessibilityIdentifier("bau-probe-text")
+            vorlesen("Anleitung hören", runde.handprobe)
+        }
+        if let i = runde.nächstesFeld {
+            Button("Weiter zu «" + runde.felder[i].titel + "»") { zeige(.feld(i)) }
+                .frame(minHeight: 44).accessibilityIdentifier("bau-frei")
         }
         Button {
             ton.stoppe()
+            let alt = runde.wahl
             runde.zurück()
+            if let i = alt.indices.first(where: { alt[$0] != runde.wahl[$0] }) {
+                zeige(.feld(i))
+            }
         } label: { Label("Rückgängig", systemImage: "arrow.uturn.backward").frame(minHeight: 44) }
             .disabled(!runde.zurückMöglich).accessibilityIdentifier("bau-zurueck")
         if runde.hilfen > 0 {
@@ -155,7 +228,7 @@ private struct Werkbank: View {
                     vorlesen("Beispiel hören", beispiel)
                     Button("Vorlage in meine Skizze laden") {
                         runde.laden()
-                        zeige(.plan, seite)
+                        zeige(.plan)
                     }.frame(minHeight: 44).accessibilityIdentifier("bau-vorlage")
                 }
             }
@@ -163,33 +236,61 @@ private struct Werkbank: View {
         if runde.hilfen < 3 {
             Button(["Gib mir einen Tipp", "Zeig mir einen Schritt", "Zeig mir ein Beispiel"][runde.hilfen]) {
                 runde.helfen()
-                zeige(.tipp(runde.hilfen), seite)
+                zeige(.tipp(runde.hilfen))
             }.frame(minHeight: 44).accessibilityIdentifier("bau-hilfe")
         }
         if !runde.vollständig { Text("Wähle für jedes Feld eine Möglichkeit.").font(.callout) }
         Button("Plan prüfen") {
             runde.prüfen()
-            zeige(.bericht, seite)
+            zeige(.bericht)
         }
         .buttonStyle(.borderedProminent).controlSize(.large)
         .disabled(!runde.vollständig || runde.aktuell != nil)
         .accessibilityIdentifier("bau-pruefen")
+        .accessibilityFocused($fokus, equals: .prüfen).id(Ort.prüfen)
     }
 
-    @ViewBuilder private func bericht(_ probe: Bauatelier.Probe, _ seite: ScrollViewProxy) -> some View {
+    @ViewBuilder private func gegenprobe() -> some View {
+        if let erster = runde.ersterPlan {
+            Text("Dein erster geprüfter Plan").font(.headline).accessibilityAddTraits(.isHeader)
+            Text(erster).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("bau-erstplan")
+            if let änderung = runde.änderung {
+                Text(änderung).font(.callout).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("bau-aenderung")
+                ForEach(runde.vergleich) { zeile in
+                    VStack(alignment: .leading, spacing: 5) {
+                        Label(zeile.feld, systemImage: zeile.verändert ? "arrow.triangle.2.circlepath" : "equal")
+                            .font(.headline)
+                        Text("Zuerst · " + zeile.vorher)
+                        Text("Jetzt · " + zeile.jetzt)
+                        Text(zeile.herkunft).font(.callout)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(zeile.feld + ". Zuerst " + zeile.vorher + ". Jetzt " + zeile.jetzt + ". " + zeile.herkunft))
+                    .accessibilityIdentifier("bau-vergleich-\(zeile.id)")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func bericht(_ probe: Bauatelier.Probe) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(probe.text).font(.title2.bold()).accessibilityIdentifier("bau-ergebnis")
                 .accessibilityFocused($fokus, equals: .bericht).id(Ort.bericht)
             Text(probe.herkunft).font(.callout)
-            if let änderung = runde.änderung {
-                Text(änderung).accessibilityIdentifier("bau-aenderung")
+            if let i = probe.prüfstelle {
+                Text("Schau noch einmal bei «" + runde.felder[i].titel + "».")
+                    .font(.headline).accessibilityIdentifier("bau-pruefstelle")
             }
+            gegenprobe()
             Text(runde.frage)
             vorlesen("Vergleich hören", [probe.text, probe.herkunft, runde.änderung, runde.frage]
                 .compactMap { $0 }.joined(separator: " "))
             if !runde.fertig {
                 Button(probe.passt ? "Einen anderen Weg ausprobieren" : "Den Plan überarbeiten") {
-                    zeige(.plan, seite)
+                    zeige(.feld(probe.prüfstelle ?? 0))
                 }.frame(minHeight: 44).accessibilityIdentifier("bau-ueberarbeiten")
                 Text("Wenn du magst, erzähle hier von deinem Versuch. Die Notiz bleibt nur bei diesem Plan.")
                     .font(.callout)
@@ -210,12 +311,13 @@ private struct Werkbank: View {
         if runde.fertig {
             Button("Noch einmal planen") {
                 if let neu = Bauatelier(klasse: runde.klasse) { runde = neu }
-                zeige(.oben, seite)
+                zeige(.oben)
             }.buttonStyle(.borderedProminent).controlSize(.large)
+            .accessibilityIdentifier("bau-neustart")
         } else {
             Button(runde.zweite ? "Runde abschliessen" : "Einen neuen Auftrag lösen") {
                 runde.weiter()
-                zeige(.oben, seite)
+                zeige(.oben)
             }
             .buttonStyle(.borderedProminent).controlSize(.large)
             .accessibilityIdentifier("bau-weiter")
@@ -243,32 +345,34 @@ private struct Werkbank: View {
         .accessibilityHint(Text(fehler ? "Wiedergabe erneut versuchen." : stimme != nil ? "" : gesucht ? "Keine Stimme gefunden." : "Die Stimme wird gesucht."))
     }
 
-    private func zeige(_ ort: Ort, _ seite: ScrollViewProxy) {
+    private func zeige(_ ort: Ort) {
         ton.stoppe()
-        Task { @MainActor in
-            await Task.yield()
-            guard phase == .active else { return }
-            seite.scrollTo(ort, anchor: .top)
-            fokus = ort
-        }
+        ziel = ort
+        wechsel += 1
     }
 }
 /// Alle Symbole haben dieselbe Benennung wie die Tasten. Bei der Hülle
 /// zeigt der Blick von aussen nur die Kanten. Der Plan benennt das Verfahren.
 private struct Bauzeichnung: View {
     let runde: Bauatelier
+    @Environment(\.horizontalSizeClass) private var breite
+    @Environment(\.dynamicTypeSize) private var grösse
     private var werte: [Int?] { runde.wahl }
 
     @ViewBuilder var body: some View {
         switch runde.klasse {
         case 1:
-            HStack(spacing: 12) {
+            let form = breite == .compact || grösse.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 12))
+                : AnyLayout(HStackLayout(spacing: 12))
+            form {
                 ForEach(0..<2, id: \.self) { i in
                     let breite: CGFloat = werte[i] == 1 ? 100 : werte[i] == 2 ? 68 : 32
                     VStack(spacing: 0) {
                         Image(systemName: werte[2] == i ? "checkmark.circle.fill" : "circle.dotted")
                             .font(.headline).padding(.bottom, 6)
-                        Image(systemName: "star.fill").font(.title).foregroundStyle(.orange)
+                        Image(systemName: "star.fill").resizable().scaledToFit()
+                            .frame(width: 32, height: 32).foregroundStyle(.orange)
                             .frame(width: 58, height: 44).background(.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 6))
                         Rectangle().fill(.secondary).frame(width: 6, height: 36)
                         if werte[i] == nil { Image(systemName: "questionmark.circle") }
@@ -286,7 +390,9 @@ private struct Bauzeichnung: View {
                     Rectangle().fill(.blue.opacity(0.1))
                     RoundedRectangle(cornerRadius: 6)
                         .fill(Color(uiColor: .secondarySystemGroupedBackground))
-                        .padding(12).overlay { Image(systemName: "envelope").font(.largeTitle) }
+                        .padding(12).overlay {
+                            Image(systemName: "envelope").resizable().scaledToFit().frame(width: 58, height: 50)
+                        }
                     HStack { Rectangle().frame(width: 6); Spacer(); Rectangle().frame(width: 6) }.foregroundStyle(.blue)
                 }.frame(height: 106)
                 kante(runde.aussenansicht[0])
@@ -310,11 +416,14 @@ private struct Bauzeichnung: View {
             .frame(maxWidth: 310).accessibilityHidden(true)
             Text("Die Pfeile zeigen deine Vermutung.").font(.callout)
         case 5:
+            let form = breite == .compact || grösse.isAccessibilitySize
+                ? AnyLayout(VStackLayout(spacing: 4))
+                : AnyLayout(HStackLayout(spacing: 8))
             VStack(spacing: 3) {
                 ForEach(0..<3, id: \.self) { reihe in
                     let a = werte[0] == reihe
                     let b = werte[2] == reihe
-                    HStack {
+                    form {
                         if a { tasche("A", werte[1]) }
                         if a && b { Image(systemName: "exclamationmark.triangle.fill") }
                         if b { tasche("B", werte[3]) }

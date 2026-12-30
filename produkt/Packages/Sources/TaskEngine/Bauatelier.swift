@@ -38,8 +38,10 @@ public struct Bauatelier: Sendable {
         public let plan: [Int]
         public let ausVorlage: Set<Int>
         public let hilfen: Int
+        public let probeGesehen: Bool
         public let nachRückmeldung: Bool
-        public let passt: Bool
+        public let prüfstelle: Int?
+        public var passt: Bool { prüfstelle == nil }
         public let text: String
 
         public var herkunft: String {
@@ -51,7 +53,8 @@ public struct Bauatelier: Sendable {
             }
             let zusatz = nachRückmeldung ? " Dies war ein weiterer Vergleich." : ""
             let hilfe = hilfen == 3 ? " Der Beispielplan war offen." : (hilfen > 0 ? " Eine Hilfe war offen." : "")
-            return wahl + hilfe + zusatz
+            let probe = probeGesehen ? " Die Anleitung zum Ausprobieren war offen." : ""
+            return wahl + hilfe + probe + zusatz
         }
     }
 
@@ -61,6 +64,8 @@ public struct Bauatelier: Sendable {
     public private(set) var ersteProbe: Probe?
     public private(set) var aktuell: Probe?
     public private(set) var hilfen = 0
+    public private(set) var probeOffen = false
+    public private(set) var probeGesehen = false
     public private(set) var notiz: Notiz?
     public private(set) var fertig = false
     public var ausführung: Truth { .unknown }
@@ -165,6 +170,37 @@ public struct Bauatelier: Sendable {
         }
     }
 
+    /// Anregungen mit Papier oder einer Bewegung. Das Öffnen wird beim Vergleich genannt.
+    /// Ob jemand den Versuch gemacht hat, bleibt in jedem Fall unbekannt.
+    public var handprobe: String {
+        switch klasse {
+        case 1: zweite
+            ? "Lege zwei Stifte als Brettränder auf den Tisch. Zeige mit einem Finger, wo jeder Fuss endet. Passt er ganz dazwischen? Prüfe dann in den Angaben, ob er steht."
+            : "Falte bei zwei gleichen Blättern unten je einen Fuss. Mache einen schmal, den anderen breit. Stelle sie nebeneinander. Was bleibt beim Vergleichen gleich?"
+        case 2: zweite
+            ? "Falte ein Papier um eine kleine Karte. Halte nur die Seiten fest. Drehe die Hülle über dem Tisch um. Zeige, welcher Rand die Karte nun halten müsste."
+            : "Falte ein Papier um eine kleine Karte. Halte die Hülle aufrecht. Schiebe die Karte von oben hinein. Zeige mit dem Finger, wo sie stoppt oder herausrutscht."
+        case 3: zweite
+            ? "Zeichne sechs senkrechte Linien auf Papier. Fahre langsam mit dem Finger quer darüber. Sage an jeder Kreuzung, ob das Band vorne oder hinten liegt. Wo weicht die andere Gruppe ab?"
+            : "Lege vier Papierstreifen nebeneinander. Führe zwei weitere Streifen nacheinander quer hindurch. Vergleiche die beiden Reihen an jeder Kreuzung."
+        case 4: zweite
+            ? "Zeichne drei Kreise nebeneinander. Fahre den ersten mit dem Finger nach. Markiere an beiden Kontaktstellen die Bewegung mit je einem Pfeil. Wie läuft der Rand des letzten Kreises?"
+            : "Zeichne zwei Kreise, die sich an einer Stelle berühren. Fahre mit einem Finger am linken Kreis entlang. Wechsle am Berührungspunkt ohne Richtungswechsel auf den anderen Kreis. Was ändert sich?"
+        case 5: zweite
+            ? "Drehe beide Papierstücke mit den Pfeilen um eine halbe Drehung. Lege sie erneut in drei Reihen. Kannst du die freie Reihe wechseln und die Richtung behalten?"
+            : "Zeichne drei gleich breite Reihen. Nimm zwei gleich grosse Papierstücke, die je eine Reihe bedecken. Zeichne auf jedes einen Pfeil. Wo passen beide hin, ohne sich zu verdecken?"
+        default: zweite
+            ? "Notiere die drei Wege auf Papier. Decke alle Wege unter 18 Testrunden ab. Markiere nun die kleinste Zeit und die kleinste Stoffmenge getrennt. Ist es derselbe Weg?"
+            : "Schreibe für jeden Weg eine Zeile mit Minuten, Gramm und Runden. Prüfe zuerst die geforderten 10 Runden. Decke dann die Spalte ab, die nicht zu deinem Ziel gehört."
+        }
+    }
+
+    public mutating func probieren() {
+        guard !fertig else { return }
+        probeOffen.toggle()
+        probeGesehen = true
+    }
+
     public var hilfetexte: [String] {
         switch klasse {
         case 1: ["Schau auf die Füsse. Welcher reicht weiter nach aussen?",
@@ -195,29 +231,68 @@ public struct Bauatelier: Sendable {
     public var zurückMöglich: Bool { !fertig && !verlauf.isEmpty }
     public var vollständig: Bool { !wahl.contains(nil) }
 
+    public var stand: String {
+        "\(wahl.compactMap { $0 }.count) von \(wahl.count) Feldern gewählt"
+    }
+
+    public var nächstesFeld: Int? {
+        fertig ? nil : wahl.firstIndex(of: nil)
+    }
+
+    public func wahltext(_ i: Int) -> String? {
+        guard wahl.indices.contains(i) else { return nil }
+        let feld = felder[i]
+        let text = Self.zeile(feld, wahl[i])
+        return entwurf.vorlage.contains(i) ? text + " Aus der Vorlage." : text
+    }
+
+    private static func zeile(_ feld: Feld, _ wert: Int?) -> String {
+        guard let wert, feld.werte.indices.contains(wert) else { return feld.titel + " noch frei." }
+        return feld.titel + " · " + feld.werte[wert] + "."
+    }
+
     public func beschreibung(_ plan: [Int?]) -> String {
-        let felder = self.felder
-        return felder.indices.map { i in
-            let feld = felder[i]
-            guard plan.indices.contains(i), let j = plan[i], feld.werte.indices.contains(j) else {
-                return feld.titel + " noch frei."
-            }
-            return feld.titel + " · " + feld.werte[j] + "."
+        felder.enumerated().map { i, feld in
+            Self.zeile(feld, plan.indices.contains(i) ? plan[i] : nil)
         }.joined(separator: " ")
     }
 
-    /// Nur geänderte Felder zwischen zwei verglichenen Plänen.
-    /// Ein automatisch eingesetzter Wert wird als Vorlage bezeichnet.
-    public var änderung: String? {
-        guard let ersteProbe, let aktuell, aktuell.nachRückmeldung else { return nil }
-        let felder = self.felder
-        let änderungen = felder.indices.filter { ersteProbe.plan[$0] != aktuell.plan[$0] }.map { i in
-            let feld = felder[i]
-            let von = feld.werte[ersteProbe.plan[i]]
-            let nach = feld.werte[aktuell.plan[i]]
-            let quelle = aktuell.ausVorlage.contains(i) ? "aus der Vorlage" : "hier gewählt"
-            return "\(feld.titel) · vorher «\(von)», jetzt «\(nach)» (\(quelle))."
+    public var ersterPlan: String? {
+        guard let ersteProbe else { return nil }
+        return beschreibung(ersteProbe.plan.map { Optional($0) })
+    }
+
+    public struct Vergleich: Sendable, Equatable, Identifiable {
+        public let id: Int
+        public let feld, vorher, jetzt: String
+        public let vorherGeladen, jetztGeladen: Bool
+        public var verändert: Bool { vorher != jetzt }
+        public var text: String {
+            let quelle = jetztGeladen ? "aus der Vorlage" : "hier gewählt"
+            return "\(feld) · vorher «\(vorher)», jetzt «\(jetzt)» (\(quelle))."
         }
+        public var herkunft: String {
+            let alt = vorherGeladen ? "aus der Vorlage" : "hier gewählt"
+            let neu = jetztGeladen ? "aus der Vorlage" : "hier gewählt"
+            return "Zuerst \(alt), jetzt \(neu)."
+        }
+    }
+
+    /// Vergleiche nur bestätigte Pläne desselben Auftrags. Der erste
+    /// Stand bleibt auch bei erneutem Laden und Rückgängigmachen erhalten.
+    public var vergleich: [Vergleich] {
+        guard let ersteProbe, let aktuell, aktuell.nachRückmeldung else { return [] }
+        return felder.enumerated().map { i, feld in
+            Vergleich(id: i, feld: feld.titel, vorher: feld.werte[ersteProbe.plan[i]],
+                      jetzt: feld.werte[aktuell.plan[i]], vorherGeladen: ersteProbe.ausVorlage.contains(i),
+                      jetztGeladen: aktuell.ausVorlage.contains(i))
+        }
+    }
+
+    public var änderung: String? {
+        let alle = vergleich
+        guard !alle.isEmpty else { return nil }
+        let änderungen = alle.filter { $0.verändert }.map(\.text)
         guard !änderungen.isEmpty else { return "Dein Plan sieht wieder aus wie beim ersten Vergleich." }
         return "Seit dem ersten Vergleich. " + änderungen.joined(separator: " ")
     }
@@ -274,9 +349,10 @@ public struct Bauatelier: Sendable {
     public mutating func prüfen() {
         guard !fertig, aktuell == nil, vollständig else { return }
         let plan = wahl.compactMap { $0 }
-        let (passt, text) = auswerten(plan)
+        let (stelle, text) = auswerten(plan)
         let probe = Probe(plan: plan, ausVorlage: entwurf.vorlage, hilfen: hilfen,
-                          nachRückmeldung: ersteProbe != nil, passt: passt, text: text)
+                          probeGesehen: probeGesehen, nachRückmeldung: ersteProbe != nil,
+                          prüfstelle: stelle, text: text)
         if ersteProbe == nil { ersteProbe = probe }
         aktuell = probe
     }
@@ -289,6 +365,7 @@ public struct Bauatelier: Sendable {
     public mutating func weiter() {
         guard !fertig, aktuell != nil else { return }
         if zweite {
+            probeOffen = false
             fertig = true
         } else {
             zweite = true
@@ -297,61 +374,65 @@ public struct Bauatelier: Sendable {
             ersteProbe = nil
             aktuell = nil
             hilfen = 0
+            probeGesehen = false
+            probeOffen = false
             notiz = nil
         }
     }
 
-    private func auswerten(_ plan: [Int]) -> (Bool, String) {
+    /// Das erste Feld, an dem das Kind den Entwurf prüfen kann. Andere
+    /// Wege bleiben wählbar. Ein passender Plan hat keine offene Stelle.
+    private func auswerten(_ plan: [Int]) -> (Int?, String) {
         switch klasse {
         case 1:
-            if plan[0] == plan[1] { return (false, "Beide Füsse sind gleich. Falte einen im Plan anders.") }
+            if plan[0] == plan[1] { return (1, "Beide Füsse sind gleich. Falte einen im Plan anders.") }
             if zweite && plan[0] != 2 && plan[1] != 2 {
-                return (false, "Keiner der beiden Füsse passt. Der kurze kippt. Der weite ragt über das Brett. Ändere eine Falte und prüfe Halt und Platz.")
+                return (0, "Keiner der beiden Füsse passt. Der kurze kippt. Der weite ragt über das Brett. Ändere eine Falte und prüfe Halt und Platz.")
             }
             let fuss = plan[plan[2]]
-            if fuss == 0 { return (false, "Beim kurzen Fuss kippt das Schild in unserer Probe. Welche Falte reicht weiter?") }
-            if zweite && fuss == 1 { return (false, "Der weite Fuss steht, ragt aber über das Brett. Suche eine kürzere Falte mit Halt.") }
-            return (true, zweite ? "Der mittlere Fuss steht in der Probe ganz auf dem Brett." : "In der Probe bleibt das Schild auf dem weiten Fuss stehen.")
+            if fuss == 0 { return (2, "Beim kurzen Fuss kippt das Schild in unserer Probe. Welche Falte reicht weiter?") }
+            if zweite && fuss == 1 { return (2, "Der weite Fuss steht, ragt aber über das Brett. Suche eine kürzere Falte mit Halt.") }
+            return (nil, zweite ? "Der mittlere Fuss steht in der Probe ganz auf dem Brett." : "In der Probe bleibt das Schild auf dem weiten Fuss stehen.")
         case 2:
-            if plan[0] == 0 { return (false, "Der Boden ist offen. Dort kann die Karte schon aufrecht herausrutschen.") }
-            if zweite && plan[1] == 0 { return (false, "Drehe die Hülle in Gedanken. Der offene Deckel zeigt nun nach unten.") }
-            if !zweite && plan[1] != 0 { return (false, "Oben ist kein Platz zum Einstecken. Wo soll eine zweite Karte hinein?") }
-            return (true, zweite ? "Die Karte bleibt im Modell in beiden Lagen drin. Beide Ränder sind zu." : "Die Karte bleibt im Modell unten drin. Oben ist Platz zum Einstecken.")
+            if plan[0] == 0 { return (0, "Der Boden ist offen. Dort kann die Karte schon aufrecht herausrutschen.") }
+            if zweite && plan[1] == 0 { return (1, "Drehe die Hülle in Gedanken. Der offene Deckel zeigt nun nach unten.") }
+            if !zweite && plan[1] != 0 { return (1, "Oben ist kein Platz zum Einstecken. Wo soll eine zweite Karte hinein?") }
+            return (nil, zweite ? "Die Karte bleibt im Modell in beiden Lagen drin. Beide Ränder sind zu." : "Die Karte bleibt im Modell unten drin. Oben ist Platz zum Einstecken.")
         case 3:
             let stellen = obererFaden
             if let i = stellen.indices.first(where: { plan[$0] == stellen[$0] }) {
-                return (false, "Bei Kreuzung \(i + 1) liegen beide Reihen gleich. Tausche hier oben und unten.")
+                return (i, "Bei Kreuzung \(i + 1) liegen beide Reihen gleich. Tausche hier oben und unten.")
             }
             let orte = stellen.indices.filter { plan[$0] != fremderFaden[$0] }.map { String($0 + 1) }
-            return (true, "Alle Kreuzungen wechseln. Vom fremden Entwurf unterscheidet sich dein Plan hier · " + orte.joined(separator: " und ") + ".")
+            return (nil, "Alle Kreuzungen wechseln. Vom fremden Entwurf unterscheidet sich dein Plan hier · " + orte.joined(separator: " und ") + ".")
         case 4:
             if plan[1] == 0 {
                 let ausgang = plan[2] == 2 ? "Du hast den Stillstand vorausgesagt." : "Das letzte Rad bleibt stehen."
-                return (false, ausgang + " Die Lücke unterbricht den Antrieb. Wie kommt die Drehung bis ans Ende?")
+                return (1, ausgang + " Die Lücke unterbricht den Antrieb. Wie kommt die Drehung bis ans Ende?")
             }
             let rechts = zweite ? plan[0] : 1 - plan[0]
-            if plan[2] != rechts { return (false, "Die Räder greifen. Gehe beim linken Rad los und wechsle die Richtung bei jeder Berührung.") }
-            return (true, zweite ? "Bei zwei Kontakten kehrt sich die Richtung zweimal um. Die äusseren Räder drehen gleich herum." :
+            if plan[2] != rechts { return (2, "Die Räder greifen. Gehe beim linken Rad los und wechsle die Richtung bei jeder Berührung.") }
+            return (nil, zweite ? "Bei zwei Kontakten kehrt sich die Richtung zweimal um. Die äusseren Räder drehen gleich herum." :
                     "Das erste Rad nimmt das zweite an der Berührung mit. Beide drehen entgegengesetzt.")
         case 5:
-            if plan[0] == plan[2] { return (false, "Deine Taschen liegen übereinander. Nutze zwei verschiedene Reihen.") }
+            if plan[0] == plan[2] { return (2, "Deine Taschen liegen übereinander. Nutze zwei verschiedene Reihen.") }
             if let i = [1, 3].first(where: { plan[$0] != (zweite ? 1 : 0) }) {
-                return (false, "Die Fläche reicht. Prüfe die Spitze auf Tasche \(i == 1 ? "A" : "B").")
+                return (i, "Die Fläche reicht. Prüfe die Spitze auf Tasche \(i == 1 ? "A" : "B").")
             }
-            return (true, "Beide Taschen liegen getrennt, beide Spitzen zeigen in die gewünschte Richtung. Eine ganze Reihe bleibt übrig.")
+            return (nil, "Beide Taschen liegen getrennt, beide Spitzen zeigen in die gewünschte Richtung. Eine ganze Reihe bleibt übrig.")
         default:
             let daten = proben
             let gewählt = daten[plan[1]]
             guard gewählt.runden >= minimum else {
-                return (false, "Der Weg erreicht \(gewählt.runden) Runden. Für den Auftrag sind mindestens \(minimum) nötig.")
+                return (1, "Der Weg erreicht \(gewählt.runden) Runden. Für den Auftrag sind mindestens \(minimum) nötig.")
             }
             let wege = daten.filter { $0.runden >= minimum }
             if plan[0] == 0 {
-                guard gewählt.neu == wege.map(\.neu).min() else { return (false, "Auch eine Lösung mit weniger neuem Stoff schafft genug Runden. Vergleiche die Grammzahlen.") }
-                return (true, "Von den passenden Wegen braucht dieser mit \(gewählt.neu) g am wenigsten neuen Stoff. Dafür brauchst du \(gewählt.minuten) Minuten.")
+                guard gewählt.neu == wege.map(\.neu).min() else { return (1, "Auch eine Lösung mit weniger neuem Stoff schafft genug Runden. Vergleiche die Grammzahlen.") }
+                return (nil, "Von den passenden Wegen braucht dieser mit \(gewählt.neu) g am wenigsten neuen Stoff. Dafür brauchst du \(gewählt.minuten) Minuten.")
             }
-            guard gewählt.minuten == wege.map(\.minuten).min() else { return (false, "Ein anderer Weg erreicht das Ziel in weniger Minuten. Vergleiche die Zeiten.") }
-            return (true, "Ersetzen dauert hier nur \(gewählt.minuten) Minuten. Dafür fallen \(gewählt.neu) g neuer Stoff an. Das ist der höchste Materialbedarf im Vergleich.")
+            guard gewählt.minuten == wege.map(\.minuten).min() else { return (1, "Ein anderer Weg erreicht das Ziel in weniger Minuten. Vergleiche die Zeiten.") }
+            return (nil, "Ersetzen dauert hier nur \(gewählt.minuten) Minuten. Dafür fallen \(gewählt.neu) g neuer Stoff an. Das ist der höchste Materialbedarf im Vergleich.")
         }
     }
 }

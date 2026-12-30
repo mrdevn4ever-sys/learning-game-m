@@ -189,4 +189,90 @@ struct WissenDreiTests {
             #expect(Wissensbibliothek.laden(kaputt).isEmpty, "\(feld)")
         }
     }
+
+    @Test func jedesThemaMitDreiFragenAusDerListeOeffnen() {
+        var liste = Wissensbibliothek.Frageliste()
+        var versuche = 0
+        for b in Wissensbibliothek.Bereich.allCases {
+            liste.wählen(b)
+            let themen = Wissensbibliothek.themen(b)
+            #expect(liste.themen == themen && liste.offen.isEmpty && liste.start == nil)
+            #expect(liste.umfang == "\(themen.count) Themen · \(themen.count * 3) Fragen")
+            for t in themen {
+                liste.umschalten(t.id, in: liste.fassung)
+                for k in t.karten {
+                    let wahl = liste.öffnen(k.id, thema: t.id, in: liste.fassung)
+                    #expect(wahl == k && liste.start == k.id && liste.offen.contains(t.id))
+                    versuche += 1
+                }
+                liste.umschalten(t.id, in: liste.fassung)
+                #expect(liste.offen.isEmpty && liste.start == nil)
+            }
+        }
+        #expect(versuche == 240)
+    }
+
+    @Test func zweiOffeneOrteUndRueckkehrNachLuzern() {
+        var l = Wissensbibliothek.Frageliste()
+        l.wählen(.region)
+        l.umschalten("luzern", in: l.fassung)
+        l.umschalten("bern", in: l.fassung)
+        let karte = l.öffnen("luzern-nadelwehr", thema: "luzern", in: l.fassung)
+        #expect(karte?.id == "luzern-nadelwehr")
+        l.wählen(.region)
+        #expect(l.offen == ["luzern", "bern"] && l.start == karte?.id)
+        l.umschalten("bern", in: l.fassung)
+        #expect(l.start == "luzern-nadelwehr" && l.offen == ["luzern"])
+        l.umschalten("luzern", in: l.fassung)
+        #expect(l.start == nil && l.offen.isEmpty)
+    }
+
+    @Test func nachBereichswechselKeineVerspaeteteWahl() {
+        var l = Wissensbibliothek.Frageliste()
+        l.wählen(.region)
+        l.umschalten("luzern", in: l.fassung)
+        let alt = l.fassung
+        l.wählen(.alle)
+        l.umschalten("luzern", in: l.fassung)
+        let jetzt = l.fassung
+        let kandidat = l.öffnen("luzern-kapellbruecke", thema: "luzern", in: alt)
+        let zu = l.umschalten("luzern", in: alt)
+        #expect(kandidat == nil && !zu && l.fassung == jetzt && l.start == nil)
+        let gültig = l.öffnen("luzern-kapellbruecke", thema: "luzern", in: jetzt)
+        #expect(gültig?.id == "luzern-kapellbruecke")
+        let doppelt = l.öffnen("luzern-nadelwehr", thema: "luzern", in: jetzt)
+        #expect(doppelt == nil && l.start == "luzern-kapellbruecke")
+        l.wählen(.rechnen)
+        #expect(l.start == nil && l.offen.isEmpty && l.umfang == "5 Themen · 15 Fragen")
+    }
+
+    @Test func falscheGruppeUnbekannteUndGeschlosseneFragenBleibenZu() {
+        var l = Wissensbibliothek.Frageliste()
+        l.wählen(.region)
+        l.umschalten("bern", in: l.fassung)
+        let stand = l.fassung
+        for (gruppe, karte) in [("luzern", "luzern-nadelwehr"), ("bern", "luzern-nadelwehr"),
+                               ("bern", "unbekannt"), ("", "")] {
+            let fehlversuch = l.öffnen(karte, thema: gruppe, in: stand)
+            #expect(fehlversuch == nil && l.fassung == stand && l.start == nil)
+        }
+        for id in ["fremd", "schweiz", ""] {
+            let ergebnis = l.umschalten(id, in: stand)
+            #expect(!ergebnis && l.fassung == stand && l.offen == ["bern"])
+        }
+    }
+
+    @Test func frischeListeMerktKeineWahlAusEinerAnderenAnsicht() {
+        var a = Wissensbibliothek.Frageliste()
+        a.wählen(.region)
+        a.umschalten("luzern", in: a.fassung)
+        let stand = a.fassung
+        let frage = a.öffnen("luzern-nadelwehr", thema: "luzern", in: stand)
+        #expect(frage != nil)
+        var b = Wissensbibliothek.Frageliste()
+        #expect(b.bereich == .alle && b.offen.isEmpty && b.start == nil && b.umfang == "40 Themen · 120 Fragen")
+        let fremd = b.umschalten("luzern", in: a.fassung)
+        #expect(!fremd && b.offen.isEmpty)
+        #expect(a.start == "luzern-nadelwehr" && a.offen == ["luzern"])
+    }
 }
