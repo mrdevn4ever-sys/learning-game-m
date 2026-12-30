@@ -12,6 +12,12 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
         public let teil: Zielweg.Teil
         public let belegtIn: Reisekanton?
         public let eigeneFormfrist: Bool
+        /// Die Frist kann von einem früheren Versuch stammen. Eine erste
+        /// Abgabe und ein späterer Selbstvergleich haben verschiedene Zeiten.
+        public var hinweisZurFormfrist: String? {
+            guard eigeneFormfrist, ab != nil else { return nil }
+            return "Du hast vor einer Antwort um eine Eingabeübung gebeten. Einen Tag nach dem Ende dieses Versuchs ist die andere Aufgabe dran. Die Kurzaufgabe hat einen eigenen Termin."
+        }
         public let ab: Int64?
         public let fällig: Bool
         public let grund: String
@@ -47,6 +53,8 @@ public struct Tagesauswahl: Sendable, Equatable {
     public let hinweis: String?
     public let ausserhalb: Int
     public let nächste: Int64?
+    /// Auch ausserhalb des gewählten Fachs kann sich der Zähler ändern.
+    public let nächsterWechsel: Int64?
 
     public init(_ alle: [Tagesidee], fach: Reisefach?, wiederholen: Bool, auswahl: String?, jetzt: Int64) {
         let imFach = alle.filter { fach == nil || $0.weg.frage.fach == fach }
@@ -59,8 +67,12 @@ public struct Tagesauswahl: Sendable, Equatable {
         ausserhalb = alle.filter { fach != nil && $0.weg.frage.fach != fach && $0.fällig }.count
         // Das frühere Ereignis kann schon fällig sein, während das zweite
         // erst bevorsteht. Daher beide Fristen vor der Minimumsuche prüfen.
-        nächste = imFach.flatMap { [$0.tagesfrist, $0.wiederaufnahme?.ab] }
-            .compactMap { $0 }.filter { $0 > jetzt }.min()
+        func nächsterTermin(_ ideen: [Tagesidee]) -> Int64? {
+            ideen.flatMap { [$0.tagesfrist, $0.wiederaufnahme?.ab] }
+                .compactMap { $0 }.filter { $0 > jetzt }.min()
+        }
+        nächste = nächsterTermin(imFach)
+        nächsterWechsel = jetzt > 0 ? nächsterTermin(alle) : nil
 
         if !treffer.isEmpty {
             hinweis = nil

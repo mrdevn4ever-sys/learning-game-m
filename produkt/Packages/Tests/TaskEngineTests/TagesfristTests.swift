@@ -193,4 +193,88 @@ struct TagesfristTests {
             #expect(!leer.freiesÜbenMöglich && leer.gewählt == nil && leer.hinweis?.contains("nicht geladen") == true)
         }
     }
+
+    @Test func naechsterWechselBeruecksichtigtAuchAusgeblendeteFristen() throws {
+        let erste = tag + 70, mitte = tag + 80, letzte = tag + 90
+        var folgen = 0, wechsel = 0, ohneZeit = 0, uhrAusfall = 0
+        for ort in Reisekanton.allCases {
+            let mathe = try #require(Tagesweg.finden(ziel, ort: ort))
+            let deutsch = try #require(Tagesweg.finden("deutsch-1-laute-zusatz", ort: ort))
+            guard case .erkannt(let antwort) = mathe.frage.prüfen("1") else {
+                Issue.record("Kurzantwort fehlt")
+                return
+            }
+            for kurzZuerst in [true, false] {
+                var h = Lernreise()
+                if ort != h.kanton { try #require(h.anwenden(.profil(ort, 1), zeit: 1) == true) }
+                // Zwischen den beiden Mathefristen wird ein anderes Fach fällig.
+                for zeit: Int64 in [70, 80, 90] {
+                    if zeit == 80 {
+                        let id = h.tagesheft.nächstes(deutsch, art: .einstieg)
+                        for s: Tagesheft.Schritt in [.beginnen, .vergleichen, .einschätzen(.üben)] {
+                            try #require(h.anwenden(.tageszielV1(id, s), zeit: zeit) == true)
+                        }
+                    } else if zeit == (kurzZuerst ? 70 : 90) {
+                        let id = h.freiheft.nächste(ziel, ort: ort)
+                        try #require(h.anwenden(.freiversuchV1(id, .beginnen), zeit: zeit) == true)
+                        try #require(h.anwenden(.freiversuchV1(id, .abgeben(antwort)), zeit: zeit) == true)
+                    } else {
+                        _ = try abschliessen(&h, .üben, beginn: zeit)
+                    }
+                }
+                folgen += 1
+                let wege = [deutsch, mathe]
+                let zeiten: [(Int64, Int64?)] = [
+                    (erste - 1, erste), (erste, mitte), (mitte - 1, mitte),
+                    (mitte, letzte), (letzte - 1, letzte), (letzte, nil)
+                ]
+                for (zeit, erwartet) in zeiten {
+                    let ideen = h.tagesideen(wege, jetzt: zeit)
+                    let m = try #require(ideen.first { $0.id == ziel })
+                    #expect(m.wiederaufnahme?.ab == (kurzZuerst ? erste : letzte))
+                    #expect(m.tagesfrist == (kurzZuerst ? letzte : erste))
+                    let ma: Int64? = zeit < erste ? erste : (zeit < letzte ? letzte : nil)
+                    let de: Int64? = zeit < mitte ? mitte : nil
+                    let matheFällig = zeit >= erste ? 1 : 0
+                    let deutschFällig = zeit >= mitte ? 1 : 0
+                    let filter: [(Reisefach?, Int64?, Int)] = [
+                        (nil, erwartet, 0), (.mathematik, ma, deutschFällig),
+                        (.deutsch, de, matheFällig), (.musik, nil, matheFällig + deutschFällig)
+                    ]
+                    for (fach, nächste, andere) in filter {
+                        for nurFällige in [true, false] {
+                            let plan = Tagesauswahl(ideen, fach: fach, wiederholen: nurFällige,
+                                                   auswahl: ziel, jetzt: zeit)
+                            #expect(plan.nächsterWechsel == erwartet)
+                            #expect(plan.nächste == nächste && plan.ausserhalb == andere)
+                            wechsel += 1
+                        }
+                    }
+                }
+                // Auch ein noch mit gültiger Uhr berechneter Vorschlag darf bei
+                // einem Uhr-Ausfall keinen neuen Weckzeitpunkt liefern.
+                let vorher = h.tagesideen(wege, jetzt: erste - 1)
+                for zeit: Int64 in [Int64.min, 0] {
+                    let alt = Tagesauswahl(vorher, fach: .deutsch, wiederholen: true, auswahl: ziel, jetzt: zeit)
+                    #expect(alt.nächsterWechsel == nil)
+                    uhrAusfall += 1
+                }
+                let fächer: [Reisefach?] = [nil, .mathematik, .deutsch, .musik]
+                for zeit: Int64 in [Int64.min, 0, 89, 253_402_300_800] {
+                    let ideen = h.tagesideen(wege, jetzt: zeit)
+                    #expect(ideen.count == 2 && ideen.allSatisfy { $0.zeitOffen })
+                    for fach in fächer {
+                        for nurFällige in [true, false] {
+                            let plan = Tagesauswahl(ideen, fach: fach, wiederholen: nurFällige,
+                                                   auswahl: ziel, jetzt: zeit)
+                            #expect(plan.nächsterWechsel == nil && plan.nächste == nil && plan.ausserhalb == 0)
+                            ohneZeit += 1
+                        }
+                    }
+                }
+            }
+        }
+        #expect(folgen == 4 && wechsel == 192 && ohneZeit == 128 && uhrAusfall == 8)
+        print("TAGESWECHSEL-V1", folgen, wechsel, ohneZeit, uhrAusfall)
+    }
 }

@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import TaskEngine
 
@@ -266,6 +267,14 @@ struct TageszieleView: View {
     @State private var besuch: Besuch?
     @State private var kurzweg: Tagesweg?
     @State private var beendet: Tagesheft.Kennung?
+    @State private var zeitanker = Date()
+
+    // Nach einer Änderung der Gerätezeit kann der Termin gleich bleiben,
+    // obwohl die Wartezeit neu berechnet werden muss.
+    private struct Terminwechsel: Equatable {
+        let ab: Int64?
+        let anker: Date
+    }
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
 
@@ -298,11 +307,28 @@ struct TageszieleView: View {
                 } else if let beendet, let b = heft.tagesheft.blätter.last(where: { $0.id == beendet }) {
                     rückblick(b)
                 } else if let wege {
-                    TimelineView(.periodic(from: .now, by: 60)) { _ in
+                    TimelineView(.periodic(from: zeitanker, by: 60)) { _ in
                         let jetzt = Int64(Date().timeIntervalSince1970)
                         let alle = heft.tagesideen(wege, jetzt: jetzt)
-                        liste(Tagesauswahl(alle, fach: fach, wiederholen: wiederholen,
-                                          auswahl: auswahl, jetzt: jetzt), geladen: !alle.isEmpty)
+                        let plan = Tagesauswahl(alle, fach: fach, wiederholen: wiederholen,
+                                                auswahl: auswahl, jetzt: jetzt)
+                        let termin = phase == .active ? plan.nächsterWechsel : nil
+                        liste(plan, geladen: !alle.isEmpty)
+                            .task(id: Terminwechsel(ab: termin, anker: zeitanker)) {
+                                guard let termin else { return }
+                                let rest = Date(timeIntervalSince1970: TimeInterval(termin)).timeIntervalSinceNow
+                                if rest > 0 {
+                                    do { try await Task.sleep(for: .seconds(rest)) } catch { return }
+                                }
+                                guard !Task.isCancelled, phase == .active else { return }
+                                zeitanker = Date()
+                            }
+                    }
+                    .onChange(of: phase) { _, neu in
+                        if neu == .active { zeitanker = Date() }
+                    }
+                    .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+                        zeitanker = Date()
                     }
                 } else { ProgressView("Aufgaben holen …") }
             }
@@ -513,7 +539,7 @@ struct TageszieleView: View {
             if idee.tageszielFällig {
                 Text("Das Tagesziel ist laut Geräteuhr wieder fällig.")
             } else if let t = idee.tagesfrist {
-                Text("Tagesziel wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted())
+                Text("Tagesziel wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard))
             } else if idee.tagesfristOffen {
                 Text("Die Zeit beim Tagesziel ist unklar. Du kannst frei üben.")
             }
@@ -538,8 +564,8 @@ struct TageszieleView: View {
         VStack(alignment: .leading, spacing: 10) {
             Label("Deine letzte abgeschlossene Kurzaufgabe", systemImage: "calendar.badge.clock")
                 .font(.headline).accessibilityAddTraits(.isHeader)
-            if plan.eigeneFormfrist {
-                Text("Für die andere Aufgabe zählt die Abgabe nach deiner Frage zur Antwortform. Die Kurzaufgabe hat einen eigenen Termin.")
+            if let hinweis = plan.hinweisZurFormfrist {
+                Text(hinweis)
                     .font(.callout).accessibilityIdentifier("tag-kurz-formfrist")
             }
             if let ort = plan.belegtIn {
@@ -553,7 +579,7 @@ struct TageszieleView: View {
                     Text("Die andere Aufgabe ist laut Geräteuhr jetzt dran.")
                         .accessibilityIdentifier("tag-kurz-faellig")
                 } else if let t = plan.ab {
-                    Text("Andere Aufgabe ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted() +
+                    Text("Andere Aufgabe ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard) +
                          " nach Geräteuhr. Du kannst auch gleich üben.")
                         .accessibilityIdentifier("tag-kurz-termin")
                 } else {

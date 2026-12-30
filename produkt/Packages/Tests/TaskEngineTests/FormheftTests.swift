@@ -220,4 +220,82 @@ struct FormheftTests {
         #expect(try JSONDecoder().decode(Freiheft.Schritt.self, from: daten) == .formhinweisV1)
         #expect(String(decoding: daten, as: UTF8.self) == "{\"formhinweisV1\":{}}")
     }
+
+    @Test func formfristNurNachAbgabeMitAngefragterUebungAbVersuchsende() throws {
+        let weg = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let bern = try #require(Tagesweg.finden(ziel, ort: .bern))
+        let ok = try antwort(weg.frage)
+        guard case .erkannt(let falsch) = weg.frage.prüfen("5") else { throw Fehler.unbekannt }
+        try #require(!falsch.passt && ok.passt)
+        func plan(_ h: Lernreise, _ zeit: Int64) throws -> Tagesidee.Wiederaufnahme {
+            try #require(h.tagesideen([weg], jetzt: zeit).first?.wiederaufnahme)
+        }
+
+        var basis = Lernreise()
+        let erste = basis.freiheft.nächste(ziel, ort: .luzern)
+        for s: Freiheft.Schritt in [.beginnen, .abgeben(ok)] {
+            try #require(basis.anwenden(.freiversuchV1(erste, s), zeit: 100) == true)
+        }
+        let bisher = try plan(basis, 100)
+        #expect(bisher.ab == 86_500 && !bisher.eigeneFormfrist)
+        let zweite = basis.freiheft.nächste(ziel, ort: .luzern)
+        let fälle: [([Freiheft.Schritt], Freiheft.Schritt, Bool)] = [
+            ([], .abgeben(ok), false),
+            ([.formhinweisV1], .abgeben(ok), false),
+            ([.formhilfeV1], .vergleichen, false),
+            ([.abgeben(falsch), .formhilfeV1], .vergleichen, false),
+            ([.formhilfeV1], .abgeben(ok), true),
+            ([.formhilfeV1, .abgeben(falsch)], .vergleichen, true)
+        ]
+        let hinweis = "Du hast vor einer Antwort um eine Eingabeübung gebeten. Einen Tag nach dem Ende dieses Versuchs ist die andere Aufgabe dran. Die Kurzaufgabe hat einen eigenen Termin."
+        var getrennt = 0
+        for (schritte, ende, eigeneFrist) in fälle {
+            var h = basis
+            try #require(h.anwenden(.freiversuchV1(zweite, .beginnen), zeit: 120) == true)
+            for (i, s) in schritte.enumerated() {
+                try #require(h.anwenden(.freiversuchV1(zweite, s), zeit: 150 + Int64(i) * 10) == true)
+            }
+            let offen = try plan(h, 170)
+            #expect(offen == bisher)
+            try #require(h.anwenden(.freiversuchV1(zweite, ende), zeit: 200) == true)
+            let blatt = try #require(h.freiheft.letztes(ziel, ort: .luzern))
+            #expect(h.freiheft.nächsterTag(blatt, jetzt: 200) == 86_500)
+            if eigeneFrist && ende == .vergleichen {
+                #expect(blatt.selbstVerglichen && blatt.abschluss == 200)
+                #expect(blatt.abgaben.count == 1 && blatt.abgaben.first?.zeit == 160)
+            }
+            let ab: Int64 = eigeneFrist ? 86_600 : 86_500
+            let vor = try plan(h, ab - 1)
+            let am = try plan(h, ab)
+            #expect(vor.eigeneFormfrist == eigeneFrist && vor.ab == ab && !vor.fällig)
+            #expect(am.eigeneFormfrist == eigeneFrist && am.ab == ab && am.fällig)
+            #expect(vor.hinweisZurFormfrist == (eigeneFrist ? hinweis : nil))
+            #expect(am.hinweisZurFormfrist == vor.hinweisZurFormfrist)
+            let unklar = try plan(h, 0)
+            #expect(unklar.hinweisZurFormfrist == nil)
+            #expect(unklar.ab == nil && !unklar.fällig && !unklar.eigeneFormfrist)
+            if am.eigeneFormfrist { getrennt += 1 }
+            guard eigeneFrist else { continue }
+
+            try #require(h.anwenden(.profil(.bern, 1), zeit: 210) == true)
+            let dort = try #require(h.tagesideen([bern], jetzt: 210).first)
+            #expect(dort.wiederaufnahme == nil)
+            try #require(h.anwenden(.profil(.luzern, 1), zeit: 220) == true)
+            let zurück = try plan(h, ab - 1)
+            #expect(zurück == vor)
+            // Ein neuer Versuch vor dem Termin hält ihn fest, am Termin beginnt ein neuer Abstand.
+            for start in [ab - 1, ab] {
+                var neu = h
+                let id = neu.freiheft.nächste(ziel, ort: .luzern)
+                try #require(neu.anwenden(.freiversuchV1(id, .beginnen), zeit: start) == true)
+                try #require(neu.anwenden(.freiversuchV1(id, .abgeben(ok)), zeit: ab + 1) == true)
+                let danach = try plan(neu, ab + 1)
+                #expect(danach.eigeneFormfrist == (start < ab) && danach.fällig == (start < ab))
+                #expect(danach.ab == (start < ab ? ab : ab + 86_401))
+                #expect(danach.hinweisZurFormfrist == (start < ab ? hinweis : nil))
+            }
+        }
+        #expect(getrennt == 2)
+        print("FORMFRIST-V1", fälle.count, getrennt)
+    }
 }
