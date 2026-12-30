@@ -25,9 +25,14 @@ public extension Zielblick {
                     grenze += " Eine frühere Übung mit sicherem Zeitabstand ist hier nicht belegt."
                 }
             }
+            var hilfen = b.hilfetext
+            if let zusatz = zusatzverlauf[b.id] {
+                hilfen = "Hauptaufgabe · " + hilfen + "\n" + zusatz
+                if b.zeit > 0 { grenze += " Die Gerätezeit gehört zur Abgabe der Hauptaufgabe." }
+            }
             liste.append(Eintrag(id: b.id.teil.rawValue, titel: b.id.teil.titel,
                 frage: ziel.fall(b.id.teil).frage, ergebnis: b.ergebnis,
-                hilfen: b.hilfetext, grenze: grenze, zeit: b.zeit))
+                hilfen: hilfen, grenze: grenze, zeit: b.zeit))
         }
         if let k = kurz {
             let erster = k.abgaben.first.map { "Erster Versuch · " + $0.beschreibung }
@@ -102,6 +107,35 @@ public extension Zielblick {
         let stand = k.id == kurz?.id ? "In diesem Versuch" : "In einem früheren Versuch"
         let wert = a.befund.passt ? "passte die erste gewertete Abgabe." : "wich die erste gewertete Abgabe ab."
         return stand + " " + wert + " Bis dahin ist keine Anfrage für Tipp, Beispiel, Formhilfe oder Vorlesen vermerkt. In älteren Heften konnten Formhinweise ohne Vermerk erscheinen. Andere Hilfen bleiben unbekannt."
+    }
+}
+
+extension Zielprobe {
+    /// Die gewählte Antwort kann die Lösung verraten. Der Rückblick
+    /// benennt nur die Art des Vergleichs und den Stand je Zusatzfrage.
+    var verlaufstext: String {
+        var zeilen = [String]()
+        if let angabe { zeilen.append("Eigene Angabe · " + angabe.text) }
+        for b in blätter {
+            var teile = ["Zusatzfrage «" + b.art.titel + "»"]
+            if let eingabe = b.eingabe, let vergleich = b.vergleich {
+                let art = switch eingabe {
+                case .auswahl: "Wahl"
+                case .tastatur: "Eingabe"
+                case .schreibblattV1: "Zahl vom Schreibblatt"
+                }
+                teile.append(art + (vergleich == .ziel ? " passte." : " passte noch nicht."))
+            } else {
+                teile.append(b.ausgelassen ? "Ohne Antwort ausgelassen." : "Noch offen.")
+            }
+            if b.tipp { teile.append("Tipp geöffnet.") }
+            if b.vorlesen { teile.append("Vorlesen angefragt.") }
+            if b.zurückZurEingabe || (b.auswahl && b.vergleich == nil) {
+                teile.append("Antwortmöglichkeiten geöffnet.")
+            }
+            zeilen.append(teile.joined(separator: " "))
+        }
+        return zeilen.joined(separator: "\n")
     }
 }
 

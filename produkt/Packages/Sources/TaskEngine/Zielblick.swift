@@ -37,6 +37,7 @@ public struct Zielblick: Identifiable, Sendable, Equatable {
     public let aufgaben: Int
     public let teile: [Zielweg.Beobachtung]
     let abstände: [Zielkennung: Int64]
+    let zusatzverlauf: [Zielkennung: String]
     public let kurz: Freiheft.Blatt?
     public let kurzOhneTipp: Freiheft.Blatt?
     public let tagesangabe: Tagesheft.Blatt?
@@ -115,6 +116,19 @@ public extension Lernreise {
             }
             if b.id.teil != .einstieg { zuletzt[b.id.ziel] = b.kanton }
         }
+        // Eine Angabe zu einem früheren Teil kann nach der jüngsten
+        // Hauptantwort eintreffen. Entscheidend ist die Reihenfolge der
+        // bestätigten Angaben im gewählten Kanton, auch nach Uhrwechsel.
+        var letzteAngaben = [String: Zielkennung]()
+        for s in schritte {
+            switch s.aktion {
+            case .zielwegV1(let id, .probeV1(.einschätzen)), .zielwegV2(let id, .probeV1(.einschätzen)):
+                if ziele.contains(id.ziel), zieljournal.probe(id)?.kanton == kanton {
+                    letzteAngaben[id.ziel] = id
+                }
+            default: continue
+            }
+        }
         var module = [String: Lernreise.Antwort]()
         for a in verlauf.reversed() where a.kanton == kanton && a.karte.stufe == klasse {
             if let frage = Modulfrage.finden(a.karte.id), module[frage.abschnitt] == nil {
@@ -131,19 +145,23 @@ public extension Lernreise {
             let reihe = gruppen[ziel.id] ?? []
             let teile = Zielweg.Teil.allCases.compactMap { teil in reihe.last { $0.id.teil == teil } }
             var abstände = [Zielkennung: Int64]()
-            for b in teile { abstände[b.id] = pausen[b.id] }
+            var zusatzverlauf = [Zielkennung: String]()
+            for b in teile {
+                abstände[b.id] = pausen[b.id]
+                zusatzverlauf[b.id] = zieljournal.probe(b.id)?.verlaufstext
+            }
             let eigen = reihe.last { b in
                 if case .tastatur = b.eingabe { return !b.versuch.hilfe }
                 return false
             }
-            let angabe = reihe.last { zieljournal.probe($0.id)?.angabe != nil }
+            let angabe = letzteAngaben[ziel.id].flatMap { id in reihe.last { $0.id == id } }
             return Zielblick(ziel: ziel, kanton: kanton, letzte: reihe.last, eingetippt: eigen,
                 anwendung: reihe.last { $0.id.teil == .anwenden },
                 zusatz: reihe.last.flatMap { zieljournal.probe($0.id) },
                 eigeneAngabe: angabe,
                 einschätzung: angabe.flatMap { zieljournal.probe($0.id)?.angabe },
                 modul: module[ziel.id], aufgaben: Set(reihe.map(\.id.teil)).count,
-                teile: teile, abstände: abstände,
+                teile: teile, abstände: abstände, zusatzverlauf: zusatzverlauf,
                 kurz: kurz[ziel.id], kurzOhneTipp: erster[ziel.id],
                 tagesangabe: tagesheft.letzterEintrag(kanton, ziel: ziel.id),
                 station: Tagesweg.finden(ziel.id, ort: kanton).flatMap { stationen.letzter(kanton, $0.station.code) })

@@ -554,3 +554,109 @@ struct FragefadenTests {
         print("ERKLAERWEG-V1", fertig, gesehen, selbst)
     }
 }
+
+extension FragefadenTests {
+    private static let hilfsfragen: [(Quellenweg.Urteil, String)] = [
+        (.belegt, "Welche Wörter im Lesetext bestätigen das?"),
+        (.widerspricht, "Wie müsstest du die Frage ändern, damit sie zum Lesetext passt?"),
+        (.offen, "Welche Angabe fehlt?")
+    ]
+
+    @Test func angezeigteHilfsfragenHolenDieEigeneQuelleZurueck() throws {
+        let profile = [Reisekanton.luzern, .bern].flatMap { ort in
+            (1...6).map { Lernsuche(kanton: ort, stufe: $0) }
+        }
+        var proProfil = Array(repeating: 0, count: profile.count)
+        var belegt = 0, widerspruch = 0, offen = 0
+        for (i, karte) in Wissensbibliothek.karten.enumerated() {
+            let index = i % profile.count
+            let fragen = Quellenweg.nachfragen(karte)
+            for (urteil, hilfe) in Self.hilfsfragen {
+                let frage = try #require(fragen.first { $0.urteil == urteil })
+                let start = try #require(Fragefaden(karte).nachlesen(frage))
+                let zeigen = start.wechseln(.zeigen)
+                try #require(zeigen.text.contains("\n\n" + hilfe))
+                let fund = profile[index].auskunft(hilfe, nach: zeigen)
+                try #require(fund.fortsetzung && fund.lesefragen.isEmpty && fund.leseursprung == nil)
+                let f = try #require(fund.faden)
+                try #require(f == start.wechseln(.warum) && f.quelle == karte.herkunft)
+                try #require(f.text.contains(frage.frage) && f.text.contains(karte.beleg))
+                switch urteil {
+                case .belegt, .widerspricht:
+                    try #require(f.text.contains(urteil.titel) && !f.text.contains("Das bleibt eine Vermutung."))
+                    if urteil == .belegt { belegt += 1 } else { widerspruch += 1 }
+                case .offen:
+                    try #require(f.text.contains("Das bleibt eine Vermutung.") && f.text.contains("So kannst du es prüfen"))
+                    offen += 1
+                }
+                proProfil[index] += 1
+            }
+        }
+        try #require(belegt == 120 && widerspruch == 120 && offen == 120)
+        try #require(proProfil.count == 12 && proProfil.allSatisfy { $0 == 30 })
+        print("LESEHILFSFRAGEN-V1", belegt, widerspruch, offen, proProfil.count)
+    }
+
+    @Test func hilfsfrageGibtKeinUrteilVorUndWechseltKeineQuelle() throws {
+        for (text, urteil) in [("Hat die Schweiz 26 Kantone?", Quellenweg.Urteil.belegt),
+                               ("Hat die Schweiz 24 Kantone?", .widerspricht),
+                               ("Dauert eine Reise zum Mars genau sieben Monate?", .offen)] {
+            let start = try #require(Self.be.auskunft(text).faden)
+            try #require(start.nachfrage?.urteil == urteil)
+            for (_, hilfe) in Self.hilfsfragen {
+                let fund = Self.be.auskunft("Bitte, " + hilfe, nach: start.wechseln(.anders))
+                let f = try #require(fund.faden)
+                #expect(fund.fortsetzung && f.nachfrage == start.nachfrage && f.quelle == start.quelle)
+                if urteil == .offen {
+                    #expect(f.text.contains("Reisezeit fehlt") && f.text.contains("Missionsbericht"))
+                    #expect(!f.text.contains("Der Text sagt etwas anderes"))
+                } else {
+                    #expect(f.text.contains(urteil.titel) && f.text.contains("26 Kantone"))
+                    #expect(!f.text.contains("Missionsbericht"))
+                }
+            }
+        }
+    }
+
+    @Test func hilfsfrageOhneAussageErfordertEineNeueWahl() throws {
+        let mars = try #require(Self.be.auskunft("Mars").faden)
+        let karte = try #require(mars.karte)
+        let ohneProfil = Lernsuche(kanton: .bern, stufe: 0)
+        for (_, hilfe) in Self.hilfsfragen {
+            let leer = Self.be.auskunft(hilfe)
+            #expect(leer.faden == nil && !leer.fortsetzung && leer.lesefragen.isEmpty)
+            let wahl = Self.be.auskunft(hilfe, nach: mars)
+            #expect(!wahl.fortsetzung && wahl.faden == nil && wahl.leseursprung == mars)
+            try #require(wahl.lesefragen.count == 3)
+            #expect(wahl.lesefragen.map(\.frage) == Quellenweg.nachfragen(karte).map(\.frage))
+            for eintrag in wahl.lesefragen {
+                #expect(Self.lu.bestätigen(eintrag) == nil)
+                let f = try #require(Self.be.bestätigen(eintrag)?.faden)
+                #expect(f.nachfrage?.frage == eintrag.frage && f.karte == karte)
+                let verworfen = ohneProfil.auskunft(hilfe, nach: f)
+                #expect(verworfen.faden == nil && verworfen.lesefragen.isEmpty && !verworfen.fortsetzung)
+            }
+        }
+    }
+
+    @Test func hilfsfragenBeachtenAbbruchSchutzUndZusaetze() throws {
+        let start = try #require(Self.lu.auskunft("Hat die Schweiz 24 Kantone?").faden)
+        for (_, hilfe) in Self.hilfsfragen {
+            for text in ["Nicht " + hilfe, hilfe + " Und der Mars?", "2 " + hilfe,
+                         "Bitte, " + hilfe + " bitte", hilfe + "?"] {
+                let fund = Self.lu.auskunft(text, nach: start)
+                #expect(!fund.fortsetzung && fund.faden?.nachfrage == nil)
+                #expect(fund.leseursprung == nil && fund.lesefragen.isEmpty)
+            }
+            for (text, art) in [("Ich habe Angst. " + hilfe, Lernsuche.Ergebnis.hilfe),
+                                 (hilfe + " Meine Adresse", .persönlich), (hilfe + " Heute?", .zeitabhängig),
+                                 (String(repeating: "x", count: 161) + hilfe, .zuLang), ("", .leer)] {
+                let abbruch = Self.lu.auskunft(text, nach: start)
+                #expect(abbruch.antwort == art && abbruch.faden == nil && !abbruch.fortsetzung)
+                #expect(abbruch.leseursprung == nil && abbruch.lesefragen.isEmpty)
+                let erneut = Self.lu.auskunft(hilfe, nach: abbruch.faden)
+                #expect(erneut.faden == nil && erneut.lesefragen.isEmpty && !erneut.fortsetzung)
+            }
+        }
+    }
+}

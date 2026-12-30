@@ -534,6 +534,10 @@ public struct Fragefaden: Sendable, Equatable {
     fileprivate enum Textbezug {
         case herkunft, aussage
 
+        // Die Hilfsfrage allein verrät nicht, welche Aussage das Kind meint.
+        // Nur die gewählte Lesefrage liefert das Urteil und den Beleg.
+        private static let prüffragen = Set(Quellenweg.Urteil.allCases.map { $0.prüffrage.lowercased() })
+
         init?(_ text: String) {
             guard text.utf8.count <= 600, text.count <= 160 else { return nil }
             var satz = text.lowercased().replacingOccurrences(of: "\u{00df}", with: "ss")
@@ -547,6 +551,10 @@ public struct Fragefaden: Sendable, Equatable {
             if satz.hasPrefix("bitte, ") { satz.removeFirst(7) }
             else if satz.hasPrefix("bitte ") { satz.removeFirst(6) }
             else if satz.hasSuffix(" bitte") { satz.removeLast(6) }
+            if Self.prüffragen.contains(satz) {
+                self = .aussage
+                return
+            }
             switch satz {
             case "woher weiss chnobel das", "woher weisst du das", "woher kommt diese antwort",
                  "aus welcher quelle stammt das", "welche quelle hast du benutzt",
@@ -659,6 +667,16 @@ public struct Fragefaden: Sendable, Equatable {
     }
 }
 
+private extension Quellenweg.Urteil {
+    var prüffrage: String {
+        switch self {
+        case .belegt: "Welche Wörter im Lesetext bestätigen das"
+        case .widerspricht: "Wie müsstest du die Frage ändern, damit sie zum Lesetext passt"
+        case .offen: "Welche Angabe fehlt"
+        }
+    }
+}
+
 // Die Kurzform unterscheidet eine fehlende Angabe von einem Widerspruch.
 // Auch bei verneinten Fragen bleibt der belegte Satz in seiner ursprünglichen
 // Richtung erhalten. Ein blosses Ja oder Nein könnte das Gegenteil bedeuten.
@@ -696,12 +714,7 @@ private extension Quellenweg.Nachfrage {
     }
 
     func auftrag(_ karte: Wissenskarte) -> String {
-        let schritt: String
-        switch urteil {
-        case .belegt: schritt = "Welche Wörter im Lesetext bestätigen das?"
-        case .widerspricht: schritt = "Wie müsstest du die Frage ändern, damit sie zum Lesetext passt?"
-        case .offen: schritt = "Welche Angabe fehlt? " + nachsehen
-        }
+        let schritt = urteil.prüffrage + "?" + (urteil == .offen ? " " + nachsehen : "")
         return frage + "\n\n" + karte.beleg + "\n\n" + schritt +
             "\n\nEine andere Aufgabe zum Thema\n\n" + karte.probiere
     }

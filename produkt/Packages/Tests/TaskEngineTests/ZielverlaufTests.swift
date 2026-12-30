@@ -30,6 +30,105 @@ struct ZielverlaufTests {
         return nr
     }
 
+    @Test func zusatzfragenImRueckblickJeTeilNachKantonswechsel() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let speicher = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        var h = Lernreise()
+        func weiter(_ aktion: Lernreise.Aktion, _ zeit: Int64) throws {
+            let alt = h
+            try #require(h.anwenden(aktion, zeit: zeit) == true)
+            try speicher.speichern(h, nach: alt)
+        }
+        func setzen(_ id: Zielkennung, _ s: Zielweg.Schritt, _ zeit: Int64) throws {
+            let aktion: Lernreise.Aktion = h.kanton == .luzern ? .zielwegV1(id, s) : .zielwegV2(id, s)
+            try weiter(aktion, zeit)
+        }
+        func angaben(_ ort: Reisekanton) -> [Zielprobe.Angabe] {
+            ort == .luzern ? [.unsicher, .eingabe, .auftrag, .schritt] : [.schritt, .auftrag, .eingabe, .unsicher]
+        }
+        for ort in Reisekanton.allCases {
+            if h.kanton != ort { try weiter(.profil(ort, 1), 100) }
+            var ids = [Zielkennung]()
+            for teil in Zielweg.Teil.allCases {
+                let id = h.zieljournal.nächste(z, teil)
+                try setzen(id, .beginnen, 110)
+                try setzen(id, .abgeben(.tastatur(.ziel)), 120)
+                ids.append(id)
+            }
+            // Die jüngste Angabe gilt dem Einstieg, trotz zurückgestellter Uhr.
+            for i in ids.indices.reversed() {
+                let id = ids[i]
+                let zeit = Int64(200 + i)
+                try setzen(id, .probeV1(.einschätzen(angaben(ort)[i])), zeit)
+                try setzen(id, .probeV1(.öffnen(.auftrag)), zeit)
+                try setzen(id, .probeV1(.auswahl(.auftrag)), zeit)
+                let blatt = try #require(h.zieljournal.probe(id)?.offen)
+                let wert: Zielweg.Fall.Vergleich = ort == .luzern ? .ziel : .alternative
+                let index = try #require(blatt.optionen.firstIndex { blatt.aufgabe.vergleichen($0) == wert })
+                let folge: [Zielprobe.Schritt] = [
+                    .antwort(.auftrag, .auswahl(index)),
+                    .öffnen(.schritt), .vorlesen(.schritt), .auslassen(.schritt),
+                    .öffnen(.wechsel), .tipp(.wechsel), .auswahl(.wechsel)
+                ]
+                for s in folge { try setzen(id, .probeV1(s), zeit) }
+            }
+        }
+        let neu = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }.laden()
+        try #require(neu == h)
+        let bericht = try #require(neu.bericht(teile: [.wege]))
+        var teile = 0, fragen = 0, eltern = 0, ersetzt = 0
+        for ort in Reisekanton.allCases {
+            let blick = try zeile(neu, ort)
+            try #require(blick.teile.count == 4 && blick.einträge.count == 4)
+            #expect(blick.letzte?.id.teil == .wiederholen && blick.zusatz?.id == blick.letzte?.id)
+            #expect(blick.eigeneAngabe?.id.teil == .einstieg && blick.einschätzung == angaben(ort).first)
+            #expect(blick.zusatz?.angabe == angaben(ort).last)
+            eltern += 1
+            for (i, b) in blick.teile.enumerated() {
+                let e = blick.einträge[i]
+                let probe = try #require(neu.zieljournal.probe(b.id))
+                let wert = ort == .luzern ? "Wahl passte." : "Wahl passte noch nicht."
+                let sichtbar = [
+                    "Hauptaufgabe · " + b.hilfetext,
+                    "Eigene Angabe · " + angaben(ort)[i].text,
+                    "Zusatzfrage «Was ist gefragt?» " + wert,
+                    "Zusatzfrage «Einen Schritt prüfen» Ohne Antwort ausgelassen. Vorlesen angefragt.",
+                    "Zusatzfrage «Eine neue Situation lösen» Noch offen. Tipp geöffnet. Antwortmöglichkeiten geöffnet."
+                ]
+                #expect(e.id == b.id.teil.rawValue && e.hilfen == sichtbar.joined(separator: "\n"))
+                #expect(e.ergebnis == b.ergebnis && b.passt && e.zeit == 120)
+                #expect(e.grenze.contains("Abgabe der Hauptaufgabe"))
+                #expect(bericht.contains(probe.bericht) && probe.kanton == ort)
+                teile += 1
+                for blatt in probe.blätter {
+                    #expect(!e.hilfen.contains(blatt.aufgabe.frage))
+                    #expect(!e.hilfen.contains(blatt.aufgabe.tipp))
+                    #expect(!e.hilfen.contains(blatt.aufgabe.grund))
+                    for text in blatt.optionen { #expect(!e.hilfen.contains(text)) }
+                    fragen += 1
+                }
+            }
+            // Nur eine bestätigte neue Hauptantwort ersetzt den letzten Eintrag.
+            var kopie = neu
+            if kopie.kanton != ort { try #require(kopie.anwenden(.profil(ort, 1), zeit: 300) == true) }
+            let alt = try #require(blick.teile.first?.id)
+            try #require(kopie.anwenden(.zielwegV2(alt, .probeV1(.auslassen(.wechsel))), zeit: 301) == true)
+            let davor = try zeile(kopie, ort).einträge
+            let id = kopie.zieljournal.nächste(z, .einstieg)
+            try #require(kopie.anwenden(.zielwegV2(id, .beginnen), zeit: 302) == true)
+            #expect(try zeile(kopie, ort).einträge == davor)
+            try #require(kopie.anwenden(.zielwegV2(id, .abgeben(.tastatur(.ziel))), zeit: 303) == true)
+            let danach = try zeile(kopie, ort).einträge
+            #expect(danach.first?.hilfen.contains("Zusatzfrage") == false)
+            #expect(danach.first?.hilfen.contains("Eigene Angabe") == false)
+            #expect(danach.dropFirst() == davor.dropFirst())
+            ersetzt += 1
+        }
+        #expect(teile == 8 && fragen == 24 && eltern == 2 && ersetzt == 2)
+        print("ZIELZUSATZ-V1", teile, fragen, eltern, ersetzt)
+    }
+
     @Test func vierTeileAllerAbschnitteInBeidenProfilen() throws {
         var anzahl = 0
         for k in Reisekanton.allCases {
