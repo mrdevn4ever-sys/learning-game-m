@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
+
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](schreibprobe-e2d14ff.md)
+
+1. Bei normaler und grösster Schrift im Hoch- und Querformat sowie im geteilten Fenster starten. Die Lernreise muss vor dem Panorama liegen. Mitte und Rand der Karte, Zug, Schiff und Weiterlernen einzeln prüfen. Bei Ladesperre, abgelaufener Zeit oder unterbrochener Löschung darf die Karte keinen Zugang eröffnen.
+2. Aus der Kurzantwort mit «3 cm» über die Formübung das Beispiel mit den Enten öffnen. Eine 4 eintippen und prüfen. Tastatur schliessen. Die offene Rückmeldung muss stehen bleiben. Ersten Tipp öffnen, zweiten erst danach. Ohne Vergleich darf keine Musterlösung erscheinen. Feld leeren und 2 eingeben. Beide Tipps bleiben sichtbar. Prüfen, vergleichen und neu beginnen. Die ursprüngliche Kurzantwort «3 cm» bleibt ohne Wertung.
+3. Mit künstlichem Wert 123456 prüfen. Eintrag muss verschwinden. Weder Vergleich noch Tipp dürfen erscheinen. Nach dem Wechsel zur ursprünglichen Aufgabe und erneutem Öffnen ist das Feld leer. App-Wechsel während der Eingabe wiederholen. Keine persönlichen Daten verwenden.
+4. Englische und französische Abschnitte neben deutschen Hilfen vorlesen. Zwischen den Teilen wechseln. Auf überlappende Stimmen, korrekte Sprache, Stoppen, fehlende Stimme und gelesene Eingaben achten. VoiceOver-Fokus nach dem Prüfen und bei jedem Tipp, grosse Schrift, Schaltersteuerung und externe Tastatur prüfen. Befunde je Gerät getrennt festhalten.
+
 ## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
 
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](frageliste-4d66fdf.md)

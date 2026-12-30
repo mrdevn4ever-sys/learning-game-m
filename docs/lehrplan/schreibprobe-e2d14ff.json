@@ -1,0 +1,249 @@
+{
+  "produkt": "e2d14ffe22499c248a57c7986d6585fb9379d039",
+  "baum": "f2e814c24bce3020f7439154bc0e846832820bc6",
+  "inventar": "ef4a117393952a980a16fb6adaad538da11b774d5be40afb3f112c0c4ace29ad",
+  "werkzeuge": "a59dcd63b412b3a0deffba2e8d1fe7e3fe3206b8",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652400416/job/162940597523",
+      "tests": 2176,
+      "suiten": 198
+    },
+    "schreibprobe": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652400416/job/162940597523",
+      "modelltestsNeu": 11,
+      "aufgaben": 147,
+      "hilfen": 294,
+      "erfassteAntworten": 187,
+      "arten": {
+        "zahl": 74,
+        "wort": 69,
+        "genau": 4
+      },
+      "fächer": {
+        "mathematik": 18,
+        "deutsch": 13,
+        "englisch": 8,
+        "franzoesisch": 9,
+        "nmg": 15,
+        "informatik": 15,
+        "bne": 13,
+        "musik": 12,
+        "gestalten": 13,
+        "technik": 15,
+        "sport": 16
+      }
+    },
+    "testflight": {
+      "stand": "e2d14ffe22499c248a57c7986d6585fb9379d039",
+      "lokal": true,
+      "plattform": "Linux",
+      "python": "Python 3.12.16",
+      "befehl": "python3 -B -m unittest -v test_export test_paket test_signatur",
+      "künstlicheDaten": true,
+      "signiert": false,
+      "hochgeladen": false,
+      "beendet": 26,
+      "tests": [
+        "test_keine_mehrdeutigen_oder_zusaetzlichen_optionen",
+        "test_nur_lokaler_interner_export_mit_fester_version",
+        "test_falsche_archiveigenschaften",
+        "test_fehlende_und_defekte_daten",
+        "test_fehlerhafte_laengen_und_abgeschnittene_befehle",
+        "test_ipa_pfade_und_zweite_app",
+        "test_jede_app_wird_getrennt_geprueft",
+        "test_jeder_pflichtbefehl_genau_einmal",
+        "test_nur_metadaten_kein_entpacken_keine_aenderung",
+        "test_programmabweichung_in_jeweils_einem_paket",
+        "test_programmvergleich_liest_beide_koepfe_ohne_entpacken",
+        "test_ungueltige_koepfe_auch_bei_identischen_programmen",
+        "test_verlinkte_eintraege",
+        "test_vorgaben_weichen_ab",
+        "test_zweite_app_im_archiv",
+        "test_abgelehnte_signatur_stoppt_vor_berechtigungsabfrage",
+        "test_dateiwechsel_sperrt",
+        "test_fremde_oder_entwicklungsrechte_sperren",
+        "test_kein_erfolg_ohne_macos",
+        "test_kein_ersatz_fuer_fehlendes_leeres_oder_verlinktes_blatt",
+        "test_keine_werkzeuge_bei_ungeeigneter_ipa",
+        "test_kontrolle_bindet_signatur_und_raeumt_auf",
+        "test_nur_exaktes_blatt_zaehlt_kein_aussteller_oder_teiltreffer",
+        "test_profil_braucht_eine_liste_nichtleerer_binaerdaten",
+        "test_werkzeugfehler_sperren_ohne_rohausgabe",
+        "test_zeitgrenzen_und_profiltyp"
+      ],
+      "dateien": [
+        [
+          "steuerung/werkzeuge/lernreise/testflight/ExportOptions.plist",
+          "d04ec721aded7dd82aa4a5688b8a6244a1b33539"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/README.md",
+          "bc89e4b2ee128aa520cd20654f71e3350dd538c9"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/binaer.py",
+          "f5289f06eeefd299dd6d17f30bb74a4fc8c57aa0"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/paket.py",
+          "3d43bdd4c82c4dd35e753f110d14ff270372ac81"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/signatur.py",
+          "a02dfeb15f00d68aa6afd3ac6e81572d10f006be"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/test_export.py",
+          "c00fcfaa0554602997ad4aad1cb862a481c8b833"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/test_paket.py",
+          "663322dbc948bf83543d03ad8d8eff622a0c81ac"
+        ],
+        [
+          "steuerung/werkzeuge/lernreise/testflight/test_signatur.py",
+          "9dc5138c8cfa7dcf4fc460f22231143b8c70321c"
+        ]
+      ]
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652400416/job/162940597124",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652400416/job/162940597523",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652682766/job/162941515148",
+      "werkzeugtests": 100,
+      "nativ": 54,
+      "ui": 262,
+      "appleGesamtlaufAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652682766/job/162941515455",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652682766/job/162941515148",
+      "bezug": "auftragsabgleich-e2d14ff.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466",
+      "workflow": "e82529b12cbcfeb6687dff541b0db7b91b2ca004",
+      "produkt": "02cf1e13a70e16a7919afd994b459e879ea9e05a",
+      "abnahme": false,
+      "stellen": [
+        "LernmaterialUITests.swift 1923",
+        "LernmaterialUITests.swift 828"
+      ],
+      "fehler": [
+        "Thema nach Rückkehr nicht erreichbar",
+        "Skizzenfläche nicht gefunden"
+      ]
+    },
+    {
+      "produkt": "55092a9625559b08807131dee8483d38c491ad78",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52300012603/job/162708796547",
+      "erfolgreichLautKonsole": 17,
+      "abnahme": false,
+      "methoden": [
+        "ChnobelUITests.BetriebUITests testBetriebsprobeSpeicherBeimWegwechsel",
+        "ChnobelUITests.LernmaterialUITests testSelbstSchreibenBleibtVonDerKurzantwortGetrennt",
+        "ChnobelUITests.LernmaterialUITests testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+      ],
+      "stellen": [
+        "ReiseheftUITests.swift 445",
+        "LernmaterialUITests.swift 2127",
+        "LernmaterialUITests.swift 1855"
+      ]
+    },
+    {
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343252",
+      "erfolgreichLautKonsole": 3,
+      "abnahme": false,
+      "methoden": [
+        "ChnobelUITests.BetriebUITests testBetriebsprobeStartBisLernreise",
+        "ChnobelUITests.LernmaterialUITests testBildfundPrivateAngabenUndHilferufEntfernenTreffer",
+        "ChnobelUITests.LernmaterialUITests testEigenwegVorDemVergleichUeberNeustartFortsetzen",
+        "ChnobelUITests.LernmaterialUITests testFallFrageVorDenIdeenUndDenkauftrag",
+        "ChnobelUITests.LernmaterialUITests testFractionExampleOpensAtFirstStepAndCanBeCleared",
+        "ChnobelUITests.LernmaterialUITests testFragehilfeBruchvergleichUndUhrzeitMitAbstand",
+        "ChnobelUITests.LernmaterialUITests testFrueheWortwiederholungErhaeltTerminNachNeustart",
+        "ChnobelUITests.LernmaterialUITests testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+        "ChnobelUITests.LernmaterialUITests testMatheSucheWerkzeugUndEigeneZahlOhneWahl",
+        "ChnobelUITests.LernmaterialUITests testMessblattMassVomFingerZurTaste",
+        "ChnobelUITests.LernmaterialUITests testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+        "ChnobelUITests.LernmaterialUITests testSachwortMitHerkunftOhneAufgedeckteSpur",
+        "ChnobelUITests.LernmaterialUITests testSatzbauBernMitHilfenNachschauenUndAbweichenderFormulierung",
+        "ChnobelUITests.LernmaterialUITests testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+        "ChnobelUITests.LernmaterialUITests testTermblattMitKommaUndNegativerKorrektur",
+        "ChnobelUITests.LernmaterialUITests testThreeShapesAndNextBlankCanvas",
+        "ChnobelUITests.LernmaterialUITests testWiederholungUndLektionsangabeHoerenOhneNeuenVersuch",
+        "ChnobelUITests.LernmaterialUITests testWiesenbilderUndErneutesOeffnenNachPause",
+        "ChnobelUITests.LernmaterialUITests testZweiteAufgabeMitUebungswunschUndNeustart",
+        "ChnobelUITests.LernreiseUITests testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch",
+        "ChnobelUITests.LernreiseUITests testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn"
+      ],
+      "stellen": [
+        "ReiseheftUITests.swift 589",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernmaterialUITests.swift 4213",
+        "LernreiseUITests.swift 31",
+        "LernreiseUITests.swift 31"
+      ]
+    }
+  ],
+  "hauptzweig": {
+    "zeit": "2026-12-30T01:14:30.654Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ]
+  }
+}

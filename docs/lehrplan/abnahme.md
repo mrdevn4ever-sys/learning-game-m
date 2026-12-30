@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
+
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](schreibprobe-e2d14ff.md)
+
+Der [Fachabgleich](auftragsabgleich-e2d14ff.json) enthält 64 Jahresaufträge, davon 62 je Profil. Die elf neuen Modelltests betreffen die Kriterien 2 und 3 zur Rückmeldung und zu fehlenden Beobachtungen. Weitere Teilergebnisse sind der [Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652400416/job/162940597523), die [100 Ablaufprüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652682766/job/162941515148), die [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652682766/job/162941515455), die [316 zugeordneten Apple-Fälle](ipadfolgen-e2d14ff.json) und das [Textinventar](swifttexte-e2d14ff.json). Beim Zugang und bei lokalen Daten sind Anzeige, Audio und das Leeren der Felder noch auf Apple zu prüfen. Der [Erhaltungsabgleich](erhaltung-e2d14ff.json) lässt die Integration gesperrt. Die offenen Anforderungen der folgenden 13 Kriterien gelten weiter. Befunde zu früheren Quellständen werden nicht als Abnahme dieser Version gezählt.
+
 ## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
 
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](frageliste-4d66fdf.md)

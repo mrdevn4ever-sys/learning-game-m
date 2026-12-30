@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Plan](../../../../docs/lehrplan/ipadfolgen-e2d14ff.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-e2d14ff.yml) · [Elf Gruppen](vorlagen/ipad-e2d14ff.yml)
+
+Die bisherigen 314 Fälle bleiben zugeordnet. Zwei weitere betreffen die Berichtigung mit zwei Hilfen sowie den Schutz und die Rückkehr ohne Eingabe. Gruppen 1 bis 9 enthalten je 24 Bedienfälle. Gruppen 10 und 11 enthalten je 23. Dazu kommen insgesamt 54 native Fälle. Die engere Auswahl von 25 bleibt unverändert. Für beide Vorlagen ist die Ausführung auf Apple offen.
+
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Plan](../../../../docs/lehrplan/ipadfolgen-4d66fdf.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-4d66fdf.yml) · [Elf Gruppen](vorlagen/ipad-4d66fdf.yml)
 
 Die ersten neun Gruppen haben je 24 Bedienfälle, die letzten zwei je 22. Die ersten 312 Zuordnungen bleiben erhalten. Die Ergänzungen prüfen Frageliste und Papierhülle. Die engere Diagnose behält die bisherigen 21 Fälle und nimmt vier bestehende Testmethoden hinzu. Damit sind alle zehn früheren Fehlerfälle aus ca10299 enthalten. Die Einzelgrenzen bleiben gleich. Die Summe der Einzelbudgets ist 286 Minuten. Der Schritt hat höchstens 300 Minuten. Der Job endet nach 355 Minuten einschliesslich Aufbau und Betriebsproben. Das kann einen langen Lauf vorzeitig beenden. BILDWEG-STAND-V1 meldet Position und Arbeitsschritt ohne Teilurteil. Nur der vollständige Abgleich einschliesslich der abschliessenden Quellenprüfung liefert den Schlussbericht. Die [iPad-Diagnose mit 25 Einzelproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52650220535) ist angemeldet. Die Testausführung ist noch nicht bestätigt.

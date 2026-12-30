@@ -1,5 +1,11 @@
 # Blocker
 
+## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
+
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](../docs/lehrplan/schreibprobe-e2d14ff.md)
+
+[Frühere iPad-Probe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343252) mit 18 Ausfällen an derselben Stelle beim Einstieg. Der neue Aufbau und die zwei zusätzlichen Schreibtests brauchen eine Wiederholung auf Apple. Beide Vorlagen sind an diesen Stand gebunden und noch nicht ausgeführt. Der Abgleich der älteren Warteschlange ergab 16 offene Aufträge. Der Hauptzweig bleibt bei 9bab69c mit vier Pflichtprüfungen geschützt. Die Integrationssperre bleibt wirksam. Die Berechtigung zur internen Signierung ist nicht belegt. Die unabhängigen Urteile und ein bei Apple verarbeiteter interner Build desselben Kandidaten fehlen.
+
 ## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
 
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](../docs/lehrplan/frageliste-4d66fdf.md)

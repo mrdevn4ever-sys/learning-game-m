@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
+
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](../docs/lehrplan/schreibprobe-e2d14ff.md)
+
+Alle 147 Schreibproben bieten nach einem Versuch eine Denkfrage und eine zweite Darstellung. Ein neuer Versuch kann die geöffneten Tipps behalten. Die Sprachauswahl teilt sich einen Abspielweg. Die Lernreise liegt vor dem Panorama. [2’176 Swift-Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652400416/job/162940597523) und [100 Prüfungen der Geräteabläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52652682766/job/162941515148) bestanden. Für die [316 Apple-Tests](../docs/lehrplan/ipadfolgen-e2d14ff.json) ist die Zuordnung geprüft. Ein Lauf dieser Version ist offen. Die 13 Kriterien bleiben ohne gemeinsame Abnahme.
+
 ## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
 
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](../docs/lehrplan/frageliste-4d66fdf.md)

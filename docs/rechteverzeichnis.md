@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
+
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](lehrplan/schreibprobe-e2d14ff.md)
+
+Die 294 deutschen Hilfetexte in Formschreibprobe.swift sind neu formulierte Projekttexte zu den bestehenden 147 Beispielen. Keine neuen Bild-, Musik-, Schrift- oder Stimmdateien. Vorlesen nutzt die vorhandene Systemfunktion. Die fachliche und die abschliessende Rechteprüfung sind offen.
+
 ## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
 
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Umfang](lehrplan/frageliste-4d66fdf.md)

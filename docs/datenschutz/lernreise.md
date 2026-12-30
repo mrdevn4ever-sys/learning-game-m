@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Selbst schreiben und mit zwei Hilfen weiterüben · 30. Dezember 2026
+
+[Produkt e2d14ff](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e2d14ffe22499c248a57c7986d6585fb9379d039) · [Prüfergebnisse](../lehrplan/schreibprobe-e2d14ff.md)
+
+Das Schreibfeld gehört zur Ansicht. Eine flüchtige Kennung trennt Tastaturmeldungen vor und nach dem Prüfen. Das Modell speichert die Stufe der geöffneten Hilfe, aber keinen Antworttext. Die Vorleseauswahl setzt sich aus Redaktionstexten zusammen. Die Eingabe wird bei einer Schutzmeldung, bei inaktivem Fenster und beim Verlassen der Ansicht geleert. Beim Vergleichen bleibt sie bis zum Neustart der Probe oder Schliessen des Fensters sichtbar. Der bewusste neue Versuch behält geöffnete Hinweise. Ein vollständiger Neustart entfernt sie. Die Probe erzeugt keine Abgabe und keinen neuen Eintrag im Lernstand. Tastatur, App-Umschalter und echte Sprachausgabe müssen noch auf Apple geprüft werden.
+
 ## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
 
 [Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](../lehrplan/frageliste-4d66fdf.md)
