@@ -112,11 +112,16 @@ class IPad(unittest.TestCase):
         self.assertIn("291381d32ec0b656323e50484a0f35b21f28cbb9", paare)
         self.assertIn("51538bc9b1337143e885f8f3379b1afb3d393b9d", paare)
         self.assertIn("e0dc341dde5a4b6aecb4639babb84c641d55d6c3", paare)
+        self.assertIn("97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
             self.assertIn(stand, ausgabe)
-            self.assertEqual(ipad.ausgabe(["ci/ipad-alt"], "", stand, vorher=[ALT]), ausgabe)
+            if stand in ipad.NUR_ARCHIV:
+                with self.assertRaisesRegex(ValueError, "Archiv"):
+                    ipad.ausgabe(["ci/ipad-alt"], "", stand, vorher=[ALT])
+            else:
+                self.assertEqual(ipad.ausgabe(["ci/ipad-alt"], "", stand, vorher=[ALT]), ausgabe)
             namen.add(name)
             for anderer, (fremdstart, fremdtest) in paare.items():
                 if anderer == stand:
@@ -127,6 +132,42 @@ class IPad(unittest.TestCase):
                         with self.assertRaisesRegex(ValueError, "Vorlage"):
                             ipad.verbinden(*paar, produkt=stand)
         self.assertEqual(len(namen), len(paare))
+
+    def test_archiv_mit_veraltetem_versatz_liefert_keine_ausgabe(self):
+        self.assertEqual({s[:7] for s in ipad.NUR_ARCHIV}, {"51538bc", "e0dc341"})
+        for stand in ipad.NUR_ARCHIV:
+            roh = (ipad.ORDNER / f"start-{stand[:7]}.yml").read_text(encoding="utf-8")
+            self.assertIn('"$datei" --tonanzeige', roh)
+            with self.assertRaisesRegex(ValueError, "Archiv"):
+                ipad.ausgabe(["ci/ipad-alt"], "", stand, vorher=[ALT])
+
+    def test_tonstand_und_profilstart_sind_nicht_austauschbar(self):
+        schritte = self.jobs["einstieg"]["steps"]
+        ipad.startvergleich(schritte)
+        for alt, neu in (("--profilstart", "--tonanzeige"), ("20 88", "20 84"),
+                         ("2 3 4 9", "2 3 4 8"), ("13 2 2 13", "13 2 2 12"),
+                         ("$RUNNER_TEMP/tonstand.swift", "$datei"), ("dad461", "bad461"),
+                         ("set -euo pipefail", "set -eu"), ("tee ", "cat "),
+                         ("--tonanzeige", "--profilstart")):
+            with self.subTest(alt=alt):
+                kopie = deepcopy(schritte)
+                for s in kopie:
+                    if "run" in s:
+                        s["run"] = s["run"].replace(alt, neu)
+                with self.assertRaisesRegex(ValueError, "Profilstart"):
+                    ipad.startvergleich(kopie)
+
+    def test_vergleich_nur_in_separater_datei_und_vor_profilstart(self):
+        schritte = self.jobs["einstieg"]["steps"]
+        for alt, neu in [(' > "$RUNNER_TEMP/tonstand.swift"', ' > "$datei"'),
+                         ("LC_ALL=C sed", "sed"), ("shasum -a 256 -c -", "true"),
+                         ("test_bildstellen.cjs", "test_bildstellen_alt.cjs")]:
+            kopie = deepcopy(schritte)
+            for s in kopie:
+                if "run" in s:
+                    s["run"] = s["run"].replace(alt, neu)
+            with self.assertRaises(ValueError):
+                ipad.startvergleich(kopie)
 
     def test_offene_auftraege(self):
         with self.assertRaisesRegex(ValueError, "offen"):

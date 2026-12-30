@@ -5,6 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
+
+[Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-97e38fa.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735431799) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735711193) bestanden für diesen Stand. Darin enthalten sind [2’390 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735431799/job/163215213271) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735711193/job/163216196167).
+
+Ein Kind fragt, ob eine Reise zum Mars genau sieben Monate dauert. In der Erklärung steht «Welche Angabe fehlt?». Gibt es diese Hilfsfrage ein, öffnet Chnobel wieder die gewählte Aussage mit dem Lesetext und dem Prüfweg. Die Reisezeit bleibt offen. Erst die ausgewählte Aussage bestimmt, ob der Text etwas belegt, ihm widerspricht oder eine Angabe fehlt.
+
+Der Rückblick unterscheidet für jeden der vier Übungsteile Hauptaufgabe, eigene Angabe und Zusatzfragen. Er nennt Wahl oder Eingabe, offene und ausgelassene Aufgaben sowie angeforderte Hilfen. Der Hilfetext zeigt keine Lösungsoptionen. Für die Familienansicht zählt die Reihenfolge, in der die Angaben bestätigt wurden. So bleibt auch nach einer Änderung der Geräteuhr die letzte Angabe zum früheren Teil sichtbar.
+
+In den vorbereiteten Vorlagen für 51538bc und e0dc341 brach der lokale Quellvergleich vor dem Build ab. Erwartet waren 84 verschobene Zeilen, vorhanden waren 88. Der Profilstart hatte vier zusätzliche Zeilen eingeführt. Die [gemeinsame Ausgabe](../../steuerung/werkzeuge/lernreise/sammelprobe/iPad.md) sperrt beide veralteten Vorlagen. Dieser Befund erklärt keinen der früheren GitHub-Läufe.
+
+Am 30. Dezember um 11:05:01 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 97e38fa wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
 
 [Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-e0dc341.md)

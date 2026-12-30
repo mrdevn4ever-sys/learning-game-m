@@ -11,9 +11,12 @@ import yaml
 from buendeln import fordere, lesen
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "e0dc341dde5a4b6aecb4639babb84c641d55d6c3"
+PRODUKT = "97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad"
 STÄNDE = {
-    PRODUKT: ("0b0a52ada1fb35b6f7fa5764907b80c1ff40f29b",
+    PRODUKT: ("98f5d460b72e7363e6588d19ab32ee11062721a2",
+              {"start": "a57c33fdb3c880ea79954d9fff48b89c0713b667bba63bdfbf2c411b1054a530",
+               "ipad": "63a5aa4c5192c80b206fde6a570c83dc82a7e1d31d2857949ce4bf7bebd34799"}),
+    "e0dc341dde5a4b6aecb4639babb84c641d55d6c3": ("0b0a52ada1fb35b6f7fa5764907b80c1ff40f29b",
               {"start": "a1d98ebdb9519b419e3d9a0c8cefd94b08fe47be2f2f72c4b6c77c4f1e4771c9",
                "ipad": "9bb11ff7c23d367baafcba877bfefb0e33633ffddfd107bf61e29c6bed28ebce"}),
     "51538bc9b1337143e885f8f3379b1afb3d393b9d": ("d53a0a5cf566ae1571667c4ddfc0cb055e5cdaab",
@@ -58,6 +61,51 @@ GRUPPE = "chnobel-lernreise-ipad-zusatzdiagnose-v1"
 ZWEIG = "ci/ipad-gemeinsam-"
 
 
+# Diese gebundenen Vorlagen wurden erstellt, als der Profilstart schon
+# vier Zeilen hinzugefügt hatte. Der damalige Tonvergleich würde abbrechen.
+NUR_ARCHIV = frozenset({
+    "51538bc9b1337143e885f8f3379b1afb3d393b9d",
+    "e0dc341dde5a4b6aecb4639babb84c641d55d6c3",
+})
+# Nur diese alten Quellen enthalten die Fassung mit einem Versatz von 84.
+TONFASSUNGEN = frozenset({
+    "291381d32ec0b656323e50484a0f35b21f28cbb9",
+    "63270eae79bf05c5ea47e69e6b8e82dd882e063b",
+    "958524c65a301ca3d6368dc76a0aa25eae0d0587",
+    "b61f8d91ab356ec1375c4070b7b742a3a676863f",
+    "bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5",
+    "35f1d9d04eacead7839d51073be0e43023eddd5a",
+    "f829728fb694be15a6850332557081714458d700",
+    "a3af9aa77acbf4d4545c7fb4367a96de6b8091ea",
+    "b80cd9f348cbc4855338133341d3cdae556a2119",
+    "7ad8d38ae41125924b357dac50f223d1d7aa9a64",
+    "d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881",
+})
+
+
+def startvergleich(schritte):
+    block = [s["run"] for s in schritte if "test_bildstellen.cjs" in s.get("run", "")]
+    fordere(len(block) == 1, "Quellenvergleich fehlt oder doppelt")
+    zeilen = block[0].splitlines()
+    befehle = [
+        "set -euo pipefail",
+        "LC_ALL=C sed -e '/^[[:space:]]*print(\"ChnobelEinstieg1|start\")$/d' -e '/^[[:space:]]*app[.]prüfeReiseheftStart()$/d' \"$datei\" > \"$RUNNER_TEMP/tonstand.swift\"",
+        'echo "dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613  $RUNNER_TEMP/tonstand.swift" | shasum -a 256 -c -',
+        'node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$RUNNER_TEMP/tonstand.swift" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"',
+        'node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --profilstart | tee "$RUNNER_TEMP/profilstart.log"',
+        'grep -Fx "BILDSTELLEN-V1 20 88" "$RUNNER_TEMP/profilstart.log"',
+        'grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/profilstart.log"',
+        'node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"',
+        'grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"',
+        'grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"',
+        'grep -Fx "HEFTHELFER-TEST-V1 13 2 2 13" "$RUNNER_TEMP/startproben.log"',
+    ]
+    fordere(all(zeilen.count(b) == 1 for b in befehle)
+            and [z for z in zeilen if z in befehle] == befehle
+            and block[0].count("test_bildstellen.cjs") == 2,
+            "Der Tonvergleich und die Prüfung des Profilstarts müssen getrennt bleiben")
+
+
 def eingabe(art, roh, produkt):
     werkzeug, quellen = STÄNDE[produkt]
     fordere(sha256(roh).hexdigest() == quellen[art], "Geprüfte Vorlage weicht ab")
@@ -89,6 +137,8 @@ def verbinden(start, ipad, produkt=PRODUKT):
 
     # Nur Abhängigkeiten und Ablaufbedingungen ändern. Testprogramme, Filter,
     # Zeitbudgets, Belegausgaben und der abschliessende Vergleich bleiben identisch.
+    if produkt not in TONFASSUNGEN | NUR_ARCHIV:
+        startvergleich(vor["jobs"]["einstieg"]["steps"])
     soll = deepcopy(voll["jobs"] | vor["jobs"])
     soll["einstieg"]["needs"] = ["pakete"]
     probe = probe.replace("  einstieg:\n", "  einstieg:\n    needs: [pakete]\n", 1)
@@ -172,6 +222,7 @@ def ausgabe(zweige, offen, produkt=PRODUKT, *, vorher=()):
     # desselben Stands hat Vorrang vor der neuen Kombination.
     fordere(not offen, "Ältere iPad-Aufträge sind noch offen")
     fordere(produkt in STÄNDE, "Ungeprüfter Produktstand")
+    fordere(produkt not in NUR_ARCHIV, "Nur Archiv. Der Profilstart braucht 88 statt 84 Zeilen Versatz.")
     roh = [(ORDNER / f"{art}-{produkt[:7]}.yml").read_bytes() for art in ("start", "ipad")]
     name, text = verbinden(*roh, produkt=produkt)
     bekannt = {z.strip().removeprefix("refs/heads/") for z in zweige if z.strip()}

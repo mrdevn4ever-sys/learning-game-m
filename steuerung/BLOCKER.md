@@ -1,5 +1,15 @@
 # Blocker
 
+## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
+
+[Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-97e38fa.md)
+
+Für den [älteren iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) wurden fünf vollständig protokollierte Gruppen anhand der [damaligen Wahl der Startansicht](https://github.com/mrdevn4ever-sys/learning-game-m/blob/378f42d42b452b196ede0d025714183cbf7c5cb7/produkt/App/Chnobel/ChnobelApp.swift) verglichen. Alle 104 Fälle mit Reiseheft scheiterten. Alle 16 Fälle mit anderen Startansichten bestanden. 92 Meldungen zeigten direkt auf den Aufruf der Lernreise, sieben auf das Warten auf die Profiltaste, eine auf die Bereitschaft des Reisehefts und vier auf eine gemeinsame Tastenprüfung. Die vier lassen sich keiner einzelnen Taste zuordnen. Eine technische Ursache lässt sich daraus nicht ableiten.
+
+In den vorbereiteten Vorlagen für 51538bc und e0dc341 brach der lokale Quellvergleich vor dem Build ab. Erwartet waren 84 verschobene Zeilen, vorhanden waren 88. Der Profilstart hatte vier zusätzliche Zeilen eingeführt. Die [gemeinsame Ausgabe](../../steuerung/werkzeuge/lernreise/sammelprobe/iPad.md) sperrt beide veralteten Vorlagen. Dieser Befund erklärt keinen der früheren GitHub-Läufe.
+
+Am 30. Dezember um 11:05:01 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 97e38fa wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
 
 [Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-e0dc341.md)

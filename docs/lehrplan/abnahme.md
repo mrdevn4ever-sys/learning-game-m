@@ -1,5 +1,31 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
+
+[Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](jahresrueckmeldung-97e38fa.md)
+
+Am 30. Dezember um 11:05:01 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 97e38fa wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf 97e38fa. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Nach dem Speichern und Neuladen blieben 24 Zusatzfragen acht Übungsteilen zugeordnet. Bei rückwärts laufender Uhr wurde in beiden Kantonen die zuletzt bestätigte Selbsteinschätzung angezeigt. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Bei 360 Lesefragen führte die angezeigte Hilfsfrage zurück zur gewählten Aussage und ihrer Quelle. Bei einer offenen Angabe blieb die Unsicherheit sichtbar. Die [Wortsuche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735711193/job/163216195788) gab bei 609 Gegenproben keine gesicherte Antwort. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’390 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735431799/job/163215213271) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735711193/job/163216196167) bestanden. [Inventar](erhaltung-97e38fa.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [5’952 Zustände und separat 1’488 Zeitfälle](jahresbelege-97e38fa.json). Für die zwei kontrollierten Aussagen zur bestätigten Wahl keine falsche Meldung und keine Auslassung. [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735711193/job/163216196206) zur Abgrenzung der Dateien. | Weitere zentrale Aussagen, verdeckte Gegenproben, unabhängige Messung beider Fehlerarten und Sichtprüfung. |
+| 6 | [Elf Gruppen](ipadfolgen-97e38fa.json) mit 54 Speicherfällen und 264 Bedienfällen. Für die drei vorbereiteten Startvorlagen stimmen beide Fassungen derselben 20 Messstellen. Fünf falsche Varianten wurden vor dem Bau erkannt. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52735431799/job/163215213212) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die Titelansage trennt bei 285 Zuordnungen die vier offenen Teile. Geprüft wurden je 1’140 Hauptaufgaben und Zusatzfragen in beiden Kantonsprofilen zusammen. Die [Geräteprüfung](ipadfolgen-97e38fa.json) ist offen. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | 15 Fälle für den erneuten Vergleich des Lesezeichens. Ungültige Speicherorte, Fehler beim Lesen und fehlende Dateistände blieben gesperrt. Eine überholte Freigabe und alte Schreibsitzungen nach dem Löschen wurden abgewiesen. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) beschreiben das Nachlesen und die Zusammenfassung der bisherigen Zusatzfragen. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-97e38fa.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresrueckmeldung-97e38fa.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
 
 [Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](jahresrueckmeldung-e0dc341.md)

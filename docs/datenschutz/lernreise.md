@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
+
+[Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-97e38fa.md)
+
+Die drei Hilfsfragen werden lokal mit den angezeigten Formulierungen verglichen. Die Zuordnung nutzt die bereits gewählte Wissenskarte und Aussage. Der Rückblick liest bestätigte Schritte des bestehenden Journals. Er zeigt die Art des Vergleichs, die eigene Angabe und den Stand je Zusatzfrage. Es gibt dafür kein neues Speicherfeld und keinen zusätzlichen Versand.
+
 ## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
 
 [Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-e0dc341.md)

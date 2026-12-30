@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
+
+[Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](jahresrueckmeldung-97e38fa.md)
+
+Auf dem iPad in beiden Ausrichtungen mit grosser Schrift und VoiceOver prüfen.
+
+1. Die Frage zur siebenmonatigen Marsreise öffnen. «Welche Angabe fehlt?» eingeben und die Herkunft prüfen. Danach erst eine Karte ohne Aussage öffnen und die drei Fragen einzeln auswählen.
+2. Bei vier Teilen desselben Ziels je eine Zusatzfrage beantworten, auslassen und offen lassen. Die Selbsteinschätzung am Ende für den Einstieg abgeben. Nach dem Neustart die Zuordnung im Rückblick und im Familienbereich vergleichen. Die Lösungen dürfen im Hilfetext nicht erscheinen.
+3. Die Vorleseanfrage und die tatsächlich hörbare Ausgabe getrennt beobachten. In «Weiterlernen» den offenen Teil wieder aufnehmen.
+
+Am 30. Dezember um 11:05:01 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 97e38fa wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
 
 [Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](jahresrueckmeldung-e0dc341.md)

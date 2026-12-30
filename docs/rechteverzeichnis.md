@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Lesefragen, Rückblick und Prüfung des iPad-Starts · 30. Dezember 2026
+
+[Produkt 97e38fa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/97e38fa89249e39d34cd0ffba7f8b42d7f6a4aad) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-97e38fa.md)
+
+Die drei Suchformulierungen sind die vorhandenen eigenen Hilfsfragen zu den Lesetexten. Die neuen deutschen Texte zum Rückblick benennen den Bearbeitungsstand und die aufgerufenen Hilfen. Es wurden keine fremden Texte, Bilder oder Tonaufnahmen übernommen.
+
 ## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
 
 [Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-e0dc341.md)
