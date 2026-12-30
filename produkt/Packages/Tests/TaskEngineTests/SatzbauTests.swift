@@ -135,6 +135,86 @@ struct SatzbauTests {
         #expect(v("a" + String(repeating: "\u{301}", count: 600), "a") == nil)
     }
 
+    @Test func verneinungMitDoInBeidenRichtungen() {
+        let v = Satzrunde.vergleichen
+        for (positiv, negativ) in [
+            ("I need a ruler.", "I don’t need a ruler."),
+            ("We swim on Friday.", "We do not swim on Friday."),
+            ("They clap when the music stops.", "They don't clap when the music stops."),
+            ("You pick up my pencil.", "You do not pick up my pencil.")
+        ] {
+            #expect(v(negativ, positiv) == .verneinung)
+            #expect(v(positiv, negativ) == .verneinung)
+        }
+    }
+
+    @Test func englischeSatzkartenAusBeidenKantonenMitUndOhneDo() throws {
+        var erkannt = [String: Int]()
+        for s in Lernstation.wortschatz where s.fach == .englisch {
+            let b = try #require(Satzbau.finden(s.code))
+            for zweiter in [false, true] {
+                let text = b.teile(zweiter: zweiter).joined(separator: " ")
+                let worte = text.components(separatedBy: " ")
+                guard worte.count >= 2, ["I", "We", "You", "They"].contains(worte[0]) else { continue }
+                // Gegenproben aus dem Kartensatz mit Vergangenheit, Modalverb,
+                // «to be» oder bereits verneinter Aussage.
+                let passt = !["opened", "found", "did", "can", "am", "never"].contains(worte[1])
+                for zusatz in ["do not", "don’t"] {
+                    var anders = worte
+                    anders.insert(zusatz, at: 1)
+                    let befund = Satzrunde.prüfen(anders.joined(separator: " "), mit: text, fach: s.fach)
+                    #expect((befund == .verneinung) == passt)
+                    #expect(befund != nil && befund != .vorlage)
+                    if zusatz == "do not" && befund == .verneinung {
+                        erkannt[String(s.code.prefix(4)), default: 0] += 1
+                    }
+                }
+            }
+        }
+        #expect(erkannt == ["FS1E": 16, "FS2E": 14])
+    }
+
+    @Test func keineIsolierteVerneinungBeiWeiterenAbweichungen() {
+        let v = Satzrunde.vergleichen
+        #expect(v("We don’t need a ruler.", "I need a ruler.") == .offen)
+        #expect(v("I do not need a pencil.", "I need a ruler.") == .offen)
+        #expect(v("I don’t not need a ruler.", "I need a ruler.") == .offen)
+        #expect(v("I don’t found a pair of gloves.", "I found a pair of gloves.") == .länger)
+        #expect(v("I don’t can sing.", "I can sing.") == .länger)
+        #expect(Satzrunde.prüfen("I don’t need a ruler.", mit: "I need a ruler.", fach: .franzoesisch) == .länger)
+    }
+
+    @Test func verneinungLenktHilfeUndKurzeWiederholungAuchOhneGeöffneteTipps() throws {
+        for (code, nummer, eingabe) in [
+            ("FS1E.3.B.1.a", 1, "I don’t need a ruler."),
+            ("FS1E.5.C.2.a", 2, "We do not need a thin brush.")
+        ] {
+            let s = try #require(Lernstation.finden(code))
+            let ort = try #require(s.kanton)
+            var h = Lernreise()
+            let bereit = h.anwenden(.profil(ort, s.klasse), zeit: 100)
+            try #require(bereit)
+            for nr in 1...2 {
+                var r = try #require(h.sprache.satzbeginn(s))
+                if nr == 2 && nummer == 1 { #expect(r.ersteHilfe.contains("Verneinung")) }
+                if nr == nummer && r.legen { r.wechseln() }
+                if r.legen { for i in r.teile.indices { r.wählen(i) } }
+                let text = nr == nummer ? eingabe : r.vorlage
+                let inhalt = try abschliessen(&r, text)
+                let versuch = try #require(r.ergebnis)
+                #expect(versuch.befund == (nr == nummer ? .verneinung : .vorlage))
+                #expect(versuch.hilfen == 0 && versuch.teileGesehen == (nr == 1))
+                if nr == nummer { #expect(r.hinweisZurWiederholung.contains("n’t")) }
+                let ok = h.anwenden(.spracheV1(ort, s.klasse, nr, inhalt), zeit: 100 + Int64(nr))
+                try #require(ok)
+            }
+            let termin = try #require(h.sprache.satztermin(s, jetzt: 102))
+            #expect(termin.bald && termin.ab == 86_502)
+            #expect(h.sprache.satzstand(s, jetzt: 86_501) == .nochmals)
+            #expect(h.sprache.satzstand(s, jetzt: 86_502) == .fällig)
+        }
+    }
+
     @Test func hilfenBleibenBegrenztUndDerZweiteAuftragReagiertAufDenErsten() throws {
         let s = try karte()
         var h = Lernreise()

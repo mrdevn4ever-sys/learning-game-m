@@ -483,6 +483,11 @@ struct LernreiseView: View {
               heft.weiterlernen.contains(stelle) else { return }
         stoppen()
         switch stelle.weg {
+        case .satz(let code, _):
+            let plan = Wiederblick(heft, jetzt: Int64(Date().timeIntervalSince1970))
+            if let p = plan.punkte.first(where: { $0.weg == .satz(code) && $0.fortsetzen }) {
+                auswählen(p)
+            }
         case .runde(let n): ändern(.fortsetzen(n))
         case .tag: tagesziel = true
         case .bild: bilder = true
@@ -752,7 +757,7 @@ struct LernreiseView: View {
         case .modul, .modulpause:
             if let aktion = heft.modulaktion(p, jetzt: jetzt) { ändern(aktion) }
         case .atelier(let z): lernstart = .atelier(z)
-        case .fallprobe, .denk, .station, .paar, .wort, .satz, .forschen, .übungsweg, .tag, .anwendung: wiederholung = p
+        case .fallprobe, .denk, .station, .paar, .wort, .satz, .nachricht, .forschen, .übungsweg, .tag, .anwendung: wiederholung = p
         }
     }
 
@@ -788,7 +793,7 @@ struct LernreiseView: View {
         case .forschen(let id):
             Forscherliste(heft: heft, beschäftigt: beschäftigt, verfügbar: status == .bereit,
                           start: heft.forschen.einstieg(p.kanton, id)) { schritt($0, für: p) }
-        case .wort, .satz:
+        case .wort, .satz, .nachricht:
             NavigationStack {
                 sprachwiederholung(p)
                     .toolbar {
@@ -815,6 +820,13 @@ struct LernreiseView: View {
             WortkartenView(ort: p.kanton, klasse: p.klasse, fach: p.fach, journal: heft.sprache,
                            eintragen: eintragen, bereit: !beschäftigt, einstieg: (code, r))
                 .disabled(beschäftigt)
+        } else if case .nachricht(let id, let nr) = p.weg,
+                  let serie = Sprachmittlung.angebot(p.fach, klasse: p.klasse, kanton: p.kanton),
+                  serie.id == id, let start = Nachrichtenrunde(serie, einzeln: nr) {
+            SprachmittlungView(start, heft: SprachmittlungView.Heft(
+                journal: heft.sprache, ort: p.kanton, klasse: p.klasse,
+                beschäftigt: beschäftigt, verfügbar: status == .bereit, eintragen: eintragen
+            )).id(p.id)
         } else if case .satz(let code) = p.weg {
             Satzliste(ort: p.kanton, klasse: p.klasse, fach: p.fach, journal: heft.sprache,
                       bereit: !beschäftigt, eintragen: eintragen, startcode: code)

@@ -206,6 +206,105 @@ struct WiederblickTests {
         #expect(plan(h).punkte.count == 3)
     }
 
+    @Test func einzelpostInAllen24ZugaengenOhneVorgetaeuschteErsteNachricht() throws {
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 3...6 {
+                for fach in [Reisefach.englisch, .franzoesisch] {
+                    guard let s = Sprachmittlung.angebot(fach, klasse: klasse, kanton: ort) else { continue }
+                    for nr in [Int.min, -1, 2, Int.max] { #expect(Nachrichtenrunde(s, einzeln: nr) == nil) }
+                    for nr in s.meldungen.indices {
+                        var h = Lernreise()
+                        try schritt(&h, .profil(ort, klasse))
+                        var r = try #require(Nachrichtenrunde(s, einzeln: nr))
+                        #expect(r.einzeln && r.nummer == nr && r.vorher == nil && r.erste == nil)
+                        r.mitlesen()
+                        let text = r.aktuell.beispiel
+                        let erster = r.prüfen(text)
+                        let v = try #require(erster)
+                        #expect(v.stand == .passend && !v.nachBeispiel)
+                        try schritt(&h, .spracheV1(ort, klasse, 1, .nachricht(s.id, nr, v)))
+                        #expect(h.sprache.bestätigt(r, ab: 0, ort: ort, klasse: klasse))
+                        #expect(h.sprache.nachrichtentermin(s.id, nummer: 1 - nr, ort: ort, jetzt: 100) == nil)
+                        #expect(plan(h, 99 + 3 * tag).punkte.isEmpty)
+                        let fällig = plan(h, 100 + 3 * tag)
+                        #expect(fällig.punkte.map(\.weg) == [.nachricht(s.id, nr)])
+                        let p = try #require(fällig.punkte.first)
+                        #expect(p.fach == fach && !p.fortsetzen && !p.ansage.contains(text))
+                        let weiter = r.weiter()
+                        #expect(!weiter && r.nummer == nr)
+                        r.zeigen()
+                        r.wiederholen()
+                        #expect(r.nummer == nr && r.erste == nil && r.vorher == nil && r.zugang == .ohneTon)
+                        #expect(r.beispielVorherGeöffnet && !r.beispiel)
+                        anzahl += 1
+                    }
+                }
+            }
+        }
+        #expect(anzahl == 24)
+    }
+
+    @Test func postterminBleibtBeiFrueherUebungUndVerwirftDieAlteZeile() throws {
+        let s = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .luzern))
+        var h = Lernreise()
+        try schritt(&h, .profil(.luzern, 6))
+        func senden(_ nr: Int, _ t: Int64, hilfe: Bool = false, muster: Bool = false, offen: Bool = false) throws {
+            var r = try #require(Nachrichtenrunde(s, einzeln: nr))
+            r.mitlesen()
+            if hilfe { r.helfen() }
+            if muster { r.zeigen() }
+            let text = offen ? "Mein eigener Entwurf" : r.aktuell.beispiel
+            let wert = r.prüfen(text)
+            let v = try #require(wert)
+            let n = h.sprache.einträge.count + 1
+            try schritt(&h, .spracheV1(.luzern, 6, n, .nachricht(s.id, nr, v)), t)
+        }
+        func termin(_ nr: Int, _ t: Int64) -> Sprachjournal.Termin? {
+            h.sprache.nachrichtentermin(s.id, nummer: nr, ort: .luzern, jetzt: t)
+        }
+        try senden(0, 100)
+        try senden(1, 100, muster: true)
+        #expect(termin(0, 100)?.ab == 100 + 3 * tag)
+        #expect(termin(1, 100)?.ab == 100 + tag)
+        try senden(0, 110, hilfe: true)
+        try senden(1, 120)
+        #expect(termin(0, 120)?.anlass == .vorgezogen && termin(0, 120)?.ab == 110 + tag)
+        #expect(termin(1, 120)?.anlass == .beibehalten && termin(1, 120)?.ab == 100 + tag)
+        let p = try #require(plan(h, 100 + tag).punkte.first)
+        #expect(p.weg == .nachricht(s.id, 1))
+        #expect(Set(plan(h, 110 + tag).punkte.map(\.id)).count == 2)
+        try senden(1, 110 + tag, offen: true)
+        #expect(termin(1, 110 + tag)?.anlass == .wiederholt)
+        #expect(termin(1, 110 + tag)?.ab == 110 + 2 * tag)
+        #expect(!h.verfügbar(p, jetzt: 110 + 2 * tag))
+        #expect(plan(h, 110 + tag).punkte.map(\.weg) == [.nachricht(s.id, 0)])
+        #expect(!h.bericht().contains("Mein eigener Entwurf"))
+        try senden(0, 110 + tag)
+        #expect(termin(0, 110 + tag)?.ab == 110 + 4 * tag)
+    }
+
+    @Test func nachrichtenErkennenRuecksprungUndUngueltigeZeiten() throws {
+        let s = try #require(Sprachmittlung.angebot(.franzoesisch, klasse: 6, kanton: .luzern))
+        var r = try #require(Nachrichtenrunde(s))
+        r.mitlesen()
+        let wert = r.prüfen("Morgen")
+        let v = try #require(wert)
+        for zeit: Int64 in [0, 500, 253_402_300_799] {
+            var h = Lernreise()
+            try schritt(&h, .profil(.luzern, 6), zeit)
+            try schritt(&h, .spracheV1(.luzern, 6, 1, .nachricht(s.id, 0, v)), zeit)
+            if zeit == 500 {
+                #expect(plan(h, 499).zeitUnklar)
+                try schritt(&h, .profil(.luzern, 5), 400)
+                try schritt(&h, .profil(.luzern, 6), 502)
+            }
+            let jetzt = max(zeit, 500_000)
+            #expect(h.sprache.nachrichtentermin(s.id, nummer: 0, ort: .luzern, jetzt: jetzt) == nil)
+            #expect(plan(h, jetzt).zeitUnklar && plan(h, jetzt).punkte.isEmpty)
+        }
+    }
+
     @Test func alle248WortkartenBeginnenMitDerRichtigenZweitenAufgabe() throws {
         var zahl = 0
         for s in Lernstation.wortschatz {
@@ -219,6 +318,12 @@ struct WiederblickTests {
             let p = try #require(plan(h).punkte.first)
             #expect(p.weg == .satz(s.code) && p.fortsetzen && p.fach == s.fach)
             #expect(h.sprache.satzbeginn(s)?.nummer == 2)
+            #expect(h.weiterlernen.map(\.weg) == [.satz(s.code, 1)])
+            var z = try #require(h.sprache.satzbeginn(s))
+            let zug = z.abschliessen("", nachschauen: true)
+            let fertig = try #require(zug)
+            try schritt(&h, .spracheV1(k, s.klasse, 2, fertig))
+            #expect(h.weiterlernen.isEmpty)
             zahl += 1
         }
         #expect(zahl == 248)

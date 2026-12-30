@@ -194,6 +194,14 @@ public struct Satzrunde: Equatable, Sendable {
         prüfen(eingabe, mit: beispiel, fach: nil)
     }
 
+    // Grundformen aus den englischen Satzkarten. So reicht ein zusätzliches
+    // «don't» vor einer Vergangenheitsform oder vor «can» nicht als Beleg.
+    private static let grundformenNachDo: Set<String> = [
+        "bow", "build", "clap", "count", "draw", "eat", "feel", "have", "hope",
+        "like", "love", "make", "mean", "need", "pick", "put", "roll", "say",
+        "see", "sell", "share", "sing", "sit", "swap", "swim", "wish"
+    ]
+
     static func prüfen(_ eingabe: String, mit beispiel: String, fach: Reisefach?) -> Befund? {
         guard eingabe.utf8.count <= 1024, eingabe.count <= 240 else { return nil }
         let text = Lernstation.schreibform(eingabe)
@@ -223,6 +231,15 @@ public struct Satzrunde: Equatable, Sendable {
             let worte = satz.map(String.init)
             let ziel = andere.map(String.init)
             let klein = worte.map { $0.lowercased() }
+            // «I need …» ↔ «I don't need …» / «I do not need …».
+            // Person, Verb und alle weiteren Wörter müssen gleich bleiben.
+            if fach != .franzoesisch, ziel.count >= 2,
+               ["I", "You", "We", "They"].contains(ziel[0]), worte.first == ziel[0],
+               Self.grundformenNachDo.contains(ziel[1]) {
+                let rest = worte.dropFirst()
+                if rest.first == "don't", rest.dropFirst().elementsEqual(ziel.dropFirst()) { return true }
+                if rest.starts(with: ["do", "not"]), rest.dropFirst(2).elementsEqual(ziel.dropFirst()) { return true }
+            }
             // Nur der Wechsel can ↔ can’t oder cannot bei sonst gleichem Satz.
             if fach != .franzoesisch, worte.count == ziel.count {
                 let anders = worte.indices.filter { worte[$0] != ziel[$0] }

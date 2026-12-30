@@ -66,7 +66,8 @@ struct SprachmittlungView: View {
                         Text(runde.serie.titel).font(.largeTitle.bold())
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityFocused($fokus, equals: .start).id(Feld.start)
-                        Label("Nachricht \(runde.nummer + 1) von 2", systemImage: "envelope")
+                        Label(runde.einzeln ? "Wiederholung · Nachricht \(runde.nummer + 1)" :
+                              "Nachricht \(runde.nummer + 1) von 2", systemImage: "envelope")
                             .font(.headline)
                         Text(runde.aktuell.auftrag).font(.title3)
                         if runde.beispielVorherGeöffnet && !runde.beispiel {
@@ -87,7 +88,7 @@ struct SprachmittlungView: View {
                         eingabe(scroll)
                         hilfen
                         if weiterErlaubt {
-                            Button(runde.nummer == 0 ? "Eine neue Nachricht" : "Runde beenden") {
+                            Button(!runde.einzeln && runde.nummer == 0 ? "Eine neue Nachricht" : "Runde beenden") {
                                 guard phase == .active, !ende, weiterErlaubt else { return }
                                 stoppen()
                                 schreibt = false
@@ -279,10 +280,10 @@ struct SprachmittlungView: View {
 
     private func rückblick(_ scroll: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Deine zwei Nachrichten").font(.title.bold())
+            Text(runde.einzeln ? "Deine Wiederholung" : "Deine zwei Nachrichten").font(.title.bold())
                 .accessibilityFocused($fokus, equals: .ende).id(Feld.ende)
-            ersterVergleich("Erste Nachricht", runde.vorher)
-            ersterVergleich("Neue Nachricht", runde.erste)
+            if !runde.einzeln { ersterVergleich("Erste Nachricht", runde.vorher, 0) }
+            ersterVergleich(runde.einzeln ? "Nachricht \(runde.nummer + 1)" : "Neue Nachricht", runde.erste, runde.nummer)
             Text("Hier siehst du den ersten Vergleich dieser Runde. Ob du alles gehört hast oder wie du sprichst, kann Chnobel daraus nicht sagen.")
             if let post = Postwechsel(runde.serie) {
                 Button("Zwei neue Nachrichten weitergeben") { wechsel = post }
@@ -302,11 +303,19 @@ struct SprachmittlungView: View {
         .accessibilityIdentifier("post-ende")
     }
 
-    @ViewBuilder private func ersterVergleich(_ titel: String, _ versuch: Nachrichtenrunde.Versuch?) -> some View {
+    @ViewBuilder private func ersterVergleich(_ titel: String, _ versuch: Nachrichtenrunde.Versuch?, _ nr: Int) -> some View {
         Text(titel).font(.headline)
         if let versuch {
             Text(versuch.hilfetext)
             Text(versuch.stand == .passend ? "Die erkannten Angaben passen." : "Der Vergleich ist noch offen.")
+            if let heft {
+                let jetzt = Int64(Date().timeIntervalSince1970)
+                if let t = heft.journal.nachrichtentermin(runde.serie.id, nummer: nr, ort: heft.ort, jetzt: jetzt) {
+                    Text(t.ansage(jetzt: jetzt)).accessibilityIdentifier("post-termin-" + String(nr))
+                } else {
+                    Text("Die Uhrzeit ist unklar. Du kannst trotzdem üben.")
+                }
+            }
         } else {
             Text("Kein Text verglichen.")
         }

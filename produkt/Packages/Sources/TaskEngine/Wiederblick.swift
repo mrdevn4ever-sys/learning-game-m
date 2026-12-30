@@ -10,6 +10,7 @@ public struct Wiederblick: Equatable, Sendable {
         case jahr(Jahresmappe.Kennung)
         case modul(String), modulpause(Int), übungsweg(String)
         case satz(String), wort(String, Sprachjournal.Richtung)
+        case nachricht(String, Int)
     }
 
     public struct Punkt: Equatable, Identifiable, Sendable {
@@ -55,6 +56,7 @@ public struct Wiederblick: Equatable, Sendable {
             case .modul(let id): kennung = "modul-" + id
             case .modulpause(let nr): kennung = "modulpause-" + String(nr)
             case .übungsweg(let id): kennung = "ziel-" + id
+            case .nachricht(let id, let nr): kennung = "post-" + id + "-" + String(nr)
             case .satz(let code): kennung = "satz-" + code
             case .wort(let code, let richtung): kennung = "wort-" + richtung.rawValue + "-" + code
             }
@@ -192,6 +194,16 @@ public struct Wiederblick: Equatable, Sendable {
         // keine Wiederholung und erhalten in der Ansicht ein eigenes Zeichen.
         if !h.sprache.einträge.isEmpty {
             for fach in [Reisefach.englisch, .franzoesisch] where erlaubt.contains(fach) {
+                if let serie = Sprachmittlung.angebot(fach, klasse: klasse, kanton: k) {
+                    for nr in serie.meldungen.indices {
+                        guard let p = h.sprache.poststand(serie.id, nummer: nr, ort: k, jetzt: jetzt) else { continue }
+                        if p.stand == .zeitUnklar { unsicher = true }
+                        if p.stand == .fällig {
+                            aufnehmen(fach, serie.titel, "Nachricht \(nr + 1) auf Deutsch weitergeben",
+                                      .nachricht(serie.id, nr), bezug: [p.index])
+                        }
+                    }
+                }
                 for s in Sprachjournal.vorrat(k, klasse, fach) {
                     let satz = h.sprache.satzstand(s, jetzt: jetzt)
                     let thema = s.bereich + " · " + s.code

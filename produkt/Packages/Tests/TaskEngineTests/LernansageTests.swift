@@ -57,6 +57,56 @@ struct LernansageTests {
         #expect(mathe("120g, 12cm und 5 mm") == "120 Gramm, 12 Zentimeter und 5 Millimeter")
     }
 
+    @Test func technikkarteLiestAuftragAntwortUndRueckmeldungMitEinheiten() throws {
+        let k = try #require(ReiseKarten.aktuell.first { $0.id == "technik-6-verbrauch-v2" })
+        let felder = k.lesefelder(tipp: false)
+        let auftrag = try #require(felder.first { $0.id == .auftrag })
+        let zweite = try #require(felder.first { $0.id == .zweite })
+        let ganze = try #require(felder.first { $0.id == .ganzeKarte })
+        #expect(auftrag.gesprochen.contains("40 Zentimeter lang"))
+        #expect(auftrag.gesprochen.contains("um 4 Zentimeter"))
+        #expect(zweite.gesprochen.hasPrefix("Zweimal 22 Zentimeter,"))
+        #expect(ganze.gesprochen.contains(zweite.gesprochen))
+        #expect(!ganze.gesprochen.contains(k.tipp))
+        #expect(k.sprechtext(k.grund).contains("44 Zentimeter"))
+        #expect(k.antworten[1].hasPrefix("Zweimal 22 cm,"))
+    }
+
+    @Test func auchImAltenHeftBleibtDasDezimalkommaBisZumSprechenErhalten() throws {
+        let k = try #require(ReiseKarten.alle.first { $0.id == "technik-5-massstab-v1" })
+        let felder = k.lesefelder(tipp: true)
+        let dritte = try #require(felder.first { $0.id == .dritte })
+        let ganze = try #require(felder.first { $0.id == .ganzeKarte })
+        #expect(k.antworten[2] == "1,2 cm")
+        #expect(dritte.text == "1,2 Zentimeter")
+        #expect(dritte.gesprochen == "1 Komma 2 Zentimeter")
+        #expect(ganze.gesprochen.contains(dritte.gesprochen))
+        #expect(Reisekarte.sprechtext(k.antworten[2], fach: k.fach) == dritte.gesprochen)
+    }
+
+    @Test func sachtexteLesenTemperaturZeitTempoUndFlaecheImZusammenhang() {
+        #expect(Reisekarte.sprechtext("In St. Gallen: −2,5 °C.", fach: .nmg) ==
+                "In Sankt Gallen: minus 2 Komma 5 Grad Celsius.")
+        #expect(Reisekarte.sprechtext("400-m-Runde: 1 min, 1 s und 11 s.", fach: .sport) ==
+                "400-Meter-Runde: 1 Minute, 1 Sekunde und 11 Sekunden.")
+        #expect(Reisekarte.sprechtext("3,6 km/h oder 1 m/s", fach: .sport) ==
+                "3 Komma 6 Kilometer pro Stunde oder 1 Meter pro Sekunde")
+        #expect(Reisekarte.sprechtext("1,005 kg und 2 g", fach: .bne) ==
+                "1 Komma 0 0 5 Kilogramm und 2 Gramm")
+        #expect(Reisekarte.sprechtext("0.0025m²", fach: .gestalten) ==
+                "0 Komma 0 0 2 5 Quadratmeter")
+        #expect(mathe("1,1 s") == "1 Komma 1 Sekunden")
+    }
+
+    @Test func sachtexteVerwechselnKennungenUndSatzzeichenNichtMitMesswerten() {
+        let zeile = "A2m, T3.5m: 3mal + 2 minütlich, 4:3, 1,2 Parameter und 12.10."
+        #expect(Reisekarte.sprechtext(zeile, fach: .technik) == zeile)
+        for fach in [Reisefach.deutsch, .englisch, .franzoesisch, .informatik, .musik] {
+            let text = "1,2 cm + 8 m/s in St. Gallen"
+            #expect(Reisekarte.sprechtext(text, fach: fach) == text)
+        }
+    }
+
     @Test func flaechenVolumenUndWortgrenzen() {
         #expect(mathe("3 m² und 4 m³, 8 cm³") == "3 Quadratmeter und 4 Kubikmeter, 8 Kubikzentimeter")
         #expect(mathe("2 km² = 200 ha") == "2 Quadratkilometer gleich 200 ha")

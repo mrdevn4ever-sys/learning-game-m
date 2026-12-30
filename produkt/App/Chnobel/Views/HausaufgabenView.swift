@@ -235,17 +235,28 @@ struct HausaufgabenView: View {
         }
     }
 
-    private func übernehmen(_ weg: Sachweg) {
-        wegwahl.verwerfen()
-        blatt.sachweg = weg
+    private func übernehmen(_ weg: Sachweg, nach art: Hausblatt.Wegwahl.Übernahme) -> Bool {
+        guard phase == .active, !beschäftigt, aktion == nil,
+              wegwahl.übernehmen(weg, nach: art, auf: &blatt, profil: profil, seite: blattID) else { return false }
         sprung = .rechenweg(blattID)
+        return true
+    }
+
+    private func sachhilfe(_ start: Sachweg?) -> SachhilfeView {
+        let id = blattID, lauf = sitzung
+        return SachhilfeView(blatt: blatt, start: start, prüfen: { weg in
+            wegwahl.übernahme(weg, auf: blatt, profil: profil, seite: id)
+        }, merken: { weg, art in
+            guard id == blattID, lauf == sitzung else { return false }
+            return übernehmen(weg, nach: art)
+        })
     }
 
     private var sachfragen: some View {
         Section {
             if let weg = blatt.sachweg, blatt.hinweis == nil {
                 NavigationLink {
-                    SachhilfeView(blatt: blatt, start: weg, merken: übernehmen)
+                    sachhilfe(weg)
                 } label: {
                     Label("Textaufgabe fortsetzen", systemImage: "bookmark.fill")
                 }.id("haus-sach-weiter").accessibilityFocused($sachfokus)
@@ -256,7 +267,7 @@ struct HausaufgabenView: View {
                     .accessibilityIdentifier("haus-sach-entfernen")
             }
             NavigationLink {
-                SachhilfeView(blatt: blatt, start: nil, merken: übernehmen)
+                sachhilfe(nil)
             } label: {
                 Label("Textaufgaben entdecken", systemImage: "text.badge.checkmark")
             }.accessibilityIdentifier("haus-sach")
@@ -321,7 +332,7 @@ struct HausaufgabenView: View {
                     guard phase == .active, !beschäftigt, aktion == nil,
                           let weg = wegwahl.passend(blatt, profil: profil, seite: blattID) else { return }
                     schreibt = nil
-                    übernehmen(weg)
+                    _ = übernehmen(weg, nach: .vormerkungErsetzen)
                 }.accessibilityIdentifier("haus-sach-wieder")
             } else {
                 Text("Dein Rechenweg gehört zum früheren Auftrag. Schreib den Auftrag wieder genau gleich, um den Weg zurückzuholen.")
@@ -396,7 +407,7 @@ struct HausaufgabenView: View {
             }
             if blatt.hinweis == nil, !blatt.auftrag.isEmpty || blatt.skizze != nil || !blatt.weg.isEmpty {
                 NavigationLink("Zwei Zahlen aus meinem Blatt zuordnen") {
-                    SachhilfeView(blatt: blatt, start: Sachweg(klasse: blatt.klasse), merken: übernehmen)
+                    sachhilfe(Sachweg(klasse: blatt.klasse))
                 }.accessibilityIdentifier("haus-sach-eigen")
             }
             wiederwahl
@@ -974,16 +985,20 @@ private struct Hausbeispiel: View {
 /// durch die vorhandene, profilgebundene Aktion des Hausaufgabenblatts.
 @MainActor
 private struct SachhilfeView: View {
+    typealias Übernahme = Hausblatt.Wegwahl.Übernahme
     let blatt: Hausblatt
-    let merken: (Sachweg) -> Void
+    let prüfen: (Sachweg) -> Übernahme
+    let merken: (Sachweg, Übernahme) -> Bool
     @State private var auswahl: Sachweg?
     @State private var seite = UUID()
-    @State private var ersetzen: Sachweg?
+    @State private var ersetzen: (weg: Sachweg, art: Übernahme)?
     @Environment(\.dismiss) private var zurück
     @Environment(\.scenePhase) private var phase
 
-    init(blatt: Hausblatt, start: Sachweg?, merken: @escaping (Sachweg) -> Void) {
+    init(blatt: Hausblatt, start: Sachweg?, prüfen: @escaping (Sachweg) -> Übernahme,
+         merken: @escaping (Sachweg, Übernahme) -> Bool) {
         self.blatt = blatt
+        self.prüfen = prüfen
         self.merken = merken
         _auswahl = State(initialValue: start)
     }
@@ -1022,13 +1037,18 @@ private struct SachhilfeView: View {
         .privacySensitive()
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
-        .alert("Rechenweg im Entwurf ersetzen?", isPresented: Binding(
-            get: { ersetzen != nil }, set: { if !$0 { ersetzen = nil } }
-        ), presenting: ersetzen) { neu in
-            Button("Ersetzen") { zurückgeben(neu) }
+        .onChange(of: phase) { if phase != .active { ersetzen = nil } }
+        .alert(ersetzen?.art == .vormerkungErsetzen ? "Vorgemerkten Rechenweg ersetzen?" : "Rechenweg im Entwurf ersetzen?",
+               isPresented: Binding(get: { ersetzen != nil }, set: { if !$0 { ersetzen = nil } }),
+               presenting: ersetzen) { neu in
+            Button("Ersetzen") { zurückgeben(neu.weg, nach: neu.art) }
             Button("Abbrechen", role: .cancel) {}
-        } message: { _ in
-            Text("Auftrag, Texte und Skizze bleiben erhalten. Der bisherige Rechenweg im Entwurf wird ersetzt.")
+        } message: { neu in
+            if neu.art == .vormerkungErsetzen {
+                Text("Der vorgemerkte Weg zum früheren Auftrag verschwindet. Deine Texte und deine Skizze bleiben erhalten.")
+            } else {
+                Text("Auftrag, Texte und Skizze bleiben erhalten. Der bisherige Rechenweg im Entwurf wird ersetzt.")
+            }
         }
     }
 
@@ -1040,13 +1060,16 @@ private struct SachhilfeView: View {
 
     private func übernehmen(_ weg: Sachweg) {
         guard phase == .active else { return }
-        if let bisher = blatt.sachweg, bisher != weg { ersetzen = weg }
-        else { zurückgeben(weg) }
+        let art = prüfen(weg)
+        switch art {
+        case .gesperrt: return
+        case .direkt: zurückgeben(weg, nach: art)
+        case .entwurfErsetzen, .vormerkungErsetzen: ersetzen = (weg, art)
+        }
     }
 
-    private func zurückgeben(_ weg: Sachweg) {
-        guard phase == .active, weg.gültig, weg.klasse == blatt.klasse else { return }
-        merken(weg)
+    private func zurückgeben(_ weg: Sachweg, nach art: Übernahme) {
+        guard phase == .active, merken(weg, art) else { return }
         zurück()
     }
 }

@@ -58,12 +58,13 @@ public enum Lernansage {
     /// gesprochenen Interpunktion in den Sprachübungen unterscheidbar.
     static func dezimalstellen(_ text: String) -> String {
         var s = text
-        if s.contains(".") || s.contains(",") {
-            let einheit = #"(?=\h+(?:Meter|[A-Za-zäöüÄÖÜ]*meter|Kilogramm|Gramm|Milligramm|[A-Za-z]*liter|Liter|Minuten|Stunden|Prozent)\b)"#
-            for stellen in 1...3 {
+        if s.range(of: #"\d[.,]\d"#, options: .regularExpression) != nil {
+            let länge = #"(?:Quadrat|Kubik)?(?:[Mm]illi|[Zz]enti|[Dd]ezi|[Kk]ilo)?[Mm]eter"#
+            let einheit = #"(?=\h+(?:"# + länge + #"|Kilogramm|Gramm|Milligramm|(?:Milli|Zenti|Dezi)liter|Liter|Minuten|Stunden|Sekunden|Grad Celsius|Prozent)\b)"#
+            for stellen in 1...6 {
                 let ziffern = String(repeating: #"(\d)"#, count: stellen)
                 let gesprochen = (2...(stellen + 1)).map { "$\($0)" }.joined(separator: " ")
-                s = ersetze(s, #"(?<![\d.,])(\d+)[.,]"# + ziffern + einheit, "$1 Komma " + gesprochen)
+                s = ersetze(s, #"(?<![\w.,])(\d+)[.,]"# + ziffern + einheit, "$1 Komma " + gesprochen)
             }
         }
         return s
@@ -110,28 +111,48 @@ public enum Lernansage {
                                 ("<", "kleiner als"), (">", "grösser als"), ("%", "Prozent")] where s.contains(zeichen) {
             s = s.replacingOccurrences(of: zeichen, with: " " + wort + " ")
         }
+        s = messwerte(s, auchEinzelneSymbole: true)
+        s = ersetze(s, #"\h+"#, " ")
+        s = ersetze(s, #" +([.,!?])"#, "$1")
+        return s.trimmingCharacters(in: .whitespaces)
+    }
+
+    /// Für Sachfächer ausschliesslich Masse vorlesen. Satzzeichen, Codes
+    /// und Rechenzeichen bleiben hier Teil des ursprünglichen Texts.
+    static func messwerte(_ text: String, auchEinzelneSymbole: Bool = false) -> String {
+        var s = text
+        let zahl = #"(?<![\w.,])(\d+(?:[.,]\d+)?)\h*"#
         if s.contains("²") || s.contains("³") {
             for (einheit, name) in [("cm", "zentimeter"), ("km", "kilometer"), ("mm", "millimeter"),
                                     ("dm", "dezimeter"), ("m", "meter")] {
                 for (hoch, wort) in [("²", "Quadrat"), ("³", "Kubik")] where s.contains(einheit + hoch) {
-                    s = ersetze(s, #"(?<!\p{L})"# + einheit + hoch, " " + wort + name)
+                    let symbol = einheit + hoch + #"(?![\p{L}\p{N}_])"#
+                    s = ersetze(s, zahl + symbol, "$1 " + wort + name)
+                    if auchEinzelneSymbole { s = ersetze(s, #"\b"# + symbol, wort + name) }
                 }
             }
         }
-        if s.contains(where: \.isNumber) {
-            for (einheit, name) in [("cm", "Zentimeter"), ("mm", "Millimeter"), ("dm", "Dezimeter"),
-                                    ("km", "Kilometer"), ("m", "Meter"), ("kg", "Kilogramm"),
-                                    ("mg", "Milligramm"), ("g", "Gramm"), ("ml", "Milliliter"),
-                                    ("cl", "Zentiliter"), ("dl", "Deziliter"), ("l", "Liter"),
-                                    ("min", "Minuten"), ("h", "Stunden")] where s.contains(einheit) {
-                s = ersetze(s, #"(\d)\h*"# + einheit + #"\b"#, "$1 " + name)
-            }
-            s = ersetze(s, #"(?<![\d.,])1 Minuten\b"#, "1 Minute")
-            s = ersetze(s, #"(?<![\d.,])1 Stunden\b"#, "1 Stunde")
+        guard s.contains(where: \.isNumber),
+              s.range(of: #"\d(?:\h*[a-zMS°]|-m-)"#, options: .regularExpression) != nil else { return s }
+        if s.contains("-m-") {
+            s = ersetze(s, #"\b(\d+)-m-(?=\p{L})"#, "$1-Meter-")
         }
-        s = ersetze(s, #"\h+"#, " ")
-        s = ersetze(s, #" +([.,!?])"#, "$1")
-        return s.trimmingCharacters(in: .whitespaces)
+        if s.contains("°C") {
+            s = ersetze(s, #"(^|[\s(])[−-](?=\d+(?:[.,]\d+)?\h*°C\b)"#, "$1minus ")
+        }
+        for (einheit, name) in [("km/h", "Kilometer pro Stunde"), ("m/s", "Meter pro Sekunde"),
+                                ("°C", "Grad Celsius"), ("cm", "Zentimeter"), ("mm", "Millimeter"),
+                                ("dm", "Dezimeter"), ("km", "Kilometer"), ("m", "Meter"),
+                                ("kg", "Kilogramm"), ("mg", "Milligramm"), ("g", "Gramm"),
+                                ("ml", "Milliliter"), ("cl", "Zentiliter"), ("dl", "Deziliter"),
+                                ("l", "Liter"), ("min", "Minuten"), ("h", "Stunden"),
+                                ("s", "Sekunden")] where s.contains(einheit) {
+            s = ersetze(s, zahl + einheit + #"\b(?![²³]|/\p{L})"#, "$1 " + name)
+        }
+        s = ersetze(s, #"(?<![\w.,])1 Minuten\b"#, "1 Minute")
+        s = ersetze(s, #"(?<![\w.,])1 Stunden\b"#, "1 Stunde")
+        s = ersetze(s, #"(?<![\w.,])1 Sekunden\b"#, "1 Sekunde")
+        return s
     }
 }
 

@@ -66,4 +66,83 @@ struct HauswechselTests {
         #expect(zweites.themenvorschläge(in: luzern).map(\.id) == ["nmg-3-schatten-v1"])
         #expect(zweites.themenvorschläge(in: bern).isEmpty)
     }
+
+    @Test func andererAuftragMitGleichenZahlenVerliertDieVormerkungNichtUnbemerkt() throws {
+        let seite = UUID()
+        let text = "Wie viele Äpfel liegen in beiden Körben?"
+        var blatt = Hausblatt(kanton: .luzern, klasse: 3)
+        blatt.auftrag = text
+        var weg = try #require(Sachweg(klasse: 3))
+        weg.anfangen(.zeichnen)
+        let modell = weg.zuordnen(.zusammen)
+        let paar = weg.einsetzen("3", "4")
+        #expect(modell == .weiter && paar == .weiter)
+        blatt.sachweg = weg
+        var wahl = Hausblatt.Wegwahl()
+        wahl.vorÄnderung(blatt, profil: .fuchs, seite: seite)
+        blatt.auftrag = "Wie viele Murmeln sind in beiden Säcken?"
+        #expect(wahl.übernahme(weg, auf: blatt, profil: .fuchs, seite: seite) == .vormerkungErsetzen)
+        let ohneFrage = wahl.übernehmen(weg, nach: .direkt, auf: &blatt, profil: .fuchs, seite: seite)
+        #expect(!ohneFrage && blatt.sachweg == nil && wahl.vorgemerkt)
+        #expect(wahl.passend(blatt, profil: .fuchs, seite: seite) == nil)
+        blatt.auftrag = text
+        #expect(wahl.passend(blatt, profil: .fuchs, seite: seite) == weg)
+        let zurück = wahl.übernehmen(weg, nach: .vormerkungErsetzen, auf: &blatt, profil: .fuchs, seite: seite)
+        #expect(zurück && blatt.sachweg == weg && !wahl.vorgemerkt)
+    }
+
+    @Test func beispielErsetztErstNachBestätigungNurDenRechenweg() throws {
+        let seite = UUID()
+        var blatt = Hausblatt(kanton: .bern, klasse: 3)
+        blatt.auftrag = "Wie viele bleiben?"
+        var eigener = try #require(Sachweg(klasse: 3))
+        eigener.anfangen(.suchen)
+        blatt.sachweg = eigener
+        var beispiel = try #require(Sachweg(klasse: 3, aufgabe: "k3-1a"))
+        beispiel.anfangen(.zeichnen)
+        var wahl = Hausblatt.Wegwahl()
+        #expect(wahl.übernahme(eigener, auf: blatt, profil: .hase, seite: seite) == .direkt)
+        #expect(wahl.übernahme(beispiel, auf: blatt, profil: .hase, seite: seite) == .entwurfErsetzen)
+        wahl.vorÄnderung(blatt, profil: .hase, seite: seite)
+        blatt.auftrag = ""
+        #expect(blatt.hinweis == .leer)
+        #expect(wahl.übernahme(eigener, auf: blatt, profil: .hase, seite: seite) == .gesperrt)
+        #expect(wahl.übernahme(beispiel, auf: blatt, profil: .hase, seite: seite) == .vormerkungErsetzen)
+        blatt.weg = "Ich lege zwei Reihen."
+        blatt.fassung = "Ich zähle beide Reihen."
+        blatt.skizze = Data([1, 2, 3])
+        var erwartet = blatt
+        erwartet.sachweg = beispiel
+        let ersetzt = wahl.übernehmen(beispiel, nach: .vormerkungErsetzen, auf: &blatt, profil: .hase, seite: seite)
+        #expect(ersetzt && !wahl.vorgemerkt && blatt == erwartet)
+    }
+
+    @Test func alteBestätigungGiltNichtNachSchutzProfilOderBlattwechsel() throws {
+        let seite = UUID()
+        var blatt = Hausblatt(kanton: .bern, klasse: 3)
+        blatt.auftrag = "Wie viele Äpfel sind es?"
+        var weg = try #require(Sachweg(klasse: 3))
+        weg.anfangen(.suchen)
+        blatt.sachweg = weg
+        var wahl = Hausblatt.Wegwahl()
+        wahl.vorÄnderung(blatt, profil: .fuchs, seite: seite)
+        blatt.auftrag = "Wie viele Birnen sind es?"
+        let art = wahl.übernahme(weg, auf: blatt, profil: .fuchs, seite: seite)
+        #expect(art == .vormerkungErsetzen)
+        for (profil, id) in [(Bildprofil.hase, seite), (.fuchs, UUID())] {
+            #expect(wahl.übernahme(weg, auf: blatt, profil: profil, seite: id) == .gesperrt)
+            let ersetzt = wahl.übernehmen(weg, nach: art, auf: &blatt, profil: profil, seite: id)
+            #expect(!ersetzt && blatt.sachweg == nil)
+        }
+        for text in ["Meine Adresse", "Ich habe Angst."] {
+            var privat = blatt
+            privat.fassung = text
+            #expect(wahl.übernahme(weg, auf: privat, profil: .fuchs, seite: seite) == .gesperrt)
+            let ersetzt = wahl.übernehmen(weg, nach: art, auf: &privat, profil: .fuchs, seite: seite)
+            #expect(!ersetzt && privat.sachweg == nil && privat.fassung == text)
+        }
+        wahl.verwerfen()
+        let veraltet = wahl.übernehmen(weg, nach: art, auf: &blatt, profil: .fuchs, seite: seite)
+        #expect(!veraltet && blatt.sachweg == nil)
+    }
 }

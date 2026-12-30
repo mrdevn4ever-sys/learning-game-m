@@ -34,6 +34,64 @@ struct WeiterlernenTests {
         return wieder
     }
 
+    @Test func zweiterSatzBleibtNachNeustartBisZumAbschlussAuchInHoehererKlasse() throws {
+        let code = "FS1E.1.A.1.a"
+        let s = try #require(Lernstation.finden(code))
+        var h = Lernreise()
+        try schreibe(&h, .profil(.luzern, 3))
+        var r = try #require(h.sprache.satzbeginn(s))
+        let start = r.abschliessen("", nachschauen: true)
+        let zug = try #require(start)
+        try schreibe(&h, .spracheV1(.luzern, 3, 1, zug))
+        h = try neuLaden(h)
+        let offen = try #require(h.weiterlernen.first)
+        #expect(offen.weg == .satz(code, 1) && offen.hinweis.contains("zweiten Satz"))
+        #expect(!(offen.titel + offen.hinweis).lowercased().contains("touch"))
+        try schreibe(&h, .profil(.luzern, 6))
+        #expect(h.weiterlernen.isEmpty)
+        let p = try #require(Wiederblick(h, jetzt: 100).punkte.first)
+        #expect(p.weg == .satz(code) && p.fortsetzen)
+        var z = try #require(h.sprache.satzbeginn(s))
+        let ende = z.abschliessen("", nachschauen: true)
+        let letzter = try #require(ende)
+        try schreibe(&h, .spracheV1(.luzern, 6, 2, letzter))
+        try schreibe(&h, .profil(.luzern, 3))
+        #expect(h.weiterlernen.isEmpty)
+        var neu = try #require(h.sprache.satzbeginn(s))
+        let dritter = neu.abschliessen("", nachschauen: true)
+        let erneut = try #require(dritter)
+        try schreibe(&h, .spracheV1(.luzern, 3, 3, erneut))
+        h = try neuLaden(h)
+        #expect(h.weiterlernen.map(\.weg) == [.satz(code, 3)])
+        #expect(!h.weiterlernen.contains(offen) && h.weiterlernen.first?.id != offen.id)
+    }
+
+    @Test func gleichePostInBernUndLuzernBleibtNachNeustartGetrennt() throws {
+        var h = Lernreise()
+        let s = try #require(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .luzern))
+        #expect(Sprachmittlung.angebot(.englisch, klasse: 6, kanton: .bern)?.id == s.id)
+        for k in [Reisekanton.luzern, .bern] {
+            try schreibe(&h, .profil(k, 6))
+            #expect(Wiederblick(h, jetzt: 500_000).punkte.isEmpty)
+            var r = try #require(Nachrichtenrunde(s, einzeln: 1))
+            r.mitlesen()
+            if k == .bern { r.helfen() }
+            let text = r.aktuell.beispiel
+            let vergleich = r.prüfen(text)
+            let v = try #require(vergleich)
+            let nr = h.sprache.einträge.count + 1
+            try schreibe(&h, .spracheV1(k, 6, nr, .nachricht(s.id, 1, v)))
+        }
+        h = try neuLaden(h)
+        let bern = try #require(Wiederblick(h, jetzt: 86_500).punkte.first)
+        #expect(bern.weg == .nachricht(s.id, 1))
+        try schreibe(&h, .profil(.luzern, 6))
+        h = try neuLaden(h)
+        #expect(Wiederblick(h, jetzt: 86_500).punkte.isEmpty)
+        #expect(!h.verfügbar(bern, jetzt: 259_300))
+        #expect(Wiederblick(h, jetzt: 259_300).punkte.map(\.weg) == [.nachricht(s.id, 1)])
+    }
+
     @Test func gemischtesHeftNachNeustartUndUhrsprung() throws {
         var h = Lernreise()
         let id = h.zieljournal.nächste(z, .üben)

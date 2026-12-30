@@ -305,20 +305,31 @@ public extension Lernreise {
     }
 }
 
+extension Reisefach {
+    var liestMesswerte: Bool {
+        switch self {
+        case .mathematik, .nmg, .bne, .technik, .gestalten, .sport: true
+        case .deutsch, .englisch, .franzoesisch, .musik, .informatik: false
+        }
+    }
+}
+
 public extension Reisekarte {
-    /// Rechenzeichen sind bei Systemstimmen und VoiceOver abhängig von der
-    /// Einstellung für Satzzeichen. Auch die Leerstelle muss hörbar bleiben.
+    /// Auf Karten liest erst das einzelne Feld die Nachkommastellen vor.
     func sprechtext(_ text: String) -> String {
+        Self.lesefassung(text, fach: fach)
+    }
+
+    private static func lesefassung(_ text: String, fach: Reisefach) -> String {
+        guard fach.liestMesswerte else { return text }
         if fach == .mathematik { return Lernansage.kartenfassung(text) }
-        return Self.sprechtext(text, fach: fach)
+        let s = fach == .nmg || fach == .bne ? Lernansage.schweiz(text) : text
+        return Lernansage.messwerte(s)
     }
 
     static func sprechtext(_ text: String, fach: Reisefach) -> String {
-        switch fach {
-        case .mathematik: Lernansage.rechnung(text)
-        case .nmg, .bne: Lernansage.schweiz(text)
-        default: text
-        }
+        let s = lesefassung(text, fach: fach)
+        return fach.liestMesswerte ? Lernansage.dezimalstellen(s) : s
     }
 
     var vorlesetext: String {

@@ -114,6 +114,25 @@ public struct Sprachjournal: Equatable, Sendable {
 
     private var karte = [Schlüssel: Termin]()
 
+    // In beiden Kantonen kann dieselbe Serie vorkommen. Ein früherer
+    // Vergleich der ersten Nachricht sagt nichts über die zweite aus.
+    private struct Poststelle: Hashable, Sendable {
+        let ort: Reisekanton
+        let id: String
+        let nummer: Int
+    }
+    private var post = [Poststelle: Termin]()
+
+    public func nachrichtentermin(_ id: String, nummer: Int, ort: Reisekanton, jetzt: Int64) -> Termin? {
+        gültig(post[Poststelle(ort: ort, id: id, nummer: nummer)], jetzt: jetzt)
+    }
+
+    func poststand(_ id: String, nummer: Int, ort: Reisekanton, jetzt: Int64)
+        -> (stand: Stationsjournal.Stand, index: Int)? {
+        guard let t = post[Poststelle(ort: ort, id: id, nummer: nummer)] else { return nil }
+        return (einordnen(t, jetzt: jetzt), t.index)
+    }
+
     func letzterIndex(_ s: Lernstation, richtung: Richtung? = nil) -> Int {
         if let richtung { return karte[Schlüssel(code: s.code, richtung: richtung)]?.index ?? -1 }
         return sätze[s.code]?.index ?? -1
@@ -213,6 +232,9 @@ public struct Sprachjournal: Equatable, Sendable {
             text += "Erster Vergleich dieser Runde · \(v.zugang.rawValue) · Geöffnete Hilfen \(v.hilfen). "
             if v.nachBeispiel { text += "Beispiel geöffnet. " }
             text += aufgabe.erkläre(v.stand)
+            let ziel = Poststelle(ort: ort, id: id, nummer: nr)
+            let bald = v.stand != .passend || v.hilfen > 0 || v.nachBeispiel
+            post[ziel] = planen(post[ziel], start: einträge.count, zeit: zeit, bald: bald)
         }
         einträge.append(Eintrag(kanton: ort, klasse: klasse, zeit: zeit, inhalt: inhalt, bericht: text))
         return true

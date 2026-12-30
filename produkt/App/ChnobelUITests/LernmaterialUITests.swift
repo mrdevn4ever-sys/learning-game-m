@@ -273,6 +273,9 @@ final class LernmaterialUITests: XCTestCase {
         app.launch()
         tippe("station-lernreise", app)
         aufklappen("rueckblick-oeffnen", app)
+        let zurück = finde("weiter-zuletzt", app)
+        XCTAssertTrue(zurück.label.contains("zweiten Satz"))
+        XCTAssertFalse(zurück.label.lowercased().contains("touch"))
         let id = "rueckblick-Luzern-3-satz-FS1E.1.A.1.a"
         let p = finde(id, app)
         XCTAssertTrue(p.label.contains("Weiter"))
@@ -3337,6 +3340,8 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("post-antwort", app).label.contains("gesuchten Angaben"))
         tippe("post-weiter", app)
         XCTAssertTrue(finde("post-ende", app).exists)
+        XCTAssertFalse(element("post-termin-0", app).exists)
+        warteAufText("post-termin-1", "drei Tagen", app)
         tippe("post-wechsel", app)
         warteAufText("wechsel-nummer", "1 von 2", app)
         XCTAssertFalse(element("wechsel-text", app).exists)

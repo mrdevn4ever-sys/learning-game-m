@@ -152,6 +152,7 @@ public struct Nachrichtenrunde: Sendable {
 
     public let serie: Sprachmittlung
     public private(set) var nummer = 0
+    public private(set) var einzeln = false
     public var aktuell: Sprachmittlung.Meldung { serie.meldungen[nummer] }
     public private(set) var lesefassung = false
     public private(set) var gestartet = false
@@ -168,6 +169,13 @@ public struct Nachrichtenrunde: Sendable {
     public init?(_ serie: Sprachmittlung) {
         guard serie.meldungen.count == 2 else { return nil }
         self.serie = serie
+    }
+
+    public init?(_ serie: Sprachmittlung, einzeln nummer: Int) {
+        self.init(serie)
+        guard serie.meldungen.indices.contains(nummer) else { return nil }
+        self.nummer = nummer
+        einzeln = true
     }
 
     public var zugang: Zugang {
@@ -207,7 +215,7 @@ public struct Nachrichtenrunde: Sendable {
     /// Derselbe Zweierblock bleibt geöffnet. Nur die zuvor angesehenen
     /// Beispiele begleiten die Wiederholung, getrennt je Nachricht.
     public mutating func wiederholen() {
-        nummer = 0
+        if !einzeln { nummer = 0 }
         vorher = nil
         zurücksetzen()
     }
@@ -235,7 +243,7 @@ public struct Nachrichtenrunde: Sendable {
     }
 
     @discardableResult public mutating func weiter() -> Bool {
-        guard nummer == 0 && (letzte != nil || beispiel) else { return false }
+        guard !einzeln && nummer == 0 && (letzte != nil || beispiel) else { return false }
         vorher = erste
         nummer = 1
         zurücksetzen()

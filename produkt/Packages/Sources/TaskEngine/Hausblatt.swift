@@ -112,8 +112,38 @@ public struct Hausblatt: Codable, Sendable, Equatable {
 
         public func passend(_ blatt: Hausblatt, profil: Bildprofil, seite: UUID) -> Sachweg? {
             guard let v = vorschlag, v.auftrag == blatt.auftrag,
-                  gehörtZumBlatt(blatt, profil: profil, seite: seite) else { return nil }
+                  übernahme(v.weg, auf: blatt, profil: profil, seite: seite) == .vormerkungErsetzen else { return nil }
             return v.weg
+        }
+
+        public enum Übernahme: Equatable, Sendable {
+            case gesperrt, direkt, entwurfErsetzen, vormerkungErsetzen
+        }
+
+        /// Ein anderer Auftrag kann dieselben Zahlen haben. Auch dann
+        /// braucht das Verwerfen eines vorgemerkten Wegs eine Bestätigung.
+        public func übernahme(_ neu: Sachweg, auf blatt: Hausblatt, profil: Bildprofil, seite: UUID) -> Übernahme {
+            guard neu.klasse == blatt.klasse, neu.beginn != nil, neu.gültig else { return .gesperrt }
+            let hinweis = blatt.hinweis
+            guard hinweis == nil || (hinweis == .leer && !neu.eigene) else { return .gesperrt }
+            if vorgemerkt {
+                guard gehörtZumBlatt(blatt, profil: profil, seite: seite) else { return .gesperrt }
+                return .vormerkungErsetzen
+            }
+            if let bisher = blatt.sachweg, bisher != neu { return .entwurfErsetzen }
+            return .direkt
+        }
+
+        /// Nach einer Rückfrage erneut prüfen. Eine inzwischen verworfene
+        /// Vormerkung darf keine andere Übernahme mehr auslösen.
+        public mutating func übernehmen(_ neu: Sachweg, nach art: Übernahme, auf blatt: inout Hausblatt,
+                                        profil: Bildprofil, seite: UUID) -> Bool {
+            guard art != .gesperrt, übernahme(neu, auf: blatt, profil: profil, seite: seite) == art else {
+                return false
+            }
+            verwerfen()
+            blatt.sachweg = neu
+            return true
         }
 
         public mutating func verwerfen() { vorschlag = nil }
