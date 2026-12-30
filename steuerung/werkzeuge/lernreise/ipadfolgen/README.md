@@ -1,5 +1,15 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../../../../docs/lehrplan/werkfragen-ae3a394.md)
+
+[Prüfwerkzeuge 7392b9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7392b9a196a9929a8e418fe3d4b53b38823e28a3) · [Aufteilung](../../../../docs/lehrplan/ipadfolgen-ae3a394.json)
+
+Die vier Vorlagen [iPad](vorlagen/ipad-ae3a394.yml), [Messung](vorlagen/mess-ae3a394.yml), [Einstieg](vorlagen/start-ae3a394.yml) und [Gerät](vorlagen/geraet-ae3a394.yml) gehören zu ae3a394. Für ae3a394 steht der iPad-Test aus. Beim Abruf um 06:45:14 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht.
+
+Die [zusätzliche Prüfung im gebauten Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696888868/job/163086725458) verteilte 21 Frageformen für je 203 Begriffe auf die zwölf Profile. Alle 4’263 Anfragen lieferten den erwarteten Kurztext und die Quelle. Bei 203 Nachfragen blieb das Thema erhalten. In 609 Gegenproben mit den Zusätzen «nicht», «kein» oder «kaum» blieb die Antwort offen. Der [Swift-Prüfer](../wortfragen/Wortfragen.swift) setzt eine zum Produkt passende Paketfassung voraus. Der Lauf gibt am Ende die Zahl der Wortfragen, Gegenproben, Anschlussfragen, Profile und Abweichungen aus.
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../../../../docs/lehrplan/wortfragen-bff4d4d.md)

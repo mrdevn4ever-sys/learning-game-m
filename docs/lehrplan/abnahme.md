@@ -1,5 +1,33 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](werkfragen-ae3a394.md)
+
+[Zuordnung](auftragsabgleich-ae3a394.json) · [Quellbestand](erhaltung-ae3a394.json) · [Gerätefälle](geraetecheck.md)
+
+Für ae3a394 steht der iPad-Test aus. Beim Abruf um 06:45:14 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für ae3a394 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf ae3a394. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | 50 unpassende Wahlen auf 25 praktischen Karten führen je zu zwei Rückfragen. Bei derselben Wahl zählt der Wortlaut der bestätigten Antwort. Daraus folgt keine Bewertung eines Werkstücks. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Nach frühestens einem Tag und einer passenden Wahl ohne Kartentipp folgen 25 weitere Aufgaben. Tipps und Vergleich lassen sich einzeln aufdecken. Die [Suche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696888868/job/163086725458) blieb in 609 Gegenproben offen. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’340 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696596930/job/163085780056) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696888868/job/163086724994) bestanden. [Inventar](erhaltung-ae3a394.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696888868/job/163086725341) prüfen die Abgrenzung geänderter Dateien. | Drei fachliche Pflichtfälle pro zentraler Aussage und Messwerte für beide Fehlerarten. |
+| 6 | [Elf Gruppen](ipadfolgen-ae3a394.json) mit je 24 Bedienfällen und ergänzenden Speicherfällen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696596930/job/163085780170) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die Ansicht stellt die Rückfrage am Einstieg sowie die geöffneten Teile der Folgeaufgabe für Stimme und Lesefenster bereit. Die Pakettests prüfen die Textauswahl der Folgeaufgabe. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Die Werkstatt verwirft verspätete Tastendrücke mit abweichendem Ausgangszustand. Eine neue Angabe zur Seite beendet den Vorschlag. Das Öffnen eines Vergleichs verändert das Lernheft nicht. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die zusätzlichen Texte und die Auswahl beschrieben. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-ae3a394.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](werkfragen-ae3a394.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](wortfragen-bff4d4d.md)

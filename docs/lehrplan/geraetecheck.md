@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](werkfragen-ae3a394.md)
+
+Für ae3a394 steht der iPad-Test aus. Beim Abruf um 06:45:14 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Im [gemeldeten Lauf e82529b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterten das Öffnen der Deutschaufgabe in den Hausaufgaben und die Probe für freie Entwürfe und Skizzen. Die beiden Fälle stehen im [iPad-Lauf 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660) auf bestanden. Von neun Fällen bestanden dort acht. Das Berichtigen eines Schreibversuchs überschritt das Zeitlimit. Auf dem [Zwischenstand 8429028](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52689489886) bestanden alle neun gezielten Tests im iPad-Simulator. Dazu gehören die beiden gemeldeten Fälle und die zuvor zu langsame Schreibkorrektur. Jeder dieser Befunde gehört nur zum genannten Produkt.
+
+Die folgenden Fälle stehen auf dem iPad noch aus. Beide Kantone jeweils im Hoch- und Querformat prüfen.
+
+1. In der dritten Klasse bei der Staffel die Wahl «aufeinander zu» bestätigen. Die Rückfrage öffnen, vorlesen und im Lesefenster wiederfinden. Dieselbe Wahl nach dem Mischen erneut bestätigen. Die Pfeilspitzen sollen jetzt Thema sein.
+2. Zur Übergabe vor dem Streifen wechseln. Die Rückfrage muss vom Ort handeln. Die Rückmeldung darf keine Wiederholung derselben Wahl behaupten.
+3. In der sechsten Klasse die drei Tondauern nach Ablauf eines Tages erneut bearbeiten. Ohne Kartentipp richtig wählen. Vor dem Öffnen der Beispiele sollen weder Stimme noch Lesefenster die Lösung verraten.
+4. Vergleich und Tipp in beiden Reihenfolgen öffnen und wieder schliessen. Fokus, Sprachausgabe und Lesefenster einzeln prüfen. Zwischen Zusatzfrage und Lernseite soll ein Übergang zu hören sein.
+5. In den Hintergrund wechseln, zurückkehren und eine neue Angabe zur Seite speichern. Auch nach Profilwechsel und Neustart darf kein geöffnetes Beispiel im anderen Profil erscheinen. Den Ablauf mit früher Anzeige und später Abgabe wiederholen.
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](wortfragen-bff4d4d.md)

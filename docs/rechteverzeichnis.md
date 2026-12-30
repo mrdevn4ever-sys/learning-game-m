@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](lehrplan/werkfragen-ae3a394.md)
+
+Eigene deutsche Texte für 100 Rückfragen und 25 neue Situationen mit je einem Tipp und einem ausgearbeiteten Beispiel. Die vorhandenen Aufgaben, Antworttexte und Lehrplanverweise bleiben erhalten. Keine neuen Bilder, Tondateien oder externen Textdienste. Die unabhängige inhaltliche Prüfung bleibt offen.
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](lehrplan/wortfragen-bff4d4d.md)

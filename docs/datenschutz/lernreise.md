@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../lehrplan/werkfragen-ae3a394.md)
+
+Die Werkstatt verwendet die schon gespeicherte Antwort, den Zeitpunkt der erneuten Anzeige und den Tippstatus. Der neue Vergleich ist eine lokale Ansicht. Beim Öffnen der Frage, des Tipps oder des Beispiels entstehen keine zusätzlichen Einträge im Lernheft. Es gibt kein Eingabefeld für die Antwort auf die Zusatzfrage und keine Erkennung eines vorgezeigten Ergebnisses.
+
+Der Lernkern stellt dem Lesefenster und der Stimme nur die geöffneten Teile der Zusatzaufgabe zur Verfügung. Auch die Rückfrage nach einer abweichenden Wahl wird am Einstieg vorgelesen, sofern die Stimme verfügbar ist. Ein Seitenwechsel oder das Verlassen der Ansicht schliesst die Hilfen. Das reine Aufdecken löst keine neue Bewertung aus. Die tatsächliche Ausgabe auf dem iPad muss noch geprüft werden.
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../lehrplan/wortfragen-bff4d4d.md)

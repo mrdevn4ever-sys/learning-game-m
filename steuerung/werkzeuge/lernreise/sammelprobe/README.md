@@ -1,0 +1,29 @@
+# Acht Prüfungen in einer lokalen Vorlage
+
+Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Diagnosen aus. Ein häufiger gemeinsamer Befund waren zwei Abweichungen am historischen App-Baum und eine abgewiesene Beschreibung der Änderungen. In [einem dieser Läufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) stehen alle drei Fehler zusammen. Eine neu gestartete Kopie derselben Prüfung löst dieses Problem nicht. Der historische Abgleich und die Anforderungen für eine Freigabe bleiben bestehen.
+
+## Vor dem nächsten Start
+
+1. Den letzten Lauf für dieselben Quellen, Prüfschritte und Werkzeugstände nachsehen. Bereits laufende oder abgeschlossene Ergebnisse verwenden. Bei einem reproduzierbaren Fehler zuerst Ursache und konkrete Änderung prüfen. Ein neuer Zweigname allein ist keine Änderung am Prüfgegenstand.
+2. Gehören Quellprüfung und Lernplan zusammen und sind beide geprüften Vorlagen vollständig vorhanden, lassen sich die Jobs lokal bündeln. Für einen neu erzeugten Testbestand kann der zweite Teil erst nach dem ersten festgeschrieben werden. In diesem Fall gibt es zwei Stufen mit fünf und drei Jobs. Der Stand ae3a394 lief in diesen zwei Stufen.
+3. Vor dem Start auch die noch offenen Mac-Aufträge prüfen. Die Linux-Gruppe führt keine Apple-Tests aus. Für einen unveränderten Prüfumfang keinen weiteren Lauf auf Vorrat einreihen.
+
+## Reproduzierbarer Vergleich
+
+Python 3.10 oder neuer und PyYAML werden lokal benötigt. Die beiden Eingaben sind die unveränderten Dateien aus den Läufen [Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e5797179769d9853bd450ca6f21a2700722d0b92/.github/workflows/geraeteprobe.yml) und [Lernplan](https://github.com/mrdevn4ever-sys/learning-game-m/blob/ec56a8448c4805f0642b732859608e23e0a7bb41/.github/workflows/geraeteprobe.yml). Die Namen in der Arbeitskopie sind `kern.yml` und `plan.yml`. In `zweige.txt` steht pro Zeile ein vorhandener oder schon geplanter Zweig einschliesslich `ci/`. Die Liste muss von der aufrufenden Stelle aktualisiert werden.
+
+```bash
+python3 -B -m unittest discover -s steuerung/werkzeuge/lernreise/sammelprobe
+python3 -B steuerung/werkzeuge/lernreise/sammelprobe/buendeln.py kern.yml plan.yml \
+  --geprueft 7bcc70e0e308fecef0335fad13a0eea11bcd04f2e607a26b9024908d48a3b8f9 \
+             f997c57791ed72ae133d846188e238ef68be087e6ef328bc9ec898d84c6b8d4c \
+  --zweige zweige.txt
+```
+
+Die Prüfsummen beziehen sich auf die gesichteten Dateien einschliesslich der Shellprogramme. Bei anderen Vorlagen die Programme und alle Quellbindungen erneut prüfen. Eine Prüfsumme allein belegt keine Vertrauenswürdigkeit. Das Werkzeug liest nur lokale Dateien und schreibt die gemeinsame Vorlage auf die Standardausgabe. Es startet keine Workflows und ändert keine Einstellungen. Es ist kein Ersatz für eine unabhängige Prüfung, eine Sperre gegen gleichzeitige Starts oder eine Abfrage bei GitHub.
+
+Die beiden Jobs namens `teilprobe` bleiben vollständig erhalten. Der Job aus der zweiten Vorlage erhält den Schlüssel `teilprobe_werkstatt`. Die lokalen Werkzeugstände der Jobs haben Vorrang. Der erzeugte Zweigname hängt von der gemeinsamen Vorlage ab. Bei einem bekannten Namen wird vor der Ausgabe abgebrochen. Auch das blosse Umbenennen der Eingabezweige führt zum selben Namen.
+
+## Lokaler Befund für ae3a394
+
+Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei tatsächlichen Vorlagen enthielt acht Jobs. Alle 54 Shellblöcke bestanden die Syntaxprüfung mit `bash -n`. Bei einem zweiten Aufruf mit eingetragenem Zweig blieb die Ausgabe leer. Die Zusammenführung wurde ausschliesslich lokal geprüft. Es gibt keinen zusätzlichen GitHub-Lauf dafür.

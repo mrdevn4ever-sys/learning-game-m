@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../docs/lehrplan/werkfragen-ae3a394.md)
+
+[2’340 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696596930/job/163085780056) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696888868/job/163086724994) bestanden. [Die 25 Werkstattkarten](../docs/lehrplan/werkfragen-ae3a394.json) behandeln Natur, Medien und Informatik, Textiles und Technisches Gestalten, Musik, Bildnerisches Gestalten sowie Bewegung und Sport. Bei jeder unpassenden Wahl hilft zuerst eine Rückfrage zur konkreten Antwort. Wählt das Kind später dieselbe Antwort, erhält es eine andere Darstellung. Die Reihenfolge der drei Antworttasten darf wechseln. Bei einer anderen Wahl wechselt die Hilfe mit.
+
+Die neue Aufgabe erscheint, wenn zwischen der vorigen Antwort und der erneuten Anzeige derselben Frage wenigstens 86’400 Sekunden liegen und die neue Antwort ohne Kartentipp passt. Bei unsicherer Uhr bleibt sie verborgen. Wer die Karte früher öffnet und die Antwort erst am nächsten Tag abschickt, bekommt die Aufgabe noch nicht. Die 25 zusätzlichen Fragen haben je einen Tipp und einen möglichen Lösungsweg. Beide bleiben bis zum Öffnen verdeckt.
+
+Zwei Läufe prüfen ae3a394. Die [erste Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696596930) umfasst fünf Jobs für die Pakete, die Antwortfolgen, das Schreiben, die Heftprobe und die Gerätequellen. Die [zweite Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52696888868) vergleicht die Textfragen, den Umfang der Änderungen und die Lerninhalte mit der gebundenen Testliste. Die acht Jobs liefen unter Linux. Die [lokale Zusammenführung](../../steuerung/werkzeuge/lernreise/sammelprobe/README.md) wurde separat geprüft.
+
+Für ae3a394 steht der iPad-Test aus. Beim Abruf um 06:45:14 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für ae3a394 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../docs/lehrplan/wortfragen-bff4d4d.md)

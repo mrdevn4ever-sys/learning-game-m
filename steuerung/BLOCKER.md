@@ -1,5 +1,17 @@
 # Blocker
 
+## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
+
+[Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../docs/lehrplan/werkfragen-ae3a394.md)
+
+Im [gemeldeten Lauf e82529b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterten das Öffnen der Deutschaufgabe in den Hausaufgaben und die Probe für freie Entwürfe und Skizzen. Die beiden Fälle stehen im [iPad-Lauf 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660) auf bestanden. Von neun Fällen bestanden dort acht. Das Berichtigen eines Schreibversuchs überschritt das Zeitlimit. Auf dem [Zwischenstand 8429028](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52689489886) bestanden alle neun gezielten Tests im iPad-Simulator. Dazu gehören die beiden gemeldeten Fälle und die zuvor zu langsame Schreibkorrektur. Jeder dieser Befunde gehört nur zum genannten Produkt.
+
+Im [früheren Pakettest](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52695329779/job/163081633922) suchte eine Prüfung in der ganzen Rückmeldung nach «zweimal». In der Sportaufgabe zum Passweg bezeichnet «zweimal» zwei Situationen auf dem Spielfeld. Der neue Test prüft den vollständigen Satz zur Wahl und danach die konkrete Frage. Das Sportbeispiel bleibt erhalten. Der [frühere Ansichtenvergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52695556630/job/163082374611) erwartete 935 Ansichten. Ein lokaler Vergleich über dieselben 70 Dateien ergab 935 vor und 936 nach der neuen Werkstattansicht. Die Gegenprobe an Zeile 99 bleibt unverändert.
+
+Der historische Vergleich mit dem eingefrorenen App-Stand bleibt gesperrt. Am 29. Dezember endeten 80 Diagnosen mit denselben drei Abweichungen. Vor einem erneuten Lauf zuerst prüfen, ob der geprüfte Stand und die zugelassene Änderungsbeschreibung zusammenpassen. Die unabhängigen Pflichtprüfungen bleiben unverändert.
+
+Für ae3a394 steht der iPad-Test aus. Beim Abruf um 06:45:14 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Der gleiche technische Zugang hat weiterhin Administrationsrechte im Produkt und im privaten Prüfbereich. Die Prüfung erfasste nur Berechtigungen. Eine getrennte Prüfidentität, ein unabhängiges Freigabeurteil, die Apple-Verträge für die App und der Signierweg sind nicht bestätigt. 38 lokale Prüfungen verwendeten künstliche Apple-Antworten und Testdateien. Es fand kein Upload statt. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für ae3a394 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
 
 [Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../docs/lehrplan/wortfragen-bff4d4d.md)
