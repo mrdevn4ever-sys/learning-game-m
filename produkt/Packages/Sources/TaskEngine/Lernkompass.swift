@@ -216,6 +216,7 @@ public struct Lernkompass: Equatable, Sendable {
 
         // Zuerst die älteste offene Frage. Nach einem zweiten schwierigen
         // Versuch Abwechslung anbieten, statt die gleiche Karte aufzudrängen.
+        let letztePosition = folgen.values.map(\.position).max()
         var offen: (Thema, Int)?
         var fällig: (Thema, Int64)?
         for thema in stand {
@@ -226,6 +227,11 @@ public struct Lernkompass: Equatable, Sendable {
                 offen = (thema, folge.position)
             }
             if thema.fällig, let termin = thema.fälligAb {
+                // Eine früh geöffnete Karte kann während des zweiten schwierigen
+                // Versuchs fällig werden. Die Frist bleibt im Wiederblick stehen.
+                // Hier zuerst ein anderes Thema anbieten, höchstens einen Tag lang.
+                if folge.hilferunden >= 2, folge.position == letztePosition,
+                   termin <= thema.letzte.zeit, jetzt - thema.letzte.zeit < Self.tag { continue }
                 if termin < (fällig?.1 ?? Int64.max) { fällig = (thema, termin) }
             }
         }

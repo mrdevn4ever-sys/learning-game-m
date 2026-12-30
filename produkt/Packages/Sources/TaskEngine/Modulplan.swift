@@ -45,6 +45,11 @@ public struct Modulplan: Sendable {
         return "Geplanter Abstand · " + dauer + ". Du kannst auch jetzt üben."
     }
 
+    // Auch beim direkten Wechsel und beim Laden gilt dieselbe Reihenfolge.
+    static func nächsteV1(_ familie: [Modulfrage], zuletzt: [String: Int]) -> Modulfrage? {
+        familie.min(by: { (zuletzt[$0.id] ?? -1) < (zuletzt[$1.id] ?? -1) })
+    }
+
     init?(ziel: String, spuren: [Modulspur], heft: Lernreise, beginn: Int, schrittAb: Int, jetzt: Int64) {
         let familie = Modulfrage.familie(ziel)
         guard familie.count == 3 else { return nil }
@@ -116,7 +121,7 @@ public struct Modulplan: Sendable {
                 termin = nächster <= 253_402_300_799 ? nächster : nil
             }
         }
-        guard let nächste = familie.min(by: { (zuletzt[$0.id] ?? -1) < (zuletzt[$1.id] ?? -1) }) else { return nil }
+        guard let nächste = Self.nächsteV1(familie, zuletzt: zuletzt) else { return nil }
         frage = nächste
         wiederholung = zuletzt[nächste.id] != nil
         übersprungen = ausgelassen

@@ -6784,6 +6784,15 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(element("lernen-schliessen", app).waitForNonExistence(timeout: 8))
         XCTAssertEqual(finde("modul-anzahl", app).label, "Übersprungen · 1. Bestätigte Antworten · 1.")
         XCTAssertFalse(element("lernreise-hilfe", app).exists)
+        tippe("modul-andere-mathematik-1-paare-zusatz", app)
+        warteAufText("lernreise-stand", "Karte 1 von 1", app)
+        XCTAssertFalse(element("modul-anzahl", app).exists)
+        XCTAssertFalse(element("lernreise-hilfe", app).exists)
+        XCTAssertFalse(element("lernreise-wahl-1", app).isSelected)
+        XCTAssertFalse(element("lernreise-pruefen", app).isEnabled)
+        tippe("modul-auslassen", app)
+        warteAufText("modul-anzahl", "Übersprungen · 1. Bestätigte Antworten · 0.", app)
+        XCTAssertTrue(finde("modul-andere-mathematik-1-paare-zusatz", app).exists)
     }
 
     @MainActor func testSchreibstartWaehltZahlUndWechseltZuTasten() {

@@ -54,6 +54,7 @@ public struct Lernreise: Equatable, Sendable {
         // Eigene Ereignisse erhalten die v1-Ziehung samt Antworten in alten Journalen.
         case fachrunde(Reisefach)
         case modultestV1(Reisefach, [String])
+        case modulwechselV1(von: Int, vorher: String, nächste: String)
         case kapitelfrageV1(Kapitelnotiz.Angabe)
         case tageszielV1(Tagesheft.Kennung, Tagesheft.Schritt)
         case freiversuchV1(Freiheft.Kennung, Freiheft.Schritt)
@@ -388,6 +389,13 @@ public struct Lernreise: Equatable, Sendable {
             guard runde == nil, (1...6).contains(klasse), ort != kanton || klasse != stufe else { return false }
             kanton = ort
             stufe = klasse
+        case .modulwechselV1(_, let vorher, let nächste):
+            // Ein Schritt ersetzt ausschliesslich die fertige Runde. Bei einem
+            // ungültigen Wechsel bleibt die ganze Schlussansicht erhalten.
+            guard let angebot = modulwechselV1(vorher), angebot.aktion == aktion,
+                  let fach = runde?.karten.first?.fach,
+                  let karten = Modulfrage.kartenV1([nächste], fach: fach, stufe: stufe, kanton: kanton),
+                  starten(karten, wiederholung: false) else { return false }
         case .modultestV1(let fach, let ids):
             guard runde == nil, modulpause(fach) == nil,
                   let karten = Modulfrage.kartenV1(ids, fach: fach, stufe: stufe, kanton: kanton),
@@ -518,7 +526,7 @@ public struct Lernreise: Equatable, Sendable {
                 }
             }
             switch aktion {
-            case .modultestV1, .modulAuslassenV1, .weiter:
+            case .modultestV1, .modulwechselV1, .modulAuslassenV1, .weiter:
                 if let karte = runde.karte {
                     modulspuren.append(Modulspur(id: karte.id, kanton: kanton, art: .gezeigt, zeit: zeit))
                 }

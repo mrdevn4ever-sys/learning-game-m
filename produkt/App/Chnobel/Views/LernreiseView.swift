@@ -1754,37 +1754,63 @@ struct LernreiseView: View {
             Text("Übersprungen · \(runde.ausgelassen). Bestätigte Antworten · \(runde.antworten.count).")
                 .accessibilityIdentifier("modul-anzahl")
             Text("Übersprungene Fragen zählen nicht als Antwort.")
-            offeneThemen(runde)
         } else {
             Text("Du hast alle Antworten dieser Runde bestätigt. Hier kannst du sie nochmals anschauen.")
         }
         Button("Zurück zu den Fächern") { ändern(.beenden) }
             .buttonStyle(.borderedProminent).controlSize(.large)
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-ende")
+        anschlussfragen()
         ForEach(runde.antworten, id: \.karte.id) { antwort in zeile(antwort, datum: false) }
     }
 
-    @ViewBuilder private func offeneThemen(_ runde: Lernreise.Runde) -> some View {
-        let themen = heft.offeneModulthemen
-        if !themen.isEmpty, let fach = runde.karten.first?.fach {
-            Text("Möchtest du ein Beispiel anschauen?").font(.headline)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(themen) { thema in
+    @ViewBuilder private func anschlussfragen() -> some View {
+        let angebote = heft.modulangebote
+        if !angebote.isEmpty {
+            Text("Was möchtest du noch üben?").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            ForEach(angebote) { angebot in
+                modulangebot(angebot)
+            }
+        }
+    }
+
+    private func modulangebot(_ angebot: Lernreise.Modulangebot) -> some View {
+        let offen = angebot.anlass == .übersprungen
+        let kennung = offen ? "modul-nachlesen-" : "modul-beispiel-nachher-"
+        let titel = angebot.wiederholung ? "Andere Frage wiederholen" : "Andere Frage ausprobieren"
+        return VStack(alignment: .leading, spacing: 12) {
+            Text(angebot.titel).font(.headline).accessibilityAddTraits(.isHeader)
+            Text(angebot.hinweis)
+            if let beispiel = heft.nachlesen(angebot) {
                 Button {
                     guard sichtbar, phase == .active, status == .bereit, !beschäftigt,
-                          sitzung == nil, lernstart == nil, let seite = heft.nachlesen(thema) else { return }
+                          sitzung == nil, lernstart == nil, let seite = heft.nachlesen(angebot) else { return }
                     stoppen()
                     lernstart = .aufgabe(seite)
                 } label: {
-                    Label(thema.titel, systemImage: "book")
+                    Label("Beispiel · " + beispiel.titel, systemImage: "book")
                         .multilineTextAlignment(.leading).frame(minHeight: 44)
                 }
-                .accessibilityHint("Öffnet ein Beispiel zur übersprungenen Frage. Danach kommst du hierher zurück.")
-                .accessibilityIdentifier("modul-nachlesen-" + thema.id)
+                .accessibilityHint("Öffnet das Beispiel zur letzten Frage in diesem Thema. Danach kommst du hierher zurück.")
+                .accessibilityIdentifier(kennung + angebot.id)
             }
-            Text("Für eine andere Frage geh zurück zu den Fächern. Öffne «Lernchecks und Jahresbilanz» und wähle «" + fach.titel + "».")
-                .font(.callout)
+            Button {
+                guard sichtbar, phase == .active, status == .bereit, !beschäftigt,
+                      sitzung == nil, lernstart == nil, let aktion = heft.modulwechsel(angebot) else { return }
+                stoppen()
+                ändern(aktion)
+            } label: {
+                Label(titel, systemImage: "arrow.right.circle")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityLabel(Text(titel + " · " + angebot.titel))
+            .accessibilityHint("Beginnt eine neue Runde mit einer Frage zu diesem Thema.")
+            .accessibilityIdentifier("modul-andere-" + angebot.id)
+            lernstimmen.deutsch("Hinweis hören", angebot.titel + ". " + angebot.hinweis, id: "modul-weg-" + angebot.id)
         }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(.background, in: RoundedRectangle(cornerRadius: 18))
     }
 
     private func zeile(_ a: Lernreise.Antwort, datum: Bool) -> some View {
@@ -1802,6 +1828,10 @@ struct LernreiseView: View {
             Text("Deine Wahl war «" + a.karte.antworten[a.wahl] + "».")
             Text(rückmeldung(a)).font(.headline)
             Text(a.karte.grund).accessibilityLabel(Text(a.karte.sprechtext(a.karte.grund)))
+            if !datum, Modulfrage.finden(a.karte.id) != nil {
+                ModulantwortTon(a: a, ton: lernstimmen)
+                lernstimmen.tasten("Erklärung hören", a.karte.grund, a.karte)
+            }
             if a.mitTipp { Label("Tipp geöffnet", systemImage: "lightbulb") }
             if a.tonAngefordert {
                 Label("Vorlesen gewählt", systemImage: "speaker.wave.2")

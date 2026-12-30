@@ -273,7 +273,6 @@ private struct Modulrückschau: View {
     let blick: Modulrückblick
     let ausgelassen: Bool
     let ton: Lernstimmen
-    @State private var stimmwahl = false
     @State private var offen = false
 
     var body: some View {
@@ -290,7 +289,7 @@ private struct Modulrückschau: View {
                     Text("Passende Antwort · " + blick.lösung).font(.headline)
                         .accessibilityIdentifier("modul-alte-loesung")
                 }
-                stimmen(a)
+                ModulantwortTon(a: a, ton: ton)
                 Text(karte.grund).accessibilityLabel(Text(karte.sprechtext(karte.grund)))
                 ton.tasten("Erklärung hören", karte.grund, karte)
                 GegenfrageView(frage: blick.frage, antwort: a, ton: ton)
@@ -298,8 +297,15 @@ private struct Modulrückschau: View {
             .onDisappear { ton.stoppen() }
         }
     }
+}
 
-    private func stimmen(_ a: Lernreise.Antwort) -> some View {
+@MainActor
+struct ModulantwortTon: View {
+    let a: Lernreise.Antwort
+    let ton: Lernstimmen
+    @State private var stimmwahl = false
+
+    var body: some View {
         let plätze: [Kartenstimme.Teil] = [.erste, .zweite, .dritte]
         let felder = a.karte.lesefelder(tipp: false).filter {
             $0.id == .auftrag || $0.id == .lesetext ||

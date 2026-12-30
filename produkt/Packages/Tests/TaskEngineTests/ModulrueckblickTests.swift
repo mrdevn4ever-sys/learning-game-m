@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import TaskEngine
 
@@ -240,5 +241,144 @@ struct ModulrueckblickTests {
         #expect(pfade == 120 && ganz == 360 && gemischt == 720)
         #expect(seiten == 1710 && bestätigt == 855)
         print("MODULOFFEN-V1", pfade, ganz, gemischt, seiten, bestätigt)
+    }
+
+    @Test func anschlussMitAndererFrageNurBeiOffenemLernweg() throws {
+        let gründe: [Lernreise.Modulangebot.Anlass] = [.übersprungen, .anders, .andersMitTipp, .passendMitTipp]
+        var pfade = 0, wechsel = 0, fertig = 0
+        var fragen = Set<String>()
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var profil = Lernreise()
+                if profil.kanton != ort || profil.stufe != klasse {
+                    try schritte(&profil, [.profil(ort, klasse)])
+                }
+                for fach in profil.fächer {
+                    pfade += 1
+                    for teil in try bilanz(profil, fach).abschnitte {
+                        let familie = Modulfrage.familie(teil.id)
+                        for f in familie {
+                            fragen.insert(f.id)
+                            let andere = try #require(familie.first { $0.id != f.id })
+                            var start = profil
+                            try schritte(&start, [.modultestV1(fach, [f.id])])
+                            let k = try #require(start.runde?.karte)
+                            let nr = start.rundenZahl
+                            let aktion = Lernreise.Aktion.modulwechselV1(von: nr, vorher: f.id, nächste: andere.id)
+                            #expect(start.modulangebote.isEmpty)
+                            #expect(start.anwenden(aktion, zeit: 100) == false)
+                            for fall in 0...4 {
+                                var h = start
+                                if fall == 0 || fall == 2 || fall == 3 { try schritte(&h, [.tipp]) }
+                                let wahl = fall == 1 || fall == 2 ? (k.richtig + 1) % 3 : k.richtig
+                                try schritte(&h, [.wählen(wahl)])
+                                if fall == 0 {
+                                    try schritte(&h, [.modulAuslassenV1])
+                                } else {
+                                    try schritte(&h, [.prüfen])
+                                    #expect(h.modulangebote.isEmpty)
+                                    try schritte(&h, [.weiter])
+                                }
+                                let vorher = h
+                                if fall == 4 {
+                                    #expect(h.modulangebote.isEmpty)
+                                    #expect(h.anwenden(aktion, zeit: 100) == false)
+                                    #expect(h == vorher)
+                                    fertig += 1
+                                    continue
+                                }
+                                let weg = try #require(h.modulangebote.first)
+                                #expect(h.modulangebote.count == 1 && weg.id == teil.id)
+                                #expect(weg.anlass == gründe[fall] && !weg.hinweis.isEmpty && !weg.wiederholung)
+                                let seite = try #require(h.nachlesen(weg))
+                                #expect(seite == f.hilfe?.seite && seite.stufe == klasse && seite.fach == fach)
+                                #expect(h.modulwechsel(weg) == aktion && h == vorher)
+                                var überMenü = vorher
+                                try schritte(&überMenü, [.beenden, .modultestV1(fach, [andere.id])])
+                                try schritte(&h, [aktion])
+                                let neu = try #require(h.runde)
+                                #expect(neu.karten == überMenü.runde?.karten && neu.karte?.id == andere.id)
+                                #expect(neu.nummer == nr + 1 && neu.anzeigeSchritt == vorher.schritte.count)
+                                #expect(neu.wahl == nil && !neu.tipp && !neu.ton && neu.abgabe == nil)
+                                #expect(h.verlauf == vorher.verlauf && h.verlauf.count == (fall == 0 ? 0 : 1))
+                                #expect(h.modulspuren == überMenü.modulspuren && h.modulspuren.last?.art == .gezeigt)
+                                #expect(h.modulspuren.count == vorher.modulspuren.count + 1 && h.pausen.isEmpty)
+                                #expect(h.nachlesen(weg) == nil && h.modulwechsel(weg) == nil)
+                                #expect(h.schritte.count == vorher.schritte.count + 1 && h.schritte.last?.karte == nil)
+                                wechsel += 1
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #expect(pfade == 120 && fragen.count == 441 && wechsel == 3420 && fertig == 855)
+        print("MODULWECHSEL-V1", pfade, fragen.count, wechsel, fertig)
+    }
+
+    @Test func gemischteRundeWechseltNurEinmalUndBleibtNachNeustartErhalten() throws {
+        let ort = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: ort) }
+        let datei = try Reisespeicher(basis: ort, profileID: "hase") { $0.base64EncodedString() }
+        var h = try datei.laden()
+        func speichern(_ aktion: Lernreise.Aktion) throws {
+            let alt = h
+            try schritte(&h, [aktion])
+            try datei.speichern(h, nach: alt)
+            let neu = try datei.laden()
+            #expect(neu == h)
+            h = neu
+        }
+        let a = "modul-v1-A-" + ziel
+        let b = "modul-v1-B-" + ziel
+        let c = "modul-v1-C-" + ziel
+        let d = "modul-v1-A-mathematik-1-paare-zusatz"
+        try speichern(.modultestV1(.mathematik, [d, a]))
+        let erste = try #require(h.runde?.karte)
+        try speichern(.wählen((erste.richtig + 1) % 3))
+        try speichern(.prüfen)
+        try speichern(.weiter)
+        try speichern(.tipp)
+        try speichern(.wählen(0))
+        try speichern(.modulAuslassenV1)
+        let alt = h
+        let weg = try #require(h.modulangebote.last)
+        #expect(h.modulangebote.map(\.anlass) == [.anders, .übersprungen])
+        #expect(weg.id == ziel && h.verlauf.count == 1)
+        let nr = h.rundenZahl
+        for fehler in [
+            Lernreise.Aktion.modulwechselV1(von: nr - 1, vorher: a, nächste: b),
+            .modulwechselV1(von: nr, vorher: a, nächste: a),
+            .modulwechselV1(von: nr, vorher: a, nächste: c),
+            .modulwechselV1(von: nr, vorher: d, nächste: b),
+            .modulwechselV1(von: nr, vorher: b, nächste: a)
+        ] {
+            #expect(h.anwenden(fehler, zeit: 100) == false)
+            #expect(h == alt)
+        }
+        let start = try #require(h.modulwechsel(weg))
+        try speichern(start)
+        #expect(h.anwenden(start, zeit: 100) == false)
+        try speichern(.wählen(2))
+        try speichern(.beenden)
+        let pause = try #require(h.modulpause(.mathematik))
+        #expect(h.modulangebote.isEmpty && pause.karte?.id == b)
+        try speichern(.fortsetzen(pause.nummer))
+        #expect(h.runde?.wahl == 2 && h.runde?.tipp == false)
+        for nächste in [c, a, b] {
+            try speichern(.modulAuslassenV1)
+            let angebot = try #require(h.modulangebote.first)
+            #expect(angebot.wiederholung == (nächste != c))
+            #expect(h.modulwechsel(weg) == nil && h.nachlesen(weg) == nil)
+            #expect(h.anwenden(start, zeit: 100) == false)
+            let plan = try bilanz(h)
+            #expect(plan.einzelfrage(ziel) == .modultestV1(.mathematik, [nächste]))
+            let weiter = try #require(h.modulwechsel(angebot))
+            try speichern(weiter)
+            #expect(h.runde?.karte?.id == nächste && h.verlauf == alt.verlauf)
+        }
+        try speichern(.beenden)
+        #expect(h.pausen.count == 1 && h.pausen.first?.karte?.id == b)
+        print("MODULNEUSTART-V1", h.rundenZahl, h.verlauf.count, h.pausen.count)
     }
 }

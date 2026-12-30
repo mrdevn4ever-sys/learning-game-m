@@ -177,6 +177,80 @@ struct KompassabstandTests {
         }
     }
 
+    @Test func fristWaehrendZweiterSchwierigkeitLaesstRaumFuerEinAnderesThema() throws {
+        let arten: [(falsch: Bool, tipp: Bool)] = [(true, false), (true, true), (false, true)]
+        let ab = t + tag
+        var wechsel = 0, wiedergaben = 0, rückkehr = 0
+        func abgeben(_ h: inout Lernreise, _ art: (falsch: Bool, tipp: Bool), um zeit: Int64) throws {
+            let k = try #require(h.runde?.karte)
+            if art.tipp { try ausführen(&h, [.tipp], um: zeit) }
+            let wahl = art.falsch ? (k.richtig + 1) % 3 : k.richtig
+            try ausführen(&h, [.wählen(wahl), .prüfen, .weiter], um: zeit)
+        }
+        for ort in Reisekanton.allCases {
+            for erste in arten {
+                var basis = Lernreise()
+                if ort != basis.kanton { try ausführen(&basis, [.profil(ort, 1)], um: t) }
+                try ausführen(&basis, [.fachrunde(.deutsch)], um: t)
+                let k = try #require(basis.runde?.karte)
+                try abgeben(&basis, erste, um: t)
+                let andere = try #require(basis.runde?.karte)
+                try antworten(&basis, um: t + 60)
+                try antworten(&basis, um: t + 120)
+                try ausführen(&basis, [.beenden], um: t + 120)
+                let start = try #require(Lernkompass(heft: basis, jetzt: ab - 1).vorschlag)
+                #expect(start.grund == (erste.falsch ? .nochEinmal : .mitTipp))
+                try #require(start.aktion == .kompass(k.id))
+                for zweite in arten {
+                    for pause in [false, true] {
+                        var h = basis
+                        try ausführen(&h, [start.aktion], um: ab - 1)
+                        if pause {
+                            let nr = try #require(h.runde?.nummer)
+                            try ausführen(&h, [.beenden], um: ab - 1)
+                            #expect(Lernkompass(heft: h, jetzt: ab).vorschlag?.aktion == .fortsetzen(nr))
+                            try ausführen(&h, [.fortsetzen(nr)], um: ab)
+                        }
+                        let ende = pause ? ab + 1 : ab
+                        try abgeben(&h, zweite, um: ende)
+                        try ausführen(&h, [.beenden], um: ende)
+                        let thema = try stand(h, k, um: ende)
+                        #expect(thema.letzte.passt == !zweite.falsch && thema.letzte.mitTipp == zweite.tipp)
+                        #expect(thema.begegnung == .gleicheFrage && thema.abstand == tag - 1)
+                        #expect(thema.fällig && thema.fälligAb == ab)
+                        #expect(Wiederblick(h, jetzt: ende).punkte.contains { $0.weg == .karte(k.id) })
+                        let plan = Lernkompass(heft: h, jetzt: ende)
+                        try #require(plan.vorschlag?.aktion == .klassenmathe)
+                        wechsel += 1
+
+                        var geladen = Lernreise()
+                        for schritt in h.schritte {
+                            let ok = geladen.wiedergeben(schritt)
+                            try #require(ok)
+                        }
+                        try #require(geladen == h)
+                        #expect(Lernkompass(heft: geladen, jetzt: ende) == plan)
+                        wiedergaben += 1
+
+                        // Die nächste fällige Karte bleibt erreichbar. Sowohl
+                        // ein Themenwechsel als auch ein Tag genügen zur Rückkehr.
+                        let weiter = Lernkompass(heft: geladen, jetzt: ab + 60)
+                        #expect(weiter.vorschlag?.aktion == .kompass(andere.id))
+                        #expect(Lernkompass(heft: h, jetzt: ende + tag - 1).vorschlag?.aktion == .kompass(andere.id))
+                        #expect(Lernkompass(heft: h, jetzt: ende + tag).vorschlag?.aktion == .kompass(k.id))
+                        try runde(&geladen, .kompass(andere.id), um: ab + 60)
+                        try #require(Lernkompass(heft: geladen, jetzt: ab + 60).vorschlag?.aktion == .kompass(k.id))
+                        try ausführen(&h, [.kompass(k.id)], um: ende)
+                        #expect(h.runde?.karte?.id == k.id)
+                        rückkehr += 1
+                    }
+                }
+            }
+        }
+        #expect(wechsel == 36 && wiedergaben == 36 && rückkehr == 36)
+        print("KOMPASSWECHSEL-V1", wechsel, wiedergaben, rückkehr)
+    }
+
     @Test func offenerLegewegUnterdruecktDenKartenvorschlagBisZumSchliessen() throws {
         var h = Lernreise()
         try ausführen(&h, [.legewegV1(.öffnen(.start))], um: t)

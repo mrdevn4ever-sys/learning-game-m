@@ -105,6 +105,16 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         form = form.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         guard form != ziel else { return nil }
         switch id {
+        case "deutsch-3-perspektive-v1" where ziel == "Ich":
+            return "Das Fürwort stimmt. Es steht am Satzanfang. Bei «Ich» ist nur das I gross."
+        case "englisch-4-lage-v1" where ziel == "hinter" && form.contains(" "):
+            return "Der Ort stimmt. Nach der Lücke steht schon «der Uhr». Setze nur «hinter» ein."
+        case "franzoesisch-3-gruss-v1" where ziel == "Schwester" && form.contains(" "):
+            return "Du hast die Person erkannt. Vor der Lücke steht schon «Lous». Danach passt «Schwester» allein."
+        case "franzoesisch-5-ville-zusatz" where ziel == "rechts" && form.contains(" "):
+            return "Die Richtung stimmt. «nach» steht schon vor der Lücke. Ergänze nur «rechts»."
+        case "franzoesisch-6-meteo-zusatz" where ziel == "schneit" && form.contains(" "):
+            return "Das Wetter stimmt. Vor der Lücke steht schon «weil es». Es fehlt nur das Verb «schneit»."
         case "deutsch-3-wortbau-v1":
             return "Du hast das Grundwort erkannt. Schreib es ohne Artikel und mit grossem Anfangsbuchstaben · «Lampe»."
         case "franzoesisch-4-ecole-zusatz":

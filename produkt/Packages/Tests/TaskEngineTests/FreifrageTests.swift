@@ -711,6 +711,53 @@ struct FreifrageTests {
         #expect(profile == 22)
     }
 
+    @Test func lueckenwortNachTrefferErklaerenOhneNeueWertung() throws {
+        let fälle: [(String, String, String, [String])] = [
+            ("deutsch-3-perspektive-v1", "Ich", "Satzanfang", ["ich"]),
+            ("englisch-4-lage-v1", "hinter", "«der Uhr»", ["hinter der Uhr"]),
+            ("franzoesisch-3-gruss-v1", "Schwester", "«Lous»",
+             ["die Schwester", "ihre Schwester", "seine Schwester", "Lous Schwester"]),
+            ("franzoesisch-5-ville-zusatz", "rechts", "«nach»", ["nach rechts"]),
+            ("franzoesisch-6-meteo-zusatz", "schneit", "«weil es»", ["es schneit", "weil es schneit"])
+        ]
+        var formen = 0, abgaben = 0
+        for (id, ziel, bezug, varianten) in fälle {
+            let f = try #require(Freifrage.finden(id))
+            let v = try #require(Antwortspur.vorgaben[id])
+            #expect(f.frage.contains("…") && v.passend.first == ziel)
+            #expect(f.schreibvergleich("  " + ziel + ". ") == nil)
+            for wort in v.abweichend + Array(v.erneut.keys) {
+                #expect(f.schreibvergleich(wort) == nil)
+            }
+            for wort in varianten {
+                guard case .erkannt(let gut) = f.prüfen(wort), gut.passt else {
+                    Issue.record("Passende Form fehlt bei \(id)")
+                    continue
+                }
+                let tipp = try #require(f.schreibvergleich(wort))
+                #expect(tipp.contains(bezug) && tipp.contains("«" + ziel + "»"))
+                #expect(f.eingabehinweis(wort) == nil && f.hinweis(gut) == nil)
+                let anders = "  " + wort.uppercased().replacingOccurrences(of: " ", with: "  ") + "! "
+                #expect(f.prüfen(anders) == .erkannt(gut) && f.schreibvergleich(anders) == tipp)
+                #expect(f.schreibvergleich("nicht " + wort) == nil && f.schreibvergleich(wort + " 12345") == nil)
+                formen += 1
+                for ort in Reisekanton.allCases where ort.fächer(stufe: f.klasse).contains(f.fach) {
+                    var h = Freiheft()
+                    let nr = h.nächste(id, ort: ort)
+                    try #require(h.anwenden(nr, .beginnen, ort: ort, klasse: f.klasse, zeit: 10) == true)
+                    try #require(h.anwenden(nr, .abgeben(gut), ort: ort, klasse: f.klasse, zeit: 11) == true)
+                    let blatt = try #require(h.letztes(id, ort: ort))
+                    let a = try #require(blatt.abgaben.first)
+                    #expect(blatt.fertig && blatt.abgaben.count == 1 && a.befund == gut)
+                    #expect(a.ohneHilfe && !blatt.bericht.contains(tipp))
+                    abgaben += 1
+                }
+            }
+        }
+        #expect(formen == 9 && abgaben == 13)
+        print("FREILUECKE-V1", fälle.count, "Aufgaben", formen, "Formen", abgaben, "Abgaben")
+    }
+
     @Test func einPassendesWortDarfEineAndereAbschriftHaben() throws {
         for (id, form, ziel) in [
             ("deutsch-2-ablauf-v1", "Schält", "schält"), ("deutsch-3-verb-v1", "BAUT", "baut"),
