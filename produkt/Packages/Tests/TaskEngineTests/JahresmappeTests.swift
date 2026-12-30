@@ -367,9 +367,16 @@ extension JahresmappeTests {
     }
 
     @Test func neueIdeenMitSprachwechselOhneHoerurteil() throws {
-        var anzahl = 0
+        var anzahl = 0, einleitungen = 0
+        let wege: [Jahresvergleich.Weg] = [.unterschied, .mitTipp, .eigenerVersuch, .begründen]
         for a in Jahresauftrag.alle {
             let k = try #require(a.ideenvergleich)
+            for weg in wege {
+                let teile = try #require(a.sprechstücke(weg.einleitung))
+                #expect(teile.count == 1 && teile.first?.sprache == .deutsch)
+                #expect(teile.first?.text == weg.einleitung)
+                einleitungen += 1
+            }
             for text in k.texte {
                 let teile = try #require(a.sprechstücke(text))
                 #expect(teile.map(\.text).joined() == text)
@@ -389,6 +396,7 @@ extension JahresmappeTests {
             }
         }
         #expect(anzahl == 8)
+        #expect(einleitungen == 256)
     }
 
     @Test func neueZehnerfrageRechnetBeideWegeNach() throws {
@@ -812,6 +820,13 @@ extension JahresmappeTests {
                         let neu = try #require(kopie.jahresmappe.blätter.last)
                         #expect(neu.bericht.contains("Zweiter Auftrag · " + a.wechsel))
                         #expect(neu.bericht.contains("Der Vergleich dazu ist noch zu."))
+                        if let rahmen = a.zweiterRahmen {
+                            #expect(neu.bericht.contains(rahmen) && !pause.bericht.contains(rahmen))
+                        }
+                        if tage == 1 && zeit >= ab {
+                            #expect(neu.bericht.contains("1 voller Tag laut Gerätezeit."))
+                            #expect(!neu.bericht.contains("1 volle Tage"))
+                        }
                         #expect(kopie.jahresmappe.terminhinweis(id, jetzt: ab) == nil)
                         tun(&kopie, id, .vergleichen, zeit)
                         let blick = try #require(kopie.jahresmappe.blätter.last)

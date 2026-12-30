@@ -834,7 +834,7 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "frage": "Ihr prüft, wie Licht das Wachstum von Bohnen beeinflusst. Die Töpfe sind gleich. Eine Gruppe steht heller. Wie giesst und misst du die Pflanzen?",
       "ideen": [
        "Ich giesse beide gleich und messe am Anfang und Ende von der Erde bis zur Spitze.",
-       "Ich giesse die hellen mehr und messe am Anfang und Ende von der Erde bis zur Spitze."
+       "Ich gebe im Hellen mehr Wasser und messe am Anfang und Ende von der Erde bis zur Spitze."
       ],
       "richtig": 0,
       "tipp": "Überlege, was ausser dem Licht noch das Wachstum beeinflussen könnte.",
@@ -1080,7 +1080,7 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "tipp": "Verfolge die ganze Reihe vom Ball bis zum Ziel.",
       "schritt": "Zeichne die Passlinie und markiere für beide Schritte den neuen Platz, jeweils vom Start aus.",
       "grund": "Nach unten wechselst du die Reihe und verlässt die Linie. Nach rechts bleibst du in Reihe 3 und deckst dort ein anderes Feld des Passwegs.",
-      "weiter": "Auf einem Feld mit 6 Spalten geht der Pass durch Spalte 5. Du stehst dort und deckst auch links und rechts je ein Feld. Wie viele Schritte von je einem Feld nach links brauchst du mindestens?",
+      "weiter": "Im Feld mit 6 Spalten stehst du in Spalte 5 und deckst auch die Felder links und rechts. Du gehst je ein Feld nach links. Wie viele Schritte brauchst du mindestens, bis Spalte 5 für den Pass frei ist?",
       "beispiel": "Zwei Schritte. In Spalte 4 deckst du rechts noch Spalte 5. In Spalte 3 deckst du nur die Spalten 2 bis 4. Damit ist der Weg zum ersten Mal frei."
      },
      "bne-5-praxis-v1": {
@@ -1311,7 +1311,7 @@ public struct Jahresvergleich: Sendable, Equatable {
             case .unterschied:
                 "Bei der Kontrollfrage passte deine Wahl noch nicht. Nutze den Tipp und vergleiche die beiden neuen Ideen."
             case .mitTipp:
-                "Bei einem Vergleich hast du «unsicher» oder «nochmals üben» angegeben. Hier bekommst du gleich einen Tipp."
+                "Du hast angegeben, dass du noch unsicher bist oder nochmals üben möchtest. Hier bekommst du gleich einen Tipp."
             case .eigenerVersuch:
                 "Probier es mit einer eigenen Idee. Du kannst jederzeit eine Hilfe öffnen."
             case .begründen:

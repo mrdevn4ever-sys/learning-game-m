@@ -221,8 +221,11 @@ public struct Jahresmappe: Equatable, Sendable {
             if let zweiterSchritt { s.append(zweiterSchritt) }
             if neuerStart != nil {
                 s.append("Zweiter Auftrag · " + aufgabe.wechsel)
+                if let rahmen = aufgabe.zweiterRahmen { s.append(rahmen) }
                 if let abstand {
-                    s.append("Von der ersten Einschätzung bis zum Öffnen des zweiten Auftrags · \(abstand / 86_400) volle Tage laut Gerätezeit.")
+                    let anzahl = abstand / 86_400
+                    let dauer = anzahl == 1 ? "1 voller Tag" : "\(anzahl) volle Tage"
+                    s.append("Von der ersten Einschätzung bis zum Öffnen des zweiten Auftrags · " + dauer + " laut Gerätezeit.")
                 } else { s.append("Von der ersten Einschätzung bis zum Öffnen des zweiten Auftrags · Abstand unklar.") }
             }
             if frühGeöffnet { s.append("Die zweite Aufgabe wurde vor dem geplanten Termin geöffnet.") }
