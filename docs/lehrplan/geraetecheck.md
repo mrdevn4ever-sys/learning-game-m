@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
+
+[Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](jahresrueckmeldung-f829728.md)
+
+Mit künstlichen Profilen in beiden Ausrichtungen und bei grosser Schrift prüfen.
+
+1. In «Noch einmal anders» einen Tipp öffnen und vor der Abgabe abbrechen. Es darf kein neuer Berichtseintrag entstehen.
+2. Einen Eintrag offenlassen, bei einem weiteren eine Antwort wählen. Im Elternbereich und im gewählten Export müssen beide Werte getrennt stehen. Bei 21 Einträgen den Gesamtstand und die letzten 20 vergleichen.
+3. Beim ersten Vergleich der Station eine Übungsabsicht angeben. Bei der Wiederholung eine Hilfe und danach den Vergleich öffnen. Einmal ohne eigene Einschätzung abschliessen und mit einem zweiten Testprofil eine veränderte Angabe festhalten. Das Datum gehört bei beiden Verläufen zur Kontrollfrage.
+4. Nach dem Neustart mit gleicher Testkennung die Starttaste ohne Wischgeste erreichen. Ein leeres Heft, ein Heft mit gespeicherter Skizze und den Start ohne Handschrifterkennung prüfen. Bei einer offenen Aufgabe genau den gespeicherten Zustand verlangen.
+5. Die beiden Rückwege nach der Profilwahl und nach dem Schreibblatt ohne erneuten App-Start prüfen. Bei einem Fehler den letzten protokollierten Startschritt und die Fallposition festhalten.
+
+Für f829728 fehlen die 54 nativen Speicherfälle und 264 Bedienfälle auf der Apple-Plattform. Am 30. Dezember um 08:35:03 UTC waren 3 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und die Trennung der Berechtigungen stehen aus. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht bestätigt. Der verarbeitete interne TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs bleiben bestehen.
+
 ## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
 
 [Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](jahresrueckmeldung-a3af9aa.md)

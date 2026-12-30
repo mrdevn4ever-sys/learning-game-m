@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
+
+[Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-f829728.md)
+
+Die Zählung in «Noch einmal anders» verwendet die vorhandene optionale Wahl im Heft. Eine fehlende Abgabe erzeugt keine neue Zeile. Beim Stationsvergleich erscheinen nur der bereits gespeicherte Arbeitsstand, die verwendeten Hilfen und die freiwilligen Angaben. Der Entwurf selbst wird nicht in den Verlauf übertragen. Der Vollbericht und die ausgewählten Berichtsteile bleiben getrennt. Die Änderung führt kein neues Speicherfeld und keine Netzwerkverbindung ein. Die Quellprobe liefert nur Zähler. Die Prüfung auf dem Gerät steht aus.
+
 ## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
 
 [Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-a3af9aa.md)

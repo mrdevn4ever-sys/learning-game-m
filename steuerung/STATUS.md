@@ -5,6 +5,20 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
+
+[Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-f829728.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52711878013) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52712206394) bestanden im ersten Versuch. Darin enthalten sind [2’353 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52711878013/job/163135880801) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52712206394/job/163136994184).
+
+In «Noch einmal anders» zählte die Übersicht früher auch ausdrücklich offengelassene Aufgaben als bestätigte Wahlen. Die Kurzansicht und der Export zeigen jetzt getrennt, wie oft eine Antwort gewählt und wie oft die Aufgabe offengelassen wurde. Ein geöffneter Tipp allein erzeugt keinen Eintrag.
+
+Im Verlauf einer Station blieb nach einer späteren Selbsteinschätzung die frühere Angabe allein stehen. Jetzt erscheinen der erste Vergleich und die Wiederholung getrennt. Das Datum gehört zur Kontrollfrage. Deren Ergebnis bleibt beim Öffnen einer Hilfe, bei einem Vergleich und bei einer Selbsteinschätzung unverändert.
+
+Bei 52 Aufrufen folgte die Suche nach der Station unmittelbar auf den Start. Die [Bedienprobe](https://github.com/mrdevn4ever-sys/learning-game-m/blob/f829728fb694be15a6850332557081714458d700/produkt/App/ChnobelUITests/LernmaterialUITests.swift) verwendet jetzt an 54 Stellen dieselbe Startfunktion. Die zwei weiteren Stellen sind der reguläre Einstieg und der Neustart im Test der gespeicherten Skizze. Bei einem Wiederaufruf bleiben die gewählte Testkennung und die Startoptionen erhalten. Die Funktion prüft Vordergrund, Profil, Ladezustand und die eindeutige antippbare Taste. Nur der erste Start mit leerem Heft verlangt anschliessend die Klassenauswahl. Bei einer Wiederaufnahme kann bereits eine offene Aufgabe zu sehen sein.
+
+Für f829728 fehlen die 54 nativen Speicherfälle und 264 Bedienfälle auf der Apple-Plattform. Am 30. Dezember um 08:35:03 UTC waren 3 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und die Trennung der Berechtigungen stehen aus. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht bestätigt. Der verarbeitete interne TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs bleiben bestehen.
+
 ## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
 
 [Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a3af9aa.md)

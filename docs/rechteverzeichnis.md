@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
+
+[Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-f829728.md)
+
+Die Anzeigetexte für den ersten und den wiederholten Vergleich, die Zählung der ausdrücklich offenen Aufgaben und die Gegenproben wurden für Chnobel erstellt. Sie verwenden vorhandene Aufgaben und künstliche Einträge. Es kamen keine fremden Abbildungen, Texte oder Tonaufnahmen hinzu. Der unabhängige Abgleich bleibt offen.
+
 ## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
 
 [Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-a3af9aa.md)

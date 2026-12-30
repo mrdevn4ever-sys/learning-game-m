@@ -1,5 +1,13 @@
 # Blocker
 
+## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
+
+[Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-f829728.md)
+
+In [neun Gruppen des älteren Laufs](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) für 3a5cb7c bestanden 21 von 216 Bedienfällen. 175 der 195 Fehler traten beim Öffnen der Lernreise auf. 174 davon zeigten auf den damaligen Einstieg in Zeile 4222. Einer zeigte auf Zeile 5028 im Test der Rückfrage ohne Handschrifterkennung. Auch bei diesem Test fehlte bisher die gemeinsame Prüfung der Startbereitschaft. Die damaligen Protokolle belegen die Abbruchstelle. Ob die Änderung die Ausfälle behebt, bleibt auf dem iPad zu prüfen.
+
+Für f829728 fehlen die 54 nativen Speicherfälle und 264 Bedienfälle auf der Apple-Plattform. Am 30. Dezember um 08:35:03 UTC waren 3 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und die Trennung der Berechtigungen stehen aus. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht bestätigt. Der verarbeitete interne TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs bleiben bestehen.
+
 ## Getrennte Testprofile und iPad-Fehler je Testfall · 30. Dezember 2026
 
 [Produkt a3af9aa](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a3af9aa77acbf4d4545c7fb4367a96de6b8091ea) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a3af9aa.md)
