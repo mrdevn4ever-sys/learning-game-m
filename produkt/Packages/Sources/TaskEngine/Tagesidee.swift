@@ -98,10 +98,8 @@ public extension Lernreise {
             kurzbelege[b.id.ziel] = b
             if b.fertig { abschlüsse[b.id.ziel] = b }
         }
-        var übungen = [String: Zielweg.Beobachtung]()
         var beginn = [String: [Zielweg.Teil: Int64]]()
         for b in zieljournal.belege where b.kanton == kanton && gesehen.contains(b.id.ziel) {
-            übungen[b.id.ziel] = b
             // Alte Hefte konnten einen andernorts begonnenen Versuch hier
             // abgeben. Er bleibt im Rückblick, verdrängt aber keinen
             // beidseitig passenden Versuch bei der Fristberechnung.
@@ -123,11 +121,14 @@ public extension Lernreise {
                     infos[m.abschnitt] = (.modul, .knacknuss, "Deine Wahl im Modultest passte. Jetzt kannst du selbst einen Weg finden und erklären.", nr)
                 }
             case .zielwegV1(let id, let aktion), .zielwegV2(let id, let aktion):
-                guard let b = übungen[id.ziel], b.id == id else { continue }
-                let probe = zieljournal.probe(id)
                 switch aktion {
                 case .abgeben, .probeV1(.einschätzen), .probeV1(.antwort):
-                    let rat = Tagesidee.rat(b, probe)
+                    // Eine Rückfrage zu «Schritt für Schritt» lässt sich auch
+                    // nach der Anwendung beantworten. Es zählt die bestätigte
+                    // Rückmeldung zum jeweiligen Teil im aktuellen Kanton.
+                    guard gesehen.contains(id.ziel),
+                          let b = zieljournal.beobachtung(id, kanton: kanton) else { continue }
+                    let rat = Tagesidee.rat(b, zieljournal.probe(id))
                     infos[id.ziel] = (.übung, rat.art, rat.grund, nr)
                 default: continue
                 }

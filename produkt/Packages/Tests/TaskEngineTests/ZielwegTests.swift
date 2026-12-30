@@ -262,6 +262,68 @@ struct ZielwegTests {
         }
     }
 
+    @Test func schreibhinweiseFuerZielUndZusatzfrageOhneWertung() throws {
+        let zahl = Zielweg.Fall.schreibhilfe(ganzeZahlen: true)
+        let wort = Zielweg.Fall.schreibhilfe(ganzeZahlen: false)
+        #expect(zahl.contains("Ziffern") && zahl.contains("Einheit"))
+        #expect(wort.contains("Buchstaben") && wort.contains("Satzzeichen"))
+        let fenster = try #require(Zielweg.finden(id)).fall(.üben)
+        let nüsse = try #require(Zielprobe.aufgabe(id, .schritt))
+        let hase = try #require(Zielweg.finden("nmg-1-sinn-v1")).fall(.einstieg)
+        let auftrag = try #require(Zielprobe.aufgabe(id, .auftrag))
+        var eingabe = Zielentwurf()
+        var formen = 0
+        for (text, erwartet) in [
+            ("6 oder 12", "Skizze"), ("6 + 5", "Ergebnis"), ("6 Fenster", "Wörter"),
+            ("6,0", "Runde nicht"), ("6/2", "Runde nicht"), ("?", "Stift"),
+            (String(repeating: "ü", count: 481), "zu lang")
+        ] {
+            eingabe.text = text
+            #expect(eingabe.vergleichen(fenster) == nil && eingabe.vergleichen(nüsse) == nil)
+            let hinweis = Zielweg.Fall.schreibhilfe(ganzeZahlen: true, nachOffenerEingabe: text)
+            #expect(hinweis.contains(erwartet) && !hinweis.contains(text))
+            #expect(hinweis.allSatisfy { !$0.isNumber })
+            formen += 1
+        }
+        for text in ["der hase", "Der Fuchs oder der Hase", "Meine eigene Idee"] {
+            eingabe.text = text
+            #expect(eingabe.vergleichen(hase) == nil && eingabe.vergleichen(auftrag) == nil)
+            let hinweis = Zielweg.Fall.schreibhilfe(ganzeZahlen: false, nachOffenerEingabe: text)
+            #expect(hinweis.contains("nicht als Fehler") && hinweis.contains("Skizze"))
+            #expect(!hinweis.contains(text) && !hinweis.contains("Hase"))
+            formen += 1
+        }
+        eingabe.text = "6"
+        #expect(eingabe.vergleichen(fenster) == .tastatur(.ziel))
+        #expect(eingabe.vergleichen(nüsse) == .tastatur(.ziel))
+        eingabe.text = "Der Hase"
+        #expect(eingabe.vergleichen(hase) == .tastatur(.ziel))
+        var ziele = Set<String>()
+        var fragen = 0, zusätze = 0, zahlen = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for weg in Zielweg.angebot(ort, klasse) where ziele.insert(weg.id).inserted {
+                    for teil in Teil.allCases {
+                        let f = weg.fall(teil)
+                        let regel = Zielweg.Fall.schreibhilfe(ganzeZahlen: f.ganzeZahlen)
+                        #expect(f.vergleichen(regel) == nil)
+                        if f.ganzeZahlen { zahlen += 1 }
+                        fragen += 1
+                    }
+                    for art in Zielprobe.Art.allCases {
+                        let f = try #require(Zielprobe.aufgabe(weg.id, art))
+                        let regel = Zielweg.Fall.schreibhilfe(ganzeZahlen: f.ganzeZahlen)
+                        #expect(f.vergleichen(regel) == nil)
+                        if f.ganzeZahlen { zahlen += 1 }
+                        zusätze += 1
+                    }
+                }
+            }
+        }
+        #expect(fragen == 588 && zusätze == 441 && zahlen == 176 && formen == 10)
+        print("ZIELFORMAT-V1", fragen, zusätze, zahlen, formen)
+    }
+
     @Test func feldUndHilfeBleibenBeiNeustartKeinFreitextImBericht() throws {
         let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: basis) }

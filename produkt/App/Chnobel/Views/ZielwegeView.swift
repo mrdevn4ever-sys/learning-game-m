@@ -441,9 +441,14 @@ private struct Zielblatt: View {
     private enum Ort: Hashable { case tipp, unsicher, bild, optionen, eingabe, vorübung, aufgabe }
 
     private var fall: Zielweg.Fall { weg.fall(versuch.id.teil) }
+    private var eingabeformat: String {
+        let regel = fall.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort versuchen. Ich erkenne hier nur einzelne vorgegebene Formulierungen."
+        return regel + " " + Zielweg.Fall.schreibhilfe(ganzeZahlen: fall.ganzeZahlen)
+    }
     private var sichtbar: String {
         var zeilen = [fall.frage]
         if versuch.auswahl { zeilen += versuch.möglichkeiten }
+        else { zeilen.append(eingabeformat) }
         if versuch.darstellung { zeilen.append(weg.darstellung) }
         if versuch.tipps > 0 { zeilen.append(fall.tipp) }
         if versuch.tipps > 1 { zeilen.append(fall.schritt) }
@@ -517,7 +522,7 @@ private struct Zielblatt: View {
     }
 
     @ViewBuilder private var tastatur: some View {
-        Text(fall.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort versuchen. Ich erkenne hier nur einzelne vorgegebene Formulierungen.")
+        Text(eingabeformat)
             .font(.callout)
         TextField("Meine Antwort", text: $eingabe.text, axis: .vertical)
             .textFieldStyle(.roundedBorder)
@@ -526,6 +531,7 @@ private struct Zielblatt: View {
             .focused($schreibt)
             .onChange(of: eingabe) { offen = false }
             .accessibilityFocused($fokus, equals: .eingabe).id(Ort.eingabe)
+            .accessibilityHint(Text(eingabeformat))
             .accessibilityIdentifier("ziel-eingabe")
         if fall.ganzeZahlen {
             WertblattTaste(art: .vorzeichen, titel: "Meine Antwort", kennung: "ziel-blatt",
@@ -542,9 +548,10 @@ private struct Zielblatt: View {
         }.disabled(eingabe.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .buttonStyle(.borderedProminent).accessibilityIdentifier("ziel-eingabe-pruefen")
         if offen {
-            Text(fall.ganzeZahlen
+            let meldung = fall.ganzeZahlen
                  ? "Ich kann hier keine eindeutige ganze Zahl lesen. Prüfe deine Eingabe oder wähle eine Antwort aus."
-                 : "Diesen Wortlaut kann ich nicht sicher beurteilen. Deine Antwort bleibt offen. Vergleiche die beiden Vorschläge oder besprich deine Idee.")
+                 : "Diesen Wortlaut kann ich nicht sicher beurteilen. Deine Antwort bleibt offen. Vergleiche die beiden Vorschläge oder besprich deine Idee."
+            Text(meldung + " " + Zielweg.Fall.schreibhilfe(ganzeZahlen: fall.ganzeZahlen, nachOffenerEingabe: eingabe.text))
                 .accessibilityFocused($fokus, equals: .unsicher).id(Ort.unsicher)
                 .accessibilityIdentifier("ziel-unsicher")
         }
@@ -713,6 +720,11 @@ private struct ProbeAufgabeView: View {
     @State private var notiz = Lernnotiz()
     private enum Ort: Hashable { case frage, hinweis, wählen, offen, eingabe }
 
+    private var eingabeformat: String {
+        let regel = blatt.aufgabe.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort eingeben. Ich kenne nur wenige genaue Formulierungen."
+        return regel + " " + Zielweg.Fall.schreibhilfe(ganzeZahlen: blatt.aufgabe.ganzeZahlen)
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Label(blatt.art.titel, systemImage: blatt.art.symbol)
@@ -723,7 +735,8 @@ private struct ProbeAufgabeView: View {
                 .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.aufgabe.frage, fach: fach)))
                 .accessibilityIdentifier("probe-frage")
             Lesefenster(text: blatt.aufgabe.frage, fach: fach, ort: "probe")
-            Zielton(text: blatt.vorlage, fach: fach, freigegeben: blatt.vorlesen) {
+            Zielton(text: blatt.auswahl ? blatt.vorlage : blatt.vorlage + " … " + eingabeformat,
+                    fach: fach, freigegeben: blatt.vorlesen) {
                 schreibt = false
                 senden(.vorlesen(blatt.art))
             }
@@ -766,12 +779,13 @@ private struct ProbeAufgabeView: View {
     }
 
     @ViewBuilder private var eingeben: some View {
-        Text(blatt.aufgabe.ganzeZahlen ? "Schreibe nur die Zahl." : "Du kannst eine kurze Antwort eingeben. Ich kenne nur wenige genaue Formulierungen.")
+        Text(eingabeformat)
             .font(.callout)
         TextField("Meine Antwort", text: $text.text, axis: .vertical)
             .textFieldStyle(.roundedBorder).focused($schreibt)
             .autocorrectionDisabled().textInputAutocapitalization(.never).lineLimit(1...5)
             .accessibilityFocused($fokus, equals: .eingabe).id(Ort.eingabe)
+            .accessibilityHint(Text(eingabeformat))
             .accessibilityIdentifier("probe-text")
             .onChange(of: text) { unklar = false }
         if blatt.aufgabe.ganzeZahlen {
@@ -789,9 +803,10 @@ private struct ProbeAufgabeView: View {
         }.disabled(text.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .buttonStyle(.borderedProminent).accessibilityIdentifier("probe-pruefen")
         if unklar {
-            Text(blatt.aufgabe.ganzeZahlen
+            let meldung = blatt.aufgabe.ganzeZahlen
                  ? "Ich kann keine eindeutige ganze Zahl lesen. Prüfe deine Eingabe oder wähle unten aus."
-                 : "Diese Formulierung kann ich nicht sicher prüfen. Sie bleibt offen. Du kannst neu schreiben oder eine Antwort wählen.")
+                 : "Diese Formulierung kann ich nicht sicher prüfen. Sie bleibt offen. Du kannst neu schreiben oder eine Antwort wählen."
+            Text(meldung + " " + Zielweg.Fall.schreibhilfe(ganzeZahlen: blatt.aufgabe.ganzeZahlen, nachOffenerEingabe: text.text))
                 .accessibilityFocused($fokus, equals: .offen).id(Ort.offen)
                 .accessibilityIdentifier("probe-offen")
         }

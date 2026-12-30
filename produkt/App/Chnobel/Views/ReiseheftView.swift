@@ -789,8 +789,8 @@ struct ReiseheftView: View {
     }
 
     private func standPrüfen() -> Bool {
-        guard (try? Reisezeichen.laden(in: Profilverwaltung.basis())) == bookmark else {
-            sperren("Das Lesezeichen ist nicht mehr aktuell. Bitte lade es erneut.")
+        if let fehler = bookmark.standfehler(basis: { try Profilverwaltung.basis() }) {
+            sperren(fehler.hinweis)
             return false
         }
         return true

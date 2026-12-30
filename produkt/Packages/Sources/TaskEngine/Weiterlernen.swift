@@ -46,14 +46,28 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
         return wort.isEmpty ? stellen : stellen.filter {
             $0.titel.localizedStandardContains(wort) ||
+                $0.teilname?.localizedStandardContains(wort) == true ||
                 $0.fach?.titel.localizedStandardContains(wort) == true ||
                 $0.fach?.rawValue.localizedStandardContains(wort) == true
         }
     }
 
-    /// Nur die Bezeichnung der Aufgabe vorlesen. Weder Hilfen und
-    /// Prüfhinweise noch interne Stationsnummern gehören in die Ansage.
+    private var teilname: String? {
+        guard case .ziel(let id) = weg else { return nil }
+        return id.teil.titel
+    }
+
+    /// Vier Teile desselben Ziels können gleichzeitig offen sein.
+    /// Die Titelansage enthält nur Bezeichnungen aus dem Katalog.
     public var ansage: String {
+        guard let teilname else { return bezeichnung }
+        return bezeichnung + ". " + teilname
+    }
+
+    /// Der Hinweis nennt den Teil bereits. VoiceOver liest ihn hier nur einmal.
+    public var bedienlabel: String { bezeichnung + ". " + hinweis }
+
+    private var bezeichnung: String {
         let name: String
         switch weg {
         case .satz: name = "Satzbau · Zweiter Satz"
@@ -263,19 +277,29 @@ extension Lernreise {
     private func zielstelle(_ id: Zielkennung) -> Weiterstelle? {
         guard let z = Zielweg.finden(id.ziel) else { return nil }
         if let b = zieljournal.rückfrage(id, kanton: kanton)?.offen {
-            return stelle(.ziel(id), z.fach, "Zusatzfrage · " + z.titel,
-                          id.teil.titel + " · " + b.art.titel + (b.tipp ? " · Tipp geöffnet" : ""))
+            var text = id.teil.titel + " · " + b.art.titel
+            if b.tipp { text += " · Tipp geöffnet" }
+            if b.vorlesen { text += " · Vorlesen angefragt" }
+            text += Self.eingabehinweis(auswahl: b.auswahl, zurück: b.zurückZurEingabe)
+            return stelle(.ziel(id), z.fach, "Zusatzfrage · " + z.titel, text)
         }
         guard let v = zieljournal.versuch(id) else { return nil }
         var text = id.teil.titel
         if let übung = v.vorübung {
-            if übung.offen { text += " · Vorübung offen" }
-            else { text += " · Vorübung angeschaut" }
+            text += übung.offen ? " · Vorübung offen" : " · Vorübung geschlossen"
+            if übung.geprüft { text += " · Wahl in der Vorübung bestätigt" }
+            else if übung.wahl != nil { text += " · Wahl in der Vorübung noch offen" }
         }
         if v.darstellung { text += " · Beispiel geöffnet" }
         if v.tipps > 0 { text += " · Tipp \(v.tipps)" }
-        if v.auswahl { text += " · Antworten zur Auswahl" }
+        if v.vorlesen { text += " · Vorlesen angefragt" }
+        text += Self.eingabehinweis(auswahl: v.auswahl, zurück: v.zurückZurEingabe)
         return stelle(.ziel(id), z.fach, "Übungsweg · " + z.titel, text, ort: v.kanton)
+    }
+
+    private static func eingabehinweis(auswahl: Bool, zurück: Bool) -> String {
+        if auswahl { return " · Antworten zur Auswahl" }
+        return zurück ? " · Zurück zur eigenen Eingabe" : ""
     }
 
     private func freistelle(_ id: Freiheft.Kennung) -> Weiterstelle? {

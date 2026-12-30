@@ -345,4 +345,108 @@ struct WeiterlernenTests {
         #expect(fälle == 120 && aufträge == 124)
         print("WEITERFACH-V1", fälle, aufträge)
     }
+
+    @Test func offeneTeileSindAuchBeimHoerenUndSuchenVerschieden() throws {
+        var ziele = 0, haupt = 0, zusatz = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                for weg in Zielweg.angebot(ort, klasse) {
+                    var h = Lernreise()
+                    if h.kanton != ort || h.stufe != klasse { try schreibe(&h, .profil(ort, klasse)) }
+                    var ids = [Zielkennung]()
+                    for teil in Zielweg.Teil.allCases {
+                        let id = h.zieljournal.nächste(weg.id, teil)
+                        try schreibe(&h, .zielwegV2(id, .beginnen))
+                        try schreibe(&h, .zielwegV2(id, .tipp))
+                        ids.append(id)
+                    }
+                    for weiter in [false, true] {
+                        if weiter {
+                            for id in ids {
+                                try schreibe(&h, .zielwegV2(id, .abgeben(.tastatur(.ziel))))
+                                try schreibe(&h, .zielwegV2(id, .probeV1(.öffnen(.wechsel))))
+                                try schreibe(&h, .zielwegV2(id, .probeV1(.vorlesen(.wechsel))))
+                            }
+                        }
+                        let alle = h.weiterlernen
+                        try #require(alle.count == 4)
+                        #expect(Set(alle.map(\.ansage)).count == 4)
+                        for id in ids {
+                            let name = id.teil.titel
+                            let stelle = try #require(alle.first { $0.weg == .ziel(id) })
+                            let stellen = Weiterstelle.sichtbar(alle, ausgeklappt: true, suche: "  " + name.uppercased() + "  ",
+                                                               fach: weg.fach)
+                            #expect(stellen.contains(stelle))
+                            #expect(stelle.ansage.hasSuffix(". " + name))
+                            #expect(stelle.bedienlabel.hasSuffix(". " + stelle.hinweis))
+                            #expect(!stelle.bedienlabel.contains(name + ". " + name))
+                            #expect(!stelle.ansage.contains("Vorlesen angefragt") && !stelle.ansage.contains("Tipp 1"))
+                            if weiter {
+                                #expect(stelle.hinweis.contains("Vorlesen angefragt") && !stelle.hinweis.contains("Tipp 1"))
+                                zusatz += 1
+                            } else {
+                                #expect(stelle.hinweis == name + " · Tipp 1")
+                                haupt += 1
+                            }
+                        }
+                    }
+                    ziele += 1
+                }
+            }
+        }
+        #expect(ziele == 285 && haupt == 1140 && zusatz == 1140)
+        print("WEITERTEIL-V1", ziele, haupt, zusatz)
+    }
+
+    @Test func rueckkehrZurEingabeZeigtDenStandOhneLoesung() throws {
+        var vorübungen = 0, haupt = 0, zusatz = 0
+        for ort in Reisekanton.allCases {
+            var h = Lernreise()
+            if h.kanton != ort { try schreibe(&h, .profil(ort, 1)) }
+            let id = h.zieljournal.nächste(f, .üben)
+            func schritt(_ s: Zielweg.Schritt) throws -> Weiterstelle {
+                try schreibe(&h, .zielwegV2(id, s))
+                h = try neuLaden(h)
+                let offen = try #require(h.weiterlernen.first)
+                #expect(offen.weg == .ziel(id) && offen.kanton == ort)
+                #expect(!offen.ansage.contains(" · Tipp") && !offen.ansage.contains("Vorlesen angefragt"))
+                return offen
+            }
+            let anfang = try schritt(.beginnen)
+            let übung = try schritt(.grundlageV1(.öffnen))
+            #expect(übung.hinweis.hasSuffix("Vorübung offen"))
+            let gewählt = try schritt(.grundlageV1(.wählen(0)))
+            #expect(gewählt.hinweis.hasSuffix("Wahl in der Vorübung noch offen"))
+            let bestätigt = try schritt(.grundlageV1(.prüfen))
+            #expect(bestätigt.hinweis.hasSuffix("Wahl in der Vorübung bestätigt"))
+            let zu = try schritt(.grundlageV1(.zurück))
+            #expect(zu.hinweis.contains("Vorübung geschlossen") && !zu.hinweis.contains("angeschaut"))
+            vorübungen += 1
+            let ton = try schritt(.vorlesen)
+            let auswahl = try schritt(.auswahl)
+            let zurück = try schritt(.tastaturV1)
+            #expect(auswahl.hinweis.hasSuffix("Antworten zur Auswahl"))
+            #expect(zurück.hinweis == ton.hinweis + " · Zurück zur eigenen Eingabe")
+            #expect(zurück.ansage == anfang.ansage && zurück.hinweis.contains("Vorlesen angefragt"))
+            #expect(h.zieljournal.belege.isEmpty)
+            haupt += 1
+            try schreibe(&h, .zielwegV2(id, .abgeben(.tastatur(.ziel))))
+            let frage = try schritt(.probeV1(.öffnen(.wechsel)))
+            #expect(!frage.hinweis.contains("Vorübung") && !frage.hinweis.contains("Vorlesen"))
+            _ = try schritt(.probeV1(.tipp(.wechsel)))
+            let bitte = try schritt(.probeV1(.vorlesen(.wechsel)))
+            let wahl = try schritt(.probeV1(.auswahl(.wechsel)))
+            let feld = try schritt(.probeV1(.tastatur(.wechsel)))
+            #expect(bitte.hinweis == frage.hinweis + " · Tipp geöffnet · Vorlesen angefragt")
+            #expect(wahl.hinweis == bitte.hinweis + " · Antworten zur Auswahl")
+            #expect(feld.hinweis == bitte.hinweis + " · Zurück zur eigenen Eingabe")
+            #expect(feld.ansage == frage.ansage && feld.ansage != anfang.ansage)
+            #expect(h.zieljournal.probe(id)?.offen?.ergebnis == nil)
+            try schreibe(&h, .zielwegV2(id, .probeV1(.auslassen(.wechsel))))
+            #expect(h.weiterlernen.isEmpty && h.zieljournal.belege.count == 1)
+            zusatz += 1
+        }
+        #expect(vorübungen == 2 && haupt == 2 && zusatz == 2)
+        print("WEITERFELD-V1", vorübungen, haupt, zusatz)
+    }
 }

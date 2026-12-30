@@ -299,6 +299,32 @@ public struct Reisezeichen: Codable, Equatable, Sendable {
         } catch CocoaError.fileReadNoSuchFile { return Self() }
     }
 
+    public enum Standfehler: Equatable, Sendable {
+        case laden(Heftleser.Ladefehler)
+        case konflikt
+
+        public var hinweis: String {
+            switch self {
+            case .laden(let fehler): return fehler.rawValue
+            case .konflikt: return "Das Lesezeichen ist nicht mehr aktuell. Bitte lade es erneut."
+            }
+        }
+    }
+
+    /// Nur ein lesbarer, vollständig identischer Stand gilt noch. Auch die
+    /// Fortsetzung einer Löschung braucht ihren eigenen unveränderten Auftrag.
+    /// Die Prüfung erteilt keine Freigabe und ersetzt keine Schreibsperre.
+    @MainActor public func standfehler(basis: @MainActor () throws -> URL) -> Standfehler? {
+        let ort: URL
+        do { ort = try basis() }
+        catch { return .laden(.vorbereitung) }
+        do {
+            var gleich = false
+            try Heftsitzung.schreiben { gleich = try Self.laden(in: ort) == self }
+            return gleich ? nil : .konflikt
+        } catch { return .laden(.lesen) }
+    }
+
     /// Auf dem Hauptakteur darf eine alte Ansicht keine neuere aufheben.
     @MainActor public mutating func speichern(in basis: URL) throws {
         try Heftsitzung.schreiben {

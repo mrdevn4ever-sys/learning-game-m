@@ -2251,7 +2251,7 @@ private struct Weiterwahl: View {
             }
             .accessibilityIdentifier("weiter-fach")
         }
-        TextField("Titel oder Fach suchen", text: $suche)
+        TextField("Titel, Teil oder Fach suchen", text: $suche)
             .textFieldStyle(.roundedBorder)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
@@ -2286,7 +2286,7 @@ private struct Weiterwahl: View {
                 .padding(.vertical, 4)
             }
             .buttonStyle(.bordered)
-            .accessibilityLabel(stelle.ansage + ". " + stelle.hinweis)
+            .accessibilityLabel(stelle.bedienlabel)
             .accessibilityHint("An dieser Stelle weitermachen.")
             .accessibilityIdentifier(kennung)
             if ton.stimmen[.deutsch] != nil {

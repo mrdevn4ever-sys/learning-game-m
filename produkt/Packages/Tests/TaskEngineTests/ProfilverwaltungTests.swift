@@ -839,3 +839,110 @@ extension ProfilverwaltungTests {
         print("HEFTLADEFEHLER-V1 \(vorbereiten) \(lesen) \(bereit) \(gesperrt) \(abbruch)")
     }
 }
+
+extension ProfilverwaltungTests {
+    @Test func standabgleichTrenntVorbereitungLesenUndKonflikt() throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let datei = basis.appendingPathComponent("lesezeichen-v1.json")
+        var vorbereitung = 0, lesen = 0, konflikt = 0, gleich = 0
+        for profil in Bildprofil.allCases {
+            var zeichen = Reisezeichen()
+            let leer = zeichen.standfehler { basis }
+            try #require(leer == nil)
+            try #require(!FileManager.default.fileExists(atPath: datei.path))
+            gleich += 1
+            zeichen.profil = profil
+            try zeichen.speichern(in: basis)
+            let ursprünglich = try Data(contentsOf: datei)
+            let defekt = Data("{".utf8)
+            try defekt.write(to: datei)
+            // Derselbe Lesefehler, einmal schon beim Ermitteln des Ordners.
+            let vorab = zeichen.standfehler {
+                _ = try Reisezeichen.laden(in: basis)
+                return basis
+            }
+            try #require(vorab == .laden(.vorbereitung))
+            try #require(vorab?.hinweis == Heftleser.Ladefehler.vorbereitung.rawValue)
+            vorbereitung += 1
+            let unlesbar = zeichen.standfehler { basis }
+            try #require(unlesbar == .laden(.lesen))
+            try #require(unlesbar?.hinweis == Heftleser.Ladefehler.lesen.rawValue)
+            try #require(try Data(contentsOf: datei) == defekt)
+            lesen += 1
+            try ursprünglich.write(to: datei)
+            let wieder = zeichen.standfehler { basis }
+            try #require(wieder == nil)
+            try #require(try Data(contentsOf: datei) == ursprünglich)
+            gleich += 1
+            try FileManager.default.removeItem(at: datei)
+            let weg = zeichen.standfehler { basis }
+            try #require(weg == .konflikt)
+            try #require(weg?.hinweis == "Das Lesezeichen ist nicht mehr aktuell. Bitte lade es erneut.")
+            try #require(!FileManager.default.fileExists(atPath: datei.path))
+            konflikt += 1
+        }
+        let anzahl = Bildprofil.allCases.count
+        try #require(anzahl > 0 && vorbereitung == anzahl && lesen == anzahl && konflikt == anzahl && gleich == 2 * anzahl)
+        print("HEFTABGLEICH-V1 \(vorbereitung) \(lesen) \(konflikt) \(gleich)")
+    }
+
+    @Test func standabgleichBindetDenBuchzugriffAnDieGanzeRevision() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        var zeichen = Reisezeichen()
+        try zeichen.speichern(in: basis)
+        var zugang = Buchfreigabe()
+        let anfrage = zugang.anfordern(zeichen, pfad: [])
+        let frage = try #require(anfrage)
+        zugang.antwort(frage, bestätigt: true, aktiv: true, stand: zeichen, pfad: [])
+        let freigabe = try #require(zugang.sitzung)
+        let queue = Reiseablage.gemeinsam
+        let offen = try await queue.öffnen(in: basis, für: .fuchs, freigabe: freigabe) { $0.base64EncodedString() }
+        #expect(try offen.ort.laden() == Lernreise())
+        var anderesFenster = zeichen
+        // Keine sichtbare Änderung, nur die neue Revision.
+        try anderesFenster.speichern(in: basis)
+        let alt = zeichen.standfehler { basis }
+        let aktuell = anderesFenster.standfehler { basis }
+        #expect(alt == .konflikt && aktuell == nil)
+        await #expect(throws: Reisespeicher.Fehler.geändert) {
+            _ = try await queue.öffnen(in: basis, für: .fuchs, freigabe: freigabe) { $0.base64EncodedString() }
+        }
+        #expect(throws: Reisezeichen.Fehler.konflikt) { try zeichen.speichern(in: basis) }
+        #expect(throws: Reisezeichen.Fehler.konflikt) { try zeichen.zumLöschenVormerken(in: basis, erwartet: .fuchs) }
+        #expect(try Reisezeichen.laden(in: basis) == anderesFenster)
+    }
+
+    @Test func standabgleichErlaubtFortsetzungAberKeineAlteSchreibsitzung() async throws {
+        let basis = try ordner()
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let queue = Reiseablage.gemeinsam
+        let vorher = try Reisespeicher(basis: basis, profileID: "original") { $0.base64EncodedString() }
+        var auftrag = Reisezeichen()
+        try auftrag.zumLöschenVormerken(in: basis, erwartet: .fuchs)
+        let alt = Reisezeichen().standfehler { basis }
+        #expect(alt == .konflikt)
+        let während = try Reisespeicher(basis: basis, profileID: "original") { $0.base64EncodedString() }
+        var schritt = Lernreise()
+        schritt.anwenden(.klassenmathe)
+        var fortsetzung = try Reisezeichen.laden(in: basis)
+        let aktuell = fortsetzung.standfehler { basis }
+        try #require(aktuell == nil && fortsetzung.löschauftrag == .fuchs)
+        var zugang = Buchfreigabe()
+        let anfrage = zugang.anfordern(fortsetzung, pfad: [])
+        #expect(anfrage == nil)
+        #expect(throws: Reisezeichen.Fehler.auftrag) { try während.speichern(schritt, nach: Lernreise()) }
+        try fortsetzung.zumLöschenVormerken(in: basis, erwartet: .fuchs)
+        let fertig = try await queue.profildatenEntfernen(in: basis, erwartet: fortsetzung) { _ in }
+        let veraltet = fortsetzung.standfehler { basis }
+        let bereit = fertig.standfehler { basis }
+        #expect(veraltet == .konflikt && bereit == nil && fertig.löschauftrag == nil)
+        for speicher in [vorher, während] {
+            #expect(throws: Reisespeicher.Fehler.geändert) { try speicher.speichern(schritt, nach: Lernreise()) }
+        }
+        let neu = try Reisespeicher(basis: basis, profileID: "original") { $0.base64EncodedString() }
+        try neu.speichern(schritt, nach: Lernreise())
+        #expect(try neu.laden() == schritt)
+    }
+}

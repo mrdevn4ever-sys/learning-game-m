@@ -98,6 +98,90 @@ struct TagesfolgeTests {
         print("TAGESBEZUG-V1", abgaben, angaben, zusatz, alt, wieder)
     }
 
+    @Test func spaeteRueckmeldungZumFrueherenTeilBeiOffenerWiederholung() throws {
+        let tag: Int64 = 86_400
+        let anwendung = 100 + tag
+        let rückkehr = anwendung + tag
+        let termin = anwendung + 3 * tag
+        var offen = 0, angaben = 0, antworten = 0, fristen = 0
+        for ort in Reisekanton.allCases {
+            let weg = try #require(Tagesweg.finden(ziel, ort: ort))
+            // Alte Hefte, nach einem Update fortgesetzte Hefte und neue Hefte.
+            for (anfangV1, weiterV1) in [(true, true), (true, false), (false, false)] {
+                for eigeneAngabe in [false, true] {
+                    let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+                    defer { try? FileManager.default.removeItem(at: basis) }
+                    func speicher() throws -> Reisespeicher {
+                        try Reisespeicher(basis: basis, profileID: "vogel") { $0.base64EncodedString() }
+                    }
+                    var h = try speicher().laden()
+                    func speichern(_ aktion: Lernreise.Aktion, _ zeit: Int64) throws {
+                        var neu = h
+                        try #require(neu.anwenden(aktion, zeit: zeit) == true)
+                        try speicher().speichern(neu, nach: h)
+                        h = try speicher().laden()
+                        try #require(h == neu)
+                    }
+                    func üben(_ id: Zielkennung, _ s: Zielweg.Schritt, _ zeit: Int64) throws {
+                        let alt = zeit < rückkehr ? anfangV1 : weiterV1
+                        try speichern(alt ? .zielwegV1(id, s) : .zielwegV2(id, s), zeit)
+                    }
+                    func idee(_ zeit: Int64) throws -> Tagesidee {
+                        try #require(h.tagesideen([weg], jetzt: zeit).first)
+                    }
+                    if h.kanton != ort { try speichern(.profil(ort, 1), 100) }
+                    let erster = h.zieljournal.nächste(ziel, .üben)
+                    let zweiter = h.zieljournal.nächste(ziel, .anwenden)
+                    for (id, zeit) in [(erster, Int64(100)), (zweiter, anwendung)] {
+                        try üben(id, .beginnen, zeit)
+                        try üben(id, .abgeben(.tastatur(.ziel)), zeit)
+                    }
+                    let vorher = try idee(rückkehr)
+                    #expect(vorher.art == .knacknuss && vorher.grund.contains(zweiter.teil.titel))
+                    let belege = h.zieljournal.belege
+                    let dritter = h.zieljournal.nächste(ziel, .wiederholen)
+                    try üben(dritter, .beginnen, rückkehr)
+                    #expect(try idee(rückkehr) == vorher)
+                    offen += 1
+                    if eigeneAngabe {
+                        try üben(erster, .probeV1(.einschätzen(.unsicher)), rückkehr)
+                        #expect(try idee(rückkehr).grund.contains("noch unsicher"))
+                        angaben += 1
+                    } else {
+                        let schritte: [Zielprobe.Schritt] = [
+                            .öffnen(.auftrag), .vorlesen(.auftrag), .tipp(.auftrag), .auslassen(.auftrag),
+                            .öffnen(.wechsel), .tipp(.wechsel)
+                        ]
+                        for s in schritte {
+                            try üben(erster, .probeV1(s), rückkehr)
+                            #expect(try idee(rückkehr) == vorher)
+                            offen += 1
+                        }
+                        try üben(erster, .probeV1(.antwort(.wechsel, .tastatur(.alternative))), rückkehr)
+                        #expect(try idee(rückkehr).grund.contains("Zusatzantwort"))
+                        antworten += 1
+                    }
+                    let nachher = try idee(rückkehr)
+                    #expect(nachher.anlass == .übung && nachher.art == .einstieg)
+                    #expect(nachher.grund.contains(erster.teil.titel))
+                    #expect(h.zieljournal.belege == belege && h.zieljournal.versuch(dritter) != nil)
+                    // Der andere Teil behält seinen Termin. Erst die Abgabe
+                    // ändert die Empfehlung, ein früher Beginn tilgt keine Frist.
+                    let plan = h.zieljournal.empfehlung(ziel, jetzt: termin - 1, kanton: ort)
+                    #expect(plan.ab == termin && !plan.fällig)
+                    try üben(dritter, .abgeben(.tastatur(.ziel)), termin)
+                    let neu = try idee(termin)
+                    #expect(neu.art == .knacknuss && neu.grund.contains(dritter.teil.titel))
+                    let fällig = h.zieljournal.empfehlung(ziel, jetzt: termin, kanton: ort)
+                    #expect(fällig.ab == termin && fällig.fällig)
+                    fristen += 1
+                }
+            }
+        }
+        #expect(offen == 48 && angaben == 6 && antworten == 6 && fristen == 12)
+        print("TAGESRUECKKEHR-V1", offen, angaben, antworten, fristen)
+    }
+
     @Test func offeneWiederholungErhaeltDenKurzbefundDesJeweiligenKantons() throws {
         var h = Lernreise()
         for ort in Reisekanton.allCases {

@@ -62,6 +62,32 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
 
         public var ganzeZahlen: Bool { Self.zahlenpaar(lösung, abweichung) }
 
+        /// Gemeinsam für Übungsweg und Zusatzfrage. Erst nach einem offenen
+        /// Vergleich die Form ansehen. Nur feste Texte, ohne Antwortschlüssel.
+        public static func schreibhilfe(ganzeZahlen: Bool, nachOffenerEingabe text: String? = nil) -> String {
+            guard let text else {
+                return ganzeZahlen
+                    ? "Benutze Ziffern für eine ganze Zahl. Lass Rechnung und Einheit weg."
+                    : "Achte auf grosse und kleine Buchstaben und auf die Satzzeichen."
+            }
+            guard text.utf8.count <= 960 else {
+                return "Dieser Eintrag ist zu lang. Kürze ihn auf die Antwort zur Frage."
+            }
+            guard ganzeZahlen else {
+                return "Das zählt nicht als Fehler. Mit «Schreiben oder zeichnen» kannst du deine Idee zeigen. Ich bewerte die Skizze nicht."
+            }
+            if text.contains(where: { ",./".contains($0) }) {
+                return "Prüfe die Rechnung und die Einheit. Runde nicht einfach und lass keine Ziffern weg."
+            }
+            if text.split(whereSeparator: { !$0.isNumber }).count > 1 {
+                return "Probiere deine Ideen in einer Skizze aus. Trage dann nur ein Ergebnis ein."
+            }
+            if text.contains(where: { $0.isLetter }) {
+                return "Schreib die Zahl mit Ziffern und lass Wörter weg."
+            }
+            return "Probiere «Mit Stift, Finger oder Tasten». Dort kannst du jede Stelle einzeln eintragen."
+        }
+
         static func zahlenpaar(_ lösung: String, _ abweichung: String) -> Bool {
             guard let a = ganz(lösung), let b = ganz(abweichung) else { return false }
             return a != b
