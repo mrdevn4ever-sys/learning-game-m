@@ -191,10 +191,17 @@ public struct Jahresmappe: Equatable, Sendable {
             return format(Date(timeIntervalSince1970: TimeInterval(zeit)))
         }
 
+        /// Die Anführungszeichen im Bericht markieren die Wahl. Bei zwei
+        /// Hörfragen ist die Antwort trotz fremdsprachigem Auftrag deutsch.
+        public var bestätigteAntwort: (text: String, sprache: Reisefach, urteil: String)? {
+            guard let passt, let wahl else { return nil }
+            let urteil = passt ? "Die Wahl passt." : "Die Wahl passt noch nicht."
+            return (aufgabe.antworten[wahl], aufgabe.antwortsprache, urteil)
+        }
+
         public var ergebnis: String {
-            guard let passt, let wahl else { return "Noch keine bestätigte Wahl zur Kontrollfrage." }
-            let wert = passt ? "Die Wahl passt." : "Die Wahl passt noch nicht."
-            return "Kontrollfrage · «\(aufgabe.antworten[wahl])» \(wert)"
+            guard let antwort = bestätigteAntwort else { return "Noch keine bestätigte Wahl zur Kontrollfrage." }
+            return "Kontrollfrage · «\(antwort.text)» \(antwort.urteil)"
         }
 
         /// «Ich mache dazu keine Angabe» schliesst den Vergleich ebenfalls ab.

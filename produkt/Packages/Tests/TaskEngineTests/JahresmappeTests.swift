@@ -1322,3 +1322,39 @@ extension JahresmappeTests {
         print("JAHRESANGABEN-V1", kontrollen, rückwege, profile, bestätigt)
     }
 }
+
+extension JahresmappeTests {
+    @Test func antwortUndUrteilErstNachBestaetigungMitPassenderSprache() throws {
+        var geprüft = 0
+        for a in Jahresauftrag.alle {
+            let zahlen = ["englisch-4-praxis-v1", "franzoesisch-5-praxis-v1"].contains(a.bezug)
+            let sprache: Reisefach = a.sprache && !zahlen ? a.fach : .deutsch
+            for ort in Reisekanton.allCases where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                for i in a.antworten.indices {
+                    var heft = Lernreise()
+                    if ort != heft.kanton || a.stufe != heft.stufe {
+                        let gewechselt = heft.anwenden(.profil(ort, a.stufe), zeit: 1)
+                        try #require(gewechselt)
+                    }
+                    let id = K(ort, a.id, 1)
+                    tun(&heft, id, .öffnen)
+                    tun(&heft, id, .vorgehen(.offen, nil))
+                    tun(&heft, id, .wählen(1 - i))
+                    tun(&heft, id, .wählen(i))
+                    let offen = try #require(heft.jahresmappe.blätter.last)
+                    #expect(offen.bestätigteAntwort == nil)
+                    #expect(offen.ergebnis == "Noch keine bestätigte Wahl zur Kontrollfrage.")
+                    tun(&heft, id, .bestätigen)
+                    let blatt = try #require(heft.jahresmappe.blätter.last)
+                    let antwort = try #require(blatt.bestätigteAntwort)
+                    let urteil = i == a.richtig ? "Die Wahl passt." : "Die Wahl passt noch nicht."
+                    #expect(antwort.text == a.antworten[i] && antwort.sprache == sprache)
+                    #expect(antwort.urteil == urteil)
+                    #expect(blatt.ergebnis == "Kontrollfrage · «\(a.antworten[i])» \(urteil)")
+                    geprüft += 1
+                }
+            }
+        }
+        #expect(geprüft == 248)
+    }
+}

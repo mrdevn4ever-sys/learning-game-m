@@ -131,6 +131,7 @@ struct SprachmittlungView: View {
             await ton.bisTonende()
             if !Task.isCancelled && id == wiedergabe { wiedergabe = nil }
         }
+        .beiTonunterbruch { stoppen() }
         .onDisappear {
             stoppen()
             // Eine bildschirmfüllende Hörprobe verdeckt das Formular nur vorübergehend.
@@ -370,6 +371,7 @@ private struct HörspurView: View {
     let mitHeft: Bool
     let originalSichtbar: (Hörspur) -> Void
     let geöffnet: (Hörspur) -> Void
+    @State private var gruppe = Vorlesegruppe()
     @State private var musterOffen = false
     @Environment(\.dismiss) private var zurück
     @Environment(\.scenePhase) private var phase
@@ -401,6 +403,7 @@ private struct HörspurView: View {
                                     set: { offen in
                                         musterOffen = offen
                                         if offen { geöffnet(spur) }
+                                        else { gruppe.stoppen() }
                                     }
                                 )) {
                                     Text(muster).padding(.top, 8).accessibilityIdentifier("hoerspur-wortlaut")
@@ -430,6 +433,8 @@ private struct HörspurView: View {
                     }
                 }
         }
+        .environment(\.vorlesegruppe, gruppe)
+        .onDisappear { gruppe.stoppen() }
         .privacySensitive()
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
@@ -453,7 +458,10 @@ private struct HörspurView: View {
             Zielton(text: grund, fach: .deutsch, freigegeben: true,
                     kennung: "hoerspur-ton-grund", bezeichnung: "Erklärung") {}
             Button(spur.passt ? (nr + 1 == spur.anzahl ? "Selbst weitergeben" : "Nächste Angabe") : "Noch einmal wählen") {
-                if phase == .active { spur.weiter(bei: nr) }
+                if phase == .active {
+                    gruppe.stoppen()
+                    spur.weiter(bei: nr)
+                }
             }.buttonStyle(.borderedProminent).accessibilityIdentifier("hoerspur-weiter")
         } else {
             let ideen = spur.möglichkeiten
@@ -477,7 +485,11 @@ private struct HörspurView: View {
             } else {
                 Button("Worauf achte ich?") { spur.helfen(bei: nr) }.accessibilityIdentifier("hoerspur-hilfe")
             }
-            Button("Angabe prüfen") { if phase == .active { spur.prüfen(bei: nr) } }
+            Button("Angabe prüfen") {
+                guard phase == .active else { return }
+                gruppe.stoppen()
+                spur.prüfen(bei: nr)
+            }
                 .disabled(spur.wahl == nil).buttonStyle(.borderedProminent).accessibilityIdentifier("hoerspur-pruefen")
         }
     }
@@ -486,6 +498,7 @@ private struct HörspurView: View {
 @MainActor
 private struct PostwechselView: View {
     @State var runde: Postwechsel
+    @State private var gruppe = Vorlesegruppe()
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
@@ -536,10 +549,14 @@ private struct PostwechselView: View {
                             Text("Was hast du anders gesagt? Prüft zusammen, ob alle wichtigen Angaben noch stimmen.")
                             if runde.mitgelesen { Text("Du hast die Nachricht eingeblendet.") }
                             Button(runde.nummer == 0 ? "Nächste Nachricht" : "Beide nochmals üben") {
+                                gruppe.stoppen()
                                 runde.wechseln()
                             }.accessibilityIdentifier("wechsel-weiter")
                         } else {
-                            Button("Mit zwei Beispielen vergleichen") { runde.zeigen() }
+                            Button("Mit zwei Beispielen vergleichen") {
+                                gruppe.stoppen()
+                                runde.zeigen()
+                            }
                                 .buttonStyle(.borderedProminent).accessibilityIdentifier("wechsel-zeigen")
                         }
                         Text("Chnobel hört dir nicht zu. Hier vergleichst du selbst. Dein Heft bleibt gleich.")
@@ -562,6 +579,9 @@ private struct PostwechselView: View {
                     Button("Schliessen") { schliessen() }.accessibilityIdentifier("wechsel-zu")
                 }
             }
-        }.disabled(phase != .active)
+        }
+        .environment(\.vorlesegruppe, gruppe)
+        .onDisappear { gruppe.stoppen() }
+        .disabled(phase != .active)
     }
 }

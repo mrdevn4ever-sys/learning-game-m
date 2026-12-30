@@ -1,3 +1,5 @@
+import AVFoundation
+import Combine
 import SwiftUI
 import TaskEngine
 import PencilKit
@@ -619,6 +621,52 @@ private struct Zielblatt: View {
     }
 }
 
+/// Ein gemeinsamer Player für die Vorlesetasten einer Lernreise.
+/// Nur die Taste mit dem letzten Auftrag darf ihn beim Verschwinden
+/// stoppen. Ein später bestätigter früherer Wunsch startet keinen Ton.
+@MainActor
+final class Vorlesegruppe {
+    static func unterbricht(_ meldung: Notification) -> Bool {
+        guard let wert = meldung.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt else { return true }
+        return wert != AVAudioSession.InterruptionType.ended.rawValue
+    }
+
+    private(set) var zuständig: UUID?
+    private(set) lazy var ton = Vorleseauftrag()
+
+    func wählen(_ taste: UUID) {
+        guard zuständig != taste else { return }
+        stoppen()
+        zuständig = taste
+    }
+
+    func stoppen(von taste: UUID) {
+        guard zuständig == taste else { return }
+        stoppen()
+    }
+
+    func stoppen() {
+        guard zuständig != nil else { return }
+        zuständig = nil
+        ton.stoppe()
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var vorlesegruppe: Vorlesegruppe? = nil
+}
+
+extension View {
+    /// Nur ein neuer Tastendruck darf die Wiedergabe wieder aufnehmen.
+    @MainActor
+    func beiTonunterbruch(_ aktion: @escaping @MainActor () -> Void) -> some View {
+        onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)
+            .receive(on: RunLoop.main)) { meldung in
+            if Vorlesegruppe.unterbricht(meldung) { aktion() }
+        }
+    }
+}
+
 /// Der Vorlesewunsch wird vor der Wiedergabe verbucht. Ein durch einen
 /// Neustart wiederhergestellter Wunsch startet niemals automatisch Ton.
 @MainActor
@@ -631,7 +679,10 @@ struct Zielton: View {
     var bezeichnung: String?
     var stoppSignal: Int = 0
     let anfragen: () -> Void
-    @State private var ton = Vorleseauftrag()
+    @Environment(\.vorlesegruppe) private var gemeinsam
+    @State private var einzeln = Vorlesegruppe()
+    @State private var taste = UUID()
+    private var gruppe: Vorlesegruppe { gemeinsam ?? einzeln }
     @State private var stimme: String?
     @State private var fehlt = false
     @State private var wartet = false
@@ -641,6 +692,8 @@ struct Zielton: View {
         VStack(alignment: .leading, spacing: 10) {
             if stimme != nil {
                 Button {
+                    guard phase == .active else { return }
+                    gruppe.wählen(taste)
                     if freigegeben { hören() }
                     else { wartet = true; anfragen() }
                 } label: {
@@ -661,7 +714,7 @@ struct Zielton: View {
             stoppen()
             stimme = nil
             fehlt = false
-            let id = await ton.stimme(für: originalsprache ? fach.sprachstimmen : ["de-CH", "de-DE"])
+            let id = await gruppe.ton.stimme(für: originalsprache ? fach.sprachstimmen : ["de-CH", "de-DE"])
             guard !Task.isCancelled else { return }
             stimme = id
             fehlt = id == nil
@@ -671,18 +724,24 @@ struct Zielton: View {
         }
         .onChange(of: text) { stoppen() }
         .onChange(of: stoppSignal) { stoppen() }
+        .beiTonunterbruch { stoppen() }
         .onChange(of: phase) { if phase != .active { stoppen() } }
         .onDisappear { stoppen() }
     }
 
     private func hören() {
-        guard phase == .active, let stimme else { return }
+        guard phase == .active, gruppe.zuständig == taste, let stimme else { return }
         fehlt = false
         let inhalt = originalsprache ? text : Reisekarte.sprechtext(text, fach: fach)
-        ton.sprich(inhalt, stimmenID: stimme) { fehlt = true }
+        gruppe.ton.sprich(inhalt, stimmenID: stimme) {
+            if gruppe.zuständig == taste { fehlt = true }
+        }
     }
 
-    private func stoppen() { wartet = false; ton.stoppe() }
+    private func stoppen() {
+        wartet = false
+        gruppe.stoppen(von: taste)
+    }
 }
 
 @MainActor

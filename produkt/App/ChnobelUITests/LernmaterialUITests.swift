@@ -8370,6 +8370,52 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertTrue(finde("wort-richtung", app).exists)
         XCTAssertFalse(element("wort-runde-titel", app).exists)
     }
+
+    @MainActor func testJahresvergleichMitAusgangsbildernNachNeustart() {
+        let app = start()
+        func öffnen() {
+            tippe("pruefheft-oeffnen", app)
+            tippe("pruefheft-nmg", app)
+            tippe("jahr-öffnen-nmg-1-praxis-v1", app)
+        }
+        öffnen()
+        tippe("jahr-start", app)
+        tippe("jahr-weiterhelfen", app)
+        direktErreichbar("jahr-hilfe-1", app)
+        XCTAssertFalse(element("jahr-hilfe-2", app).exists)
+        tippe("jahr-weg-zeichnen", app)
+        tippe("jahr-wahl-0", app)
+        XCTAssertTrue(finde("jahr-wahl-0", app).wait(for: \.isSelected, toEqual: true, timeout: 8))
+        for id in ["jahr-ergebnis", "jahr-vergleich-grund", "jahr-bild-falter",
+                   "jahr-ton-Gewählte Antwort-0", "jahr-ton-Ergebnis der Prüffrage-0"] {
+            XCTAssertFalse(element(id, app).exists, id)
+        }
+        tippe("jahr-bestätigen", app)
+        warteAufText("jahr-ergebnis", "passt noch nicht", app)
+        app.terminate()
+        öffneLernreiseBeimStart(app)
+        öffnen()
+        warteAufText("jahr-vergleich-frage", "dieselbe Farbe", app)
+        warteAufText("jahr-ergebnis", "Der rote Fisch und der blaue Fisch.", app)
+        warteAufText("jahr-vergleich-grund", "Beide sind rot", app)
+        warteAufText("jahr-vergleich-auftrag", "Male zwei Paare", app)
+        warteAufText("jahr-bild-falter", "Gelber Falter", app)
+        warteAufText("jahr-bild-schnecke", "keine Flügel", app)
+        warteAufText("jahr-bild-amsel", "Braune Amsel", app)
+        warteAufText("jahr-vergleich-prüfpunkt", "gemeinsames Merkmal", app)
+        for id in ["jahr-bild-roterKäfer", "jahr-bild-käfer", "jahr-wahl-0", "jahr-probe"] {
+            XCTAssertFalse(element(id, app).exists, id)
+        }
+        let ohneTon = element("jahr-tonhinweis", app).exists
+        for teil in ["Prüffrage", "Gewählte Antwort", "Ergebnis der Prüffrage", "Erklärung der Prüffrage",
+                     "Erster Auftrag", "Erster Auftrag · Zusatz zur Aufgabe", "Bilder", "Prüfpunkt"] {
+            for art in ["jahr-ton-", "jahr-stopp-"] {
+                let id = art + teil + "-0"
+                if ohneTon { XCTAssertFalse(element(id, app).exists, id) }
+                else { warteAufText(id, teil, app) }
+            }
+        }
+    }
 }
 
 @MainActor

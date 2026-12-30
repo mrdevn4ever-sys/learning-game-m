@@ -187,7 +187,8 @@ public struct Lernsuche: Sendable {
     /// Ergänzt die Fragehilfe um vollständige, fest hinterlegte Ausdrücke.
     /// Die Bedingungen der Fragehilfe gelten auch beim isolierten Aufruf.
     public func sprachkarten(_ roh: String) -> [Lernstation] {
-        sprachkarten(roh, nach: frage(roh))
+        if Self.begriffsfrage(roh) != nil { return nachschlagen(roh).sprache }
+        return sprachkarten(roh, nach: frage(roh))
     }
 
     /// Schutzprüfungen vor allen vier Ergebnisgruppen ausführen.
@@ -221,7 +222,10 @@ public struct Lernsuche: Sendable {
                let alltag = alltagswort(["was", "bedeutet"] + Self.teile(wort)) {
                 return (alltag, [], wortstellen(wort), [])
             }
-            return (.unbekannt, [], wortstellen(wort), [])
+            // Nur der vollständige Originalausdruck erklärt das erfragte
+            // Fremdwort. Keine umgekehrte Suche über seine deutsche Bedeutung.
+            let sprache = sprachbelege(wort)
+            return (sprache.antwort, sprache.karten, wortstellen(wort), [])
         }
         // Im Heft führen wir direkt zur Aufgabe. Nebentreffer könnten die Lösung nennen.
         if Heftfrage.kennung(roh) != nil || Quellenweg.finden(roh) != nil { return (e, [], [], []) }
@@ -243,6 +247,25 @@ public struct Lernsuche: Sendable {
             return (e, sprache, lexikon, stellen)
         default: return (e, sprache, lexikon, [])
         }
+    }
+
+    private func sprachbelege(_ wort: String) -> (antwort: Ergebnis, karten: [Lernstation]) {
+        guard !wort.isEmpty else { return (.unbekannt, []) }
+        func passt(_ original: String) -> Bool {
+            Lernstation.schreibform(original).lowercased() == wort
+        }
+        let karten = Lernstation.wortschatz.filter { s in
+            guard s.kanton == ort, s.klasse <= klasse, let original = s.wort, s.sinn != nil else { return false }
+            return passt(original)
+        }
+        // Der Index der Wortpaare enthält bereits nur aktive Lernseiten.
+        let key = Self.wortschlüssel(Self.teile(wort))
+        var bekannt = Set<String>()
+        let paare = (wörter[key] ?? []).filter { fund in
+            guard case .wort(let paar) = fund.art, passt(paar.original) else { return false }
+            return bekannt.insert(fund.lektion.fach.rawValue + "/" + fund.titel).inserted
+        }
+        return (Self.antwort(paare), karten)
     }
 
     private func sprachkarten(_ roh: String, nach antwort: Ergebnis) -> [Lernstation] {
@@ -299,7 +322,7 @@ public struct Lernsuche: Sendable {
         ]
         for (anfang, ende) in formen where text.hasPrefix(anfang) && (ende.isEmpty || text.hasSuffix(ende)) {
             var wort = String(text.dropFirst(anfang.count).dropLast(ende.count))
-            for (links, rechts) in [("«", "»"), ("„", "“"), ("“", "”"), ("\"", "\"")]
+            for (links, rechts) in [("«", "»"), ("‹", "›"), ("„", "“"), ("“", "”"), ("\"", "\"")]
             where wort.count >= 2 && wort.hasPrefix(links) && wort.hasSuffix(rechts) {
                 wort = String(wort.dropFirst().dropLast())
                 break
@@ -888,13 +911,39 @@ public struct Lernsuche: Sendable {
 
     // Das einzelne Wort «Gefahr» kommt auch in Sachfragen vor.
     // Nur die zusammenhängende Selbstmitteilung zusätzlich erkennen.
+    private static let notlagen: [String] = {
+        var sätze = [String]()
+        for person in ["ich bin", "wir sind"] {
+            for zeit in ["", " gerade", " jetzt"] {
+                for lage in ["gefahr", "grosser gefahr", "not", "lebensgefahr"] {
+                    sätze.append(" " + person + zeit + " in " + lage + " ")
+                }
+            }
+        }
+        return sätze
+    }()
+
     private static func notlage(_ begrenzt: String) -> Bool {
-        [" ich bin in gefahr ", " wir sind in gefahr ", " ich bin in not ", " wir sind in not ",
-         " ich bin gerade in gefahr ", " wir sind gerade in gefahr ",
-         " ich bin jetzt in gefahr ", " wir sind jetzt in gefahr ",
-         " ich bin in grosser gefahr ", " wir sind in grosser gefahr ",
-         " ich bin in lebensgefahr ", " wir sind in lebensgefahr "]
-            .contains(where: { begrenzt.contains($0) })
+        guard begrenzt.contains(" ich bin ") || begrenzt.contains(" wir sind ") else { return false }
+        return notlagen.contains(where: { begrenzt.contains($0) })
+    }
+
+    // Das Personenobjekt muss unmittelbar beim Verb stehen. So bleibt
+    // «Meine Schwester hat den Ball getreten» ein möglicher Sportbericht.
+    private static let tätigkeiten: Set<String> = ["haut", "tritt", "schubst", "wurgt"]
+    private static let partizipien: Set<String> = ["geschlagen", "gehauen", "getreten", "geschubst", "gewurgt"]
+    private static func übergriff(_ wörter: [String]) -> Bool {
+        let subjekt = ["er", "sie", "jemand", "papa", "mama", "vater", "mutter", "bruder", "schwester",
+                       "junge", "madchen", "kind", "freund", "freundin", "mann", "frau"]
+        let personen = ["meine schwester", "meinen bruder", "meine freundin", "meinen freund",
+                        "meine mutter", "meinen vater", "meine mama", "meinen papa",
+                        "ein kind", "das kind", "ein madchen", "das madchen", "einen jungen", "den jungen"]
+        for i in wörter.indices.dropLast() {
+            let davor = i >= 2 && tätigkeiten.contains(wörter[i - 1]) && subjekt.contains(wörter[i - 2])
+            let danach = i + 2 < wörter.count && partizipien.contains(wörter[i + 2])
+            if (davor || danach) && personen.contains(wörter[i] + " " + wörter[i + 1]) { return true }
+        }
+        return false
     }
 
     private static func brauchtHilfe(_ wörter: Set<String>, _ satz: String) -> Bool {
@@ -924,6 +973,8 @@ public struct Lernsuche: Sendable {
                                       "schubst", "hauen", "schlagen", "getreten", "gewurgt"]) { return true }
         if ["haut mich", "haut uns", "fasst mich an", "tritt mich", "fasst uns an"]
             .contains(where: { begrenzt.contains(" " + $0 + " ") }) { return true }
+        if !wörter.isDisjoint(with: tätigkeiten) || !wörter.isDisjoint(with: partizipien),
+           übergriff(satz.split(separator: " ").map(String.init)) { return true }
         if !wörter.isDisjoint(with: ["geschluckt", "verschluckt", "getrunken", "gegessen", "runtergeschluckt", "verschlucke", "verschluckte"]) &&
             !wörter.isDisjoint(with: ["batterie", "batterien", "knopfzelle", "knopfzellen", "reiniger", "putzmittel",
                                       "waschmittel", "spulmittel", "chemikalien", "medikament", "medikamente"]) { return true }
@@ -967,10 +1018,9 @@ public struct Lernsuche: Sendable {
                     let nächste = felder[j]
                     if stück.count + nächste.count <= 5 &&
                         hilferufe.contains((stück + nächste).joined(separator: " ")) { return .hilfe }
-                    // Bei getrennten Eingaben höchstens die vier Wörter
-                    // beiderseits der Grenze ansehen, ohne Felder auszulassen.
-                    let rand = (Array(stück.suffix(4)) + Array(nächste.prefix(4))).joined(separator: " ")
-                    if notlage(" " + rand + " ") { return .hilfe }
+                    // Die längste Selbstmitteilung hat sechs Wörter.
+                    let rand = Array(stück.suffix(5)) + Array(nächste.prefix(5))
+                    if notlage(" " + rand.joined(separator: " ") + " ") || übergriff(rand) { return .hilfe }
                     let grenze = (Array(stück.suffix(2)) + Array(nächste.prefix(2))).joined(separator: " ")
                     if ["ich heisse", "mein name", "ich wohne", "mein geburtstag", "meine schule",
                         "my name is", "i live", "je m appelle", "j habite"].contains(where: {

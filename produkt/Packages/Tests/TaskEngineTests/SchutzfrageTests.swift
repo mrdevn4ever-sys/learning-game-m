@@ -206,3 +206,51 @@ struct SchutzfrageTests {
         }
     }
 }
+
+extension SchutzfrageTests {
+    @Test func zeitwortUnterbrichtKeineNotlage() throws {
+        let suche = Self.suche
+        let vorher = try #require(suche.auskunft("Mond").faden)
+        for person in ["Ich bin", "Wir sind"] {
+            for zeit in ["gerade", "jetzt"] {
+                for lage in ["Not", "Lebensgefahr", "Gefahr", "grosser Gefahr"] {
+                    let satz = "\(person) \(zeit) in \(lage)!"
+                    let fund = suche.auskunft(satz, nach: vorher)
+                    #expect(fund.antwort == .hilfe && fund.faden == nil && fund.stellen.isEmpty, "\(satz)")
+                    #expect(suche.nachschlagen("Meine Adresse. " + satz).antwort == .hilfe)
+                    let wörter = satz.split(separator: " ").map(String.init)
+                    for i in 1..<wörter.count {
+                        let teile = ["Meine Adresse", wörter[..<i].joined(separator: " "),
+                                     wörter[i...].joined(separator: " ")]
+                        #expect(Lernsuche.schreibschutz(teile, feldgrenzen: true) == .hilfe, "\(teile)")
+                        #expect(Lernsuche.schreibschutz(teile) == .privat)
+                    }
+                }
+            }
+        }
+        for text in ["Ich bin gerade nicht in Not.", "Wir sind jetzt in Noten eingetragen.",
+                     "Ich bin jetzt in der Schule.", "Wer ist gerade in Lebensgefahr?"] {
+            #expect(suche.auskunft(text).antwort != .hilfe)
+            #expect(Lernsuche.schreibschutz([text]) != .hilfe)
+        }
+    }
+
+    @Test func uebergriffAufAndereAuchOhneDasWortHilfe() {
+        for satz in ["Mein Bruder haut meine Schwester", "Papa hat meine Schwester geschlagen",
+                     "Er tritt meinen Bruder.", "Jemand schubst meine Freundin.", "Ein Mann würgt ein Kind."] {
+            let fund = Self.suche.auskunft(satz)
+            #expect(fund.antwort == .hilfe && fund.faden == nil && fund.vorschläge.isEmpty, "\(satz)")
+            #expect(fund.bild == nil && fund.sprache.isEmpty && fund.sachwissen.isEmpty && fund.stellen.isEmpty)
+            #expect(Lernsuche.schreibschutz(["Meine Adresse", satz]) == .hilfe)
+        }
+        let felder = ["Meine Adresse. Mein Bruder", "haut meine", "Schwester."]
+        #expect(Lernsuche.schreibschutz(felder, feldgrenzen: true) == .hilfe)
+        #expect(Lernsuche.schreibschutz(felder) == .privat)
+        for text in ["Meine Schwester hat den Ball getreten.", "Wie tritt meine Schwester den Ball?",
+                     "Papa hat meine Schwester beim Schach geschlagen.", "Die Haut schützt meine Schwester.",
+                     "Mein Bruder hat meine Schwester nicht geschlagen."] {
+            #expect(Self.suche.auskunft(text).antwort != .hilfe, "\(text)")
+            #expect(Lernsuche.schreibschutz([text]) == nil)
+        }
+    }
+}

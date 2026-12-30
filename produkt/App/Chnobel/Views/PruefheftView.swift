@@ -523,6 +523,7 @@ struct JahresblattView: View {
     @AccessibilityFocusState private var ideenFokus: String?
     @State private var später = Lernnotiz()
     @State private var rückschauOffen = false
+    @State private var rückblickTonOffen = false
     @State private var rückfrage = false
     @State private var hinweisOffen = false
     @State private var lösungOffen = false
@@ -599,6 +600,13 @@ struct JahresblattView: View {
                     scroll.scrollTo(ziel, anchor: .top)
                     ideenFokus = ziel
                 }
+                .onChange(of: blatt?.hilfe) { alt, neu in
+                    guard phase == .active, verfügbar, blatt?.phase == .arbeiten,
+                          let alt, let neu, neu > alt else { return }
+                    let ziel = "jahr-hilfe-" + String(neu)
+                    scroll.scrollTo(ziel, anchor: .top)
+                    ideenFokus = ziel
+                }
                 .onChange(of: blatt?.wechselhilfe) { alt, neu in
                     guard phase == .active, verfügbar, blatt?.phase == .übertragen,
                           let alt, let neu, neu > alt else { return }
@@ -637,6 +645,7 @@ struct JahresblattView: View {
                     scroll.scrollTo("jahr-oben", anchor: .top)
                     titelFokus = true
                     rückschauOffen = false
+                    rückblickTonOffen = false
                     rückfrage = false
                     hinweisOffen = false
                     lösungOffen = false
@@ -664,6 +673,7 @@ struct JahresblattView: View {
         .privacySensitive()
         .interactiveDismissDisabled(beschäftigt)
         .task { await stimmen() }
+        .beiTonunterbruch { anhalten() }
         .onDisappear { anhalten() }
         .onChange(of: phase) {
             if phase == .background { generation = UUID(); entwurf = Lernnotiz(); später = Lernnotiz() }
@@ -787,8 +797,11 @@ struct JahresblattView: View {
         let texte = [aufgabe.tipp, aufgabe.schritt, aufgabe.beispiel]
         let titel = ["Hinweis", "Ein Teilschritt", "Ein möglicher Weg"]
         ForEach(0..<b.hilfe, id: \.self) { i in
+            let ziel = "jahr-hilfe-" + String(i + 1)
             Text(titel[i]).font(.headline)
-            Text(texte[i]).lineSpacing(4).accessibilityIdentifier("jahr-hilfe-\(i + 1)")
+            Text(texte[i]).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier(ziel).id(ziel)
+                .accessibilityFocused($ideenFokus, equals: ziel)
             hören(texte[i], titel[i])
         }
         if b.hilfe < 3 {
@@ -829,16 +842,29 @@ struct JahresblattView: View {
     @ViewBuilder
     private func vergleich(_ b: Jahresmappe.Blatt) -> some View {
         Text("3 · Vergleiche selbst").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+        Text(aufgabe.frage).font(.title3).accessibilityIdentifier("jahr-vergleich-frage")
+        hören(aufgabe.frage, "Prüffrage")
+        rahmen(aufgabe.kontrollrahmen, "Prüffrage")
         Text(b.ergebnis).font(.headline).accessibilityIdentifier("jahr-ergebnis")
-        Text(aufgabe.grund)
+        if let antwort = b.bestätigteAntwort {
+            if let stimme = antwort.sprache == .deutsch ? deutsch : sprache {
+                sprechtaste(antwort.text, stimme, "Deine Wahl hören", "Gewählte Antwort", teil: 0)
+            }
+            if let deutsch {
+                sprechtaste(antwort.urteil, deutsch, "Ergebnis hören", "Ergebnis der Prüffrage", teil: 0)
+            }
+        }
+        Text(aufgabe.grund).accessibilityIdentifier("jahr-vergleich-grund")
         hören(aufgabe.grund, "Erklärung der Prüffrage")
         Divider()
         Text("Zurück zu deinem Weg").font(.headline)
-        Text(aufgabe.auftrag).lineSpacing(4)
+        Text(aufgabe.auftrag).lineSpacing(4).accessibilityIdentifier("jahr-vergleich-auftrag")
+        hören(aufgabe.auftrag, "Erster Auftrag")
         rahmen(aufgabe.ersterRahmen, "Erster Auftrag")
-        jahrespläne(.abgleichen)
+        jahresbilder(.arbeiten)
         Text(b.hilfetext).font(.callout)
-        Text(aufgabe.kriterium).font(.headline)
+        Text(aufgabe.kriterium).font(.headline).accessibilityIdentifier("jahr-vergleich-prüfpunkt")
+        hören(aufgabe.kriterium, "Prüfpunkt")
         Text(aufgabe.beispiel).lineSpacing(4)
         hören(aufgabe.beispiel, "Beispiel zum ersten Auftrag")
         Lernentwurf(notiz: $entwurf, mitSchreibknopf: false).id(generation)
@@ -1059,7 +1085,7 @@ struct JahresblattView: View {
             .id("jahr-rueckblick").accessibilityFocused($ideenFokus, equals: "jahr-rueckblick")
         Text(b.bericht).lineSpacing(5).accessibilityIdentifier("jahr-fertig")
         if let vergleich = b.vergleichImRückblick, deutsch != nil || sprache != nil {
-            DisclosureGroup("Zweiten Auftrag noch einmal hören") {
+            DisclosureGroup("Zweiten Auftrag noch einmal hören", isExpanded: $rückblickTonOffen) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Auftrag").font(.headline)
                     hören(b.aufgabe.wechsel, "Auftrag im Rückblick")
@@ -1071,6 +1097,9 @@ struct JahresblattView: View {
                     Text("Prüfe deinen Weg").font(.headline)
                     hören(vergleich.prüfung, "Prüfe deinen Weg im Rückblick")
                 }
+            }
+            .onChange(of: rückblickTonOffen) { _, offen in
+                if !offen { anhalten() }
             }
         }
         pauseAnzeigen(b)
@@ -2839,6 +2868,38 @@ private struct FormschreibprobeView: View {
     }
 }
 
+/// Die Taste zeigt nur während einer echten Anfrage oder laufenden
+/// Wiedergabe Stopp. Ein Fehler bleibt beim betroffenen Teil lesbar.
+struct Formton {
+    struct Anfrage: Equatable, Sendable {
+        let id = UUID()
+        let teil: Int
+    }
+
+    private(set) var anfrage: Anfrage?
+    private(set) var meldung = ""
+    private(set) var meldeteil: Int?
+
+    mutating func tippen(_ teil: Int) {
+        let wieder = anfrage?.teil == teil
+        self = Formton()
+        if !wieder { anfrage = Anfrage(teil: teil) }
+    }
+
+    mutating func gestartet(_ wunsch: Anfrage) {
+        guard anfrage == wunsch else { return }
+        meldeteil = wunsch.teil
+        meldung = "Ton gestartet."
+    }
+
+    mutating func abschliessen(_ wunsch: Anfrage, fehler: String? = nil) {
+        guard anfrage == wunsch else { return }
+        anfrage = nil
+        meldeteil = fehler == nil ? nil : wunsch.teil
+        meldung = fehler ?? ""
+    }
+}
+
 @MainActor
 private struct Formleser: View {
     let teile: [Sprachstück]
@@ -2846,8 +2907,8 @@ private struct Formleser: View {
     var tipps = 0
     @State private var dienst = Vorleseauftrag()
     @State private var offen = false
-    @State private var meldung = ""
-    @State private var auswahl: Int?
+    @State private var ton = Formton()
+    private var auswahl: Int? { ton.anfrage?.teil }
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
@@ -2861,12 +2922,8 @@ private struct Formleser: View {
                         let hilfe = i - (teile.count - tipps)
                         Button {
                             guard phase == .active else { return }
-                            if auswahl == i { stoppen() }
-                            else {
-                                dienst.stoppe()
-                                meldung = ""
-                                auswahl = i
-                            }
+                            dienst.stoppe()
+                            ton.tippen(i)
                         } label: {
                             Label(hilfe < 0 ? "Teil \(i + 1) · " + teil.fach.titel
                                             : (hilfe == 0 ? "Denkanstoss" : "Anderer Weg"),
@@ -2876,8 +2933,8 @@ private struct Formleser: View {
                         .accessibilityValue(auswahl == i ? "Ausgewählt, tippen zum Stoppen" : "Vorlesen")
                         .accessibilityIdentifier(kennung + "-" + String(i))
                         Text(teil.text).environment(\.locale, teil.fach.sprachort)
-                        if auswahl == i && !meldung.isEmpty {
-                            Text(meldung).font(.callout).accessibilityIdentifier(kennung + "-status")
+                        if ton.meldeteil == i {
+                            Text(ton.meldung).font(.callout).accessibilityIdentifier(kennung + "-status")
                         }
                     }
                     Button("Ton stoppen") { stoppen() }.frame(minHeight: 44)
@@ -2885,21 +2942,26 @@ private struct Formleser: View {
                 }.padding(.vertical, 8)
             }
             .accessibilityIdentifier(kennung)
-            .task(id: auswahl) {
-                guard let i = auswahl, teile.indices.contains(i), offen, phase == .active else { return }
-                let teil = teile[i]
+            .task(id: ton.anfrage) {
+                guard let ziel = ton.anfrage, teile.indices.contains(ziel.teil),
+                      offen, phase == .active, !Task.isCancelled else { return }
+                let teil = teile[ziel.teil]
                 let stimme = await dienst.stimme(für: teil.fach.sprachstimmen)
-                guard !Task.isCancelled, auswahl == i, offen, phase == .active else { return }
+                guard !Task.isCancelled, ton.anfrage == ziel, offen, phase == .active else { return }
                 guard let stimme else {
-                    meldung = "Für diesen Teil ist keine passende Stimme verfügbar."
+                    ton.abschliessen(ziel, fehler: "Für diesen Teil ist keine passende Stimme verfügbar.")
                     return
                 }
                 dienst.sprich(teil.text, stimmenID: stimme, gestartet: {
-                    if auswahl == i { meldung = "Ton gestartet." }
+                    ton.gestartet(ziel)
                 }, fehlt: {
-                    if auswahl == i { meldung = "Der Ton fehlt. Du kannst den Abschnitt hier lesen." }
+                    ton.abschliessen(ziel, fehler: "Der Ton fehlt. Du kannst den Abschnitt hier lesen.")
                 })
+                await dienst.bisTonende()
+                guard !Task.isCancelled else { return }
+                ton.abschliessen(ziel)
             }
+            .beiTonunterbruch { stoppen() }
             .onChange(of: offen) { if !offen { stoppen() } }
             .onChange(of: phase) { if phase != .active { stoppen() } }
             .onDisappear { stoppen() }
@@ -2907,8 +2969,7 @@ private struct Formleser: View {
     }
 
     private func stoppen() {
-        auswahl = nil
-        meldung = ""
+        ton = Formton()
         dienst.stoppe()
     }
 }

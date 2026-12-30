@@ -946,11 +946,13 @@ public extension Lernsuche {
             return Auskunft(fund.antwort)
         }
         if let wort = Self.begriffsfrage(text) {
-            if case .gefunden(let seite) = fund.antwort {
-                return Auskunft(fund.antwort, sachwissen: fund.sachwissen, faden: Fragefaden(seite))
+            let faden: Fragefaden?
+            switch fund.antwort {
+            case .gefunden(let seite): faden = Fragefaden(seite)
+            case .nachfragen: faden = nil
+            default: faden = Wissenskarte.begriffskarten[wort].map { Fragefaden($0) }
             }
-            let karte = Wissenskarte.begriffskarten[wort]
-            return Auskunft(.unbekannt, sachwissen: fund.sachwissen, faden: karte.map { Fragefaden($0) })
+            return Auskunft(fund.antwort, sprache: fund.sprache, sachwissen: fund.sachwissen, faden: faden)
         }
         // Die Eingabe hat bereits alle Schutzprüfungen durchlaufen.
         // Nur die im aktiven Profil gefundene Unterrichtsseite öffnen.

@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import TaskEngine
 import Testing
@@ -246,5 +247,76 @@ enum Betriebswert {
         let plattform = "geraet"
         #endif
         print("ChnobelBetrieb1|\(plattform)|\(art)|\(nr)|\(wert)")
+    }
+}
+
+extension TonpfadTests {
+    @Test @MainActor func uebergabeZwischenVorlesetasten() async throws {
+        let gruppe = Vorlesegruppe()
+        let nachricht = UUID()
+        let hinweis = UUID()
+        let dienst = gruppe.ton
+        let angebot = await dienst.stimme(für: ["en-GB", "en-US"])
+        let stimme = try #require(angebot)
+        try Task.checkCancellation()
+        #expect(gruppe.zuständig == nil)
+        gruppe.wählen(nachricht)
+        // Vor dem ersten Rückruf zur anderen Taste wechseln.
+        dienst.sprich("Message", stimmenID: stimme) {}
+        #expect(dienst.bearbeitet("Message", stimmenID: stimme))
+        gruppe.wählen(hinweis)
+        #expect(gruppe.ton === dienst)
+        #expect(!dienst.bearbeitet("Message", stimmenID: stimme))
+        #expect(gruppe.zuständig == hinweis)
+        gruppe.stoppen(von: nachricht)
+        #expect(gruppe.zuständig == hinweis)
+        gruppe.stoppen(von: hinweis)
+        #expect(gruppe.zuständig == nil)
+    }
+
+    @Test @MainActor func unterbruchOhneAutomatischenNeustart() {
+        let gruppe = Vorlesegruppe()
+        let taste = UUID()
+        gruppe.wählen(taste)
+        let name = AVAudioSession.interruptionNotification
+        let beginn = Notification(name: name, object: nil, userInfo: [
+            AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue
+        ])
+        let ende = Notification(name: name, object: nil, userInfo: [
+            AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.ended.rawValue
+        ])
+        #expect(Vorlesegruppe.unterbricht(Notification(name: name, object: nil)))
+        if Vorlesegruppe.unterbricht(beginn) { gruppe.stoppen() }
+        #expect(gruppe.zuständig == nil)
+        #expect(!Vorlesegruppe.unterbricht(ende))
+        #expect(gruppe.zuständig == nil)
+        gruppe.wählen(taste)
+        #expect(gruppe.zuständig == taste)
+        gruppe.stoppen()
+    }
+
+    @Test @MainActor func formtonEndeUndWiederholung() throws {
+        var ton = Formton()
+        for i in 0...4 {
+            ton.tippen(i)
+            let erste = try #require(ton.anfrage)
+            ton.gestartet(erste)
+            #expect(ton.meldeteil == i)
+            ton.abschliessen(erste)
+            #expect(ton.anfrage == nil && ton.meldeteil == nil)
+            ton.tippen(i)
+            let wieder = try #require(ton.anfrage)
+            #expect(wieder != erste && wieder.teil == i)
+            ton.abschliessen(erste, fehler: "Verspätet")
+            #expect(ton.anfrage == wieder && ton.meldung.isEmpty)
+            ton.abschliessen(wieder, fehler: "Keine Stimme")
+            #expect(ton.anfrage == nil && ton.meldeteil == i && ton.meldung == "Keine Stimme")
+            ton.tippen(i)
+            let neu = try #require(ton.anfrage)
+            #expect(neu.teil == i && ton.meldung.isEmpty)
+            ton.tippen(i)
+            ton.gestartet(neu)
+            #expect(ton.anfrage == nil && ton.meldeteil == nil)
+        }
     }
 }

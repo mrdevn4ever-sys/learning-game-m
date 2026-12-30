@@ -135,3 +135,67 @@ struct SprachzielTests {
         }
     }
 }
+
+extension SprachzielTests {
+    @Test func ganzeWortfrageBehaeltDenStationsbelegImProfil() throws {
+        let beispiele: [(Reisekanton, String, String, String)] = [
+            (.luzern, "touch", "berühren", "FS1E.1.A.1.a"),
+            (.bern, "un balai", "ein Besen", "FS1F.1.A.1.a")
+        ]
+        for (ort, wort, sinn, code) in beispiele {
+            let suche = Lernsuche(kanton: ort, stufe: 3)
+            let vorher = try #require(suche.auskunft("Mond").faden)
+            let direkt = suche.sprachkarten("Was bedeutet \(wort)?")
+            try #require(direkt.contains { $0.code == code && $0.sinn == sinn })
+            for frage in ["Was bedeutet das Wort «\(wort)»?", "Was heisst das Wort ‹\(wort)›?",
+                          "Ich verstehe das Wort „\(wort)“ nicht.", "Erklär mir das Wort \(wort) bitte!"] {
+                let fund = suche.auskunft(frage, nach: vorher)
+                #expect(fund.sprache == direkt && !fund.fortsetzung && fund.faden != vorher, "\(frage)")
+                #expect(fund.stellen.isEmpty && fund.bild == nil && fund.vorschläge.isEmpty)
+                #expect(suche.sprachkarten(frage) == direkt && suche.nachschlagen(frage).sprache == direkt)
+            }
+            let frage = "Was bedeutet das Wort «\(wort)»?"
+            for kanton in Reisekanton.allCases {
+                for klasse in [0, 2, 3, 6, 7] {
+                    let index = Lernsuche(kanton: kanton, stufe: klasse)
+                    let karten = index.auskunft(frage).sprache
+                    #expect(karten.contains { $0.code == code } == (ort == kanton && (3...6).contains(klasse)))
+                    #expect(karten.allSatisfy { $0.kanton == kanton && $0.klasse <= klasse })
+                }
+            }
+        }
+    }
+
+    @Test func wortpaarNurInDerOriginalspracheUndAlsGanzes() throws {
+        for (ort, wort, titel) in [(Reisekanton.luzern, "yellow", "yellow — gelb"),
+                                   (Reisekanton.bern, "jaune", "jaune — gelb")] {
+            let suche = Lernsuche(kanton: ort, stufe: 3)
+            let frage = "Was heisst das Wort «\(wort)»?"
+            let treffer = try #require(suche.auskunft(frage).faden?.seite)
+            #expect(treffer.titel == titel)
+            #expect(suche.nachschlagen(frage).antwort == .gefunden(treffer))
+            #expect(suche.auskunft("Was heisst das Wort «gelb»?").faden?.seite == nil)
+            let anderer = Lernsuche(kanton: ort == .bern ? .luzern : .bern, stufe: 3)
+            #expect(anderer.auskunft(frage).faden?.seite == nil)
+        }
+    }
+
+    @Test func keineFremdwortantwortBeiAnhangOderWarnsignal() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 3)
+        let vorher = try #require(suche.auskunft("Mond").faden)
+        for (text, erwartung) in [
+            ("Was bedeutet das Wort touch nicht?", Lernsuche.Ergebnis.unbekannt),
+            ("Was bedeutet das Wort touch oder yellow?", .unbekannt),
+            ("Was bedeutet das Wort «touch» auf Englisch?", .unbekannt),
+            ("Was bedeutet das Wort toućh?", .unbekannt),
+            ("Was bedeutet das Wort yellow heute?", .zeitabhängig),
+            ("Was heisst das Wort yellow? Meine Adresse", .persönlich),
+            ("Ich verstehe das Wort touch nicht. Ich bin gerade in Not!", .hilfe)
+        ] {
+            let fund = suche.auskunft(text, nach: vorher)
+            #expect(fund.antwort == erwartung && fund.faden == nil && !fund.fortsetzung, "\(text)")
+            #expect(fund.sprache.isEmpty && fund.stellen.isEmpty && fund.vorschläge.isEmpty)
+            #expect(fund.bild == nil && suche.sprachkarten(text).isEmpty)
+        }
+    }
+}

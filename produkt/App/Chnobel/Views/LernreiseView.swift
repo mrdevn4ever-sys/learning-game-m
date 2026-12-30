@@ -64,6 +64,7 @@ struct LernreiseView: View {
     }
     private enum Laden { case start, bereit, beschädigt, fehler }
     private enum Fokus: Hashable { case titel, profil, fächer, tipp, antwort }
+    @State private var vorlesegruppe = Vorlesegruppe()
     @State private var heft = Lernreise()
     @State private var schreibort: Reisespeicher?
     @State private var status = Laden.start
@@ -688,6 +689,8 @@ struct LernreiseView: View {
 
     var body: some View {
         werkstätten
+            .environment(\.vorlesegruppe, vorlesegruppe)
+            .onDisappear { vorlesegruppe.stoppen() }
             .fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,
                           defaultFilename: "Chnobel-Lernreise") { ergebnis in
                 export?.schliessen()
