@@ -29,6 +29,62 @@ def fordere(ok, meldung):
 KERN = {"inventar", "antwortfolgen", "teilprobe", "schreibprobe", "verlauf"}
 LERNPLAN = {"teilprobe", "bereiche", "begriffe"}
 ZWEIG = "ci/lernplan-gesamt-"
+PAKETBILD = "swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8"
+PAKETSTART = f"""set -euo pipefail
+test "$(git rev-parse HEAD)" = "$STAND"
+docker pull {PAKETBILD}
+docker run --rm --network none {PAKETBILD} swift --version
+mkdir "$RUNNER_TEMP/ausgabe"
+if ! docker run --rm -i --user "$(id -u):$(id -g)" -e HOME=/tmp -e XDG_CACHE_HOME=/tmp/cache -e SWIFTPM_MODULECACHE_OVERRIDE=/tmp/clang -v "$PWD/produkt/Packages:/code:ro" -v "$RUNNER_TEMP/ausgabe:/ausgabe" --workdir /code --network none {PAKETBILD} bash -s -- /ausgabe > "$RUNNER_TEMP/gesamt.log" 2>&1 <<'PAKETLAUF'
+"""
+PAKETENDE = """PAKETLAUF
+then
+  tail -n 12 "$RUNNER_TEMP/gesamt.log" | cut -c1-260
+  grep -m 50 -E 'error:|✘' "$RUNNER_TEMP/gesamt.log" | cut -c1-280 || true
+  exit 1
+fi
+tail -n 1 "$RUNNER_TEMP/gesamt.log"
+"""
+PAKETABGLEICH = """python - <<'PY'
+import os, json
+from pathlib import Path
+from produkt.werkzeuge.ci.phase0_evidence import validate_swiftpm
+temp = Path(os.environ["RUNNER_TEMP"])
+inv = json.loads((temp/"inventar.json").read_text())
+for f in (temp/"ausgabe").glob("*.xml"):
+    print(f.name, f.stat().st_size, f.open().read(190))
+test = validate_swiftpm(temp/"ausgabe/gesamt.xml", temp/"ausgabe/gesamt-swift-testing.xml", inv["packages"])
+print("SWIFTPM-V1",test["executed"],test["frameworks"])
+"""
+BUCHDAUER = """import xml.etree.ElementTree as ET
+zeiten = [x.get("time") for x in ET.parse(temp/"ausgabe/gesamt-swift-testing.xml").iter("testcase") if "standabgleichBindetDenBuchzugriffAnDieGanzeRevision" in x.get("name","")]
+if len(zeiten)==1: print("BUCHDAUER-V1",zeiten[0])
+"""
+
+
+def paketlauf(kern):
+    """Nur den neuen Inventarjob prüfen. Kein Shellprogramm ausführen."""
+    job = kern["jobs"]["inventar"]
+    fordere(all(isinstance(s.get("run", ""), str) for s in job["steps"]),
+            "Paketlauf enthält einen ungültigen Befehl")
+    spur = re.compile(r"PAKETLAUF|validate_swiftpm|--xunit-output|\bswift(?:\s+|-)test\b|bash\s+-s\s+--\s+/ausgabe")
+    fund = [s for s in job["steps"] if spur.search(s.get("run", "").replace("\\\n", ""))]
+    fordere(len(fund) == 1, "Paketlauf fehlt oder ist nicht eindeutig")
+    schritt, = fund
+    fordere(schritt.get("if") == "always()" and set(schritt) <= {"name", "if", "run"}
+            and job.get("defaults", {}) in ({}, {"run": {"shell": "bash"}}),
+            "Paketlauf muss vollständig mit Bash ausgeführt werden")
+    # Die Liste der ausgegebenen Messmarken darf wachsen. Aufruf, Fehlerweg
+    # und Prüfung beider Berichte müssen im selben Schritt erhalten bleiben.
+    skript = Path(__file__).with_name("paketlauf.sh").read_bytes().decode("utf-8")
+    anfang = PAKETSTART + skript + PAKETENDE
+    lauf = schritt["run"]
+    fordere(lauf.startswith(anfang), "Paketlauf oder Swift-Container weicht ab")
+    marken, _, rest = lauf[len(anfang):].partition("\n")
+    schluss = 'PY\ntest -z "$(git status --porcelain)"\n'
+    fordere(re.fullmatch(r'''sed -n '/\^[A-Z0-9-]+ /p(?:; /\^[A-Z0-9-]+ /p)*' "\$RUNNER_TEMP/gesamt\.log"''', marken)
+            and rest in (PAKETABGLEICH + schluss, PAKETABGLEICH + BUCHDAUER + schluss),
+            "Paketlauf ohne eindeutigen XML-Abgleich")
 
 
 def vorlage(roh, soll, namen):
@@ -129,6 +185,7 @@ def ansichten(plan, app):
 
 def buendeln(kern, plan, vorhanden=(), vorher=(), *, app=None):
     a, erste = vorlage(*kern, KERN)
+    paketlauf(a)
     b, zweite = vorlage(*plan, LERNPLAN)
     ohne_wiederholung((a, b), vorher)
     env = a["env"] | b["env"]

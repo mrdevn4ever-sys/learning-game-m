@@ -1,5 +1,15 @@
 # Blocker
 
+## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
+
+[Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-49b8e9a.md)
+
+Für a874b24 nahm kein von GitHub bereitgestellter Mac den [Paketauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395/job/163236592466) an. GitHub brach ihn nach 15 Minuten und einer Sekunde ohne einen ausgeführten Schritt ab. Die [Laufseite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) meldet ausserdem einen internen Serverfehler und weist auf längere Wartezeiten wegen begrenzter Kapazität bei macOS auf ARM64 hin. Einstieg, elf Gruppen und Zusammenführung wurden übersprungen. Der Abbruch erlaubt keine Aussage darüber, ob die App auf dem iPad startet.
+
+Die iPad-Konsole prüft nach dem Abbruch auch bei geändertem Produkt und leerer Warteschlange, ob GitHub seither einem anderen erfolgreichen Auftrag des Projekts einen passenden Mac zugeteilt hat. Mit den 13 Mac-Jobs der Vorversion allein und mit einem zusätzlichen, älteren erfolgreichen Paketauftrag blieben alle 18 hinterlegten Produktstände gesperrt. Keine der 36 Prüfungen erzeugte eine Workflow-Datei. Die 76 lokalen Werkzeugtests einschliesslich der künstlichen Gegenproben bestanden. Die Aktualität der zugelieferten Joblisten muss separat geprüft werden. Direkte Starts auf GitHub liegen ausserhalb dieses Schutzes.
+
+Bei der Abfrage am 30. Dezember um 12:11:06 UTC war kein weiterer iPad-Lauf offen. Für 49b8e9a steht die Prüfung am Mac mit 54 nativen Speicherfällen und 264 Bedienfällen aus. Entwicklung und unabhängiger Prüfbereich haben einen gemeinsamen Schreibzugang. Die unabhängigen Prüfungen, eine bestätigte Signiermöglichkeit, der bestätigte Zugriff auf App Store Connect und der von Apple verarbeitete interne TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
 
 [Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-115e2a7.md)

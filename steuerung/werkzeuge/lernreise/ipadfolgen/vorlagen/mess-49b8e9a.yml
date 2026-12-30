@@ -1,0 +1,117 @@
+name: Chnobel · Auftragswörter und Belege, zehn frühere Ausfälle ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-lerntermin-mess-222a]
+concurrency:
+  group: chnobel-lernreise-ipad-betriebsprobe-v1
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: '380fa18733f4b2579b01b43bcaab2a46b5e02506'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  betrieb:
+    runs-on: macos-26
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '49b8e9ad7fdf8870b08dda94dd4e370c667cd296'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '380fa18733f4b2579b01b43bcaab2a46b5e02506'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: vorher
+          persist-credentials: false
+          sparse-checkout: produkt/App/ChnobelUITests
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '49b8e9ad7fdf8870b08dda94dd4e370c667cd296'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Grenzen, Marker, Unterbrüche und Quellbindung prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          cd app
+          test "$(git -C ../vorher rev-parse HEAD)" = 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          node --version
+          werk=../quelle/steuerung/werkzeuge/lernreise/betrieb
+          datei=produkt/App/ChnobelUITests/ReiseheftUITests.swift
+          LC_ALL=C sed -e '/^[[:space:]]*print("ChnobelEinstieg1|start")$/d' -e '/^[[:space:]]*app[.]prüfeReiseheftStart()$/d' "$datei" > "$RUNNER_TEMP/tonstand.swift"
+          echo "dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613  $RUNNER_TEMP/tonstand.swift" | shasum -a 256 -c -
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$RUNNER_TEMP/tonstand.swift" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --profilstart | tee "$RUNNER_TEMP/profilstart.log"
+          grep -Fx "BILDSTELLEN-V1 20 88" "$RUNNER_TEMP/profilstart.log"
+          grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/profilstart.log"
+          node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"
+          grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "HEFTHELFER-TEST-V1 13 2 2 13" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "EINSTIEG-SPUR-TEST-V1 9 3" "$RUNNER_TEMP/startproben.log"
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs | tee "$RUNNER_TEMP/marken"
+          grep -Fx 'BETRIEBSWEGE-V1 5 14 7 20 1' "$RUNNER_TEMP/marken"
+          echo 'Stand 49b8e9ad7fdf8870b08dda94dd4e370c667cd296 mit Inventar 6c16af80b0a1b42ead8499961cfcc44c5c7cbe04cca4ae08e89b25a63052c248'
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        id: bau
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          wahl=../quelle/steuerung/werkzeuge/lernreise/ipadfolgen
+          python -I -B -m unittest discover -s "$wahl" -p 'test_geraetewahl.py' -v
+          udid=$(python -I -B "$wahl/geraetewahl.py" < "$RUNNER_TEMP/devices.json")
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Alle vier Betriebsproben am frisch gebauten Projekt ausführen
+        timeout-minutes: 55
+        run: |
+          set -euo pipefail
+          cd app
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/simulator.cjs '49b8e9ad7fdf8870b08dda94dd4e370c667cd296'
+      - name: 25 Bedienfälle mit Wissensfrage, Bauplan und Farbe am selben Build prüfen
+        if: ${{ !cancelled() && steps.bau.outcome == 'success' }}
+        timeout-minutes: 300
+        run: |
+          set -euo pipefail
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C quelle status --porcelain)"
+          cd app
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/bildproben.cjs '49b8e9ad7fdf8870b08dda94dd4e370c667cd296'
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '49b8e9ad7fdf8870b08dda94dd4e370c667cd296'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+

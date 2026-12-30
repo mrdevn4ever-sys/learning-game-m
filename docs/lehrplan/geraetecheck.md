@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
+
+[Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](jahresrueckmeldung-49b8e9a.md)
+
+In beiden Kantonsprofilen ein Tagesziel ohne Selbsteinschätzung ablegen. Wenn es zu diesem Ziel keine frühere Einschätzung gab, darf kein Vorschlag erscheinen. Dann eine Aufgabe einschätzen und die nächste zum selben Ziel ohne Einschätzung ablegen. Der Termin muss bei beiden Ansichten übereinstimmen. Im Rückblick muss der frühere Ursprung erkennbar bleiben.
+
+Einen Zeitpunkt mit Sekunden kurz vor dem Minutenwechsel wählen. VoiceOver, grosse Schrift, beide Ausrichtungen, die Rückkehr in die App und eine Korrektur der Geräteuhr prüfen. In Stationen, Wortkarten, Forscheraufträgen, Medienlabor, Klassenrat, Werkstattliste, Übungsweg, Matheatelier und Denkaufgaben jeweils die Formatierung und den tatsächlichen Zeitpunkt des Wechsels getrennt prüfen.
+
+Für a874b24 nahm kein von GitHub bereitgestellter Mac den [Paketauftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395/job/163236592466) an. GitHub brach ihn nach 15 Minuten und einer Sekunde ohne einen ausgeführten Schritt ab. Die [Laufseite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) meldet ausserdem einen internen Serverfehler und weist auf längere Wartezeiten wegen begrenzter Kapazität bei macOS auf ARM64 hin. Einstieg, elf Gruppen und Zusammenführung wurden übersprungen. Der Abbruch erlaubt keine Aussage darüber, ob die App auf dem iPad startet.
+
 ## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
 
 [Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](jahresrueckmeldung-115e2a7.md)

@@ -11,6 +11,10 @@ import buendeln as b
 
 P = "a" * 40
 W = "b" * 40
+SKRIPT = Path(__file__).with_name("paketlauf.sh").read_text(encoding="utf-8")
+PAKET = (b.PAKETSTART + SKRIPT + b.PAKETENDE
+         + """sed -n '/^PROBE-V1 /p; /^ZWEITE-V1 /p' "$RUNNER_TEMP/gesamt.log"\n"""
+         + b.PAKETABGLEICH + b.BUCHDAUER + 'PY\ntest -z "$(git status --porcelain)"\n')
 
 
 def eingabe(daten):
@@ -29,6 +33,7 @@ def beispiel(namen, produkt=P):
             {"run": "echo " + name}]}
     if namen == b.KERN:
         jobs["teilprobe"]["env"] = {"WERKZEUG": produkt}
+        jobs["inventar"]["steps"].append({"name": "Beide XML-Berichte", "if": "always()", "run": PAKET})
     return yaml.safe_dump({"name": "Probe", "on": {"push": {"branches": ["ci/lernplan-probe"]}},
                            "permissions": {"contents": "read"}, "env": env, "jobs": jobs},
                           sort_keys=False).encode()
@@ -46,6 +51,59 @@ class BuendelTests(unittest.TestCase):
         d = b.lesen(self.b)
         d["jobs"]["teilprobe"]["steps"].extend({"run": z} for z in befehle)
         return eingabe(yaml.safe_dump(d, sort_keys=False).encode())
+
+    def kern(self, *pakete):
+        d = b.lesen(self.a)
+        schritte = d["jobs"]["inventar"]["steps"]
+        schritte.pop()
+        schritte.extend(pakete)
+        return eingabe(yaml.safe_dump(d, sort_keys=False).encode())
+
+    def test_paketlauf_nur_im_neuen_inventar(self):
+        alt = {"run": "swift test --parallel --num-workers 1 --xunit-output /ausgabe/gesamt.xml"}
+        plan = self.plan("swift test --scratch-path /tmp/bau")
+        for text in (PAKET, PAKET.replace(b.BUCHDAUER, "")):
+            with self.subTest(dauer=b.BUCHDAUER in text):
+                quelle = self.kern({"if": "always()", "run": text})
+                früher = b.lesen(self.a)
+                früher["jobs"] = {"kopie": {"runs-on": "ubuntu-24.04", "steps": [alt]}}
+                roh = yaml.safe_dump(früher).encode()
+                neu = b.buendeln(quelle, plan, vorher=[roh])
+                self.assertEqual(b.lesen(neu)["jobs"]["inventar"]["steps"][-1]["run"], text)
+
+    def test_paketlauf_muss_einmal_ausgefuehrt_werden(self):
+        ok = {"if": "always()", "run": PAKET}
+        alt = {"run": "swift test --parallel --num-workers 1 --xunit-output /ausgabe/gesamt.xml"}
+        for schritte in [[], [alt], [ok, dict(ok)], [alt, ok], [ok, alt],
+                         [ok, {"run": "docker run swift:6.2.1 swift  test --parallel"}],
+                         [ok, {"run": "swift\\\n test"}], [ok, {"run": "swift-test"}],
+                         [ok | {"if": "false"}], [ok | {"shell": "true {0}"}],
+                         [ok | {"run": "exit 0\n" + PAKET}], [ok | {"run": PAKET + alt["run"]}]]:
+            with self.subTest(fall=len(schritte)), self.assertRaisesRegex(ValueError, "Paketlauf"):
+                b.buendeln(self.kern(*schritte), eingabe(self.b))
+
+    def test_paketlauf_prueft_heredoc_fehlerweg_und_beide_berichte(self):
+        for alt, neu in [
+                ("if ! docker run", "# if ! docker run"),
+                ("--network none swift:6.2.1", "--network host swift:6.2.1"),
+                ("abdcae8 bash -s", "abdcae9 bash -s"),
+                ("Packages:/code:ro", "Packages:/code:rw"),
+                ("bash -s -- /ausgabe", "bash -s -- /tmp"),
+                ("<<'PAKETLAUF'", "<<PAKETLAUF"), (SKRIPT, ""), (SKRIPT, SKRIPT * 2),
+                ("# Aus dem Paketordner", "# Aus Paketordner"),
+                ("swift build", "# swift build"), ("swift test", "# swift test"),
+                ("--no-parallel", "--parallel"), ("--skip-build", "--skip-build --filter Tests"),
+                ("  exit 1", "  exit 0"), ("python - <<'PY'", "# python - <<'PY'"),
+                ("test = validate_swiftpm", "# test = validate_swiftpm"),
+                (b.PAKETABGLEICH, ""), (b.PAKETABGLEICH, b.PAKETABGLEICH * 2),
+                ('temp/"ausgabe/gesamt.xml"', 'temp/"ausgabe/falsch.xml"'),
+                ('temp/"ausgabe/gesamt-swift-testing.xml"', 'temp/"ausgabe/gesamt.xml"'),
+                ('inv["packages"]', 'inv["ui"]')]:
+            with self.subTest(anfang=alt[:32]):
+                text = PAKET.replace(alt, neu, 1)
+                self.assertNotEqual(text, PAKET)
+                with self.assertRaisesRegex(ValueError, "Paketlauf"):
+                    b.buendeln(self.kern({"if": "always()", "run": text}), eingabe(self.b))
 
     def test_profilstart_prueft_heft_vor_ausgabe(self):
         plan = self.plan(self.aufruf, self.vergleich, 'node test_bildstellen.cjs alt neu --profilstart')

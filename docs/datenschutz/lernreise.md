@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
+
+[Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-49b8e9a.md)
+
+Der Rückblick liest dieselbe bereits gespeicherte Einschätzung im Tagesheft wie die Themenwahl. Die sichtbaren Sekunden stammen aus dem bisherigen Zeitwert. Die Änderung legt keine zusätzlichen Zeitstempel an. Ein Ablegen ohne Angabe wird nicht zu einer Einschätzung umgedeutet.
+
 ## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
 
 [Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-115e2a7.md)

@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
+
+[Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-49b8e9a.md)
+
+Im [gemeinsamen Linux-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52747353438) bestanden sieben von acht Jobs, darunter [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52747353438/job/163255329140). Der [Paketjob](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52747353438/job/163255329033) meldete einen Fehler beim Zugriff auf das Lernheft. Nur dieser Job lief mit getrennter Ausführung von XCTest und Swift Testing erneut. Dabei bestanden [2’402 Pakettests in 198 Sammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52750033577/job/163264426470) am selben Produkt. Der erste Lauf bleibt als fehlgeschlagen erfasst.
+
+Beim Ablegen ohne neue Einschätzung konnte eine frühere Frist in der Themenwahl bestehen bleiben und im Rückblick fehlen. Jetzt verwenden beide Ansichten dieselbe letzte Einschätzung. Nach dem Ablegen erklärt der Rückblick, wenn der Vorschlag aus einer früheren Einschätzung stammt. Wenn noch keine Angabe vorliegt, fehlt der Vorschlag zu Recht. Bei unsicherer Gerätezeit erscheint ein Hinweis anstelle einer scheinbar genauen Uhrzeit.
+
+Der [neue Test](https://github.com/mrdevn4ever-sys/learning-game-m/blob/49b8e9ad7fdf8870b08dda94dd4e370c667cd296/produkt/Packages/Tests/TaskEngineTests/TagesfristTests.swift) vergleicht die [Fristberechnung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/49b8e9ad7fdf8870b08dda94dd4e370c667cd296/produkt/Packages/Sources/TaskEngine/Tagesidee.swift) und die Themenwahl in Luzern und Bern. Von 28 Fällen hatten vier keine Einschätzung, acht einen zukünftigen und acht einen fälligen Termin. Bei den acht übrigen war die Zeit ungültig. Die Fälle enthalten den Wechsel in einen anderen Kanton und zurück sowie einen Sprung der Geräteuhr. Das sind künstliche Verläufe.
+
+Die [145 fehlgeschlagenen Läufe vom 29. Dezember](../docs/lehrplan/startbefund-d8ce758.md) waren getrennte Starts. Vor einer weiteren Diagnose zuerst die vorhandenen Prüfergebnisse für den Produktstand und die betroffene Prüfung vergleichen. Bei gleicher Fehlerursache die Korrektur lokal prüfen und den betroffenen Auftrag gezielt zusammenstellen. Die [Kontrolle der Linux-Vorlage](werkzeuge/lernreise/sammelprobe/README.md) prüft die getrennten Paketaufrufe vor der Ausgabe.
+
+Die iPad-Konsole prüft nach dem Abbruch auch bei geändertem Produkt und leerer Warteschlange, ob GitHub seither einem anderen erfolgreichen Auftrag des Projekts einen passenden Mac zugeteilt hat. Mit den 13 Mac-Jobs der Vorversion allein und mit einem zusätzlichen, älteren erfolgreichen Paketauftrag blieben alle 18 hinterlegten Produktstände gesperrt. Keine der 36 Prüfungen erzeugte eine Workflow-Datei. Die 76 lokalen Werkzeugtests einschliesslich der künstlichen Gegenproben bestanden. Die Aktualität der zugelieferten Joblisten muss separat geprüft werden. Direkte Starts auf GitHub liegen ausserhalb dieses Schutzes.
+
+Bei der Abfrage am 30. Dezember um 12:11:06 UTC war kein weiterer iPad-Lauf offen. Für 49b8e9a steht die Prüfung am Mac mit 54 nativen Speicherfällen und 264 Bedienfällen aus. Entwicklung und unabhängiger Prüfbereich haben einen gemeinsamen Schreibzugang. Die unabhängigen Prüfungen, eine bestätigte Signiermöglichkeit, der bestätigte Zugriff auf App Store Connect und der von Apple verarbeitete interne TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Wiederholungszeiten im Rückblick und in den Lernbereichen · 30. Dezember 2026
 
 Im [Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) zeigt der Rückblick die Frist aus derselben Einschätzung wie die Themenwahl. Beim Ablegen ohne neue Einschätzung bleibt ein früherer Termin als solcher erkennbar. Fehlt jede Einschätzung, erscheint keine Frist. Bei unklarer Uhr zeigt die App keinen verlässlichen Zeitpunkt an. Beide Ansichten berücksichtigen die Rückkehr in die App und Änderungen der Gerätezeit. 21 weitere Stellen zeigen jetzt auch die Sekunden. Die vorhandenen Aktualisierungsintervalle der anderen Lernbereiche bleiben bestehen.

@@ -36,7 +36,21 @@ Für die Vorprüfung einer neuen Gruppe mit der Aufgabenansicht den unten gezeig
 
 Die Option prüft den Aufruf und die zugehörige Vergleichszeile im selben Arbeitsschritt. Sie startet die lokale [Prüfung der Aufgabenansicht](../aufgabenansicht.py). Wenn die Anzahl der Dateien, die Anzahl der Ansichten oder die Fehlerzeile der Gegenprobe abweicht, wird keine Vorlage ausgegeben. Die Ursache im Quellvergleich untersuchen. Die erwarteten Werte werden nie automatisch geändert. Ältere Aufrufe ohne diese Option bündeln die Vorlagen wie bisher.
 
-## Reproduzierbarer Vergleich
+## Paketprüfung unter Linux
+
+Beim [ersten Lauf für 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52747353438/job/163255329033) scheiterte eine von 2’402 Prüfungen. Sie meldete beim Öffnen des Lernhefts einen geänderten Stand. Sie dauerte 185,563 Sekunden, die Freigabe gilt 60 Sekunden. Aus der Meldung geht nicht hervor, ob die Frist bei diesem Zugriff bereits abgelaufen war.
+
+[SwiftPM 6.2.1](https://github.com/swiftlang/swift-package-manager/blob/swift-6.2.1-RELEASE/Sources/Commands/SwiftTestCommand.swift) verwendet `--num-workers` für den XCTest-Runner. Swift Testing hat eine eigene Einstellung. Das [Skript](paketlauf.sh) baut die Tests einmal. Danach erzeugt der XCTest-Runner mit einem Worker den ersten Bericht. Swift Testing läuft mit `--no-parallel` auf demselben Bau. Die benannten Testfälle laufen nacheinander. Parallelität innerhalb einzelner Tests bleibt erhalten. Beide Berichte müssen vorliegen und zu den erwarteten Definitionen passen. Ein fehlgeschlagener Schritt beendet das Skript.
+
+1. Für eine neue Vorlage den Schritt «Echte Swift-Pakete und beide XML-Berichte» aus der [getrennten Paketprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/blob/29c9595281a205d655e37c3602f03d4787a9c7d7/.github/workflows/geraeteprobe.yml) als Ausgangspunkt nehmen. Die Messmarken entsprechend den geprüften Tests ergänzen. Die Zeilen zwischen den beiden PAKETLAUF-Begrenzungen müssen nach der YAML-Auswertung exakt dem Inhalt von `paketlauf.sh` entsprechen.
+2. Den Quellstand, die Pfade, das Containerabbild und die zwei Berichte prüfen. Die [Gegenprobe zur Freigabe](Buchzeit.swift) gehört zur separaten Startaufgabe. Sie arbeitet in einem temporären Ordner und prüft Ablauf und Wechsel der gespeicherten Revision getrennt.
+3. Erst die lokal geprüften Dateien mit ihren Prüfsummen an `buendeln.py` übergeben. Die Funktion `paketlauf` vergleicht die Aufrufe und den XML-Abgleich im neuen Inventarjob. Bei einer Abweichung bleibt die Ausgabe leer. Als `--vorher` eingereichte ältere Abläufe bleiben für den Vergleich mit bereits gestarteten Jobs lesbar.
+
+Lokal bestanden 83 Werkzeugtests. Die neue Vorlage enthielt acht Jobs und 54 mit `bash -n` geprüfte Shellblöcke. Zehn gezielte Änderungen, die alte Paketprüfung und drei Abgleiche mit bereits vorhandenen Abläufen führten jeweils zum Abbruch ohne Ausgabe. Dabei wurde der achtteilige Ablauf nicht erneut gestartet. Direkte Starts auf GitHub durchlaufen diese lokale Kontrolle nicht.
+
+## Historischer Vergleich
+
+Die folgende frühere Eingabe für ae3a394 ist jetzt eine Gegenprobe. Sie muss wegen der gemeinsamen Testausführung abgewiesen werden. Bei neuen Vorlagen die tatsächlich überprüften Dateiinhalte und deren aktuelle Prüfsummen einsetzen.
 
 Python 3.10 oder neuer und PyYAML werden lokal benötigt. Die beiden Eingaben sind die unveränderten Dateien aus den Läufen [Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e5797179769d9853bd450ca6f21a2700722d0b92/.github/workflows/geraeteprobe.yml) und [Lernplan](https://github.com/mrdevn4ever-sys/learning-game-m/blob/ec56a8448c4805f0642b732859608e23e0a7bb41/.github/workflows/geraeteprobe.yml). Die Namen in der Arbeitskopie sind `kern.yml` und `plan.yml`. In `zweige.txt` steht pro Zeile ein vorhandener oder schon geplanter Zweig einschliesslich `ci/`. Die Liste muss von der aufrufenden Stelle aktualisiert werden.
 
@@ -58,7 +72,7 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für 115e2a7, a874b24, 8d05330, 97e38fa, 291381d, 63270ea, 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an. Für 51538bc und e0dc341 ist die Ausgabe wegen eines veralteten Zeilenvergleichs gesperrt.
+Für 49b8e9a, 115e2a7, a874b24, 8d05330, 97e38fa, 291381d, 63270ea, 958524c, b61f8d9, bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an. Für 51538bc und e0dc341 ist die Ausgabe wegen eines veralteten Zeilenvergleichs gesperrt.
 
 ### Schutz vor umbenannten iPad-Prüfungen
 

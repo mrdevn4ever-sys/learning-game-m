@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Wiederholungszeiten in Themenwahl und Rückblick · 30. Dezember 2026
+
+[Produkt 49b8e9a](https://github.com/mrdevn4ever-sys/learning-game-m/commit/49b8e9ad7fdf8870b08dda94dd4e370c667cd296) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-49b8e9a.md)
+
+Die Hinweise zum Ursprung einer Wiederholungszeit und der Vergleich der Fristen beider Ansichten wurden für Chnobel erstellt. Die Gegenproben verwenden künstliche Verläufe. Die Datumsdarstellung verwendet die vorhandene Formatierung des Systems.
+
 ## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
 
 [Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-115e2a7.md)
