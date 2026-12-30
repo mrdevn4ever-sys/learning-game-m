@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Den Berggruss mit Bildern üben · 30. Dezember 2026
+
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](lehrplan/berggruss-fc16fd9.md)
+
+Die Bildreihen, die Erzählung mit den Lokomotiven, die Korrekturhinweise und die Ansagetexte sind eigene Projektinhalte. Die App verwendet vorhandene Systemzeichen für Sonne, Mond und Stern und die Sprachausgabe des Geräts. Es wurden keine fremden Bilddateien, Sprachaufnahmen oder Schriften übernommen.
+
 ## Was ändert sich am Sinn? · 30. Dezember 2026
 
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](lehrplan/textpaare-8054156.md)

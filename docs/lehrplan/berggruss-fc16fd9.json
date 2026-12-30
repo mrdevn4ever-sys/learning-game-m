@@ -1,0 +1,370 @@
+{
+  "produkt": "fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38",
+  "baum": "42e6cbf8d32e03f0126ea728dbc83e38c8b42ee6",
+  "inventar": "ab33cebd085f8a40280ada994320ca45251de8f1062c4c7ddee916408350f5dc",
+  "werkzeuge": "d703cc769743862c5b7310aa4cdb0ae2b01b18b5",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659892731/job/162965283459",
+      "tests": 2200,
+      "suiten": 198
+    },
+    "berggruss": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659892731/job/162965283459",
+      "modelltestsNeu": 7,
+      "zeichenfolgen": 27,
+      "ergänzungen": 54,
+      "eigeneFolgen": 324,
+      "rücknahmen": 18
+    },
+    "testflight": {
+      "stand": "fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38",
+      "anzahl": 38,
+      "davonAntworten": 12,
+      "künstlich": true,
+      "plattform": "Linux",
+      "befehl": "python3 -I -B -m unittest discover -v -s steuerung/werkzeuge/lernreise/testflight",
+      "signiert": false,
+      "hochgeladen": false,
+      "freigabe": false,
+      "datum": "2026-12-30T02:06:01.568Z"
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659892731/job/162965283036",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659892731/job/162965283459",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52660142520/job/162966127556",
+      "werkzeugtests": 103,
+      "nativ": 54,
+      "ui": 264,
+      "appleGesamtlaufAusgeführt": false,
+      "einstieg": {
+        "einzelproben": 9,
+        "simulationsläufe": 62
+      }
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52660142520/job/162966127925",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52660142520/job/162966127556",
+      "bezug": "auftragsabgleich-fc16fd9.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112",
+      "abgebrochen": [
+        "folge3",
+        "folge1",
+        "folge4"
+      ],
+      "ergebnis": "failure",
+      "gruppen": [
+        {
+          "id": 161674739945,
+          "n": "folge2",
+          "anzahl": 19,
+          "fehler": 1,
+          "quelle": true
+        },
+        {
+          "id": 162434114889,
+          "n": "folge6",
+          "anzahl": 19,
+          "fehler": 1,
+          "quelle": true
+        },
+        {
+          "id": 162804055498,
+          "n": "folge5",
+          "anzahl": 19,
+          "fehler": 2,
+          "quelle": true
+        },
+        {
+          "id": 162854931168,
+          "n": "folge9",
+          "anzahl": 20,
+          "fehler": 2,
+          "quelle": true
+        },
+        {
+          "id": 162895894365,
+          "n": "folge8",
+          "anzahl": 19,
+          "fehler": 0,
+          "quelle": true
+        },
+        {
+          "id": 162923664778,
+          "n": "folge7",
+          "anzahl": 19,
+          "fehler": 0,
+          "quelle": true
+        }
+      ],
+      "nurGleicherTestname": {
+        "vergleich": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+        "gemeinsam": 56,
+        "vonBestandenZuFehler": [
+          "ChnobelUITests.LernmaterialUITests.testBruchwegAdditionOhneHilfeUndNeueAufgabe",
+          "ChnobelUITests.LernmaterialUITests.testEigenwegOhneVersuchBleibtOhneUrteil",
+          "ChnobelUITests.LernmaterialUITests.testJahresauftragMitTeilschrittUndNeustartVorBestaetigung",
+          "ChnobelUITests.LernmaterialUITests.testLaborKartenfilterUndHilfeVorDerWahl",
+          "ChnobelUITests.LernmaterialUITests.testMedienstationDerZweitenKlasseMitEigenemBeleg",
+          "ChnobelUITests.LernmaterialUITests.testMehrteiligeRechnungMitFreiemMalSchritt",
+          "ChnobelUITests.LernmaterialUITests.testModulhinweisPasstZurWahlImGrundpaar",
+          "ChnobelUITests.LernmaterialUITests.testRhythmGridSeparatesPatternFromTiming",
+          "ChnobelUITests.LernmaterialUITests.testStoryInvestigationSeparatesFirstGuessReasonAndNewScene",
+          "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+          "ChnobelUITests.LernmaterialUITests.testVergleichMitZweiBelegenUndVerdeckterLoesung",
+          "ChnobelUITests.LernmaterialUITests.testWeiterOffenerUebungsteilBleibtInSeinemKanton",
+          "ChnobelUITests.LernmaterialUITests.testZielblattOhneLesefunktionMitGetrennterRueckfrage",
+          "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited",
+          "ChnobelUITests.ReiseheftUITests.testReadingChoicesDoNotRequestTheProtectedText",
+          "ChnobelUITests.LernmaterialUITests.testEnglishMessageSeparatesReadingHelpAndTheNextAttempt",
+          "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+          "ChnobelUITests.LernmaterialUITests.testGrundModulhilfeAendertDieBestaetigteWahlNicht",
+          "ChnobelUITests.LernmaterialUITests.testHomeworkSheetRequiresExplicitSavingOpeningAndDeletion",
+          "ChnobelUITests.LernmaterialUITests.testJahresauftragMitZweiterAufgabeUndGetrenntemUrteil",
+          "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+          "ChnobelUITests.LernmaterialUITests.testWeiterAeltereModulrundeNebenDemTagesziel",
+          "ChnobelUITests.LernmaterialUITests.testWerkmappeZweiIdeenUndGetrennteEinschaetzung",
+          "ChnobelUITests.LernmaterialUITests.testWortschatzImLokalenNachschlagenMitQuelleUndZuruecksetzen",
+          "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate",
+          "ChnobelUITests.ReiseheftUITests.testFingerStrokeStaysUnconfirmedAndCanBeCorrected",
+          "ChnobelUITests.BetriebUITests.testBetriebsprobeStartBisLernreise",
+          "ChnobelUITests.LernmaterialUITests.testBildfundPrivateAngabenUndHilferufEntfernenTreffer",
+          "ChnobelUITests.LernmaterialUITests.testFractionExampleOpensAtFirstStepAndCanBeCleared",
+          "ChnobelUITests.LernmaterialUITests.testMatheSucheWerkzeugUndEigeneZahlOhneWahl",
+          "ChnobelUITests.LernmaterialUITests.testModuleKeepsItsChoiceAndSeparateFollowUpAcrossPause",
+          "ChnobelUITests.LernmaterialUITests.testSachwortMitHerkunftOhneAufgedeckteSpur",
+          "ChnobelUITests.LernmaterialUITests.testSportplanMitNeustartKorrekturUndGetrennterKontrollfrage",
+          "ChnobelUITests.LernmaterialUITests.testTermblattMitKommaUndNegativerKorrektur",
+          "ChnobelUITests.LernmaterialUITests.testThreeShapesAndNextBlankCanvas",
+          "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+          "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn",
+          "ChnobelUITests.BetriebUITests.testBetriebsprobeSpeicherBeimWegwechsel",
+          "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+          "ChnobelUITests.LernmaterialUITests.testFragehilfeKorrigiertAnnahmeUndVerwirftPrivatenAnschluss",
+          "ChnobelUITests.LernmaterialUITests.testKurzaufgabeNachNeustartOhneAlteLoesungWiederholen",
+          "ChnobelUITests.LernmaterialUITests.testLesetextAuftragUndAntwortenBleibenGetrennt",
+          "ChnobelUITests.LernmaterialUITests.testMatheOffeneHilfeBleibtNachNeustartUndVergleichFolgtErstNachAbgabe",
+          "ChnobelUITests.LernmaterialUITests.testModultestWechseltNachUeberspringenUndErklaertDieDritteWahl",
+          "ChnobelUITests.LernmaterialUITests.testOpinionAloneAndRepeatedReasonDoNotCountAsProof",
+          "ChnobelUITests.LernmaterialUITests.testZahlenhinweisVeraetKeinenUngeoeffnetenTipp",
+          "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis",
+          "ChnobelUITests.ReiseheftUITests.testLuzernRouteBelongsToProfileAfterRestart",
+          "ChnobelUITests.ReiseheftUITests.testSchreibblattChoiceAndCorrection"
+        ]
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "f207762f6c849b311e6f4a9d73ad4b93e9a8e2e8",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659051084/job/162962538302",
+      "ergebnis": "Änderung einer früheren Heftprüfung und mehrdeutiger Vergleich im neuen Test"
+    },
+    {
+      "produkt": "dded5a7eae1434748e1fb2a96c099bd326412c8c",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659319917/job/162963379839",
+      "ergebnis": "Schutzprüfung bestanden, mehrdeutiger Vergleich im neuen Test"
+    },
+    {
+      "produkt": "8a791699b46d569ca3337799e510c0652b34c73c",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540",
+      "stand": {
+        "id": 52655175540,
+        "zeit": "2026-12-30T02:11:56.148Z",
+        "sha": "f1ceec4ecda1d439e6d17d80f0ed5accf95c4495",
+        "status": "queued",
+        "ergebnis": null,
+        "job": 162949764789,
+        "schritt": null,
+        "schritte": [],
+        "alsBestandenGezählt": false
+      }
+    },
+    {
+      "gruppe": "folge1",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343327",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 20
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "NotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "ReiseheftUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "RepairNotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernmaterialUITests.swift 5019": 1,
+        "LernreiseUITests.swift 31": 1,
+        "ReiseheftUITests.swift 10": 1
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge2",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343543",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 19
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 2
+        },
+        "NotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "ReiseheftUITests": {
+          "passed": 0,
+          "failed": 2
+        }
+      },
+      "stellen": {
+        "LernmaterialUITests.swift 4213": 19,
+        "LernreiseUITests.swift 31": 2,
+        "ReiseheftUITests.swift 10": 2
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge3",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343252",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "BetriebUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 18
+        },
+        "LernreiseUITests": {
+          "passed": 0,
+          "failed": 2
+        },
+        "NotebookUITests": {
+          "passed": 1,
+          "failed": 0
+        },
+        "RepairNotebookUITests": {
+          "passed": 2,
+          "failed": 0
+        }
+      },
+      "stellen": {
+        "ReiseheftUITests.swift 589": 1,
+        "LernmaterialUITests.swift 4213": 18,
+        "LernreiseUITests.swift 31": 2
+      },
+      "freigabe": false
+    },
+    {
+      "gruppe": "folge5",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162889135591",
+      "produkt": "22a404f789e86d4bfb61018ab1a8210b6ba51a6e",
+      "tot": {
+        "BetriebUITests": {
+          "passed": 0,
+          "failed": 1
+        },
+        "LernmaterialUITests": {
+          "passed": 0,
+          "failed": 20
+        },
+        "ReiseheftUITests": {
+          "passed": 0,
+          "failed": 3
+        }
+      },
+      "stellen": {
+        "ReiseheftUITests.swift 607": 1,
+        "LernmaterialUITests.swift 4213": 20,
+        "ReiseheftUITests.swift 10": 3
+      },
+      "freigabe": false
+    }
+  ],
+  "hauptzweig": {
+    "zeit": "2026-12-30T01:29:56.807Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T01:32:42.097Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ]
+    }
+  }
+}

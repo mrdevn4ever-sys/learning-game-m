@@ -1,5 +1,13 @@
 # Blocker
 
+## Den Berggruss mit Bildern üben · 30. Dezember 2026
+
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](../docs/lehrplan/berggruss-fc16fd9.md)
+
+Auf 22a404f meldeten vier [ältere Gruppen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835) 90 Fehlschläge in 96 Fällen. Davon betreffen 76 dieselbe Zeile am Zugang zur Lernreise. Der [frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) mit neun Fällen für 8a79169 wartete auf einen freien Platz (30. Dezember, 02:11 UTC). Dazu gehören die beiden Ausfälle aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Für fc16fd9 sind die Gerätepläne vorbereitet. Die Apple-Tests für diesen Stand wurden noch nicht ausgeführt.
+
+Die frühere Heftprüfung ist wieder unverändert. Die Freigabe bleibt gesperrt. Ein getrennter Prüfzugang, der Freigabedienst, der Signierzugang und eine tatsächliche Verarbeitungsbestätigung von Apple sind weiterhin nicht belegt.
+
 ## Was ändert sich am Sinn? · 30. Dezember 2026
 
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](../docs/lehrplan/textpaare-8054156.md)

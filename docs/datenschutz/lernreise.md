@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Den Berggruss mit Bildern üben · 30. Dezember 2026
+
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](../lehrplan/berggruss-fc16fd9.md)
+
+Die Bildübung zum Berggruss verwendet feste Symbole und Texte. Das geöffnete Blatt hält die Wahl und die Tipps im Arbeitsspeicher. Beim Verlassen der aktiven App wird es geschlossen. Die Ansage verwendet die sichtbaren Vorgaben, die Auswahl und die aufgerufene Hilfe. Kein Mikrofon, keine Kamera, keine Messung einer Bewegung. Die Übung liest und ändert keine gespeicherte Notiz. Nur der Hauptablauf bietet weiterhin eine freiwillige Angabe auf dem Gerät an.
+
 ## Was ändert sich am Sinn? · 30. Dezember 2026
 
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](../lehrplan/textpaare-8054156.md)

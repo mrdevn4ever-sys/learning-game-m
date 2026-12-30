@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Den Berggruss mit Bildern üben · 30. Dezember 2026
+
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](../docs/lehrplan/berggruss-fc16fd9.md)
+
+In der Sportaufgabe «Berggruss» kann das Kind ein Muster ergänzen, selbst legen und seinen eigenen Gruss wieder aufnehmen. Der Hinweis bei zwei Fehlern führt jetzt zu einer möglichen Korrektur. [2’200 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52659892731/job/162965283459) und [103 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52660142520/job/162966127556) sind bestanden. Der [frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) mit neun Fällen für 8a79169 wartete auf einen freien Platz (30. Dezember, 02:11 UTC). Dazu gehören die beiden Ausfälle aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Für fc16fd9 sind die Gerätepläne vorbereitet. Die Apple-Tests für diesen Stand wurden noch nicht ausgeführt.
+
 ## Was ändert sich am Sinn? · 30. Dezember 2026
 
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](../docs/lehrplan/textpaare-8054156.md)

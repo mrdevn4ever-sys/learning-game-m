@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Den Berggruss mit Bildern üben · 30. Dezember 2026
+
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](berggruss-fc16fd9.md)
+
+Die Sportprobe deckt zwei Darstellungen, gestufte Hilfen und die Korrektur der gelegten Zeichen ab. Das Ausführen einer Bewegung und ein dauerhafter Lerngewinn bleiben unbeurteilt. Für die Bedienung ist der [Gerätecheck](geraetecheck.md) offen. [Fachabgleich](auftragsabgleich-fc16fd9.json), [Bestand](erhaltung-fc16fd9.json), [Swift-Texte](swifttexte-fc16fd9.json) und [Bereichsvergleich](spannen-fc16fd9.json) gehören zum gleichen Produkt. Der lokale Test mit nachgebildeten Antworten erfüllt Kriterium 13 nicht. Keine Schlussabnahme.
+
 ## Was ändert sich am Sinn? · 30. Dezember 2026
 
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](textpaare-8054156.md)

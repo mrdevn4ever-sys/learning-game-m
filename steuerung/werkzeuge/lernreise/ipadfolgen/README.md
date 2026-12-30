@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Plan](../../../../docs/lehrplan/ipadfolgen-fc16fd9.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-fc16fd9.yml) · [Elf Gruppen](vorlagen/ipad-fc16fd9.yml) · [Neun Startproben](vorlagen/start-fc16fd9.yml)
+
+Alle 318 bisherigen Testidentitäten bleiben zugeordnet. Der Sportfall enthält eine weitere Bedienfolge in einem eigenen Profil. Die frühere Heftprüfung blieb unverändert. Die 65 Shell-Schritte aller drei Vorlagen sind syntaktisch geprüft. Der [frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) mit neun Fällen für 8a79169 wartete auf einen freien Platz (30. Dezember, 02:11 UTC). Dazu gehören die beiden Ausfälle aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Für fc16fd9 sind die Gerätepläne vorbereitet. Die Apple-Tests für diesen Stand wurden noch nicht ausgeführt.
+
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Plan](../../../../docs/lehrplan/ipadfolgen-8054156.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-8054156.yml) · [Elf Gruppen](vorlagen/ipad-8054156.yml) · [Neun Startproben](vorlagen/start-8054156.yml)
 
 Die bisherigen 318 Identitäten bleiben zugeordnet. Die Schreibheftprobe für zwei Fassungen ist um zwei Hilfen, eine erneute Wahl und den Rückweg erweitert. Alle 65 Shell-Schritte der drei Vorlagen wurden syntaktisch geprüft. Die Warteschlange und die Probe für 8a79169 sind historische Angaben. Für 8054156 wurde kein Apple-Lauf gestartet.

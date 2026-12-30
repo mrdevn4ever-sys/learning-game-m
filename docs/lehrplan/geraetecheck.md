@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Den Berggruss mit Bildern üben · 30. Dezember 2026
+
+[Produkt fc16fd9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fc16fd92dbe9fac6e8d86efe3935fdf86afe7b38) · [Prüfergebnisse](berggruss-fc16fd9.md)
+
+1. In der Sportaufgabe «Berggruss» eine Faust wählen. «Mit Bildern üben» öffnen, beide Tipps einzeln aufrufen und vorlesen lassen. Stern und Sonne ergänzen und prüfen. Die gültige Alternative muss akzeptiert werden.
+2. «Selbst eine Reihe legen» öffnen. Es müssen drei freie Plätze ohne Vorlage erscheinen. Auch in der Ansage darf die alte Hilfe nicht mehr vorkommen. Mond, Mond, Stern wählen. Zwei Bilder zurücknehmen und Stern, Mond ergänzen. Nach erfolgreicher Prüfung das letzte Bild entfernen. Weitergehen darf erst nach Ergänzen und Prüfen wieder möglich sein.
+3. Zum eigenen Gruss zurückkehren. Die ursprüngliche Faust muss erhalten sein. Hand und Faust ergänzen, prüfen und ohne Notiz beenden. Danach «Hand, Hand, Faust» und «Hand, Faust, Daumen» vergleichen. Der erste Hinweis muss zwei Rücknahmen und der zweite eine nennen.
+4. Bei einer vorhandenen Notiz die Übung abbrechen und erneut mit einer Unterbrechung, Sperre und einem Profilwechsel prüfen. Es dürfen weder ein neuer Eintrag noch eine Bildreihe im anderen Profil auftauchen. Mit grosser Schrift, VoiceOver, Tastatur und Schaltersteuerung die Platznummern, den Fokus, den Tonstopp und die Rückkehr prüfen. Im Hoch- und Querformat wiederholen.
+
 ## Was ändert sich am Sinn? · 30. Dezember 2026
 
 [Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](textpaare-8054156.md)
