@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Start der iPad-Prüfungen für d8ce758 · 30. Dezember 2026
+
+[Auswertung der 145 Läufe](../docs/lehrplan/startbefund-d8ce758.md) · [Gemeinsame iPad-Prüfung](werkzeuge/lernreise/sammelprobe/iPad.md)
+
+84 der 145 fehlgeschlagenen Diagnosen vom 29. Dezember melden eine Abweichung am historischen App-Baum und an der Änderungsbeschreibung. 33 der 145 Aufträge stammen vom Vortag. Die neue Vorlage prüft neun Einstiegsfälle vor allen elf vollständigen Gruppen. Es bestanden 20 lokale Werkzeugtests mit 59 Shellprogrammen. Der Produktstand bleibt d8ce758.
+
+Um 07:15:52 UTC waren noch 5 ältere iPad-Aufträge offen. Der [neue Ablauf](werkzeuge/lernreise/sammelprobe/iPad.md) wurde lokal geprüft. Für d8ce758 wurde kein Apple-Lauf gestartet. Alle 318 Apple-Tests, die unabhängige Prüfung mit getrennten Berechtigungen und der von Apple verarbeitete signierte interne TestFlight-Build für diesen Stand bleiben offen.
+
 ## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
 
 [Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../docs/lehrplan/lernwegwechsel-d8ce758.md)

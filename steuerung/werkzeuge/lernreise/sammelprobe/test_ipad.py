@@ -1,0 +1,106 @@
+"""Gegenproben mit beiden originalen, fest gebundenen Vorlagen."""
+from hashlib import sha256
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+import subprocess
+import unittest
+
+import ipad
+from buendeln import lesen
+
+
+class IPad(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.roh = [(ipad.ORDNER / f"{a}-d8ce758.yml").read_bytes() for a in ipad.QUELLEN]
+        cls.einzeln = [lesen(t.decode()) for t in cls.roh]
+        cls.name, cls.text = ipad.verbinden(*cls.roh)
+        cls.daten = lesen(cls.text)
+        cls.jobs = cls.daten["jobs"]
+
+    def test_originale_unveraendert(self):
+        namen = []
+        for datei in self.einzeln:
+            for name, job in datei["jobs"].items():
+                namen.append(name)
+                self.assertEqual({k: v for k, v in self.jobs[name].items() if k not in {"if", "needs"}},
+                                 {k: v for k, v in job.items() if k not in {"if", "needs"}})
+        self.assertEqual(len(namen), 14)
+        self.assertCountEqual(namen, self.jobs)
+        self.assertEqual(self.daten["env"], self.einzeln[0]["env"])
+        self.assertEqual(self.daten["permissions"], {"contents": "read"})
+        self.assertEqual(self.daten["concurrency"], self.einzeln[1]["concurrency"])
+        self.assertEqual(self.daten["on"], {"push": {"branches": [self.name]}})
+
+    def test_keine_vertauschten_oder_geaenderten_eingaben(self):
+        a, b = self.roh
+        for paar in ((b, a), (a + b" ", b), (a, b.replace(b"read", b"write")),
+                     (a, b.replace(ipad.PRODUKT.encode(), b"a" * 40)),
+                     (a.replace(b"process.exitCode=1", b"process.exitCode=0"), b)):
+            with self.assertRaisesRegex(ValueError, "Vorlage"):
+                ipad.verbinden(*paar)
+
+    def test_vor_der_ersten_folge(self):
+        self.assertNotIn("needs", self.jobs["pakete"])
+        self.assertNotIn("if", self.jobs["einstieg"])
+        self.assertEqual(self.jobs["einstieg"]["needs"], ["pakete"])
+        for i in range(1, 12):
+            job = self.jobs[f"folge{i}"]
+            self.assertEqual(job["needs"], ["pakete", "einstieg"] +
+                             ([f"folge{i-3}"] if i > 3 else []))
+            self.assertEqual(job["if"], "$" + "{{ !cancelled() && needs.pakete.result == 'success'"
+                             " && needs.einstieg.result == 'success' }}")
+            self.assertIn(f"/lauf.py {i}\n", next(s["run"] for s in job["steps"]
+                                                   if s.get("id") == "abgleich"))
+
+    def test_vereinigung_auch_nach_teilfehler(self):
+        job = self.jobs["vereinigung"]
+        self.assertEqual(job["needs"], [f"folge{i}" for i in range(1, 12)])
+        self.assertEqual(job["if"], "$" + "{{ !cancelled() && (" + " || ".join(
+            f"needs.folge{i}.result != 'skipped'" for i in range(1, 12)) + ") }}")
+        self.assertEqual(job["steps"][-1]["env"]["FOLGENBELEGE"], "$" + "{{ toJSON(needs) }}")
+        self.assertIn("/lauf.py 0\n", job["steps"][-1]["run"])
+
+    def test_offene_auftraege(self):
+        with self.assertRaisesRegex(ValueError, "offen"):
+            ipad.ausgabe(["ci/ipad-alt"], "52589627008\n")
+
+    def test_bereits_geplant_oder_gestartet(self):
+        for alt in [self.name] + [d["on"]["push"]["branches"][0] for d in self.einzeln]:
+            with self.subTest(zweig=alt), self.assertRaisesRegex(ValueError, "bereits"):
+                ipad.ausgabe(["ci/ipad-alt", " refs/heads/" + alt], "")
+
+    def test_zweignamen_und_unabhaengige_wiederholung(self):
+        for fehler in ([], ["  "], ["main"], ["ci/ipad-?"]):
+            with self.assertRaisesRegex(ValueError, "Liste"):
+                ipad.ausgabe(fehler, "")
+        wieder = ipad.ausgabe(["ci/ipad-alt"], "")
+        self.assertEqual(wieder, self.text)
+        self.assertEqual(self.name, ipad.ZWEIG + sha256(
+            wieder.replace(self.name, ipad.ZWEIG).encode()).hexdigest()[:20])
+
+    def test_keine_teilausgabe_der_konsole(self):
+        with tempfile.TemporaryDirectory() as verzeichnis:
+            zweige = Path(verzeichnis, "zweige.txt")
+            offen = Path(verzeichnis, "offen.txt")
+            befehl = [sys.executable, "-B", ipad.__file__, "--zweige", zweige, "--offen", offen]
+            for namen, status in (("ci/ipad-alt", "52589627008"), (self.name, ""), ("", "")):
+                zweige.write_text(namen, encoding="utf-8")
+                offen.write_text(status, encoding="utf-8")
+                antwort = subprocess.run(befehl, capture_output=True)
+                self.assertNotEqual(antwort.returncode, 0)
+                self.assertEqual(antwort.stdout, b"")
+                self.assertTrue(antwort.stderr)
+
+    @unittest.skipUnless(shutil.which("bash"), "Bash erforderlich")
+    def test_syntax_aller_shellschritte(self):
+        programme = [s["run"] for j in self.jobs.values() for s in j["steps"] if "run" in s]
+        self.assertEqual(len(programme), 59)
+        for p in programme:
+            subprocess.run(["bash", "-n"], input=p, check=True, text=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

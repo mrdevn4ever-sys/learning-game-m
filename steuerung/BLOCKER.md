@@ -1,5 +1,13 @@
 # Blocker
 
+## Start der iPad-Prüfungen für d8ce758 · 30. Dezember 2026
+
+[Belege für die Unterscheidung von Startfehlern und fehlenden Ausführungen](../docs/lehrplan/startbefund-d8ce758.md)
+
+Die Meldung zu [52690418829](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690418829/job/163086787906) entstand nach einem Abbruch ohne Runner und ohne ausgeführten Schritt. Die beiden ausgewerteten Gruppen eines anderen Auftrags für 3a5cb7c enthalten 43 gescheiterte UI-Proben. 38 endeten am Aufruf zum Öffnen der Lernreise. Der Nachweis für d8ce758 bleibt ausstehend. Der historische Abgleich und die Integrationssperre sind unverändert.
+
+Um 07:15:52 UTC waren noch 5 ältere iPad-Aufträge offen. Der [neue Ablauf](werkzeuge/lernreise/sammelprobe/iPad.md) wurde lokal geprüft. Für d8ce758 wurde kein Apple-Lauf gestartet. Alle 318 Apple-Tests, die unabhängige Prüfung mit getrennten Berechtigungen und der von Apple verarbeitete signierte interne TestFlight-Build für diesen Stand bleiben offen.
+
 ## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
 
 [Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../docs/lehrplan/lernwegwechsel-d8ce758.md)

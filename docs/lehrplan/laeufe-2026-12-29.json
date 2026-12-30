@@ -1,0 +1,2858 @@
+{
+  "tag": "29.12.2026 Europe/Zurich",
+  "zeit": "Letzte Aktualisierung des abgeschlossenen Laufs in UTC",
+  "zuordnung": "Einmal je Lauf. Ein belegter Fehler am historischen App-Baum und an der Änderungsbeschreibung erhält Vorrang vor weiteren Befunden im selben Lauf. Die iPad-Gruppe zählt alle Fehlerläufe der iPad-Zweige unabhängig vom Einzelschritt. Die Gruppen benennen gemeldete Prüfstellen. Sie sind keine Zahl unabhängiger Defekte.",
+  "anzahl": 145,
+  "gruppen": {
+    "Altstand": 84,
+    "iPad": 38,
+    "Prüfprogramm": 8,
+    "Bestand": 7,
+    "Swift": 3,
+    "Inhalt": 5
+  },
+  "gerät": {
+    "Schrittfehler": 33,
+    "ohne Zuteilung": 4,
+    "unvollständig": 1
+  },
+  "läufe": [
+    {
+      "lauf": 52403669084,
+      "zeit": "2026-12-28T23:04:22Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52403669084/job/162098212664",
+      "start": "2026-12-28T22:57:02Z",
+      "zweig": "ci/lernheft-abgleich-130b"
+    },
+    {
+      "lauf": 52407995212,
+      "zeit": "2026-12-28T23:32:34Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52407995212/job/162112696048",
+      "start": "2026-12-28T23:25:01Z",
+      "zweig": "ci/lernheft-abgleich-131a"
+    },
+    {
+      "lauf": 52409513561,
+      "zeit": "2026-12-28T23:39:50Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52409513561/job/162117773831",
+      "start": "2026-12-28T23:35:07Z",
+      "zweig": "ci/lernheft-abgleich-131b"
+    },
+    {
+      "lauf": 52413271868,
+      "zeit": "2026-12-29T00:06:43Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52413271868/job/162130320612",
+      "start": "2026-12-29T00:01:25Z",
+      "zweig": "ci/lernheft-abgleich-132a"
+    },
+    {
+      "lauf": 52414126210,
+      "zeit": "2026-12-29T00:11:54Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52414126210/job/162133216530",
+      "start": "2026-12-29T00:07:15Z",
+      "zweig": "ci/lernheft-abgleich-132b"
+    },
+    {
+      "lauf": 52417227749,
+      "zeit": "2026-12-29T00:33:11Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52417227749/job/162143825752",
+      "start": "2026-12-29T00:29:19Z",
+      "zweig": "ci/lernheft-abgleich-133a"
+    },
+    {
+      "lauf": 52417902983,
+      "zeit": "2026-12-29T00:39:53Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52417902983/job/162146106743",
+      "start": "2026-12-29T00:34:00Z",
+      "zweig": "ci/lernheft-abgleich-133b"
+    },
+    {
+      "lauf": 52418977192,
+      "zeit": "2026-12-29T00:48:55Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52418977192/job/162149762304",
+      "start": "2026-12-29T00:41:46Z",
+      "zweig": "ci/lernheft-abgleich-133c"
+    },
+    {
+      "lauf": 52422395538,
+      "zeit": "2026-12-29T01:12:04Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52422395538/job/162161306203",
+      "start": "2026-12-29T01:06:40Z",
+      "zweig": "ci/lernheft-abgleich-134a"
+    },
+    {
+      "lauf": 52423336787,
+      "zeit": "2026-12-29T01:18:43Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52423336787/job/162164567970",
+      "start": "2026-12-29T01:13:30Z",
+      "zweig": "ci/lernheft-abgleich-134b"
+    },
+    {
+      "lauf": 52426125650,
+      "zeit": "2026-12-29T01:40:15Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52426125650/job/162173971242",
+      "start": "2026-12-29T01:34:15Z",
+      "zweig": "ci/lernheft-abgleich-135a"
+    },
+    {
+      "lauf": 52429440982,
+      "zeit": "2026-12-29T02:02:58Z",
+      "gruppe": "Altstand",
+      "teil": [
+        {
+          "job": 162184994178,
+          "schritt": [
+            "Gesonderter Abgleich aller 112 App-Werkzeugfälle",
+            "Originale CI-Prüfung mit unverändertem Testregister"
+          ],
+          "gruppe": "Altstand",
+          "befund": "App-Baum und Änderungsbeschreibung. Zusätzlich weicht die erwartete Testmenge ab.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52429440982/job/162184994178"
+        },
+        {
+          "job": 162184994728,
+          "schritt": [
+            "Testdefinitionen direkt aus der gebundenen Quelle lesen",
+            "Swift-Grammatik, Xcode-Projekt und Werkzeuge",
+            "Echte Swift-Pakete und beide XML-Berichte"
+          ],
+          "gruppe": "Swift",
+          "befund": "Die statische Grammatikprüfung markiert StationsplusTests.swift.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52429440982/job/162184994728"
+        }
+      ],
+      "start": "2026-12-29T01:59:15Z",
+      "zweig": "ci/lernheft-abgleich-136a"
+    },
+    {
+      "lauf": 52430127808,
+      "zeit": "2026-12-29T02:11:52Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52430127808/job/162187221793",
+      "start": "2026-12-29T02:04:11Z",
+      "zweig": "ci/lernheft-abgleich-136b"
+    },
+    {
+      "lauf": 52431230556,
+      "zeit": "2026-12-29T02:17:46Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52431230556/job/162190951927",
+      "start": "2026-12-29T02:12:30Z",
+      "zweig": "ci/lernheft-abgleich-136c"
+    },
+    {
+      "lauf": 52435414881,
+      "zeit": "2026-12-29T02:52:23Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52435414881/job/162205147956",
+      "start": "2026-12-29T02:44:29Z",
+      "zweig": "ci/lernheft-abgleich-137a"
+    },
+    {
+      "lauf": 52436454361,
+      "zeit": "2026-12-29T03:00:24Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52436454361/job/162208623969",
+      "start": "2026-12-29T02:52:29Z",
+      "zweig": "ci/lernheft-abgleich-137b"
+    },
+    {
+      "lauf": 52288626305,
+      "zeit": "2026-12-29T03:26:05Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162223304952,
+          "schritt": "Jede der 220 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52288626305",
+      "start": "2026-12-28T11:48:35Z",
+      "zweig": "ci/ipad-stufen-110b"
+    },
+    {
+      "lauf": 52440420701,
+      "zeit": "2026-12-29T03:30:19Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52440420701/job/162221821722",
+      "start": "2026-12-29T03:22:30Z",
+      "zweig": "ci/lernheft-abgleich-138a"
+    },
+    {
+      "lauf": 52443467131,
+      "zeit": "2026-12-29T03:46:15Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162231949332,
+          "schritt": [
+            "Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Die iPad-Prüfung meldet einen geänderten Quellstand.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443467131/job/162231949332"
+        }
+      ],
+      "start": "2026-12-29T03:45:49Z",
+      "zweig": "ci/lernplan-folgen-139p"
+    },
+    {
+      "lauf": 52443256646,
+      "zeit": "2026-12-29T03:51:52Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52443256646/job/162231261833",
+      "start": "2026-12-29T03:44:12Z",
+      "zweig": "ci/lernheft-abgleich-139a"
+    },
+    {
+      "lauf": 52446328882,
+      "zeit": "2026-12-29T04:08:18Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162241330194,
+          "schritt": [
+            "Alle Testdefinitionen des Produkts einlesen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Der nachgeprüfte Geräteplan stimmt nicht überein.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52446328882/job/162241330194"
+        }
+      ],
+      "start": "2026-12-29T04:08:00Z",
+      "zweig": "ci/lernplan-folgen-140b"
+    },
+    {
+      "lauf": 52445575193,
+      "zeit": "2026-12-29T04:09:12Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52445575193/job/162238874456",
+      "start": "2026-12-29T04:02:14Z",
+      "zweig": "ci/lernheft-fallhilfe-140a"
+    },
+    {
+      "lauf": 52445895611,
+      "zeit": "2026-12-29T04:10:25Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52445895611/job/162239925530",
+      "start": "2026-12-29T04:04:43Z",
+      "zweig": "ci/lernheft-fallhilfe-140b"
+    },
+    {
+      "lauf": 52306161180,
+      "zeit": "2026-12-29T04:22:09Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162247242724,
+          "schritt": "Jede der 226 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52306161180",
+      "start": "2026-12-28T13:35:40Z",
+      "zweig": "ci/ipad-satzbau-113c"
+    },
+    {
+      "lauf": 52448473794,
+      "zeit": "2026-12-29T04:29:50Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52448473794/job/162248446776",
+      "start": "2026-12-29T04:24:45Z",
+      "zweig": "ci/lernheft-kern-141a"
+    },
+    {
+      "lauf": 52449581813,
+      "zeit": "2026-12-29T04:33:37Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162252115185,
+          "schritt": [
+            "Alle Testdefinitionen des Produkts einlesen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Die Planung verknüpft in Python eine Menge und eine Liste mit &.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449581813/job/162252115185"
+        }
+      ],
+      "start": "2026-12-29T04:33:19Z",
+      "zweig": "ci/lernplan-folgen-141b"
+    },
+    {
+      "lauf": 52449399866,
+      "zeit": "2026-12-29T04:37:28Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449399866/job/162251516938",
+      "start": "2026-12-29T04:31:56Z",
+      "zweig": "ci/lernheft-kern-141b"
+    },
+    {
+      "lauf": 52449853570,
+      "zeit": "2026-12-29T04:43:14Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52449853570/job/162253008828",
+      "start": "2026-12-29T04:35:26Z",
+      "zweig": "ci/lernheft-kern-141c"
+    },
+    {
+      "lauf": 52452502607,
+      "zeit": "2026-12-29T05:02:38Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52452502607/job/162261781650",
+      "start": "2026-12-29T04:56:16Z",
+      "zweig": "ci/lernheft-kern-142a"
+    },
+    {
+      "lauf": 52452829720,
+      "zeit": "2026-12-29T05:06:38Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52452829720/job/162262852618",
+      "start": "2026-12-29T04:58:49Z",
+      "zweig": "ci/lernheft-kern-142b"
+    },
+    {
+      "lauf": 52205886906,
+      "zeit": "2026-12-29T05:15:06Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161438180806,
+          "schritt": "Vorübungen mit Hilfe, Fehlwahl, Kurzaufgabe, Modul und Neustart"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161438180806,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161438181080,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        },
+        {
+          "job": 161438181315,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161438181315,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52205886906",
+      "start": "2026-12-28T01:57:28Z",
+      "zweig": "ci/ipad-bildfund-87"
+    },
+    {
+      "lauf": 52202654201,
+      "zeit": "2026-12-29T05:19:14Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161427826550,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161427826550,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161427826940,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161427827096,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202654201",
+      "start": "2026-12-28T01:30:07Z",
+      "zweig": "ci/ipad-fortsetzung-85"
+    },
+    {
+      "lauf": 52186819265,
+      "zeit": "2026-12-29T05:25:21Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161377016425,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161377016425,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161377016712,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52186819265",
+      "start": "2026-12-27T23:16:23Z",
+      "zweig": "ci/ipad-modultest-76"
+    },
+    {
+      "lauf": 52455810623,
+      "zeit": "2026-12-29T05:27:55Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52455810623/job/162272629673",
+      "start": "2026-12-29T05:21:46Z",
+      "zweig": "ci/lernheft-kern-143a"
+    },
+    {
+      "lauf": 52456177441,
+      "zeit": "2026-12-29T05:32:15Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52456177441/job/162273834157",
+      "start": "2026-12-29T05:24:31Z",
+      "zweig": "ci/lernheft-kern-143b"
+    },
+    {
+      "lauf": 52456759855,
+      "zeit": "2026-12-29T05:34:41Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52456759855/job/162275765942",
+      "start": "2026-12-29T05:29:05Z",
+      "zweig": "ci/lernheft-kern-143c"
+    },
+    {
+      "lauf": 52457281265,
+      "zeit": "2026-12-29T05:40:50Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457281265/job/162277436472",
+      "start": "2026-12-29T05:32:59Z",
+      "zweig": "ci/lernheft-kern-143d"
+    },
+    {
+      "lauf": 52457648923,
+      "zeit": "2026-12-29T05:41:53Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52457648923/job/162278655040",
+      "start": "2026-12-29T05:35:51Z",
+      "zweig": "ci/lernheft-kern-143e"
+    },
+    {
+      "lauf": 52459841584,
+      "zeit": "2026-12-29T05:53:01Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162285818641,
+          "schritt": [
+            "Testdefinitionen direkt aus der gebundenen Quelle lesen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Geänderte Testanzahl. Gefunden wurden 1’788 Paket-, 46 Speicher- und 213 UI-Tests.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52459841584/job/162285818641"
+        }
+      ],
+      "start": "2026-12-29T05:52:46Z",
+      "zweig": "ci/lernheft-probe-144a"
+    },
+    {
+      "lauf": 52188723508,
+      "zeit": "2026-12-29T05:56:43Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161383125244,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161383125244,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Bericht und alle Ziffern nach der Korrektur in beiden Ausrichtungen prüfen"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Drehung und Laufzeitwarnungen auswerten"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161383125472,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161383125513,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52188723508",
+      "start": "2026-12-27T23:33:09Z",
+      "zweig": "ci/ipad-kartenstimme-77"
+    },
+    {
+      "lauf": 52460377214,
+      "zeit": "2026-12-29T05:57:21Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162287566899,
+          "schritt": [
+            "Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Die Ablaufprüfung findet die erwartete Übernahme mit Schreibrahmen und aktivem Profil nicht.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52460377214/job/162287566899"
+        }
+      ],
+      "start": "2026-12-29T05:56:58Z",
+      "zweig": "ci/lernplan-folgen-144b"
+    },
+    {
+      "lauf": 52459830702,
+      "zeit": "2026-12-29T05:58:15Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52459830702/job/162285782591",
+      "start": "2026-12-29T05:52:40Z",
+      "zweig": "ci/lernheft-kern-144a"
+    },
+    {
+      "lauf": 52460143818,
+      "zeit": "2026-12-29T06:01:44Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52460143818/job/162286801912",
+      "start": "2026-12-29T05:55:09Z",
+      "zweig": "ci/lernheft-kern-144b"
+    },
+    {
+      "lauf": 52461279795,
+      "zeit": "2026-12-29T06:09:02Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52461279795/job/162290537963",
+      "start": "2026-12-29T06:03:59Z",
+      "zweig": "ci/lernheft-kern-145a"
+    },
+    {
+      "lauf": 52463743781,
+      "zeit": "2026-12-29T06:22:34Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162298603485,
+          "schritt": [
+            "Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Die Gegenprobe zur Verteilung scheitert in test_last.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52463743781/job/162298603485"
+        }
+      ],
+      "start": "2026-12-29T06:22:04Z",
+      "zweig": "ci/lernplan-folgen-146a"
+    },
+    {
+      "lauf": 52463522387,
+      "zeit": "2026-12-29T06:27:56Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52463522387/job/162297893261",
+      "start": "2026-12-29T06:20:29Z",
+      "zweig": "ci/lernheft-kern-146a"
+    },
+    {
+      "lauf": 52464905869,
+      "zeit": "2026-12-29T06:31:10Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162302430098,
+          "schritt": [
+            "Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Beim Vertauschen der Praxisproben kommt eine andere Fehlermeldung als erwartet.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52464905869/job/162302430098"
+        }
+      ],
+      "start": "2026-12-29T06:30:33Z",
+      "zweig": "ci/lernplan-folgen-146b"
+    },
+    {
+      "lauf": 52464693062,
+      "zeit": "2026-12-29T06:34:30Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52464693062/job/162301744210",
+      "start": "2026-12-29T06:29:02Z",
+      "zweig": "ci/lernheft-kern-146b"
+    },
+    {
+      "lauf": 52207555099,
+      "zeit": "2026-12-29T06:35:33Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161443483565,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161443483565,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Bruchschritte mit Eingabe, Korrektur, Vergleich und neuer Aufgabe"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Bilderwörterbuch mit Sprachwechsel, Abdecken, Rückfrage und Schutz"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Vorübungen mit Hilfe, Fehlwahl, Kurzaufgabe, Modul und Neustart"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Wiederaufnahme · Ältere Karte und Tagesziel"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161443483947,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161443483969,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52207555099",
+      "start": "2026-12-28T02:10:59Z",
+      "zweig": "ci/ipad-bruchweg-88"
+    },
+    {
+      "lauf": 52465381644,
+      "zeit": "2026-12-29T06:35:40Z",
+      "gruppe": "Swift",
+      "teil": [
+        {
+          "job": 162303989517,
+          "schritt": [
+            "Tonhöhe, Pausen und Antwortpositionen aller 128 Klangraster gegenprüfen"
+          ],
+          "gruppe": "Swift",
+          "befund": "Der Prozess Klangprobe auf Linux endet mit Signal 4.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465381644/job/162303989517"
+        }
+      ],
+      "start": "2026-12-29T06:33:56Z",
+      "zweig": "ci/lernplan-folgen-146c"
+    },
+    {
+      "lauf": 52465180094,
+      "zeit": "2026-12-29T06:38:09Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52465180094/job/162303328798",
+      "start": "2026-12-29T06:32:28Z",
+      "zweig": "ci/lernheft-kern-146c"
+    },
+    {
+      "lauf": 52319221181,
+      "zeit": "2026-12-29T06:39:22Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162306334801,
+          "schritt": "Jede der 233 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52319221181",
+      "start": "2026-12-28T14:50:21Z",
+      "zweig": "ci/ipad-startseite-115b"
+    },
+    {
+      "lauf": 52293830160,
+      "zeit": "2026-12-29T06:45:48Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162309252261,
+          "schritt": "Jede der 221 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52293830160",
+      "start": "2026-12-28T12:21:13Z",
+      "zweig": "ci/ipad-mathepaare-111c"
+    },
+    {
+      "lauf": 52467673132,
+      "zeit": "2026-12-29T06:55:50Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52467673132/job/162311512317",
+      "start": "2026-12-29T06:50:32Z",
+      "zweig": "ci/lernheft-kern-147a"
+    },
+    {
+      "lauf": 52468674096,
+      "zeit": "2026-12-29T07:06:03Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52468674096/job/162314798955",
+      "start": "2026-12-29T06:57:53Z",
+      "zweig": "ci/lernheft-kern-147b"
+    },
+    {
+      "lauf": 52471381970,
+      "zeit": "2026-12-29T07:17:20Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162323630566,
+          "schritt": [
+            "Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Die Ablaufprüfung findet den erwarteten Zugriff auf zwei leere Blätter nicht.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52471381970/job/162323630566"
+        }
+      ],
+      "start": "2026-12-29T07:16:47Z",
+      "zweig": "ci/lernplan-folgen-148a"
+    },
+    {
+      "lauf": 52471158252,
+      "zeit": "2026-12-29T07:21:38Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52471158252/job/162322901859",
+      "start": "2026-12-29T07:15:17Z",
+      "zweig": "ci/lernheft-kern-148a"
+    },
+    {
+      "lauf": 52472160759,
+      "zeit": "2026-12-29T07:27:24Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52472160759/job/162326183239",
+      "start": "2026-12-29T07:22:13Z",
+      "zweig": "ci/lernheft-kern-148b"
+    },
+    {
+      "lauf": 52474324636,
+      "zeit": "2026-12-29T07:42:45Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52474324636/job/162333251048",
+      "start": "2026-12-29T07:37:16Z",
+      "zweig": "ci/lernheft-kern-149a"
+    },
+    {
+      "lauf": 52476887306,
+      "zeit": "2026-12-29T08:03:02Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52476887306/job/162341686054",
+      "start": "2026-12-29T07:55:27Z",
+      "zweig": "ci/lernheft-kern-150a"
+    },
+    {
+      "lauf": 52204190914,
+      "zeit": "2026-12-29T08:20:51Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161432761965,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161432761965,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Vorübungen mit Hilfe, Fehlwahl, Kurzaufgabe, Modul und Neustart"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161432762179,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161432762292,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        },
+        {
+          "job": 161432762292,
+          "schritt": "Offene Swift-Pakete mit vollständiger Identitätsprüfung"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52204190914",
+      "start": "2026-12-28T01:43:00Z",
+      "zweig": "ci/ipad-voruebungen-86"
+    },
+    {
+      "lauf": 52481103410,
+      "zeit": "2026-12-29T08:23:56Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162355585215,
+          "schritt": [
+            "Bereiche ermitteln, gegen Git prüfen und Manipulationen verwerfen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Die Vorgabe von 708 Produktpfaden schlägt fehl.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52481103410/job/162355585215"
+        }
+      ],
+      "start": "2026-12-29T08:23:41Z",
+      "zweig": "ci/lernheft-spannen-151a"
+    },
+    {
+      "lauf": 52481070634,
+      "zeit": "2026-12-29T08:23:58Z",
+      "gruppe": "Prüfprogramm",
+      "teil": [
+        {
+          "job": 162355471690,
+          "schritt": [
+            "Zuordnung, Zeitabbruch und künstliche Ergebnisbäume prüfen"
+          ],
+          "gruppe": "Prüfprogramm",
+          "befund": "Erneuter Fehler beim separaten Zugriff auf die beiden leeren Blätter.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52481070634/job/162355471690"
+        }
+      ],
+      "start": "2026-12-29T08:23:28Z",
+      "zweig": "ci/lernplan-folgen-151a"
+    },
+    {
+      "lauf": 52480786188,
+      "zeit": "2026-12-29T08:27:09Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52480786188/job/162354539325",
+      "start": "2026-12-29T08:21:37Z",
+      "zweig": "ci/lernheft-kern-151a"
+    },
+    {
+      "lauf": 52484304725,
+      "zeit": "2026-12-29T08:52:15Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52484304725/job/162366347738",
+      "start": "2026-12-29T08:44:30Z",
+      "zweig": "ci/lernheft-kern-152a"
+    },
+    {
+      "lauf": 52210096100,
+      "zeit": "2026-12-29T08:59:47Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161451751800,
+          "schritt": "Betriebsprobe für Start, Heft, Wegwechsel, Lesetipp und Musik"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Bruchschritte mit Eingabe, Korrektur, Vergleich und neuer Aufgabe"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Bilderwörterbuch mit Sprachwechsel, Abdecken, Rückfrage und Schutz"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Vorübungen mit Hilfe, Fehlwahl, Kurzaufgabe, Modul und Neustart"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161451751800,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161451752205,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        },
+        {
+          "job": 161451752520,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161451752520,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52210096100",
+      "start": "2026-12-28T02:31:23Z",
+      "zweig": "ci/ipad-betrieb-89"
+    },
+    {
+      "lauf": 52488412939,
+      "zeit": "2026-12-29T09:15:55Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52488412939/job/162380145358",
+      "start": "2026-12-29T09:10:47Z",
+      "zweig": "ci/lernheft-kern-153a"
+    },
+    {
+      "lauf": 52489980172,
+      "zeit": "2026-12-29T09:27:47Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52489980172/job/162385404568",
+      "start": "2026-12-29T09:20:26Z",
+      "zweig": "ci/lernheft-kern-153b"
+    },
+    {
+      "lauf": 52493863697,
+      "zeit": "2026-12-29T09:49:52Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52493863697/job/162398535857",
+      "start": "2026-12-29T09:44:11Z",
+      "zweig": "ci/lernheft-kern-154a"
+    },
+    {
+      "lauf": 52494419635,
+      "zeit": "2026-12-29T09:56:01Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52494419635/job/162400403816",
+      "start": "2026-12-29T09:47:37Z",
+      "zweig": "ci/lernheft-kern-154b"
+    },
+    {
+      "lauf": 52495102245,
+      "zeit": "2026-12-29T10:00:11Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52495102245/job/162402686355",
+      "start": "2026-12-29T09:51:51Z",
+      "zweig": "ci/lernheft-kern-154c"
+    },
+    {
+      "lauf": 52327880419,
+      "zeit": "2026-12-29T10:05:56Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162410297106,
+          "schritt": "Jede der 239 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52327880419",
+      "start": "2026-12-28T15:38:02Z",
+      "zweig": "ci/ipad-wortkarten-116e"
+    },
+    {
+      "lauf": 52499508255,
+      "zeit": "2026-12-29T10:27:01Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52499508255/job/162417505377",
+      "start": "2026-12-29T10:18:37Z",
+      "zweig": "ci/lernheft-kern-155a"
+    },
+    {
+      "lauf": 52501535080,
+      "zeit": "2026-12-29T10:31:34Z",
+      "gruppe": "Inhalt",
+      "teil": [
+        {
+          "job": 162424412436,
+          "schritt": [
+            "Beide Lehrplanprofile gegen das Sichtprotokoll prüfen"
+          ],
+          "gruppe": "Inhalt",
+          "befund": "Die Prüfung der Lückensätze weist eine Änderungsangabe zurück.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52501535080/job/162424412436"
+        }
+      ],
+      "start": "2026-12-29T10:31:01Z",
+      "zweig": "ci/lernplan-folgen-155b"
+    },
+    {
+      "lauf": 52501215864,
+      "zeit": "2026-12-29T10:35:00Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52501215864/job/162423354794",
+      "start": "2026-12-29T10:29:06Z",
+      "zweig": "ci/lernheft-kern-155b"
+    },
+    {
+      "lauf": 52496577304,
+      "zeit": "2026-12-29T10:46:18Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162410403637,
+          "schritt": "Gerätebuild ohne Signatur für iPadOS prüfen"
+        },
+        {
+          "job": 162410403637,
+          "schritt": "Unsignierter Release-Build nur für den Simulator"
+        },
+        {
+          "job": 162432680569,
+          "schritt": "Jede der 290 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52496577304",
+      "start": "2026-12-29T10:01:00Z",
+      "zweig": "ci/ipad-rechenpaar-154c"
+    },
+    {
+      "lauf": 52503468238,
+      "zeit": "2026-12-29T10:50:39Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52503468238/job/162430982401",
+      "start": "2026-12-29T10:42:57Z",
+      "zweig": "ci/lernheft-kern-156a"
+    },
+    {
+      "lauf": 52505002605,
+      "zeit": "2026-12-29T10:57:54Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52505002605/job/162436244717",
+      "start": "2026-12-29T10:52:32Z",
+      "zweig": "ci/lernheft-kern-156b"
+    },
+    {
+      "lauf": 52505828443,
+      "zeit": "2026-12-29T11:06:10Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52505828443/job/162439081457",
+      "start": "2026-12-29T10:57:44Z",
+      "zweig": "ci/lernheft-kern-156c"
+    },
+    {
+      "lauf": 52509782270,
+      "zeit": "2026-12-29T11:21:51Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162452352037,
+          "schritt": [
+            "Testdefinitionen direkt aus der gebundenen Quelle lesen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Frühere Heftprüfung verändert.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52509782270/job/162452352037"
+        }
+      ],
+      "start": "2026-12-29T11:21:35Z",
+      "zweig": "ci/lernheft-probe-157a"
+    },
+    {
+      "lauf": 52509767938,
+      "zeit": "2026-12-29T11:26:46Z",
+      "gruppe": "Altstand",
+      "teil": [
+        {
+          "job": 162452302613,
+          "schritt": [
+            "Testdefinitionen direkt aus der gebundenen Quelle lesen",
+            "Swift-Grammatik, Xcode-Projekt und Werkzeuge"
+          ],
+          "gruppe": "Swift",
+          "befund": "Die statische Prüfung vermisst snapshot=saved in Phase0Session.swift.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52509767938/job/162452302613"
+        },
+        {
+          "job": 162452302964,
+          "schritt": [
+            "Gesonderter Abgleich aller 112 App-Werkzeugfälle",
+            "Originale CI-Prüfung mit unverändertem Testregister"
+          ],
+          "gruppe": "Altstand",
+          "befund": "App-Baum und Änderungsbeschreibung.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52509767938/job/162452302964"
+        }
+      ],
+      "start": "2026-12-29T11:21:29Z",
+      "zweig": "ci/lernheft-kern-157a"
+    },
+    {
+      "lauf": 52510293673,
+      "zeit": "2026-12-29T11:33:08Z",
+      "gruppe": "Altstand",
+      "teil": [
+        {
+          "job": 162454093346,
+          "schritt": [
+            "Swift-Grammatik, Xcode-Projekt und Werkzeuge"
+          ],
+          "gruppe": "Swift",
+          "befund": "Die statische Prüfung vermisst erneut snapshot=saved in Phase0Session.swift.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52510293673/job/162454093346"
+        },
+        {
+          "job": 162454093370,
+          "schritt": [
+            "Gesonderter Abgleich aller 112 App-Werkzeugfälle",
+            "Originale CI-Prüfung mit unverändertem Testregister"
+          ],
+          "gruppe": "Altstand",
+          "befund": "App-Baum und Änderungsbeschreibung.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52510293673/job/162454093370"
+        }
+      ],
+      "start": "2026-12-29T11:24:44Z",
+      "zweig": "ci/lernheft-kern-157b"
+    },
+    {
+      "lauf": 52511781252,
+      "zeit": "2026-12-29T11:39:37Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52511781252/job/162459082860",
+      "start": "2026-12-29T11:33:54Z",
+      "zweig": "ci/lernheft-kern-157c"
+    },
+    {
+      "lauf": 52513802614,
+      "zeit": "2026-12-29T11:52:27Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52513802614/job/162465828961",
+      "start": "2026-12-29T11:46:28Z",
+      "zweig": "ci/lernheft-kern-157d"
+    },
+    {
+      "lauf": 52515533929,
+      "zeit": "2026-12-29T12:03:56Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52515533929/job/162471686407",
+      "start": "2026-12-29T11:57:34Z",
+      "zweig": "ci/lernheft-kern-157e"
+    },
+    {
+      "lauf": 52516708277,
+      "zeit": "2026-12-29T12:11:18Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52516708277/job/162475628350",
+      "start": "2026-12-29T12:04:52Z",
+      "zweig": "ci/lernheft-kern-157f"
+    },
+    {
+      "lauf": 52520342448,
+      "zeit": "2026-12-29T12:33:10Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52520342448/job/162487907608",
+      "start": "2026-12-29T12:26:44Z",
+      "zweig": "ci/lernheft-kern-158a"
+    },
+    {
+      "lauf": 52524807382,
+      "zeit": "2026-12-29T12:59:09Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52524807382/job/162503066215",
+      "start": "2026-12-29T12:53:30Z",
+      "zweig": "ci/lernheft-kern-159a"
+    },
+    {
+      "lauf": 52528488021,
+      "zeit": "2026-12-29T13:23:37Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52528488021/job/162515558922",
+      "start": "2026-12-29T13:15:08Z",
+      "zweig": "ci/lernheft-kern-160a"
+    },
+    {
+      "lauf": 52530069791,
+      "zeit": "2026-12-29T13:30:57Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52530069791/job/162520935990",
+      "start": "2026-12-29T13:24:15Z",
+      "zweig": "ci/lernheft-kern-160b"
+    },
+    {
+      "lauf": 52533639885,
+      "zeit": "2026-12-29T13:52:50Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52533639885/job/162533206335",
+      "start": "2026-12-29T13:44:54Z",
+      "zweig": "ci/lernheft-kern-161a"
+    },
+    {
+      "lauf": 52534626788,
+      "zeit": "2026-12-29T13:57:22Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52534626788/job/162536583353",
+      "start": "2026-12-29T13:50:33Z",
+      "zweig": "ci/lernheft-kern-161b"
+    },
+    {
+      "lauf": 52200864841,
+      "zeit": "2026-12-29T13:58:08Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161422083574,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        },
+        {
+          "job": 161422083761,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161422083761,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Bericht und alle Ziffern nach der Korrektur in beiden Ausrichtungen prüfen"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Drehung und Laufzeitwarnungen auswerten"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161422083893,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52200864841",
+      "start": "2026-12-28T01:15:19Z",
+      "zweig": "ci/ipad-bildweg-84"
+    },
+    {
+      "lauf": 52213483907,
+      "zeit": "2026-12-29T14:03:09Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161462607326,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161462607326,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52213483907",
+      "start": "2026-12-28T02:59:37Z",
+      "zweig": "ci/ipad-wortkarte-90"
+    },
+    {
+      "lauf": 52192200605,
+      "zeit": "2026-12-29T14:13:09Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161394325497,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161394325916,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52192200605",
+      "start": "2026-12-28T00:04:25Z",
+      "zweig": "ci/ipad-tagesziele-79"
+    },
+    {
+      "lauf": 52539343649,
+      "zeit": "2026-12-29T14:17:10Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162552776980,
+          "schritt": [
+            "Testdefinitionen direkt aus der gebundenen Quelle lesen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Die Bestandsprüfung meldet eine widersprüchliche Sollidentität.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539343649/job/162552776980"
+        }
+      ],
+      "start": "2026-12-29T14:16:51Z",
+      "zweig": "ci/lernheft-probe-162a"
+    },
+    {
+      "lauf": 52539590836,
+      "zeit": "2026-12-29T14:24:02Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539590836/job/162553638067",
+      "start": "2026-12-29T14:18:12Z",
+      "zweig": "ci/lernheft-kern-162b"
+    },
+    {
+      "lauf": 52539325694,
+      "zeit": "2026-12-29T14:25:31Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52539325694/job/162552714808",
+      "start": "2026-12-29T14:16:45Z",
+      "zweig": "ci/lernheft-kern-162a"
+    },
+    {
+      "lauf": 52541102829,
+      "zeit": "2026-12-29T14:35:06Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52541102829/job/162558839503",
+      "start": "2026-12-29T14:26:28Z",
+      "zweig": "ci/lernheft-kern-162c"
+    },
+    {
+      "lauf": 52546412346,
+      "zeit": "2026-12-29T15:01:37Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52546412346/job/162577170635",
+      "start": "2026-12-29T14:55:36Z",
+      "zweig": "ci/lernheft-kern-163a"
+    },
+    {
+      "lauf": 52547230545,
+      "zeit": "2026-12-29T15:08:50Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52547230545/job/162580030739",
+      "start": "2026-12-29T15:00:11Z",
+      "zweig": "ci/lernheft-kern-163b"
+    },
+    {
+      "lauf": 52552895369,
+      "zeit": "2026-12-29T15:31:24Z",
+      "gruppe": "Inhalt",
+      "teil": [
+        {
+          "job": 162599630915,
+          "schritt": [
+            "Beide Lehrplanprofile gegen das Sichtprotokoll prüfen"
+          ],
+          "gruppe": "Inhalt",
+          "befund": "Die Übersicht weicht unter anderem beim Abschnitt Medien und Informatik ab.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52552895369/job/162599630915"
+        }
+      ],
+      "start": "2026-12-29T15:30:05Z",
+      "zweig": "ci/lernplan-folgen-164a"
+    },
+    {
+      "lauf": 52552145693,
+      "zeit": "2026-12-29T15:31:39Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52552145693/job/162596988639",
+      "start": "2026-12-29T15:26:01Z",
+      "zweig": "ci/lernheft-kern-164a"
+    },
+    {
+      "lauf": 52553815240,
+      "zeit": "2026-12-29T15:42:37Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52553815240/job/162602812295",
+      "start": "2026-12-29T15:34:52Z",
+      "zweig": "ci/lernheft-kern-164c"
+    },
+    {
+      "lauf": 52555929706,
+      "zeit": "2026-12-29T15:52:11Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52555929706/job/162610221962",
+      "start": "2026-12-29T15:46:09Z",
+      "zweig": "ci/lernheft-kern-164d"
+    },
+    {
+      "lauf": 52190474987,
+      "zeit": "2026-12-29T16:10:35Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161388757985,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161388757985,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161388758196,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161388758262,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52190474987",
+      "start": "2026-12-27T23:48:56Z",
+      "zweig": "ci/ipad-freifragen-78"
+    },
+    {
+      "lauf": 52195553150,
+      "zeit": "2026-12-29T16:15:52Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161405058148,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161405058148,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161405058460,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52195553150",
+      "start": "2026-12-28T00:31:55Z",
+      "zweig": "ci/ipad-wissensband-81"
+    },
+    {
+      "lauf": 52560872284,
+      "zeit": "2026-12-29T16:18:24Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52560872284/job/162627457209",
+      "start": "2026-12-29T16:12:21Z",
+      "zweig": "ci/lernheft-kern-165a"
+    },
+    {
+      "lauf": 52230939401,
+      "zeit": "2026-12-29T16:20:58Z",
+      "gruppe": "iPad",
+      "status": "ohne Zuteilung",
+      "fehler": [],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52230939401",
+      "start": "2026-12-28T05:21:48Z",
+      "zweig": "ci/ipad-eigenweg-96b"
+    },
+    {
+      "lauf": 52562615373,
+      "zeit": "2026-12-29T16:30:17Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52562615373/job/162633526765",
+      "start": "2026-12-29T16:21:32Z",
+      "zweig": "ci/lernheft-kern-165b"
+    },
+    {
+      "lauf": 52265452631,
+      "zeit": "2026-12-29T16:50:37Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161629244821,
+          "schritt": "Verdeckte Kurzaufgabe und Fensterplätze mit zwei getrennten Ergebnisprüfungen"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Einzelbefund · testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Beide Fälle zu Tagesziel und Station nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Einzelbefund · testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Beide Fälle zu Korrektur und Hausübung nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Einzelbefund · testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Eigene Erklärung, verdeckte Wortprobe und Textaufgabe nach Neustart"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Einzelbefund · testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Aufklappen, Stoppen, Kontrastwahl, Bruchstreifen und Stempel einzeln nachvollziehen"
+        },
+        {
+          "job": 161629244821,
+          "schritt": "Einzelbefund · testKontrastUrteilErstZumGeaendertenBild"
+        },
+        {
+          "job": 161629245188,
+          "schritt": "Antwortform in Hausaufgabe und Kurzaufgabe nach Neustart"
+        },
+        {
+          "job": 161629245188,
+          "schritt": "Einzelbefund · testAntwortformInHausaufgabeOhneAbgabeUeben"
+        },
+        {
+          "job": 161629245188,
+          "schritt": "Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit"
+        },
+        {
+          "job": 161629245188,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161629245188,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161629245188,
+          "schritt": "Einzelbefund · testPapierbrueckePlanUndBeobachtungBleibenGetrennt"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Zwei Fahrten und eigene Buchseite nach dem Neustart"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Einzelbefund · testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Vom Themenfilter in Luzern zur eigenen Probe mit Quelle"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Einzelbefund · testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Betriebsprobe für Start, Heft, Wegwechsel, Lesetipp und Musik"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161629245545,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52265452631",
+      "start": "2026-12-28T09:23:34Z",
+      "zweig": "ci/ipad-wiederaufnahme-106b"
+    },
+    {
+      "lauf": 52567618164,
+      "zeit": "2026-12-29T16:54:29Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52567618164/job/162650968446",
+      "start": "2026-12-29T16:48:27Z",
+      "zweig": "ci/lernheft-kern-166a"
+    },
+    {
+      "lauf": 52569105108,
+      "zeit": "2026-12-29T17:02:31Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52569105108/job/162656163979",
+      "start": "2026-12-29T16:56:34Z",
+      "zweig": "ci/lernheft-kern-166b"
+    },
+    {
+      "lauf": 52221957826,
+      "zeit": "2026-12-29T17:09:12Z",
+      "gruppe": "iPad",
+      "status": "unvollständig",
+      "fehler": [],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52221957826",
+      "start": "2026-12-28T04:08:55Z",
+      "zweig": "ci/ipad-kurzantwort-93c"
+    },
+    {
+      "lauf": 52502546318,
+      "zeit": "2026-12-29T17:14:16Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162432836005,
+          "schritt": "Gerätebuild ohne Signatur für iPadOS prüfen"
+        },
+        {
+          "job": 162432836005,
+          "schritt": "Unsignierter Release-Build nur für den Simulator"
+        },
+        {
+          "job": 162667438460,
+          "schritt": "Jede der 290 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52502546318",
+      "start": "2026-12-29T10:37:16Z",
+      "zweig": "ci/ipad-satzdiktat-155c"
+    },
+    {
+      "lauf": 52572569741,
+      "zeit": "2026-12-29T17:21:34Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52572569741/job/162668220460",
+      "start": "2026-12-29T17:15:10Z",
+      "zweig": "ci/lernheft-kern-167a"
+    },
+    {
+      "lauf": 52574261056,
+      "zeit": "2026-12-29T17:31:11Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52574261056/job/162674124976",
+      "start": "2026-12-29T17:24:20Z",
+      "zweig": "ci/lernheft-kern-167b"
+    },
+    {
+      "lauf": 52580512919,
+      "zeit": "2026-12-29T17:59:18Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162695940038,
+          "schritt": [
+            "Bereiche ermitteln, gegen Git prüfen und Manipulationen verwerfen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Die gemeinsame Prüfung von Stand und Baum scheitert.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580512919/job/162695940038"
+        }
+      ],
+      "start": "2026-12-29T17:58:53Z",
+      "zweig": "ci/lernheft-spannen-168b"
+    },
+    {
+      "lauf": 52579184786,
+      "zeit": "2026-12-29T17:59:59Z",
+      "gruppe": "Altstand",
+      "teil": [
+        {
+          "job": 162691296024,
+          "schritt": [
+            "Synthetische Stimme in Debug und Optimierung",
+            "Originale CI-Prüfung mit unverändertem Testregister"
+          ],
+          "gruppe": "Altstand",
+          "befund": "App-Baum und Änderungsbeschreibung.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52579184786/job/162691296024"
+        }
+      ],
+      "start": "2026-12-29T17:51:20Z",
+      "zweig": "ci/lernheft-kern-168a"
+    },
+    {
+      "lauf": 52580014826,
+      "zeit": "2026-12-29T18:01:54Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52580014826/job/162694195019",
+      "start": "2026-12-29T17:56:00Z",
+      "zweig": "ci/lernheft-kern-168b"
+    },
+    {
+      "lauf": 52214654367,
+      "zeit": "2026-12-29T18:29:15Z",
+      "gruppe": "iPad",
+      "status": "ohne Zuteilung",
+      "fehler": [],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52214654367",
+      "start": "2026-12-28T03:08:58Z",
+      "zweig": "ci/ipad-lesestellen-91"
+    },
+    {
+      "lauf": 52234687241,
+      "zeit": "2026-12-29T18:30:15Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161530204601,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161530204601,
+          "schritt": "Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit"
+        },
+        {
+          "job": 161530204601,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161530204601,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52234687241",
+      "start": "2026-12-28T05:50:33Z",
+      "zweig": "ci/ipad-wiederaufnahme-97d"
+    },
+    {
+      "lauf": 52586160810,
+      "zeit": "2026-12-29T18:36:39Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52586160810/job/162715502026",
+      "start": "2026-12-29T18:29:54Z",
+      "zweig": "ci/lernheft-kern-169a"
+    },
+    {
+      "lauf": 52521499889,
+      "zeit": "2026-12-29T18:44:33Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162724483807,
+          "schritt": "Jede der 294 Identitäten für diesen Versuch genau einmal abgleichen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52521499889",
+      "start": "2026-12-29T12:33:36Z",
+      "zweig": "ci/ipad-vertiefen-158a"
+    },
+    {
+      "lauf": 52581420402,
+      "zeit": "2026-12-29T18:48:15Z",
+      "gruppe": "iPad",
+      "status": "ohne Zuteilung",
+      "fehler": [],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52581420402",
+      "start": "2026-12-29T18:03:50Z",
+      "zweig": "ci/ipad-betrieb-168b"
+    },
+    {
+      "lauf": 52588262178,
+      "zeit": "2026-12-29T18:48:18Z",
+      "gruppe": "Altstand",
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417",
+      "start": "2026-12-29T18:41:25Z",
+      "zweig": "ci/lernheft-kern-169b"
+    },
+    {
+      "lauf": 52267923239,
+      "zeit": "2026-12-29T18:50:15Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161637406466,
+          "schritt": "Antwortform in Hausaufgabe und Kurzaufgabe nach Neustart"
+        },
+        {
+          "job": 161637406466,
+          "schritt": "Einzelbefund · testAntwortformInHausaufgabeOhneAbgabeUeben"
+        },
+        {
+          "job": 161637406466,
+          "schritt": "Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit"
+        },
+        {
+          "job": 161637406466,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239",
+      "start": "2026-12-28T09:38:34Z",
+      "zweig": "ci/ipad-wiederaufnahme-106c"
+    },
+    {
+      "lauf": 52228455546,
+      "zeit": "2026-12-29T18:53:15Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161510467397,
+          "schritt": "Verdeckte Kurzaufgabe und Fensterplätze mit zwei getrennten Ergebnisprüfungen"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Einzelbefund · testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Beide Fälle zu Tagesziel und Station nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Einzelbefund · testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Beide Fälle zu Korrektur und Hausübung nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Einzelbefund · testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Eigene Erklärung, verdeckte Wortprobe und Textaufgabe nach Neustart"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Aufklappen, Stoppen, Kontrastwahl, Bruchstreifen und Stempel einzeln nachvollziehen"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Betriebsprobe für Start, Heft, Wegwechsel, Lesetipp und Musik"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Bruchschritte mit Eingabe, Korrektur, Vergleich und neuer Aufgabe"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161510467397,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        },
+        {
+          "job": 161510467851,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161510467851,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52228455546",
+      "start": "2026-12-28T05:02:13Z",
+      "zweig": "ci/ipad-bewegung-95c"
+    },
+    {
+      "lauf": 52225571153,
+      "zeit": "2026-12-29T19:00:16Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161501278068,
+          "schritt": "Verdeckte Kurzaufgabe und Fensterplätze mit zwei getrennten Ergebnisprüfungen"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Einzelbefund · testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Beide Fälle zu Tagesziel und Station nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Einzelbefund · testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Beide Fälle zu Korrektur und Hausübung nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Einzelbefund · testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Eigene Erklärung, verdeckte Wortprobe und Textaufgabe nach Neustart"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Aufklappen, Stoppen, Kontrastwahl, Bruchstreifen und Stempel einzeln nachvollziehen"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Betriebsprobe für Start, Heft, Wegwechsel, Lesetipp und Musik"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Bericht und alle Ziffern nach der Korrektur in beiden Ausrichtungen prüfen"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Drehung und Laufzeitwarnungen auswerten"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161501278068,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52225571153",
+      "start": "2026-12-28T04:38:01Z",
+      "zweig": "ci/ipad-schreibblatt-94c"
+    },
+    {
+      "lauf": 52594423354,
+      "zeit": "2026-12-29T19:18:28Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162743957149,
+          "schritt": [
+            "Bereiche ermitteln, gegen Git prüfen und Manipulationen verwerfen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Die gemeinsame Prüfung von 2’186 Einträgen, 21 Bestandsgruppen und Indexprüfsumme scheitert.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52594423354/job/162743957149"
+        }
+      ],
+      "start": "2026-12-29T19:16:01Z",
+      "zweig": "ci/lernplan-deutsch-170c"
+    },
+    {
+      "lauf": 52236849162,
+      "zeit": "2026-12-29T19:52:32Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161537024865,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Beide Fälle zu Tagesziel und Station nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Einzelbefund · testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Beide Fälle zu Korrektur und Hausübung nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Einzelbefund · testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Eigene Erklärung, verdeckte Wortprobe und Textaufgabe nach Neustart"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Aufklappen, Stoppen, Kontrastwahl, Bruchstreifen und Stempel einzeln nachvollziehen"
+        },
+        {
+          "job": 161537024865,
+          "schritt": "Einzelbefund · testKontrastUrteilErstZumGeaendertenBild"
+        },
+        {
+          "job": 161537024866,
+          "schritt": "Betriebsprobe für Start, Heft, Wegwechsel, Lesetipp und Musik"
+        },
+        {
+          "job": 161537024866,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161537024866,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52236849162",
+      "start": "2026-12-28T06:07:30Z",
+      "zweig": "ci/ipad-wiederaufnahme-98"
+    },
+    {
+      "lauf": 52604099367,
+      "zeit": "2026-12-29T20:12:54Z",
+      "gruppe": "Inhalt",
+      "teil": [
+        {
+          "job": 162777265800,
+          "schritt": [
+            "Heftlösung, gestufte Hilfe und Berichte je Kanton und Code prüfen"
+          ],
+          "gruppe": "Inhalt",
+          "befund": "Die Vergleichsaufgabe anders0 zu MA.1.B.2.f in Bern erhält ein abweichendes Urteil.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52604099367/job/162777265800"
+        }
+      ],
+      "start": "2026-12-29T20:11:03Z",
+      "zweig": "ci/lernheft-antwortbelege-173a"
+    },
+    {
+      "lauf": 52218292519,
+      "zeit": "2026-12-29T20:13:39Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161477972047,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161477972047,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52218292519",
+      "start": "2026-12-28T03:38:04Z",
+      "zweig": "ci/ipad-fragehilfe-92c"
+    },
+    {
+      "lauf": 52606066366,
+      "zeit": "2026-12-29T20:24:13Z",
+      "gruppe": "Swift",
+      "teil": [
+        {
+          "job": 162783983627,
+          "schritt": [
+            "Echte Swift-Pakete und beide XML-Berichte"
+          ],
+          "gruppe": "Swift",
+          "befund": "Der Swift-Compiler meldet falsche Argumentnamen in Stationsweg.swift.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52606066366/job/162783983627"
+        },
+        {
+          "job": 162783983796,
+          "schritt": [
+            "Unverändertes Swift-Paket und öffentliche Schnittstellen"
+          ],
+          "gruppe": "Swift",
+          "befund": "Der zweite Paketbau endet mit Code 1. Die letzte Protokollzeile nennt keinen Einzelgrund.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52606066366/job/162783983796"
+        }
+      ],
+      "start": "2026-12-29T20:21:58Z",
+      "zweig": "ci/lernheft-fassungen-174a"
+    },
+    {
+      "lauf": 52606475129,
+      "zeit": "2026-12-29T20:26:19Z",
+      "gruppe": "Bestand",
+      "teil": [
+        {
+          "job": 162785375653,
+          "schritt": [
+            "Bereiche ermitteln, gegen Git prüfen und Manipulationen verwerfen"
+          ],
+          "gruppe": "Bestand",
+          "befund": "Die gemeinsame Prüfung von 2’249 Einträgen, 21 Bestandsgruppen und Indexprüfsumme scheitert.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52606475129/job/162785375653"
+        }
+      ],
+      "start": "2026-12-29T20:24:15Z",
+      "zweig": "ci/lernplan-fassungen-174a"
+    },
+    {
+      "lauf": 52606590123,
+      "zeit": "2026-12-29T20:33:00Z",
+      "gruppe": "Swift",
+      "teil": [
+        {
+          "job": 162785767761,
+          "schritt": [
+            "Echte Swift-Pakete und beide XML-Berichte"
+          ],
+          "gruppe": "Swift",
+          "befund": "Elf Beanstandungen in der Prüfung kontrollhilfeUndZweitauftragBleibenFuerJedenEintragGetrennt.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52606590123/job/162785767761"
+        }
+      ],
+      "start": "2026-12-29T20:24:54Z",
+      "zweig": "ci/lernheft-fassungen-174b"
+    },
+    {
+      "lauf": 52274175023,
+      "zeit": "2026-12-29T21:09:48Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161658215701,
+          "schritt": "Offene Swift-Pakete mit vollständiger Identitätsprüfung"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52274175023",
+      "start": "2026-12-28T10:17:18Z",
+      "zweig": "ci/ipad-wiederaufnahme-107d"
+    },
+    {
+      "lauf": 52260370210,
+      "zeit": "2026-12-29T21:14:20Z",
+      "gruppe": "iPad",
+      "status": "ohne Zuteilung",
+      "fehler": [],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52260370210",
+      "start": "2026-12-28T08:51:31Z",
+      "zweig": "ci/ipad-wiederaufnahme-105b"
+    },
+    {
+      "lauf": 52251671266,
+      "zeit": "2026-12-29T21:14:48Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161584158933,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Beide Fälle zu Tagesziel und Station nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Einzelbefund · testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Beide Fälle zu Korrektur und Hausübung nach Namen und Ergebnis kontrollieren"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Einzelbefund · testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Eigene Erklärung, verdeckte Wortprobe und Textaufgabe nach Neustart"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Einzelbefund · testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Aufklappen, Stoppen, Kontrastwahl, Bruchstreifen und Stempel einzeln nachvollziehen"
+        },
+        {
+          "job": 161584158933,
+          "schritt": "Einzelbefund · testKontrastUrteilErstZumGeaendertenBild"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52251671266",
+      "start": "2026-12-28T07:53:40Z",
+      "zweig": "ci/ipad-wiederaufnahme-103"
+    },
+    {
+      "lauf": 52245342943,
+      "zeit": "2026-12-29T21:16:49Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161564007005,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161564007005,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161564007071,
+          "schritt": "Frei zeichnen und gesperrter Bericht nach Ablauf der Lernzeit"
+        },
+        {
+          "job": 161564007071,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161564007071,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52245342943",
+      "start": "2026-12-28T07:09:16Z",
+      "zweig": "ci/ipad-wiederaufnahme-101b"
+    },
+    {
+      "lauf": 52202418245,
+      "zeit": "2026-12-29T21:28:47Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 161427064924,
+          "schritt": "Release-Einstellungen und Gegenproben für den Gerätebuild"
+        },
+        {
+          "job": 161427064924,
+          "schritt": "Doppeltipp mit verzögerter Tonspur im Speicher prüfen"
+        },
+        {
+          "job": 161427065177,
+          "schritt": "Alle Speicher- und Oberflächentests auf dem Simulator"
+        },
+        {
+          "job": 161427065177,
+          "schritt": "Jede iPad-Identität und alle Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Wiederaufnahme · Bild und Klasse"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Bildwort, Hilfen nach Neustart, Zählpunkte und Kantonswechsel"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Uhrzeit, Geld, Masse, negativer Wert und Übungsweg ohne Erkennung"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Tagesziel mit Übungsweg und Rückblick über Neustart"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Schreibprobe, ganze Rückfrage, Mars und Quellenwechsel"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Rückfrage nach Neustart, Lesefenster und Tipp"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Tagesziel über Neustart, freie Wahl und Wechsel zur Station"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Kurzaufgabe mit Korrektur nach Neustart und flüchtige Hausübung"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Getrennte Lesehilfen und Wahl im Grundpaar"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Offline nachfragen, Quellenbezug und private Angaben"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Sachaufgabe mit Neustart, eigene Teilrechnung und Stempelfolge"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Beide Lesetipps auf Laufzeitwarnungen prüfen"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Zusatzfragen, Wechsel, Stufensuche, Übungswunsch und Medienaufgabe"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Werkmappe, Kontrast und Papierbrücke"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Neue Rechnung, Bruchstreifen, eigene Klangfolgen und Neustart"
+        },
+        {
+          "job": 161427065434,
+          "schritt": "Sachlexikon, Forscherheft, Wasserbecken und Sportpläne auf dem iPad"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52202418245",
+      "start": "2026-12-28T01:28:02Z",
+      "zweig": "ci/ipad-weiterlernen-85"
+    },
+    {
+      "lauf": 52589571726,
+      "zeit": "2026-12-29T21:32:27Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162727241949,
+          "schritt": "Alle vier Betriebsproben am frisch gebauten Projekt ausführen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589571726",
+      "start": "2026-12-29T18:48:42Z",
+      "zweig": "ci/ipad-betrieb-169b"
+    },
+    {
+      "lauf": 52621810029,
+      "zeit": "2026-12-29T21:53:57Z",
+      "gruppe": "Inhalt",
+      "teil": [
+        {
+          "job": 162837959830,
+          "schritt": [
+            "Jahresaufträge und Forscherfälle durchrechnen"
+          ],
+          "gruppe": "Inhalt",
+          "befund": "Die Aufgabenansicht lieferte 900 statt der fest erwarteten 898.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52621810029/job/162837959830"
+        }
+      ],
+      "start": "2026-12-29T21:53:25Z",
+      "zweig": "ci/lernplan-quellenfragen-178a"
+    },
+    {
+      "lauf": 52601986825,
+      "zeit": "2026-12-29T22:26:34Z",
+      "gruppe": "iPad",
+      "status": "Schrittfehler",
+      "fehler": [
+        {
+          "job": 162826003226,
+          "schritt": "Alle vier Betriebsproben am frisch gebauten Projekt ausführen"
+        }
+      ],
+      "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52601986825",
+      "start": "2026-12-29T19:59:06Z",
+      "zweig": "ci/ipad-fachhilfe-mess-172a"
+    },
+    {
+      "lauf": 52627544905,
+      "zeit": "2026-12-29T22:28:57Z",
+      "gruppe": "Inhalt",
+      "teil": [
+        {
+          "job": 162857402618,
+          "schritt": [
+            "Jahresaufträge und Forscherfälle durchrechnen"
+          ],
+          "gruppe": "Inhalt",
+          "befund": "Die Aufgabenansicht lieferte 904 statt der fest erwarteten 900.",
+          "nachweis": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52627544905/job/162857402618"
+        }
+      ],
+      "start": "2026-12-29T22:28:18Z",
+      "zweig": "ci/lernplan-bildweg-180a-ansicht"
+    }
+  ],
+  "freigabe": false,
+  "starttag": {
+    "Altstand": {
+      "28": 1,
+      "29": 83
+    },
+    "iPad": {
+      "28": 32,
+      "29": 6
+    },
+    "Prüfprogramm": {
+      "28": 0,
+      "29": 8
+    },
+    "Bestand": {
+      "28": 0,
+      "29": 7
+    },
+    "Swift": {
+      "28": 0,
+      "29": 3
+    },
+    "Inhalt": {
+      "28": 0,
+      "29": 5
+    }
+  }
+}

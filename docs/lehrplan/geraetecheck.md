@@ -2,6 +2,14 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Start der iPad-Prüfungen für d8ce758 · 30. Dezember 2026
+
+[Auswertung](startbefund-d8ce758.md) · [48 frühere UI-Fälle](startbefund-d8ce758.json)
+
+Beim ersten Start mit frischer synthetischer Kennung Vordergrund und freigegebenes Profil getrennt prüfen. Der Einstieg muss eindeutig und ohne Wischen antippbar sein. Nach dem Öffnen muss die Klassenauswahl erscheinen. Zusätzlich den Fall ohne Texterkennung und den Neustart mit bereits begonnener Aufgabe prüfen. Eine fortgesetzte Aufgabe zählt nur mit passender bisheriger Kennung. Bei einem Fehler ausschliesslich die erreichte Stufe und die betroffene Taste festhalten. Keine Profiltexte erfassen.
+
+Um 07:15:52 UTC waren noch 5 ältere iPad-Aufträge offen. Der [neue Ablauf](../../steuerung/werkzeuge/lernreise/sammelprobe/iPad.md) wurde lokal geprüft. Für d8ce758 wurde kein Apple-Lauf gestartet. Alle 318 Apple-Tests, die unabhängige Prüfung mit getrennten Berechtigungen und der von Apple verarbeitete signierte interne TestFlight-Build für diesen Stand bleiben offen.
+
 ## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
 
 [Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](lernwegwechsel-d8ce758.md)

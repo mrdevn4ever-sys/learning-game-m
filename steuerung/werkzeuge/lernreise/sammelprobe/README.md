@@ -27,3 +27,7 @@ Die beiden Jobs namens `teilprobe` bleiben vollständig erhalten. Der Job aus de
 ## Lokaler Befund für ae3a394
 
 Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei tatsächlichen Vorlagen enthielt acht Jobs. Alle 54 Shellblöcke bestanden die Syntaxprüfung mit `bash -n`. Bei einem zweiten Aufruf mit eingetragenem Zweig blieb die Ausgabe leer. Die Zusammenführung wurde ausschliesslich lokal geprüft. Es gibt keinen zusätzlichen GitHub-Lauf dafür.
+
+## iPad
+
+Für d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
