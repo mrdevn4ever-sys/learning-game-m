@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
+
+[Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](sprachtermine-9e4e2c9.md)
+
+Offene Bedienproben mit synthetischen Profilen. Jeweils Hochformat, Querformat, grosse Schrift, VoiceOver, Tastatur, Offlinebetrieb und Rückkehr aus dem Hintergrund prüfen.
+
+1. Luzern, Klasse 3, Englisch. Beim Satzbau FS1E.1.A.1.a Satz 1 beenden, App beenden und neu öffnen. Unter «Hier weitermachen» Satz 2 öffnen. Die Vorlage bleibt verdeckt. Ohne Abgabe schliessen, über «Heute» denselben Satz öffnen und abschliessen. Beide offenen Zeilen müssen verschwinden.
+2. Französisch, Klasse 6. Für Nachricht 1 nur das Beispiel ansehen. Bei Nachricht 2 den genauen Ort, Tag und die Zeit ohne Hilfe richtig weitergeben. Nur Nachricht 2 bekommt eine Frist von drei Tagen. Wiederholung später einzeln öffnen. Ein Wechsel in ein anderes Bildprofil darf keinen Termin mitnehmen.
+3. Beim Hausblatt einen eigenen Rechenweg vormerken, danach eine Geschichte auswählen. Ersetzen abbrechen, den alten Auftrag wiederherstellen und den Weg zurückholen. Dann bewusst ersetzen. Texte und Skizze bleiben gleich. Bei einer veralteten Rückfrage darf kein anderer Weg übernommen werden.
+4. «I do not need a ruler.» und «I don’t need a ruler.» mit dem bejahenden Beispiel vergleichen. Den Hinweis zur Verneinung prüfen. Anschliessend Messwerte der Technikkarte zum Materialverbrauch lesen und vorlesen lassen. Ansage, Einheiten, Komma und Antwortreihenfolge mit der sichtbaren Karte vergleichen.
+
 ## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
 
 [Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](lerntermine-8454ea7.md)

@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
+
+[Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](../lehrplan/sprachtermine-9e4e2c9.md)
+
+Die Wiederholung verwendet vorhandene Einträge des Sprachjournals. Kanton, Serie, Position und Index des Erstvergleichs trennen die Termine. Entwurf und Audio werden für diese Planung nicht gespeichert. Ein Start der Wiedergabe belegt kein Zuhören. Der zweite Satz verwendet die vorhandene Satznummer. Der Hinweis in der Liste enthält keine eingegebene Antwort.
+
+Ein vorgemerkter Rechenweg bleibt vorübergehend in der offenen Ansicht. Das Ersetzen löscht den Vorschlag erst nach Bestätigung. Schutz, Bildprofil und Seite werden nochmals geprüft. Die gesprochenen Masse entstehen aus dem vorhandenen Kartentext. Für alle diese Änderungen gibt es keine neue Übertragung und keine neue Datei pro Kind.
+
 ## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
 
 [Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](../lehrplan/lerntermine-8454ea7.md)

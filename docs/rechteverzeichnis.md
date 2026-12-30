@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
+
+[Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](lehrplan/sprachtermine-9e4e2c9.md)
+
+Eigene deutsche Hinweise zum Wiederholen einzelner Nachrichten, zum zweiten Satz und zum Ersetzen eines vorgemerkten Rechenwegs. Die englischen Prüfsätze, die Regeln für Verneinungen und die ausgeschriebenen Masse wurden im Projekt erstellt. Vorhandene Nachrichten und lokale Systemstimmen bleiben in Verwendung. Keine zusätzlichen Bilder, Tondateien, Schriftarten oder fremden Lehrmittel.
+
 ## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
 
 [Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](lehrplan/lerntermine-8454ea7.md)

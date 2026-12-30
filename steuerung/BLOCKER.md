@@ -1,5 +1,11 @@
 # Blocker
 
+## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
+
+[Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](../docs/lehrplan/sprachtermine-9e4e2c9.md)
+
+Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 9e4e2c9 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen. Die vier erforderlichen Prüfungen auf dem Hauptzweig umfassen weiterhin die Sperre zu drei archivierten Fehlversuchen. Die [älteren Apple-Läufe](../docs/lehrplan/sprachtermine-9e4e2c9.md#apple-und-betrieb) gehören zu anderen Ständen. Ein abgebrochener Lauf ohne ausgeführten Prüfschritt liefert kein Resultat für die App. Die [abgewiesenen Prüfnamen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52678579839/job/163026856424) sind für 9e4e2c9 korrigiert.
+
 ## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
 
 [Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](../docs/lehrplan/lerntermine-8454ea7.md)

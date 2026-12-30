@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
+
+[Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](../docs/lehrplan/sprachtermine-9e4e2c9.md)
+
+Nachrichten erscheinen einzeln unter «Heute». Der zweite Satz ist auch unter «Hier weitermachen» erreichbar. Ein vorgemerkter Rechenweg wird vor dem Ersetzen geschützt. [2’265 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52678764159/job/163027469278) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52678966290/job/163028141240) bestanden.
+
+Als Nächstes das Ergebnis der [neun eingereihten Proben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52680196858) auswerten, die [iPad-Fälle](../docs/lehrplan/geraetecheck.md) für 9e4e2c9 prüfen und die offenen Zugangswege anhand des tatsächlichen Geräteprotokolls untersuchen. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 9e4e2c9 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Bei einer offenen Aufgabe weiterlernen und eine Antwort nachprüfen · 30. Dezember 2026
 
 [Produkt 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8454ea7da93c004d6a6812c7a712dc3f2cb1be8d) · [Prüfergebnisse](../docs/lehrplan/lerntermine-8454ea7.md)
