@@ -29,6 +29,8 @@ class Bestand(unittest.TestCase):
         self.plan = dict(env=env, jobs=jobs)
         for name in ("inventar", "antwortfolgen"):
             jobs[name]["steps"].append({"run": 'if zahlen != {"packages": 1, "swiftdata": 1, "ui": 1}:'})
+            jobs[name]["steps"].append({
+                "run": "python -I -B steuerung/werkzeuge/lernreise/test_registered_ui.py 1"})
         jobs["bereiche"]["steps"].append({
             "run": 'PYTHONPATH=. python -B "$q/erhaltung.py" "$PRODUKT" --inventar "' + self.hash +
                    '" > "$RUNNER_TEMP/erhaltung.json"'})
@@ -48,6 +50,67 @@ class Bestand(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Testanzahl"):
                     self.auswerten()
             block[0]["run"] = alt
+
+    def test_registrierung_in_beiden_auftraegen(self):
+        for name in ("inventar", "antwortfolgen"):
+            schritt = self.plan["jobs"][name]["steps"][1]
+            alt = schritt["run"]
+            for fehler in ("", alt[:-1] + "2", alt + "\n" + alt, alt + " || true",
+                           "# " + alt, alt.replace(" -I", "")):
+                with self.subTest(auftrag=name, aufruf=fehler):
+                    schritt["run"] = fehler
+                    with self.assertRaisesRegex(ValueError, "UI-Registrierung.*" + name):
+                        self.auswerten()
+            schritt["run"] = alt
+            self.assertEqual(self.auswerten()[-1], "1")
+
+    def test_unittest_bleibt_ein_eigener_schritt(self):
+        self.plan["jobs"]["inventar"]["steps"].append({
+            "run": "python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_registered_ui.py'"})
+        self.assertEqual(self.auswerten()[-1], "1")
+
+    def einzelne_vorlage(self):
+        from test_buendeln import beispiel
+        plan = bestand.lesen(beispiel(bestand.KERN, self.stand).decode())
+        job = plan["jobs"]["inventar"]
+        plan["jobs"] = {"inventar": job}
+        job["steps"].extend(self.plan["jobs"]["inventar"]["steps"])
+        return yaml.safe_dump(plan, sort_keys=False).encode()
+
+    def test_einzelvorlage_prueft_anzahl_quelle_und_paketlauf(self):
+        roh = self.einzelne_vorlage()
+        summe = sha256(roh).hexdigest()
+        self.assertEqual(bestand.prüfe_einzeln(roh, summe, self.daten, self.stand), self.auswerten())
+        for alt, neu in [(b".py 1", b".py 2"), (b'"ui": 1', b'"ui": 2'),
+                         (b".py 1", b".py 1 || true"), (b"--xunit-output", b"--ignorieren")]:
+            fremd = roh.replace(alt, neu)
+            self.assertNotEqual(roh, fremd)
+            with self.subTest(alt=alt, neu=neu), self.assertRaises(ValueError):
+                bestand.prüfe_einzeln(fremd, sha256(fremd).hexdigest(), self.daten, self.stand)
+        with self.assertRaisesRegex(ValueError, "Produktstand"):
+            bestand.prüfe_einzeln(roh, summe, self.daten, "3" * 40)
+        with self.assertRaisesRegex(ValueError, "Eingabe"):
+            bestand.prüfe_einzeln(roh, "0" * 64, self.daten, self.stand)
+
+    def test_einzelvorlage_liefert_keinen_gesamtbefund(self):
+        with TemporaryDirectory() as d:
+            plan, daten = Path(d) / "plan.yml", Path(d) / "inventar.json"
+            roh = self.einzelne_vorlage()
+            plan.write_bytes(roh)
+            daten.write_text(json.dumps(self.daten), encoding="utf-8")
+            cmd = [sys.executable, "-B", bestand.__file__, str(plan), str(daten), self.stand]
+            extra = ["--einzel-summe", sha256(roh).hexdigest()]
+            gut = subprocess.run(cmd + extra, check=True, capture_output=True)
+            self.assertEqual(gut.stdout.decode(), "EINZELBESTAND-V1 " + " ".join(self.auswerten()) + "\n")
+            for parameter in ([], ["--einzel-summe", ""]):
+                fehler = subprocess.run(cmd + parameter, capture_output=True)
+                self.assertNotEqual(fehler.returncode, 0)
+                self.assertEqual(fehler.stdout, b"")
+            gesamt = yaml.safe_dump(self.plan).encode()
+            plan.write_bytes(gesamt)
+            fehler = subprocess.run(cmd + ["--einzel-summe", sha256(gesamt).hexdigest()], capture_output=True)
+            self.assertNotEqual(fehler.returncode, 0)
+            self.assertEqual(fehler.stdout, b"")
 
     def test_gleiche_anzahl_fremde_definition(self):
         self.daten["ui"]["definitions"][0]["definitionSha256"] = "4"*64

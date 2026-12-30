@@ -27,13 +27,17 @@ Für die Vorlage mit genau einem Job `inventar` die vorhandenen und geplanten Zw
 ```sh
 python3 -B steuerung/werkzeuge/lernreise/sammelprobe/einzelprobe.py "$VORLAGE" \
     --geprueft "$SUMME" --zweige "$LISTE" --vorher "$VORHER"
+python3 -B steuerung/werkzeuge/lernreise/sammelprobe/bestand.py "$VORLAGE" "$INVENTAR" "$STAND" \
+    --einzel-summe "$SUMME"
 ```
+
+Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme und den Paketbefehl. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
 
 Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung. Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
 
 ## Testbestand vor dem Start vergleichen
 
-Der [lokale Abgleich](bestand.py) liest den gebündelten Ablauf und das mit der Projektfunktion `phase0_snapshot.inventory()` für dieselben Quellen ermittelte Testinventar. Er prüft beide Zahlenvorgaben, Dateizugehörigkeit und Kennungen der drei Gruppen sowie die Prüfsumme im Bereichsabgleich. Auch eine Änderung an einer einzelnen Definition bei unveränderter Anzahl muss zum neuen Inventar passen.
+Der [lokale Abgleich](bestand.py) liest den gebündelten Ablauf und das mit der Projektfunktion `phase0_snapshot.inventory()` für dieselben Quellen ermittelte Testinventar. Er prüft beide Zahlenvorgaben, Dateizugehörigkeit und Kennungen der drei Gruppen sowie die Prüfsumme im Bereichsabgleich. In den Aufträgen `inventar` und `antwortfolgen` muss ausserdem je ein direkter Aufruf von `test_registered_ui.py` mit der aktuellen Anzahl der UI-Fälle stehen. Jeder Aufruf enthält eine eigene Zahl. Der Vergleich erkennt eine veraltete Angabe bereits vor dem Start. Auch eine Änderung an einer einzelnen Definition bei unveränderter Anzahl muss zum neuen Inventar passen.
 
 Im sauberen Produkt-Checkout mit den bereits installierten Abhängigkeiten aus `produkt/werkzeuge/ci/phase0-requirements.txt` ausführen. Die Vorlage und das Arbeitsverzeichnis für die Messung liegen ausserhalb des Checkouts. Das lesende Hilfsprogramm kann aus einer getrennten Werkzeugkopie stammen.
 

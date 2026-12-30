@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "ba9ea062078e2a2f747af4a418a09e449751ac84"
-INVENTAR = "cd723628d1af75bae88c4b03dc611812ef848a408a4944a97a2f29b7f1b1d94e"
-ANZAHL = {"packages": 2424, "swiftdata": 57, "ui": 265}
+STAND = "775827cc498714f7cfccf4585a687d1f4a9487e7"
+INVENTAR = "9a323e4ab690936ba32456ed1b92d7245411bf236f1fdc3d635ac5edb276f893"
+ANZAHL = {"packages": 2430, "swiftdata": 57, "ui": 266}
 BISHER = 9
 FOLGEN = BISHER + 3
 GRUPPEN = ("swiftdata", "ui")
@@ -121,6 +121,7 @@ TONPROBEN = (
     "ChnobelTests.TonpfadTests.fragewortUndBindewortGetrenntBuchstabiert",
     "ChnobelTests.TonpfadTests.haltenUndSilbenAlsVerschiedeneAnweisungen",
 )
+ZIFFERNFELD = "ChnobelUITests.ReiseheftUITests.testZweitesFeldEntfernenUndErsteZifferBehalten"
 JAHRESVERGLEICH = "ChnobelUITests.LernmaterialUITests.testJahresvergleichMitAusgangsbildernNachNeustart"
 NEUE_TONPROBEN = (
     "ChnobelTests.TonpfadTests.uebergabeZwischenVorlesetasten",
@@ -286,7 +287,9 @@ def verteilen(daten):
              "Testprofile unvollständig oder doppelt")
     jahresvergleich = [r for r in soll["ui"] if r["id"] == JAHRESVERGLEICH]
     verlange(len(jahresvergleich) == 1, "Jahresvergleich fehlt oder ist doppelt")
-    gebundene_ui = (jahresvergleich + sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
+    ziffernfeld = [r for r in soll["ui"] if r["id"] == ZIFFERNFELD]
+    verlange(len(ziffernfeld) == 1, "Ziffernfeld fehlt oder ist doppelt")
+    gebundene_ui = (jahresvergleich + ziffernfeld + sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
                     + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder + fachwahl + skizzen + rueckwege + schreibproben + testprofile)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
@@ -313,7 +316,7 @@ def verteilen(daten):
 
     # Zuerst die zwei Abbrüche getrennt verteilen. Die drei Gruppen
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
-    grenze = (ANZAHL["ui"] - len(jahresvergleich) - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
+    grenze = (ANZAHL["ui"] - len(jahresvergleich) - len(ziffernfeld) - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
               - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE)
               - len(SCHREIBSTART) - len(ZAEHLBILDER) - len(FACHWAHL) - len(HAUSSKIZZEN) - len(RUECKWEGE) - len(SCHREIBPROBEN) - len(TESTPROFILE) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
@@ -417,7 +420,7 @@ def verteilen(daten):
     stimmenwahl = verlegen(2, "swiftdata", (STIMMENWAHL,))
     zehn = verlegen(10, "ui", NACHRICHTEN[8:14])
     elf = verlegen(11, "ui", NACHRICHTEN[14:21])
-    folgen.append({"swiftdata": stimmenwahl + neue_töne, "ui": zehn + elf + jahresvergleich})
+    folgen.append({"swiftdata": stimmenwahl + neue_töne, "ui": zehn + elf + jahresvergleich + ziffernfeld})
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")

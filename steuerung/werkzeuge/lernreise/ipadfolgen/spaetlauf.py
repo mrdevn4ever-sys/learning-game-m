@@ -43,7 +43,7 @@ def nachtrag():
     alle = {r["id"]: i for i, f in enumerate(plan, 1) for r in expected_rows(f["ui"])}
     nativ = [r["name"] for f in plan for r in expected_rows(f["swiftdata"])
              if r["id"] not in TONPROBEN + HEFTSTART + NEUE_TONPROBEN]
-    verlange(len(alle) == 265 and len(plan) == 12 and set(a) | set(b) <= set(alle), "UI-Kennungen")
+    verlange(len(alle) == 266 and len(plan) == 12 and set(a) | set(b) <= set(alle), "UI-Kennungen")
     verlange(len(alt["nativ"]) == 46 and Counter(alt["nativ"]) == Counter(nativ), "Native Kennungen")
     gemeinsam = set(a) & set(b)
     beide = {k for k in gemeinsam if a[k] == b[k] == "failed"}

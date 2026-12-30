@@ -173,7 +173,7 @@ class Folgen(unittest.TestCase):
 
     def test_zwoelfte_folge_und_jeder_ihrer_faelle_sind_pflicht(self):
         self.assertEqual(FOLGEN, 12)
-        self.assertEqual(sammeln(self.daten, KONTEXT, self.jobs), {"swiftdata": 57, "ui": 265})
+        self.assertEqual(sammeln(self.daten, KONTEXT, self.jobs), {"swiftdata": 57, "ui": 266})
         jobs = deepcopy(self.jobs)
         del jobs["folge12"]
         with self.assertRaisesRegex(ValueError, "Falsche Jobliste"):
@@ -300,7 +300,7 @@ class Folgen(unittest.TestCase):
                     jobs[f"folge{i}"] = {"result": "success", "outputs": {"beleg": zeilen[-1][6:]}}
                 os.environ["FOLGENBELEGE"] = json.dumps(jobs)
                 ausfuehren(0)
-                self.assertIn("{'swiftdata': 57, 'ui': 265}", bericht.getvalue())
+                self.assertIn("{'swiftdata': 57, 'ui': 266}", bericht.getvalue())
                 os.environ["GITHUB_RUN_ATTEMPT"] = "2"
                 with self.assertRaises(ValueError):
                     ausfuehren(0)

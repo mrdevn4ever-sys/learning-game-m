@@ -23,7 +23,7 @@ def prüfe():
     nativ = [r["name"] for teil in plan for r in expected_rows(teil["swiftdata"])
              if r["id"] not in HEFTSTART + TONPROBEN + NEUE_TONPROBEN]
     extra = ["betriebsprobeReiseheft", "betriebsprobeLesetippUndMusik"]
-    verlange(len(plan) == 12 and len(ui) == 265 and set(a) | set(b) | set(c) <= set(ui), "UI")
+    verlange(len(plan) == 12 and len(ui) == 266 and set(a) | set(b) | set(c) <= set(ui), "UI")
     verlange(len(lang["nativ"]) == 44 and Counter(lang["nativ"] + extra)
              == Counter(später["nativ"]) == Counter(nativ), "Native Gruppen")
     gemeinsam = set(a) & set(b)

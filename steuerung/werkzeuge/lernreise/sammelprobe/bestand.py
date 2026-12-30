@@ -1,4 +1,4 @@
-"""Liest das offene Testinventar und vergleicht die Vorgaben der acht Linux-Jobs."""
+"""Liest das offene Testinventar und vergleicht die Vorgaben der Linux-Jobs."""
 import argparse
 from hashlib import sha256
 import json
@@ -8,7 +8,7 @@ import sys
 
 import yaml
 
-from buendeln import KERN, LERNPLAN, fordere, lesen
+from buendeln import KERN, LERNPLAN, fordere, lesen, paketlauf, vorlage
 
 
 ORTE = {"packages": "produkt/Packages/Tests/", "swiftdata": "produkt/App/ChnobelTests/",
@@ -30,6 +30,25 @@ def prüfe(plan, inventar, produkt):
             "Falscher Produktstand")
     jobs = plan["jobs"]
     fordere(set(jobs) == KERN | LERNPLAN | {"teilprobe_werkstatt"}, "Acht Aufträge erforderlich")
+    ergebnis = inventarwerte(jobs, inventar, produkt, ("inventar", "antwortfolgen"))
+    werte = [m[1] for l in zeilen_von(jobs, "bereiche") if (m := QUELLE.fullmatch(l))]
+    fordere(werte == [ergebnis[1]], "Vorgabe im Bereichsabgleich stimmt nicht mit dem Inventar überein")
+    return ergebnis
+
+
+def prüfe_einzeln(roh, summe, inventar, produkt):
+    """Vergleich mit dem einzeln geplanten Paketlauf, ohne Ergebnis für die übrigen Jobs."""
+    plan, _ = vorlage(roh, summe, {"inventar"})
+    paketlauf(plan)
+    fordere(plan["env"]["STAND"] == produkt, "Falscher Produktstand")
+    return inventarwerte(plan["jobs"], inventar, produkt, ("inventar",))
+
+
+def zeilen_von(jobs, name):
+    return [l.strip() for s in jobs[name]["steps"] for l in s.get("run", "").splitlines()]
+
+
+def inventarwerte(jobs, inventar, produkt, namen):
     fordere(set(inventar) == set(ORTE), "Unvollständiges Inventar")
     zahlen = {}
     for art, ordner in ORTE.items():
@@ -51,17 +70,18 @@ def prüfe(plan, inventar, produkt):
                     and re.fullmatch("[0-9a-f]{64}", z["definitionSha256"]), "Ungültige Testdefinition")
         zahlen[art] = ziel
 
-    def zeilen_von(name):
-        return [l.strip() for s in jobs[name]["steps"] for l in s.get("run", "").splitlines()]
-
-    for name in ("inventar", "antwortfolgen"):
-        soll = [json.loads(m[1], object_pairs_hook=eindeutig) for l in zeilen_von(name)
+    for name in namen:
+        soll = [json.loads(m[1], object_pairs_hook=eindeutig) for l in zeilen_von(jobs, name)
                 if (m := ZAHL.fullmatch(l))]
         fordere(soll == [zahlen] and all(type(n) is int for n in soll[0].values()),
                 "Testanzahl weicht ab in " + name)
+        # Beide Jobs rufen den UI-Leser zusätzlich mit einer eigenen Zahl auf.
+        # Die Prüfung der beiden JSON-Zeilen allein bemerkt eine alte Zahl hier nicht.
+        pfad = "steuerung/werkzeuge/lernreise/test_registered_ui.py"
+        aufrufe = [z for z in zeilen_von(jobs, name) if pfad in z]
+        fordere(aufrufe == [f"python -I -B {pfad} {zahlen['ui']}"],
+                "UI-Registrierung fehlt oder weicht ab in " + name)
     wert = sha256(json.dumps(inventar, sort_keys=True).encode()).hexdigest()
-    werte = [m[1] for l in zeilen_von("bereiche") if (m := QUELLE.fullmatch(l))]
-    fordere(werte == [wert], "Vorgabe im Bereichsabgleich stimmt nicht mit dem Inventar überein")
     return [produkt, wert, *(str(zahlen[art]) for art in ORTE)]
 
 
@@ -70,10 +90,16 @@ if __name__ == "__main__":
     p.add_argument("workflow", type=Path)
     p.add_argument("inventar", type=Path)
     p.add_argument("produkt")
+    p.add_argument("--einzel-summe", metavar="SHA256",
+                   help="Nur einen Paketlauf gegen die separat geprüfte Vorlage abgleichen")
     a = p.parse_args()
     try:
-        ergebnis = prüfe(lesen(a.workflow.read_text(encoding="utf-8")),
-                         json.loads(a.inventar.read_bytes(), object_pairs_hook=eindeutig), a.produkt)
-        print("TESTBESTAND-V1", *ergebnis)
+        inventar = json.loads(a.inventar.read_bytes(), object_pairs_hook=eindeutig)
+        if a.einzel_summe is None:
+            ergebnis = prüfe(lesen(a.workflow.read_text(encoding="utf-8")), inventar, a.produkt)
+            print("TESTBESTAND-V1", *ergebnis)
+        else:
+            ergebnis = prüfe_einzeln(a.workflow.read_bytes(), a.einzel_summe, inventar, a.produkt)
+            print("EINZELBESTAND-V1", *ergebnis)
     except (OSError, ValueError, TypeError, IndexError, KeyError, AttributeError, yaml.YAMLError) as e:
         sys.exit(str(e))
