@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
+
+[Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](../docs/lehrplan/frageliste-4d66fdf.md)
+
+Die Fragehilfe merkt die Stelle beim Blättern. Im Bauatelier führt der Weg von der Rückmeldung zum betreffenden Feld. Zu jedem der zwölf Aufträge gibt es eine praktische Anleitung. Die Farbauswahl unterscheidet Wahl und Auswirkung auf das Raster.
+
+[2’165 Swift-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52649330324/job/162930443116) und [97 Tests der Geräteabläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52649644005/job/162931493390) bestanden. Die [iPad-Diagnose mit 25 Einzelproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52650220535) ist angemeldet. Die Testausführung ist noch nicht bestätigt. Die vollständige Apple-Prüfung, unabhängige Beurteilung und der verarbeitete signierte interne Build sind weiter offen. [Abgleich der 13 Kriterien](../docs/lehrplan/abnahme.md).
+
 ## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
 
 [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](../docs/lehrplan/hauszeichnung-35f0e12.md)

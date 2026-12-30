@@ -1,5 +1,27 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
+
+[Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](frageliste-4d66fdf.md)
+
+Diese Bestandsaufnahme gilt für den oben verlinkten Quellstand. Kein Kriterium wird allein aufgrund einer Teilprobe als vollständig abgenommen gezählt. Die [iPad-Diagnose mit 25 Einzelproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52650220535) ist angemeldet. Die Testausführung ist noch nicht bestätigt.
+
+| Kriterium | Vorliegender Teilnachweis | Offen |
+|---|---|---|
+| 1 · Lerninhalte | [Fachabgleich](auftragsabgleich-4d66fdf.json) mit 64 Jahresaufträgen aus elf Bereichen und 25 Nachfolgekarten je Profil. 240 Öffnungswege zu 120 Karten im Modell. | Unabhängige Beurteilung der inhaltlichen Tiefe aller Stufen und der Lehrplanbezüge. |
+| 2 · Rückmeldungen | Alle 232 vollständigen Pläne wurden geprüft. Bei einer Abweichung verweist das Modell auf ein Feld. | Durchgängige Begründung jeder bewertenden Aussage am Gerät. |
+| 3 · Fehlende Beobachtung | Öffnen einer Anleitung und tatsächliches Bauen bleiben getrennt. | Prüfung aller Grenzen bei unbekannter oder unvollständiger Evidenz. |
+| 4 · Pflichtläufe | [Swift-Paket](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52649330324/job/162930443116), [Testwerkzeuge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52649644005/job/162931493390) und [Quellenbindung](erhaltung-4d66fdf.json). | Gleicher Kandidat für alle Pflichtläufe. Die Integrationssperre bleibt aktiv. |
+| 5 · Pflichtfälle | [63 Gegenproben zu den Quellbereichen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52649644005/job/162931493078) und 79 Simulationen zu Einzelproben. | Drei Pflichtfälle für jede zentrale Aussage und unabhängige Fehlergrenzen. |
+| 6 · Bildschirmabgleich | [314 geplante Apple-Fälle](ipadfolgen-4d66fdf.json), darunter 260 Bedienfälle. | Bildschirmabgleich und unabhängige Gegenproben mit manipulierten Kandidaten. |
+| 7 · Handschrift | Eine [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52649330324/job/162930443039) kontrolliert die manuelle Korrektur mit einem Speicherdoppel. | Verdeckte Gruppen, Erkennungskennzahlen und echte Stifteingaben. |
+| 8 · Zugang | Direkte Sprünge zur Frage und zum Bauplanfeld, Tasten zum Vorlesen und sichtbare Farbwahl. | [Geräteprüfungen](geraetecheck.md) mit allen Zugangsarten und fehlerfreie Audits. |
+| 9 · Lokale Daten | Pakettests der Ablage und getrennte Modellprüfung der flüchtigen Frageliste. | Vollständige Offline-, Migrations-, Lösch- und Wiederherstellungsprüfungen. |
+| 10 · Kinderbereich | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) ergänzt. | Abschliessende Kontrolle von Datenschutz, Rechten und Kinderbereich. |
+| 11 · Unabhängige Prüfung | [Register](../red-team-register.md) nennt unter anderem RT-01 und RT-02 als hohe offene Befunde. | Unabhängige Entkräftung aller offenen hohen und kritischen Befunde für diesen Stand. |
+| 12 · Textbelege | [Inventar](swifttexte-4d66fdf.json) zu 361 Swift-Dateien mit Zeilenabgleich. | Passender Belegstatus für jede Aussage in der App. |
+| 13 · Interner Build | [26 synthetische Prüfungen](frageliste-4d66fdf.json) der Export-, Paket- und Signaturwerkzeuge. | Bestätigte Signierberechtigung, signierter interner Build und verifizierte Apple-Verarbeitung. |
+
 ## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
 
 [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](hauszeichnung-35f0e12.md)

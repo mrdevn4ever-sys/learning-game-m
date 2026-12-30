@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
+
+[Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](../lehrplan/frageliste-4d66fdf.md)
+
+Die Frageliste hält die offenen Gruppen und die Kennung einer festen Karte nur während der Ansicht. Eine neue Auswahl verwirft die Stelle beim Bereichswechsel. Im Hintergrund wird die Liste zurückgesetzt. Suchwörter und Antworten stehen nicht in der Listenwahl. Im Bauplan beschreibt die Herkunft, welche Felder aus der Vorlage stammen und ob die Anleitung geöffnet wurde. Die App speichert damit keine Bestätigung eines gebauten Gegenstands. Der Zwischenstand der Geräteprüfung meldet nur die Position und den festen Schrittnamen.
+
 ## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
 
 [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](../lehrplan/hauszeichnung-35f0e12.md)

@@ -1,5 +1,13 @@
 # Blocker
 
+## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
+
+[Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](../docs/lehrplan/frageliste-4d66fdf.md)
+
+Im [Lauf von ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870/job/161576260036) fehlte der Themenfilter auch nach zwölf Wischversuchen. Beim Bauplan fand der Test das Feld zunächst und verlor es beim nächsten Zugriff. Beim Farbwechsel fehlte das Auswahlmerkmal. Die Ursachen sind nicht sicher bestimmt. Alle zehn zuvor fehlgeschlagenen Fälle sind jetzt in der engeren Auswahl und im vollständigen Inventar. Die [iPad-Diagnose mit 25 Einzelproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52650220535) ist angemeldet. Die Testausführung ist noch nicht bestätigt. Der harte Zeitrahmen von 355 Minuten umfasst auch Aufbau und Betriebsproben. Ein Zeitabbruch bleibt ein fehlender Beleg.
+
+Die vier Pflichtprüfungen auf main einschliesslich der Integrationssperre bleiben bestehen. Details zum Branchschutz lieferten HTTP 403. Die Anfragen zur Umgebung release-internal und zur Liste der Schlüsselnamen lieferten HTTP 400. Die 26 lokalen Exportprüfungen mit Testdaten belegen keinen Signierzugriff. Der unabhängige Rollen- und Freigabenachweis sowie die Apple-Verarbeitung fehlen. Keine Zusammenführung und kein Upload.
+
 ## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
 
 [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](../docs/lehrplan/hauszeichnung-35f0e12.md)

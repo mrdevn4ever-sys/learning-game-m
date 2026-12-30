@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
+
+[Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Umfang](lehrplan/frageliste-4d66fdf.md)
+
+Die zwölf praktischen Anleitungen, Listenhinweise und Rückmeldungen sind neu verfasste Texte. Die 120 Karten behalten ihre Quellenangaben. Die App nutzt SwiftUI-Symbole, darunter bookmark.fill, list.bullet, arrow.triangle.2.circlepath und hand.point.up.left. Keine neuen externen Bild-, Ton- oder Schriftdateien.
+
 ## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
 
 [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Umfang](lehrplan/hauszeichnung-35f0e12.md)

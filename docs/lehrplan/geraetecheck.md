@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Fragen wiederfinden und Baupläne überarbeiten · 30. Dezember 2026
+
+[Produkt 4d66fdf](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4d66fdfdaedb772c58e338cf866154859ee6f1bb) · [Prüfergebnisse](frageliste-4d66fdf.md)
+
+1. In der Fragehilfe «Fragen entdecken» öffnen. Der Themenbereich muss ohne Suchwischen erreichbar sein. Unter «Unterwegs in der Schweiz» fünf Themen und 15 Fragen prüfen. In Luzern das Nadelwehr öffnen, Quelle lesen und zur Liste zurückkehren. Die zuletzt geöffnete Frage muss sichtbar und markiert sein.
+2. Den gleichen Bereich erneut wählen, dann Mathematik und danach wieder die Schweiz. Bei der ersten Wahl muss die Stelle erhalten bleiben. Nach dem Wechsel darf keine alte Markierung oder offene Gruppe übrig sein. Den Ablauf mit Bildschirmleser, grosser Schrift und schmalem Fenster wiederholen.
+3. Technik in Klasse 2 öffnen. Den Boden der Hülle und den Deckel offen lassen. Beim Vergleich muss die Rückmeldung den Boden nennen. Überarbeiten muss unmittelbar dorthin führen. Eine Falte wählen, zurücknehmen und Kleben wählen. Beide Felder mit dem ersten Plan vergleichen.
+4. Die Hülle im zweiten Auftrag umdrehen. Die erste Wahl und die aufgeklappte Anleitung dürfen nicht übernommen werden. Nach Abschluss neu beginnen. Die Tasten zum Springen und Vorlesen auch mit der Tastatur prüfen.
+5. In der Kontrasttafel Dunkelblau wählen. Das Häkchen, die Beschriftung und das Auswahlmerkmal müssen übereinstimmen. Erst nach dem Malen eines anderen Felds verliert die vorherige Bildwirkung ihre Gültigkeit.
+
 ## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
 
 [Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](hauszeichnung-35f0e12.md)
