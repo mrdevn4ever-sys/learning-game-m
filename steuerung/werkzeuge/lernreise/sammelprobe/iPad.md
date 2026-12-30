@@ -6,7 +6,7 @@ Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 254c649 d
 
 [App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../../../../docs/lehrplan/gegenbeispiele-254c649.md)
 
-Mit [Prüfwerkzeuge 6f94472](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16) ergibt sich lokal die Kennung `ci/ipad-gemeinsam-1b99f478a2adc48eca72`. Die 15 Jobs und 63 Shell-Blöcke wurden ohne Start geprüft. Nach Rücktausch der Standangaben stimmen die Prüfschritte mit dem Vorgänger überein. Die [Prüfung der Mac-Zuteilung](macstand.py) bleibt aktiv.
+Mit den [Prüfwerkzeugen 24fe25b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24fe25b052a87212a64b7adf430a866f54046669) ergibt sich lokal die Kennung `ci/ipad-gemeinsam-9a6ac048efe0ec20d68b`. Die Tonanzeige und der Profilstart werden am früheren Testverzeichnis aus 51538bc geprüft. Für die aktuelle Datei gilt der Versatz von 136 Zeilen mit 14 statt 13 Einstiegshilfen im Reiseheft. Die 45 lokalen Tests der Vorlagen und der [Mac-Zuteilung](macstand.py) bestanden. Den gesamten Lauf erst nach erfolgreicher Zuteilung und Prüfung der vorhandenen Ergebnisse starten.
 
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 

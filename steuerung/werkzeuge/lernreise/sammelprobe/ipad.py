@@ -16,9 +16,9 @@ ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
 PRODUKT = "254c649a70d28f296963037d9c9ab3a5fdc1f282"
 ZWÖLF = frozenset({PRODUKT, "062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0", "a24b1c2d179085819a1e17ee888f0ed2bd4f1aea", "14f3fe01fd894e8797cc76efba1abe430dce0cf3", "a4a05c4dcfbadb4082e1a976669ef53439526d83", "6a7a9b2bfcaee02443d93c64890c402b5a0ff42e", "ff83c02e9643466557d54f520b2db58af57e8142", "ec94a0d78f21df294e9b8fac582a847878fe854d", "e0ba6d643f552af67b3c7aea54792d052161cf4d", "7610d7e2839b3d7a0bc7f4016914075b2f26d7e6", "da9fc87832df9e042101024f0afab0e95f0d5dd5", "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b", "775827cc498714f7cfccf4585a687d1f4a9487e7", "ba9ea062078e2a2f747af4a418a09e449751ac84"})
 STÄNDE = {
-    PRODUKT: ("6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16",
-              {"start": "46baf35ed883d5abb53de868bfc871a0f480ade8c0fa329603bdc9b6df5733a5",
-               "ipad": "fe470119e18b516a46f044fb448a214e23d05bb2d17c0503f845eb0c5fd8e681"}),
+    PRODUKT: ("24fe25b052a87212a64b7adf430a866f54046669",
+              {"start": "7596c2bf3e348824c4e2666868899ce5874767976ce7cc23cddb1ab96189f651",
+               "ipad": "0812c744dbd7d9f365482c17796f5bd6a383a041d907a99bf9e226757ffc4d3c"}),
     "062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0": ("11daf8ac6bb42b924cfb751e39e12778e14ac165",
               {"start": "d3dde75242c3565abe53d86a320489186909a53472c7252deda4db3431e23a42",
                "ipad": "27915f0e9f53f973cbd272bc09de4201710e6d0b6849eb21a310f7fe7ecb55cb"}),
@@ -142,26 +142,48 @@ TONFASSUNGEN = frozenset({
 })
 
 
-def startvergleich(schritte):
+def startvergleich(schritte, produkt=PRODUKT):
     block = [s["run"] for s in schritte if "test_bildstellen.cjs" in s.get("run", "")]
     fordere(len(block) == 1, "Quellenvergleich fehlt oder doppelt")
     zeilen = block[0].splitlines()
-    befehle = [
-        "set -euo pipefail",
-        "LC_ALL=C sed -e '/^[[:space:]]*print(\"ChnobelEinstieg1|start\")$/d' -e '/^[[:space:]]*app[.]prüfeReiseheftStart()$/d' \"$datei\" > \"$RUNNER_TEMP/tonstand.swift\"",
+    aktuell = produkt == PRODUKT
+    befehle = ["set -euo pipefail"]
+    quelle = '"$datei"'
+    if aktuell:
+        # Die früheren Vergleiche verwenden den UI-Testbaum von 51538bc.
+        baum = "5e7aabef3f32dd854c15166136afbc5ffe64d3d2"
+        quelle = '"$historisch/ReiseheftUITests.swift"'
+        befehle.extend([
+            'historisch="$RUNNER_TEMP/profilstart"',
+            'mkdir "$historisch"',
+            f'test "$(git cat-file -t {baum})" = tree',
+            'for suite in Reiseheft Lernreise Lernmaterial; do',
+            '  git show "' + baum + ':${suite}UITests.swift" > "$historisch/${suite}UITests.swift"',
+            'done',
+        ])
+    befehle.extend([
+        f"LC_ALL=C sed -e '/^[[:space:]]*print(\"ChnobelEinstieg1|start\")$/d' -e '/^[[:space:]]*app[.]prüfeReiseheftStart()$/d' {quelle} > \"$RUNNER_TEMP/tonstand.swift\"",
         'echo "dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613  $RUNNER_TEMP/tonstand.swift" | shasum -a 256 -c -',
         'node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$RUNNER_TEMP/tonstand.swift" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"',
-        'node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --profilstart | tee "$RUNNER_TEMP/profilstart.log"',
+        f'node "$werk/test_bildstellen.cjs" "../vorher/$datei" {quelle} --profilstart | tee "$RUNNER_TEMP/profilstart.log"',
         'grep -Fx "BILDSTELLEN-V1 20 88" "$RUNNER_TEMP/profilstart.log"',
         'grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/profilstart.log"',
+    ])
+    if aktuell:
+        befehle.extend([
+            'node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --schreibblatt | tee "$RUNNER_TEMP/schreibblatt.log"',
+            'grep -Fx "BILDSTELLEN-V1 20 136" "$RUNNER_TEMP/schreibblatt.log"',
+            'grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/schreibblatt.log"',
+        ])
+    befehle.extend([
         'node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"',
         'grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"',
         'grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"',
-        'grep -Fx "HEFTHELFER-TEST-V1 13 2 2 13" "$RUNNER_TEMP/startproben.log"',
-    ]
+        f'grep -Fx "HEFTHELFER-TEST-V1 {14 if aktuell else 13} 2 2 13" "$RUNNER_TEMP/startproben.log"',
+    ])
     fordere(all(zeilen.count(b) == 1 for b in befehle)
             and [z for z in zeilen if z in befehle] == befehle
-            and block[0].count("test_bildstellen.cjs") == 2,
+            and block[0].count("test_bildstellen.cjs") == (3 if aktuell else 2),
             "Der Tonvergleich und die Prüfung des Profilstarts müssen getrennt bleiben")
 
 
@@ -199,7 +221,7 @@ def verbinden(start, ipad, produkt=PRODUKT):
     # Nur Abhängigkeiten und Ablaufbedingungen ändern. Testprogramme, Filter,
     # Zeitbudgets, Belegausgaben und der abschliessende Vergleich bleiben identisch.
     if produkt not in TONFASSUNGEN | NUR_ARCHIV:
-        startvergleich(vor["jobs"]["einstieg"]["steps"])
+        startvergleich(vor["jobs"]["einstieg"]["steps"], produkt)
     soll = deepcopy(voll["jobs"] | vor["jobs"])
     soll["einstieg"]["needs"] = ["pakete"]
     probe = probe.replace("  einstieg:\n", "  einstieg:\n    needs: [pakete]\n", 1)

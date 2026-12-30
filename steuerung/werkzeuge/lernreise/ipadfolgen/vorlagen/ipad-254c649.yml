@@ -11,7 +11,7 @@ permissions:
 env:
   PYTHONDONTWRITEBYTECODE: '1'
   PYTHONUTF8: '1'
-  WERKZEUG: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+  WERKZEUG: '24fe25b052a87212a64b7adf430a866f54046669'
   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
 jobs:
   pakete:
@@ -275,7 +275,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -341,7 +341,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -407,7 +407,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -473,7 +473,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -539,7 +539,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -605,7 +605,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -671,7 +671,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -737,7 +737,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -803,7 +803,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -869,7 +869,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -935,7 +935,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -1001,7 +1001,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -1065,7 +1065,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1

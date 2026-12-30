@@ -248,7 +248,9 @@ class IPad(unittest.TestCase):
         schritte = self.jobs["einstieg"]["steps"]
         ipad.startvergleich(schritte)
         for alt, neu in (("--profilstart", "--tonanzeige"), ("20 88", "20 84"),
-                         ("2 3 4 9", "2 3 4 8"), ("13 2 2 13", "13 2 2 12"),
+                         ("2 3 4 9", "2 3 4 8"), ("14 2 2 13", "13 2 2 13"),
+                         ("20 136", "20 88"), ("--schreibblatt", "--profilstart"),
+                         ("5e7aabef", "0e7aabef"), ('"$historisch/ReiseheftUITests.swift"', '"$datei"'),
                          ("$RUNNER_TEMP/tonstand.swift", "$datei"), ("dad461", "bad461"),
                          ("set -euo pipefail", "set -eu"), ("tee ", "cat "),
                          ("--tonanzeige", "--profilstart")):
@@ -489,7 +491,7 @@ class IPad(unittest.TestCase):
     def test_zwoelfte_folge_mit_eigener_kennung(self):
         self.assertEqual(ipad.PRODUKT, "254c649a70d28f296963037d9c9ab3a5fdc1f282")
         self.assertEqual(self.jobs["folge12"]["needs"], ["pakete", "einstieg", "folge9"])
-        self.assertEqual(self.daten["env"]["WERKZEUG"], "6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16")
+        self.assertEqual(self.daten["env"]["WERKZEUG"], "24fe25b052a87212a64b7adf430a866f54046669")
         self.assertIn("Jede der 323 Identitäten", self.text)
         self.assertIn("test_registered_ui.py 266", self.text)
         self.assertIn("test_jahresangaben.py -v", self.text)

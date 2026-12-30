@@ -11,7 +11,7 @@ permissions:
 env:
   PYTHONDONTWRITEBYTECODE: '1'
   PYTHONUTF8: '1'
-  WERKZEUG: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+  WERKZEUG: '24fe25b052a87212a64b7adf430a866f54046669'
   DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
 jobs:
   einstieg:
@@ -25,10 +25,11 @@ jobs:
         with:
           ref: '254c649a70d28f296963037d9c9ab3a5fdc1f282'
           path: app
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: '6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16'
+          ref: '24fe25b052a87212a64b7adf430a866f54046669'
           path: quelle
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -56,16 +57,25 @@ jobs:
           node --version
           werk=../quelle/steuerung/werkzeuge/lernreise/betrieb
           datei=produkt/App/ChnobelUITests/ReiseheftUITests.swift
-          LC_ALL=C sed -e '/^[[:space:]]*print("ChnobelEinstieg1|start")$/d' -e '/^[[:space:]]*app[.]prüfeReiseheftStart()$/d' "$datei" > "$RUNNER_TEMP/tonstand.swift"
+          historisch="$RUNNER_TEMP/profilstart"
+          mkdir "$historisch"
+          test "$(git cat-file -t 5e7aabef3f32dd854c15166136afbc5ffe64d3d2)" = tree
+          for suite in Reiseheft Lernreise Lernmaterial; do
+            git show "5e7aabef3f32dd854c15166136afbc5ffe64d3d2:${suite}UITests.swift" > "$historisch/${suite}UITests.swift"
+          done
+          LC_ALL=C sed -e '/^[[:space:]]*print("ChnobelEinstieg1|start")$/d' -e '/^[[:space:]]*app[.]prüfeReiseheftStart()$/d' "$historisch/ReiseheftUITests.swift" > "$RUNNER_TEMP/tonstand.swift"
           echo "dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613  $RUNNER_TEMP/tonstand.swift" | shasum -a 256 -c -
           node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$RUNNER_TEMP/tonstand.swift" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"
-          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --profilstart | tee "$RUNNER_TEMP/profilstart.log"
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$historisch/ReiseheftUITests.swift" --profilstart | tee "$RUNNER_TEMP/profilstart.log"
           grep -Fx "BILDSTELLEN-V1 20 88" "$RUNNER_TEMP/profilstart.log"
           grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/profilstart.log"
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --schreibblatt | tee "$RUNNER_TEMP/schreibblatt.log"
+          grep -Fx "BILDSTELLEN-V1 20 136" "$RUNNER_TEMP/schreibblatt.log"
+          grep -Fx "HEFTEINSTIEG-V1 2 3 4 9" "$RUNNER_TEMP/schreibblatt.log"
           node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"
           grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"
           grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"
-          grep -Fx "HEFTHELFER-TEST-V1 13 2 2 13" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "HEFTHELFER-TEST-V1 14 2 2 13" "$RUNNER_TEMP/startproben.log"
           grep -Fx "EINSTIEG-SPUR-TEST-V1 9 3" "$RUNNER_TEMP/startproben.log"
           grep -Fx "ZIELBINDUNG-TEST-V1 125 45" "$RUNNER_TEMP/startproben.log"
           node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
