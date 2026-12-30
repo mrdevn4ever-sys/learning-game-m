@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
+
+[Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-a874b24.md)
+
+Die eigene Angabe zur Kurzantwort und die Anfrage der Hilfe bleiben getrennte Beobachtungen. Das Beispiel wertet weder den Entwurf noch die Ursache des Fehlers aus. Die Wahl im Beispiel und der Entwurf werden nicht ins Lernjournal übertragen. Bei den Zielwegen enthält die bestätigte Eingabe die Eingabeart und das Vergleichsergebnis. Bei unklarem Zähler soll kein Ausdruck an die nächste Ansicht übergeben werden. Der echte Gerätewechsel ist noch zu prüfen.
+
 ## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
 
 [Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-8d05330.md)

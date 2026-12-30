@@ -1,5 +1,17 @@
 # Blocker
 
+## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
+
+[Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a874b24.md)
+
+Der [ältere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) für 378f42d ist abgeschlossen. Sieben Gruppen meldeten 158 Bedienfälle. Alle 141 Fälle mit Reiseheft scheiterten, die 17 Fälle mit anderen Startansichten bestanden. 126 Fehlerstellen nennen das Öffnen der Lernreise, zehn die Profiltaste, vier die gemeinsame Tastenprüfung und eine die Startbereitschaft. Die Gruppen 3, 7, 8 und 11 erhielten keinen Rechner. Die [Auswertung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163232678040) lehnte den unvollständigen Versuch ab. Diese Einteilung belegt keine gemeinsame technische Ursache.
+
+Im ersten Test der Startprobe startet die App nach einer Profiländerung erneut. Eine Bereitschaftsmeldung des ersten Prozesses belegt den zweiten Start noch nicht. Bei einer Zeitüberschreitung sind daher die letzte erfolgreiche Prüfung, die gemeldete Zeile und der jeweilige App-Start zusammen zu lesen.
+
+Für a874b24 wurde [ein gemeinsamer iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) angelegt. Am 30. Dezember um 11:37:04 UTC lag noch kein vollständiges Ergebnis vor. Die getrennten Start- und Gruppenpläne wurden nicht zusätzlich eingereicht.
+
+Am 30. Dezember um 11:30:04 UTC war die iPad-Warteschlange vor der Einreichung leer. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für a874b24 steht der Nachweis aller 54 nativen Speicherfälle und 264 Bedienfälle noch aus. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
 
 [Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-8d05330.md)

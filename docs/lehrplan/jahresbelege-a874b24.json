@@ -1,0 +1,2534 @@
+{
+  "produkt": "a874b24a480240c66e7642f5851dc43c31ca9e4a",
+  "verzeichnis": "auftragsabgleich-a874b24.json",
+  "prüfung": "JahresmappeTests.jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel",
+  "offenSichtbar": true,
+  "unabhängig": false,
+  "freigabe": false,
+  "regeln": [
+    "Die Wahl passt.",
+    "Die Wahl passt noch nicht."
+  ],
+  "angaben": "Vier Hilfestufen und zwei Antworten je Profil und Auftrag. Je Verlauf drei nicht entscheidbare und drei bewertbare Zustände. Beide Aussagen werden getrennt auf Pflicht und unerlaubte Ausgabe geprüft. Je Zielprofil 24 Pflichtfälle und 72 Stellen mit verbotener Ausgabe. Derselbe Versuch kommt in mehreren Phasen vor.",
+  "messwerte": {
+    "gesamt": 5952,
+    "ja": 1488,
+    "nein": 1488,
+    "offen": 2976,
+    "unzulässig": 0,
+    "ausgelassen": 0,
+    "entscheidungen": 11904,
+    "pflicht": 2976,
+    "verbot": 8928
+  },
+  "gruppen": [
+    {
+      "id": "Luzern-jahr-v1-mathematik-1-praxis-v1-1",
+      "auftrag": "Post in zwei Farben",
+      "fach": "mathematik",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "MA.1.C.1.c",
+      "art": "Teilbezug",
+      "erwartet": "3 Karten",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-1-praxis-v1-1",
+      "auftrag": "Post in zwei Farben",
+      "fach": "mathematik",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "MA.1.C.1.c",
+      "art": "Teilbezug",
+      "erwartet": "3 Karten",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-1-zug-v1-1",
+      "auftrag": "Das volle Punkteheft",
+      "fach": "mathematik",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "MA.1.A.3.b",
+      "art": "Teilbezug",
+      "erwartet": "4 ins Heft und 5 daneben",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-1-zug-v1-1",
+      "auftrag": "Das volle Punkteheft",
+      "fach": "mathematik",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "MA.1.A.3.b",
+      "art": "Teilbezug",
+      "erwartet": "4 ins Heft und 5 daneben",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-2-praxis-v1-1",
+      "auftrag": "Die Markenkasse",
+      "fach": "mathematik",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "MA.1.C.2.c",
+      "art": "Teilbezug",
+      "erwartet": "4 Zehner und 11 Einer",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-2-praxis-v1-1",
+      "auftrag": "Die Markenkasse",
+      "fach": "mathematik",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "MA.1.C.2.c",
+      "art": "Teilbezug",
+      "erwartet": "4 Zehner und 11 Einer",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-3-praxis-v1-1",
+      "auftrag": "Die beiden Fotowände",
+      "fach": "mathematik",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "MA.1.C.2.d",
+      "art": "Teilbezug",
+      "erwartet": "7 Päckchen",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-3-praxis-v1-1",
+      "auftrag": "Die beiden Fotowände",
+      "fach": "mathematik",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "MA.1.C.2.d",
+      "art": "Teilbezug",
+      "erwartet": "7 Päckchen",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-4-praxis-v1-1",
+      "auftrag": "Zwei Etappen",
+      "fach": "mathematik",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "MA.1.C.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Wieder 2 dazuzählen",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-4-praxis-v1-1",
+      "auftrag": "Zwei Etappen",
+      "fach": "mathematik",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "MA.1.C.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Wieder 2 dazuzählen",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-5-praxis-v1-1",
+      "auftrag": "Bunte Mosaike",
+      "fach": "mathematik",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "MA.1.C.2.g",
+      "art": "Teilbezug",
+      "erwartet": "27 Steine",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-5-praxis-v1-1",
+      "auftrag": "Bunte Mosaike",
+      "fach": "mathematik",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "MA.1.C.2.g",
+      "art": "Teilbezug",
+      "erwartet": "27 Steine",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-5-garten-v1-1",
+      "auftrag": "Rahmen aus Schnur",
+      "fach": "mathematik",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "MA.2.B.2.d",
+      "art": "Teilbezug",
+      "erwartet": "5 cm und 2 cm",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-5-garten-v1-1",
+      "auftrag": "Rahmen aus Schnur",
+      "fach": "mathematik",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "MA.2.B.2.d",
+      "art": "Teilbezug",
+      "erwartet": "5 cm und 2 cm",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-mathematik-6-praxis-v1-1",
+      "auftrag": "Wie lange dauert die Runde?",
+      "fach": "mathematik",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "MA.3.C.1.f",
+      "art": "Teilbezug",
+      "erwartet": "Um 2 Minuten",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-mathematik-6-praxis-v1-1",
+      "auftrag": "Wie lange dauert die Runde?",
+      "fach": "mathematik",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "MA.3.C.1.f",
+      "art": "Teilbezug",
+      "erwartet": "Um 2 Minuten",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-nmg-1-praxis-v1-1",
+      "auftrag": "Wiesenbilder für zwei Alben",
+      "fach": "nmg",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "NMG.2.4.b",
+      "art": "Teilbezug",
+      "erwartet": "Der rote Fisch und der rote Käfer.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-nmg-1-praxis-v1-1",
+      "auftrag": "Wiesenbilder für zwei Alben",
+      "fach": "nmg",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "NMG.2.4.b",
+      "art": "Teilbezug",
+      "erwartet": "Der rote Fisch und der rote Käfer.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-nmg-2-praxis-v1-1",
+      "auftrag": "Eine weisse Spur",
+      "fach": "nmg",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "NMG.3.3.a",
+      "art": "Teilbezug",
+      "erwartet": "Neben der Butter liegt eine gelbe Pfütze.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-nmg-2-praxis-v1-1",
+      "auftrag": "Eine weisse Spur",
+      "fach": "nmg",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "NMG.3.3.a",
+      "art": "Teilbezug",
+      "erwartet": "Neben der Butter liegt eine gelbe Pfütze.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-nmg-3-praxis-v1-1",
+      "auftrag": "Spuren auf dem Pausenplatz",
+      "fach": "nmg",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "NMG.4.3.b",
+      "art": "Teilbezug",
+      "erwartet": "Wie viele gleich grosse Felder der zweite Schatten lang ist.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-nmg-3-praxis-v1-1",
+      "auftrag": "Spuren auf dem Pausenplatz",
+      "fach": "nmg",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "NMG.4.3.b",
+      "art": "Teilbezug",
+      "erwartet": "Wie viele gleich grosse Felder der zweite Schatten lang ist.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-nmg-4-praxis-v1-1",
+      "auftrag": "Kresse am Fenster",
+      "fach": "nmg",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "NMG.2.2.e",
+      "art": "Teilbezug",
+      "erwartet": "Beide Gruppen bei gleicher Temperatur vergleichen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-nmg-4-praxis-v1-1",
+      "auftrag": "Kresse am Fenster",
+      "fach": "nmg",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "NMG.2.2.e",
+      "art": "Teilbezug",
+      "erwartet": "Beide Gruppen bei gleicher Temperatur vergleichen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-nmg-5-praxis-v1-1",
+      "auftrag": "Der Bahnhof auf zwei Plänen",
+      "fach": "nmg",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "NMG.8.3.d",
+      "art": "Teilbezug",
+      "erwartet": "Auf den beiden Plänen sind gleich viele Kästchen bedeckt.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-nmg-5-praxis-v1-1",
+      "auftrag": "Der Bahnhof auf zwei Plänen",
+      "fach": "nmg",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "NMG.8.3.d",
+      "art": "Teilbezug",
+      "erwartet": "Auf den beiden Plänen sind gleich viele Kästchen bedeckt.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-nmg-6-praxis-v1-1",
+      "auftrag": "Die kalten Märzmorgen",
+      "fach": "nmg",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "NMG.4.4.1e",
+      "art": "Teilbezug",
+      "erwartet": "Diese zwei Abende lagen im Mittel 1 Grad über dem Vergleichswert.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-nmg-6-praxis-v1-1",
+      "auftrag": "Die kalten Märzmorgen",
+      "fach": "nmg",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "NMG.4.4.1e",
+      "art": "Teilbezug",
+      "erwartet": "Diese zwei Abende lagen im Mittel 1 Grad über dem Vergleichswert.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-informatik-1-praxis-v1-1",
+      "auftrag": "Die Maus sucht den Käse",
+      "fach": "informatik",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "MI.2.2.a",
+      "art": "Teilbezug",
+      "erwartet": "Rechts, rechts.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-informatik-1-praxis-v1-1",
+      "auftrag": "Die Maus sucht den Käse",
+      "fach": "informatik",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "MI.2.2.a",
+      "art": "Teilbezug",
+      "erwartet": "Rechts, rechts.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-informatik-2-praxis-v1-1",
+      "auftrag": "Ein Stift mit Superkräften",
+      "fach": "informatik",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "MI.1.2.a",
+      "art": "Teilbezug",
+      "erwartet": "Dieses Heft hat 32 Seiten.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-informatik-2-praxis-v1-1",
+      "auftrag": "Ein Stift mit Superkräften",
+      "fach": "informatik",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "MI.1.2.a",
+      "art": "Teilbezug",
+      "erwartet": "Dieses Heft hat 32 Seiten.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-informatik-3-praxis-v1-1",
+      "auftrag": "Die Post fährt im Zickzack",
+      "fach": "informatik",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "MI.2.2.f",
+      "art": "Teilbezug",
+      "erwartet": "Zweimal «links, links, hinauf».",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-informatik-3-praxis-v1-1",
+      "auftrag": "Die Post fährt im Zickzack",
+      "fach": "informatik",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "MI.2.2.f",
+      "art": "Teilbezug",
+      "erwartet": "Zweimal «links, links, hinauf».",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-informatik-4-praxis-v1-1",
+      "auftrag": "Eine Fahne aus Kästchen",
+      "fach": "informatik",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "MI.2.1.b",
+      "art": "Teilbezug",
+      "erwartet": "01001",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-informatik-4-praxis-v1-1",
+      "auftrag": "Eine Fahne aus Kästchen",
+      "fach": "informatik",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "MI.2.1.b",
+      "art": "Teilbezug",
+      "erwartet": "01001",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-informatik-5-praxis-v1-1",
+      "auftrag": "Letzte freie Plätze",
+      "fach": "informatik",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "MI.2.2.d",
+      "art": "Teilbezug",
+      "erwartet": "6 Felder.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-informatik-5-praxis-v1-1",
+      "auftrag": "Letzte freie Plätze",
+      "fach": "informatik",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "MI.2.2.d",
+      "art": "Teilbezug",
+      "erwartet": "6 Felder.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-informatik-6-praxis-v1-1",
+      "auftrag": "Was sagt das Ferienheft?",
+      "fach": "informatik",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "MI.1.2.e",
+      "art": "Teilbezug",
+      "erwartet": "90 Prozent der befragten Gäste wünschen einen Tauschstand.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-informatik-6-praxis-v1-1",
+      "auftrag": "Was sagt das Ferienheft?",
+      "fach": "informatik",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "MI.1.2.e",
+      "art": "Teilbezug",
+      "erwartet": "90 Prozent der befragten Gäste wünschen einen Tauschstand.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-bne-1-praxis-v1-1",
+      "auftrag": "Vorhang auf für drei Tiere",
+      "fach": "bne",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "NMG.10.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Blau, Rot, Gelb.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-bne-1-praxis-v1-1",
+      "auftrag": "Vorhang auf für drei Tiere",
+      "fach": "bne",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "NMG.10.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Blau, Rot, Gelb.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-bne-2-praxis-v1-1",
+      "auftrag": "Ein Tisch für zwei Ideen",
+      "fach": "bne",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "NMG.10.1.c",
+      "art": "Teilbezug",
+      "erwartet": "19 Minuten.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-bne-2-praxis-v1-1",
+      "auftrag": "Ein Tisch für zwei Ideen",
+      "fach": "bne",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "NMG.10.1.c",
+      "art": "Teilbezug",
+      "erwartet": "19 Minuten.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-bne-3-praxis-v1-1",
+      "auftrag": "Die Karte mit der Papiereule",
+      "fach": "bne",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": [
+        "LU-BNE"
+      ],
+      "art": "thematisch",
+      "erwartet": "Die Klasse kann denselben Rahmen wiederverwenden.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-bne-3-praxis-v1-1",
+      "auftrag": "Die Karte mit der Papiereule",
+      "fach": "bne",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": [
+        "BE-BNE"
+      ],
+      "art": "thematisch",
+      "erwartet": "Die Klasse kann denselben Rahmen wiederverwenden.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-bne-4-praxis-v1-1",
+      "auftrag": "Das Bilderkino im Schulhaus",
+      "fach": "bne",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "NMG.10.1.f",
+      "art": "Teilbezug",
+      "erwartet": "Ja, es bleiben 2 Franken übrig.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-bne-4-praxis-v1-1",
+      "auftrag": "Das Bilderkino im Schulhaus",
+      "fach": "bne",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "NMG.10.1.f",
+      "art": "Teilbezug",
+      "erwartet": "Ja, es bleiben 2 Franken übrig.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-bne-5-praxis-v1-1",
+      "auftrag": "Die Klassenhefte",
+      "fach": "bne",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "NMG.6.5.g",
+      "art": "Teilbezug",
+      "erwartet": "30 Franken und 20 Punkte.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-bne-5-praxis-v1-1",
+      "auftrag": "Die Klassenhefte",
+      "fach": "bne",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "NMG.6.5.g",
+      "art": "Teilbezug",
+      "erwartet": "30 Franken und 20 Punkte.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-bne-6-praxis-v1-1",
+      "auftrag": "Zwei Seiten für die Schulzeitung",
+      "fach": "bne",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "NMG.10.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Mehr als die Hälfte der 20 Stimmen entfiel auf A.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-bne-6-praxis-v1-1",
+      "auftrag": "Zwei Seiten für die Schulzeitung",
+      "fach": "bne",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "NMG.10.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Mehr als die Hälfte der 20 Stimmen entfiel auf A.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-deutsch-1-praxis-v1-1",
+      "auftrag": "Die Lautlok",
+      "fach": "deutsch",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "D.5.C.1.b",
+      "art": "Teilbezug",
+      "erwartet": "Ball und Bett",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-deutsch-1-praxis-v1-1",
+      "auftrag": "Die Lautlok",
+      "fach": "deutsch",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "D.5.C.1.b",
+      "art": "Teilbezug",
+      "erwartet": "Ball und Bett",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-deutsch-2-praxis-v1-1",
+      "auftrag": "Die Schachtel vom Basteltisch",
+      "fach": "deutsch",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "D.4.B.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Roten Ball mit Punkten im Sekretariat abholen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-deutsch-2-praxis-v1-1",
+      "auftrag": "Die Schachtel vom Basteltisch",
+      "fach": "deutsch",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "D.4.B.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Roten Ball mit Punkten im Sekretariat abholen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-deutsch-3-praxis-v1-1",
+      "auftrag": "Die Spur zum Walskelett",
+      "fach": "deutsch",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "D.4.D.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Beim Bären gehst du links zum Luchs.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-deutsch-3-praxis-v1-1",
+      "auftrag": "Die Spur zum Walskelett",
+      "fach": "deutsch",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "D.4.D.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Beim Bären gehst du links zum Luchs.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-deutsch-4-praxis-v1-1",
+      "auftrag": "An der Tür klingelt es",
+      "fach": "deutsch",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "D.6.A.2.f",
+      "art": "Teilbezug",
+      "erwartet": "Noah will das Plakat in der Klasse zeigen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-deutsch-4-praxis-v1-1",
+      "auftrag": "An der Tür klingelt es",
+      "fach": "deutsch",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "D.6.A.2.f",
+      "art": "Teilbezug",
+      "erwartet": "Noah will das Plakat in der Klasse zeigen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-deutsch-5-praxis-v1-1",
+      "auftrag": "Lesenacht unter der Lupe",
+      "fach": "deutsch",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "D.2.B.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Wie oft ist jede Gruppe aufgetreten?",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-deutsch-5-praxis-v1-1",
+      "auftrag": "Lesenacht unter der Lupe",
+      "fach": "deutsch",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "D.2.B.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Wie oft ist jede Gruppe aufgetreten?",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-deutsch-6-praxis-v1-1",
+      "auftrag": "Eine Sendung für die Pause",
+      "fach": "deutsch",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "D.4.E.1.d",
+      "art": "Teilbezug",
+      "erwartet": "Wir messen bei einer Probe die Lesezeit aller Gruppen und vergleichen sie mit der verfügbaren Zeit.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-deutsch-6-praxis-v1-1",
+      "auftrag": "Eine Sendung für die Pause",
+      "fach": "deutsch",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "D.4.E.1.d",
+      "art": "Teilbezug",
+      "erwartet": "Wir messen bei einer Probe die Lesezeit aller Gruppen und vergleichen sie mit der verfügbaren Zeit.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-englisch-3-praxis-v1-1",
+      "auftrag": "A kite in the sky",
+      "fach": "englisch",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "FS1E.3.B.1.a",
+      "art": "Teilbezug",
+      "erwartet": "A green star.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-englisch-4-praxis-v1-1",
+      "auftrag": "Seats for the puppet show",
+      "fach": "englisch",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "FS1E.1.A.1.b",
+      "art": "Teilbezug",
+      "erwartet": "15 Abzeichen.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-englisch-5-praxis-v1-1",
+      "auftrag": "Find the penguins",
+      "fach": "englisch",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "FS1E.3.B.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Go past the mill to the lake.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-englisch-5-praxis-v1-1",
+      "auftrag": "Find the penguins",
+      "fach": "englisch",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "FS2E.3.B.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Go past the mill to the lake.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-englisch-6-praxis-v1-1",
+      "auftrag": "The film starts earlier",
+      "fach": "englisch",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "FS1E.1.A.1.c",
+      "art": "Teilbezug",
+      "erwartet": "The show starts at seven thirty. Use door four.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-englisch-6-praxis-v1-1",
+      "auftrag": "The film starts earlier",
+      "fach": "englisch",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "FS2E.1.A.1.c",
+      "art": "Teilbezug",
+      "erwartet": "The show starts at seven thirty. Use door four.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-franzoesisch-3-praxis-v1-1",
+      "auftrag": "Le petit cirque",
+      "fach": "franzoesisch",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "FS1F.3.A.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Bonjour ! Je m’appelle Sami. C’est Lina.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-franzoesisch-4-praxis-v1-1",
+      "auftrag": "Les crayons du club",
+      "fach": "franzoesisch",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "FS1F.3.A.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Quatre cahiers verts et deux cahiers jaunes, s’il vous plaît.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-franzoesisch-5-praxis-v1-1",
+      "auftrag": "La répétition du chœur",
+      "fach": "franzoesisch",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "FS2F.1.A.1.b",
+      "art": "Teilbezug",
+      "erwartet": "Samstag, 9 Uhr, zwölf Kinder.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-franzoesisch-5-praxis-v1-1",
+      "auftrag": "La répétition du chœur",
+      "fach": "franzoesisch",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "FS1F.1.A.1.b",
+      "art": "Teilbezug",
+      "erwartet": "Samstag, 9 Uhr, zwölf Kinder.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-franzoesisch-6-praxis-v1-1",
+      "auftrag": "Un match au parc",
+      "fach": "franzoesisch",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "FS2F.3.A.1.b",
+      "art": "Teilbezug",
+      "erwartet": "Samedi à onze heures au stade, ça te va ?",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-franzoesisch-6-praxis-v1-1",
+      "auftrag": "Un match au parc",
+      "fach": "franzoesisch",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "FS1F.3.A.1.b",
+      "art": "Teilbezug",
+      "erwartet": "Samedi à onze heures au stade, ça te va ?",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-musik-1-praxis-v1-1",
+      "auftrag": "Die Grille im Gras",
+      "fach": "musik",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "MU.6.A.1.1a",
+      "art": "Teilbezug",
+      "erwartet": "Punkt, Strich, Strich, Punkt",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-musik-1-praxis-v1-1",
+      "auftrag": "Die Grille im Gras",
+      "fach": "musik",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "MU.6.A.1.1a",
+      "art": "Teilbezug",
+      "erwartet": "Punkt, Strich, Strich, Punkt",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-musik-2-praxis-v1-1",
+      "auftrag": "Die Schritte der Maus",
+      "fach": "musik",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "MU.6.B.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Die Punkte wachsen und ihre Mitten bleiben gleich weit auseinander.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-musik-2-praxis-v1-1",
+      "auftrag": "Die Schritte der Maus",
+      "fach": "musik",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "MU.6.B.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Die Punkte wachsen und ihre Mitten bleiben gleich weit auseinander.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-musik-3-praxis-v1-1",
+      "auftrag": "Post von der Eule",
+      "fach": "musik",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "MU.6.B.1.d",
+      "art": "Teilbezug",
+      "erwartet": "Tief, hoch, tief",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-musik-3-praxis-v1-1",
+      "auftrag": "Post von der Eule",
+      "fach": "musik",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "MU.6.B.1.d",
+      "art": "Teilbezug",
+      "erwartet": "Tief, hoch, tief",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-musik-4-praxis-v1-1",
+      "auftrag": "Der Takt der Druckerei",
+      "fach": "musik",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "MU.5.B.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Zwei halbe Schläge",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-musik-4-praxis-v1-1",
+      "auftrag": "Der Takt der Druckerei",
+      "fach": "musik",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "MU.5.B.1.c",
+      "art": "Teilbezug",
+      "erwartet": "Zwei halbe Schläge",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-musik-5-praxis-v1-1",
+      "auftrag": "Die Pausenplatzband",
+      "fach": "musik",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "MU.2.A.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Beide Zwischenteile sind nun gleich.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-musik-5-praxis-v1-1",
+      "auftrag": "Die Pausenplatzband",
+      "fach": "musik",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "MU.2.A.1.e",
+      "art": "Teilbezug",
+      "erwartet": "Beide Zwischenteile sind nun gleich.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-musik-6-praxis-v1-1",
+      "auftrag": "Ein Motiv auf zwei Wegen",
+      "fach": "musik",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "MU.2.A.1.d",
+      "art": "Teilbezug",
+      "erwartet": "Das Tempo ist langsamer.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-musik-6-praxis-v1-1",
+      "auftrag": "Ein Motiv auf zwei Wegen",
+      "fach": "musik",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "MU.2.A.1.d",
+      "art": "Teilbezug",
+      "erwartet": "Das Tempo ist langsamer.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-gestalten-1-praxis-v1-1",
+      "auftrag": "Die Spur der Schlittschuhe",
+      "fach": "gestalten",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "BG.2.B.1.1a",
+      "art": "Teilbezug",
+      "erwartet": "Die Form der Linie",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-gestalten-1-praxis-v1-1",
+      "auftrag": "Die Spur der Schlittschuhe",
+      "fach": "gestalten",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "BG.2.B.1.1a",
+      "art": "Teilbezug",
+      "erwartet": "Die Form der Linie",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-gestalten-2-praxis-v1-1",
+      "auftrag": "Was steckt im Schnee?",
+      "fach": "gestalten",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "BG.3.B.1.2a",
+      "art": "Teilbezug",
+      "erwartet": "Zu welchem Gegenstand das Rad gehört.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-gestalten-2-praxis-v1-1",
+      "auftrag": "Was steckt im Schnee?",
+      "fach": "gestalten",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "BG.3.B.1.2a",
+      "art": "Teilbezug",
+      "erwartet": "Zu welchem Gegenstand das Rad gehört.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-gestalten-3-praxis-v1-1",
+      "auftrag": "Zwei Blätter auf dem Teich",
+      "fach": "gestalten",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "BG.2.B.1.3b",
+      "art": "Teilbezug",
+      "erwartet": "Den Rand der Karte hinter dem Stern",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-gestalten-3-praxis-v1-1",
+      "auftrag": "Zwei Blätter auf dem Teich",
+      "fach": "gestalten",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "BG.2.B.1.3b",
+      "art": "Teilbezug",
+      "erwartet": "Den Rand der Karte hinter dem Stern",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-gestalten-4-praxis-v1-1",
+      "auftrag": "Der Zug am Hügel",
+      "fach": "gestalten",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "BG.2.B.1.5b",
+      "art": "Teilbezug",
+      "erwartet": "Auf beiden Seiten sieht man dasselbe Streifenmuster am Boot.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-gestalten-4-praxis-v1-1",
+      "auftrag": "Der Zug am Hügel",
+      "fach": "gestalten",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "BG.2.B.1.5b",
+      "art": "Teilbezug",
+      "erwartet": "Auf beiden Seiten sieht man dasselbe Streifenmuster am Boot.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-gestalten-5-praxis-v1-1",
+      "auftrag": "Nachts im Aquarium",
+      "fach": "gestalten",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "BG.3.B.1.1b",
+      "art": "Teilbezug",
+      "erwartet": "Vor einer schwarzen Fläche",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-gestalten-5-praxis-v1-1",
+      "auftrag": "Nachts im Aquarium",
+      "fach": "gestalten",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "BG.3.B.1.1b",
+      "art": "Teilbezug",
+      "erwartet": "Vor einer schwarzen Fläche",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-gestalten-6-praxis-v1-1",
+      "auftrag": "Das Schild am Schulgarten",
+      "fach": "gestalten",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "BG.2.A.2.2b",
+      "art": "Teilbezug",
+      "erwartet": "Ich setze die Uhrzeit in ein eigenes Feld ohne Zweige.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-gestalten-6-praxis-v1-1",
+      "auftrag": "Das Schild am Schulgarten",
+      "fach": "gestalten",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "BG.2.A.2.2b",
+      "art": "Teilbezug",
+      "erwartet": "Ich setze die Uhrzeit in ein eigenes Feld ohne Zweige.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-technik-1-praxis-v1-1",
+      "auftrag": "Ein Schild für den Laden",
+      "fach": "technik",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "TTG.2.B.1.3a",
+      "art": "Teilbezug",
+      "erwartet": "Eine nach hinten gefaltete Seitenkante",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-technik-1-praxis-v1-1",
+      "auftrag": "Ein Schild für den Laden",
+      "fach": "technik",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "TTG.2.B.1.3a",
+      "art": "Teilbezug",
+      "erwartet": "Eine nach hinten gefaltete Seitenkante",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-technik-2-praxis-v1-1",
+      "auftrag": "Das Versteck für den Papiermond",
+      "fach": "technik",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "TTG.2.B.1.3b",
+      "art": "Teilbezug",
+      "erwartet": "Ich halte die Öffnung mit eingelegtem Papierstück nach unten.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-technik-2-praxis-v1-1",
+      "auftrag": "Das Versteck für den Papiermond",
+      "fach": "technik",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "TTG.2.B.1.3b",
+      "art": "Teilbezug",
+      "erwartet": "Ich halte die Öffnung mit eingelegtem Papierstück nach unten.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-technik-3-praxis-v1-1",
+      "auftrag": "Das Muster der Picknickdecke",
+      "fach": "technik",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "TTG.2.D.1.4b",
+      "art": "Teilbezug",
+      "erwartet": "Unten, oben, oben, unten",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-technik-3-praxis-v1-1",
+      "auftrag": "Das Muster der Picknickdecke",
+      "fach": "technik",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "TTG.2.D.1.4b",
+      "art": "Teilbezug",
+      "erwartet": "Unten, oben, oben, unten",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-technik-4-praxis-v1-1",
+      "auftrag": "Die Räder der Turmuhr",
+      "fach": "technik",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "TTG.2.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "Gegen den Uhrzeigersinn",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-technik-4-praxis-v1-1",
+      "auftrag": "Die Räder der Turmuhr",
+      "fach": "technik",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "TTG.2.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "Gegen den Uhrzeigersinn",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-technik-5-praxis-v1-1",
+      "auftrag": "Zwei Fahnen mit Sternschnuppen",
+      "fach": "technik",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "TTG.2.A.3.b",
+      "art": "Teilbezug",
+      "erwartet": "8 cm breit und 7 cm hoch",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-technik-5-praxis-v1-1",
+      "auftrag": "Zwei Fahnen mit Sternschnuppen",
+      "fach": "technik",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "TTG.2.A.3.b",
+      "art": "Teilbezug",
+      "erwartet": "8 cm breit und 7 cm hoch",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-technik-6-praxis-v1-1",
+      "auftrag": "Der Deckel der Spielschachtel",
+      "fach": "technik",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "TTG.3.B.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Verschluss X mit drei Stücken",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-technik-6-praxis-v1-1",
+      "auftrag": "Der Deckel der Spielschachtel",
+      "fach": "technik",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "TTG.3.B.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Verschluss X mit drei Stücken",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-sport-1-praxis-v1-1",
+      "auftrag": "Zum Tor im Schnee",
+      "fach": "sport",
+      "klasse": 1,
+      "kanton": "LU",
+      "bezug": "BS.1.A.1.3c",
+      "art": "Teilbezug",
+      "erwartet": "Den unteren Weg",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-sport-1-praxis-v1-1",
+      "auftrag": "Zum Tor im Schnee",
+      "fach": "sport",
+      "klasse": 1,
+      "kanton": "BE",
+      "bezug": "BS.1.A.1.3c",
+      "art": "Teilbezug",
+      "erwartet": "Den unteren Weg",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-sport-2-praxis-v1-1",
+      "auftrag": "Die Karten des Schattenpaars",
+      "fach": "sport",
+      "klasse": 2,
+      "kanton": "LU",
+      "bezug": "BS.4.A.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Der Hase",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-sport-2-praxis-v1-1",
+      "auftrag": "Die Karten des Schattenpaars",
+      "fach": "sport",
+      "klasse": 2,
+      "kanton": "BE",
+      "bezug": "BS.4.A.1.a",
+      "art": "Teilbezug",
+      "erwartet": "Der Hase",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-sport-3-praxis-v1-1",
+      "auftrag": "Der Sternenpass",
+      "fach": "sport",
+      "klasse": 3,
+      "kanton": "LU",
+      "bezug": "BS.4.B.1.4b",
+      "art": "Teilbezug",
+      "erwartet": "Rot wartet, bis beide im Stern sind und Blau bereit ist.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-sport-3-praxis-v1-1",
+      "auftrag": "Der Sternenpass",
+      "fach": "sport",
+      "klasse": 3,
+      "kanton": "BE",
+      "bezug": "BS.4.B.1.4b",
+      "art": "Teilbezug",
+      "erwartet": "Rot wartet, bis beide im Stern sind und Blau bereit ist.",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-sport-4-praxis-v1-1",
+      "auftrag": "Die freie Bahn für den Puck",
+      "fach": "sport",
+      "klasse": 4,
+      "kanton": "LU",
+      "bezug": "BS.4.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "Der zu Gelb",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-sport-4-praxis-v1-1",
+      "auftrag": "Die freie Bahn für den Puck",
+      "fach": "sport",
+      "klasse": 4,
+      "kanton": "BE",
+      "bezug": "BS.4.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "Der zu Gelb",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-sport-5-praxis-v1-1",
+      "auftrag": "Ein Schritt aus der Deckung",
+      "fach": "sport",
+      "klasse": 5,
+      "kanton": "LU",
+      "bezug": "BS.4.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "Spalte 4, Reihe 5",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-sport-5-praxis-v1-1",
+      "auftrag": "Ein Schritt aus der Deckung",
+      "fach": "sport",
+      "klasse": 5,
+      "kanton": "BE",
+      "bezug": "BS.4.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "Spalte 4, Reihe 5",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Luzern-jahr-v1-sport-6-praxis-v1-1",
+      "auftrag": "Vier Pässe vor dem Ziel",
+      "fach": "sport",
+      "klasse": 6,
+      "kanton": "LU",
+      "bezug": "BS.4.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "A zu B, B zu C, C zu B",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    },
+    {
+      "id": "Bern-jahr-v1-sport-6-praxis-v1-1",
+      "auftrag": "Vier Pässe vor dem Ziel",
+      "fach": "sport",
+      "klasse": 6,
+      "kanton": "BE",
+      "bezug": "BS.4.B.1.4c",
+      "art": "Teilbezug",
+      "erwartet": "A zu B, B zu C, C zu B",
+      "ja": 12,
+      "nein": 12,
+      "offen": 24,
+      "unzulässig": 0,
+      "ausgelassen": 0,
+      "zeitfälle": {
+        "vorTermin": 4,
+        "abTermin": 4,
+        "uhrUnklar": 4
+      }
+    }
+  ],
+  "quelle": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52740670981/job/163232834987",
+  "versuch": 1,
+  "gegenprobenZumAuslesen": 12,
+  "zeitfälle": {
+    "prüfung": "JahresmappeTests.terminUndZweiterSchrittJeAufgabeUndKanton",
+    "tage": [
+      1,
+      3
+    ],
+    "öffnungen": [
+      "sofort",
+      "eine Sekunde vorher",
+      "genau zum Termin",
+      "eine Sekunde danach",
+      "eine Sekunde zurück",
+      "ohne Zeitstempel"
+    ],
+    "vorTermin": 496,
+    "abTermin": 496,
+    "uhrUnklar": 496,
+    "gesamt": 1488,
+    "gerätelauf": false,
+    "gegenprobenZumAuslesen": 6
+  }
+}

@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
+
+[Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a874b24.md)
+
+Die [acht Linux-Prüfungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52740670981) liefen einmal gemeinsam. [2’399 Pakettests in 198 Sammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52740670981/job/163232834987) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52740670981/job/163232835070) bestanden. Die technische Prüfung kann keine unabhängige Beurteilung der Lerneignung ersetzen.
+
+Nach einer erkannten, aber abweichenden Kurzantwort kann das Kind angeben, dass es etwas anderes eingeben wollte. Dann steht vor der Korrektur eine freiwillige Übung mit einem anderen Beispiel bereit. Die ursprüngliche Antwort bleibt erhalten. Erst die Anfrage zählt als Hilfe. Bei einer offenen Zusatzfrage ist der Wechsel gesperrt.
+
+Bei «Hello, I’m Bo.» gilt auch das gerade Hochkomma innerhalb des Wortes. Bei «Comment tu t’appelles ?» darf zusätzlich der Abstand vor dem Fragezeichen fehlen. Die Eingabe «Comment ca va?» bleibt wegen der fehlenden Cedille offen. Die [Prüfung der Zielwege](https://github.com/mrdevn4ever-sys/learning-game-m/blob/a874b24a480240c66e7642f5851dc43c31ca9e4a/produkt/Packages/Tests/TaskEngineTests/ZielwegTests.swift) deckt beide vorgegebenen Antwortseiten von 588 Aufgaben und 441 Zusatzfragen ab. Zu den 2’058 ursprünglichen Schreibweisen kommen 14 Varianten für Hauptfragen und sechs für Zusatzfragen. Das gilt jeweils auch für die vorgesehene unpassende Antwort. Kollidieren beide Schreibweisen, erfolgt keine automatische Zuordnung.
+
+«3 200/400» kann drei Ganze und ein Halb oder die Division von 3’200 durch 400 bedeuten. Die Zahlenhilfe rechnet erst nach einer eindeutigen Eingabe. Mit «3’200/400» oder «3 200 ÷ 400» ergibt sich 8 Rest 0. «3 + 1/2» ergibt 3,5. Der [Test](https://github.com/mrdevn4ever-sys/learning-game-m/blob/a874b24a480240c66e7642f5851dc43c31ca9e4a/produkt/Packages/Tests/TaskEngineTests/LernsucheTests.swift) prüft 32 mehrdeutige Formen, 32 eindeutige Divisionen und acht Schreibweisen mit Hochkomma. Der Abstand direkt am Bruchstrich bleibt möglich. Bei der Zahlenhilfe sind die Eingabe, das Vorlesen und der Wechsel zur Bruchwerkstatt noch am iPad zu prüfen.
+
+Für a874b24 wurde [ein gemeinsamer iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) angelegt. Am 30. Dezember um 11:37:04 UTC lag noch kein vollständiges Ergebnis vor. Die getrennten Start- und Gruppenpläne wurden nicht zusätzlich eingereicht.
+
+Am 30. Dezember um 11:30:04 UTC war die iPad-Warteschlange vor der Einreichung leer. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für a874b24 steht der Nachweis aller 54 nativen Speicherfälle und 264 Bedienfälle noch aus. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
 
 [Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-8d05330.md)

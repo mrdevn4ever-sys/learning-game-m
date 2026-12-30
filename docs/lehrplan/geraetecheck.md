@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
+
+[Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](jahresrueckmeldung-a874b24.md)
+
+Mit grosser Schrift und VoiceOver jeweils hoch und quer prüfen. Nach abweichender Kurzantwort die eigene Angabe zur Eingabe wählen. Die Übung soll genau einmal erreichbar sein. Beim Schliessen muss der Entwurf unverändert bleiben. Das Beispiel darf nach einem Neustart keine vorige Wahl zeigen. Prüfen, ob der Bericht nach der Korrektur erste Antwort und Hilfsanfrage unterscheidet.
+
+Im englischen Zielweg die Apostrophvarianten und im französischen Zielweg den Abstand vor dem Fragezeichen mit beiden Tastaturen versuchen. Auch «Comment ca va?» ohne Cedille eingeben. Die App soll diese Fassung offenlassen. In der Zahlenhilfe «3 200/400» eingeben. Den Zählerhinweis anhören und beide weiterführenden Ansichten ohne übernommene mehrdeutige Rechnung öffnen. Dann «3’200/400» eingeben und das Ergebnis mit 8 Rest 0 vergleichen.
+
+Für a874b24 wurde [ein gemeinsamer iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) angelegt. Am 30. Dezember um 11:37:04 UTC lag noch kein vollständiges Ergebnis vor. Die getrennten Start- und Gruppenpläne wurden nicht zusätzlich eingereicht.
+
+Am 30. Dezember um 11:30:04 UTC war die iPad-Warteschlange vor der Einreichung leer. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für a874b24 steht der Nachweis aller 54 nativen Speicherfälle und 264 Bedienfälle noch aus. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026
 
 [Produkt 8d05330](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8d0533073fbc12de7238c032be29916b2d481e34) · [Prüfergebnisse](jahresrueckmeldung-8d05330.md)
