@@ -68,7 +68,13 @@ public struct Sprachmittlung: Decodable, Sendable, Identifiable {
                     }
                     return
                 }
-                let von = start + (start > wörter.startIndex && wörter[start] == "und" ? 1 : 0)
+                // Verbindungen nur zwischen zwei vollständig erkannten Angaben.
+                // Ein «zwar» allein oder eine Verneinung gehört nicht dazu.
+                var von = start
+                if start > wörter.startIndex, wörter[start] == "und" {
+                    von += 1
+                    if von < wörter.endIndex, wörter[von] == "zwar" { von += 1 }
+                }
                 guard von < wörter.endIndex else { return }
                 for i in teile.indices where !belegt.contains(i) {
                     for (teil, abweichend) in möglichkeiten[i] where wörter[von...].starts(with: teil) {

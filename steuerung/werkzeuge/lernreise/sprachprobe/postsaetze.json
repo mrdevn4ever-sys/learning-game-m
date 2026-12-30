@@ -1,0 +1,178 @@
+[
+  {
+    "id": "englisch-3-post-v1-0",
+    "ton": "Bring a red bag and a blue book, please.",
+    "auftrag": "Was soll mit? Nenne auf Deutsch beide Dinge mit ihrer Farbe.",
+    "kurz": "eine rote Tasche und ein blaues Buch",
+    "frei": "Bring bitte das blaue Buch und die rote Tasche mit.",
+    "falsch": "eine gelbe Tasche und ein blaues Buch",
+    "stelle": 0,
+    "antwort": "Ich soll eine rote Tasche und ein blaues Buch mitbringen.",
+    "verneint": "Ich soll eine rote Tasche mitbringen, aber kein blaues Buch."
+  },
+  {
+    "id": "englisch-3-post-v1-1",
+    "ton": "I need a green pencil and a red book.",
+    "auftrag": "Was wird jetzt gebraucht? Schreibe beide Dinge mit ihren Farben.",
+    "kurz": "ein grüner Bleistift und ein rotes Buch",
+    "frei": "Ich brauche jetzt ein rotes Buch und einen grünen Stift.",
+    "falsch": "ein grüner Bleistift und ein blaues Buch",
+    "stelle": 1,
+    "antwort": "Wir brauchen einen grünen Bleistift und ein rotes Buch.",
+    "verneint": "Wir brauchen ein rotes Buch, aber keinen grünen Bleistift."
+  },
+  {
+    "id": "franzoesisch-3-post-v1-0",
+    "ton": "Dans la boîte, il y a un ballon bleu et un livre rouge.",
+    "auftrag": "Nenne die zwei Dinge in der Schachtel mit ihren Farben.",
+    "kurz": "ein blauer Ball und ein rotes Buch",
+    "frei": "In der Schachtel sind ein rotes Buch und ein blauer Ball.",
+    "falsch": "ein blauer Ball und ein grünes Buch",
+    "stelle": 1,
+    "antwort": "In der Schachtel sind ein blauer Ball und ein rotes Buch.",
+    "verneint": "In der Schachtel ist ein rotes Buch, aber kein blauer Ball."
+  },
+  {
+    "id": "franzoesisch-3-post-v1-1",
+    "ton": "Sur la table, il y a un crayon vert et un ballon rouge.",
+    "auftrag": "Was liegt auf dem Tisch? Gib die beiden Dinge und ihre Farben weiter.",
+    "kurz": "ein grüner Stift und ein roter Ball",
+    "frei": "Auf dem Tisch liegen ein roter Ball und ein grüner Bleistift.",
+    "falsch": "ein blauer Stift und ein roter Ball",
+    "stelle": 0,
+    "antwort": "Auf dem Tisch liegen ein grüner Stift und ein roter Ball.",
+    "verneint": "Auf dem Tisch liegt ein grüner Stift, aber kein roter Ball."
+  },
+  {
+    "id": "englisch-4-post-v1-0",
+    "ton": "Could we have thirty rolls? Sorry, I mean thirteen rolls and two apples.",
+    "auftrag": "Notiere die endgültige Bestellung auf Deutsch.",
+    "kurz": "13 Brötchen und 2 Äpfel",
+    "frei": "Wir hätten gern dreizehn Brötchen und zwei Äpfel.",
+    "falsch": "30 Brötchen und 2 Äpfel",
+    "stelle": 0,
+    "antwort": "Wir hätten gern 13 Brötchen und zwei Äpfel.",
+    "verneint": "Wir hätten gern 13 Brötchen, aber keine zwei Äpfel."
+  },
+  {
+    "id": "englisch-4-post-v1-1",
+    "ton": "Please pack four pears and fifty bags for the class. Sorry, I mean fifteen bags.",
+    "auftrag": "Was soll schliesslich eingepackt werden? Nenne beide Mengen und Dinge.",
+    "kurz": "4 Birnen und 15 Taschen",
+    "frei": "Pack bitte vier Birnen und fünfzehn Beutel für die Klasse ein.",
+    "falsch": "4 Birnen und 50 Taschen",
+    "stelle": 1,
+    "antwort": "Pack bitte vier Birnen und 15 Taschen ein.",
+    "verneint": "Pack bitte vier Birnen ein, aber nicht 15 Taschen."
+  },
+  {
+    "id": "franzoesisch-4-post-v1-0",
+    "ton": "Il reste deux pommes et quatre poires.",
+    "auftrag": "Welche Früchte sind noch da? Gib beide Mengen weiter.",
+    "kurz": "2 Äpfel und 4 Birnen",
+    "frei": "Es sind noch vier Birnen und zwei Äpfel da.",
+    "falsch": "2 Äpfel und 5 Birnen",
+    "stelle": 1,
+    "antwort": "Es sind noch zwei Äpfel und vier Birnen da.",
+    "verneint": "Es sind noch zwei Äpfel da, aber keine vier Birnen."
+  },
+  {
+    "id": "franzoesisch-4-post-v1-1",
+    "ton": "Pour le pique-nique, il reste six oranges et trois pommes.",
+    "auftrag": "Was bleibt für das Picknick? Sag es auf Deutsch.",
+    "kurz": "6 Orangen und 3 Äpfel",
+    "frei": "Für das Picknick haben wir noch drei Äpfel und sechs Orangen übrig.",
+    "falsch": "6 Orangen und 3 Birnen",
+    "stelle": 1,
+    "antwort": "Fürs Picknick bleiben sechs Orangen und drei Äpfel übrig.",
+    "verneint": "Fürs Picknick bleiben drei Äpfel übrig, aber keine sechs Orangen."
+  },
+  {
+    "id": "englisch-5-post-v1-0",
+    "ton": "The bridge is closed. Walk past the library to get to the park.",
+    "auftrag": "Schreibe einem Freund den Weg auf Deutsch. Nenne die Zwischenstation vor dem Ziel.",
+    "kurz": "an der Bibliothek vorbei zum Park",
+    "frei": "Geh an der Bibliothek vorbei, dann kommst du zum Park.",
+    "falsch": "an der Brücke vorbei zum Park",
+    "stelle": 0,
+    "antwort": "Geh an der Bibliothek vorbei und dann weiter zum Park.",
+    "verneint": "Geh nicht an der Bibliothek vorbei, wenn du zum Park willst."
+  },
+  {
+    "id": "englisch-5-post-v1-1",
+    "ton": "To reach the museum, go past the station. The road by the lake is closed.",
+    "auftrag": "Gib erst den Ort an, an dem du vorbeigehst. Nenne dann das Ziel.",
+    "kurz": "am Bahnhof vorbei zum Museum",
+    "frei": "Geh zuerst am Bahnhof vorbei und dann weiter zum Museum.",
+    "falsch": "am Bahnhof vorbei zum See",
+    "stelle": 1,
+    "antwort": "Am Bahnhof vorbei geht es zum Museum.",
+    "verneint": "Am Bahnhof vorbei geht es nicht zum Museum."
+  },
+  {
+    "id": "franzoesisch-5-post-v1-0",
+    "ton": "Rendez-vous mercredi à seize heures. Nous serons six enfants.",
+    "auftrag": "Gib die Einladung auf Deutsch weiter. Nenne den Tag, die Uhrzeit und die Anzahl Kinder.",
+    "kurz": "Mittwoch, 16 Uhr, 6 Kinder",
+    "frei": "Wir treffen uns am Mittwoch um vier Uhr nachmittags und sind sechs Kinder.",
+    "falsch": "Mittwoch, 16 Uhr, 7 Kinder",
+    "stelle": 2,
+    "antwort": "Wir treffen uns am Mittwoch um 16 Uhr. Wir sind sechs Kinder.",
+    "verneint": "Wir treffen uns am Mittwoch um 16 Uhr. Wir sind nicht sechs Kinder."
+  },
+  {
+    "id": "franzoesisch-5-post-v1-1",
+    "ton": "Nous serons sept enfants. On se retrouve vendredi à dix-sept heures.",
+    "auftrag": "Schicke die neue Angabe auf Deutsch weiter. Wer kommt wann? Nenne Gruppengrösse, Wochentag und Zeit.",
+    "kurz": "7 Kinder, Freitag, 17 Uhr",
+    "frei": "Wir sieben Kinder treffen uns am Freitag um fünf Uhr nachmittags.",
+    "falsch": "7 Kinder, Donnerstag, 17 Uhr",
+    "stelle": 1,
+    "antwort": "Wir sieben Kinder treffen uns am Freitag um 17 Uhr.",
+    "verneint": "Wir sieben Kinder treffen uns am Freitag nicht um 17 Uhr."
+  },
+  {
+    "id": "englisch-6-post-v1-0",
+    "ton": "The train leaves at eight forty instead of eight fourteen. Please go to platform three.",
+    "auftrag": "Gib nur die neue Abfahrtszeit und das Gleis auf Deutsch weiter.",
+    "kurz": "8.40 Uhr, Gleis 3",
+    "frei": "Der Zug fährt um 8 Uhr 40 auf Gleis drei ab.",
+    "falsch": "8.14 Uhr, Gleis 3",
+    "stelle": 0,
+    "antwort": "Um 8.40 Uhr auf Gleis 3.",
+    "verneint": "Um 8.40 Uhr, aber nicht auf Gleis 3."
+  },
+  {
+    "id": "englisch-6-post-v1-1",
+    "ton": "Platform five for the nine fifteen train. The new departure time is nine fifty.",
+    "auftrag": "Welche Angaben schreibst du jetzt auf die Tafel? Nenne Gleis und neue Zeit.",
+    "kurz": "Gleis 5, 9.50 Uhr",
+    "frei": "Auf Gleis fünf fährt der Zug neu um zehn vor zehn ab.",
+    "falsch": "Gleis 5, 9.15 Uhr",
+    "stelle": 1,
+    "antwort": "Gleis 5, Abfahrt um 9.50 Uhr.",
+    "verneint": "Gleis 5, Abfahrt nicht um 9.50 Uhr."
+  },
+  {
+    "id": "franzoesisch-6-post-v1-0",
+    "ton": "Mardi à seize heures, on se retrouve devant la bibliothèque. La gare est trop loin.",
+    "auftrag": "Notiere den Wochentag, die Uhrzeit und den genauen Treffpunkt auf Deutsch.",
+    "kurz": "Dienstag, 16 Uhr, vor der Bibliothek",
+    "frei": "Wir treffen uns am Dienstag um vier Uhr nachmittags vor der Bibliothek.",
+    "falsch": "Dienstag, 16 Uhr, in der Bibliothek",
+    "stelle": 2,
+    "antwort": "Wir treffen uns am Dienstag um 16 Uhr vor der Bibliothek.",
+    "verneint": "Wir treffen uns am Dienstag um 16 Uhr nicht vor der Bibliothek."
+  },
+  {
+    "id": "franzoesisch-6-post-v1-1",
+    "ton": "Finalement, la bibliothèque est fermée. On se voit devant la gare jeudi à dix-sept heures.",
+    "auftrag": "Teile die Änderung auf Deutsch mit. Nenne den neuen Ort, Wochentag und die Zeit.",
+    "kurz": "vor dem Bahnhof, Donnerstag, 17 Uhr",
+    "frei": "Wir sehen uns jetzt vor dem Bahnhof, und zwar am Donnerstag um fünf Uhr nachmittags.",
+    "falsch": "vor der Bibliothek, Donnerstag, 17 Uhr",
+    "stelle": 0,
+    "antwort": "Wir sehen uns vor dem Bahnhof, am Donnerstag um 17 Uhr.",
+    "verneint": "Wir sehen uns vor dem Bahnhof, aber nicht am Donnerstag um 17 Uhr."
+  }
+]

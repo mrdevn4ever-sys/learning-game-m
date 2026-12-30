@@ -601,4 +601,147 @@ struct SprachmittlungTests {
         #expect(seiten == 32 && rückfragen == 128)
         print("POSTENTWURF-V1", seiten, rückfragen)
     }
+
+    @Test func weitergebenMitEigenenSaetzenUndEinerVerdrehtenAngabe() throws {
+        let fälle: [(String, Int, String, String, String, Int)] = [
+            ("englisch-3-post-v1", 0, "eine rote Tasche und ein blaues Buch",
+             "Bring bitte das blaue Buch und die rote Tasche mit.",
+             "eine gelbe Tasche und ein blaues Buch", 0),
+            ("englisch-3-post-v1", 1, "ein grüner Bleistift und ein rotes Buch",
+             "Ich brauche jetzt ein rotes Buch und einen grünen Stift.",
+             "ein grüner Bleistift und ein blaues Buch", 1),
+            ("franzoesisch-3-post-v1", 0, "ein blauer Ball und ein rotes Buch",
+             "In der Schachtel sind ein rotes Buch und ein blauer Ball.",
+             "ein blauer Ball und ein grünes Buch", 1),
+            ("franzoesisch-3-post-v1", 1, "ein grüner Stift und ein roter Ball",
+             "Auf dem Tisch liegen ein roter Ball und ein grüner Bleistift.",
+             "ein blauer Stift und ein roter Ball", 0),
+            ("englisch-4-post-v1", 0, "13 Brötchen und 2 Äpfel",
+             "Wir hätten gern dreizehn Brötchen und zwei Äpfel.",
+             "30 Brötchen und 2 Äpfel", 0),
+            ("englisch-4-post-v1", 1, "4 Birnen und 15 Taschen",
+             "Pack bitte vier Birnen und fünfzehn Beutel für die Klasse ein.",
+             "4 Birnen und 50 Taschen", 1),
+            ("franzoesisch-4-post-v1", 0, "2 Äpfel und 4 Birnen",
+             "Es sind noch vier Birnen und zwei Äpfel da.",
+             "2 Äpfel und 5 Birnen", 1),
+            ("franzoesisch-4-post-v1", 1, "6 Orangen und 3 Äpfel",
+             "Für das Picknick haben wir noch drei Äpfel und sechs Orangen übrig.",
+             "6 Orangen und 3 Birnen", 1),
+            ("englisch-5-post-v1", 0, "an der Bibliothek vorbei zum Park",
+             "Geh an der Bibliothek vorbei, dann kommst du zum Park.",
+             "an der Brücke vorbei zum Park", 0),
+            ("englisch-5-post-v1", 1, "am Bahnhof vorbei zum Museum",
+             "Geh zuerst am Bahnhof vorbei und dann weiter zum Museum.",
+             "am Bahnhof vorbei zum See", 1),
+            ("franzoesisch-5-post-v1", 0, "Mittwoch, 16 Uhr, 6 Kinder",
+             "Wir treffen uns am Mittwoch um vier Uhr nachmittags und sind sechs Kinder.",
+             "Mittwoch, 16 Uhr, 7 Kinder", 2),
+            ("franzoesisch-5-post-v1", 1, "7 Kinder, Freitag, 17 Uhr",
+             "Wir sieben Kinder treffen uns am Freitag um fünf Uhr nachmittags.",
+             "7 Kinder, Donnerstag, 17 Uhr", 1),
+            ("englisch-6-post-v1", 0, "8.40 Uhr, Gleis 3",
+             "Der Zug fährt um 8 Uhr 40 auf Gleis drei ab.",
+             "8.14 Uhr, Gleis 3", 0),
+            ("englisch-6-post-v1", 1, "Gleis 5, 9.50 Uhr",
+             "Auf Gleis fünf fährt der Zug neu um zehn vor zehn ab.",
+             "Gleis 5, 9.15 Uhr", 1),
+            ("franzoesisch-6-post-v1", 0, "Dienstag, 16 Uhr, vor der Bibliothek",
+             "Wir treffen uns am Dienstag um vier Uhr nachmittags vor der Bibliothek.",
+             "Dienstag, 16 Uhr, in der Bibliothek", 2),
+            ("franzoesisch-6-post-v1", 1, "vor dem Bahnhof, Donnerstag, 17 Uhr",
+             "Wir sehen uns jetzt vor dem Bahnhof, und zwar am Donnerstag um fünf Uhr nachmittags.",
+             "vor der Bibliothek, Donnerstag, 17 Uhr", 0)
+        ]
+        var ids = Set<String>(), anzahl = 0
+        for (id, nr, kurz, frei, verdreht, stelle) in fälle {
+            let s = try #require(Sprachmittlung.alle.first { $0.id == id })
+            try #require(s.meldungen.indices.contains(nr))
+            let m = s.meldungen[nr]
+            ids.insert(id + "-" + String(nr))
+            #expect(m.vergleichen(kurz) == .passend)
+            #expect(m.vergleichen(frei) == .passend)
+            #expect(m.vergleichen(verdreht) == .vergleichen(stelle))
+            for text in [kurz, frei] {
+                #expect(m.vergleichen("nicht " + text) == .offen)
+                #expect(m.vergleichen(text + " oder " + verdreht) == .offen)
+            }
+            var r = try #require(Nachrichtenrunde(s, einzeln: nr))
+            r.mitlesen()
+            let wert = r.prüfen(verdreht)
+            let übung = try #require(r.nachhören(folge: nr))
+            #expect(übung.name == m.teile[stelle].name)
+            let erneut = r.prüfen(frei)
+            #expect(erneut?.stand == .passend && erneut?.nachRückmeldung == true && r.erste == wert)
+            anzahl += 1
+        }
+        #expect(ids.count == 16 && anzahl == 16)
+        print("POSTWORTLAUT-V1", ids.count, anzahl * 2, anzahl, anzahl * 4)
+    }
+
+    @Test func undZwarNurZwischenBestaetigtenAngaben() throws {
+        let m = try französisch().aktuell
+        #expect(m.vergleichen("Mittwoch, und zwar um 16 Uhr, sechs Kinder.") == .passend)
+        #expect(m.vergleichen("Mittwoch und zwar um 17 Uhr, sechs Kinder.") == .vergleichen(1))
+        #expect(m.vergleichen("Mittwoch und zwar um 16 Uhr.") == .teilweise([2]))
+        for wortlaut in [
+            "und zwar Mittwoch um 16 Uhr sechs Kinder",
+            "Mittwoch um 16 Uhr sechs Kinder und zwar",
+            "Mittwoch und zwar nicht um 16 Uhr sechs Kinder",
+            "Mittwoch zwar um 16 Uhr sechs Kinder",
+            "Mittwoch und und zwar um 16 Uhr sechs Kinder",
+            "Mittwoch und zwar um 16 Uhr statt um 17 Uhr sechs Kinder",
+            "Mittwoch um 16 Uhr und zwar keine sechs Kinder"
+        ] {
+            #expect(m.vergleichen(wortlaut) == .offen)
+        }
+    }
+
+    @Test func andereWortfolgeUndVerneinungAuseinanderhalten() throws {
+        let paare: [(String, Int, String, String)] = [
+            ("englisch-3-post-v1", 0, "Ich soll eine rote Tasche und ein blaues Buch mitbringen.",
+             "Ich soll eine rote Tasche mitbringen, aber kein blaues Buch."),
+            ("englisch-3-post-v1", 1, "Wir brauchen einen grünen Bleistift und ein rotes Buch.",
+             "Wir brauchen ein rotes Buch, aber keinen grünen Bleistift."),
+            ("franzoesisch-3-post-v1", 0, "In der Schachtel sind ein blauer Ball und ein rotes Buch.",
+             "In der Schachtel ist ein rotes Buch, aber kein blauer Ball."),
+            ("franzoesisch-3-post-v1", 1, "Auf dem Tisch liegen ein grüner Stift und ein roter Ball.",
+             "Auf dem Tisch liegt ein grüner Stift, aber kein roter Ball."),
+            ("englisch-4-post-v1", 0, "Wir hätten gern 13 Brötchen und zwei Äpfel.",
+             "Wir hätten gern 13 Brötchen, aber keine zwei Äpfel."),
+            ("englisch-4-post-v1", 1, "Pack bitte vier Birnen und 15 Taschen ein.",
+             "Pack bitte vier Birnen ein, aber nicht 15 Taschen."),
+            ("franzoesisch-4-post-v1", 0, "Es sind noch zwei Äpfel und vier Birnen da.",
+             "Es sind noch zwei Äpfel da, aber keine vier Birnen."),
+            ("franzoesisch-4-post-v1", 1, "Fürs Picknick bleiben sechs Orangen und drei Äpfel übrig.",
+             "Fürs Picknick bleiben drei Äpfel übrig, aber keine sechs Orangen."),
+            ("englisch-5-post-v1", 0, "Geh an der Bibliothek vorbei und dann weiter zum Park.",
+             "Geh nicht an der Bibliothek vorbei, wenn du zum Park willst."),
+            ("englisch-5-post-v1", 1, "Am Bahnhof vorbei geht es zum Museum.",
+             "Am Bahnhof vorbei geht es nicht zum Museum."),
+            ("franzoesisch-5-post-v1", 0, "Wir treffen uns am Mittwoch um 16 Uhr. Wir sind sechs Kinder.",
+             "Wir treffen uns am Mittwoch um 16 Uhr. Wir sind nicht sechs Kinder."),
+            ("franzoesisch-5-post-v1", 1, "Wir sieben Kinder treffen uns am Freitag um 17 Uhr.",
+             "Wir sieben Kinder treffen uns am Freitag nicht um 17 Uhr."),
+            ("englisch-6-post-v1", 0, "Um 8.40 Uhr auf Gleis 3.",
+             "Um 8.40 Uhr, aber nicht auf Gleis 3."),
+            ("englisch-6-post-v1", 1, "Gleis 5, Abfahrt um 9.50 Uhr.",
+             "Gleis 5, Abfahrt nicht um 9.50 Uhr."),
+            ("franzoesisch-6-post-v1", 0, "Wir treffen uns am Dienstag um 16 Uhr vor der Bibliothek.",
+             "Wir treffen uns am Dienstag um 16 Uhr nicht vor der Bibliothek."),
+            ("franzoesisch-6-post-v1", 1, "Wir sehen uns vor dem Bahnhof, am Donnerstag um 17 Uhr.",
+             "Wir sehen uns vor dem Bahnhof, aber nicht am Donnerstag um 17 Uhr.")
+        ]
+        var geprüft = Set<String>()
+        for (id, nr, antwort, verneint) in paare {
+            let serie = try #require(Sprachmittlung.alle.first { $0.id == id })
+            try #require(serie.meldungen.indices.contains(nr))
+            let m = serie.meldungen[nr]
+            #expect(m.vergleichen(antwort) == .passend)
+            #expect(m.vergleichen(verneint) == .offen)
+            geprüft.insert(id + "-" + String(nr))
+        }
+        #expect(geprüft.count == 16)
+        print("POSTNEIN-V1", geprüft.count, paare.count)
+    }
 }

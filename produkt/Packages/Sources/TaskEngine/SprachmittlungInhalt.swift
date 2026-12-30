@@ -41,6 +41,58 @@ extension Sprachmittlung {
      {
       "anfang": "ich bringe",
       "ende": "mit"
+     },
+     {
+      "anfang": "bitte bring",
+      "ende": "mit"
+     },
+     {
+      "anfang": "bitte nimm",
+      "ende": "mit"
+     },
+     {
+      "anfang": "mitbringen sollst du",
+      "ende": ""
+     },
+     {
+      "anfang": "ich soll",
+      "ende": "mitbringen"
+     },
+     {
+      "anfang": "ich soll",
+      "ende": "mitnehmen"
+     },
+     {
+      "anfang": "du sollst",
+      "ende": "mitbringen"
+     },
+     {
+      "anfang": "du sollst",
+      "ende": "mitnehmen"
+     },
+     {
+      "anfang": "wir sollen",
+      "ende": "mitbringen"
+     },
+     {
+      "anfang": "wir sollen",
+      "ende": "mitnehmen"
+     },
+     {
+      "anfang": "wir müssen",
+      "ende": "mitbringen"
+     },
+     {
+      "anfang": "wir müssen",
+      "ende": "mitnehmen"
+     },
+     {
+      "anfang": "ich muss",
+      "ende": "mitbringen"
+     },
+     {
+      "anfang": "ich muss",
+      "ende": "mitnehmen"
      }
     ],
     "reihenfolge": false,
@@ -59,7 +111,11 @@ extension Sprachmittlung {
       "verwechselt": [
        "blaue Tasche",
        "eine blaue Tasche",
-       "ein blauer Beutel"
+       "ein blauer Beutel",
+       "eine gelbe Tasche",
+       "gelbe Tasche",
+       "eine grüne Tasche",
+       "grüne Tasche"
       ]
      },
      {
@@ -109,6 +165,26 @@ extension Sprachmittlung {
      },
      {
       "anfang": "sie braucht",
+      "ende": ""
+     },
+     {
+      "anfang": "ich brauche jetzt",
+      "ende": ""
+     },
+     {
+      "anfang": "jetzt brauche ich",
+      "ende": ""
+     },
+     {
+      "anfang": "jetzt brauchen wir",
+      "ende": ""
+     },
+     {
+      "anfang": "jetzt braucht man",
+      "ende": ""
+     },
+     {
+      "anfang": "gebraucht werden jetzt",
       "ende": ""
      }
     ],
@@ -204,6 +280,18 @@ extension Sprachmittlung {
      {
       "anfang": "Dort sind",
       "ende": ""
+     },
+     {
+      "anfang": "in der Schachtel hat es",
+      "ende": ""
+     },
+     {
+      "anfang": "in der Box hat es",
+      "ende": ""
+     },
+     {
+      "anfang": "in der Kiste sind",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -278,6 +366,14 @@ extension Sprachmittlung {
      {
       "anfang": "Dort sind",
       "ende": ""
+     },
+     {
+      "anfang": "auf dem Tisch hat es",
+      "ende": ""
+     },
+     {
+      "anfang": "auf dem Tisch liegen jetzt",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -294,7 +390,11 @@ extension Sprachmittlung {
       "name": "Stift",
       "verwechselt": [
        "ein roter Stift",
-       "roter Stift"
+       "roter Stift",
+       "ein blauer Stift",
+       "blauer Stift",
+       "ein roter Bleistift",
+       "ein blauer Bleistift"
       ]
      },
      {
@@ -360,6 +460,18 @@ extension Sprachmittlung {
      },
      {
       "anfang": "wir bestellen",
+      "ende": ""
+     },
+     {
+      "anfang": "bestellt sind",
+      "ende": ""
+     },
+     {
+      "anfang": "ich bestelle",
+      "ende": ""
+     },
+     {
+      "anfang": "wir möchten bitte",
       "ende": ""
      }
     ],
@@ -428,6 +540,30 @@ extension Sprachmittlung {
      {
       "anfang": "ich packe",
       "ende": "ein"
+     },
+     {
+      "anfang": "pack bitte",
+      "ende": "für die Klasse ein"
+     },
+     {
+      "anfang": "pack",
+      "ende": "für die Klasse ein"
+     },
+     {
+      "anfang": "bitte pack",
+      "ende": "für die Klasse ein"
+     },
+     {
+      "anfang": "für die Klasse bitte",
+      "ende": "einpacken"
+     },
+     {
+      "anfang": "wir brauchen",
+      "ende": "für die Klasse"
+     },
+     {
+      "anfang": "für die Klasse brauchen wir",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -520,6 +656,18 @@ extension Sprachmittlung {
      {
       "anfang": "noch",
       "ende": ""
+     },
+     {
+      "anfang": "wir haben noch",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "es hat noch",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "übrig sind noch",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -547,7 +695,11 @@ extension Sprachmittlung {
       "name": "Birnen",
       "verwechselt": [
        "zwei Birnen",
-       "2 Birnen"
+       "2 Birnen",
+       "fünf Birnen",
+       "5 Birnen",
+       "drei Birnen",
+       "3 Birnen"
       ]
      }
     ],
@@ -602,6 +754,46 @@ extension Sprachmittlung {
      {
       "anfang": "fürs Picknick sind noch",
       "ende": "da"
+     },
+     {
+      "anfang": "für das Picknick haben wir noch",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "für das Picknick haben wir noch",
+      "ende": ""
+     },
+     {
+      "anfang": "für das Picknick sind noch übrig",
+      "ende": ""
+     },
+     {
+      "anfang": "fürs Picknick haben wir noch",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "fürs Picknick haben wir noch",
+      "ende": ""
+     },
+     {
+      "anfang": "fürs Picknick sind noch übrig",
+      "ende": ""
+     },
+     {
+      "anfang": "fürs Picknick bleiben",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "fürs Picknick sind noch",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "für das Picknick bleiben",
+      "ende": "übrig"
+     },
+     {
+      "anfang": "für das Picknick sind noch",
+      "ende": "übrig"
      }
     ],
     "reihenfolge": false,
@@ -629,7 +821,11 @@ extension Sprachmittlung {
        "6 Äpfel",
        "sechs Äpfel",
        "zwei Äpfel",
-       "2 Äpfel"
+       "2 Äpfel",
+       "3 Birnen",
+       "drei Birnen",
+       "drei Bananen",
+       "3 Bananen"
       ]
      }
     ],
@@ -682,6 +878,26 @@ extension Sprachmittlung {
      {
       "anfang": "zuerst",
       "ende": ""
+     },
+     {
+      "anfang": "geh zuerst",
+      "ende": ""
+     },
+     {
+      "anfang": "lauf zuerst",
+      "ende": ""
+     },
+     {
+      "anfang": "gehe erst",
+      "ende": ""
+     },
+     {
+      "anfang": "gehe zuerst",
+      "ende": ""
+     },
+     {
+      "anfang": "du gehst zuerst",
+      "ende": ""
      }
     ],
     "reihenfolge": true,
@@ -717,7 +933,11 @@ extension Sprachmittlung {
        "bis zum Park",
        "dann kommst du zum Park",
        "dann zum Park",
-       "dann weiter zum Park"
+       "dann weiter zum Park",
+       "geht es zum Park",
+       "geht es weiter zum Park",
+       "geht es dann zum Park",
+       "kommst du zum Park"
       ],
       "hilfe": "Achte auf das Ziel am Ende der Nachricht.",
       "name": "Ziel",
@@ -763,6 +983,26 @@ extension Sprachmittlung {
      {
       "anfang": "zuerst",
       "ende": ""
+     },
+     {
+      "anfang": "geh zuerst",
+      "ende": ""
+     },
+     {
+      "anfang": "lauf zuerst",
+      "ende": ""
+     },
+     {
+      "anfang": "gehe erst",
+      "ende": ""
+     },
+     {
+      "anfang": "gehe zuerst",
+      "ende": ""
+     },
+     {
+      "anfang": "du gehst zuerst",
+      "ende": ""
      }
     ],
     "reihenfolge": true,
@@ -794,7 +1034,11 @@ extension Sprachmittlung {
        "bis zum Museum",
        "dann weiter zum Museum",
        "dann zum Museum",
-       "dann kommst du zum Museum"
+       "dann kommst du zum Museum",
+       "geht es zum Museum",
+       "geht es weiter zum Museum",
+       "geht es dann zum Museum",
+       "kommst du zum Museum"
       ],
       "hilfe": "Das Wort «reach» weist auf das Ziel hin.",
       "name": "Ziel",
@@ -931,7 +1175,12 @@ extension Sprachmittlung {
        "wir sechs Kinder",
        "wir 6 Kinder",
        "kommen 6 Kinder",
-       "kommen sechs Kinder"
+       "kommen sechs Kinder",
+       "sind sechs Kinder",
+       "als Gruppe von sechs Kindern",
+       "zu sechst",
+       "sind 6 Kinder",
+       "als Gruppe von 6 Kindern"
       ],
       "hilfe": "Die Zahl bei «enfants» gibt an, wie viele Kinder dabei sind.",
       "name": "Gruppe",
@@ -955,7 +1204,13 @@ extension Sprachmittlung {
        "kommen sechzehn Kinder",
        "kommen siebzehn Kinder",
        "kommen acht Kinder",
-       "kommen 8 Kinder"
+       "kommen 8 Kinder",
+       "sieben Kinder",
+       "sind sieben Kinder",
+       "wir sind sieben Kinder",
+       "7 Kinder",
+       "sind 7 Kinder",
+       "wir sind 7 Kinder"
       ]
      }
     ],
@@ -1003,7 +1258,12 @@ extension Sprachmittlung {
        "wir sieben Kinder",
        "wir 7 Kinder",
        "kommen 7 Kinder",
-       "kommen sieben Kinder"
+       "kommen sieben Kinder",
+       "sind sieben Kinder",
+       "als Gruppe von sieben Kindern",
+       "zu siebt",
+       "sind 7 Kinder",
+       "als Gruppe von 7 Kindern"
       ],
       "hilfe": "Die Zahl bei «enfants» gibt an, wie viele Kinder dabei sind.",
       "name": "Gruppe",
@@ -1023,7 +1283,11 @@ extension Sprachmittlung {
        "kommen siebzehn Kinder",
        "kommen 6 Kinder",
        "kommen acht Kinder",
-       "kommen 8 Kinder"
+       "kommen 8 Kinder",
+       "sechs Kinder",
+       "sind sechs Kinder",
+       "wir sind sechs Kinder",
+       "sind 6 Kinder"
       ]
      },
      {
@@ -1140,6 +1404,18 @@ extension Sprachmittlung {
      {
       "anfang": "neu",
       "ende": ""
+     },
+     {
+      "anfang": "der Zug fährt neu",
+      "ende": "ab"
+     },
+     {
+      "anfang": "der Zug fährt jetzt",
+      "ende": "ab"
+     },
+     {
+      "anfang": "die neue Abfahrt ist",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -1170,7 +1446,26 @@ extension Sprachmittlung {
        "Abfahrt um 8:40 Uhr",
        "neu um 8:40 Uhr",
        "Abfahrt um 08:40 Uhr",
-       "neu um 08:40 Uhr"
+       "neu um 08:40 Uhr",
+       "8 Uhr 40",
+       "um 8 Uhr 40",
+       "neu um 8 Uhr 40",
+       "fährt der Zug um 8 Uhr 40 ab",
+       "fährt der Zug neu um 8 Uhr 40 ab",
+       "08 Uhr 40",
+       "um 08 Uhr 40",
+       "neu um 08 Uhr 40",
+       "fährt der Zug um 08 Uhr 40 ab",
+       "fährt der Zug neu um 08 Uhr 40 ab",
+       "zwanzig vor neun",
+       "um zwanzig vor neun",
+       "neu um zwanzig vor neun",
+       "fährt der Zug um zwanzig vor neun ab",
+       "fährt der Zug neu um zwanzig vor neun ab",
+       "fährt der Zug um 8.40 Uhr ab",
+       "fährt der Zug neu um 8.40 Uhr ab",
+       "fährt der Zug um 8:40 Uhr ab",
+       "fährt der Zug neu um 8:40 Uhr ab"
       ],
       "hilfe": "Die Minuten vor und nach «instead of» klingen ähnlich. Welche Zeit ersetzt die andere?",
       "name": "Neue Zeit",
@@ -1240,6 +1535,18 @@ extension Sprachmittlung {
      {
       "anfang": "neu",
       "ende": ""
+     },
+     {
+      "anfang": "der Zug fährt neu",
+      "ende": "ab"
+     },
+     {
+      "anfang": "der Zug fährt jetzt",
+      "ende": "ab"
+     },
+     {
+      "anfang": "die neue Abfahrt ist",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -1287,7 +1594,26 @@ extension Sprachmittlung {
        "Abfahrt um 9:50 Uhr",
        "neu um 9:50 Uhr",
        "Abfahrt um 09:50 Uhr",
-       "neu um 09:50 Uhr"
+       "neu um 09:50 Uhr",
+       "9 Uhr 50",
+       "um 9 Uhr 50",
+       "neu um 9 Uhr 50",
+       "fährt der Zug um 9 Uhr 50 ab",
+       "fährt der Zug neu um 9 Uhr 50 ab",
+       "09 Uhr 50",
+       "um 09 Uhr 50",
+       "neu um 09 Uhr 50",
+       "fährt der Zug um 09 Uhr 50 ab",
+       "fährt der Zug neu um 09 Uhr 50 ab",
+       "zehn vor zehn",
+       "um zehn vor zehn",
+       "neu um zehn vor zehn",
+       "fährt der Zug um zehn vor zehn ab",
+       "fährt der Zug neu um zehn vor zehn ab",
+       "fährt der Zug um 9.50 Uhr ab",
+       "fährt der Zug neu um 9.50 Uhr ab",
+       "fährt der Zug um 9:50 Uhr ab",
+       "fährt der Zug neu um 9:50 Uhr ab"
       ],
       "hilfe": "Die ursprüngliche Zeit gehört zum ersten Satz. Die Änderung folgt im zweiten.",
       "name": "Neue Zeit",
@@ -1349,6 +1675,26 @@ extension Sprachmittlung {
      {
       "anfang": "",
       "ende": "sehen wir uns"
+     },
+     {
+      "anfang": "wir treffen uns jetzt",
+      "ende": ""
+     },
+     {
+      "anfang": "wir sehen uns jetzt",
+      "ende": ""
+     },
+     {
+      "anfang": "wir sehen uns neu",
+      "ende": ""
+     },
+     {
+      "anfang": "wir treffen uns nun",
+      "ende": ""
+     },
+     {
+      "anfang": "wir sehen uns nun",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
@@ -1467,6 +1813,26 @@ extension Sprachmittlung {
      {
       "anfang": "",
       "ende": "sehen wir uns"
+     },
+     {
+      "anfang": "wir treffen uns jetzt",
+      "ende": ""
+     },
+     {
+      "anfang": "wir sehen uns jetzt",
+      "ende": ""
+     },
+     {
+      "anfang": "wir sehen uns neu",
+      "ende": ""
+     },
+     {
+      "anfang": "wir treffen uns nun",
+      "ende": ""
+     },
+     {
+      "anfang": "wir sehen uns nun",
+      "ende": ""
      }
     ],
     "reihenfolge": false,
