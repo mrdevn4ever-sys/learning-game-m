@@ -41,6 +41,7 @@ def keine_parallele_probe(ordner):
     """Lies nur lokale GitHub-Antworten. Ein anderer Stand kann bereits in Ausführung sein."""
     gesehen = {}
     laufend = set()
+    abgeschlossen = set()
     for status in (*OFFEN, "aktuell"):
         roh = (ordner / (status + ".json")).read_text(encoding="utf-8")
         daten = json.loads(roh, object_pairs_hook=eindeutige_felder)
@@ -69,6 +70,9 @@ def keine_parallele_probe(ordner):
                 fordere(gesehen[nr] == (zweig, zustand), "Widersprüchlicher Laufstand")
             if zustand == "completed":
                 fordere(isinstance(ende, str) and ende.strip(), "Abschluss ohne Ergebnis")
+                # Auch wenn der Diagnosezweig inzwischen gelöscht wurde,
+                # bleibt sein Name auf der jüngsten Ergebnisseite erhalten.
+                abgeschlossen.add(zweig)
                 continue
             fordere(zustand in OFFEN and ende is None, "Offener Lauf mit unklarem Zustand")
             if zweig.startswith(("ci/lernheft-", "ci/lernplan-")):
@@ -76,6 +80,7 @@ def keine_parallele_probe(ordner):
             elif status == "aktuell":
                 fordere(nr in gesehen, "Neuer laufender Auftrag, Abfragen erneuern")
     fordere(not laufend, "Linux-Prüfung noch offen · " + ", ".join(map(str, sorted(laufend))))
+    return abgeschlossen
 
 
 KERN = {"inventar", "antwortfolgen", "teilprobe", "schreibprobe", "verlauf"}
@@ -345,10 +350,10 @@ if __name__ == "__main__":
     parser.add_argument("--laufstand", type=Path, required=True, help="Lokale GitHub-Antworten zu offenen Läufen")
     args = parser.parse_args()
     try:
-        keine_parallele_probe(args.laufstand)
+        abgeschlossen = keine_parallele_probe(args.laufstand)
         a, b = args.geprueft
         sys.stdout.buffer.write(buendeln((args.kern.read_bytes(), a), (args.plan.read_bytes(), b),
-                                        args.zweige.read_text(encoding="utf-8").splitlines(),
+                                        abgeschlossen.union(args.zweige.read_text(encoding="utf-8").splitlines()),
                                         (pfad.read_bytes() for pfad in args.vorher), app=args.app,
                                         erhaltung=args.erhaltung).encode())
     except (KeyError, OSError, ValueError, TypeError, yaml.YAMLError) as fehler:

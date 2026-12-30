@@ -30,9 +30,9 @@ if __name__ == "__main__":
     parser.add_argument("--laufstand", type=Path, required=True, help="Lokale GitHub-Antworten zu offenen Läufen")
     args = parser.parse_args()
     try:
-        keine_parallele_probe(args.laufstand)
+        abgeschlossen = keine_parallele_probe(args.laufstand)
         stand = pruefen(args.datei.read_bytes(), args.geprueft,
-                        args.zweige.read_text(encoding="utf-8").splitlines(),
+                        abgeschlossen.union(args.zweige.read_text(encoding="utf-8").splitlines()),
                         [p.read_bytes() for p in args.vorher], erhaltung=args.erhaltung)
     except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as fehler:
         sys.exit(str(fehler))

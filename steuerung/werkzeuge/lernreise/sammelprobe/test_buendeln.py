@@ -117,6 +117,35 @@ class BuendelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "noch offen .*23"):
                 b.keine_parallele_probe(wurzel)
 
+    def test_abgeschlossene_zweige_auch_nach_loeschung_beruecksichtigen(self):
+        import einzelprobe
+        with TemporaryDirectory() as ordner:
+            wurzel = freier_stand(ordner)
+            kern, plan, einzel, liste = [wurzel / f for f in ("kern", "plan", "einzel", "liste")]
+            kern.write_bytes(self.a)
+            plan.write_bytes(self.b)
+            a = b.lesen(self.a)
+            a["jobs"] = {"inventar": a["jobs"]["inventar"]}
+            einzel.write_bytes(yaml.safe_dump(a, sort_keys=False).encode())
+            liste.write_text("")
+            gemeinsam = b.lesen(b.buendeln(eingabe(self.a), eingabe(self.b)))["on"]["push"]["branches"][0]
+            gruppe = [b.__file__, kern, plan, "--geprueft", eingabe(self.a)[1], eingabe(self.b)[1]]
+            allein = [einzelprobe.__file__, einzel, "--geprueft", eingabe(einzel.read_bytes())[1], "--vorher", plan]
+            for args, zweig, ende in [(gruppe, gemeinsam, "failure"),
+                                       (gruppe, "refs/heads/ci/lernplan-probe", "success"),
+                                       (allein, "ci/lernplan-probe", "failure")]:
+                with self.subTest(zweig=zweig, ende=ende):
+                    auftrag = dict(lauf(status="completed", zweig=zweig), conclusion=ende)
+                    schreibe(wurzel, "aktuell", [auftrag])
+                    cmd = [sys.executable, "-B", *args, "--zweige", liste, "--laufstand", wurzel]
+                    ergebnis = subprocess.run(cmd, capture_output=True)
+                    self.assertNotEqual(ergebnis.returncode, 0)
+                    self.assertEqual(ergebnis.stdout, b"")
+                    self.assertIn(b"bereits", ergebnis.stderr)
+                    # Ein anderer, abgeschlossener Lauf darf die Ausgabe nicht blockieren.
+                    freier_stand(ordner)
+                    self.assertTrue(subprocess.run(cmd, capture_output=True, check=True).stdout)
+
     def test_laufantworten_nicht_aus_unvollstaendigen_daten_ableiten(self):
         with TemporaryDirectory() as ordner:
             for status, zeilen, n in (
