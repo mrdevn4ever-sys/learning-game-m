@@ -78,7 +78,10 @@ public struct Formschreibprobe: Sendable {
     public var hörteile: [Sprachstück] {
         // Hier gibt es nur feste Redaktionstexte und die Schutzmeldung.
         let text = rückmeldung ?? (frage + " " + format)
-        return Formlesetext.teile(text, id: daten.abschnitt, fach: fach)
+        // Die geöffneten Tipps folgen in derselben Wiedergabeauswahl. Dadurch
+        // können Tipp und Sprachbeispiel nicht in getrennten Playern starten.
+        let basis = Formlesetext.teile(text, id: daten.abschnitt, fach: fach)
+        return basis + tipps.map { Sprachstück(text: $0, fach: .deutsch) }
     }
 
     /// Ein neues Feld nach dem Prüfen, Schliessen oder Zurücksetzen entwertet

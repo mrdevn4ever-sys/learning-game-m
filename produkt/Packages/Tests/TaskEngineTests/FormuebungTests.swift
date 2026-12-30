@@ -520,6 +520,29 @@ struct FormuebungTests {
         #expect(p.stand == .passt && text == "0110")
     }
 
+    @Test func nurGeoeffneteTippsInDerSprachauswahlOhneKindereingabe() throws {
+        for (id, daten) in Formschreibprobe.aufgaben {
+            var p = try #require(Formschreibprobe(für: id))
+            let start = p.hörteile.map(\.text)
+            let fremd = daten.art == .zahl ? "9999" : "ProbeXYZ"
+            p.prüfen(fremd)
+            let meldung = p.hörteile.map(\.text)
+            let hilfen = try #require(Formschreibprobe.hilfen[id])
+            for nummer in 1...2 {
+                p.helfen(nummer, von: p.fassung, aktiv: true)
+                let gesprochen = p.hörteile.map(\.text)
+                #expect(gesprochen == meldung + Array(hilfen.prefix(nummer)))
+                #expect(p.hörteile.suffix(nummer).allSatisfy { $0.fach == .deutsch })
+                #expect(!gesprochen.contains { $0.contains(fremd) })
+            }
+            var text = fremd
+            p.erneut(&text, von: p.fassung, aktiv: true)
+            #expect(p.hörteile.map(\.text) == start + hilfen)
+            p.neu()
+            #expect(p.hörteile.map(\.text) == start)
+        }
+    }
+
     @Test func schreibtippsAendernWederAbgabeNochAuswahl() throws {
         var h = Freiheft()
         let blatt = try öffnen(&h, ziel)

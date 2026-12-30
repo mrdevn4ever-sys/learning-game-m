@@ -2564,8 +2564,8 @@ private struct FormschreibprobeView: View {
                         }
                         .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
                     }
-                    Formleser(teile: probe.hörteile, kennung: "schreib-ton")
-                        .id(probe.rückmeldung ?? probe.frage)
+                    Formleser(teile: probe.hörteile, kennung: "schreib-ton", tipps: probe.tipps.count)
+                        .id(probe.hörteile.map(\.text))
                     Button("Zurück zu meiner Antwort", action: zurück)
                         .frame(minHeight: 44).accessibilityIdentifier("schreib-zurueck")
                 }
@@ -2634,8 +2634,6 @@ private struct FormschreibprobeView: View {
                 Text(tipp).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                     .accessibilityFocused($leseziel, equals: .hilfe(nummer))
                     .accessibilityIdentifier("schreib-tipp-\(nummer)")
-                Zielton(text: tipp, fach: .deutsch, freigegeben: aktiv,
-                        kennung: "schreib-ton-\(nummer)", bezeichnung: titel, anfragen: {})
             }
             .padding(12).frame(maxWidth: .infinity, alignment: .leading)
             .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
@@ -2671,6 +2669,7 @@ private struct FormschreibprobeView: View {
 private struct Formleser: View {
     let teile: [Sprachstück]
     let kennung: String
+    var tipps = 0
     @State private var dienst = Vorleseauftrag()
     @State private var offen = false
     @State private var meldung = ""
@@ -2681,10 +2680,11 @@ private struct Formleser: View {
         if teile.count == 1, let teil = teile.first, teil.fach == .deutsch {
             Zielton(text: teil.text, fach: .deutsch, freigegeben: true, kennung: kennung, anfragen: {})
         } else if !teile.isEmpty {
-            DisclosureGroup("In Teilen hören", isExpanded: $offen) {
+            DisclosureGroup(tipps == 0 ? "In Teilen hören" : "Text und Tipps anhören", isExpanded: $offen) {
                 VStack(alignment: .leading, spacing: 12) {
                     ForEach(teile.indices, id: \.self) { i in
                         let teil = teile[i]
+                        let hilfe = i - (teile.count - tipps)
                         Button {
                             guard phase == .active else { return }
                             if auswahl == i { stoppen() }
@@ -2694,7 +2694,8 @@ private struct Formleser: View {
                                 auswahl = i
                             }
                         } label: {
-                            Label("Teil \(i + 1) · " + teil.fach.titel,
+                            Label(hilfe < 0 ? "Teil \(i + 1) · " + teil.fach.titel
+                                            : (hilfe == 0 ? "Denkanstoss" : "Anderer Weg"),
                                   systemImage: auswahl == i ? "stop.circle" : "speaker.wave.2")
                                 .frame(minHeight: 44)
                         }
