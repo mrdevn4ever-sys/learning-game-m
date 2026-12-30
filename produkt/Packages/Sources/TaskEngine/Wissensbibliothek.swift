@@ -107,6 +107,7 @@ public enum Wissensbibliothek {
         public private(set) var bereich: Bereich = .alle
         public private(set) var offen = Set<String>()
         public private(set) var start: String?
+        public private(set) var zuerstKurz = false
         public private(set) var fassung = UUID()
 
         public init() {}
@@ -116,6 +117,19 @@ public enum Wissensbibliothek {
             let liste = themen
             let anzahl = liste.reduce(0) { $0 + $1.karten.count }
             return "\(liste.count) Themen · \(anzahl) Fragen"
+        }
+
+        /// Die Leselänge bleibt eine Wahl des Kindes in dieser Frageliste.
+        /// Eine bereits dargestellte Zeile darf keinen alten Modus öffnen.
+        public mutating func leselängeWechseln(in stand: UUID) {
+            guard fassung == stand else { return }
+            zuerstKurz.toggle()
+            fassung = UUID()
+        }
+
+        public mutating func lesen(_ id: String, thema: String, in stand: UUID) -> Fragefaden? {
+            guard let karte = öffnen(id, thema: thema, in: stand) else { return nil }
+            return Fragefaden(karte, sicht: zuerstKurz ? .kurz : .warum)
         }
 
         /// Ein Antippen des bereits gewählten Bereichs behält die Lesestelle.

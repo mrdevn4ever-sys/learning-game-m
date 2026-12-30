@@ -314,9 +314,22 @@ public extension Lernreise {
         if teile.contains(.termine), !vormerkungen.isEmpty {
             zeilen.append("")
             zeilen.append("Wiedervorlage · selbst gewählte Termine laut Geräteuhr. Daraus folgt keine Aussage über die Ausführung oder das Behalten.")
+            // Wie bei den Nachrichten zählt der Stand des gespeicherten Hefts.
+            // Ein Rücksprung sperrt die Datumsanzeige bis zur Klärung. Erst
+            // nach dem ausdrücklichen Neustart muss die Frist neu gewählt werden.
+            let uhrGültig = werkstattzeitGültig(schritte.last?.zeit ?? 0)
+            if !uhrGültig {
+                zeilen.append("Gerätezeit beim letzten Eintrag unklar. Bitte die Uhr prüfen.")
+            }
             for v in vormerkungen {
-                let wann = v.uhrUnsicher ? "Frist nach Uhrwechsel offen" :
-                    format.string(from: Date(timeIntervalSince1970: TimeInterval(v.fälligAb)))
+                let wann: String
+                if v.uhrUnsicher {
+                    wann = "Frist nach Uhrwechsel offen"
+                } else if !uhrGültig {
+                    wann = "Frist bis zur Uhrprüfung offen"
+                } else {
+                    wann = format.string(from: Date(timeIntervalSince1970: TimeInterval(v.fälligAb)))
+                }
                 zeilen.append("\(wann) · \(v.kanton.rawValue) · \(v.klasse). Klasse · \(v.id)")
             }
         }

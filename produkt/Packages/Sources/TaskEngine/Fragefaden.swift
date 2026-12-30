@@ -725,12 +725,16 @@ public extension Lernsuche {
         public let bild: Bildfund?
         public let vergleich: Kartenvergleich?
         public let lesefragen: [Lesefrage]
+        /// Die letzte gelesene Karte ist ein Rückweg, keine Antwort.
+        /// Bei einer blossen Wortkorrektur bleibt der Rückweg leer.
+        public let leseursprung: Fragefaden?
         public let waage: Rechenwaage?
 
         fileprivate init(_ antwort: Ergebnis, sprache: [Lernstation] = [], sachwissen: [Lernstation] = [],
                          stellen: [Lesestelle] = [], faden: Fragefaden? = nil, vorschläge: [Fragefaden] = [],
                          fortsetzung: Bool = false, bild: Bildfund? = nil, vergleich: Kartenvergleich? = nil,
-                         waage: Rechenwaage? = nil, lesefragen: [Lesefrage] = []) {
+                         waage: Rechenwaage? = nil, lesefragen: [Lesefrage] = [],
+                         leseursprung: Fragefaden? = nil) {
             self.antwort = antwort
             self.sprache = sprache
             self.sachwissen = sachwissen
@@ -742,6 +746,7 @@ public extension Lernsuche {
             self.vergleich = vergleich
             self.waage = waage
             self.lesefragen = lesefragen
+            self.leseursprung = leseursprung
         }
     }
 
@@ -948,8 +953,17 @@ public extension Lernsuche {
             return Auskunft(.unbekannt, faden: f)
         }
         if let bezug = Fragefaden.Textbezug(text) {
-            guard let f = vorher?.nachlesen(bezug) else { return Auskunft(.unbekannt) }
-            return Auskunft(.unbekannt, faden: f, fortsetzung: true)
+            if let f = vorher?.nachlesen(bezug) {
+                return Auskunft(.unbekannt, faden: f, fortsetzung: true)
+            }
+            // Ein allgemeines «Ist das belegt?» bestimmt noch keine
+            // Aussage. Die drei Fragen gehören genau zu dieser Quelle.
+            guard bezug == .aussage, let vorher, vorher.nachfrage == nil,
+                  let karte = vorher.karte else { return Auskunft(.unbekannt) }
+            let fragen = Quellenweg.nachfragen(karte)
+            guard fragen.count == 3 else { return Auskunft(.unbekannt) }
+            let wahl = fragen.map { Lesefrage(frage: $0.frage, ort: ort, klasse: klasse) }
+            return Auskunft(.unbekannt, lesefragen: wahl, leseursprung: vorher)
         }
         // Der Brotvergleich hat beide Brüche bereits vollständig geprüft.
         // «Vergleiche» allein soll ihn nicht zur freien Kartenauswahl machen.

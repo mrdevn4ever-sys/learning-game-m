@@ -109,6 +109,77 @@ public struct Wissensprobe: Identifiable, Equatable, Sendable {
         wahl = nil
     }
 
+    /// Die Begründung wird mündlich geübt. Nur diese Ansicht hält die
+    /// aktuelle Hilfe fest. Weder die Erklärung noch ein Urteil über das
+    /// Kind werden gespeichert. Der ursprüngliche Versuch bleibt erhalten.
+    public struct Erklärhilfe: Identifiable, Equatable, Sendable {
+        public enum Schritt: String, Equatable, Sendable {
+            case selbst, tipp, anders, vergleich, quelle
+        }
+
+        public let id, frage, auftrag, herkunft: String
+        private let tipp, erklärung, antwort, grund, beleg: String
+        public private(set) var schritt = Schritt.selbst
+
+        fileprivate init(_ p: Wissensprobe, antwort: String) {
+            id = p.id
+            frage = p.frage
+            herkunft = p.karte.herkunft
+            tipp = p.hilfe
+            erklärung = p.karte.anders
+            beleg = p.karte.beleg
+            self.antwort = antwort
+            grund = p.grund
+            let idee = "«" + p.möglichkeiten[1 - p.lösung] + "»"
+            let anfang: String
+            switch p.stand {
+            case .verbessert: anfang = "Du hast deine Wahl geändert. Was passt an der ersten Idee nicht?"
+            case .aufgedeckt: anfang = "Du hast die Antwort aufgedeckt. Warum passt diese andere Idee nicht?"
+            default: anfang = "Warum passt die andere Idee nicht?"
+            }
+            auftrag = anfang + "\n\n" + idee + "\n\nSag es in eigenen Worten. Beginne mit «Das passt nicht, weil …»"
+        }
+
+        public var titel: String {
+            switch schritt {
+            case .selbst: "Erkläre es selbst"
+            case .tipp: "Ein Tipp zum Beispiel"
+            case .anders: "Das Thema anders erklärt"
+            case .vergleich: "Vergleiche mit deiner Erklärung"
+            case .quelle: "Lies die Stelle zum Thema"
+            }
+        }
+
+        public var text: String {
+            switch schritt {
+            case .selbst: auftrag
+            case .tipp: tipp + "\n\n" + auftrag
+            case .anders: erklärung + "\n\n" + auftrag
+            case .vergleich:
+                antwort + "\n\n" + grund + "\n\nHast du erklärt, warum die andere Idee nicht passt?"
+            case .quelle:
+                beleg + "\n\nWelche Wörter helfen dir bei deiner Erklärung? Der Text erklärt das Thema. Das Beispiel stammt von Chnobel."
+            }
+        }
+
+        public var lesetext: String { frage + "\n" + titel + "\n" + text }
+
+        public mutating func weiter(_ ziel: Schritt) {
+            switch (schritt, ziel) {
+            case (.selbst, .tipp), (.tipp, .anders), (.selbst, .vergleich),
+                 (.tipp, .vergleich), (.anders, .vergleich), (.vergleich, .quelle),
+                 (.quelle, .selbst), (.vergleich, .selbst):
+                schritt = ziel
+            default: break
+            }
+        }
+    }
+
+    public var erklärhilfe: Erklärhilfe? {
+        guard let antwort else { return nil }
+        return Erklärhilfe(self, antwort: antwort)
+    }
+
     private struct Beispiel: Equatable, Sendable {
         let id, frage, passend, andere, tipp, grund: String
     }

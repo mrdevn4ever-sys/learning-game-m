@@ -37,7 +37,7 @@ struct LernsucheView: View {
     private var zeigtAussage: Bool { faden?.istHeftfrage == true }
 
     private var zeigtKarte: Bool {
-        frage.isEmpty && (faden?.karte != nil || fortsetzung || zeigtAussage)
+        frage.isEmpty && lesefragen.isEmpty && (faden?.karte != nil || fortsetzung || zeigtAussage)
     }
     @State private var ergebnis = Lernsuche.Ergebnis.leer
     @State private var waage: Rechenwaage?
@@ -216,6 +216,18 @@ struct LernsucheView: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($textFokus, equals: "lesefrage-wahl")
                 .id("lesefrage-wahl")
+            if let start = faden, let karte = start.karte {
+                Text("Erst die Frage wählen. Dann schauen wir gemeinsam nach, was im Text steht.")
+                Button {
+                    guard phase == .active, geladen == profil, stand == nummer, frage.isEmpty,
+                          start == faden, !lesefragen.isEmpty else { return }
+                    öffnen(start)
+                } label: {
+                    Label("Zurück zu «" + karte.titel + "»", systemImage: "arrow.backward")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("lesefrage-zurueck")
+            }
             ForEach(lesefragen, id: \.frage) { v in
                 VStack(alignment: .leading, spacing: 10) {
                     Text(v.frage).font(.title3).accessibilityIdentifier("lesefrage-wortlaut")
@@ -404,6 +416,16 @@ struct LernsucheView: View {
             if entdecken {
                 themenfilter
                 if !filterOffen {
+                    let stand = liste.fassung
+                    Button {
+                        guard listeAktiv, entdecken, !filterOffen else { return }
+                        liste.leselängeWechseln(in: stand)
+                    } label: {
+                        Label("Kurze Antwort zuerst", systemImage: liste.zuerstKurz ? "checkmark.circle.fill" : "circle")
+                            .multilineTextAlignment(.leading).frame(minHeight: 44)
+                    }
+                    .accessibilityValue(liste.zuerstKurz ? "Ein" : "Aus")
+                    .accessibilityIdentifier("wissen-kurzstart")
                     Text(liste.umfang).font(.callout)
                         .accessibilityIdentifier("wissen-umfang")
                     ForEach(liste.themen) { thema in
@@ -487,8 +509,8 @@ struct LernsucheView: View {
                 let anker = "wissen-start-" + karte.id
                 Button {
                     guard listeAktiv, entdecken, !filterOffen,
-                          let ziel = liste.öffnen(karte.id, thema: thema.id, in: stand) else { return }
-                    öffnen(Fragefaden(ziel, sicht: .warum))
+                          let ziel = liste.lesen(karte.id, thema: thema.id, in: stand) else { return }
+                    öffnen(ziel)
                 } label: {
                     VStack(alignment: .leading, spacing: 4) {
                         if liste.start == karte.id {
@@ -591,16 +613,23 @@ struct LernsucheView: View {
         case .nachfragen(let treffer):
             Section("Was meinst du genau?") {
                 ForEach(treffer) { fund in
-                    Button {
-                        öffnen(Fragefaden(fund))
-                    } label: {
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(fund.auswahltitel).font(.headline)
-                            Text("\(fund.lektion.fach.titel) · \(fund.lektion.stufe). Klasse")
-                                .foregroundStyle(.secondary)
-                        }.padding(.vertical, 6)
+                    let fach = fund.lektion.fach.titel
+                    let ansage = fund.auswahltitel + ". " + fach + ". Klasse " + String(fund.lektion.stufe) + "."
+                    VStack(alignment: .leading, spacing: 8) {
+                        Button {
+                            öffnen(Fragefaden(fund))
+                        } label: {
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(fund.auswahltitel).font(.headline)
+                                Text("\(fach) · \(fund.lektion.stufe). Klasse").foregroundStyle(.secondary)
+                            }.padding(.vertical, 6).frame(minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityIdentifier("lernsuche-wahl-" + fund.id)
+                        Zielton(text: ansage, fach: .deutsch, freigegeben: true,
+                                kennung: "lernsuche-wahl-ton-" + fund.id, bezeichnung: fach) {}
+                            .buttonStyle(.borderless)
                     }
-                    .accessibilityIdentifier("lernsuche-wahl-" + fund.id)
                 }
                 Text("Passt nichts davon? Stell eine neue Frage mit einem weiteren Wort aus deiner Aufgabe.")
                     .font(.callout)
@@ -682,8 +711,9 @@ struct LernsucheView: View {
     private func anzeigen(_ fund: Lernsuche.Auskunft) {
         vergleichsstart = nil
         vergleichshilfen = Kartenvergleich.Hilfen()
-        let selbeFragekarte = faden?.karte != nil && faden?.karte == fund.faden?.karte
-        if !selbeFragekarte || (!fund.fortsetzung && fund.faden?.nachfrage == nil) {
+        let bezug = fund.faden ?? fund.leseursprung
+        let selbeFragekarte = faden?.karte != nil && faden?.karte == bezug?.karte
+        if !selbeFragekarte || (fund.leseursprung == nil && !fund.fortsetzung && fund.faden?.nachfrage == nil) {
             zumVergleich = nil
             liste = Wissensbibliothek.Frageliste()
             entdecken = false
@@ -695,7 +725,7 @@ struct LernsucheView: View {
         textFokus = nil
         schreibt = false
         frage = ""
-        faden = fund.faden
+        faden = bezug
         vergleich = fund.vergleich
         bild = fund.bild
         bildseite = fund.bild?.istVorschlag == true ? .vorschlag : .wörter
@@ -1395,6 +1425,8 @@ private struct Wissensschalter: View {
 private struct WissensprobeView: View {
     @State var probe: Wissensprobe
     @State private var leserunde: Quellenweg?
+    @State private var erklärhilfe: Wissensprobe.Erklärhilfe?
+    private var tonpause: Int { leserunde != nil || erklärhilfe != nil ? 1 : 0 }
     @State private var belegOffen = false
     let anwenden: () -> Void
     @Environment(\.dismiss) private var schliessen
@@ -1440,7 +1472,7 @@ private struct WissensprobeView: View {
                             Lesefenster(text: probe.karte.beleg, fach: .deutsch, ort: "wissen-fall-beleg")
                             Zielton(text: probe.karte.beleg, fach: .deutsch, freigegeben: true,
                                     kennung: "wissen-fall-beleg-ton", bezeichnung: "Lesetext zur Quelle",
-                                    stoppSignal: leserunde == nil ? 0 : 1) {}
+                                    stoppSignal: tonpause) {}
                         }
                         if probe.mitBeleg && !probe.fertig {
                             Text("Der Lesetext war als Hilfe offen.").font(.callout)
@@ -1473,6 +1505,9 @@ private struct WissensprobeView: View {
             .sheet(item: $leserunde) { r in
                 QuellenwegView(runde: r, zurück: "Zurück zu meiner Idee")
             }
+            .sheet(item: $erklärhilfe) { hilfe in
+                SelberErklärenView(weg: hilfe)
+            }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Schliessen") { schliessen() }.accessibilityIdentifier("wissen-fall-zu")
@@ -1490,7 +1525,7 @@ private struct WissensprobeView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("wissen-fall-quelle")
             Zielton(text: probe.lesetext, fach: .nmg, freigegeben: true,
-                    kennung: "wissen-fall-ton", stoppSignal: leserunde == nil ? 0 : 1, anfragen: {})
+                    kennung: "wissen-fall-ton", stoppSignal: tonpause, anfragen: {})
                 .buttonStyle(.bordered).id(probe.lesetext)
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
@@ -1511,6 +1546,14 @@ private struct WissensprobeView: View {
             if let frage = probe.gegenfrage {
                 Text(frage).lineSpacing(4).accessibilityIdentifier("wissen-fall-gegenfrage")
             }
+            Button {
+                guard phase == .active, leserunde == nil else { return }
+                erklärhilfe = probe.erklärhilfe
+            } label: {
+                Label("Erklären üben", systemImage: "text.bubble")
+                    .multilineTextAlignment(.leading).frame(minHeight: 44)
+            }
+            .buttonStyle(.bordered).accessibilityIdentifier("wissen-fall-erklaeren")
             Button { anwenden() } label: {
                 Label("Jetzt selbst ausprobieren", systemImage: "hand.draw").frame(minHeight: 44)
             }
@@ -1574,6 +1617,71 @@ private struct WissensprobeView: View {
 
 /// Der aktive Bezug enthält nur einen festen Fund. Jeder Wechsel baut
 /// Vorlesen, Vergleich und Zeichenfläche neu auf.
+@MainActor
+private struct SelberErklärenView: View {
+    @State var weg: Wissensprobe.Erklärhilfe
+    @Environment(\.dismiss) private var schliessen
+    @Environment(\.scenePhase) private var phase
+    @AccessibilityFocusState private var fokus: Bool
+
+    var body: some View {
+        NavigationStack {
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(weg.frage).font(.title3.bold()).lineSpacing(4)
+                            .accessibilityIdentifier("erklaeren-frage")
+                        Text(weg.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                            .accessibilityFocused($fokus).id("erklaeren-start")
+                        Text(weg.text).font(.body).lineSpacing(4)
+                            .accessibilityIdentifier("erklaeren-" + weg.schritt.rawValue)
+                        Zielton(text: weg.lesetext, fach: .deutsch, freigegeben: true,
+                                kennung: "erklaeren-ton") {}
+                            .id(weg.schritt)
+                        switch weg.schritt {
+                        case .selbst, .tipp, .anders:
+                            if weg.schritt == .selbst { schalter("Einen Tipp holen", .tipp) }
+                            if weg.schritt == .tipp { schalter("Anders erklären", .anders) }
+                            schalter("Mit dem Beispiel vergleichen", .vergleich)
+                        case .vergleich:
+                            schalter("Ich bin unsicher. Im Text nachlesen", .quelle)
+                            schalter("Ohne Hilfe neu erklären", .selbst)
+                        case .quelle:
+                            schalter("Jetzt selbst erklären", .selbst)
+                        }
+                        Text(weg.herkunft).font(.footnote).accessibilityIdentifier("erklaeren-herkunft")
+                        Text("Du kannst laut oder leise erklären. Chnobel hört nicht zu und bewertet deine Erklärung nicht.")
+                            .font(.callout)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 680, alignment: .leading).padding()
+                    .frame(maxWidth: .infinity)
+                }
+                .onChange(of: weg.schritt) {
+                    guard phase == .active else { return }
+                    scroll.scrollTo("erklaeren-start", anchor: .top)
+                    fokus = true
+                }
+            }
+            .navigationTitle("Erklären üben")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Zurück") { schliessen() }.accessibilityIdentifier("erklaeren-zu")
+                }
+            }
+            .disabled(phase != .active)
+        }
+    }
+
+    private func schalter(_ titel: String, _ ziel: Wissensprobe.Erklärhilfe.Schritt) -> some View {
+        Button { weg.weiter(ziel) } label: {
+            Text(titel).multilineTextAlignment(.leading).frame(minHeight: 44)
+        }
+        .buttonStyle(.bordered).accessibilityIdentifier("erklaeren-zu-" + ziel.rawValue)
+    }
+}
+
 @MainActor
 private struct FragekarteView: View {
     let faden: Fragefaden
@@ -1706,12 +1814,20 @@ private struct FragekarteView: View {
             Section("Was sagt der Text?") {
                 ForEach(Quellenweg.nachfragen(karte)) { frage in
                     if frage != faden.nachfrage, let neu = faden.nachlesen(frage) {
-                        Button { wählen(neu) } label: {
-                            Label(frage.frage, systemImage: "text.magnifyingglass")
-                                .multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .frame(minHeight: 44)
-                        }.accessibilityIdentifier("wissen-nachfrage-" + frage.id)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Button { wählen(neu) } label: {
+                                Label(frage.frage, systemImage: "text.magnifyingglass")
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .frame(minHeight: 44)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityIdentifier("wissen-nachfrage-" + frage.id)
+                            Zielton(text: frage.frage, fach: .deutsch, freigegeben: true,
+                                    kennung: "wissen-nachfrage-ton-" + frage.id,
+                                    stoppSignal: tonwechsel) {}
+                                .buttonStyle(.borderless)
+                        }
                     }
                 }
             }

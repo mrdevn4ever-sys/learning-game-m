@@ -424,4 +424,133 @@ struct FragefadenTests {
             }
         }
     }
+
+    @Test func erstLesefrageWaehlenDannDieAussagePruefen() throws {
+        var karten = 0, gewählt = 0, verworfen = 0
+        for karte in Wissensbibliothek.karten {
+            let start = Fragefaden(karte)
+            let quelle = try #require(Self.lu.auskunft("Wo steht das?", nach: start).faden)
+            let v = Self.lu.auskunft("Ist das belegt?", nach: quelle)
+            #expect(v.antwort == .unbekannt && v.faden == nil && !v.fortsetzung)
+            #expect(v.leseursprung == quelle && v.auswahl.isEmpty && v.stellen.isEmpty)
+            let fragen = Quellenweg.nachfragen(karte)
+            try #require(fragen.count == 3)
+            try #require(v.lesefragen.map(\.frage) == fragen.map(\.frage))
+            karten += 1
+            for (frage, ziel) in zip(v.lesefragen, fragen) {
+                let fund = try #require(Self.lu.bestätigen(frage))
+                let f = try #require(fund.faden)
+                #expect(f.nachfrage == ziel && f.karte == karte && f.text == ziel.antwort)
+                #expect(fund.leseursprung == nil && fund.lesefragen.isEmpty)
+                let nachher = Self.lu.auskunft("Ist das belegt?", nach: f)
+                #expect(nachher.faden?.nachfrage == ziel && nachher.faden?.sicht == .warum)
+                #expect(nachher.lesefragen.isEmpty && nachher.leseursprung == nil)
+                gewählt += 1
+                try #require(Self.be.bestätigen(frage) == nil)
+                verworfen += 1
+            }
+        }
+        #expect(karten == 120 && gewählt == 360 && verworfen == 360)
+        print("LESEWAHL-V1", karten, gewählt, verworfen)
+    }
+
+    @Test func schutzUndProfilwechselBeendenDieOffeneLesefrage() throws {
+        let mars = try #require(Self.be.auskunft("Mars").faden)
+        let wahl = Self.be.auskunft("Bitte, ist das eine Vermutung?", nach: mars)
+        #expect(wahl.leseursprung == mars && wahl.lesefragen.count == 3)
+        let eine = try #require(wahl.lesefragen.first)
+        let andereKlasse = Lernsuche(kanton: .bern, stufe: 2)
+        let andererOrt = Lernsuche(kanton: .luzern, stufe: 1)
+        #expect(andereKlasse.bestätigen(eine) == nil && andererOrt.bestätigen(eine) == nil)
+        for text in ["Ich habe Angst. Wo steht das?", "Ist das belegt? Meine Adresse",
+                     "Wo steht das heute?", "Ist das nicht belegt?", "Ist das belegt? Und die Erde?",
+                     String(repeating: "a", count: 161)] {
+            let fund = Self.be.auskunft(text, nach: wahl.leseursprung)
+            #expect(fund.leseursprung == nil && fund.lesefragen.isEmpty && fund.faden == nil)
+        }
+        #expect(Self.be.auskunft("Ist das belegt?").lesefragen.isEmpty)
+        let ungültig = Lernsuche(kanton: .luzern, stufe: 0).auskunft("Ist das belegt?", nach: mars)
+        #expect(ungültig.lesefragen.isEmpty && ungültig.leseursprung == nil)
+    }
+
+    @Test func kurzeUndLangeAntwortenAusDerFrageliste() throws {
+        var liste = Wissensbibliothek.Frageliste()
+        var alle = Set<String>()
+        for thema in liste.themen {
+            let ok = liste.umschalten(thema.id, in: liste.fassung)
+            try #require(ok)
+            for karte in thema.karten {
+                let alt = liste.fassung
+                liste.leselängeWechseln(in: alt)
+                liste.leselängeWechseln(in: alt)
+                let ungültig = liste.lesen(karte.id, thema: thema.id, in: alt)
+                #expect(liste.zuerstKurz && ungültig == nil)
+                let kurz = liste.lesen(karte.id, thema: thema.id, in: liste.fassung)
+                let f = try #require(kurz)
+                #expect(f.sicht == .kurz && f.text == karte.kurz && f.quelle == karte.herkunft)
+                #expect(f.weitereSichten.contains(.warum) && liste.start == karte.id)
+                liste.leselängeWechseln(in: liste.fassung)
+                let lang = liste.lesen(karte.id, thema: thema.id, in: liste.fassung)
+                #expect(lang == f.wechseln(.warum) && lang?.text.contains(karte.warum) == true)
+                alle.insert(karte.id)
+            }
+        }
+        #expect(alle.count == 120 && !liste.zuerstKurz)
+    }
+
+    @Test func erklaerenNachEigenerWahlKorrekturOderAufdecken() throws {
+        var fertig = 0, selbst = 0, gesehen = 0
+        for karte in Wissensbibliothek.karten {
+            for tausch in [false, true] {
+                let passend = tausch ? 1 : 0
+                var start = try #require(Wissensprobe(karte, tauschen: tausch))
+                #expect(start.erklärhilfe == nil)
+                start.helfen()
+                let tipp = try #require(start.tipp)
+                var verbessert = start, aufgedeckt = start
+                verbessert.wählen(1 - passend)
+                verbessert.prüfen()
+                #expect(verbessert.erklärhilfe == nil)
+                verbessert.wählen(passend)
+                verbessert.prüfen()
+                aufgedeckt.aufdecken()
+                start.wählen(passend)
+                start.prüfen()
+                for fall in [start, verbessert, aufgedeckt] {
+                    var weg = try #require(fall.erklärhilfe)
+                    let anfang = weg
+                    #expect(weg.id == karte.id && weg.herkunft == karte.herkunft)
+                    #expect(weg.schritt == .selbst && weg.frage == fall.frage)
+                    #expect(weg.text.contains(fall.möglichkeiten[1 - passend]))
+                    #expect(weg.text.contains("geändert") == (fall.stand == .verbessert))
+                    #expect(weg.text.contains("aufgedeckt") == (fall.stand == .aufgedeckt))
+                    weg.weiter(.quelle)
+                    weg.weiter(.anders)
+                    #expect(weg == anfang)
+                    weg.weiter(.tipp)
+                    #expect(weg.schritt == .tipp && weg.text.hasPrefix(tipp))
+                    weg.weiter(.anders)
+                    #expect(weg.schritt == .anders && weg.text.hasPrefix(karte.anders))
+                    weg.weiter(.vergleich)
+                    let grund = try #require(fall.erklärung)
+                    #expect(weg.schritt == .vergleich && weg.text.contains(grund))
+                    #expect(weg.text.hasPrefix(fall.möglichkeiten[passend]))
+                    weg.weiter(.quelle)
+                    #expect(weg.schritt == .quelle && weg.text.hasPrefix(karte.beleg))
+                    #expect(weg.lesetext == weg.frage + "\n" + weg.titel + "\n" + weg.text)
+                    gesehen += 1
+                    weg.weiter(.selbst)
+                    try #require(weg == anfang)
+                    weg.weiter(.vergleich)
+                    #expect(weg.schritt == .vergleich)
+                    weg.weiter(.selbst)
+                    try #require(weg == anfang && fall.erklärhilfe == anfang)
+                    selbst += 1
+                    fertig += 1
+                }
+            }
+        }
+        #expect(fertig == 720 && gesehen == 720 && selbst == 720)
+        print("ERKLAERWEG-V1", fertig, gesehen, selbst)
+    }
 }

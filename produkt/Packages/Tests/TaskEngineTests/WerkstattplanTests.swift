@@ -163,6 +163,86 @@ struct WerkstattplanTests {
         #expect(!heft.bericht().contains("Frist nach Uhrwechsel offen"))
     }
 
+    @Test func berichtTrenntUhrpruefungUndNeuwahlAuchNachDemLaden() throws {
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let format = ISO8601DateFormatter()
+        func datum(_ zeit: Int64) -> String {
+            format.string(from: Date(timeIntervalSince1970: TimeInterval(zeit)))
+        }
+        let technik = "technik-2-praxisweg-v1"
+        let prüfen = "Gerätezeit beim letzten Eintrag unklar."
+        let neu = "Frist nach Uhrwechsel offen"
+        let fristen: [(Werkstattabstand, Int64)] = [(.tag, 86_400), (.drei, 259_200), (.woche, 604_800)]
+        var geladen = 0, erholt = 0, neuGewählt = 0
+        for ort in Reisekanton.allCases {
+            let anderer: Reisekanton = ort == .luzern ? .bern : .luzern
+            for (art, dauer) in fristen {
+                for sprung: Int64 in [0, 650_000] {
+                    let ordner = basis.appendingPathComponent(UUID().uuidString)
+                    let datei = try Reisespeicher(basis: ordner, profileID: "hase") { $0.base64EncodedString() }
+                    var h = try datei.laden()
+                    func sichern(_ aktion: Lernreise.Aktion, _ zeit: Int64) throws {
+                        let vorher = h
+                        let ok = h.anwenden(aktion, zeit: zeit)
+                        try #require(ok)
+                        try datei.speichern(h, nach: vorher)
+                    }
+                    if h.kanton != ort { try sichern(.profil(ort, 1), 100) }
+                    try sichern(.werkstattV1(sport, art), 100)
+                    try sichern(.profil(anderer, 2), 700_000)
+                    try sichern(.werkstattV1(technik, .woche), 700_000)
+                    let erster = datum(100 + dauer), zweiter = datum(700_000 + 604_800)
+                    let vor = try #require(h.bericht(teile: [.termine]))
+                    #expect(vor.contains(erster) && vor.contains(zweiter))
+                    try sichern(.profil(ort, 1), sprung)
+                    let stand = try datei.laden()
+                    try #require(stand == h)
+                    let plan = try #require(stand.werkstattplan(jetzt: sprung).first)
+                    #expect(plan.uhrUnsicher && !plan.fällig)
+                    #expect(Wiederblick(stand, jetzt: sprung).werkstattUhr)
+                    let auswahl = try #require(stand.bericht(teile: [.termine]))
+                    for bericht in [auswahl, stand.bericht()] {
+                        #expect(bericht.contains(sport) && bericht.contains(technik))
+                        try #require(bericht.components(separatedBy: prüfen).count == 2)
+                        #expect(bericht.components(separatedBy: "Frist bis zur Uhrprüfung offen").count == 3)
+                        #expect(!bericht.contains(erster) && !bericht.contains(zweiter) && !bericht.contains(neu))
+                    }
+                    geladen += 1
+
+                    // Bei wieder erreichter Gerätezeit gelten beide alten Wünsche.
+                    var weiter = stand
+                    try #require(weiter.anwenden(.profil(anderer, 2), zeit: 699_999) == true)
+                    #expect(weiter.bericht(teile: [.termine]) == auswahl)
+                    try #require(weiter.anwenden(.profil(ort, 1), zeit: 700_000) == true)
+                    try #require(weiter.bericht(teile: [.termine]) == vor)
+                    #expect(weiter.werkstattplan(jetzt: 700_000).first?.fällig == true)
+                    erholt += 1
+
+                    // Eine ausdrücklich neu gesetzte Uhr löscht hingegen alle Fristen.
+                    try sichern(.werkstattzeitNeuV1, 50)
+                    let leer = try #require(h.bericht(teile: [.termine]))
+                    #expect(leer.components(separatedBy: neu).count == 3 && !leer.contains(prüfen))
+                    try sichern(.werkstattV1(sport, .tag), 51)
+                    let wieder = try datei.laden()
+                    let gemischt = try #require(wieder.bericht(teile: [.termine]))
+                    try #require(gemischt.contains(datum(86_451) + " · " + ort.rawValue + " · 1. Klasse · " + sport))
+                    #expect(gemischt.contains(neu + " · " + anderer.rawValue + " · 2. Klasse · " + technik))
+                    #expect(!gemischt.contains(erster) && !gemischt.contains(zweiter) && !gemischt.contains(prüfen))
+                    #expect(wieder.werkstattplan(jetzt: 86_451).first?.fällig == true)
+                    var erneut = wieder
+                    try #require(erneut.anwenden(.profil(anderer, 2), zeit: 49) == true)
+                    let gesperrt = try #require(erneut.bericht(teile: [.termine]))
+                    #expect(gesperrt.contains(prüfen) && !gesperrt.contains(datum(86_451)))
+                    #expect(gesperrt.contains(neu + " · " + anderer.rawValue + " · 2. Klasse · " + technik))
+                    neuGewählt += 1
+                }
+            }
+        }
+        #expect(geladen == 12 && erholt == 12 && neuGewählt == 12)
+        print("WERKSTATTUHR-V1", geladen, erholt, neuGewählt)
+    }
+
     @Test func journalStelltDenAktuellenPlanWiederHerUndLaesstSichLoeschen() throws {
         let ort = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: ort) }

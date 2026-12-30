@@ -146,15 +146,11 @@ public struct Sachweg: Equatable, Codable, Sendable {
         guard let a = Self.anzahl(links), let b = Self.anzahl(rechts) else {
             return .offen("Schreibe in jedes Feld eine ganze Anzahl von 0 bis 9’999. Für Preise, Masse und Brüche gibt es eigene Hilfen.")
         }
-        if let q = geschichte, [a,b].sorted() != q.zahlen.sorted() {
-            rückfrage = true
-            return .prüfen("Suche die beiden Zahlen im Text. Prüfe, ob du sie genau so eingetragen hast.")
-        }
-        if let q = geschichte, m != .zusammen, q.a == b && q.b == a {
-            rückfrage = true
-            return .prüfen("Die beiden Zahlen kommen vor. Passt jede zur Überschrift ihres Feldes? " + q.hinweis)
-        }
         guard passen(m, a, b) else {
+            if let q = geschichte {
+                rückfrage = true
+                return .prüfen(q.zuordnungshilfe(a, b))
+            }
             switch m.art {
             case .teilen where b == 0: return .offen("Die zweite Anzahl darf beim Teilen nicht null sein.")
             case .teilen: return .offen("Hier bleibt etwas übrig. Nutze für eine Aufgabe mit Rest die Hilfe «Mit ganzen Zahlen rechnen».")
@@ -264,5 +260,58 @@ public struct Sachweg: Equatable, Codable, Sendable {
         if rückfrage { return "Nach einem Versuch gab es eine Rückfrage." }
         if tipps > 0 || bild { return "Du hast bei dieser Aufgabe eine Hilfe geöffnet." }
         return "Du hast hier keinen Tipp und kein Bild geöffnet."
+    }
+}
+
+private extension Sachfrage {
+    /// Nur zu den geprüften Angaben der Geschichte. Keine Eingabe zitieren
+    /// und weder das nächste Rechenzeichen noch das Ergebnis vorwegnehmen.
+    func zuordnungshilfe(_ links: Int, _ rechts: Int) -> String {
+        let (erste, zweite) = rollenfragen
+        if links == b && rechts == a {
+            let tausch = modell == .gruppen
+                ? "Du hast die Zahlen vertauscht. Das Ergebnis bleibt hier gleich, aber die Gruppen ändern sich."
+                : "Du hast beide Zahlen gefunden und ihre Plätze vertauscht."
+            return tausch + " " + erste + " " + zweite
+        }
+        if links == rechts && (links == a || links == b) {
+            let fehlt = links == a || modell == .zusammen ? zweite : erste
+            return "Du hast dieselbe Zahl in beide Felder geschrieben. Suche die andere Angabe. " + fehlt
+        }
+        if links == a || (modell == .zusammen && links == b) {
+            return "Die Zahl im ersten Feld passt. Prüfe das zweite Feld. " + zweite
+        }
+        if rechts == b || (modell == .zusammen && rechts == a) {
+            return "Die Zahl im zweiten Feld passt. Prüfe das erste Feld. " + erste
+        }
+        if links == b || rechts == a {
+            return "Eine deiner Zahlen gehört ins andere Feld. Lies die Geschichte noch einmal. " + erste + " " + zweite
+        }
+        return "Suche die beiden Zahlen im Text. " + erste + " " + zweite
+    }
+
+    private var rollenfragen: (String, String) {
+        switch modell {
+        case .zusammen: ("Was gehört zum einen Teil?", "Was gehört zum anderen Teil?")
+        case .weg: ("Wie viel war am Anfang da?", "Wie viel geht davon weg?")
+        case .unterschied: ("Welche Menge ist grösser?", "Welche Menge ist kleiner?")
+        case .fehlen: ("Wie viel brauchst du insgesamt?", "Wie viel ist schon da?")
+        case .verteilen: ("Wie viel verteilst du insgesamt?", "Auf wie viele Gruppen verteilst du es?")
+        case .packen: ("Wie viel hast du insgesamt?", "Wie viel gehört in jede Gruppe?")
+        case .gruppen:
+            switch id {
+            case "k2-3a": ("Wie viele Schalen sind es?", "Wie viele Birnen liegen in jeder Schale?")
+            case "k2-3b": ("Wie viele Dreiräder sind es?", "Wie viele Räder hat jedes Dreirad?")
+            case "k3-3a": ("Wie viele Harassen sind es?", "Wie viele Flaschen sind in jeder Harasse?")
+            case "k3-3b": ("Wie viele Folgen hat das Hörspiel?", "Wie viele Minuten dauert jede Folge?")
+            case "k4-2a": ("Wie viele Häuser sind es?", "Wie viele Fenster hat jedes Haus?")
+            case "k4-2b": ("Wie viele Bleche sind es?", "Wie viele Guetzli liegen auf jedem Blech?")
+            case "k5-3a": ("Wie viele Beutel sind es?", "Wie viele Gramm wiegt jeder Beutel?")
+            case "k5-3b": ("Wie viele Reihen sind es?", "Wie viele Felder hat jede Reihe?")
+            case "k6-3a": ("Wie viele Paletten sind es?", "Wie viele Kilogramm liegen auf jeder Palette?")
+            case "k6-3b": ("Wie viele Bücher sind es?", "Wie viele Seiten hat jedes Buch?")
+            default: (modell.zuerst, modell.dann)
+            }
+        }
     }
 }

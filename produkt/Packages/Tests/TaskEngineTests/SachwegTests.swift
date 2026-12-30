@@ -81,6 +81,87 @@ struct SachwegTests {
         for index in 0..<48 { try geschichte(index) }
     }
 
+    @Test func vertauschteRollenUndFehlendeAngabenOhneErgebnisKlaeren() throws {
+        let gruppen: [String: (String, String)] = [
+            "k2-3a": ("Schalen", "Birnen"), "k2-3b": ("Dreiräder", "Räder"),
+            "k3-3a": ("Harassen", "Flaschen"), "k3-3b": ("Folgen", "Minuten"),
+            "k4-2a": ("Häuser", "Fenster"), "k4-2b": ("Bleche", "Guetzli"),
+            "k5-3a": ("Beutel", "Gramm"), "k5-3b": ("Reihen", "Felder"),
+            "k6-3a": ("Paletten", "Kilogramm"), "k6-3b": ("Bücher", "Seiten")
+        ]
+        var getauscht = 0, gleichwertig = 0, freieReihenfolge = 0, korrigiert = 0
+        for klasse in 1...6 {
+            for q in Sachfrage.angebot(klasse) {
+                var weg = try #require(Sachweg(klasse: klasse, aufgabe: q.id))
+                weg.anfangen(.suchen)
+                try weiter(weg.zuordnen(q.modell))
+                let a = Zahlenhilfe.schreiben(q.a), b = Zahlenhilfe.schreiben(q.b)
+                try #require(q.a != q.b && min(q.a, q.b) > 1)
+
+                func hinweis(_ links: String, _ rechts: String) throws -> String {
+                    var versuch = weg
+                    let antwort = versuch.einsetzen(links, rechts)
+                    abweichung(antwort)
+                    let text = try #require(antwort.meldung)
+                    let verrätZahl = text.contains { $0.isNumber || "=+−×÷".contains($0) }
+                    #expect(!verrätZahl && text.hasSuffix("?"))
+                    #expect(versuch.rückfrage && versuch.schritt == .zahlen && versuch.paar == nil)
+                    #expect(versuch.rechnung == nil && versuch.vergleichZumHören == nil)
+                    #expect(versuch.kontrollfrage == nil && versuch.andere == nil)
+                    let daten = try JSONEncoder().encode(versuch)
+                    var erneut = try JSONDecoder().decode(Sachweg.self, from: daten)
+                    try #require(erneut == versuch && erneut.gültig)
+                    try weiter(erneut.einsetzen(a, b))
+                    try #require(erneut.schritt == .zeichen && erneut.rechnung == nil)
+                    korrigiert += 1
+                    return text
+                }
+
+                let fehltRechts = try hinweis(a, "0")
+                let fehltLinks = try hinweis("0", b)
+                #expect(fehltRechts.contains("erste") && fehltRechts.contains("zweite Feld"))
+                #expect(fehltLinks.contains("zweiten Feld passt") && fehltLinks.contains("erste Feld"))
+                for zahl in [a, b] {
+                    let doppelt = try hinweis(zahl, zahl)
+                    #expect(doppelt.contains("dieselbe Zahl") && !doppelt.contains("vertauscht"))
+                }
+                let unbekannt = try hinweis("0", "1")
+                #expect(unbekannt.contains("Suche die beiden Zahlen im Text"))
+                let links = try hinweis(b, "0"), rechts = try hinweis("0", a)
+                if q.modell == .zusammen {
+                    #expect(links == fehltRechts && rechts == fehltLinks)
+                    try weiter(weg.einsetzen(b, a))
+                    #expect(!weg.rückfrage && weg.schritt == .zeichen)
+                    freieReihenfolge += 1
+                    continue
+                }
+                #expect(links.contains("andere Feld") && rechts.contains("andere Feld"))
+                let text = try hinweis(b, a)
+                #expect(text.contains("vertauscht") && !text.contains("falsch"))
+                #expect(text.contains("Ergebnis bleibt hier gleich") == (q.modell == .gruppen))
+                getauscht += 1
+                if q.modell == .gruppen {
+                    let (anzahl, inhalt) = try #require(gruppen[q.id])
+                    #expect(text.contains(anzahl) && text.contains(inhalt))
+                    #expect(fehltLinks.contains(anzahl) && fehltRechts.contains(inhalt))
+                    gleichwertig += 1
+                }
+                if q.id == "k4-2a" {
+                    #expect(q.zahlen == [32, 18])
+                    #expect(text.hasSuffix("Wie viele Häuser sind es? Wie viele Fenster hat jedes Haus?"))
+                }
+            }
+        }
+        // Für den eigenen Text kennt das Heft keine vorgegebenen Rollen.
+        var eigener = try #require(Sachweg(klasse: 4))
+        eigener.anfangen(.erklären)
+        try weiter(eigener.zuordnen(.gruppen))
+        try weiter(eigener.einsetzen("32", "18"))
+        #expect(!eigener.rückfrage && eigener.schritt == .zeichen)
+        #expect(getauscht == 42 && gleichwertig == 10 && freieReihenfolge == 6 && korrigiert == 378)
+        print("SACHROLLEN-V1", getauscht, gleichwertig, freieReihenfolge, korrigiert)
+    }
+
     private func geschichte(_ index: Int) throws {
         let klasse = 1 + index / 8
         let id = "k\(klasse)-\(1 + index % 8 / 2)"
