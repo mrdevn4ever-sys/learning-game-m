@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
+
+[Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-35f1d9d.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52714512080) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52714985979) bestanden im ersten Versuch. Darin enthalten sind [2’357 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52714512080/job/163144651931) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52714985979/job/163146244525).
+
+Nach dem Modultest kann ein Kind zu jeder ausgelassenen Frage eine passende Lernseite öffnen. Wer zum Beispiel in Mathematik die Frage zum Unterschied zweier Mengen überspringt, gelangt zur Seite über Differenzen. Beim Schliessen soll die Übersicht mit den bisherigen Antworten erhalten bleiben. Der Weg gilt nur für die gerade abgeschlossene Runde.
+
+In sieben Denkgebieten kann ein Kind beim zusätzlichen Beispiel eine kleinere Frage mit zwei Möglichkeiten ausprobieren. Die 14 Fragen haben je zwei unterschiedliche Rückmeldungen. Keine dieser Wahlen verändert das Ergebnis oder die Frist zur Wiederholung. Wenn das Kind eine Frage ausgelassen und bei einer anderen eine unpassende Antwort gewählt hat, spricht die Hilfe beides getrennt an.
+
+Für 35f1d9d fehlen die 54 nativen Speicherfälle und 264 Bedienfälle auf der Apple-Plattform. Am 30. Dezember um 08:52:22 UTC waren 2 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und die Trennung der Berechtigungen stehen aus. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht bestätigt. Der verarbeitete interne TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs bleiben bestehen.
+
 ## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
 
 [Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-f829728.md)

@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
+
+[Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](jahresrueckmeldung-35f1d9d.md)
+
+Noch offen auf dem iPad.
+
+1. In Mathematik der ersten Klasse den Modultest ganz auslassen. Beide Lernseiten nacheinander öffnen und schliessen. Nach jeder Rückkehr müssen zwei übersprungene und null bestätigte Antworten sichtbar bleiben.
+2. Nur die zweite Frage auslassen. Es darf nur der Verweis zu dieser Frage erscheinen. Eine bestätigte Antwort muss erhalten bleiben. Nach dem Ende der Runde ist kein alter Verweis verfügbar.
+3. Beim Vergleich der beiden Seiten nacheinander 12 und 7 wählen und die letzte Frage offenlassen. Im neuen Beispiel den Zwischenschritt öffnen. Beide Antworten wählen und die zugehörigen Hinweise mit grosser Schrift und VoiceOver prüfen. Zurück zum Beispiel wechseln. Erst nach einer Wahl dort darf der Vergleich zu diesem Beispiel erscheinen.
+4. In den Lautaufgaben die Ansage vor der Wahl und nach dem Offenlassen hören. Auf einzeln hörbare Buchstaben achten. Aufklappen, Zurückgehen und Hintergrundwechsel während der Ansage prüfen. Die Sprachausgabe muss anhalten und der Fokus erreichbar bleiben.
+
 ## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
 
 [Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](jahresrueckmeldung-f829728.md)

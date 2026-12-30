@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
+
+[Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-35f1d9d.md)
+
+Die 14 Fragen für freiwillige Zwischenschritte, ihre 28 Rückmeldungen und die erweiterten Ansagetexte wurden für die App formuliert. Die Verweise aus dem abgeschlossenen Modultest verwenden die schon im jeweiligen Modul verknüpften Lernseiten. Es wurden keine fremden Tonaufnahmen, Bilder oder weiteren Lehrmittel eingebunden. Die unabhängige Prüfung bleibt offen.
+
 ## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
 
 [Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-f829728.md)

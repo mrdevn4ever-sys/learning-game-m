@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
+
+[Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-35f1d9d.md)
+
+Die App bestimmt die verfügbaren Lernseiten aus den Kennungen der ausgelassenen Fragen in der abgeschlossenen Runde. Eine Seite zu öffnen trägt keine bestätigte Antwort ein. Die beiden Wahlmöglichkeiten im freiwilligen Zwischenschritt ändern nur den Zustand des geöffneten Beispiels. Beim Schliessen des Schritts wird die Wahl verworfen. Es gibt kein neues Feld im gespeicherten Lernverlauf und keine neue Übertragung. Die Kontrolle auf einem iPad steht aus.
+
 ## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
 
 [Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-f829728.md)

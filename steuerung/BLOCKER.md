@@ -1,5 +1,13 @@
 # Blocker
 
+## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
+
+[Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-35f1d9d.md)
+
+Beim [früheren Lauf für 3a5cb7c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008) bestanden 21 von 216 gestarteten Bedienfällen. Bei 175 der 195 Fehler kam der Test bis zum Aufruf der Lernreise. Die zweite der zehn Gruppen erhielt keinen Rechner und wurde übersprungen. Die Ergebnisse betreffen einen älteren Stand. [Aufschlüsselung der Fehlermeldungen vom 29. Dezember](../docs/lehrplan/startbefund-d8ce758.md).
+
+Für 35f1d9d fehlen die 54 nativen Speicherfälle und 264 Bedienfälle auf der Apple-Plattform. Am 30. Dezember um 08:52:22 UTC waren 2 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Die unabhängige Prüfung und die Trennung der Berechtigungen stehen aus. Der Zugriff für Signierung und Upload zu App Store Connect ist nicht bestätigt. Der verarbeitete interne TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs bleiben bestehen.
+
 ## Offene Antworten, zweite Vergleiche und Neustarts · 30. Dezember 2026
 
 [Produkt f829728](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f829728fb694be15a6850332557081714458d700) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-f829728.md)
