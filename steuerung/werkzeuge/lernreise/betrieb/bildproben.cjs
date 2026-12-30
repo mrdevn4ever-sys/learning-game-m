@@ -179,6 +179,9 @@ function durchlauf(liste, soll, präfix, sha, temp, ziel, aufruf, melden) {
         }
     }
     const helfer = startstellen(dateien.get('LernreiseUITests'));
+    // Die Einzelprobe und ihr Zeitmesser übergeben das aktuelle Runner-Ziel.
+    // Synthetische Durchläufe dürfen keine Betriebsmarken erzeugen.
+    const zwischenstand = liste === einstieg && temp === process.env.RUNNER_TEMP && ziel === process.env.IPAD_ID;
     const resultate = [];
     for (const [nr, fall] of liste.entries()) {
         const inhalt = dateien.get(fall.split('/')[1]);
@@ -186,8 +189,7 @@ function durchlauf(liste, soll, präfix, sha, temp, ziel, aufruf, melden) {
         if (existsSync(pfad)) throw new Error('Bündel schon vorhanden');
         const eintrag = { fall, bestanden: false, schritt: 'xcodebuild', zeilen: [] };
         resultate.push(eintrag);
-        // Vor dem Schlussabgleich nur die Position und den letzten
-        // Arbeitsschritt melden. Bei einem Abbruch gibt es kein Urteil.
+        // Vor dem Schlussabgleich sind alle Zwischenmeldungen ohne Urteil.
         melden({ position: nr + 1, schritt: 'start' });
         try {
             const antwort = start('xcodebuild', ['-project', 'produkt/App/Chnobel.xcodeproj', '-scheme', 'Chnobel',
@@ -196,6 +198,14 @@ function durchlauf(liste, soll, präfix, sha, temp, ziel, aufruf, melden) {
                 '-parallel-testing-enabled', 'NO', '-only-testing:' + fall, 'test-without-building']);
             if (liste === einstieg) eintrag.spur = spur(antwort);
             Object.assign(eintrag, fehlerorte(fall, antwort, inhalt, helfer));
+            if (zwischenstand) {
+                // Auch bei Zeitüberschreitung vor xcresulttool sichern. Nur
+                // bereits gefilterte Werte, nie die Prozessantwort ausgeben.
+                const { spur: phasen, zeilen, startzeilen, zuordnungUnklar } = eintrag;
+                writeSync(1, 'EINSTIEG-SPUR-V1 ' + JSON.stringify({
+                    position: nr + 1, spur: phasen, zeilen, startzeilen, zuordnungUnklar
+                }) + '\n');
+            }
             if (antwort.error || antwort.signal || antwort.status == null) continue;
             function lesen(art) {
                 eintrag.schritt = art;

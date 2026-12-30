@@ -18,6 +18,104 @@ struct JahresmappeTests {
         #expect(!ok && alt == heft, "\(id.id) · \(s)")
     }
 
+    @Test func einschaetzungUndVergleichNachNeustart() throws {
+        let hinweis = "Deine Einschätzung zum ersten Auftrag ist noch offen."
+        let grenze = "Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt."
+        var profile = 0, offen = 0, abgeschlossen = 0, geladen = 0, eulen = 0
+        for a in Jahresauftrag.alle {
+            let karte = try #require(Jahreshilfe.karten[a.bezug])
+            for ort in Reisekanton.allCases where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                profile += 1
+                for richtig in [false, true] {
+                    let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+                    defer { try? FileManager.default.removeItem(at: basis) }
+                    func speicher() throws -> Reisespeicher {
+                        try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+                    }
+                    let datei = try speicher()
+                    var h = try datei.laden()
+                    let id = K(ort, a.id, 1)
+                    func sichern(_ aktion: Lernreise.Aktion, _ zeit: Int64) throws {
+                        let alt = h
+                        try #require(h.anwenden(aktion, zeit: zeit) == true)
+                        try datei.speichern(h, nach: alt)
+                    }
+                    func lesen() throws -> Jahresmappe.Blatt {
+                        let neu = try speicher().laden()
+                        try #require(neu == h)
+                        h = neu
+                        let b = try #require(h.jahresmappe.letzter(a, in: ort))
+                        let auszug = try #require(h.bericht(teile: [.jahr]))
+                        #expect(auszug.contains(b.bericht) && h.bericht().contains(b.bericht))
+                        #expect(b.bericht.hasSuffix(grenze))
+                        geladen += 1
+                        return b
+                    }
+                    if ort != h.kanton || a.stufe != h.stufe {
+                        try sichern(.profil(ort, a.stufe), 1)
+                    }
+                    let wahl = richtig ? a.richtig : 1 - a.richtig
+                    for s: S in [.öffnen, .vorgehen(.planen, nil), .wählen(wahl)] {
+                        try sichern(.jahresauftragV1(id, s), 100)
+                    }
+                    let davor = try #require(h.jahresmappe.blätter.last)
+                    #expect(davor.offeneErsteEinschätzung == nil && davor.passt == nil)
+                    #expect(!davor.bericht.contains(a.frage) && !davor.bericht.contains(hinweis))
+                    try sichern(.jahresauftragV1(id, .bestätigen), 100)
+                    let erstes = try lesen()
+                    #expect(erstes.offeneErsteEinschätzung == hinweis && erstes.angabe == nil)
+                    #expect(erstes.bericht.components(separatedBy: hinweis).count == 2)
+                    #expect(erstes.passt == richtig && !erstes.bericht.contains("Eigener Vergleich · "))
+                    offen += 1
+
+                    let eigene: Jahresmappe.Eindruck = richtig ? .passt : .offen
+                    try sichern(.jahresauftragV1(id, .einschätzen(eigene)), 100)
+                    let pause = try #require(h.jahresmappe.blätter.last)
+                    #expect(pause.offeneErsteEinschätzung == nil && !pause.bericht.contains(hinweis))
+                    #expect(pause.bericht.contains("Eigener Vergleich · " + eigene.text))
+                    let start = richtig ? 100 + 3 * tag : 100
+                    try sichern(.jahresauftragV1(id, .übertragen), start)
+                    let zweites = try #require(h.jahresmappe.blätter.last)
+                    #expect(zweites.frühGeöffnet == !richtig)
+                    try sichern(.jahresauftragV1(id, .vergleichen), start)
+                    let vergleich = try #require(h.jahresmappe.blätter.last)
+                    #expect(vergleich.weitererVergleich == karte.vergleich && vergleich.rückblick == nil)
+                    for b in [davor, erstes, pause, zweites, vergleich] {
+                        #expect(b.vergleichImRückblick == nil)
+                        #expect(!b.bericht.contains(a.probe) && !b.bericht.contains(karte.vergleich))
+                        #expect(!b.bericht.contains("Erster Auftrag · "))
+                    }
+                    let zweite: Jahresmappe.Eindruck = richtig ? .offen : .unsicher
+                    try sichern(.jahresauftragV1(id, .rückblick(zweite)), start)
+                    let ende = try lesen()
+                    let texte = try #require(ende.vergleichImRückblick)
+                    #expect(texte.beispiel == a.probe && texte.prüfung == karte.vergleich)
+                    #expect(ende.weitererVergleich == nil && ende.ergebnis == erstes.ergebnis)
+                    #expect(ende.angabe == eigene && ende.rückblick == zweite)
+                    #expect(!ende.bericht.contains(hinweis) && !ende.bericht.contains("Der Rückblick ist noch offen."))
+                    for zeile in ["Erster Auftrag · " + a.auftrag, "Beispiel zum zweiten Auftrag · " + a.probe,
+                                  "Prüfe deinen Weg · " + karte.vergleich,
+                                  "Eigene Angabe zur zweiten Aufgabe · " + zweite.text] {
+                        #expect(ende.bericht.components(separatedBy: zeile).count == 2)
+                    }
+                    for text in [a.wechsel, texte.beispiel, texte.prüfung] {
+                        let teile = try #require(a.sprechstücke(text))
+                        #expect(teile.map(\.text).joined() == text)
+                    }
+                    if a.bezug == "bne-3-praxis-v1" {
+                        #expect(ende.bericht.contains("Nachbartisch") && ende.bericht.contains("Rahmen"))
+                        #expect(!ende.bericht.contains("3 Franken") && !ende.bericht.contains("zwei Gruppen"))
+                        #expect(!ende.bericht.contains("Tonvogel"))
+                        eulen += 1
+                    }
+                    abgeschlossen += 1
+                }
+            }
+        }
+        #expect(profile == 124 && offen == 248 && abgeschlossen == 248 && geladen == 496 && eulen == 4)
+        print("JAHRESRUECKBLICK-V1", profile, offen, abgeschlossen, geladen, eulen)
+    }
+
     @Test func allePruefplaeneUndFachverweise() throws {
         #expect(Jahresauftrag.alle.count == 64)
         var alle = Set<String>()

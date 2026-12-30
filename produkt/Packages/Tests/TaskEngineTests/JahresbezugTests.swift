@@ -290,3 +290,150 @@ extension JahresbezugTests {
         }
     }
 }
+
+extension JahresbezugTests {
+    private typealias Wahlen = [Mappenvergleich.Weg: Mappenvergleich.Schutz]
+
+    private func möglich(_ w: Wahlen) -> Bool {
+        let mappen = w.values.filter { $0 == .mappe }.count
+        let kosten = 2 * w.values.filter { $0 == .hülle }.count
+        return w.count == 2 && mappen <= 1 && kosten <= 3
+    }
+
+    private func prüfeÄnderung(_ m: Mappenvergleich, alt: Wahlen, neu: Wahlen) throws {
+        try #require(möglich(alt) && möglich(neu) && alt != neu)
+        let texte = m.vergleich
+        try #require(texte.count == 4)
+        let vorher = alt.values.contains(.hülle), jetzt = neu.values.contains(.hülle)
+        let geld = texte[0]
+        #expect(geld.contains("letzten möglichen Plan"))
+        if vorher == jetzt {
+            #expect(geld.contains("Wie beim") && geld.contains(jetzt ? "1 Franken" : "3 Franken"))
+            #expect(geld.contains(jetzt ? "eine Hülle im Abfall" : "keine Hülle weg"))
+            #expect(!geld.contains(jetzt ? "3 Franken" : "1 Franken"))
+        } else {
+            let teile = geld.components(separatedBy: "Jetzt")
+            try #require(teile.count == 2)
+            #expect(teile[0].contains(vorher ? "1 Franken" : "3 Franken"))
+            #expect(teile[1].contains(jetzt ? "1 Franken" : "3 Franken"))
+            #expect(teile[1].contains(jetzt ? "eine Hülle mehr" : "keine Hülle mehr"))
+        }
+        #expect(texte[1].contains("Freitag") == (neu[.rucksack] == .mappe))
+        #expect(texte[2].contains("Freitag") == (neu[.zimmer] == .mappe))
+        let anders = Mappenvergleich.Weg.allCases.filter { alt[$0] != neu[$0] }
+        let ziel = anders.count == 2 ? "beide Wege" : (anders.first == .zimmer ? "die Bilder" : "die Eule")
+        #expect(texte[3].contains(ziel + " neu gewählt") && texte[3].contains("beide Gruppen"))
+        #expect(m.plan(.zimmer) == neu[.zimmer] && m.plan(.rucksack) == neu[.rucksack])
+        #expect(m.passt == nil && m.wahl == nil && m.erklärung == nil)
+    }
+
+    @Test func vergleichMitDemLetztenMachbarenPlanBeiJederUmwahl() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        var direkt = 0, engpass = 0, anders = 0, zurück = 0
+        for ort in Reisekanton.allCases {
+            let grund = try bisZumPlan(ort)
+            let nachweis = try #require(a.nachweis(ort))
+            for z in Mappenvergleich.Schutz.allCases {
+                for r in Mappenvergleich.Schutz.allCases {
+                    let alt: Wahlen = [.zimmer: z, .rucksack: r]
+                    guard möglich(alt) else { continue }
+                    var start = grund
+                    _ = start.planen(z, für: .zimmer)
+                    _ = start.planen(r, für: .rucksack)
+                    for weg in Mappenvergleich.Weg.allCases {
+                        for art in Mappenvergleich.Schutz.allCases where art != alt[weg] {
+                            var m = start, neu = alt
+                            neu[weg] = art
+                            let ok = m.planen(art, für: weg)
+                            try #require(ok)
+                            if möglich(neu) {
+                                try prüfeÄnderung(m, alt: alt, neu: neu)
+                                direkt += 1
+                                continue
+                            }
+                            engpass += 1
+                            try #require(m.vergleich.count == 2)
+                            #expect(m.vergleich[0].contains(art == .mappe ? "nur eine" : "4 Franken"))
+                            for ziel in Mappenvergleich.Weg.allCases {
+                                for wahl in Mappenvergleich.Schutz.allCases where wahl != neu[ziel] {
+                                    var korrigiert = m, ende = neu
+                                    ende[ziel] = wahl
+                                    let geändert = korrigiert.planen(wahl, für: ziel)
+                                    try #require(geändert && möglich(ende))
+                                    if ende == alt {
+                                        try #require(korrigiert == start && korrigiert.vergleich == start.vergleich)
+                                        zurück += 1
+                                    } else {
+                                        try prüfeÄnderung(korrigiert, alt: alt, neu: ende)
+                                        anders += 1
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            #expect(a.nachweis(ort) == nachweis && nachweis.code == nil && grund.code == "TTG.3.B.1.a")
+        }
+        try #require(direkt == 40 && engpass == 16 && anders == 48 && zurück == 16)
+        print("MAPPENWECHSEL-V1", direkt, engpass, anders, zurück)
+    }
+
+    @Test func vorgeschlagenerGegenplanIstKaufbarUndAendertGeldUndAbfall() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        var gezählt = 0
+        for ort in Reisekanton.allCases {
+            let grund = try bisZumPlan(ort)
+            for z in Mappenvergleich.Schutz.allCases {
+                for r in Mappenvergleich.Schutz.allCases {
+                    let alt: Wahlen = [.zimmer: z, .rucksack: r]
+                    guard möglich(alt) else { continue }
+                    var m = grund
+                    _ = m.planen(r, für: .rucksack)
+                    _ = m.planen(z, für: .zimmer)
+                    let vorher = m.vergleich
+                    try #require(vorher.count == 4)
+                    let anstoss = vorher[3]
+                    let bilder = anstoss.contains("für die Bilder")
+                    try #require(bilder != anstoss.contains("für die Eule"))
+                    let weg: Mappenvergleich.Weg = bilder ? .zimmer : .rucksack
+                    let auswahl = Mappenvergleich.Schutz.allCases.filter { anstoss.contains("«" + $0.titel + "»") }
+                    try #require(auswahl.count == 1 && anstoss.contains("Geld und Abfall"))
+                    var neu = alt
+                    neu[weg] = auswahl[0]
+                    let ok = m.planen(auswahl[0], für: weg)
+                    try #require(ok && alt.values.contains(.hülle) != neu.values.contains(.hülle))
+                    try prüfeÄnderung(m, alt: alt, neu: neu)
+                    for text in vorher + m.vergleich {
+                        let teile = try #require(a.sprechstücke(text))
+                        #expect(teile.map(\.text).joined() == text && teile.allSatisfy { $0.sprache == .deutsch })
+                    }
+                    gezählt += 1
+                }
+            }
+        }
+        #expect(gezählt == 14)
+    }
+
+    @Test func mehrfacherWechselErsetztAltePlaeneUndBeginntWiederLeer() throws {
+        var m = try bisZumPlan(.bern)
+        _ = m.planen(.mappe, für: .zimmer)
+        _ = m.planen(.mappe, für: .rucksack)
+        _ = m.planen(.ohne, für: .zimmer)
+        try #require(m.vergleich.count == 4 && m.vergleich[3].hasPrefix("Teste"))
+        _ = m.planen(.hülle, für: .zimmer)
+        let alt = m
+        let doppelt = m.planen(.hülle, für: .zimmer)
+        #expect(!doppelt && m == alt)
+        _ = m.planen(.hülle, für: .rucksack)
+        try #require(m.vergleich.count == 2)
+        _ = m.planen(.mappe, für: .zimmer)
+        try prüfeÄnderung(m, alt: [.zimmer: .hülle, .rucksack: .mappe],
+                         neu: [.zimmer: .mappe, .rucksack: .hülle])
+        _ = m.planen(.ohne, für: .rucksack)
+        try prüfeÄnderung(m, alt: [.zimmer: .mappe, .rucksack: .hülle],
+                         neu: [.zimmer: .mappe, .rucksack: .ohne])
+        let frisch = try bisZumPlan(.bern)
+        #expect(frisch.vergleich.isEmpty && frisch.plan(.zimmer) == nil && frisch.plan(.rucksack) == nil)
+    }
+}

@@ -412,3 +412,70 @@ for (const nr of [0, 1]) {
 const zusatz = läufe + versuche - vorher;
 assert.equal(zusatz, 13);
 console.log('HEFTHELFER-TEST-V1', regulär, bilder, mitHelfer.length, zusatz);
+
+// Die echte Modulschnittstelle im eigenen Node-Prozess prüfen. Der simulierte
+// Abbruch in xcresulttool lässt keinen Schlussbericht und kein finally mehr zu.
+function spurprozess(sha, ziel, profil, modus) {
+    const { einstiegsprobe, einstieg, ausführen } = require(process.argv[1]);
+    const { writeSync } = require('node:fs');
+    let position = 0, stand = 0;
+    function starten(cmd, args) {
+        if (cmd === 'git') {
+            if (args[0] !== 'rev-parse') return { status: 0, stdout: '' };
+            stand++;
+            return { status: 0, stdout: modus === 'Quelle' && stand === 2 ? '7'.repeat(40) : sha };
+        }
+        if (cmd === 'xcodebuild') {
+            position++;
+            const [, suite, name] = einstieg[0].split('/');
+            const ort = (datei, nr) => '/PRIVAT/produkt/App/ChnobelUITests/' + datei + '.swift:' + nr +
+                ': error: -[ChnobelUITests.' + suite + ' ' + name + '] : PRIVAT';
+            const roh = 'ChnobelEinstieg1|';
+            if (position === 1) return { status: 0, error: { code: 'ETIMEDOUT', message: 'PRIVAT' },
+                stdout: roh + 'start\r\n' + ort(suite, 22) + '\n' + roh + 'vor',
+                stderr: ort('LernreiseUITests', profil) + '\n' + roh + 'profil\n' + ziel };
+            if (position === 2) return { status: null, signal: 'SIGTERM',
+                stdout: 'PRIVAT' + roh + 'start\n' + roh + 'station|PRIVAT\n' + roh + 'offen PRIVAT',
+                stderr: ort(suite, 22) };
+            if (position === 3) return { status: 65, stdout: (roh + 'tap\n').repeat(50) };
+            return { status: 0, stdout: 'PRIVAT', stderr: Buffer.from(roh + 'start') };
+        }
+        if (cmd !== 'xcrun' || args[0] !== 'xcresulttool') process.exit(7);
+        writeSync(1, 'lesen ' + position + '\n');
+        if (modus === 'Abbruch') process.exit(8);
+        return { status: 1, stderr: 'PRIVAT' };
+    }
+    const probe = modus === 'Bilder' ? ausführen : einstiegsprobe;
+    try {
+        const r = probe(sha, '/tmp/spurprobe', ziel, starten);
+        if (r.bestanden || r.freigabe || r.resultate.length !== position) process.exit(9);
+    } catch (fehler) {
+        if (fehler.message === 'Quelle') process.exit(10);
+        process.exit(11);
+    }
+}
+function spurprobe(modus, code) {
+    const args = JSON.stringify([sha, ziel, profil, modus]);
+    const r = require('node:child_process').spawnSync(process.execPath,
+        ['-e', '(' + spurprozess.toString() + ')(...' + args + ')', require.resolve('./bildproben.cjs')],
+        { encoding: 'utf8', env: { RUNNER_TEMP: '/tmp/spurprobe', IPAD_ID: modus === 'Fremd' ? '' : ziel } });
+    assert.equal(r.status, code);
+    assert.equal(r.stderr, '');
+    assert.doesNotMatch(r.stdout, /PRIVAT|33333333|\.swift|\/tmp\/|\.xcresult|bestanden|freigabe|Fehler|ETIMEDOUT/);
+    return r.stdout.trim().split('\n').map(s => s.startsWith('EINSTIEG-SPUR-V1 ') ?
+        JSON.parse(s.slice('EINSTIEG-SPUR-V1 '.length)) : s);
+}
+const teilspur = [
+    { position: 1, spur: ['start', 'profil'], zeilen: [22], startzeilen: [profil] },
+    { position: 2, spur: [], zeilen: [], zuordnungUnklar: true },
+    { position: 3, spur: Array(36).fill('tap'), zeilen: [] }, 'lesen 3'
+];
+const ganzespur = teilspur.concat([4, 5, 6, 7, 8, 9].flatMap(position =>
+    [{ position, spur: [], zeilen: [] }, 'lesen ' + position]));
+const gemessen = spurprobe('Alle', 0);
+assert.deepEqual(gemessen, ganzespur);
+assert.deepEqual(spurprobe('Abbruch', 8), teilspur);
+assert.deepEqual(spurprobe('Quelle', 10), ganzespur);
+assert.deepEqual(spurprobe('Fremd', 0), ganzespur.filter(s => typeof s === 'string'));
+assert.deepEqual(spurprobe('Bilder', 0), proben.slice(2).map((_, i) => 'lesen ' + (i + 3)));
+console.log('EINSTIEG-SPUR-TEST-V1', gemessen.filter(s => typeof s === 'object').length, teilspur.length - 1);

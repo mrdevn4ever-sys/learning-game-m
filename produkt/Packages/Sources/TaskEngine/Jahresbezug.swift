@@ -158,18 +158,62 @@ public struct Mappenvergleich: Equatable, Sendable {
 
     private var auswahl = [Weg: Schutz]()
 
+    // Nur in dieser Runde. Ein Engpass ersetzt keinen machbaren Plan.
+    private struct Plan: Equatable, Sendable {
+        let zimmer, rucksack: Schutz
+        var machbar: Bool { zimmer != rucksack || zimmer == .ohne }
+        var kauf: Bool { zimmer == .hülle || rucksack == .hülle }
+
+        var gegenprobe: String {
+            let ziel = zimmer == (kauf ? .hülle : .ohne) ? "die Bilder" : "die Eule"
+            let neu: Schutz = kauf ? .ohne : .hülle
+            return "Teste für " + ziel + " «" + neu.titel + "». Was ändert sich bei Geld und Abfall? Frage beide Gruppen, wie gut der Schutz passt."
+        }
+
+        func abwägen(nach alt: Plan) -> String {
+            let ziel = zimmer == alt.zimmer ? "die Eule" : (rucksack == alt.rucksack ? "die Bilder" : "beide Wege")
+            return "Ihr habt für " + ziel + " neu gewählt. Frage beide Gruppen, welchen Plan sie wählen würden. Was spricht dafür und was dagegen?"
+        }
+
+        func folgen(nach alt: Plan?) -> String {
+            guard let alt else {
+                return kauf ? "Eine Hülle kostet 2 Franken. Es bleibt 1 Franken. Nach dem Ausflug landet eine Hülle im Abfall." :
+                    "Ihr kauft nichts. Alle 3 Franken bleiben übrig. Es gibt keine Hülle zum Wegwerfen."
+            }
+            switch (alt.kauf, kauf) {
+            case (false, true):
+                return "Beim letzten möglichen Plan blieben 3 Franken übrig. Jetzt bleibt 1 Franken und ihr werft eine Hülle mehr weg."
+            case (true, false):
+                return "Beim letzten möglichen Plan blieb 1 Franken übrig. Jetzt bleiben 3 Franken und ihr werft keine Hülle mehr weg."
+            case (true, true):
+                return "Wie beim letzten möglichen Plan bleibt 1 Franken übrig. Bei beiden Plänen landet eine Hülle im Abfall."
+            case (false, false):
+                return "Wie beim letzten möglichen Plan bleiben 3 Franken übrig. Bei beiden Plänen werft ihr keine Hülle weg."
+            }
+        }
+    }
+
+    private var vorher: Plan?
+    private var gemeinsam: Plan? {
+        guard let kurz = plan(.zimmer), let weit = plan(.rucksack) else { return nil }
+        return Plan(zimmer: kurz, rucksack: weit)
+    }
+
     public func plan(_ weg: Weg) -> Schutz? { auswahl[weg] }
 
     public mutating func planen(_ schutz: Schutz, für weg: Weg) -> Bool {
         guard fertig, auswahl[weg] != schutz else { return false }
+        if let alt = gemeinsam, alt.machbar { vorher = alt }
         auswahl[weg] = schutz
+        if vorher == gemeinsam { vorher = nil }
         return true
     }
 
     /// Erst beide Wege zusammen zeigen den Engpass. Kinder dürfen
     /// ihren Plan ändern. Eine Einigung lässt sich daraus nicht ableiten.
     public var vergleich: [String] {
-        guard fertig, let kurz = plan(.zimmer), let weit = plan(.rucksack) else { return [] }
+        guard fertig, let neu = gemeinsam else { return [] }
+        let kurz = neu.zimmer, weit = neu.rucksack
         if kurz == .mappe && weit == .mappe {
             return ["Ihr plant mit zwei Mappen. Es gibt nur eine und beide Gruppen starten gleichzeitig.",
                     "Welcher Weg kommt mit weniger Schutz aus? Ändere eine Wahl."]
@@ -178,9 +222,6 @@ public struct Mappenvergleich: Equatable, Sendable {
             return ["Zwei Hüllen kosten 4 Franken. Euch fehlt 1 Franken. So könnt ihr die Hüllen nicht kaufen.",
                     "Überlege, welche Gruppe ohne Kauf auskommt. Ändere eine Wahl."]
         }
-        let kosten = auswahl.values.contains(.hülle)
-            ? "Eine Hülle kostet 2 Franken. Es bleibt 1 Franken. Nach dem Ausflug landet eine Hülle im Abfall."
-            : "Ihr kauft nichts. Alle 3 Franken bleiben übrig. Es gibt keine Hülle zum Wegwerfen."
         let schutz: String
         switch weit {
         case .ohne: schutz = "Zwischen den Sachen im Rucksack kann die Eule knicken. Wie könntet ihr sie besser schützen?"
@@ -191,9 +232,10 @@ public struct Mappenvergleich: Equatable, Sendable {
         switch kurz {
         case .ohne: nah = "Für die losen Bilder braucht ihr freie Hände. Geht das auf dem kurzen Weg?"
         case .hülle: nah = "Die Bilder sind in einer Hülle. Könntet ihr sie bis ins Nebenzimmer auch ohne Hülle tragen?"
-        case .mappe: nah = "Die Bilder sind in der Mappe. Dann fehlt sie im Rucksack. Wer könnte sie dringender brauchen?"
+        case .mappe: nah = "Die Mappe schützt die Bilder und fehlt im Rucksack. Wer bringt sie am Freitag zurück?"
         }
-        return [kosten, schutz, nah, "Frage beide Gruppen, was ihnen an eurem Plan gefällt und was sie ändern möchten."]
+        let frage = vorher.map { neu.abwägen(nach: $0) } ?? neu.gegenprobe
+        return [neu.folgen(nach: vorher), schutz, nah, frage]
     }
 
     public mutating func wählen(_ index: Int) -> Bool {

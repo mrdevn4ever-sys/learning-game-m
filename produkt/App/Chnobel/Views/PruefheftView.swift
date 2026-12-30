@@ -432,6 +432,7 @@ private struct Jahresliste: View {
                 if let b = mappe.letzter(a, in: pfad.kanton) {
                     Text(b.ergebnis).font(.callout)
                         .accessibilityIdentifier("jahr-stand-" + a.bezug)
+                    if let offen = b.offeneErsteEinschätzung { Text(offen).font(.callout) }
                     if let note = b.angabe { Text("Dein Vergleich · " + note.text) }
                     let jetzt = Int64(Date().timeIntervalSince1970)
                     if let schritt = b.zweiterSchritt { Text(schritt).font(.callout) }
@@ -482,7 +483,7 @@ struct Jahresbericht: View {
                                 Text(bezug.kapitelgrenze)
                                 if let m = Mappenvergleich(b.aufgabe, ort: b.id.ort) {
                                     Text("Freiwillige Zusatzübung · Eine Mappe für zwei Gruppen").font(.headline)
-                                    Text("Die Kontrollfrage im Jahresauftrag betrifft die Rückgabe eines Rahmens. Erst die Zusatzübung behandelt die Folgen eines Kaufs · Teilbezug \(m.code) · 2. Zyklus. Die App speichert weder die Teilnahme noch das Ergebnis dieser Übung.")
+                                    Text("Im Jahresauftrag geht es um den Schutz der Karte und die Wiederverwendung eines Rahmens. In der Zusatzübung vergleicht ihr zwei Transportpläne. Wie viel Geld bleibt übrig? Was landet im Abfall? Wer braucht die Mappe als Nächstes? Diese drei Fragen gehören zum Teilbezug \(m.code) im 2. Zyklus. Die App speichert weder die Teilnahme noch das Ergebnis dieser Übung.")
                                     Text(verbatim: "Kompetenz im Lehrplan\n" + m.quelle).font(.footnote)
                                     Text(verbatim: "Ausgabe " + m.ausgabe + " · Abruf 2026-12-30 · PDF-Blatt " +
                                          m.seiten.map(String.init).joined(separator: ", ") + "\n" + m.pdf).font(.footnote)
@@ -1055,6 +1056,21 @@ struct JahresblattView: View {
         Text("Dein Rückblick").font(.title2.bold()).accessibilityAddTraits(.isHeader)
             .id("jahr-rueckblick").accessibilityFocused($ideenFokus, equals: "jahr-rueckblick")
         Text(b.bericht).lineSpacing(5).accessibilityIdentifier("jahr-fertig")
+        if let vergleich = b.vergleichImRückblick, deutsch != nil || sprache != nil {
+            DisclosureGroup("Zweiten Auftrag noch einmal hören") {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Auftrag").font(.headline)
+                    hören(b.aufgabe.wechsel, "Auftrag im Rückblick")
+                    if let rahmen = b.aufgabe.zweiterRahmen {
+                        hören(rahmen, "Zusatz zum Auftrag im Rückblick")
+                    }
+                    Text("Beispiel").font(.headline)
+                    hören(vergleich.beispiel, "Beispiel im Rückblick")
+                    Text("Prüfe deinen Weg").font(.headline)
+                    hören(vergleich.prüfung, "Prüfe deinen Weg im Rückblick")
+                }
+            }
+        }
         pauseAnzeigen(b)
         if let r = Jahresvergleich(b) {
             Button {

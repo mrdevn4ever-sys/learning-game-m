@@ -196,6 +196,20 @@ public struct Jahresmappe: Equatable, Sendable {
             let wert = passt ? "Die Wahl passt." : "Die Wahl passt noch nicht."
             return "Kontrollfrage · «\(aufgabe.antworten[wahl])» \(wert)"
         }
+
+        /// «Ich mache dazu keine Angabe» schliesst den Vergleich ebenfalls ab.
+        public var offeneErsteEinschätzung: String? {
+            phase == .abgleichen ? "Deine Einschätzung zum ersten Auftrag ist noch offen." : nil
+        }
+
+        /// Erst nach dem Rückblick erneut lesbar. Beide Texte stammen aus
+        /// dem zweiten Auftrag und sind keine Angaben des Kindes.
+        public var vergleichImRückblick: (beispiel: String, prüfung: String)? {
+            guard phase == .fertig, rückblick != nil,
+                  let hilfe = Jahreshilfe.karten[aufgabe.bezug] else { return nil }
+            return (aufgabe.probe, hilfe.vergleich)
+        }
+
         public var zweiterSchritt: String? {
             switch phase {
             case .pause: "Zweiter Auftrag noch nicht geöffnet."
@@ -214,9 +228,14 @@ public struct Jahresmappe: Equatable, Sendable {
                     s.append(ton?.text ?? "Hörbeispiel · Kein Tonbeleg bei Übergabe zur Kontrollfrage.")
                 }
             }
+            if phase == .fertig {
+                s.append("Erster Auftrag · " + aufgabe.auftrag)
+                if let rahmen = aufgabe.ersterRahmen { s.append(rahmen) }
+            }
             if let weg { s.append("Eigene Angabe zum Vorgehen · " + weg.text) }
             if abgabe != nil { s.append(aufgabe.frage) }
             s.append(ergebnis)
+            if let offeneErsteEinschätzung { s.append(offeneErsteEinschätzung) }
             if let angabe { s.append("Eigener Vergleich · " + angabe.text) }
             if let zweiterSchritt { s.append(zweiterSchritt) }
             if neuerStart != nil {
@@ -232,6 +251,10 @@ public struct Jahresmappe: Equatable, Sendable {
             if wechselhilfe == 1 { s.append("Zum zweiten Auftrag wurde ein Tipp geöffnet.") }
             if wechselhilfe == 2 { s.append("Zum zweiten Auftrag wurden Tipp und Teilschritt geöffnet.") }
             if phase == .fertig { s.append("Zweiten Vergleich geöffnet.") }
+            if let vergleich = vergleichImRückblick {
+                s.append("Beispiel zum zweiten Auftrag · " + vergleich.beispiel)
+                s.append("Prüfe deinen Weg · " + vergleich.prüfung)
+            }
             if let rückblick { s.append("Eigene Angabe zur zweiten Aufgabe · " + rückblick.text) }
             s.append("Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.")
             return s.joined(separator: "\n")
