@@ -13,9 +13,13 @@ import macstand
 from buendeln import fordere, lesen, pruefschritte
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc"
+PRODUKT = "ba9ea062078e2a2f747af4a418a09e449751ac84"
+ZWÖLF = frozenset({PRODUKT})
 STÄNDE = {
-    PRODUKT: ("6f55b171c9f84064076873bd0ccea0be0baaef5d",
+    PRODUKT: ("a1f6c581d4b1619c41cbd10af622b0c527d630b7",
+              {"start": "9bc40c8b3cce523f06ea675d556751714a606c71864c878ac8b022a03a4e184a",
+               "ipad": "002bf612638eeff0703e315e50f89e63bda8c7d546b4c840ee4cfc96d5dcf747"}),
+    "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc": ("6f55b171c9f84064076873bd0ccea0be0baaef5d",
               {"start": "458ef3876b67cfa8690f3f2bfbc3fecde806b8f24bb99ebeba55491b739d0c30",
                "ipad": "d7e82b9f62d857a32238c9d5830eab5b0cf666fd51db58ff4b88694d07097332"}),
     "49b8e9ad7fdf8870b08dda94dd4e370c667cd296": ("380fa18733f4b2579b01b43bcaab2a46b5e02506",
@@ -73,7 +77,6 @@ STÄNDE = {
               {"start": "73b921f958fd07ada89770565e4ed95ea453c452eaed0534257263211e240a20",
                "ipad": "e0f2735c53c3b0b6bcdd3ee76ebca529088fb8e59d0833f3626e3a3603081143"}),
 }
-TEILE = [f"folge{nr}" for nr in range(1, 12)]
 GRUPPE = "chnobel-lernreise-ipad-zusatzdiagnose-v1"
 ZWEIG = "ci/ipad-gemeinsam-"
 
@@ -146,8 +149,10 @@ def eingabe(art, roh, produkt):
 def verbinden(start, ipad, produkt=PRODUKT):
     vor, probe = eingabe("start", start, produkt)
     voll, teile = eingabe("ipad", ipad, produkt)
+    anzahl = 12 if produkt in ZWÖLF else 11
+    gruppen = [f"folge{nr}" for nr in range(1, anzahl + 1)]
     fordere(vor["env"] == voll["env"] and list(vor["jobs"]) == ["einstieg"]
-            and list(voll["jobs"]) == ["pakete", *TEILE, "vereinigung"],
+            and list(voll["jobs"]) == ["pakete", *gruppen, "vereinigung"],
             "Unpassende Diagnosen")
     fordere(voll["concurrency"] == {"group": GRUPPE, "cancel-in-progress": "false",
                                    "queue": "max"}, "Abweichende Warteschlange")
@@ -161,22 +166,23 @@ def verbinden(start, ipad, produkt=PRODUKT):
     probe = probe.replace("  einstieg:\n", "  einstieg:\n    needs: [pakete]\n", 1)
     alt = "${{ !cancelled() && needs.pakete.result == 'success' }}"
     neu = "${{ !cancelled() && needs.pakete.result == 'success' && needs.einstieg.result == 'success' }}"
-    for name in TEILE:
+    for name in gruppen:
         job = soll[name]
         fordere(job["if"] == alt and job["needs"][0] == "pakete", "Bedingung abweichend")
         job["needs"].insert(1, "einstieg")
         job["if"] = neu
     teile = teile.replace("    needs: [pakete", "    needs: [pakete, einstieg")
     teile = teile.replace("    if: " + alt, "    if: " + neu)
-    # Für den Schlussvergleich muss toJSON(needs) genau die elf Folgen enthalten.
+    # Für den Schlussvergleich muss toJSON(needs) genau die vorgesehenen Folgen enthalten.
     # Auch ein einzelner ausgeführter, fehlgeschlagener Teil wird ausgewertet.
     ende = soll["vereinigung"]
-    fordere(ende["needs"] == TEILE, "Fremde Ergebnisse in der Vereinigung")
-    mindestens_ein_teil = " || ".join(f"needs.{n}.result != 'skipped'" for n in TEILE)
+    fordere(ende["needs"] == gruppen, "Fremde Ergebnisse in der Vereinigung")
+    mindestens_ein_teil = " || ".join(f"needs.{n}.result != 'skipped'" for n in gruppen)
     bedingung = "${{ !cancelled() && (" + mindestens_ein_teil + ") }}"
     teile = teile.replace("\n    if: " + ende["if"] + "\n", "\n    if: " + bedingung + "\n")
     ende["if"] = bedingung
-    kopf = {"name": "Chnobel · iPad · Einstieg und alle elf Teile ohne Freigabe",
+    zahl = "zwölf" if produkt in ZWÖLF else "elf"
+    kopf = {"name": f"Chnobel · iPad · Einstieg und alle {zahl} Teile ohne Freigabe",
             "on": {"push": {"branches": [ZWEIG]}},
             "concurrency": {"group": GRUPPE, "cancel-in-progress": False, "queue": "max"},
             "permissions": voll["permissions"], "env": voll["env"]}
