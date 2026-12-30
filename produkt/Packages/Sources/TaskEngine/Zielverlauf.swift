@@ -75,9 +75,17 @@ public extension Zielblick {
             if s.material { infos.append("Werkzeug geöffnet.") }
             if s.worthilfe { infos.append("Wortkarte geöffnet.") }
             if s.lesefassung { infos.append("Lesefassung geöffnet.") }
-            infos.append(b.zweite.beschreibung)
+            // Die Kontrollfrage hat eine Abgabe. Die zwei Vergleiche
+            // gehören zur zweiten Aufgabe und haben je eine eigene Angabe.
+            if let zuerst = b.ersterWeg {
+                infos.append(zuerst.verlaufstext)
+            } else {
+                let titel = b.zweite.sichtbar ? "Erster Vergleich · " : ""
+                infos.append(titel + b.zweite.beschreibung)
+            }
+            if let erneut = b.erneuterWeg { infos.append(erneut.verlaufstext) }
             liste.append(Eintrag(id: "station", titel: "Verbundene Station · " + s.station.titel,
-                frage: s.fragestellung, ergebnis: b.ergebnis, hilfen: infos.joined(separator: " "),
+                frage: s.fragestellung, ergebnis: b.ergebnis, hilfen: infos.joined(separator: "\n"),
                 grenze: "Hier zählt nur die Kontrollfrage der Station. Sie gehört zu einem verwandten Thema.",
                 zeit: b.zeit))
         }
@@ -96,5 +104,26 @@ public extension Zielblick {
         let stand = k.id == kurz?.id ? "In diesem Versuch" : "In einem früheren Versuch"
         let wert = a.befund.passt ? "passte die erste gewertete Abgabe." : "wich die erste gewertete Abgabe ab."
         return stand + " " + wert + " Bis dahin ist keine Anfrage für Tipp, Beispiel, Formhilfe oder Vorlesen vermerkt. In älteren Heften konnten Formhinweise ohne Vermerk erscheinen. Andere Hilfen bleiben unbekannt."
+    }
+}
+
+private extension Stationsjournal.Eigenweg {
+    /// Keine Lösung im Verlauf. Auch ein Vergleich ohne Angabe kann
+    /// noch offen oder bereits ausdrücklich abgeschlossen sein.
+    var verlaufstext: String {
+        var teile = [abruf.titel + " · Hilfen geöffnet · \(hilfen) von 2."]
+        if mitVorlage { teile.append("Erste Aufgabe nochmals geöffnet.") }
+        if let form { teile.append(form.meldung) }
+        switch vergleich {
+        case .verdeckt:
+            teile.append("Vergleich noch geschlossen.")
+        case .verglichen:
+            teile.append(fertig ? "Vergleich ohne eigene Einschätzung abgeschlossen." :
+                "Vergleich geöffnet. Abschluss noch offen.")
+        case .eigeneAngabe(let wert):
+            teile.append("Eigene Einschätzung · " + wert.titel)
+        }
+        teile.append("Die App hat deinen eigenen Weg nicht geprüft.")
+        return teile.joined(separator: " ")
     }
 }

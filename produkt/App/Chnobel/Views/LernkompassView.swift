@@ -824,7 +824,7 @@ struct Verlaufseinträge: View {
                         }
                         Text(e.grenze).font(.callout)
                         if e.zeit > 0 {
-                            Text("Gerätezeit · " + Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted())
+                            Text((e.id == "station" ? "Gerätezeit der Kontrollfrage · " : "Gerätezeit · ") + Date(timeIntervalSince1970: TimeInterval(e.zeit)).formatted())
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
@@ -847,9 +847,12 @@ struct Denkbericht: View {
 
     var body: some View {
         if !buch.belege.isEmpty {
-            DisclosureGroup("Noch einmal anders · \(buch.belege.count) Wahlen") {
-                Text("Die letzten 20 bestätigten Wahlen. Die Selbsteinschätzung stammt vom Kind. Ursache, Hören und eigenes Vorgehen bleiben offen. Eine Wiederholung enthält dieselben Fragen.")
-                ForEach(Array(buch.belege.suffix(20).reversed().enumerated()), id: \.offset) { _, b in
+            DisclosureGroup(buch.berichtstitel) {
+                Text(buch.berichtszahlen)
+                    .accessibilityIdentifier("denk-bericht-anzahl")
+                Text(buch.berichtsumfang)
+                Text("Die Selbsteinschätzung stammt vom Kind. Ursache, Hören und eigenes Vorgehen bleiben offen. Eine Wiederholung enthält dieselben Fragen.")
+                ForEach(Array(buch.berichtsauszug.reversed().enumerated()), id: \.offset) { _, b in
                     Text(Date(timeIntervalSince1970: TimeInterval(b.zeit)).formatted())
                     Text(b.bericht)
                 }

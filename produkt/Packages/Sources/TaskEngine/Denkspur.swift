@@ -202,6 +202,26 @@ public struct Denkbuch: Equatable, Sendable {
     public private(set) var belege = [Denkbeleg]()
     public init() {}
 
+    /// Ein bestätigtes Offenlassen ist ein Eintrag ohne Antwort.
+    /// Der Gesamtstand schliesst auch die in der Vorschau ausgeblendeten Einträge ein.
+    public var berichtstitel: String {
+        let n = belege.count
+        return "Noch einmal anders · " + (n == 1 ? "1 Eintrag" : "\(n) Einträge")
+    }
+
+    public var berichtszahlen: String {
+        let offen = belege.lazy.filter { $0.wahl == nil }.count
+        return "\(belege.count - offen) mit Antwort · \(offen) offengelassen"
+    }
+
+    public var berichtsauszug: ArraySlice<Denkbeleg> { belege.suffix(20) }
+
+    public var berichtsumfang: String {
+        let n = berichtsauszug.count
+        return n == belege.count ? "Alle Einträge sind sichtbar." :
+            "Hier siehst du die letzten \(n) von \(belege.count) Einträgen."
+    }
+
     public func kennung(_ gebiet: Denkgebiet, ort: String, klasse: Int) -> Denkkennung {
         let s = seiten[Ort(gebiet: gebiet, ort: ort, klasse: klasse)] ?? Seite()
         return Denkkennung(gebiet: gebiet, ort: ort, klasse: klasse, lauf: s.lauf,

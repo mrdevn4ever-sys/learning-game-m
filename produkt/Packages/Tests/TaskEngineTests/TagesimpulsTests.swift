@@ -103,6 +103,101 @@ struct TagesimpulsTests {
         }
     }
 
+    @Test func stationsanzeigeTrenntDieBeidenVergleicheVomErgebnis() throws {
+        var folgen = 0, uhrwechsel = 0, offen = 0, abgeschlossen = 0
+        let ersteAngabe = Stationsjournal.Anwendung.üben.titel
+        let zweiteAngabe = Stationsjournal.Anwendung.passt.titel
+        let pause = Stationsjournal.Abruf.nachPause.titel
+
+        func zeile(_ h: Lernreise, _ ort: Reisekanton) throws -> Zielblick.Eintrag {
+            let blick = try #require(h.zielübersicht(kanton: ort, klasse: 1).first { $0.id == ziel })
+            #expect(blick.aufgaben == 0 && h.stationen.belege.count == 1)
+            let eintrag = try #require(blick.einträge.first { $0.id == "station" })
+            #expect(eintrag.zeit == 100)
+            return eintrag
+        }
+
+        for ort in Reisekanton.allCases {
+            let w = try #require(Tagesweg.finden(ziel, ort: ort))
+            let anderer: Reisekanton = ort == .luzern ? .bern : .luzern
+            for direkt in [true, false] {
+                for passend in [true, false] {
+                    var h = Lernreise()
+                    if h.kanton != ort { try #require(h.anwenden(.profil(ort, 1), zeit: 90) == true) }
+                    let id = h.stationen.nächste(ort, w.station.code)
+                    try station(&h, id, .öffnen)
+                    if !direkt { try station(&h, id, .vorlesen) }
+                    let i = try #require(w.station.antworten.indices.first { ($0 == w.station.richtig) == passend })
+                    for s: Stationsjournal.Schritt in [.zurFrage, .auswahl, .abgeben(.wahl(i))] {
+                        try station(&h, id, s)
+                    }
+                    let original = try zeile(h, ort)
+                    #expect(original.hilfen.contains("Ton angefragt.") == !direkt)
+                    #expect(h.stationen.belege.first?.passt == passend)
+                    if direkt {
+                        try station(&h, id, .zweiteÖffnen)
+                        try station(&h, id, .zweiteAngabe(.üben))
+                    } else {
+                        for s: Stationsjournal.Eigenzug in [.beginnen, .festhalten(.papier),
+                                                           .vergleichen, .einschätzen(.üben)] {
+                            try station(&h, id, .eigenwegV1(.zuerst, s))
+                        }
+                    }
+                    let vor = try zeile(h, ort)
+                    #expect(vor.hilfen.contains(ersteAngabe) && !vor.hilfen.contains(pause))
+                    folgen += 1
+                    let ab = try #require(h.stationen.zweittermin(id, jetzt: 100))
+                    var sprung = h
+                    try #require(sprung.anwenden(.profil(anderer, 1), zeit: 80) == true)
+                    try #require(sprung.anwenden(.profil(ort, 1), zeit: ab) == true)
+                    #expect(sprung.anwenden(.stationV1(id, .eigenwegV1(.nachPause, .beginnen)), zeit: ab) == false)
+                    #expect(try zeile(sprung, ort) == vor)
+                    uhrwechsel += 1
+
+                    let züge: [Stationsjournal.Eigenzug] = [.beginnen, .vorlage, .hilfe(1), .festhalten(.erklärt), .vergleichen]
+                    for (nr, s) in züge.enumerated() {
+                        try station(&h, id, .eigenwegV1(.nachPause, s), zeit: ab)
+                        let stand = try zeile(h, ort)
+                        #expect(stand.ergebnis == original.ergebnis)
+                        #expect(stand.hilfen.hasPrefix(vor.hilfen))
+                        let texte = stand.hilfen.components(separatedBy: pause)
+                        try #require(texte.count == 2)
+                        let neu = texte[1]
+                        #expect(!neu.contains(ersteAngabe) && !neu.contains(zweiteAngabe))
+                        #expect(neu.contains("Erste Aufgabe nochmals geöffnet.") == (nr >= 1))
+                        #expect(neu.contains("1 von 2") == (nr >= 2))
+                        #expect(neu.contains("laut erklärt") == (nr >= 3))
+                        #expect(neu.contains("Vergleich noch geschlossen.") == (nr < 4))
+                        #expect(neu.contains("Abschluss noch offen.") == (nr == 4))
+                        #expect(!neu.contains(w.station.pruefen) && !neu.contains("abgeschlossen"))
+                        offen += 1
+                    }
+                    for angabe in [false, true] {
+                        var ende = h
+                        let s: Stationsjournal.Eigenzug = angabe ? .einschätzen(.passt) : .ohneAngabe
+                        try station(&ende, id, .eigenwegV1(.nachPause, s), zeit: ab)
+                        let stand = try zeile(ende, ort)
+                        #expect(stand.ergebnis == original.ergebnis && stand.hilfen.hasPrefix(vor.hilfen))
+                        #expect(stand.hilfen.contains(zweiteAngabe) == angabe)
+                        #expect(stand.hilfen.contains("ohne eigene Einschätzung abgeschlossen") == !angabe)
+                        #expect(!stand.hilfen.contains("Abschluss noch offen."))
+                        let auszug = try #require(ende.bericht(teile: [.stationen]))
+                        #expect(auszug.contains(ersteAngabe) && auszug.contains(zweiteAngabe) == angabe)
+                        var kopie = Lernreise()
+                        for schritt in ende.schritte {
+                            try #require(kopie.anwenden(schritt.aktion, zeit: schritt.zeit) == true)
+                        }
+                        #expect(try zeile(kopie, ort) == stand)
+                        #expect(kopie.bericht(teile: [.stationen]) == auszug)
+                        abgeschlossen += 1
+                    }
+                }
+            }
+        }
+        #expect(folgen == 8 && uhrwechsel == 8 && offen == 40 && abgeschlossen == 16)
+        print("STATIONSANZEIGE-V1", folgen, uhrwechsel, offen, abgeschlossen)
+    }
+
     @Test func eigeneAngabeErsetztKeineAbweichendeKontrollantwort() throws {
         let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
         var h = Lernreise()

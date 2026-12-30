@@ -400,4 +400,88 @@ struct DenkspurTests {
         #expect(h.denkbuch.frist(id(h.denkbuch, .wasser), jetzt: 120) == 86_520)
         #expect(h.denkbuch.frist(id(h.denkbuch), jetzt: 120) == nil)
     }
+
+    @Test func denkberichtTrenntOffeneUndGewaehltMitUndOhneHilfe() throws {
+        var grundstände = 0, offen = 0, mitAntwort = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var heft = Lernreise()
+                if heft.kanton != ort || heft.stufe != klasse {
+                    try #require(heft.anwenden(.profil(ort, klasse), zeit: 1) == true)
+                }
+                for gebiet in Denkgebiet.allCases {
+                    var basis = heft
+                    for stufe in 0...3 {
+                        let k = basis.denkbuch.kennung(gebiet, ort: ort.rawValue, klasse: klasse)
+                        try #require(k.hilfen == stufe)
+                        #expect(basis.bericht(teile: [.stationen]) == nil)
+                        #expect(!basis.bericht().contains("Noch einmal anders ·"))
+                        grundstände += 1
+                        let falsch = (k.aufgabe.ziel + 1) % k.aufgabe.antworten.count
+                        for sicher in [false, true] {
+                            for wahl: Int? in [nil, k.aufgabe.ziel, falsch] {
+                                var h = basis
+                                let aktion = Denkaktion.antwort(wahl, sicher: sicher)
+                                try #require(h.anwenden(.denkV1(k, aktion), zeit: 5) == true)
+                                let auszug = try #require(h.bericht(teile: [.stationen]))
+                                let erwartet = wahl == nil ? "0 mit Antwort · 1 offengelassen" : "1 mit Antwort · 0 offengelassen"
+                                #expect(h.denkbuch.berichtstitel == "Noch einmal anders · 1 Eintrag")
+                                #expect(h.denkbuch.berichtszahlen == erwartet)
+                                for text in [auszug, h.bericht()] {
+                                    #expect(text.contains("Noch einmal anders · 1 Eintrag\n" + erwartet))
+                                    #expect(!text.contains("bestätigte Wahlen"))
+                                    #expect(text.contains("Auswahl offen · keine Wertung") == (wahl == nil))
+                                }
+                                if wahl == nil { offen += 1 } else { mitAntwort += 1 }
+                            }
+                        }
+                        if stufe < 3 {
+                            try #require(basis.anwenden(.denkV1(k, .hilfe), zeit: 2) == true)
+                        }
+                    }
+                }
+            }
+        }
+        #expect(grundstände == 336 && offen == 672 && mitAntwort == 1344)
+        print("DENKBERICHT-V1", grundstände, offen, mitAntwort)
+    }
+
+    @Test func zwanzigSichtbareEintraegeAendernDieGesamtzahlNicht() throws {
+        var h = Lernreise()
+        for g in Denkgebiet.allCases {
+            for schritt in 0...2 {
+                let k = id(h.denkbuch, g)
+                let wahl: Int? = schritt == 0 ? nil : k.aufgabe.ziel
+                let a = Denkaktion.antwort(wahl, sicher: true)
+                try #require(h.anwenden(.denkV1(k, a), zeit: 10) == true)
+                if schritt < 2 {
+                    let nächste = id(h.denkbuch, g)
+                    try #require(h.anwenden(.denkV1(nächste, .weiter), zeit: 10) == true)
+                }
+                if h.denkbuch.belege.count == 20 {
+                    #expect(h.denkbuch.berichtsumfang == "Alle Einträge sind sichtbar.")
+                    #expect(h.denkbuch.berichtsauszug.count == 20)
+                }
+            }
+        }
+        let b = h.denkbuch
+        #expect(b.berichtstitel == "Noch einmal anders · 21 Einträge")
+        #expect(b.berichtszahlen == "14 mit Antwort · 7 offengelassen")
+        #expect(b.berichtsumfang == "Hier siehst du die letzten 20 von 21 Einträgen.")
+        #expect(Array(b.berichtsauszug) == Array(b.belege.dropFirst()))
+        #expect(b.berichtsauszug.filter { $0.wahl == nil }.count == 6)
+        let auszug = try #require(h.bericht(teile: [.stationen]))
+        for text in [auszug, h.bericht()] {
+            #expect(text.contains("Noch einmal anders · 21 Einträge\n14 mit Antwort · 7 offengelassen"))
+            #expect(text.components(separatedBy: "Auswahl offen · keine Wertung").count == 8)
+            #expect(text.contains(b.belege[0].bericht) && text.contains(b.belege[20].bericht))
+        }
+        var kopie = Lernreise()
+        for s in h.schritte {
+            try #require(kopie.anwenden(s.aktion, zeit: s.zeit) == true)
+        }
+        #expect(kopie.bericht() == h.bericht())
+        #expect(kopie.denkbuch.berichtszahlen == b.berichtszahlen)
+        #expect(kopie.bericht(teile: [.stationen]) == auszug)
+    }
 }

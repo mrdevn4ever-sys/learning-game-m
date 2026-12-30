@@ -194,7 +194,7 @@ public extension Lernreise {
             }
         }
         if teile.contains(.stationen), !denkbuch.belege.isEmpty {
-            zeilen += ["", "Noch einmal anders · bestätigte Wahlen",
+            zeilen += ["", denkbuch.berichtstitel, denkbuch.berichtszahlen,
                        "Die Einschätzung stammt vom Kind. Gründe, praktische Ausführung und Behalten bleiben offen. Wiederholt wird dieselbe Reihe."]
             for b in denkbuch.belege {
                 let zeit = format.string(from: Date(timeIntervalSince1970: TimeInterval(b.zeit)))
