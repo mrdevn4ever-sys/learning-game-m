@@ -229,9 +229,17 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         case .passend: return nil
         case .abweichend: return daten.hinweis
         case .andereZahl:
-            if geforderteZiffern == 4 { return "Suche im Text das passende Bild und prüfe die Jahreszahl dazu." }
             return "Prüfe noch einmal die gesuchte Grösse und deine Zahl."
         }
+    }
+
+    /// Im Aufgabenblatt kennt das Kind den Bildtext. In der Formübung fehlt dieser Bezug.
+    public func prüfschrittImBlatt(_ b: Befund) -> String? {
+        guard let allgemein = prüfschritt(b) else { return nil }
+        if b.wert == .andereZahl && geforderteZiffern == 4 {
+            return "Suche im Text das passende Bild und prüfe die Jahreszahl dazu."
+        }
+        return allgemein
     }
 
     static func lesen(_ quelle: Data) -> [String: Self] {

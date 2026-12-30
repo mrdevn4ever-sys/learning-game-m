@@ -626,10 +626,11 @@ struct FreifrageTests {
         let f = try #require(Freifrage.finden("nmg-3-zeit-v1"))
         for text in ["0000", "0007", "0075", "0197"] {
             guard case .erkannt(let b) = f.prüfen(text) else { Issue.record("Jahreszahl fehlt"); continue }
-            #expect(!b.passt && f.prüfschritt(b)?.contains("Jahreszahl") == true)
+            #expect(!b.passt && f.prüfschrittImBlatt(b)?.contains("Jahreszahl") == true)
+            #expect(f.prüfschritt(b) == "Prüfe noch einmal die gesuchte Grösse und deine Zahl.")
             let zahl = try #require(Int(text))
             let hinweis = try #require(Antwortspur.zahl(f.id, zahl))
-            #expect(hinweis.contains(text) && !hinweis.contains("1970"))
+            #expect(hinweis.contains("Jahreszahl") && hinweis.contains(text) && !hinweis.contains("1970"))
         }
         #expect(f.stellenhinweis("12345") == nil && f.eingabehinweis("12345") == nil)
         #expect(f.prüfen("12345") == .zurück(Hausblatt.Hinweis.privat.text))

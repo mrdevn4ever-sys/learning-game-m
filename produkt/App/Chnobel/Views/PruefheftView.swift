@@ -1853,7 +1853,7 @@ private struct Freiarbeit: View {
                 Text(blatt.text).accessibilityIdentifier("frei-stand").id("frei-rückmeldung")
                     .accessibilityFocused($fokus, equals: .rückblick)
             }
-            if blatt.klärung.offen == nil, let a = blatt.abgaben.first, let s = f.prüfschritt(a.befund) {
+            if blatt.klärung.offen == nil, let a = blatt.abgaben.first, let s = f.prüfschrittImBlatt(a.befund) {
                 Text("Zu deinem ersten Versuch · " + s).font(.headline)
                     .accessibilityIdentifier("frei-pruefschritt")
             }

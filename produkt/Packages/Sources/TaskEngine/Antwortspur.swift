@@ -165,7 +165,7 @@ public struct Antwortspur: Sendable {
         case ("deutsch-2-nomen-zusatz", "Baeume"), ("deutsch-2-nomen-zusatz", "baeume"):
             return "Für diese Schreibaufgabe brauchst du den Umlaut. Suche auf der Tastatur das a mit zwei Punkten. Prüfe auch den Wortanfang."
         case ("deutsch-2-nomen-zusatz", "Bäume."):
-            return "Du setzt hier ein einzelnes Nomen in eine Lücke. Prüfe, welches Zeichen am Ende du weglassen sollst."
+            return "Prüfe den Wortanfang. Du setzt ein einzelnes Nomen in die Lücke. Welches Zeichen am Ende kannst du weglassen?"
         case ("deutsch-3-verb-v1", "baue"), ("deutsch-3-verb-v1", "baust"),
              ("deutsch-3-verb-v1", "gebaut"):
             return "Suche die Stelle mit Lina. Sprich den Satz mit «sie» für ein einzelnes Kind und vergleiche die Endung des Verbs."

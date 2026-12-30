@@ -164,7 +164,7 @@ public extension Freifrage {
             }
             if wert.contains(where: istZiffer), wert.contains(where: { ",.".contains($0) }),
                wert.allSatisfy({ istZiffer($0) || ",.".contains($0) || $0.isWhitespace }) {
-                return "Hier brauchst du eine ganze Zahl. Prüfe, welche Einheit gefragt ist. Ein Komma oder ein Punkt kann den Wert verändern."
+                return "Hier passt eine ganze Zahl mit bis zu vier Ziffern. Prüfe die Einheit. Ein Komma oder ein Punkt kann den Wert verändern."
             }
             if wert.allSatisfy(\.isLetter) {
                 return "Du hast Buchstaben geschrieben. Für diese Frage brauchst du Ziffern."
