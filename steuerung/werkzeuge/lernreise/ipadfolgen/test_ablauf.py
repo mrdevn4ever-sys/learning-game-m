@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import unittest
 
@@ -179,3 +180,79 @@ class AblaufTests(unittest.TestCase):
         self.assertEqual(self.x.lesen(grenze(ziel, "failed")),
                          dict(methode=ziel, taste="frei-start", letzteSuche="frei-antwort",
                               suchvorgänge=1, wischversuche=0, abstandMS=300))
+
+
+class Kurzantworten(unittest.TestCase):
+    """Gegenprobe zum öffentlichen Aufgabentext und zu den Eingaben des UI-Tests.
+
+    Die Prüfung findet verwechselte Sollwerte vor dem Simulatorlauf.
+    Sie liest nur feste Testdaten. Sichtbarkeit und Bedienung prüft Xcode.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        def lesen(name):
+            return Path(name).read_text(encoding="utf-8")
+
+        cls.tests = lesen("produkt/App/ChnobelUITests/LernmaterialUITests.swift")
+        cls.daten = json.loads(lesen("produkt/inhalte/lernreise/freifragen-v1.json"))
+        swift = lesen("produkt/Packages/Sources/TaskEngine/Freitextinhalt.swift")
+        cls.inhalt = json.loads(swift.split('#"""', 1)[1].split('"""#', 1)[0])
+        cls.gegenprobe = json.loads(lesen("steuerung/werkzeuge/lernreise/freiantworten-v1.json"))
+
+    def abgleich(self, methode, abschnitt, lösung, quelle=None):
+        code = self.tests if quelle is None else quelle
+        start = "func " + methode + "() {"
+        self.assertEqual(code.count(start), 1)
+        rumpf = code.split(start)[1].split("\n    }", 1)[0]
+        einträge = [d for d in self.daten if d["abschnitt"] == abschnitt]
+        self.assertEqual(len(einträge), 1)
+        d = einträge[0]
+        self.assertEqual(d["passend"], [lösung])
+        self.assertEqual([e["wahl"] for e in self.gegenprobe
+                          if (e["frage"], e["format"]) == (d["frage"], d["format"])], [lösung])
+        werte = re.findall(r'^\s*eingeben\("frei-antwort", "([^"]+)", app\)$', rumpf, re.MULTILINE)
+        self.assertEqual(len(werte), rumpf.count('eingeben("frei-antwort"'))
+        self.assertTrue(werte)
+        return rumpf, d, werte
+
+    def billette(self, code):
+        rumpf, d, werte = self.abgleich(FILTER, "mathematik-1-paare-zusatz", str(6 - 5), code)
+        self.assertIn("6 Kinder", d["frage"])
+        self.assertIn("5 Billette", d["frage"])
+        self.assertEqual(werte, d["passend"])
+        self.assertIn('warteAufText("frei-frage", "5 Billette", app)', rumpf)
+        self.assertIn('let grund = "Deine erste gewertete Antwort in der Kurzaufgabe passte. ', rumpf)
+        self.assertIn('XCTAssertEqual(finde("tag-grund", app).label, grund)', rumpf)
+        self.assertNotIn('contains("erster Eintrag")', rumpf)
+
+    def test_billettzahl_und_fruehere_verwechslung(self):
+        self.assertEqual(self.inhalt, self.daten)
+        self.assertEqual(len(self.inhalt), 147)
+        self.billette(self.tests)
+        for alt, neu in [('eingeben("frei-antwort", "1", app)', 'eingeben("frei-antwort", "5", app)'),
+                         ('XCTAssertEqual(finde("tag-grund", app).label, grund)',
+                          'XCTAssertTrue(finde("tag-grund", app).label.contains("erster Eintrag"))')]:
+            with self.subTest(muster=alt), self.assertRaises(AssertionError):
+                self.billette(self.tests.replace(alt, neu))
+
+    def test_lift_korrektur_hat_zwei_verschiedene_befunde(self):
+        rumpf, d, werte = self.abgleich("testTageszielLeereFachwahlUndZurueckZumThema",
+                                      "ma-1-doppelt", str(10 - 4))
+        self.assertIn("10. Stock", d["frage"])
+        self.assertIn("4 Stockwerke nach unten", d["frage"])
+        self.assertEqual(werte, ["7", "6"])
+        self.assertIn(werte[0], d["abweichend"])
+        self.assertIn("Erster Versuch · Der Eintrag passt hier noch nicht.", rumpf)
+        self.assertIn("Nach dem Prüfhinweis · Der Eintrag passt zu einer hinterlegten Lösung.", rumpf)
+        self.assertIn("erster Eintrag mit Wertung ab", rumpf)
+
+    def test_ganzes_wort_bleibt_ungewertet(self):
+        for methode in ("testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+                        "testHausKurzaufgabeMitFachwechselUndFrischemBlatt"):
+            rumpf, d, werte = self.abgleich(methode, "deutsch-1-laute-zusatz", "F")
+            self.assertIn("«Fisch» und «Feder»", d["frage"])
+            self.assertEqual(werte, ["Fisch"])
+            self.assertNotIn("fisch", [w.lower() for w in d["passend"] + d["abweichend"]])
+            self.assertIn("nicht als Fehler", rumpf)
+            self.assertLess(rumpf.index('"frei-offen"'), rumpf.index('"frei-selbst"'))
