@@ -462,6 +462,17 @@ struct FreifrageTests {
 
     @Test func hausfragenBleibenBeiFachwechselAufDasAngebotBegrenzt() throws {
         let id = "deutsch-1-laute-zusatz"
+        var leer = FreieThemenwahl(ort: .luzern, klasse: 1, laden: { _ in [] })
+        #expect(!leer.verfügbar && leer.anzahl == 0)
+        #expect(leer.öffnen(id) == false)
+        var teilweise = FreieThemenwahl(ort: .luzern, klasse: 1, laden: { pfad in
+            Freifrage.angebot(pfad).filter { $0.fach == .mathematik }
+        })
+        try #require(teilweise.filtern(.deutsch) == true)
+        #expect(teilweise.verfügbar && teilweise.anzahl == 0)
+        #expect(teilweise.öffnen(id) == false)
+        try #require(teilweise.filtern(.mathematik) == true)
+        #expect(teilweise.anzahl > 0)
         var liste = FreieThemenwahl(ort: .luzern, klasse: 1)
         try #require(liste.filtern(.deutsch) == true)
         try #require(liste.öffnen(id) == true)
@@ -497,6 +508,10 @@ struct FreifrageTests {
                 }
                 try #require(h.anwenden(.freiversuchV1(id, .abgeben(b)), zeit: 21) == true)
             }
+            let blatt = try #require(h.freiheft.letztes(ziel, ort: .luzern))
+            #expect(blatt.fertig && blatt.abgaben.count == eingaben.count)
+            #expect(blatt.abgaben.last?.befund.passt == true)
+            #expect(blatt.abgaben.first?.befund.passt == (eingaben.count == 1))
             let ideen = h.tagesideen(wege, jetzt: 22)
             let frei = Tagesauswahl(ideen, fach: .mathematik, wiederholen: false, auswahl: ziel, jetzt: 22)
             let thema = try #require(frei.gewählt)

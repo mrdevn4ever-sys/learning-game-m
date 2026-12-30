@@ -1539,17 +1539,23 @@ struct FreieThemen: View {
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text("\(liste.ort.rawValue) · \(liste.klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
-                    filter.id("haus-filter")
-                    Text(liste.anzahl == 1 ? "Eine Kurzaufgabe" : "\(liste.anzahl) Kurzaufgaben")
-                        .font(.callout).accessibilityIdentifier("haus-frei-anzahl")
-                    ForEach(liste.sichtbar, id: \.self) { fach in
-                        let fragen = liste.fragen(fach)
-                        Text(fach.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
-                        if fragen.isEmpty {
-                            Text("Hier sind gerade keine Kurzaufgaben verfügbar. Wähle ein anderes Fach.")
+                    if !liste.verfügbar {
+                        Label("Die Kurzaufgaben konnten nicht geladen werden. Gehe zurück zu den Hausaufgaben.", systemImage: "exclamationmark.triangle")
+                            .fixedSize(horizontal: false, vertical: true)
+                            .accessibilityIdentifier("haus-frei-ladefehler")
+                    } else {
+                        Text("\(liste.ort.rawValue) · \(liste.klasse). Klasse · Wähle einen Abschnitt. Diese Übung wird nicht gespeichert.")
+                        filter.id("haus-filter")
+                        Text(liste.anzahl == 1 ? "Eine Kurzaufgabe" : "\(liste.anzahl) Kurzaufgaben")
+                            .font(.callout).accessibilityIdentifier("haus-frei-anzahl")
+                        ForEach(liste.sichtbar, id: \.self) { fach in
+                            let fragen = liste.fragen(fach)
+                            Text(fach.titel).font(.title3.bold()).accessibilityAddTraits(.isHeader)
+                            if fragen.isEmpty {
+                                Text("Hier sind gerade keine Kurzaufgaben verfügbar. Wähle ein anderes Fach.")
+                            }
+                            ForEach(fragen) { frage in thema(frage) }
                         }
-                        ForEach(fragen) { frage in thema(frage) }
                     }
                 }
                 .frame(maxWidth: 680, alignment: .leading)

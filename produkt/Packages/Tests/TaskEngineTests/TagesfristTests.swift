@@ -118,7 +118,7 @@ struct TagesfristTests {
                     #expect(frei.passend.map(\.weg) == erwartet && frei.gewählt?.weg == w)
                     #expect(frei.hinweis == nil && frei.nächste == nil && frei.ausserhalb == 0)
                     let leer = Tagesauswahl(ideen, fach: fach, wiederholen: true, auswahl: w.id, jetzt: 10)
-                    #expect(leer.passend.isEmpty && leer.gewählt == nil)
+                    #expect(leer.passend.isEmpty && leer.gewählt == nil && leer.freiesÜbenMöglich)
                     #expect(leer.hinweis == "Für diese Auswahl gibt es gerade keine fälligen Wiederholungen. Du kannst auch frei üben.")
                 }
             }
@@ -188,9 +188,9 @@ struct TagesfristTests {
             #expect(plan.passend.isEmpty && plan.gewählt == nil && plan.nächste == nil)
             #expect(plan.hinweis?.contains("Zeit unklar") == true)
             let fach = Tagesauswahl(ideen, fach: .deutsch, wiederholen: false, auswahl: ziel, jetzt: zeit)
-            #expect(fach.gewählt == nil && fach.hinweis?.contains("noch kein Tagesziel") == true)
+            #expect(!fach.freiesÜbenMöglich && fach.gewählt == nil && fach.hinweis?.contains("noch kein Tagesziel") == true)
             let leer = Tagesauswahl([], fach: nil, wiederholen: true, auswahl: ziel, jetzt: zeit)
-            #expect(leer.gewählt == nil && leer.hinweis?.contains("nicht geladen") == true)
+            #expect(!leer.freiesÜbenMöglich && leer.gewählt == nil && leer.hinweis?.contains("nicht geladen") == true)
         }
     }
 }

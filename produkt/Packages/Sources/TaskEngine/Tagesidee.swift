@@ -42,6 +42,7 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
 /// verwenden denselben Zeitpunkt. Die Rangfolge bleibt beim Filtern erhalten.
 public struct Tagesauswahl: Sendable, Equatable {
     public let passend: [Tagesidee]
+    public let freiesÜbenMöglich: Bool
     public let gewählt: Tagesidee?
     public let hinweis: String?
     public let ausserhalb: Int
@@ -51,6 +52,7 @@ public struct Tagesauswahl: Sendable, Equatable {
         let imFach = alle.filter { fach == nil || $0.weg.frage.fach == fach }
         let treffer = wiederholen ? imFach.filter { $0.fällig } : imFach
         passend = treffer
+        freiesÜbenMöglich = !imFach.isEmpty
         gewählt = treffer.first { $0.id == auswahl } ?? treffer.first
 
         // Ein Thema kann zwei fällige Termine haben. Es zählt nur einmal.

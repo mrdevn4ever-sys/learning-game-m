@@ -72,7 +72,11 @@ final class LernreiseUITests: XCTestCase {
                     tap("weiterlernen", app)
                     tap("weiter-zuletzt", app)
                     XCTAssertTrue(app.staticTexts["ausflug-hilfe"].waitForExistence(timeout: 8))
+                    XCTAssertEqual(app.staticTexts["ausflug-hilfe"].label, "Zeige 2 Finger. Nimm einen Finger dazu.")
+                    XCTAssertTrue(app.buttons["ausflug-wahl-0"].wait(for: \.isSelected, toEqual: true, timeout: 8))
                     XCTAssertTrue(app.buttons["ausflug-wahl-0"].isSelected)
+                    XCTAssertTrue(app.staticTexts["ausflug-offen"].waitForExistence(timeout: 8))
+                    XCTAssertEqual(app.staticTexts["ausflug-offen"].label, "Deine Wahl. 2 Kinder")
                     XCTAssertFalse(app.staticTexts["ausflug-antwort"].exists)
                 }
                 XCTAssertTrue(app.buttons["ausflug-wahl-0"].wait(for: \.isSelected, toEqual: true, timeout: 8))
@@ -88,9 +92,9 @@ final class LernreiseUITests: XCTestCase {
                 switch (weg, i) {
                 case ("zug", 0): XCTAssertTrue(vorhanden && antwort.label.contains("2 Kinder waren schon da"))
                 case ("zug", 1): XCTAssertTrue(vorhanden && antwort.label.contains("Fuchswagen ist ganz vorne"))
-                case ("zug", 2): XCTAssertTrue(vorhanden && antwort.label.contains("Deine Wahl passt"))
+                case ("zug", 2): XCTAssertTrue(vorhanden && antwort.label.contains("Deine Wahl passt") && antwort.label.contains("Nach dem zweiten Paar beginnt wieder rot."))
                 case ("schiff", 0): XCTAssertTrue(vorhanden && antwort.label.contains("5 wären es"))
-                case ("schiff", 1): XCTAssertTrue(vorhanden && antwort.label.contains("Deine Wahl passt"))
+                case ("schiff", 1): XCTAssertTrue(vorhanden && antwort.label.contains("Deine Wahl passt") && antwort.label.contains("Auf den Stern folgt der Mond."))
                 case ("schiff", 2): XCTAssertTrue(vorhanden && antwort.label.contains("Der letzte Ton war schon kurz"))
                 default: XCTFail("Unbekannter Halt")
                 }

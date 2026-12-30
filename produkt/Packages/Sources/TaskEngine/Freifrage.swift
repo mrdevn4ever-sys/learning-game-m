@@ -283,6 +283,10 @@ public struct FreieThemenwahl: Sendable {
     private var nummer = 0
 
     public init(ort: Reisekanton, klasse: Int) {
+        self.init(ort: ort, klasse: klasse, laden: Freifrage.angebot)
+    }
+
+    init(ort: Reisekanton, klasse: Int, laden: (Lernpfad) -> [Freifrage]) {
         self.ort = ort
         self.klasse = klasse
         let hier = ort.fächer(stufe: klasse)
@@ -290,11 +294,12 @@ public struct FreieThemenwahl: Sendable {
         var fragen = [Reisefach: [Freifrage]]()
         for f in hier {
             guard let pfad = Lernpfad(fach: f, stufe: klasse, kanton: ort) else { continue }
-            fragen[f] = Freifrage.angebot(pfad).filter { $0.klasse == klasse && $0.fach == f }
+            fragen[f] = laden(pfad).filter { $0.klasse == klasse && $0.fach == f }
         }
         angebot = fragen
     }
 
+    public var verfügbar: Bool { angebot.values.contains { !$0.isEmpty } }
     public var sichtbar: [Reisefach] { fach.map { [$0] } ?? fächer }
     public func fragen(_ f: Reisefach) -> [Freifrage] {
         guard fach == nil || fach == f else { return [] }

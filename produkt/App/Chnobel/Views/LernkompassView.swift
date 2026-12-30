@@ -387,11 +387,19 @@ struct TageszieleView: View {
 
     @ViewBuilder private func leereAuswahl(_ plan: Tagesauswahl, geladen: Bool) -> some View {
         if let text = plan.hinweis {
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier(geladen ? "tag-leer" : "tag-ladefehler")
-                .accessibilityFocused($fokus, equals: .leer)
-                .id("tag-leerstand")
+            if geladen {
+                Text(text)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("tag-leer")
+                    .accessibilityFocused($fokus, equals: .leer)
+                    .id("tag-leerstand")
+            } else {
+                Label(text, systemImage: "exclamationmark.triangle")
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("tag-ladefehler")
+                    .accessibilityFocused($fokus, equals: .leer)
+                    .id("tag-leerstand")
+            }
         }
         if let termin = plan.nächste {
             let zeit = Date(timeIntervalSince1970: TimeInterval(termin))
@@ -400,13 +408,19 @@ struct TageszieleView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("tag-naechster-termin")
         }
-        if wiederholen && geladen {
+        if wiederholen && plan.freiesÜbenMöglich {
             Button("Jetzt frei üben") { wiederholen = false }
                 .frame(minHeight: 44)
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("tag-frei")
         }
-        if plan.ausserhalb > 0 {
+        if geladen && !plan.freiesÜbenMöglich && (!wiederholen || plan.ausserhalb == 0) {
+            Button("Alle Fächer zeigen") { fach = nil }
+                .frame(minHeight: 44)
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("tag-alle-faecher")
+        }
+        if wiederholen && plan.ausserhalb > 0 {
             Button {
                 fach = nil
             } label: {
