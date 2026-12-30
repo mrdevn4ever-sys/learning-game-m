@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../../../../docs/lehrplan/lesefenster-a24b1c2.md)
+
+[Prüfwerkzeuge fe0b9d2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/fe0b9d2676036ce3bde6e2f09f36b9af8e27b109) · [Start](vorlagen/start-a24b1c2.yml) · [Gesamtprüfung](vorlagen/ipad-a24b1c2.yml) · [Zusammenführung](../sammelprobe/iPad.md)
+
+Die Kurzaufgabe prüft zusätzlich, ob Lesestelle und vier Darstellungswerte nach dem Schliessen erhalten bleiben. 138 Prüfungen des Plans und der Auswertung bestanden. Alle 323 Gerätefälle sind genau einer Gruppe zugeordnet. Die Vorlagen sind inaktiv. Die Ausführung auf der Apple-Plattform ist offen.
+
 ## Schreibheft im Tagesziel und Auswertung der iPad-Proben · 30. Dezember 2026
 
 [App 14f3fe0](https://github.com/mrdevn4ever-sys/learning-game-m/commit/14f3fe01fd894e8797cc76efba1abe430dce0cf3) · [Prüfbericht](../../../../docs/lehrplan/schreibpause-14f3fe0.md)

@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](lesefenster-a24b1c2.md)
+
+1. In der Kurzaufgabe zu den Zoo-Billetten zum zweiten Satz wechseln. «Kürzere Teile» und grosse Schrift einschalten, beide Abstände ausschalten. Schliessen und wieder öffnen. Stelle, vier Schalter und Wortlaut vergleichen. Zur normalen Länge zurückwechseln. Aufgabe, Tipp und Abgabe müssen unverändert sein. Mit einer anderen Aufgabe auf die Ausgangswerte prüfen.
+2. Den Abschnitt mit VoiceOver, externer Tastatur, grosser Schrift sowie im schmalen Fenster wechseln. Am Anfang und Ende Grenzen und Fokus prüfen. Nach Escape soll der Fokus am auslösenden Knopf liegen.
+3. Beim Seitenvorlesen und bei einer Tonfolge in Nachlesen während der Vorbereitung und während der Wiedergabe das Lesefenster öffnen. Für Kurzaufgabe, Station, eigene Aufgabe, Formbeispiel und freie Formeingabe wiederholen. Kein verspäteter Ton nach dem Schliessen. Nur ein neuer Tastendruck darf vorlesen.
+4. Eine deutsche Wahlfrage mit Lesetext, eine mit Zitat im Auftrag und eine ohne getrennten Text prüfen. In zwei Kartenrunden mit vertauschten Antworten jeweils Platz eins anfragen. Im Rückblick pro Runde Wortlaut, fehlende Stimme und unbestätigten Start getrennt kontrollieren. Keine vollständige Wiedergabe aus dem Start ableiten.
+
 ## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
 
 [App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](familienhinweise-6c87583.md)

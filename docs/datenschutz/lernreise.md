@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../lehrplan/lesefenster-a24b1c2.md)
+
+Die Leseauswahl enthält Position und Darstellungswerte im Zustand der Ansicht. Für sie kommt keine Speicherung von Lesetext oder Einstellungen hinzu. Der angezeigte Antwortwortlaut stammt aus dem zur Runde gehörenden Karteninhalt. Der Rückblick unterscheidet Vorlesewunsch, erfolgreich gemeldeten Start und fehlenden oder gescheiterten Start. Daraus folgt keine Aussage über Aufmerksamkeit. Der Satzvergleich nennt Satzpositionen und übernimmt keinen Entwurf in den Bericht. Rückkehr aus dem Hintergrund, Profilwechsel und tatsächliche Tonausgabe sind am Gerät zu prüfen.
+
 ## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
 
 [App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](../lehrplan/familienhinweise-6c87583.md)

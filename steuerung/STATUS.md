@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../docs/lehrplan/lesefenster-a24b1c2.md)
+
+Beim Lesen können Kinder kürzere Abschnitte wählen und nach dem Schliessen an derselben Stelle weiterlesen. In 30 Deutschfragen sind Lesetext und Auftrag getrennt abrufbar. Nach der Abgabe zeigt die Lernreise den angefragten Wortlaut aus der jeweiligen Runde. Auch das Üben ganzer Frankenbeträge und der Satzvergleich wurden ergänzt. Der [Linux-Sammellauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52814393362/job/163483983088) meldete in 2’523 Swift-Tests genau einen Fehler beim Vergleich leerer Texte. Die korrigierte Prüfung für a24b1c2 ist noch nicht unter Swift gelaufen. Der zusätzliche Tonstopp und die Rückkehr zum Abschnitt sind auf dem iPad noch zu prüfen. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
 ## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
 
 [App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](../docs/lehrplan/familienhinweise-6c87583.md)

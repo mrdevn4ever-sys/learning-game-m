@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](lehrplan/lesefenster-a24b1c2.md)
+
+Die Abschnitte und der Rückblick verwenden vorhandene eigene Aufgabentexte. Hinzu kamen eigene Bedienhinweise, Satzvergleiche, synthetische Prüfsätze und Geldschreibweisen. Keine zusätzlichen Aufnahmen, Bilder, Schriftdateien oder externen Texte. Vorlesen verwendet die bereits vorgesehene Systemstimme. Die Rechteprüfung der vollständigen App bleibt offen.
+
 ## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
 
 [App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](lehrplan/familienhinweise-6c87583.md)

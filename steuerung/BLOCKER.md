@@ -1,5 +1,11 @@
 # Blocker
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../docs/lehrplan/lesefenster-a24b1c2.md)
+
+Der [Linux-Sammellauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52814393362/job/163483983088) meldete in 2’523 Swift-Tests genau einen Fehler beim Vergleich leerer Texte. Die korrigierte Prüfung für a24b1c2 ist noch nicht unter Swift gelaufen. Für a24b1c2 fehlen die gemeinsame Ausführung am selben Stand, 57 SwiftData- und 266 UI-Fälle auf der Apple-Plattform. Die [frühere iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) betraf 3a9e342. Der Schritt mit den Eingangsproben schlug fehl. Später verlor der Mac die Verbindung. Der andere Mac-Typ hat noch keinen neuen belegten ARM64-Start. Die Integrationssperre, unabhängige Prüfung sowie Signierung und Verarbeitung des internen TestFlight-Builds bleiben offen.
+
 ## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
 
 [App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](../docs/lehrplan/familienhinweise-6c87583.md)

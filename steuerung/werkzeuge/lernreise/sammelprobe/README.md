@@ -2,6 +2,14 @@
 
 Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Diagnosen aus. Ein häufiger gemeinsamer Befund waren zwei Abweichungen am historischen App-Baum und eine abgewiesene Beschreibung der Änderungen. In [einem dieser Läufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) stehen alle drei Fehler zusammen. Eine neu gestartete Kopie derselben Prüfung löst dieses Problem nicht. Der historische Abgleich und die Anforderungen für eine Freigabe bleiben bestehen.
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](../../../../docs/lehrplan/lesefenster-a24b1c2.md)
+
+[Linux-Sammellauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52814393362/job/163483983088) · [Eingesetzte Vorlage](vorlagen/lernheft-4aef1fa.yml) · [Lokaler iPad-Plan](iPad.md)
+
+Der Sammellauf meldete in 2’523 Swift-Tests genau einen Fehler beim Vergleich leerer Texte. Die korrigierte Prüfung für a24b1c2 ist noch nicht unter Swift gelaufen. Die Vorlage verwendet 4aef1fa. Bei 9d03c7c änderte sich eine UI-Testdefinition. Die Hilfe im Test für a24b1c2 liegt ausserhalb der einzelnen Testmethoden. Beide Inventarsummen stehen im Prüfbericht. Zwei Gegenproben scheiterten wie erwartet. Das alte Inventar hat nur 2’500 Pakettests. Beim Nachtrag stimmt die Zahl aller Fälle, aber die Prüfsumme einer UI-Testmethode weicht ab. Für den Nachtrag wurde kein weiterer Lauf ausgelöst.
+
 ## Vor dem nächsten Start
 
 1. Den letzten Lauf für dieselben Quellen, Prüfschritte und Werkzeugstände nachsehen. Bereits laufende oder abgeschlossene Ergebnisse verwenden. Bei einem reproduzierbaren Fehler zuerst Ursache und konkrete Änderung prüfen. Ein neuer Zweigname allein ist keine Änderung am Prüfgegenstand.

@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Lesefenster und Vorleserückblick · 30. Dezember 2026
+
+[App a24b1c2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a24b1c2d179085819a1e17ee888f0ed2bd4f1aea) · [Prüfbericht](lesefenster-a24b1c2.md)
+
+Für die Kriterien 1 bis 3, 6, 8, 9 und 12 liegen zusätzliche Änderungen an Leseschritten, Formulierungshilfen und Rückblick vor. Der [Linux-Sammellauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52814393362/job/163483983088) meldete in 2’523 Swift-Tests genau einen Fehler beim Vergleich leerer Texte. Die korrigierte Prüfung für a24b1c2 ist noch nicht unter Swift gelaufen. Der iPad-Test enthält die Rückkehr zum gewählten Leseteil. Seine Ausführung, die Prüfung auf dem Gerät und die unabhängige Bewertung fehlen. Kein Kriterium wird geschlossen.
+
 ## Familienhinweise, Subtraktion und Medienfragen · 30. Dezember 2026
 
 [App 6c87583](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6c87583b2d7e53b2782ed8a899c2b4c152af8781) · [Prüfbericht](familienhinweise-6c87583.md)
