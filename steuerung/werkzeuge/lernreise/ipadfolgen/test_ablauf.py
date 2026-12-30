@@ -65,6 +65,47 @@ class AblaufTests(unittest.TestCase):
             self.x.lesen('t = 1s Tap "tag-wiederholen" Button')
             self.assertIsNone(self.x.lesen(grenze(n, "failed", k)))
 
+    def wortfrist(self, karten):
+        # Beide Zustände teilen dieselbe barrierefreie Gruppe. Der unbekannte
+        # Termin darf die Kennung nicht verlieren oder ein Datum vortäuschen.
+        text = " ".join(karten.split())
+        self.assertEqual(text.count('"wort-termin"'), 1)
+        self.assertEqual(text.count('Sprachfrist(kennung: "wort-termin") { jetzt in '
+                                    'journal.worttermin(s, richtung, jetzt: jetzt) }'), 1)
+        self.assertEqual(text.count("struct Sprachfrist: View {"), 1)
+        frist = karten.split("struct Sprachfrist: View {")[1].split("\n}")[0]
+        self.assertEqual(frist.count(".accessibilityIdentifier("), 1)
+        self.assertEqual(frist.count("?? unklar"), 1)
+        kurz = " ".join(frist.split())
+        for stelle in [
+                'var unklar = "Der Zeitpunkt für die Wiederholung ist offen."',
+                'let jetzt = Int64(Date().timeIntervalSince1970) let wert = termin(jetzt)',
+                'let ab: Int64? = wert.flatMap { $0.ab > jetzt ? $0.ab : nil }',
+                'VStack(alignment: .leading, spacing: 4) { '
+                'Text(wert?.ansage(jetzt: jetzt, kalender: kalender) ?? unklar) '
+                'if let ab { Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(ab)) '
+                '.formatted(date: .abbreviated, time: .standard)).font(.callout) } } '
+                '.accessibilityElement(children: .combine) .accessibilityIdentifier(kennung)']:
+            self.assertEqual(kurz.count(stelle), 1, stelle)
+
+    def test_wortfrist_bei_falscher_kennung_oder_zeit_nicht_bestaetigen(self):
+        karten = Path("produkt/App/Chnobel/Views/WortkartenView.swift").read_text(encoding="utf-8")
+        self.wortfrist(karten)
+        for alt, neu in [
+                ('kennung: "wort-termin"', 'kennung: "wort-text"'),
+                ('.accessibilityIdentifier(kennung)', '.accessibilityIdentifier("termin")'),
+                ('.accessibilityIdentifier(kennung)', '.accessibilityIdentifier(kennung)' * 2),
+                ('children: .combine', 'children: .ignore'),
+                ('jetzt: jetzt, kalender: kalender', 'jetzt: 0, kalender: kalender'),
+                ('journal.worttermin(s, richtung', 'journal.worttermin(s, .schreiben'),
+                ('?? unklar', '?? ""'),
+                ('Zeitpunkt für die Wiederholung ist offen', 'Zeitpunkt steht fest'),
+                ('$0.ab > jetzt', '$0.ab < jetzt'),
+                ('if let ab {', 'if let ab = wert?.ab {')]:
+            self.assertIn(alt, karten)
+            with self.subTest(alt=alt), self.assertRaises(AssertionError):
+                self.wortfrist(karten.replace(alt, neu, 1))
+
     def test_alle_vierzehn_methoden_und_kennungen(self):
         p = Path("produkt/App")
         tests = (p / "ChnobelUITests/LernmaterialUITests.swift").read_text(encoding="utf-8")
@@ -82,11 +123,10 @@ class AblaufTests(unittest.TestCase):
                     muster = '.accessibilityIdentifier(aufgabe ? "bruch-blatt-aufgabe" : "bruch-blatt-schritt")'
                 elif wert in ("wort-termin", "wort-eingabe"):
                     karten = (p / "Chnobel/Views/WortkartenView.swift").read_text(encoding="utf-8")
-                    muster = '.accessibilityIdentifier("' + wert + '")'
-                    self.assertEqual(karten.count(muster), 2 if wert == "wort-termin" else 1)
                     if wert == "wort-termin":
-                        self.assertIn('Text(termin.hinweis)' + muster, karten)
-                        self.assertIn('Text("Der Zeitpunkt für die Wiederholung ist offen.")' + muster, karten)
+                        self.wortfrist(karten)
+                    else:
+                        self.assertEqual(karten.count('.accessibilityIdentifier("wort-eingabe")'), 1)
                     continue
                 elif wert == "lernreise-englisch":
                     muster = 'self == .mathe ? "lernreise-stationen" : "lernreise-" + rawValue'
