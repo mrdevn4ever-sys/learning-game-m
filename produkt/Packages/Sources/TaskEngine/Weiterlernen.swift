@@ -121,7 +121,7 @@ extension Lernreise {
                 stelle(.tag(id), "Tagesziel · " + $0.weg.frage.titel,
                        $0.vergleich ? "Schau dir den Beispielweg noch einmal an." : id.art.titel)
             }
-        case .zielwegV1(let id, _):
+        case .zielwegV1(let id, _), .zielwegV2(let id, _):
             unterbrüche[.ziel(id)] = zielstelle(id)
         case .freiversuchV1(let id, _):
             unterbrüche[.frei(kanton, id.ziel)] = freistelle(id)

@@ -464,4 +464,90 @@ struct WiederblickTests {
         #expect(p.ansage(.mathematik).contains("ausprobieren: 1"))
         #expect(!p.ansage(.deutsch).contains("ausprobieren: 1"))
     }
+
+    private func pausierteRunde(_ start: Lernreise.Aktion, mitTipp: Bool) throws -> Lernreise {
+        var h = Lernreise()
+        try schritt(&h, start)
+        while let k = h.runde?.karte {
+            if mitTipp { try schritt(&h, .tipp) }
+            try schritt(&h, .wählen(k.richtig))
+            try schritt(&h, .prüfen)
+            try schritt(&h, .weiter)
+        }
+        try schritt(&h, .beenden)
+        try schritt(&h, start, 100 + tag)
+        try schritt(&h, .tipp, 100 + tag)
+        try schritt(&h, .beenden, 100 + tag)
+        return h
+    }
+
+    @Test func offeneKarteBleibtBeimTippUndDieAnderenBleibenErreichbar() throws {
+        for start in [Lernreise.Aktion.fachrunde(.deutsch), .zusatzrunde(.musik)] {
+            var h = try pausierteRunde(start, mitTipp: false)
+            let pause = try #require(h.pausen.last)
+            let k = try #require(pause.karte)
+            let jetzt = 100 + tag
+            let vor = h
+            let abgelehnt = h.anwenden(.kompass(k.id), zeit: 0)
+            #expect(!abgelehnt && h == vor)
+            #expect(h.pausierteSpielkarten == Set([k.id]))
+            let p = plan(h, jetzt)
+            #expect(!p.punkte.contains { $0.weg == .karte(k.id) })
+            let andere = try #require(p.punkte.first { if case .karte = $0.weg { return true }; return false })
+            guard case .karte(let id) = andere.weg else { Issue.record("Andere Karte fehlt"); return }
+            #expect(id != k.id && h.verfügbar(andere, jetzt: jetzt))
+            var nochmal = h
+            try schritt(&nochmal, .kompass(id), jetzt)
+            #expect(nochmal.runde?.karte?.id == id && nochmal.pausen == h.pausen)
+            try schritt(&h, .profil(.bern, 1), jetzt)
+            #expect(h.pausierteSpielkarten.isEmpty)
+            try schritt(&h, .profil(.luzern, 1), jetzt)
+            try schritt(&h, .fortsetzen(pause.nummer), jetzt)
+            #expect(h.runde?.karte == k && h.runde?.tipp == true)
+            try schritt(&h, .wählen(k.richtig), jetzt)
+            try schritt(&h, .prüfen, jetzt)
+            #expect(h.verlauf.last?.mitTipp == true)
+        }
+    }
+
+    @Test func merklisteUeberspringtNurDieOffeneKarteBeimNeuenStartUndNachDemLaden() throws {
+        let h = try pausierteRunde(.fachrunde(.deutsch), mitTipp: true)
+        let k = try #require(h.pausen.last?.karte)
+        let erwartet = h.verlauf.map(\.karte.id).filter { $0 != k.id }
+        #expect(erwartet.count == 2 && h.fachmerkliste.map(\.id) == erwartet)
+        let basis = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: basis) }
+        let speicher = try Reisespeicher(basis: basis, profileID: "hase") { $0.base64EncodedString() }
+        var heft = Lernreise()
+        for s in h.schritte {
+            let vorher = heft
+            try schritt(&heft, s.aktion, s.zeit)
+            try speicher.speichern(heft, nach: vorher)
+        }
+        #expect(heft == h)
+        try schritt(&heft, .fachwiederholenV2, 100 + tag)
+        try speicher.speichern(heft, nach: h)
+        let geladen = try speicher.laden()
+        #expect(geladen == heft && geladen.runde?.karten.map(\.id) == erwartet)
+        #expect(geladen.pausen == h.pausen && geladen.pausen.first?.tipp == true)
+    }
+
+    @Test func alteDoppelstartsBleibenLesbarOhneSieNeuAnzubieten() throws {
+        let h = try pausierteRunde(.fachrunde(.deutsch), mitTipp: true)
+        let k = try #require(h.pausen.last?.karte)
+        for a in [Lernreise.Aktion.kompass(k.id), .fachwiederholen, .wiederholen] {
+            var neu = h
+            let erlaubt = neu.anwenden(a, zeit: 100 + tag)
+            #expect(!erlaubt && neu == h)
+            let falsch = Lernreise.Schritt(aktion: a, zeit: 100 + tag, karte: k.id)
+            let abnahme = neu.wiedergeben(falsch)
+            #expect(!abnahme && neu == h)
+            let früher = Lernreise.Schritt(aktion: a, zeit: 100 + tag, karte: nil)
+            let gelesen = neu.wiedergeben(früher)
+            #expect(gelesen && neu.schritte.last == früher)
+            let r = try #require(neu.runde)
+            #expect(r.wiederholung && r.karten.contains { $0.id == k.id })
+            #expect(neu.pausen == h.pausen && neu.verlauf == h.verlauf)
+        }
+    }
 }

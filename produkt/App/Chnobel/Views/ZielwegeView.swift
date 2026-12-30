@@ -199,7 +199,7 @@ struct ZielwegeView: View {
                             Zielblatt(weg: weg, versuch: v, scroll: proxy, fortsetzung: startkennung == v.id) { aktion in
                                 guard verfügbar, !beschäftigt, phase == .active, self.seite == v.id,
                                       journal.versuch(v.id)?.kanton == heft.kanton else { return }
-                                senden(.zielwegV1(v.id, aktion))
+                                senden(.zielwegV2(v.id, aktion))
                             }.id(v.id)
                         } else if beschäftigt {
                             ProgressView("Aufgabe öffnen …")
@@ -239,7 +239,7 @@ struct ZielwegeView: View {
         }
         guard andererKanton(weg.id, teil) == nil else { return }
         let id = journal.nächste(weg.id, teil)
-        if journal.versuch(id) == nil { senden(.zielwegV1(id, .beginnen)) }
+        if journal.versuch(id) == nil { senden(.zielwegV2(id, .beginnen)) }
         seite = id
     }
 
@@ -359,7 +359,7 @@ struct ZielwegeView: View {
 
     private func probeSenden(_ id: Zielkennung, _ aktion: Zielprobe.Schritt) {
         guard phase == .active, !beschäftigt, verfügbar, seite == id else { return }
-        senden(.zielwegV1(id, .probeV1(aktion)))
+        senden(.zielwegV2(id, .probeV1(aktion)))
     }
 
     @ViewBuilder private func antwortbereich(_ weg: Zielweg, _ b: Zielweg.Beobachtung, _ proxy: ScrollViewProxy) -> some View {

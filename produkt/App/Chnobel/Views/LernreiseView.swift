@@ -1772,7 +1772,7 @@ struct LernreiseView: View {
         else if let fach, extra { ändern(.zusatzrunde(fach)) }
         else if fach == .mathematik { ändern(.klassenmathe) }
         else if let fach { ändern(.fachrunde(fach)) }
-        else { ändern(.fachwiederholen) }
+        else { ändern(.fachwiederholenV2) }
     }
 
     /// Die Ansicht kann während des Lesens verschwinden oder eine neue

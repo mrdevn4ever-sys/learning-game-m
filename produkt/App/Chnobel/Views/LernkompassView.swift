@@ -356,7 +356,7 @@ struct TageszieleView: View {
             ZielwegeView(heft: heft, beschäftigt: beschäftigt, verfügbar: verfügbar,
                          startziel: w.id, startteil: teil) { aktion in
                 guard !beschäftigt, verfügbar, phase == .active, besuch?.id == wahl.id,
-                      case .zielwegV1(let id, _) = aktion, id.ziel == w.id else { return }
+                      case .zielwegV2(let id, _) = aktion, id.ziel == w.id else { return }
                 senden(aktion)
             }
         case .station(let w):

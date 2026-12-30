@@ -61,6 +61,9 @@ public struct Lernreise: Equatable, Sendable {
         case werkstattV1(String, Werkstattabstand)
         case werkstattzeitNeuV1
         case zielwegV1(Zielkennung, Zielweg.Schritt)
+        // V1 durfte eine offene Eingabe in einem anderen Kanton fortführen.
+        // Aktuelle Eingaben gehören zum Kanton des begonnenen Blattes.
+        case zielwegV2(Zielkennung, Zielweg.Schritt)
         case bildwegV1(Reisekanton, Int, Int, Bildheft.Zug)
         case medienlaborV1(String, Int, Laborjournal.Schritt)
         case forschenV1(Forscherjournal.Kennung, Int, Forscherjournal.Zug)
@@ -84,6 +87,7 @@ public struct Lernreise: Equatable, Sendable {
         case zusatzrunde(Reisefach)
         case wiederholen
         case fachwiederholen
+        case fachwiederholenV2
         case wählen(Int)
         case tipp
         case vorlesen
@@ -166,7 +170,20 @@ public struct Lernreise: Equatable, Sendable {
 
     /// Für neue Wiederholungen gilt nur die letzte Beobachtung im aktuellen
     /// Kanton und nur eine Kennung aus dem aktiven Themenbestand.
-    public var fachmerkliste: [Reisekarte] { wiedervorlage(aktuell: true) }
+    public var fachmerkliste: [Reisekarte] {
+        let offen = pausierteSpielkarten
+        return wiedervorlage(aktuell: true).filter { !offen.contains($0.id) }
+    }
+
+    // Nur die schon angezeigte, noch nicht bestätigte Karte ist in Arbeit.
+    // Die nächste Karte eines Stapels wurde noch gar nicht geöffnet.
+    var pausierteSpielkarten: Set<String> {
+        Set(pausen.compactMap { r -> String? in
+            guard r.kanton == kanton, r.stufe == stufe, !r.istModultest,
+                  r.abgabe == nil else { return nil }
+            return r.karte?.id
+        })
+    }
 
     private func wiedervorlage(aktuell: Bool) -> [Reisekarte] {
         let erlaubt = Set(fächer)
@@ -222,6 +239,17 @@ public struct Lernreise: Equatable, Sendable {
     /// den Verlauf gespeichert, nie als Beleg für Behalten verwendet.
     @discardableResult
     public mutating func anwenden(_ aktion: Aktion, zeit: Int64 = Int64(Date().timeIntervalSince1970)) -> Bool {
+        übernehmen(aktion, zeit: zeit, wiedergabe: false)
+    }
+
+    /// Eine alte Runde darf beim Laden nicht nachträglich andere Karten
+    /// ziehen. Die aufgezeichnete Kartenkennung muss weiterhin stimmen.
+    mutating func wiedergeben(_ schritt: Schritt) -> Bool {
+        guard runde?.karte?.id == schritt.karte else { return false }
+        return übernehmen(schritt.aktion, zeit: schritt.zeit, wiedergabe: true)
+    }
+
+    private mutating func übernehmen(_ aktion: Aktion, zeit: Int64, wiedergabe: Bool) -> Bool {
         let vor = runde?.karte?.id
         guard (0...253402300799).contains(zeit) else { return false }
         if legeweg != nil {
@@ -279,6 +307,10 @@ public struct Lernreise: Equatable, Sendable {
                   bildheft.anwenden(zug, revision: revision, ort: .init(ort, klasse), zeit: zeit)
                 else { return false }
         case .zielwegV1(let id, let schritt):
+            guard runde == nil, zieljournal.anwenden(id, schritt, kanton: kanton, klasse: stufe,
+                                                      jetzt: zeit, übernahmeV1: true)
+                else { return false }
+        case .zielwegV2(let id, let schritt):
             guard runde == nil, zieljournal.anwenden(id, schritt, kanton: kanton, klasse: stufe, jetzt: zeit)
                 else { return false }
         case .werkstattzeitNeuV1:
@@ -357,6 +389,7 @@ public struct Lernreise: Equatable, Sendable {
             if fach == .mathematik { matheSeeds[stufe, default: 0] += 3 }
         case .kompass(let id):
             guard runde == nil, pause(fach: nil) == nil,
+                  wiedergabe || !pausierteSpielkarten.contains(id),
                   let karte = verlauf.last(where: {
                       $0.kanton == kanton && $0.karte.stufe == stufe &&
                       $0.karte.id == id && fächer.contains($0.karte.fach)
@@ -364,9 +397,14 @@ public struct Lernreise: Equatable, Sendable {
                   Lernkompass.aktiv(karte),
                   starten([Lernkompass.übung(zu: karte, verlauf: verlauf)], wiederholung: true) else { return false }
         case .wiederholen, .fachwiederholen:
+            // Die beiden älteren Ziehungen müssen beim Laden unverändert bleiben.
             guard runde == nil, pause(fach: nil) == nil else { return false }
-            let liste = aktion == .fachwiederholen ? fachmerkliste : merkliste
-            guard starten(Array(liste.prefix(3)), wiederholung: true) else { return false }
+            let karten = Array(wiedervorlage(aktuell: aktion == .fachwiederholen).prefix(3))
+            guard wiedergabe || pausierteSpielkarten.isDisjoint(with: karten.map(\.id)),
+                  starten(karten, wiederholung: true) else { return false }
+        case .fachwiederholenV2:
+            guard runde == nil, pause(fach: nil) == nil,
+                  starten(Array(fachmerkliste.prefix(3)), wiederholung: true) else { return false }
         case .fortsetzen(let nummer):
             guard runde == nil, let i = pausen.firstIndex(where: { $0.nummer == nummer }) else { return false }
             let alt = pausen.remove(at: i)

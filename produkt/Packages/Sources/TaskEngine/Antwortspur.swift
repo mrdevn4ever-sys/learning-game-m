@@ -65,9 +65,37 @@ public struct Antwortspur: Sendable {
         "sport-5-orientierung-v1": ("unten", ["abwärts", "abwaerts"]),
     ]
 
+    // Nur bei diesen Sachfragen ist die Tastaturschreibung mit ae, oe oder ue
+    // gleichwertig. Ausgewertet wird immer der ganze bereits geprüfte Ausdruck.
+    // Für Abschriften, Fremdsprachen und Übungen zur Rechtschreibung gilt das nicht.
+    private static let ersatzformen: [String: Set<String>] = {
+        let ziele = [
+            "nmg-4-vergleich-v2": "Flügellänge", "nmg-4-richtung-v1": "Süden",
+            "nmg-4-gemeinde-v1": "Bibliothek", "informatik-1-vertiefung-ton-v1": "läuft",
+            "bne-3-platz-v1": "Bänke", "bne-4-wege-v1": "November", "bne-4-reparatur-v1": "Tür",
+            "gestalten-2-spur-v1": "Herz", "technik-1-rollen-v1": "Stern",
+            "technik-2-vertiefung-bahn-v1": "links"
+        ]
+        var liste = [String: Set<String>]()
+        for (id, ziel) in ziele {
+            guard let v = vorgaben[id], v.art == .wort, v.passend.first == ziel else { continue }
+            let anerkannt = v.passend + v.weitere
+            let belegt = anerkannt + v.abweichend + Array(v.erneut.keys) + (wortvergleich[id]?.formen ?? [])
+            let vorhanden = Set(belegt.compactMap { Freifrage.norm($0, .wort) })
+            for wort in anerkannt {
+                guard let norm = Freifrage.norm(wort, .wort) else { continue }
+                let ersatz = norm.replacingOccurrences(of: "ä", with: "ae")
+                    .replacingOccurrences(of: "ö", with: "oe").replacingOccurrences(of: "ü", with: "ue")
+                if !vorhanden.contains(ersatz) { liste[id, default: []].insert(ersatz) }
+            }
+        }
+        return liste
+    }()
+
     static func weitereForm(_ norm: String, für id: String) -> Bool {
         guard let v = vorgaben[id], v.art == .wort else { return false }
         if v.weitere.contains(where: { Freifrage.norm($0, .wort) == norm }) { return true }
+        if ersatzformen[id]?.contains(norm) == true { return true }
         if id == "franzoesisch-6-verneinung-v1", v.passend.first == "Sonntag", norm == "am so" { return true }
         if id == "nmg-5-versuch-v1", v.passend.first == "Dienstag", norm == "am di" { return true }
         guard let zusatz = wortvergleich[id], v.passend.first == zusatz.ziel else { return false }
@@ -125,6 +153,35 @@ public struct Antwortspur: Sendable {
            v.frage.contains("Die Linie zu Kiwi ist gesperrt."),
            ["kiwi", "feld kiwi", "bei kiwi", "das feld kiwi"].contains(norm) {
             return "Bei Kiwi ist Platz zum Fangen. Fahre die Linie dorthin nach. Hat der Ball auch einen freien Weg?"
+        }
+        // Nur das genau bekannte Wort führt zum passenden Hinweis. Auch
+        // eine erkennbare Wortwurzel ist noch kein gewerteter Versuch.
+        switch (id, norm) {
+        case ("nmg-3-beruf-v1", "brettern"), ("nmg-3-beruf-v1", "diesen brettern"),
+             ("nmg-3-beruf-v1", "aus diesen brettern"), ("nmg-3-beruf-v1", "holzbrettern"):
+            return "Nach «aus diesen» endet die Mehrzahl hier auf n. Sprich nun «Die Schreinerin erhält viele …». Brauchst du das n am Schluss noch?"
+        case ("deutsch-2-ablauf-v1", "schaelt"), ("deutsch-2-ablauf-v1", "schalt"):
+            return "Vergleiche die Buchstaben zwischen «sch» und «lt» mit dem Wort im Satz. Wo stehen im Text zwei Punkte über einem Buchstaben?"
+        case ("deutsch-2-nomen-zusatz", "Baeume"), ("deutsch-2-nomen-zusatz", "baeume"):
+            return "Für diese Schreibaufgabe brauchst du den Umlaut. Suche auf der Tastatur das a mit zwei Punkten. Prüfe auch den Wortanfang."
+        case ("deutsch-2-nomen-zusatz", "Bäume."):
+            return "Du setzt hier ein einzelnes Nomen in eine Lücke. Prüfe, welches Zeichen am Ende du weglassen sollst."
+        case ("deutsch-3-verb-v1", "baue"), ("deutsch-3-verb-v1", "baust"),
+             ("deutsch-3-verb-v1", "gebaut"):
+            return "Suche die Stelle mit Lina. Sprich den Satz mit «sie» für ein einzelnes Kind und vergleiche die Endung des Verbs."
+        case ("englisch-6-zeitfolge-v1", "washes"), ("englisch-6-zeitfolge-v1", "washing"):
+            return "Die Handlung passt. Suche im Text das Verb vor «our hands» und übernimm die Endung für die Vergangenheit."
+        case ("franzoesisch-6-meteo-zusatz", "schneite"):
+            return "Der Satz erzählt davon, was gerade passiert. Sage «weil es jetzt …» und prüfe die Endung des Verbs."
+        case ("nmg-3-beruf-v1", "ein brett"), ("nmg-3-beruf-v1", "das brett"),
+             ("nmg-3-beruf-v1", "holzbrett"), ("nmg-3-beruf-v1", "ein holzbrett"),
+             ("bne-3-platz-v1", "die bank"), ("bne-3-platz-v1", "sitzbank"),
+             ("bne-3-platz-v1", "die sitzbank"), ("bne-4-reparatur-v1", "tueren"),
+             ("bne-4-reparatur-v1", "die türen"), ("bne-4-reparatur-v1", "die tueren"),
+             ("bne-4-reparatur-v1", "autotüren"), ("bne-4-reparatur-v1", "autotueren"),
+             ("franzoesisch-3-animaux-zusatz", "die katzen"), ("deutsch-2-ablauf-v1", "schaelen"):
+            return nachsehen[id]?.impuls
+        default: break
         }
         guard let probe = nachsehen[id], Freifrage.norm(probe.eingabe, v.art) == norm else { return nil }
         return probe.impuls

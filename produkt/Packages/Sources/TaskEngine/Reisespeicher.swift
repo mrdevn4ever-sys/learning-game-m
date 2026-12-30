@@ -140,8 +140,7 @@ public struct Reisespeicher: Sendable {
         var buch = Lernreise()
         for schritt in daten.schritte {
             if abbrechbar { try Task.checkCancellation() }
-            guard buch.runde?.karte?.id == schritt.karte,
-                  buch.anwenden(schritt.aktion, zeit: schritt.zeit) else { throw Fehler.beschädigt }
+            guard buch.wiedergeben(schritt) else { throw Fehler.beschädigt }
         }
         guard try kodieren(buch) == roh else { throw Fehler.beschädigt }
         return buch

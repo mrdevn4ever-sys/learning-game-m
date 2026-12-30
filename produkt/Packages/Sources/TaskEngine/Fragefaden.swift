@@ -304,7 +304,9 @@ public struct Fragefaden: Sendable, Equatable {
     // Eine freie Anschlussfrage «Stimmt das?» behält ihre bisherige Bedeutung.
     public private(set) var wahlfrage: Heftfrage?
     public private(set) var nachfrage: Quellenweg.Nachfrage?
+    private var nurLesetext = false
     public var überschrift: String {
+        if nurLesetext { return "Woher weiss Chnobel das?" }
         if nachfrage != nil && sicht == .irrtum { return "Was sagt der Text?" }
         return wahlfrage == nil ? sicht.titel : "Welche Idee passt?"
     }
@@ -435,9 +437,52 @@ public struct Fragefaden: Sendable, Equatable {
         return self
     }
 
+    /// Die Herkunft einer Karte lässt sich auch ohne eine ausgewählte
+    /// Aussage zeigen. Für ein Urteil braucht es die genaue Lesefrage.
+    fileprivate enum Textbezug {
+        case herkunft, aussage
+
+        init?(_ text: String) {
+            guard text.utf8.count <= 600, text.count <= 160 else { return nil }
+            var satz = text.lowercased().replacingOccurrences(of: "\u{00df}", with: "ss")
+                .split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            if let ende = satz.last, "?!.".contains(ende) {
+                satz.removeLast()
+                if satz.last == " " { satz.removeLast() }
+            }
+            // Nur eine Bitte am Rand. Keine Satzteile, Zahlen oder
+            // Verneinungen entfernen und keine blosse Ähnlichkeit verwenden.
+            if satz.hasPrefix("bitte, ") { satz.removeFirst(7) }
+            else if satz.hasPrefix("bitte ") { satz.removeFirst(6) }
+            else if satz.hasSuffix(" bitte") { satz.removeLast(6) }
+            switch satz {
+            case "woher weiss chnobel das", "woher weisst du das", "woher kommt diese antwort",
+                 "aus welcher quelle stammt das", "welche quelle hast du benutzt",
+                 "wo steht das", "wo steht das im text", "wo steht das im lesetext",
+                 "zeig mir die textstelle", "zeig mir die stelle im text":
+                self = .herkunft
+            case "steht das so im text", "steht das wirklich im text", "ist das belegt",
+                 "ist das eine vermutung", "ist das nur eine vermutung", "was fehlt im text",
+                 "wie kann ich das prüfen", "wie kann ich das überprüfen", "wie finde ich das heraus":
+                self = .aussage
+            default: return nil
+            }
+        }
+    }
+
+    fileprivate func nachlesen(_ bezug: Textbezug) -> Self? {
+        guard let karte, Wissensbibliothek.nachID[karte.id] == karte else { return nil }
+        if nachfrage != nil { return wechseln(.warum) }
+        guard bezug == .herkunft else { return nil }
+        var f = Self(karte, sicht: .warum)
+        f.nurLesetext = true
+        return f
+    }
+
     static func anschluss(_ text: String) -> Sicht? {
         guard text.utf8.count <= 600, text.count <= 160,
               text.allSatisfy({ $0.isLetter || $0.isWhitespace || "?!.,’'".contains($0) }) else { return nil }
+        if Textbezug(text) != nil { return .warum }
         let satz = Lernsuche.teile(text).filter { $0 != "bitte" }.joined(separator: " ")
         switch satz {
         case "kurz", "kurzer", "nochmal kurz", "kurz gesagt", "einfach erklaren", "sag es kurz",
@@ -457,12 +502,13 @@ public struct Fragefaden: Sendable, Equatable {
 
     public var text: String {
         if let k = karte {
+            if nurLesetext { return "Chnobels Lesetext\n" + k.beleg + "\n\nQuelle des Lesetexts\n" + k.quelle }
             if let n = nachfrage {
                 // Alle Sichten beziehen sich zuerst auf die gewählte Textfrage.
                 // Nur die anschliessende Themenübung gehört zum Vergleich k.probe.
                 switch sicht {
                 case .irrtum: return n.antwort
-                case .warum: return n.begründung(k)
+                case .warum: return n.mitQuelle(k)
                 case .kurz: return n.kurzantwort
                 case .anders: return n.lesehilfe
                 case .zeigen: return n.auftrag(k)
@@ -525,6 +571,20 @@ public struct Fragefaden: Sendable, Equatable {
 // Auch bei verneinten Fragen bleibt der belegte Satz in seiner ursprünglichen
 // Richtung erhalten. Ein blosses Ja oder Nein könnte das Gegenteil bedeuten.
 private extension Quellenweg.Nachfrage {
+    /// Der Lesetext und die Erklärung sind verschieden. Ein Beispiel
+    /// für eine Regel kann von Chnobel stammen und im Text selbst fehlen.
+    func mitQuelle(_ karte: Wissenskarte) -> String {
+        let erklärung: String
+        switch urteil {
+        case .belegt, .widerspricht:
+            erklärung = urteil.titel + ". " + belegt
+        case .offen:
+            erklärung = "Das bleibt eine Vermutung. Der Text verrät nicht, ob sie stimmt.\n\nSo kannst du es prüfen\n" + nachsehen
+        }
+        return begründung(karte) + "\n\nQuelle des Lesetexts\n" + karte.quelle +
+            "\n\nChnobels Erklärung\n" + erklärung
+    }
+
     var kurzantwort: String {
         let kern = urteil == .offen ? lücke : belegt
         return frage + "\n\n" + urteil.titel + ". " + kern
@@ -786,6 +846,10 @@ public extension Lernsuche {
         if let frage = Quellenweg.finden(text), let k = Wissensbibliothek.nachID[frage.thema],
            let f = Fragefaden(k).nachlesen(frage) {
             return Auskunft(.unbekannt, faden: f)
+        }
+        if let bezug = Fragefaden.Textbezug(text) {
+            guard let f = vorher?.nachlesen(bezug) else { return Auskunft(.unbekannt) }
+            return Auskunft(.unbekannt, faden: f, fortsetzung: true)
         }
         // Der Brotvergleich hat beide Brüche bereits vollständig geprüft.
         // «Vergleiche» allein soll ihn nicht zur freien Kartenauswahl machen.

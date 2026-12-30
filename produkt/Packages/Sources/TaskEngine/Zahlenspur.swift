@@ -80,7 +80,8 @@ extension Antwortspur {
         case "nmg-3-zeit-v1":
             if n == 1930 { return "Das Bild von \(n) zeigt den Brunnen. Suche das Foto mit dem Kiosk. Welche Jahreszahl gehört zu diesem Foto?" }
             if n == 2020 { return "Auf dem Bild von \(n) siehst du den Baum. Gehe auf der Zeitlinie zum Foto davor. Wann wurde es aufgenommen?" }
-            return "Deine Zahl \(n) gehört zu keinem der drei Bilder. Suche im Text den Kiosk. Welche Jahreszahl steht im selben Satz?"
+            let jahr = String(repeating: "0", count: 4 - String(n).count) + String(n)
+            return "Die Jahreszahl \(jahr) steht bei keinem der drei Bilder. Suche im Text den Kiosk. Welche Jahreszahl steht im selben Satz?"
         case "nmg-5-quellen-v1":
             return "Setze deinen Unterschied zu den 7 Obstgärten von 2015 dazu. 7 + \(n) = \(7 + n). Im Jahr 1985 waren es 12. Wie weit musst du von 7 bis 12 zählen?"
         case "nmg-5-arbeit-v1":
@@ -196,7 +197,7 @@ extension Antwortspur {
             return "Bild \(n) kommt in der Folge nicht vor. Nummeriere die fünf Bilder von 1 bis 5. Wo ist der Abstand zum Boden grösser als in beiden Nachbarbildern?"
         case "gestalten-5-tiefe-v1":
             if n == 3 || n == 7 {
-                return "Im Bild ist mindestens ein Baum höher als \(n) cm ist. Ist der nächste Baum auf dem Bild der grösste oder der kleinste?"
+                return "Im Bild ist mindestens ein Baum höher als \(n) cm. Ist der nächste Baum auf dem Bild der grösste oder der kleinste?"
             }
             return "Die Höhe \(n) cm kommt im Bild nicht vor. Zeichne für jede der drei Bildhöhen einen Strich. Welcher Strich gehört zum nächsten Baum?"
         case "gestalten-5-vertiefung-film-v1":
@@ -224,7 +225,7 @@ extension Antwortspur {
                 return "Platz \(n) stimmt schon. Beginne dort mit «unten». Zeige bei jedem neuen Wort abwechselnd nach oben und unten. Wann passt das Wort zum ersten Mal nicht?"
             }
             if n == 7 {
-                return "Vor Platz \(n) steht «unten», dort steht «oben». Hier wechselt es. Gehe vom Anfang aus vor. Wo fehlt der Wechsel zuerst?"
+                return "Auf Platz \(n) steht «oben». Das passt dort nicht zum Plan. Prüfe auch die Plätze davor. Wo fehlt der Wechsel zum ersten Mal?"
             }
             return "An Platz \(n) steht ein anderes Wort als an Platz \(n - 1). Der Wechsel klappt hier. Gehe weiter, bis sich zum ersten Mal ein Wort direkt wiederholt."
         case "technik-3-messen-v2":
@@ -310,8 +311,9 @@ extension Antwortspur {
             }
             return "Prüfe deine Punktzahl \(n). Zeichne für jeden Fang zwei Füsse. Male auch die Linie als Teil des Feldes an. Bei welchen Fängen sind beide Füsse in der bemalten Fläche?"
         case "sport-6-vertiefung-folge-v1":
+            if n == 0 { return "Schlag \(n) gehört nicht zum Plan. Zähle erst die sechs Schläge des ersten Standbilds und dann die fünf für den Wechsel." }
             if n <= 6 {
-                return "Die Zahl \(n) liegt noch vor dem Wechsel der Hände. Beginne erst danach mit dem Zählen der fünf Schläge für die Bewegung. Welcher Schlag folgt direkt darauf?"
+                return "Auf Schlag \(n) hat die Bewegung noch nicht begonnen. Zähle ab Schlag 7 fünf ganze Schläge für den Wechsel der Hände. Welcher Schlag folgt direkt darauf?"
             }
             return "Zähle die Schläge nach dem ersten Standbild bis direkt vor Schlag \(n). Du kommst auf \(n - 7). Vergleiche mit den fünf Schlägen für die Bewegung. Wann sind sie gerade vorbei?"
         default: return nil

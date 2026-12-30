@@ -235,6 +235,83 @@ struct FragefadenTests {
         }
     }
 
+    @Test func schalterfrageZeigtBeiAllenLesefragenGenauDerenQuelle() throws {
+        var anzahl = 0
+        for karte in Wissensbibliothek.karten {
+            for frage in Quellenweg.nachfragen(karte) {
+                let start = try #require(Fragefaden(karte).nachlesen(frage))
+                let auskunft = Self.be.auskunft("Woher weiss Chnobel das?", nach: start.wechseln(.anders))
+                let f = try #require(auskunft.faden, "\(frage.id)")
+                #expect(auskunft.fortsetzung && auskunft.lesefragen.isEmpty && auskunft.stellen.isEmpty)
+                #expect(f == start.wechseln(.warum) && f.wechseln(.irrtum) == start)
+                #expect(f.nachfrage == frage && f.quelle == karte.herkunft && f.vergleich == nil)
+                #expect(f.text.hasPrefix(frage.frage + "\n\n") && f.text.contains(karte.beleg))
+                #expect(f.text.contains("Quelle des Lesetexts\n" + karte.quelle) && !f.text.contains("://"))
+                if frage.urteil == .offen {
+                    #expect(f.text.contains("Das bleibt eine Vermutung.") && f.text.contains("So kannst du es prüfen"))
+                } else {
+                    #expect(f.text.contains(frage.urteil.titel) && !f.text.contains("Das bleibt eine Vermutung."))
+                }
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 360)
+    }
+
+    @Test func fehlendeReisezeitIstKeinGegenbelegUndKeineZeitangabe() throws {
+        let suche = Self.lu
+        let mars = try #require(suche.auskunft("Dauert eine Reise zum Mars genau sieben Monate?").faden)
+        for frage in ["Ist das nur eine Vermutung?", "Wie kann ich das prüfen?", "Wo steht das im Text?",
+                      "Bitte, zeig mir die Textstelle!", "Woher weisst du das?", "Wie finde ich das heraus?"] {
+            let f = try #require(suche.auskunft(frage, nach: mars).faden, "\(frage)")
+            #expect(f.nachfrage == mars.nachfrage && f.nachfrage?.urteil == .offen)
+            #expect(f.text.contains("Reisezeit fehlt") && f.text.contains("Missionsbericht"))
+            #expect(f.text.contains("Oxidation") && f.text.contains("NASA Science"))
+            #expect(!f.text.contains("Der Text sagt etwas anderes"))
+        }
+        for (zahl, urteil) in [("24", Quellenweg.Urteil.widerspricht), ("26", .belegt)] {
+            let kantone = try #require(suche.auskunft("Hat die Schweiz \(zahl) Kantone?", nach: mars).faden)
+            let f = try #require(suche.auskunft("Steht das wirklich im Text?", nach: kantone).faden)
+            #expect(f.nachfrage?.urteil == urteil && f.text.contains("26 Kantone"))
+            #expect(f.text.contains(urteil.titel) && f.text.contains("Präsenz Schweiz"))
+            #expect(!f.text.contains("Missionsbericht") && f.quelle != mars.quelle)
+        }
+    }
+
+    @Test func eigenesBeispielBleibtVonDerTextstelleGetrennt() throws {
+        let frage = "Steht ein Adjektiv immer direkt vor einem Nomen?"
+        let start = try #require(Self.be.auskunft(frage).faden)
+        let f = try #require(Self.be.auskunft("Wo steht das?", nach: start).faden)
+        let karte = try #require(f.karte)
+        #expect(karte.beleg.contains("«sein»") && !karte.beleg.contains("Drache"))
+        #expect(f.text.contains(karte.beleg + "\n\nQuelle des Lesetexts\n" + karte.quelle))
+        #expect(f.text.contains("Chnobels Erklärung\nDer Text sagt etwas anderes. Im Beispiel «Der Drache ist müde»"))
+    }
+
+    @Test func keinUrteilOhneEindeutigeLesefrage() throws {
+        let suche = Self.lu
+        let frage = "Woher weiss Chnobel das?"
+        #expect(suche.auskunft(frage).faden == nil)
+        let mars = try #require(suche.auskunft("Mars").faden)
+        let quelle = try #require(suche.auskunft(frage, nach: mars).faden)
+        let karte = try #require(mars.karte)
+        #expect(quelle.überschrift == frage && quelle.quelle == mars.quelle && quelle.nachfrage == nil)
+        #expect(quelle.text.contains(karte.beleg) && !quelle.text.contains("Vermutung"))
+        #expect(suche.auskunft("Ist das belegt?", nach: quelle).faden == nil)
+        #expect(suche.auskunft("Warum?", nach: quelle).faden == mars.wechseln(.warum))
+        let f = try #require(suche.auskunft("Hat die Schweiz 24 Kantone?").faden)
+        for text in ["Wo steht das nicht?", "Wo steht das? Und Bern?", "Wo steht das im Text 2?",
+                     "Wo steht das im Text + 1?", "Ist das eine Vermutung über den Mars?", "Wo? Steht das?"] {
+            let ergebnis = suche.auskunft(text, nach: f)
+            #expect(!ergebnis.fortsetzung && ergebnis.faden?.nachfrage == nil, "\(text)")
+        }
+        for (text, art) in [("Wo steht das? Meine Adresse", Lernsuche.Ergebnis.persönlich),
+                            ("Ich habe Angst. Wo steht das?", .hilfe), ("Wo steht das heute?", .zeitabhängig)] {
+            let ergebnis = suche.auskunft(text, nach: f)
+            #expect(ergebnis.antwort == art && ergebnis.faden == nil && !ergebnis.fortsetzung)
+        }
+    }
+
     @Test func neuerInhaltUndSchutzLoesenDenBezug() throws {
         let mond = try #require(Self.lu.auskunft("Was ist eine Mondsichel?").faden)
         #expect(mond.karte?.id == "natur-mond")

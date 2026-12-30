@@ -526,4 +526,116 @@ struct FreifrageTests {
             #expect(später.gewählt == nil && später.nächste == 21 + 86_400)
         }
     }
+
+    @Test func ersatzschreibungNurBeiVollstaendigenSachantworten() throws {
+        let beispiele: [(String, [String])] = [
+            ("nmg-4-vergleich-v2", ["die Laenge der Fluegel", "Fluegellaengen", "Laenge der beiden Fluegel",
+                                  "Laenge des Fluegels", "die Laenge des Fluegels", "Laenge beider Fluegel"]),
+            ("nmg-4-richtung-v1", ["gegen Sueden", "in Richtung Sueden", "Richtung Sueden"]),
+            ("nmg-4-gemeinde-v1", ["Team der Buecherei"]),
+            ("informatik-1-vertiefung-ton-v1", ["laeuft wieder"]),
+            ("bne-3-platz-v1", ["die sieben Baenke", "die 7 Baenke"]),
+            ("bne-4-wege-v1", ["fuer November"]),
+            ("bne-4-reparatur-v1", ["Wagentuer", "eine Wagentuer", "die Wagentuer"]),
+            ("gestalten-2-spur-v1", ["herzfoermig", "ein gefuelltes Herz", "ein ausgefuelltes Herz",
+                                   "gefuelltes Herz", "ausgefuelltes Herz", "vollflaechiges Herz"]),
+            ("technik-1-rollen-v1", ["ein sternfoermiges Teil"]),
+            ("technik-2-vertiefung-bahn-v1", ["abwaerts nach links", "nach links abwaerts", "links abwaerts"])
+        ]
+        var geprüft = 0
+        for (id, formen) in beispiele {
+            let f = try #require(Freifrage.finden(id))
+            let v = try #require(Antwortspur.vorgaben[id])
+            let beispiel = try #require(Formübung.beispiele[id])
+            let bekannt = v.passend + v.abweichend + v.weitere + Array(v.erneut.keys)
+            let bisher = Set(bekannt.compactMap { Freifrage.norm($0, .wort) })
+            let ziel = f.prüfen(v.passend[0])
+            try #require(f.art == .wort)
+            for wort in formen {
+                let norm = try #require(Freifrage.norm(wort, .wort))
+                #expect(!bisher.contains(norm) && Antwortspur.weitereForm(norm, für: id))
+                #expect(f.prüfen("  " + wort.uppercased() + "!") == ziel, "\(id) · \(wort)")
+                #expect(f.prüfen("nicht " + wort) == .offen && f.prüfen(wort + " oder etwas anderes") == .offen)
+                #expect(f.eingabehinweis(wort) == nil && f.schreibvergleich(wort) == nil)
+                #expect(!Antwortspur.weitereForm(norm, für: "deutsch-1-laute-zusatz"))
+                geprüft += 1
+            }
+            for form in [beispiel.passt, beispiel.anders] {
+                let norm = try #require(Freifrage.norm(form, .wort))
+                #expect(!Antwortspur.weitereForm(norm, für: id))
+            }
+        }
+        #expect(geprüft == 27)
+    }
+
+    @Test func formhinweisTrenntMehrzahlFallUndAbschriftOhneWertung() throws {
+        let beispiele = [
+            ("nmg-3-beruf-v1", "aus diesen Brettern", "nach «aus diesen»"),
+            ("nmg-3-beruf-v1", "Holzbrett", "mehrere Stücke"),
+            ("bne-4-reparatur-v1", "die Tueren", "nur eines"),
+            ("bne-3-platz-v1", "die Sitzbank", "mehrere"),
+            ("franzoesisch-3-animaux-zusatz", "die Katzen", "nur ein Tier"),
+            ("deutsch-2-ablauf-v1", "schaelt", "zwei Punkte"),
+            ("deutsch-2-nomen-zusatz", "Baeume", "Umlaut"),
+            ("deutsch-2-nomen-zusatz", "Bäume.", "Zeichen am Ende"),
+            ("deutsch-3-verb-v1", "baust", "Endung"),
+            ("englisch-6-zeitfolge-v1", "washing", "Vergangenheit"),
+            ("franzoesisch-6-meteo-zusatz", "schneite", "gerade passiert")
+        ]
+        for (id, wort, kern) in beispiele {
+            let f = try #require(Freifrage.finden(id))
+            #expect(f.prüfen(wort) == .offen && f.schreibvergleich(wort) == nil)
+            let hinweis = try #require(f.eingabehinweis(wort))
+            #expect(hinweis.lowercased().contains(kern.lowercased()) && (35...160).contains(hinweis.count), "\(id)")
+            #expect(f.eingabehinweis("nicht " + wort) != hinweis && f.eingabehinweis(wort + " oder etwas anderes") != hinweis)
+            #expect(f.eingabehinweis(wort + " 12345") == nil && f.eingabehinweis("Ich habe Angst. " + wort) == nil)
+        }
+    }
+
+    @Test func einPassendesWortDarfEineAndereAbschriftHaben() throws {
+        for (id, form, ziel) in [
+            ("deutsch-2-ablauf-v1", "Schält", "schält"), ("deutsch-3-verb-v1", "BAUT", "baut"),
+            ("deutsch-3-wortbau-v1", "die Lampe", "Lampe"), ("franzoesisch-4-ecole-zusatz", "ton crayon", "crayon"),
+            ("englisch-6-zeitfolge-v1", "Washed", "washed")
+        ] {
+            let f = try #require(Freifrage.finden(id))
+            guard case .erkannt(let befund) = f.prüfen(form) else { Issue.record("Wortform fehlt bei \(id)"); continue }
+            #expect(befund.passt && f.hinweis(befund) == nil)
+            let tipp = try #require(f.schreibvergleich(form))
+            #expect(tipp.contains("«" + ziel + "»") && f.schreibvergleich(ziel) == nil)
+            #expect(f.schreibvergleich("nicht " + form) == nil && f.schreibvergleich(form + " 12345") == nil)
+        }
+    }
+
+    @Test func zahlenhinweisUnterscheidetRechnungVorzeichenUndEinheit() throws {
+        let f = try #require(Freifrage.finden("mathematik-1-paare-zusatz"))
+        for (text, wort) in [
+            ("6 − 5", "Rechnung"), ("3 × 2", "Rechnung"), ("2x3", "Rechnung"), ("1/1", "Rechnung"),
+            ("+1", "Vorzeichen"), ("−1", "Vorzeichen"), ("1,0", "Komma"), ("1.0", "Punkt"),
+            ("١", "0 bis 9"), ("3 cm", "Einheit"), ("1 0", "Leerstellen")
+        ] {
+            guard case .zurück = f.prüfen(text) else { Issue.record("Zahl umgedeutet"); continue }
+            let hinweis = try #require(f.eingabehinweis(text))
+            #expect(hinweis.contains(wort) && !hinweis.contains(text), "\(text)")
+        }
+        #expect(f.eingabehinweis("0001") == nil && f.eingabehinweis("12345 + 2") == nil)
+        #expect(f.eingabehinweis("Ich habe Angst. 3 × 2") == nil)
+    }
+
+    @Test func jahreszahlBehaeltAuchInDerGegenprobeVierStellen() throws {
+        let f = try #require(Freifrage.finden("nmg-3-zeit-v1"))
+        for text in ["0000", "0007", "0075", "0197"] {
+            guard case .erkannt(let b) = f.prüfen(text) else { Issue.record("Jahreszahl fehlt"); continue }
+            #expect(!b.passt && f.prüfschritt(b)?.contains("Jahreszahl") == true)
+            let zahl = try #require(Int(text))
+            let hinweis = try #require(Antwortspur.zahl(f.id, zahl))
+            #expect(hinweis.contains(text) && !hinweis.contains("1970"))
+        }
+        #expect(f.stellenhinweis("12345") == nil && f.eingabehinweis("12345") == nil)
+        #expect(f.prüfen("12345") == .zurück(Hausblatt.Hinweis.privat.text))
+        let weben = try #require(Antwortspur.zahl("technik-3-weben-v1", 7))
+        #expect(weben.contains("nicht zum Plan") && weben.contains("zum ersten Mal"))
+        let start = try #require(Antwortspur.zahl("sport-6-vertiefung-folge-v1", 0))
+        #expect(start.contains("Schlag 0 gehört nicht zum Plan"))
+    }
 }

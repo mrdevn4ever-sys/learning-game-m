@@ -105,6 +105,12 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         form = form.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         guard form != ziel else { return nil }
         switch id {
+        case "deutsch-3-wortbau-v1":
+            return "Du hast das Grundwort erkannt. Schreib es ohne Artikel und mit grossem Anfangsbuchstaben · «Lampe»."
+        case "franzoesisch-4-ecole-zusatz":
+            return "Der Gegenstand stimmt. Gefragt ist das Nomen allein. Im Auftrag steht nach «ton» das Wort «crayon»."
+        case "deutsch-2-ablauf-v1", "deutsch-3-verb-v1", "englisch-6-zeitfolge-v1":
+            return "Die Handlung stimmt. Achte beim Abschreiben auf die grossen und kleinen Buchstaben. Im Satz steht «" + ziel + "»."
         case "deutsch-6-sicht-v1":
             return "Du hast das Signalwort gefunden. Es beginnt hier einen Satz. Schreib beim Abschreiben das V in «Vermutlich» gross."
         case "englisch-5-days-zusatz", "englisch-6-ausnahme-v1",
@@ -166,7 +172,7 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
     public func stellenhinweis(_ roh: String) -> String? {
         guard roh.utf8.count <= 320, roh.count <= 80, let breite = Self.ziffern(daten) else { return nil }
         let wert = roh.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !wert.isEmpty, wert.utf8.allSatisfy({ (48...57).contains($0) }),
+        guard !wert.isEmpty, wert.utf8.count <= 4, wert.utf8.allSatisfy({ (48...57).contains($0) }),
               wert.utf8.count != breite else { return nil }
         return breite == 4 ? "Hier ist eine Jahreszahl mit genau vier Ziffern gefragt." :
             "Hier ist genau eine Ziffer gefragt."
@@ -222,7 +228,9 @@ public struct Freifrage: Sendable, Equatable, Identifiable {
         switch b.wert {
         case .passend: return nil
         case .abweichend: return daten.hinweis
-        case .andereZahl: return "Prüfe noch einmal die gesuchte Grösse und deine Zahl."
+        case .andereZahl:
+            if geforderteZiffern == 4 { return "Suche im Text das passende Bild und prüfe die Jahreszahl dazu." }
+            return "Prüfe noch einmal die gesuchte Grösse und deine Zahl."
         }
     }
 

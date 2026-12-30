@@ -314,10 +314,12 @@ public struct Wiederblick: Equatable, Sendable {
         // kann daneben keine zweite Wiederholungsrunde anlegen.
         if !pause && !h.verlauf.isEmpty {
             let kompass = Lernkompass(heft: h, jetzt: jetzt)
+            let inArbeit = h.pausierteSpielkarten
             if kompass.zeitUnklar { unsicher = true }
             for t in kompass.themen where t.fällig {
                 let a = t.letzte
-                guard a.kanton == k, a.karte.stufe == klasse, Lernkompass.aktiv(a.karte) else { continue }
+                guard a.kanton == k, a.karte.stufe == klasse, !inArbeit.contains(a.karte.id),
+                      Lernkompass.aktiv(a.karte) else { continue }
                 aufnehmen(t.lektion.fach, t.lektion.titel, "Spielkarte", .karte(a.karte.id), bezug: [a.anzeigeSchritt])
             }
         }

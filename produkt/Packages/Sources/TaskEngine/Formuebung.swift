@@ -28,7 +28,9 @@ public struct Formübung: Equatable, Sendable, Identifiable {
             guard let v = Antwortspur.vorgaben[f.id] else { return [:] }
             let wörter = v.passend + v.abweichend + v.weitere + Array(v.erneut.keys)
             let belegt = Set(wörter.compactMap { Freifrage.norm($0, f.art) })
-            guard auswahl.compactMap({ Freifrage.norm($0, f.art) }).allSatisfy({ !belegt.contains($0) })
+            guard auswahl.compactMap({ Freifrage.norm($0, f.art) }).allSatisfy({
+                !belegt.contains($0) && (f.art != .wort || !Antwortspur.weitereForm($0, für: f.id))
+            })
             else { return [:] }
             guard (auswahl + [eintrag.frage, eintrag.grund]).allSatisfy({
                 $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) &&
@@ -146,6 +148,24 @@ public extension Freifrage {
         }
         switch art {
         case .zahl:
+            let istZiffer: (Character) -> Bool = { $0.isASCII && $0.isNumber }
+            if wert.allSatisfy(\.isNumber) && !wert.allSatisfy(istZiffer) {
+                return "Benutze zum Eingeben die Ziffern 0 bis 9. Andere Zahlzeichen kann ich hier nicht prüfen."
+            }
+            let rechenzeichen = "+-−×*xX:÷/·="
+            let teile = wert.split(omittingEmptySubsequences: false) { rechenzeichen.contains($0) }
+                .map { String($0).trimmingCharacters(in: .whitespaces) }
+            if let anfang = wert.first, "+-−".contains(anfang), teile.count == 2,
+               !teile[1].isEmpty, teile[1].allSatisfy(istZiffer) {
+                return "Hier sind nur Ziffern gefragt. Prüfe zuerst, ob das Vorzeichen zu deiner Antwort passt."
+            }
+            if teile.count >= 2 && teile.allSatisfy({ !$0.isEmpty && $0.allSatisfy(istZiffer) }) {
+                return "Prüfe zuerst deine Rechnung. Schreibe in dieses Feld nur das Ergebnis in Ziffern."
+            }
+            if wert.contains(where: istZiffer), wert.contains(where: { ",.".contains($0) }),
+               wert.allSatisfy({ istZiffer($0) || ",.".contains($0) || $0.isWhitespace }) {
+                return "Hier brauchst du eine ganze Zahl. Prüfe, welche Einheit gefragt ist. Ein Komma oder ein Punkt kann den Wert verändern."
+            }
             if wert.allSatisfy(\.isLetter) {
                 return "Du hast Buchstaben geschrieben. Für diese Frage brauchst du Ziffern."
             }

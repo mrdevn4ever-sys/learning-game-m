@@ -181,6 +181,11 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
 
         public fileprivate(set) var vorübung: Grundversuch?
         public var hilfe: Bool { tipps > 0 || darstellung || vorlesen || zurückZurEingabe || vorübung != nil }
+
+        fileprivate func zeitBelegt(bis ende: Int64, in epoche: Int) -> Bool {
+            abschnitt == epoche && start > 0 && start <= ende
+        }
+
         fileprivate var rechts: Bool {
             var mix = UInt64(id.teil.stelle + 1)
             for zeichen in id.ziel.utf8 { mix = mix &* 131 &+ UInt64(zeichen) }
@@ -219,6 +224,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         public let tage: Int
         public let früherBearbeitet: Bool
         public var passt: Bool { vergleich == .ziel }
+        fileprivate var zeitBelegt: Bool { versuch.zeitBelegt(bis: zeit, in: abschnitt) }
 
         public var ergebnis: String {
             switch (eingabe, vergleich) {
@@ -347,7 +353,7 @@ public struct Zieljournal: Equatable, Sendable {
     /// Zwei Zeitstempel vor einem Rücksprung können später erneut erreicht
     /// werden. Deshalb müssen Beginn und Abgabe zur aktuellen Uhrfolge gehören.
     func imAktuellenAbschnitt(_ b: Zielweg.Beobachtung) -> Bool {
-        b.versuch.abschnitt == abschnitt && b.abschnitt == abschnitt
+        b.abschnitt == abschnitt && b.zeitBelegt
     }
 
     /// Eine zurückgestellte Uhr trennt alle Zeitreihen, auch wenn der
@@ -360,7 +366,10 @@ public struct Zieljournal: Equatable, Sendable {
     /// Eine Rückfrage kann die Frist ab der zugehörigen Abgabe verkürzen.
     /// Auch dann gilt ein noch früherer, nicht erledigter Termin weiter.
     private func übungsfrist(_ spur: Spur, im abschnitt: Int) -> Int64? {
-        guard let b = spur.anker, b.abschnitt == abschnitt, b.zeit > 0 else { return nil }
+        guard let b = spur.anker, b.abschnitt == abschnitt else { return nil }
+        // Eine Abgabe aus einem vor der Uhrenkorrektur geöffneten Blatt
+        // darf nur eine bereits gültige, noch offene Frist weiterführen.
+        guard b.zeitBelegt else { return spur.offenerTermin }
         let tage = proben[b.id]?.früherÜben == true ? 1 : b.tage
         let neu = b.zeit + Int64(tage) * Self.tag
         let ab = min(spur.offenerTermin ?? neu, neu)
@@ -368,7 +377,7 @@ public struct Zieljournal: Equatable, Sendable {
     }
 
     mutating func anwenden(_ id: Zielkennung, _ schritt: Zielweg.Schritt, kanton: Reisekanton,
-                           klasse: Int, jetzt: Int64) -> Bool {
+                           klasse: Int, jetzt: Int64, übernahmeV1: Bool = false) -> Bool {
         guard let weg = Zielweg.finden(id.ziel), weg.klasse == klasse,
               kanton.fächer(stufe: klasse).contains(weg.fach) else { return false }
         if case .probeV1(let aktion) = schritt { return ergänzen(id, aktion, kanton: kanton) }
@@ -383,7 +392,9 @@ public struct Zieljournal: Equatable, Sendable {
             spuren[id.ziel] = spur
             return true
         }
-        guard var v = spur.offen[id.teil], v.id == id else { return false }
+        // Frühere Hefte konnten einen begonnenen Versuch nach einem
+        // Kantonswechsel fortschreiben. Nur deren Wiedergabe lässt das zu.
+        guard var v = spur.offen[id.teil], v.id == id, v.kanton == kanton || übernahmeV1 else { return false }
         switch schritt {
         case .beginnen, .probeV1: return false
         case .grundlageV1(let zug):
@@ -411,9 +422,10 @@ public struct Zieljournal: Equatable, Sendable {
             guard let befund = v.vergleich(antwort, weg.fall(id.teil)) else { return false }
             var abstand: Int64?
             var tage = 1
-            if id.teil != .einstieg, let vorher = spur.anker, jetzt > 0,
-               epoche == vorher.abschnitt, vorher.zeit > 0 {
-                if epoche == v.abschnitt, v.start >= vorher.zeit {
+            let zeitBelegt = v.zeitBelegt(bis: jetzt, in: epoche)
+            if id.teil != .einstieg, let vorher = spur.anker, zeitBelegt,
+               epoche == vorher.abschnitt, vorher.zeitBelegt {
+                if v.start >= vorher.zeit {
                     abstand = v.start - vorher.zeit
                 }
                 // Erst eine andere Aufgabe nach der vorgesehenen Pause darf
@@ -438,7 +450,7 @@ public struct Zieljournal: Equatable, Sendable {
                 // Nur ein ab dem Termin geöffnetes Blatt erledigt ihn.
                 // Die neue Antwort zählt trotzdem für den nächsten Abstand.
                 spur.offenerTermin = übungsfrist(spur, im: epoche).flatMap { ab in
-                    v.abschnitt == epoche && v.start >= ab ? nil : ab
+                    zeitBelegt && v.start >= ab ? nil : ab
                 }
                 spur.anker = eintrag
             }
