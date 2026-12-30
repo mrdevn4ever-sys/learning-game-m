@@ -1,0 +1,57 @@
+{
+  "aufträge": 64,
+  "ausschlüsse": [
+    "Anzeige auf dem iPad",
+    "Vorlesen",
+    "Darstellung im PDF",
+    "fachliche Richtigkeit der Vorlage",
+    "praktische Ausführung",
+    "Lernwirkung",
+    "unabhängige Freigabe"
+  ],
+  "belegstatus": {
+    "open": 12,
+    "passed": 496
+  },
+  "berichtSHA256": "a507df35081bb95fc71be6a04ec5038cd9bb53bf3347b8d92cb742d28026bc4f",
+  "freigabe": false,
+  "kantonszuordnungen": 124,
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52740670981/job/163232834987",
+  "offeneVerwendungenJeText": 3,
+  "produkt": "a874b24a480240c66e7642f5851dc43c31ca9e4a",
+  "protokollErneutGeprüft": true,
+  "prüfung": "JahresmappeTests.jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel",
+  "regeln": {
+    "Die Wahl passt noch nicht.": "Genau einmal bei bestätigter Wahl der anderen Antwort, sonst nirgends im Bericht.",
+    "Die Wahl passt.": "Genau einmal bei bestätigter Wahl der vorgegebenen Lösung, sonst nirgends im Bericht.",
+    "Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.": "In jeder geprüften Phase die letzte Berichtszeile.",
+    "Noch keine bestätigte Wahl zur Kontrollfrage.": "Vor der Bestätigung einzige Ergebniszeile, danach keine solche Zeile."
+  },
+  "regeltestsJeText": 124,
+  "schemaSHA256": "243616e7407d4a4328b043cf3dc8e60284580ad359f5a40685ad41c5b962aed7",
+  "stellen": {
+    "Die Wahl passt noch nicht.": "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift#L196.C52.UTF8-8976-9004",
+    "Die Wahl passt.": "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift#L196.C32.UTF8-8956-8973",
+    "Die praktische Arbeit und ihre Ausführung bleiben ungeprüft. Weitere Hilfen sind unbekannt.": "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift#L259.C22.UTF8-12698-12793",
+    "Noch keine bestätigte Wahl zur Kontrollfrage.": "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift#L195.C53.UTF8-8874-8922"
+  },
+  "swiftInventar": "f4f78b74c8c54f28596dc431aa22a04d76c5fa61e8ac6c53feca37595f2db934",
+  "unabhängig": false,
+  "verläufe": 992,
+  "wahlurteile": {
+    "ausgelassen": 0,
+    "entscheidungen": 11904,
+    "gesamt": 5952,
+    "ja": 1488,
+    "nein": 1488,
+    "offen": 2976,
+    "pflicht": 2976,
+    "texte": [
+      "Die Wahl passt.",
+      "Die Wahl passt noch nicht."
+    ],
+    "unzulässig": 0,
+    "verbot": 8928
+  },
+  "zeilenSHA256": "13ba16648c317d5ca046e5abeca65cf05d1b122c9e18af5451e368468769c2ed"
+}

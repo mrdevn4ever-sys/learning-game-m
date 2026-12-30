@@ -1,0 +1,33 @@
+{
+  "produkt": "a874b24a480240c66e7642f5851dc43c31ca9e4a",
+  "baum": "5a8ebff38eea78045d8e1c6e2fe2b474358fc6c1",
+  "quellstand": "80d6147db98270b9d94056f89136b1731bd4b778",
+  "job": {
+    "name": "inventar",
+    "id": 163232834987,
+    "run_id": 52740670981,
+    "run_attempt": 1,
+    "head_branch": "ci/lernplan-gesamt-c41ba728a051a085bf7d",
+    "head_sha": "d45e897e245cf0a37e8bed6847c817fed69d0de3",
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-30T11:36:01Z",
+    "html_url": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52740670981/job/163232834987"
+  },
+  "inventar": "4b9fcaa56f33d5ad013b98a88ed3d560ad47e5a9a6cf2d304641ff9571da50b5",
+  "pakete": 2399,
+  "suiten": 198,
+  "swift": "6.2.1",
+  "quellen": {
+    "docs/lehrplan/auftragsabgleich-a874b24.json": "07dffe0a1b020c36bc45622f21e39e77817485ea",
+    "docs/lehrplan/jahresbelege-a874b24.json": "5dfba20d0ad78be723680decbcdffba1937488dc",
+    "docs/lehrplan/swifttexte-a874b24.json": "079955bb3d2027942254930e4d39ba95d6ea1002",
+    "produkt/App/Chnobel/Views/LernreiseView.swift": "fbe1a89b2371540c0bbcd04f02c4745cc162c49f",
+    "produkt/App/Chnobel/Views/PruefheftView.swift": "ba05cf713cae7eb2024b10b5662f2458cd27456f",
+    "produkt/Packages/Sources/TaskEngine/Jahresinhalt.swift": "33623d191866dcef6746f10afdfc90d1e0471481",
+    "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift": "6297c0a77af31478b3a7dac3b43075219e9b162a",
+    "produkt/Packages/Tests/TaskEngineTests/JahresmappeTests.swift": "480bb5fd220ee28368dfdfa98f3a1399bdb91264",
+    "produkt/vertraege/v1/belegstatus.schema.json": "c5671dc3525e50f305a5c04341f27a17bcdcbae4"
+  },
+  "logSHA256": "9effbd8757f303bca6a601c3158e9338e79e60cd0b36275276a12a4aab9881b2"
+}

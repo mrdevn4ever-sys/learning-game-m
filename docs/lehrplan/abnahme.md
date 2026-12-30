@@ -25,7 +25,7 @@ Dieser Abgleich bezieht sich nur auf a874b24. Die nachfolgenden älteren Abschni
 | 9 | 15 Fälle für den erneuten Vergleich des Lesezeichens. Ungültige Speicherorte, Fehler beim Lesen und fehlende Dateistände blieben gesperrt. Eine überholte Freigabe und alte Schreibsitzungen nach dem Löschen wurden abgewiesen. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
 | 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) beschreiben Eingabehilfe, Varianten und Zähler. Die beiden Wiederanläufe enthielten keinen Entwurf im Journal. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
 | 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
-| 12 | Das [Textinventar](swifttexte-a874b24.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 12 | Das [Textinventar](swifttexte-a874b24.json) bindet 361 Swift-Dateien an den Quellstand. Vier Sätze im Jahresbericht haben je 124 [Zuordnungen zu Regeltests](wahltexte-a874b24.md). | Anzeige, Ton und PDF zu diesen vier Sätzen prüfen. Weitere Texte im jeweiligen Verwendungskontext mit ihrem Belegstatus verbinden. |
 | 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresrueckmeldung-a874b24.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
 
 ## Jahresrückblick und zwei Pläne für die Leihmappe · 30. Dezember 2026

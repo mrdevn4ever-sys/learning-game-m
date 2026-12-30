@@ -1,5 +1,11 @@
 # Blocker
 
+## Vier Sätze im Jahresbericht · 30. Dezember 2026
+
+Der [gemeinsame iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) für a874b24 wartete am 30. Dezember um 11:46:49 UTC auf einen Mac. Die erneute lokale Prüfung aller 177 iPad-Vorlagen hat eine zweite Einreichung desselben Plans ohne Ausgabe abgewiesen. Die angesprochene Geräteprüfung, die getrennte unabhängige Prüfung und der verarbeitete signierte interne TestFlight-Build sind offen. Der Schreibzugang zu Produkt und Prüfbereich ist weiterhin gemeinsam. Signierung und Zugriff auf App Store Connect sind unbestätigt.
+
+Der [Belegstatus der Berichtstexte](../docs/lehrplan/wahltexte-a874b24.md) gilt nur für vier Aussagen des erzeugten Berichts. Die Ansicht, der Ton und die Darstellung im PDF sind offen. Im Lernkompass bezieht sich die Erklärung des gesonderten Übungstermins auf die Abgabe. Bei abweichender Antwort mit späterem Selbstvergleich setzt der Lernkern den Termin erst ab dem Abschluss. Dieser Unterschied braucht eine eigene Prüfung.
+
 ## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
 
 [Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a874b24.md)

@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Vier Sätze im Jahresbericht · 30. Dezember 2026
+
+Die [Prüfung der Berichtstexte](../docs/lehrplan/wahltexte-a874b24.md) verbindet für a874b24 die vier konkreten Textstellen mit den 124 Kombinationen aus Auftrag und Kanton. Alle 508 Einträge entsprechen dem Schema v1. 496 gelten für den erzeugten Text und zwölf lassen die jeweilige Verwendung offen. Die 992 Verläufe wurden bereits beim Pakettest ausgeführt. Sie werden hier nicht als neue Durchläufe gezählt. Die zehn lokalen Gegenproben bestanden. Neun veränderte Protokolle wurden abgewiesen.
+
+Der [gemeinsame iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52741800395) für a874b24 wartete am 30. Dezember um 11:46:49 UTC auf einen Mac. Die erneute lokale Prüfung aller 177 iPad-Vorlagen hat eine zweite Einreichung desselben Plans ohne Ausgabe abgewiesen. Die angesprochene Geräteprüfung, die getrennte unabhängige Prüfung und der verarbeitete signierte interne TestFlight-Build sind offen. Der Schreibzugang zu Produkt und Prüfbereich ist weiterhin gemeinsam. Signierung und Zugriff auf App Store Connect sind unbestätigt.
+
+Als Nächstes die Zeitangabe nach einem Selbstvergleich mit dem Abschlusszeitpunkt abgleichen und den iPad-Auftrag bis zur ersten konkreten Rückmeldung beobachten.
+
 ## Eingaben klären und an einem anderen Beispiel üben · 30. Dezember 2026
 
 [Produkt a874b24](https://github.com/mrdevn4ever-sys/learning-game-m/commit/a874b24a480240c66e7642f5851dc43c31ca9e4a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-a874b24.md)
