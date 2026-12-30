@@ -1583,6 +1583,49 @@ final class LernmaterialUITests: XCTestCase {
         tippe("jahr-neu", app)
         XCTAssertTrue(finde("jahr-auftrag", app).label.contains("Einkleben"))
         XCTAssertFalse(element("jahr-probe", app).exists)
+        XCTAssertFalse(element("jahr-mappe", app).exists)
+        app.terminate()
+        mappenvergleichOhneEintrag()
+    }
+
+    @MainActor private func mappenvergleichOhneEintrag() {
+        let app = start()
+        tippe("lernreise-klasse", app)
+        XCTAssertTrue(app.buttons["3. Klasse"].waitForExistence(timeout: 8))
+        app.buttons["3. Klasse"].tap()
+        warteAufText("lernreise-sprachen", "Englisch", app)
+        tippe("pruefheft-oeffnen", app)
+        tippe("pruefheft-bne", app)
+        tippe("jahr-öffnen-bne-3-praxis-v1", app)
+        tippe("jahr-start", app)
+        tippe("jahr-weg-zeichnen", app)
+        tippe("jahr-wahl-1", app)
+        tippe("jahr-bestätigen", app)
+        tippe("jahr-erster-passt", app)
+        tippe("jahr-wechsel", app)
+        tippe("jahr-vergleichen", app)
+        XCTAssertFalse(element("jahr-mappe", app).exists)
+        tippe("jahr-zweiter-unsicher", app)
+        let bericht = finde("jahr-fertig", app).label
+        tippe("jahr-mappe", app)
+        for (frage, antwort, grund) in [("3 Franken", 0, "gratis"), ("Abfall", 0, "Hülle"), ("Montag", 1, "rechtzeitig")] {
+            warteAufText("mappe-frage", frage, app)
+            XCTAssertFalse(element("mappe-grund", app).exists)
+            tippe("mappe-wahl-" + String(antwort), app)
+            warteAufText("mappe-grund", grund, app)
+            XCTAssertFalse(finde("mappe-wahl-0", app).isEnabled)
+            tippe("mappe-weiter", app)
+        }
+        warteAufText("mappe-wechsel", "Nebenzimmer", app)
+        XCTAssertFalse(element("mappe-vorschlag", app).exists)
+        tippe("mappe-beispiel", app)
+        warteAufText("mappe-vorschlag", "Beide Gruppen", app)
+        tippe("mappe-zurueck", app)
+        XCTAssertEqual(finde("jahr-fertig", app).label, bericht)
+        tippe("jahr-mappe", app)
+        warteAufText("mappe-frage", "3 Franken", app)
+        XCTAssertTrue(finde("mappe-wahl-0", app).isEnabled)
+        XCTAssertFalse(element("mappe-vorschlag", app).exists)
     }
 
     @MainActor private func bildsuche(_ app: XCUIApplication, klasse: Int = 1, bern: Bool = false) {

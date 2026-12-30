@@ -63,3 +63,87 @@ public extension Jahresauftrag {
                            code: verwandt.code, einordnung: einordnung, marken: marken, quellen: quellen)
     }
 }
+
+/// Zusätzlicher Vergleich nach dem Jahresauftrag. Weder das Apfel-Kapitel
+/// noch die Antwort im Heft erhalten dadurch einen neuen Nachweis.
+public struct Mappenvergleich: Equatable, Sendable {
+    public let code: String
+    public let quelle: String
+    public let seiten: [Int]
+    public let ausgabe: String
+    public let lage = "Eine feste Mappe kannst du bis Freitag gratis ausleihen. Eine dünne Hülle kostet 2 Franken. Nach dem Ausflug wirfst du sie weg."
+    public private(set) var nummer = 1
+    public private(set) var fertig = false
+    public private(set) var wahl: Int?
+
+    public init?(_ a: Jahresauftrag, ort: Reisekanton) {
+        guard a.bezug == "bne-3-praxis-v1", a.fach == .bne, a.stufe == 3,
+              ort.fächer(stufe: a.stufe).contains(a.fach),
+              let fund = Primarstufen.für(ort)?.zeilen.first(where: { zeile in
+                  zeile.stufen2.contains { zeile.verweis($0) == "TTG.3.B.1.a" }
+              }), !fund.seiten.isEmpty else { return nil }
+        code = "TTG.3.B.1.a"
+        seiten = fund.seiten
+        ausgabe = fund.ausgabe
+        let kürzel = ort == .luzern ? "lu" : "be"
+        quelle = "https://" + kürzel + ".lehrplan.ch/index.php?code=a%7C7%7C2%7C3%7C2%7C1"
+    }
+
+    public var frage: String {
+        guard !fertig else { return "" }
+        switch nummer {
+        case 1: return "Du hast 3 Franken. Was bleibt dir nach der Wahl?"
+        case 2: return "Welche Aussage zum Abfall kannst du begründen?"
+        default: return "Am Montag braucht eine andere Gruppe die Mappe. Was kannst du für sie tun?"
+        }
+    }
+
+    public var möglichkeiten: [String] {
+        guard !fertig else { return [] }
+        switch nummer {
+        case 1: return ["Bei beiden bleibt mir ein Franken.", "Mit der Mappe bleiben mir 3 Franken. Mit der Hülle bleibt mir ein Franken."]
+        case 2: return ["Die Hülle landet nach diesem Weg im Abfall.", "Bei der Herstellung der Mappe entsteht kein Abfall."]
+        default: return ["Ich behalte die Mappe bis nach den Ferien.", "Ich bringe sie am Freitag sauber und leer zurück."]
+        }
+    }
+
+    public var passt: Bool? {
+        wahl.map { $0 == (nummer == 2 ? 0 : 1) }
+    }
+
+    public var erklärung: String? {
+        guard let passt else { return nil }
+        switch nummer {
+        case 1:
+            return passt ? "Ja. Die Ausleihe kostet dich nichts. Nur beim Kauf rechnest du 3 minus 2." :
+                "Schau auf das Wort «gratis». Die 2 Franken bezahlst du nur für die Hülle. Mit der Mappe bleiben dir alle 3 Franken."
+        case 2:
+            return passt ? "Genau. Die Hülle wirfst du weg. Wie viel Abfall beim Herstellen entsteht, wissen wir für beide nicht." :
+                "Wiederverwenden und Herstellen sind zwei verschiedene Dinge. Zur Herstellung fehlen Angaben. Nur bei der Hülle ist das Wegwerfen sicher."
+        default:
+            return passt ? "So kann die nächste Gruppe die Mappe rechtzeitig ausleihen. Das vereinbarte Datum hilft allen." :
+                "Auch eine feste Mappe nützt der nächsten Gruppe wenig, wenn sie noch bei dir liegt. Bring sie am Freitag zurück."
+        }
+    }
+
+    public var wechsel: String {
+        fertig ? "Zwei Gruppen brauchen die Mappe am gleichen Tag. Eine trägt die Bilder nur ins Nebenzimmer. Findet eine faire Lösung. Was kostet sie? Was bleibt übrig?" : ""
+    }
+
+    public var beispiel: String {
+        fertig ? "Für den kurzen Weg tragen wir die Bilder flach in der Hand. Die andere Gruppe leiht die Mappe. Beide Gruppen stimmen zu. Wir kaufen keine Hülle." : ""
+    }
+
+    public mutating func wählen(_ index: Int) -> Bool {
+        guard !fertig, wahl == nil, möglichkeiten.indices.contains(index) else { return false }
+        wahl = index
+        return true
+    }
+
+    public mutating func weiter() -> Bool {
+        guard !fertig, wahl != nil else { return false }
+        wahl = nil
+        if nummer == 3 { fertig = true } else { nummer += 1 }
+        return true
+    }
+}

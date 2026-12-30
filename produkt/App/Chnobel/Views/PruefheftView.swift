@@ -485,6 +485,12 @@ struct Jahresbericht: View {
                                 Text("Verwandtes Kapitel · " + bezug.kapitel).font(.headline)
                                 Text(bezug.kapitelziel)
                                 Text(bezug.kapitelgrenze)
+                                if let m = Mappenvergleich(b.aufgabe, ort: b.id.ort) {
+                                    Text("Freiwillige Zusatzübung · Eine Mappe für zwei Gruppen").font(.headline)
+                                    Text("Teilbezug zur Nutzung eines Produkts · \(m.code) · 2. Zyklus. Kosten, Abfall und Teilen werden getrennt besprochen. Die App speichert weder die Teilnahme noch das Ergebnis dieser Übung.")
+                                    Text(verbatim: "Ausgabe " + m.ausgabe + " · Abruf 2026-12-30 · PDF-Blatt " +
+                                         m.seiten.map(String.init).joined(separator: ", ") + "\n" + m.quelle).font(.footnote)
+                                }
                                 ForEach(bezug.marken.indices, id: \.self) { i in Text(bezug.marken[i]) }
                                 Text("Lehrplanquellen").font(.headline)
                                 ForEach(bezug.funde.indices, id: \.self) { i in
@@ -515,6 +521,8 @@ struct JahresblattView: View {
     @State private var generation = UUID()
     @State private var entwurf = Lernnotiz()
     @State private var ideenrunde: Jahresvergleich?
+    @State private var mappenrunde: Mappenvergleich?
+    @State private var mappenbeispiel = false
     @AccessibilityFocusState private var ideenFokus: String?
     @State private var später = Lernnotiz()
     @State private var rückschauOffen = false
@@ -558,6 +566,12 @@ struct JahresblattView: View {
                     .frame(maxWidth: .infinity)
                     .disabled(beschäftigt)
                 }
+                .onChange(of: mappenrunde) { _, neu in
+                    guard phase == .active, blatt?.phase == .fertig, verfügbar else { return }
+                    let ziel = neu == nil ? "jahr-rueckblick" : (neu?.wahl == nil ? "mappe-kopf" : "mappe-grund")
+                    scroll.scrollTo(ziel, anchor: .top)
+                    ideenFokus = ziel
+                }
                 .onChange(of: ideenrunde?.phase) { _, neu in
                     guard phase == .active, blatt?.phase == .fertig, verfügbar else { return }
                     let ziel: String
@@ -588,6 +602,9 @@ struct JahresblattView: View {
                     if phase != .active {
                         anhalten()
                         if let id = ideenrunde?.id { rückkehr = id }
+                        if mappenrunde != nil { rückkehr = blatt?.id }
+                        mappenrunde = nil
+                        mappenbeispiel = false
                         ideenrunde = nil
                         ideenFokus = nil
                     } else if let id = rückkehr {
@@ -599,6 +616,8 @@ struct JahresblattView: View {
                 }
                 .onChange(of: blatt?.phase) {
                     rückkehr = nil
+                    mappenrunde = nil
+                    mappenbeispiel = false
                     ideenrunde = nil
                     anhalten()
                     scroll.scrollTo("jahr-oben", anchor: .top)
@@ -670,7 +689,8 @@ struct JahresblattView: View {
         case .pause: pause(b)
         case .übertragen, .vergleichen: wechsel(b)
         case .fertig:
-            if let r = ideenrunde, r.id == b.id { ideen(r) }
+            if let m = mappenrunde { mappenwahl(m) }
+            else if let r = ideenrunde, r.id == b.id { ideen(r) }
             else { schluss(b) }
         }
     }
@@ -1041,9 +1061,85 @@ struct JahresblattView: View {
                 Label("Zwei Ideen vergleichen", systemImage: "lightbulb").frame(minHeight: 44)
             }.buttonStyle(.borderedProminent).accessibilityIdentifier("jahr-ideen")
         }
+        if let m = Mappenvergleich(aufgabe, ort: b.id.ort) {
+            Button {
+                guard phase == .active, verfügbar, !beschäftigt else { return }
+                anhalten()
+                mappenbeispiel = false
+                mappenrunde = m
+            } label: {
+                Label("Eine Mappe für zwei Gruppen", systemImage: "folder").frame(minHeight: 44)
+            }.accessibilityIdentifier("jahr-mappe")
+        }
         Button("Zur Jahresbilanz") { schliessen() }.frame(minHeight: 44)
         Button("Gleichen Jahresauftrag erneut beginnen") { starten() }
             .frame(minHeight: 44).accessibilityIdentifier("jahr-neu")
+    }
+
+    private func mappeÄndern(_ alt: Mappenvergleich, wahl: Int? = nil) {
+        guard phase == .active, verfügbar, !beschäftigt, blatt?.phase == .fertig,
+              mappenrunde == alt else { return }
+        var neu = alt
+        if let wahl {
+            guard neu.wählen(wahl) else { return }
+        } else {
+            guard neu.weiter() else { return }
+        }
+        anhalten()
+        mappenrunde = neu
+    }
+
+    @ViewBuilder private func mappenwahl(_ m: Mappenvergleich) -> some View {
+        Button {
+            anhalten()
+            mappenrunde = nil
+            mappenbeispiel = false
+        } label: {
+            Label("Zurück zum Rückblick", systemImage: "chevron.left").frame(minHeight: 44)
+        }.accessibilityIdentifier("mappe-zurueck")
+        Text(m.fertig ? "Jetzt seid ihr dran" : "Die Leihmappe · Frage \(m.nummer) von 3")
+            .font(.title2.bold()).accessibilityAddTraits(.isHeader)
+            .id("mappe-kopf").accessibilityFocused($ideenFokus, equals: "mappe-kopf")
+        Text("Übe ohne Eintrag. Beim Verlassen der App verschwindet deine Auswahl.").font(.callout)
+        Text(m.lage).lineSpacing(4)
+        hören(m.lage, "Die Leihmappe")
+        if m.fertig {
+            Text(m.wechsel).font(.headline).accessibilityIdentifier("mappe-wechsel")
+            hören(m.wechsel, "Eine Mappe teilen")
+            Button(mappenbeispiel ? "Beispiel schliessen" : "Eine mögliche Lösung anschauen") {
+                guard phase == .active, mappenrunde == m else { return }
+                anhalten()
+                mappenbeispiel.toggle()
+            }.frame(minHeight: 44).accessibilityIdentifier("mappe-beispiel")
+            if mappenbeispiel {
+                Text(m.beispiel).accessibilityIdentifier("mappe-vorschlag")
+                hören(m.beispiel, "Eine mögliche Lösung")
+            }
+        } else {
+            Text(m.frage).font(.headline).accessibilityIdentifier("mappe-frage")
+            hören(m.frage, "Frage zur Leihmappe")
+            ForEach(m.möglichkeiten.indices, id: \.self) { i in
+                Button {
+                    mappeÄndern(m, wahl: i)
+                } label: {
+                    Label(m.möglichkeiten[i], systemImage: m.wahl == i ? "checkmark.circle.fill" : "circle")
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("mappe-wahl-" + String(i))
+                .accessibilityAddTraits(m.wahl == i ? .isSelected : [])
+                .disabled(m.wahl != nil)
+                hören(m.möglichkeiten[i], "Vorschlag " + String(i + 1))
+            }
+            if let grund = m.erklärung {
+                Text(grund).font(.headline).accessibilityIdentifier("mappe-grund")
+                    .id("mappe-grund").accessibilityFocused($ideenFokus, equals: "mappe-grund")
+                hören(grund, "Zur Auswahl")
+                Button(m.nummer == 3 ? "Gemeinsam eine Lösung finden" : "Nächste Frage") {
+                    mappeÄndern(m)
+                }.frame(minHeight: 44).accessibilityIdentifier("mappe-weiter")
+            }
+        }
     }
 
     private func reagieren(_ runde: Jahresvergleich, _ aktion: Jahresvergleich.Aktion) {

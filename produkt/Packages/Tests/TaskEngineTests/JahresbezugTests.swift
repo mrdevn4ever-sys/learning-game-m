@@ -111,4 +111,93 @@ struct JahresbezugTests {
         #expect(bild.kriterium.contains("Sand") && bild.beispiel.contains("Sand"))
         #expect(try finde("sport-5-praxis").auftrag.contains("Starte beide Male"))
     }
+
+    @Test func mappenvergleichHatEineEigeneQuelleUndAendertDenThemenbezugNicht() throws {
+        try #require(Jahresauftrag.alle.count == 64)
+        for ort in [Reisekanton.luzern, .bern] {
+            let plan = try #require(Primarstufen.für(ort))
+            let code = "TTG.3.B.1.a"
+            let zeile = try #require(plan.zeilen.first { z in z.stufen2.contains { z.verweis($0) == code } })
+            let basis = ort == .luzern ? "https://lu.lehrplan.ch/" : "https://be.lehrplan.ch/"
+            let quelle = basis + "index.php?code=a%7C7%7C2%7C3%7C2%7C1"
+            let pdf = basis + (ort == .luzern ? "container/LU_DE_Fachbereich_GES.pdf" : "container/BE_DE_Fachbereich_GES.pdf")
+            #expect(zeile.url == pdf && zeile.seiten == [44])
+            var registriert = 0
+            for a in Jahresauftrag.alle {
+                guard a.bezug == "bne-3-praxis-v1" else {
+                    #expect(Mappenvergleich(a, ort: ort) == nil)
+                    continue
+                }
+                let n = try #require(a.nachweis(ort))
+                let thema = try #require(Lehrplanbezug.für(a.bezug, kanton: ort))
+                let m = try #require(Mappenvergleich(a, ort: ort))
+                #expect(a.fach == .bne && a.stufe == 3 && a.titel.contains("Papiereule"))
+                #expect(m.code == code && m.quelle == quelle && m.ausgabe == zeile.ausgabe && m.seiten == zeile.seiten)
+                #expect(thema.code == nil && n.code == nil && n.marken.isEmpty)
+                #expect(n.einordnung.contains("Themenbezug") && !n.einordnung.contains(code))
+                #expect(a.einordnung(ort) == n.einordnung && n.prüfpunkt == a.kriterium)
+                registriert += 1
+            }
+            #expect(registriert == 1)
+        }
+    }
+
+    @Test func mappenvergleichPrueftAlleAchtWegeUndSprichtAuchDieRueckmeldung() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        func vorlesbar(_ text: String) throws {
+            #expect(!text.isEmpty && text == text.trimmingCharacters(in: .whitespacesAndNewlines))
+            let teile = try #require(a.sprechstücke(text))
+            #expect(teile.map(\.text).joined() == text)
+            #expect(!teile.isEmpty && teile.allSatisfy { $0.sprache == .deutsch })
+        }
+        func keineWahl(_ m: inout Mappenvergleich, _ werte: [Int]) {
+            let vor = m
+            for wert in werte {
+                let ok = m.wählen(wert)
+                #expect(!ok && m == vor)
+            }
+        }
+        let lösungen = [1, 0, 1]
+        for ort in [Reisekanton.luzern, .bern] {
+            let thema = try #require(a.nachweis(ort))
+            for pfad in 0..<8 {
+                var m = try #require(Mappenvergleich(a, ort: ort))
+                var fragen = Set<String>()
+                for (i, lösung) in lösungen.enumerated() {
+                    #expect(m.nummer == i + 1 && !m.fertig && m.wechsel.isEmpty)
+                    #expect(m.passt == nil && m.erklärung == nil)
+                    #expect(m.möglichkeiten.count == 2 && Set(m.möglichkeiten).count == 2)
+                    fragen.insert(m.frage)
+                    for text in [m.lage, m.frage] + m.möglichkeiten { try vorlesbar(text) }
+                    let vor = m
+                    let zuFrüh = m.weiter()
+                    #expect(!zuFrüh && m == vor)
+                    keineWahl(&m, [Int.min, -1, 2, Int.max])
+                    let wahl = (pfad >> i) & 1
+                    let ok = m.wählen(wahl)
+                    try #require(ok)
+                    #expect(m.passt == (wahl == lösung) && m.nummer == i + 1)
+                    #expect(!m.fertig && m.wechsel.isEmpty)
+                    let erklärung = try #require(m.erklärung)
+                    try vorlesbar(erklärung)
+                    #expect(erklärung != vor.frage && !vor.möglichkeiten.contains(erklärung))
+                    keineWahl(&m, [wahl, 1 - wahl, -1, 2])
+                    let weiter = m.weiter()
+                    try #require(weiter)
+                    #expect(m.fertig == (i == 2))
+                }
+                #expect(fragen.count == 3 && m.nummer == 3 && m.möglichkeiten.isEmpty)
+                #expect(m.passt == nil && m.erklärung == nil)
+                try vorlesbar(m.wechsel)
+                try vorlesbar(m.beispiel)
+                #expect(m.beispiel.contains("Beide Gruppen") && m.frage.isEmpty)
+                #expect(!fragen.contains(m.wechsel))
+                keineWahl(&m, [-1, 0, 1, 2])
+                let ende = m
+                let erneut = m.weiter()
+                #expect(!erneut && m == ende)
+                #expect(a.nachweis(ort) == thema && thema.code == nil)
+            }
+        }
+    }
 }
