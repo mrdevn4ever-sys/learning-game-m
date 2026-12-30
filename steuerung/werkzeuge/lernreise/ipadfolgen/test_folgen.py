@@ -275,7 +275,7 @@ class Folgen(unittest.TestCase):
                     with patch("lauf.beobachten", return_value=(0, protokoll)) as start, \
                             patch("lauf.subprocess.check_output", side_effect=auslesen):
                         ausfuehren(i)
-                        start.assert_called_once_with(befehl(f, IPAD, temp))
+                        start.assert_called_once_with(befehl(f, IPAD, temp), gruppe=f)
                     zeilen = ausgabe.read_text().splitlines()
                     self.assertEqual(len(zeilen), i)
                     self.assertTrue(zeilen[-1].startswith("beleg="))
