@@ -241,6 +241,11 @@ extension JahresmappeTests {
             #expect(k.ideen.allSatisfy { $0.count <= 88 })
             #expect(k.texte.allSatisfy { (5...200).contains($0.count) && $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) })
             #expect(Set(k.texte).count == 8)
+            // Dieselben Feldgrenzen wie in der eigenständigen Inhaltsprüfung.
+            let kurz = [k.frage, k.tipp, k.schritt, k.weiter, k.beispiel]
+            for text in kurz {
+                #expect(text.count <= 155, "\(a.id) · \(text.count) Zeichen · \(text)")
+            }
             let vor = [a.auftrag, a.frage, a.wechsel, a.zusatzfrage?.frage ?? ""]
             #expect(!vor.contains(k.frage) && !vor.contains(k.weiter))
             if k.richtig == 0 { links += 1 }

@@ -841,7 +841,7 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "schritt": "Zähle für jeden Plan auf, was sich zwischen den beiden Gruppen unterscheidet.",
       "grund": "Bei gleicher Wassermenge kannst du den Unterschied im Licht besser prüfen. Mit mehr Wasser im Hellen könnte auch das Wasser erklären, warum die Bohnen anders wachsen.",
       "weiter": "Du möchtest bei Erbsen den Einfluss der Wassermenge prüfen. Was änderst du und wie vergleichst du das Wachstum?",
-      "beispiel": "Ich ändere nur die Wassermenge. Ich messe jede Pflanze von der Erde bis zur Spitze, zuerst und nach einer Woche. Ich vergleiche den Zuwachs. Dafür rechne ich Endhöhe minus Anfangshöhe."
+      "beispiel": "Ich ändere nur die Wassermenge. Ich messe heute und in einer Woche von der Erde bis zur Spitze. Ich vergleiche den Zuwachs, also Endhöhe minus Anfangshöhe."
      },
      "informatik-4-praxis-v1": {
       "anstoss": "Zeichne fünf Lampen und markiere die ganz links und die ganz rechts.",
@@ -1080,7 +1080,7 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "tipp": "Verfolge die ganze Reihe vom Ball bis zum Ziel.",
       "schritt": "Zeichne die Passlinie und markiere für beide Schritte den neuen Platz, jeweils vom Start aus.",
       "grund": "Nach unten wechselst du die Reihe und verlässt die Linie. Nach rechts bleibst du in Reihe 3 und deckst dort ein anderes Feld des Passwegs.",
-      "weiter": "Im Feld mit 6 Spalten stehst du in Spalte 5 und deckst auch die Felder links und rechts. Du gehst je ein Feld nach links. Wie viele Schritte brauchst du mindestens, bis Spalte 5 für den Pass frei ist?",
+      "weiter": "Von 6 Spalten deckst du die Spalten 4 bis 6. Pro Schritt gehst du ein Feld nach links. Wie viele Schritte brauchst du mindestens, bis Spalte 5 frei ist?",
       "beispiel": "Zwei Schritte. In Spalte 4 deckst du rechts noch Spalte 5. In Spalte 3 deckst du nur die Spalten 2 bis 4. Damit ist der Weg zum ersten Mal frei."
      },
      "bne-5-praxis-v1": {
