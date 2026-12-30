@@ -184,7 +184,7 @@ struct SatzbauTests {
         #expect(Satzrunde.prüfen("I don’t need a ruler.", mit: "I need a ruler.", fach: .franzoesisch) == .länger)
     }
 
-    @Test func verneinungLenktHilfeUndKurzeWiederholungAuchOhneGeöffneteTipps() throws {
+    @Test func verneinungLenktHilfeUndKurzeWiederholungAuchOhneGeoeffneteTipps() throws {
         for (code, nummer, eingabe) in [
             ("FS1E.3.B.1.a", 1, "I don’t need a ruler."),
             ("FS1E.5.C.2.a", 2, "We do not need a thin brush.")

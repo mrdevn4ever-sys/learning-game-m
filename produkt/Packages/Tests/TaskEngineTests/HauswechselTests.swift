@@ -91,7 +91,7 @@ struct HauswechselTests {
         #expect(zurück && blatt.sachweg == weg && !wahl.vorgemerkt)
     }
 
-    @Test func beispielErsetztErstNachBestätigungNurDenRechenweg() throws {
+    @Test func beispielErsetztErstNachBestaetigungNurDenRechenweg() throws {
         let seite = UUID()
         var blatt = Hausblatt(kanton: .bern, klasse: 3)
         blatt.auftrag = "Wie viele bleiben?"
@@ -117,7 +117,7 @@ struct HauswechselTests {
         #expect(ersetzt && !wahl.vorgemerkt && blatt == erwartet)
     }
 
-    @Test func alteBestätigungGiltNichtNachSchutzProfilOderBlattwechsel() throws {
+    @Test func alteBestaetigungGiltNichtNachSchutzProfilOderBlattwechsel() throws {
         let seite = UUID()
         var blatt = Hausblatt(kanton: .bern, klasse: 3)
         blatt.auftrag = "Wie viele Äpfel sind es?"
