@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](wortfragen-bff4d4d.md)
+
+[Vier Betriebsproben und 25 Bedienfälle für bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) · 06:18:33 UTC · in der Warteschlange. Im [gemeldeten Lauf e82529b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterten das Öffnen der Deutschaufgabe in den Hausaufgaben und die Probe für freie Entwürfe und Skizzen. Die beiden Fälle stehen im [iPad-Lauf 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660) auf bestanden. Von neun Fällen bestanden dort acht. Das Berichtigen eines Schreibversuchs überschritt das Zeitlimit. Der [Zwischenstand 8429028](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52689489886) hat das Simulatorprojekt mit der geänderten Rechteckberechnung gebaut. Jeder dieser Befunde gehört nur zum genannten Produkt.
+
+Zusätzliche Prüfschritte für die App
+
+1. «Was ist mit Verdunstung gemeint?» eingeben. Text, Quelle und die Nachfrage «Warum?» prüfen. Anschliessend «Echo» und «teilen» als Begriffsfrage öffnen und die Wahlmöglichkeiten kontrollieren.
+2. Aus den Hausaufgaben zum Begriff wechseln. Nach Klassen- oder Kantonswechsel darf der alte Verweis keine Seite öffnen.
+3. Bei der französischen Wochenendfrage «samedi» und «dimanche» einzeln probieren. Die Hilfe muss die unterschiedlichen Satzstellen betreffen und als Hilfe im Blatt stehen.
+4. Im zweiten Beispiel eine Zahl mit Einheit und einen Rechenweg eingeben. Bei einer Eingabe mit 81 Zeichen müssen das Feld und die früheren Tipps sofort leer sein. Die Sprachausgabe darf keine Eingabe wiederholen.
+5. Eine Technikfrage zweimal mit derselben falschen Wahl beantworten. Die Darstellung soll wechseln. Nach einer erneuten Anzeige mit mindestens einem Tag Abstand, sicherer Uhr und passender Wahl ohne Tipp die Transferfrage prüfen. Auch mit unzuverlässiger Uhr und bei sehr grosser Schrift prüfen.
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](jahresimpulse-039231c.md)

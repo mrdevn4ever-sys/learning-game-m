@@ -1,5 +1,15 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../../../../docs/lehrplan/wortfragen-bff4d4d.md)
+
+[Prüfwerkzeuge 4be5746](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4be5746963a2a31939a336cca19b9eecec8b27b1) · [Aufteilung](../../../../docs/lehrplan/ipadfolgen-bff4d4d.json)
+
+Die vier Vorlagen [iPad](vorlagen/ipad-bff4d4d.yml), [Messung](vorlagen/mess-bff4d4d.yml), [Einstieg](vorlagen/start-bff4d4d.yml) und [Gerät](vorlagen/geraet-bff4d4d.yml) gehören zu bff4d4d. [Vier Betriebsproben und 25 Bedienfälle für bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) · 06:18:33 UTC · in der Warteschlange.
+
+Die [zusätzliche Prüfung im gebauten Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692905932/job/163073697429) verteilte 21 Frageformen für je 203 Begriffe auf die zwölf Profile. Alle 4’263 Anfragen lieferten den erwarteten Kurztext und die Quelle. Bei 203 Nachfragen blieb das Thema erhalten. In 609 Gegenproben mit den Zusätzen «nicht», «kein» oder «kaum» blieb die Antwort offen. Der [Swift-Prüfer](../wortfragen/Wortfragen.swift) setzt eine zum Produkt passende Paketfassung voraus. Der Lauf gibt am Ende die Zahl der Wortfragen, Gegenproben, Anschlussfragen, Profile und Abweichungen aus.
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../../../../docs/lehrplan/jahresimpulse-039231c.md)

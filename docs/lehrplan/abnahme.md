@@ -1,5 +1,33 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](wortfragen-bff4d4d.md)
+
+[Zuordnung](auftragsabgleich-bff4d4d.json) · [Quellbestand](erhaltung-bff4d4d.json) · [Gerätefälle](geraetecheck.md)
+
+[Vier Betriebsproben und 25 Bedienfälle für bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) · 06:18:33 UTC · in der Warteschlange. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für bff4d4d fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf bff4d4d. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Für 15 Wortaufträge gibt es bei 60 Eingabeformen 22 freiwillige Rückfragen. Fünf Technikkarten greifen die bestätigte Wahl auf. Entwürfe erzeugen keinen solchen Befund. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Die [Suche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692905932/job/163073697429) zeigt bei 609 Zusätzen keine unpassende Einzelantwort. Bei erneuter gleicher Wahl gibt es zehn weitere Darstellungen. Ein Transfer setzt mindestens einen Tag Abstand und eine passende Wahl ohne Kartentipp voraus. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’334 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692386124/job/163071989583) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692681626/job/163072946974) bestanden. [Inventar](erhaltung-bff4d4d.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692681626/job/163072946593) prüfen die Abgrenzung geänderter Dateien. | Drei fachliche Pflichtfälle pro zentraler Aussage und Messwerte für beide Fehlerarten. |
+| 6 | [Elf Gruppen](ipadfolgen-bff4d4d.json) mit je 24 Bedienfällen und ergänzenden Speicherfällen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692386124/job/163071989213) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die zusätzliche Schreibübung unterscheidet eine Einheit von einem Rechenweg. Für vier Aufgaben mit genauer Schreibweise gibt es Hinweise zu Form und Zeichen. Die Vorlesefassung übernimmt keinen freien Eintrag. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Bei den 147 Schreibbeispielen verwirft ein zu langer Eintrag die Feldfassung sofort. Verspätete Eingaben aus dieser Feldfassung bleiben wirkungslos. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die zusätzlichen Texte und die Auswahl beschrieben. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-bff4d4d.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](wortfragen-bff4d4d.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](jahresimpulse-039231c.md)

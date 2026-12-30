@@ -1,5 +1,13 @@
 # Blocker
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../docs/lehrplan/wortfragen-bff4d4d.md)
+
+Im [gemeldeten Lauf e82529b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterten das Öffnen der Deutschaufgabe in den Hausaufgaben und die Probe für freie Entwürfe und Skizzen. Die beiden Fälle stehen im [iPad-Lauf 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660) auf bestanden. Von neun Fällen bestanden dort acht. Das Berichtigen eines Schreibversuchs überschritt das Zeitlimit. Der [Zwischenstand 8429028](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52689489886) hat das Simulatorprojekt mit der geänderten Rechteckberechnung gebaut. Jeder dieser Befunde gehört nur zum genannten Produkt.
+
+[Vier Betriebsproben und 25 Bedienfälle für bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) · 06:18:33 UTC · in der Warteschlange. Der gleiche technische Zugang hat weiterhin Administrationsrechte im Produkt und im privaten Prüfbereich. Die Prüfung erfasste nur Berechtigungen. Eine getrennte Prüfidentität, ein unabhängiges Freigabeurteil, die Apple-Verträge für die App und der Signierweg sind nicht bestätigt. 38 lokale Prüfungen verwendeten künstliche Apple-Antworten und Testdateien. Es fand kein Upload statt. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für bff4d4d fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../docs/lehrplan/jahresimpulse-039231c.md)

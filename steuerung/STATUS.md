@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../docs/lehrplan/wortfragen-bff4d4d.md)
+
+[2’334 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692386124/job/163071989583) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692681626/job/163072946974) bestanden. Die [zusätzliche Prüfung im gebauten Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52692905932/job/163073697429) verteilte 21 Frageformen für je 203 Begriffe auf die zwölf Profile. Alle 4’263 Anfragen lieferten den erwarteten Kurztext und die Quelle. Bei 203 Nachfragen blieb das Thema erhalten. In 609 Gegenproben mit den Zusätzen «nicht», «kein» oder «kaum» blieb die Antwort offen.
+
+15 neue Pakettests prüfen Begriffsfragen, Sprache, Eingabegrenzen und fünf Technikkarten. [Vier Betriebsproben und 25 Bedienfälle für bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) · 06:18:33 UTC · in der Warteschlange. Die nächste Geräteprüfung betrifft die Aufgabenauswahl, das Wiederöffnen eigener Texte, die Vorlesefassung der Hinweise und die Rückkehr zum gewählten Fach. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für bff4d4d fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../docs/lehrplan/jahresimpulse-039231c.md)

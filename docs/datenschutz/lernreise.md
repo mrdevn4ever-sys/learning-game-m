@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](../lehrplan/wortfragen-bff4d4d.md)
+
+In den 147 zusätzlichen Schreibübungen verwirft die App Einträge von mehr als 80 Zeichen oder mehr als 320 UTF-8-Bytes unmittelbar. Sie wertet auch keinen abgeschnittenen Wortanfang. Beim Einfügen langer Texte achtet sie in den ersten 2’048 Bytes auf Hinweise, dass das Kind Hilfe braucht. Diese lokale Prüfung kann Hinweise übersehen. Die Ausgabe verwendet feste Texte. Die Eingabe bleibt aus Vorlesen, Journal und Bericht ausgeschlossen.
+
+Die Wortsuche prüft die vollständige Eingabe, bevor sie das gesuchte Wort herauslöst. In der zusätzlichen Abfrage stehen nur redaktionelle Wortformen und bestehende Sachkarten. Die Technikfragen lesen die bestätigte Wahl und den Zeitabstand. Dateiformate und gespeicherte Felder bleiben unverändert.
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../lehrplan/jahresimpulse-039231c.md)

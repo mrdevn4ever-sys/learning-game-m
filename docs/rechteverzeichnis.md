@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Wörter nachschlagen und eine eigene Antwort verbessern · 30. Dezember 2026
+
+[Produkt bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bff4d4dc8f1f93c064e8f05b4db382eebe7e1723) · [Prüfergebnisse](lehrplan/wortfragen-bff4d4d.md)
+
+Neu verfasst wurden die 21 Frageformen, die Schreibhilfen für Zahlen und genaue Zeichenfolgen, 22 Rückfragen zum Sprachwechsel und 25 Impulse für technische Aufgaben. Die Einträge in der Wortprüfung verweisen auf bereits erfasste Sachkarten. Die Quellennachweise der Karten bleiben erhalten. Keine neuen externen Texte, Medien oder Datenverbindungen.
+
 ## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
 
 [Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](lehrplan/jahresimpulse-039231c.md)
