@@ -2040,7 +2040,7 @@ private struct Freiarbeit: View {
             if let genauer = f.präzisierung {
                 Text(genauer).font(.headline).accessibilityIdentifier("frei-genauer")
             }
-            Lesefenster(text: auftrag, fach: f.fach, ort: "kurz")
+            Lesefenster(text: auftrag, fach: f.fach, ort: "kurz", beimÖffnen: tonAnhalten)
             if !blatt.fertig && blatt.klärung.offen == nil { vorlesen }
             if !blatt.abgaben.isEmpty || blatt.fertig {
                 Text(blatt.text).accessibilityIdentifier("frei-stand").id("frei-rückmeldung")
@@ -2619,6 +2619,7 @@ private struct Klärblatt: View {
 @MainActor
 private struct FormbeispielView: View {
     @State var runde: Formübung
+    @State private var lesestopp = 0
     @State private var selbstSchreiben = false
     @Environment(\.dismiss) private var schliessen
     @Environment(\.scenePhase) private var phase
@@ -2632,7 +2633,7 @@ private struct FormbeispielView: View {
                         Text("Ein anderes Beispiel").font(.headline).accessibilityAddTraits(.isHeader)
                         Text(runde.frage).font(.title3).lineSpacing(4)
                             .accessibilityIdentifier("form-frage")
-                        Lesefenster(text: runde.frage, fach: runde.fach, ort: "form-frage")
+                        Lesefenster(text: runde.frage, fach: runde.fach, ort: "form-frage", beimÖffnen: { lesestopp &+= 1 })
                         ForEach(runde.angebote.indices, id: \.self) { i in
                             wahl(i)
                         }
@@ -2640,7 +2641,7 @@ private struct FormbeispielView: View {
                             Text(grund).font(.headline).lineSpacing(4)
                                 .accessibilityFocused($erklärt)
                                 .accessibilityIdentifier("form-grund").id("grund")
-                            Lesefenster(text: grund, fach: runde.fach, ort: "form-grund")
+                            Lesefenster(text: grund, fach: runde.fach, ort: "form-grund", beimÖffnen: { lesestopp &+= 1 })
                             if runde.schreibprobe != nil {
                                 Button { selbstSchreiben = true } label: {
                                     Label("Jetzt selbst schreiben", systemImage: "pencil.line")
@@ -2657,7 +2658,7 @@ private struct FormbeispielView: View {
                                 .frame(minHeight: 44)
                                 .disabled(runde.wahl == nil).accessibilityIdentifier("form-pruefen")
                         }
-                        Formleser(teile: runde.hörteile, kennung: "form-ton")
+                        Formleser(teile: runde.hörteile, kennung: "form-ton", stoppSignal: lesestopp)
                             .id(runde.bestätigt)
                         Button("Zurück zu meiner Antwort") { schliessen() }
                             .frame(minHeight: 44).accessibilityIdentifier("form-zurueck")
@@ -2727,6 +2728,7 @@ private struct FormbeispielView: View {
 @MainActor
 private struct FormschreibprobeView: View {
     @State var probe: Formschreibprobe
+    @State private var lesestopp = 0
     let zurück: () -> Void
     @State private var text = ""
     @Environment(\.scenePhase) private var phase
@@ -2745,7 +2747,7 @@ private struct FormschreibprobeView: View {
                         .accessibilityFocused($leseziel, equals: .aufgabe)
                         .id("aufgabe")
                     Text(probe.frage).font(.title3).lineSpacing(4).accessibilityIdentifier("schreib-frage")
-                    Lesefenster(text: probe.frage, fach: probe.fach, ort: "schreib-frage")
+                    Lesefenster(text: probe.frage, fach: probe.fach, ort: "schreib-frage", beimÖffnen: { lesestopp &+= 1 })
                     Text(probe.format).font(.headline)
                     Text("Lass persönliche Angaben weg. Dein Eintrag bleibt nur in dieser Übung.")
                         .font(.callout)
@@ -2769,7 +2771,8 @@ private struct FormschreibprobeView: View {
                         }
                         .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
                     }
-                    Formleser(teile: probe.hörteile, kennung: "schreib-ton", tipps: probe.tipps.count)
+                    Formleser(teile: probe.hörteile, kennung: "schreib-ton", stoppSignal: lesestopp,
+                              tipps: probe.tipps.count)
                         .id(probe.hörteile.map(\.text))
                     Button("Zurück zu meiner Antwort", action: zurück)
                         .frame(minHeight: 44).accessibilityIdentifier("schreib-zurueck")
@@ -2904,6 +2907,7 @@ struct Formton {
 private struct Formleser: View {
     let teile: [Sprachstück]
     let kennung: String
+    let stoppSignal: Int
     var tipps = 0
     @State private var dienst = Vorleseauftrag()
     @State private var offen = false
@@ -2913,7 +2917,8 @@ private struct Formleser: View {
 
     var body: some View {
         if teile.count == 1, let teil = teile.first, teil.fach == .deutsch {
-            Zielton(text: teil.text, fach: .deutsch, freigegeben: true, kennung: kennung, anfragen: {})
+            Zielton(text: teil.text, fach: .deutsch, freigegeben: true, kennung: kennung,
+                    stoppSignal: stoppSignal, anfragen: {})
         } else if !teile.isEmpty {
             DisclosureGroup(tipps == 0 ? "In Teilen hören" : "Text und Tipps anhören", isExpanded: $offen) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -2962,6 +2967,7 @@ private struct Formleser: View {
                 ton.abschliessen(ziel)
             }
             .beiTonunterbruch { stoppen() }
+            .onChange(of: stoppSignal) { stoppen() }
             .onChange(of: offen) { if !offen { stoppen() } }
             .onChange(of: phase) { if phase != .active { stoppen() } }
             .onDisappear { stoppen() }

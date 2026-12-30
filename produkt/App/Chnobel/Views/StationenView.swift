@@ -1049,7 +1049,7 @@ private struct Stationsblatt: View {
         Text("Jetzt du").font(.title2.bold())
         Text(s.auftrag).font(.title3).accessibilityIdentifier("station-auftrag")
             .accessibilityLabel(Text(Reisekarte.sprechtext(s.auftrag, fach: s.fach)))
-        Lesefenster(text: s.auftrag, fach: s.fach, ort: "station-auftrag")
+        Lesefenster(text: s.auftrag, fach: s.fach, ort: "station-auftrag", beimÖffnen: anhalten)
         if let impuls = s.impuls {
             abschnitte(.auftrag)
             vorlage(impuls)
@@ -1132,7 +1132,7 @@ private struct Stationsblatt: View {
         Text(blatt.fragestellung).font(.title2.bold()).accessibilityIdentifier("station-frage")
             .id(Ort.frage).accessibilityFocused($fokus, equals: .frage)
             .accessibilityLabel(Text(Reisekarte.sprechtext(blatt.fragestellung, fach: s.fach)))
-        Lesefenster(text: blatt.fragestellung, fach: s.fach, ort: "station-frage")
+        Lesefenster(text: blatt.fragestellung, fach: s.fach, ort: "station-frage", beimÖffnen: anhalten)
         if s.fach != .mathematik { abschnitte(.frage) }
         if blatt.auswahl {
             Text("Wähle eine Antwort").font(.headline).id(Ort.auswahl)
@@ -1700,7 +1700,7 @@ private extension Stationsblatt {
                     Text(arbeit.auftrag).font(.title3)
                         .accessibilityLabel(Text(Reisekarte.sprechtext(arbeit.auftrag, fach: s.fach)))
                         .accessibilityIdentifier("eigen-auftrag")
-                    Lesefenster(text: arbeit.auftrag, fach: s.fach, ort: "eigen-auftrag")
+                    Lesefenster(text: arbeit.auftrag, fach: s.fach, ort: "eigen-auftrag", beimÖffnen: anhalten)
                     if s.fremdsprache || s.musikstation {
                         sprechleiste
                         nachhören("Dieses Blatt", teile: arbeit.sprechfolge)
@@ -1822,7 +1822,7 @@ private extension Stationsblatt {
             .id(Ort.wechsel).accessibilityFocused($fokus, equals: .wechsel)
             .accessibilityAddTraits(.isHeader)
         Text(kontrolle).accessibilityIdentifier("eigen-kontrolle")
-        Lesefenster(text: kontrolle, fach: s.fach, ort: "eigen-vergleich")
+        Lesefenster(text: kontrolle, fach: s.fach, ort: "eigen-vergleich", beimÖffnen: anhalten)
         if s.fremdsprache || s.musikstation { nachhören("Vergleich", kontrolle) }
         Text("Das ist deine Einschätzung. Chnobel bewertet deinen Weg hier nicht. Deine Wahl erscheint im Bericht.")
             .font(.callout)

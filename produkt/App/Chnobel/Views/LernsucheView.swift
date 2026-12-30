@@ -952,8 +952,7 @@ private struct NachlesenView: View {
                 }.padding().frame(maxWidth: .infinity, alignment: .leading)
             }
             .onChange(of: blatt.index) {
-                ton.stoppe()
-                tonmeldung = nil
+                musikStoppen()
                 scroll.scrollTo(blatt.jetzt.id, anchor: .top)
                 fokus = blatt.jetzt.id
             }
@@ -968,9 +967,10 @@ private struct NachlesenView: View {
         .privacySensitive()
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
-        .onDisappear { ton.stoppe() }
+        .onDisappear { musikStoppen() }
+        .beiTonunterbruch { musikStoppen() }
         .onChange(of: phase) {
-            if phase != .active { ton.stoppe() }
+            if phase != .active { musikStoppen() }
             if phase == .background {
                 zeichnung = nil
                 papier = UUID()
@@ -989,7 +989,13 @@ private struct NachlesenView: View {
                     originalsprache: stück.fach == .englisch || stück.fach == .franzoesisch,
                     bezeichnung: name) {}
         }
-        Lesefenster(text: seite.text, fach: seite.fach, ort: "nachlesen-" + seite.id)
+        Lesefenster(text: seite.text, fach: seite.fach, ort: "nachlesen-" + seite.id,
+                    beimÖffnen: musikStoppen)
+    }
+
+    private func musikStoppen() {
+        ton.stoppe()
+        tonmeldung = nil
     }
 
     @ViewBuilder private var musik: some View {

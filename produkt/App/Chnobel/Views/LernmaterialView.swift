@@ -560,7 +560,7 @@ struct LernlektionView: View {
             }
             Toggle("Mehr Leseabstand", isOn: $locker)
                 .font(.callout).accessibilityIdentifier("lernen-abstand")
-            Lesefenster(text: lesetext.joined(separator: "\n"), fach: lektion.fach, ort: "lektion")
+            Lesefenster(text: lesetext.joined(separator: "\n"), fach: lektion.fach, ort: "lektion", beimÖffnen: lernstimmen.stoppen)
             if !fremdsprache, let stimme {
                 Button {
                     guard phase == .active else { return }

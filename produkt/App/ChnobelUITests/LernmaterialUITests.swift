@@ -4615,6 +4615,20 @@ final class LernmaterialUITests: XCTestCase {
         tippe("streifen-weiter", app)
         XCTAssertTrue(finde("streifen-position", app).label.contains("Teil 2"))
         XCTAssertTrue(finde("streifen-teil", app).label.contains("Jedes"))
+        tippe("streifen-kurz", app)
+        let abschnitt = finde("streifen-position", app).label
+        XCTAssertTrue(finde("streifen-teil", app).label.contains("Jedes"))
+        tippe("streifen-schliessen", app)
+        XCTAssertEqual(finde("frei-frage", app).label, aufgabe)
+        tippe("lesefenster-kurz", app)
+        XCTAssertEqual(finde("streifen-position", app).label, abschnitt)
+        XCTAssertTrue(finde("streifen-teil", app).label.contains("Jedes"))
+        for (id, wert) in [("streifen-kurz", "1"), ("streifen-gross", "1"),
+                           ("streifen-weit", "0"), ("streifen-luft", "0")] {
+            XCTAssertEqual(finde(id, app).value as? String, wert)
+        }
+        tippe("streifen-kurz", app)
+        XCTAssertTrue(finde("streifen-position", app).label.contains("Teil 2"))
         tippe("streifen-zurueck", app)
         XCTAssertEqual(finde("streifen-teil", app).label, anfang)
         tippe("streifen-schliessen", app)
