@@ -1,5 +1,11 @@
 # Blocker
 
+## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
+
+[Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-291381d.md)
+
+Am 30. Dezember um 10:07:13 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 291381d wurde kein weiterer Mac-Lauf gestartet. Alle 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand sind offen. Entwicklung und unabhängiger Prüfbereich teilen weiterhin einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Alle vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
 
 [Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-63270ea.md)

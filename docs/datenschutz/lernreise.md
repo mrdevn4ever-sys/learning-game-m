@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
+
+[Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-291381d.md)
+
+Die Erklärhilfe verwendet die Art des Entwurfs, das gewählte Auftragswort und die Klassenstufengruppe. Ihr Vorlesetext besteht nur aus festen Anleitungen. Die Funktion speichert weder gesprochene Erklärungen noch Übungsergebnisse im Reiseheft. Die vorhandene lokale Speicherung des Hausblatts bleibt getrennt. Zurückgenommene Striche sind nur auf der offenen Zeichenfläche wiederherstellbar. Eine Rückfrage schützt vor versehentlichem Verlassen und erzeugt keinen neuen Speicherstand. Der Vergleich bei Kurzaufgaben und die Anzeige der Tonversuche verwenden bereits erfasste Angaben. Es gibt keine neue Aufnahme oder Berechtigung.
+
 ## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
 
 [Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-63270ea.md)

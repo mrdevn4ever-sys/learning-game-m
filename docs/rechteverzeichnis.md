@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
+
+[Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-291381d.md)
+
+Die 15 Beispiele, 30 Rückfragen und die Hinweise zum Wechsel zwischen Text und Zeichnung wurden für die Erklärhilfe formuliert. Auch die neu präzisierten Mitteilungen zu Skizzen, Ton und Selbstvergleich verwenden eigene Texte. Es wurden keine zusätzlichen fremden Abbildungen, Aufnahmen oder Aufgaben übernommen. Die unabhängige Prüfung ist offen.
+
 ## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
 
 [Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-63270ea.md)

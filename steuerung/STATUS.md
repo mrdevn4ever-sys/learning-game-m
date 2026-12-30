@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
+
+[Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-291381d.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52727045235) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52727390401) bestanden im ersten Versuch. Darin enthalten sind [2’376 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52727045235/job/163186841420) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52727390401/job/163187995736).
+
+Auf dem Hausaufgabenblatt lässt sich jetzt ein eigener Text, eine Skizze oder beides zusammen erklären. Bei «vergleichen» lautet die Rückfrage in Klasse 1 und 2 «Was ist gleich? Was ist anders?» und ab Klasse 3 «Welche Eigenschaft prüfst du bei beiden Dingen?». Das Kind entscheidet, ob es ein Beispiel anschauen, den Weg anders zeigen oder wieder selbst erklären möchte.
+
+Wer einen Strich zurücknimmt, kann ihn wiederherstellen. Bisher konnte «Schliessen» oder ein Blattwechsel diese Möglichkeit ohne Vorwarnung löschen, wenn das sichtbare Blatt wieder dem Anfang entsprach. Jetzt fragt die App auch in diesem Fall nach. Die Rücknahme allein aktiviert keine Speicherung. Das Gerät speichert weiterhin nur den sichtbaren Stand des Blatts.
+
+Bei einer Kurzaufgabe gibt das Kind eine Antwort ohne Tipp ab, öffnet danach den Tipp und schaut die Vergleichslösung an. Der erste Versuch bleibt als Abgabe ohne Tipp sichtbar. Der zweite Hinweis nennt die Hilfe beim Vergleich. Eine zusätzliche bewertete Antwort entsteht dadurch nicht. Ist die freiwillige Einschätzung zur zweiten Aufgabe noch offen, weist die App vor einem Neubeginn auf die Möglichkeit zum Fortsetzen hin.
+
+Ein Startversuch mit Ton kann scheitern, ein weiterer ohne Bestätigung bleiben. Die Anzeige nennt jetzt beides. Sie unterscheidet auch einen früheren Erfolg von einer noch ungeklärten Anfrage. Der Bericht trennt die Lesefassung und den Ton für jeden Versuch. Aus einer Startmeldung folgt keine Aussage über das Zuhören oder Verstehen.
+
+Am 30. Dezember um 10:07:13 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 291381d wurde kein weiterer Mac-Lauf gestartet. Alle 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand sind offen. Entwicklung und unabhängiger Prüfbereich teilen weiterhin einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Alle vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
 
 [Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-63270ea.md)

@@ -1,0 +1,17 @@
+{
+  "dateien": 361,
+  "nachArt": {
+    "line_string_literal": 31114,
+    "multi_line_string_literal": 16,
+    "raw_string_literal": 184
+  },
+  "nachOrdner": {
+    "produkt/App/Chnobel/": 10071,
+    "produkt/Packages/Sources/": 21243
+  },
+  "offen": 31314,
+  "schema": "c5671dc3525e50f305a5c04341f27a17bcdcbae4",
+  "stand": "291381d32ec0b656323e50484a0f35b21f28cbb9",
+  "standzeit": "2026-12-30T11:04:02+01:00",
+  "zeilenSHA256": "6287450b685ac853fd515f4b50bc9bdefb013174312a677f73c0b101f1efbcc2"
+}

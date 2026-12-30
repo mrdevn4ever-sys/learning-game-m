@@ -1,6 +1,6 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 63270ea die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-63270ea.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-63270ea.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 291381d die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-291381d.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-291381d.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
 
 ## Ablauf
 
@@ -19,7 +19,7 @@ python3 -B -m unittest discover -v -s "$werk"
 python3 -B "$werk/ipad.py" --zweige zweige.txt --offen offen.txt --vorlagen bisher
 ```
 
-Die Standardauswahl ist 63270ea. Für 958524c gilt `--produkt 958524c65a301ca3d6368dc76a0aa25eae0d0587`. Für b61f8d9 gilt `--produkt b61f8d91ab356ec1375c4070b7b742a3a676863f`. Für bbddd3d gilt `--produkt bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5`. Für 35f1d9d gilt `--produkt 35f1d9d04eacead7839d51073be0e43023eddd5a`. Für f829728 gilt `--produkt f829728fb694be15a6850332557081714458d700`. Für a3af9aa gilt `--produkt a3af9aa77acbf4d4545c7fb4367a96de6b8091ea`. Für b80cd9f gilt `--produkt b80cd9f348cbc4855338133341d3cdae556a2119`. Für 7ad8d38 gilt `--produkt 7ad8d38ae41125924b357dac50f223d1d7aa9a64`. Der ältere Stand ist über `--produkt d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881` verfügbar. Eine Probe des einen Stands kann nicht mit der Testreihe des anderen verbunden werden.
+Die Standardauswahl ist 291381d. Für 63270ea gilt `--produkt 63270eae79bf05c5ea47e69e6b8e82dd882e063b`. Für 958524c gilt `--produkt 958524c65a301ca3d6368dc76a0aa25eae0d0587`. Für b61f8d9 gilt `--produkt b61f8d91ab356ec1375c4070b7b742a3a676863f`. Für bbddd3d gilt `--produkt bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5`. Für 35f1d9d gilt `--produkt 35f1d9d04eacead7839d51073be0e43023eddd5a`. Für f829728 gilt `--produkt f829728fb694be15a6850332557081714458d700`. Für a3af9aa gilt `--produkt a3af9aa77acbf4d4545c7fb4367a96de6b8091ea`. Für b80cd9f gilt `--produkt b80cd9f348cbc4855338133341d3cdae556a2119`. Für 7ad8d38 gilt `--produkt 7ad8d38ae41125924b357dac50f223d1d7aa9a64`. Der ältere Stand ist über `--produkt d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881` verfügbar. Eine Probe des einen Stands kann nicht mit der Testreihe des anderen verbunden werden.
 
 In `zweige.txt` stehen alle vorhandenen und geplanten iPad-Diagnosezweige mit `ci/ipad-`, je einer pro Zeile. Auch frühere Läufe gelöschter Zweige und geplante Einzelprüfungen beim Erstellen der Liste berücksichtigen. In `offen.txt` stehen die Laufnummern der noch offenen iPad-Aufträge. Diese Datei ist nur bei nachweislich leerer Warteschlange leer. Im Ordner `bisher` liegt für jeden gelisteten Zweig dessen Workflowdatei aus dem jeweiligen Commit. Für mehrere Fassungen desselben Zweigs alle Fassungen mit verschiedenen Dateinamen ablegen. Der Ordner darf ausschliesslich YAML-Dateien enthalten. Die Prüfung liest pro Datei den Zielzweig unter `on.push.branches`. Bei fehlender Zuordnung, einem unerwarteten Zweig oder einer unlesbaren Datei bricht sie ab. Die Eingaben werden lokal bereitgestellt. Das Programm kann fehlende oder veraltete Einträge nicht selbst feststellen. Vor einem tatsächlichen Start die GitHub-Daten und bereits vorliegende Ergebnisse für dieselben Quellen erneut vergleichen.
 
@@ -27,13 +27,13 @@ Die Standardausgabe bleibt bei offenen Aufträgen, einer fehlenden Zweigliste, e
 
 Der Vergleich berücksichtigt die Ausführungsplattform und die vollständige Schrittfolge mit den festen Referenzen für App und Werkzeuge. Ein bereits vorhandener einzelner Job sperrt die Ausgabe auch bei geändertem Zweig-, Workflow-, Job- und Schrittnamen. Unterschiedliche Befehle, Plattformen und Referenzen erfordern weiterhin eine eigene Beurteilung. Der Vergleich weist keine semantische Gleichheit verschieden formulierter Programme nach. Es gibt keine automatische Verbindung mit GitHub.
 
-## Start und Fehlerauswertung für 63270ea
+## Start und Fehlerauswertung für 291381d
 
 Die [Fehlerspur](../ipadfolgen/startspur.py) gehört zur Gruppenprüfung. HEFTSTART-V1 enthält bei Abbruch, Auslassung oder Fehler höchstens die 36 letzten fest benannten Startschritte. Die Position zählt nach dem Sollinventar der jeweiligen Gruppe, zuerst Speicherfälle und danach Bedienfälle. Eine leere Liste belegt weder einen erfolgreichen Start noch einen Absturz. Manche Testwege erzeugen keine Startmarken.
 
 FEHLERBAUM-V1 enthält bei einem Xcode-Fehlercode die verfügbaren Zähler für das gewählte Gerät und die zugeordneten Positionen. Fehlende, doppelte, unbekannte und übersprungene Einträge werden getrennt ausgewiesen. Der Status im Fehlerbaum ist eine Einzelbeobachtung. Der Job bleibt gesperrt und schreibt keinen Erfolgsbeleg, auch wenn alle enthaltenen Fälle Passed melden. Bei einem Hänger ohne Ergebnisbündel steht nur die letzte beobachtete Startphase zur Verfügung.
 
-## Wiederaufnahme bei 63270ea
+## Wiederaufnahme bei 291381d
 
 Der [Test der Startaufrufe](../ipadfolgen/tippweg.py) prüft die gemeinsame Startfunktion und die Reihenfolge von Aufruf, Startbereitschaft und direktem Tippen. Er setzt testweise jede der 54 Stellen einzeln auf eine ungesicherte Suche zurück. Hinzu kommen vier Veränderungen der gemeinsamen Funktion. Beim ersten Öffnen der leeren Lernreise wird die Klassenauswahl geprüft. Nach einem Neustart darf sich auch eine offene Aufgabe melden. Die Rückwege aus Profilwahl und Schreibblatt starten die App nicht erneut.
 

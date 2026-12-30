@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Hausaufgaben erklären und Hilfen beim Vergleichen erkennen · 30. Dezember 2026
+
+[Produkt 291381d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/291381d32ec0b656323e50484a0f35b21f28cbb9) · [Prüfergebnisse](jahresrueckmeldung-291381d.md)
+
+Auf dem iPad offen. Beide Ausrichtungen, grosse Schrift, Finger, Pencil und VoiceOver einbeziehen.
+
+1. Auf einem leeren Hausaufgabenblatt einen Strich zeichnen und zurücknehmen. Speichern muss gesperrt bleiben. «Schliessen» wählen. Die Rückfrage muss den zurückgenommenen Strich erwähnen. Abbrechen und den Strich wiederherstellen. Den Versuch auch beim Wechsel zum leeren und zum gespeicherten Blatt prüfen. Das Blatt darf sich durch Abbrechen nicht ändern.
+2. Eine Skizze ohne Text anlegen. Die Erklärhilfe öffnen, das Beispiel ansehen, «Anders zeigen» und «Noch einmal selbst erklären» wählen. Die Hinweise müssen verschwinden und die Skizze erhalten bleiben. Danach Text hinzufügen und die Aufforderung zum Abdecken des Bilds prüfen. Den Anzeigewechsel auch beim Öffnen einer anderen Fassung und beim Zurückkehren aus einer Pause testen.
+3. «Vergleichen» in Klasse 1 und 4 wählen. Beide Rückfragen prüfen. In der Erklärhilfe dürfen nur feste Anleitungen vorgelesen werden. Beim Schliessen den Ton und die Rückkehr des Fokus prüfen. Ohne Stimme müssen alle Hinweise lesbar bleiben.
+4. Eine Kurzaufgabe zuerst ohne Tipp unpassend beantworten, dann den Tipp und das Vorlesen anfordern und selbst vergleichen. Den ersten Versuch mit dem Vergleich in der Aufgabe, im Verlauf und im freigegebenen Teilbericht abgleichen. Die freiwillige Rückmeldung offen lassen und vor dem erneuten Beginn den Hinweis auf das Fortsetzen prüfen.
+5. Beim Sprachauftrag einen Tonstart und eine zweite Anfrage ohne Rückmeldung prüfen. Die Lesefassung erst beim zweiten Versuch öffnen. Beide Versuche im vollständigen und im ausgewählten Bericht vergleichen. Einen Start nie als Nachweis des Zuhörens werten.
+
 ## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
 
 [Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](jahresrueckmeldung-63270ea.md)
