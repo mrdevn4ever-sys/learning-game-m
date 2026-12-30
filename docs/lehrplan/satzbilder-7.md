@@ -1,6 +1,6 @@
 # Unterwegs · Sätze und Bilder
 
-[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt bf8c8ae](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bf8c8aee7d7859d2d89161d4d85f3b441e200e7c)
+[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7)
 
 Welche dieser sechs Möglichkeiten passt? Nenne sie oder zeige auf ihr Bild.
 
