@@ -1,0 +1,333 @@
+{
+  "produkt": "da9fc87832df9e042101024f0afab0e95f0d5dd5",
+  "baum": "d28de049fe175d2302c3fb2424ad101795f33a2f",
+  "produktverzeichnis": "c9c3adea09e1744286cc00fd688d6520c44e8b0a",
+  "vorher": "690c841a30f42ab1838a4a928c063d8c57cb2e6f",
+  "werkzeug": "8de6a1b1fff6a5f659f92e068c60f75b5ec869b9",
+  "vorlagen": "d40314b6db28567056c1a63e2a60bc27c620786b",
+  "zugang": {
+    "zeit": "2026-12-30T15:38:37.513Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T15:38:37.513Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ],
+      "schutz": "unbestätigt",
+      "umgebung": "unbestätigt",
+      "signiernamen": "unbestätigt"
+    }
+  },
+  "freigabe": false,
+  "unabhängigeAbnahme": false,
+  "signiert": false,
+  "hochgeladen": false,
+  "neueLäufe": 0,
+  "aktiverAuftrag": {
+    "standAm": "2026-12-30T15:39:20.769Z",
+    "nummer": 52764742965,
+    "job": 163314184757,
+    "geprüft": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "workflow": "95b002e71b48985c48073953a2719d5cbdb9690f",
+    "schritt": 10,
+    "status": "in_progress"
+  },
+  "vorzählung": {
+    "vorher": 2762,
+    "gesamt": 2777,
+    "packages": 2454,
+    "swiftdata": 57,
+    "ui": 266,
+    "sha256": "06465b2f8cdcd73dac00dba9c44beddfd5410f882591ee119214949fae1296c1",
+    "eingaben": 214,
+    "offiziellesInventar": false,
+    "swiftAusgeführt": false,
+    "neueTests": [
+      {
+        "definitionSha256": "583a01dc2f5f24a6d01a1bdd76b2cab064c0f9db1e6df5bc486075bd229115c0",
+        "file": "produkt/Packages/Tests/TaskEngineTests/BuchfreigabeTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.BuchfreigabeTests.abbruchWiderruftDateikopienTrotzNeuerEntsperrung",
+        "module": "TaskEngineTests",
+        "name": "abbruchWiderruftDateikopienTrotzNeuerEntsperrung",
+        "suite": "BuchfreigabeTests",
+        "testId": "BuchfreigabeTests.abbruchWiderruftDateikopienTrotzNeuerEntsperrung"
+      },
+      {
+        "definitionSha256": "6e490aa181134d1020c2e29f8bf7ebe2b7138e1621b2f72db29e560a07cedfbe",
+        "file": "produkt/Packages/Tests/TaskEngineTests/BuchfreigabeTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.BuchfreigabeTests.abgelaufeneSitzungErlaubtKeineUebergabeAuchOhneAbbruch",
+        "module": "TaskEngineTests",
+        "name": "abgelaufeneSitzungErlaubtKeineUebergabeAuchOhneAbbruch",
+        "suite": "BuchfreigabeTests",
+        "testId": "BuchfreigabeTests.abgelaufeneSitzungErlaubtKeineUebergabeAuchOhneAbbruch"
+      },
+      {
+        "definitionSha256": "c689ecc4e2d84f4bbec0df7e0b66662547deaa111652a8ddc18434a47c6b68e0",
+        "file": "produkt/Packages/Tests/TaskEngineTests/BuchfreigabeTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.BuchfreigabeTests.dieselbeAnfrageGibtUnterGleichzeitigenAntwortenNurEineSitzungFrei",
+        "module": "TaskEngineTests",
+        "name": "dieselbeAnfrageGibtUnterGleichzeitigenAntwortenNurEineSitzungFrei",
+        "suite": "BuchfreigabeTests",
+        "testId": "BuchfreigabeTests.dieselbeAnfrageGibtUnterGleichzeitigenAntwortenNurEineSitzungFrei"
+      },
+      {
+        "definitionSha256": "93126e47c153b41ac7f8770c561aaafb13546a89d591a0be00f9e8f966543411",
+        "file": "produkt/Packages/Tests/TaskEngineTests/BuchfreigabeTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.BuchfreigabeTests.kopierteOffeneAnfrageVerliertAuchDieSpaeteBestaetigung",
+        "module": "TaskEngineTests",
+        "name": "kopierteOffeneAnfrageVerliertAuchDieSpaeteBestaetigung",
+        "suite": "BuchfreigabeTests",
+        "testId": "BuchfreigabeTests.kopierteOffeneAnfrageVerliertAuchDieSpaeteBestaetigung"
+      },
+      {
+        "definitionSha256": "ed77d4ccb3a1639b706a41af6b5d17d3d7abc9a1c154e49ae842260fa62a4685",
+        "file": "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.ElternberichtTests.widerrufSperrtAlteLeseExportUndLoeschauftraegeSofort",
+        "module": "TaskEngineTests",
+        "name": "widerrufSperrtAlteLeseExportUndLoeschauftraegeSofort",
+        "suite": "ElternberichtTests",
+        "testId": "ElternberichtTests.widerrufSperrtAlteLeseExportUndLoeschauftraegeSofort"
+      },
+      {
+        "definitionSha256": "ae3ed0aaa5de90c3d8b3e2cae8debf5171f7e23b2e5f3c0656a8f84bf2fdab2f",
+        "file": "produkt/Packages/Tests/TaskEngineTests/LegewegZeitTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.LegewegZeitTests.vorschauDerZuggeschichteErstNachEinerPassendenAbgabe",
+        "module": "TaskEngineTests",
+        "name": "vorschauDerZuggeschichteErstNachEinerPassendenAbgabe",
+        "suite": "LegewegZeitTests",
+        "testId": "LegewegZeitTests.vorschauDerZuggeschichteErstNachEinerPassendenAbgabe"
+      },
+      {
+        "definitionSha256": "ae0d2c48340155f98288d58a01659a5d2275522fc889cbe01d9c4c2855f5794b",
+        "file": "produkt/Packages/Tests/TaskEngineTests/QuellenfragenTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.QuellenfragenTests.einzelneBitteBleibtAnDerVollstaendigenLesefrage",
+        "module": "TaskEngineTests",
+        "name": "einzelneBitteBleibtAnDerVollstaendigenLesefrage",
+        "suite": "QuellenfragenTests",
+        "testId": "QuellenfragenTests.einzelneBitteBleibtAnDerVollstaendigenLesefrage"
+      },
+      {
+        "definitionSha256": "11ad0abd4686e886b8af90d3b8e4053a1a957adecc4360ae7195663ebbd8c096",
+        "file": "produkt/Packages/Tests/TaskEngineTests/QuellenfragenTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.QuellenfragenTests.ersatzschreibungLaesstZahlenVerneinungenUndZweiteFragenUnberuehrt",
+        "module": "TaskEngineTests",
+        "name": "ersatzschreibungLaesstZahlenVerneinungenUndZweiteFragenUnberuehrt",
+        "suite": "QuellenfragenTests",
+        "testId": "QuellenfragenTests.ersatzschreibungLaesstZahlenVerneinungenUndZweiteFragenUnberuehrt"
+      },
+      {
+        "definitionSha256": "05ea8264e9f51fe7fa907dee8832f18577b1f7440dd84c65e28a8cbc004e3011",
+        "file": "produkt/Packages/Tests/TaskEngineTests/QuellenfragenTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.QuellenfragenTests.tastaturOhneUmlauteFuehrtErstZurWahlDerLesefrage",
+        "module": "TaskEngineTests",
+        "name": "tastaturOhneUmlauteFuehrtErstZurWahlDerLesefrage",
+        "suite": "QuellenfragenTests",
+        "testId": "QuellenfragenTests.tastaturOhneUmlauteFuehrtErstZurWahlDerLesefrage"
+      },
+      {
+        "definitionSha256": "96f0707746e0cab8ecddc22aee0554ee4eaeb34585d9f7985a6d670b6d038dd8",
+        "file": "produkt/Packages/Tests/TaskEngineTests/ReisezeitTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.ReisezeitTests.eingabeWartetAufReservierungUndEndetGenauAnDerZeitgrenze",
+        "module": "TaskEngineTests",
+        "name": "eingabeWartetAufReservierungUndEndetGenauAnDerZeitgrenze",
+        "suite": "ReisezeitTests",
+        "testId": "ReisezeitTests.eingabeWartetAufReservierungUndEndetGenauAnDerZeitgrenze"
+      },
+      {
+        "definitionSha256": "b773e612a0a576529eed3fbcc380d2b2f5fcf98f03e6ce5888dd2d5d903ccbd5",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WiederblickTests.anstehendeKartenVerbergenDieAntwortUndWechselnDieRichtung",
+        "module": "TaskEngineTests",
+        "name": "anstehendeKartenVerbergenDieAntwortUndWechselnDieRichtung",
+        "suite": "WiederblickTests",
+        "testId": "WiederblickTests.anstehendeKartenVerbergenDieAntwortUndWechselnDieRichtung"
+      },
+      {
+        "definitionSha256": "14a27c1d8fb20f03820bf2fae6823347517e1db58a6bf96e56e1beaef8a2fc6b",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WiederblickTests.kommendeLektionschecksBleibenBeiKlasseFachUndKanton",
+        "module": "TaskEngineTests",
+        "name": "kommendeLektionschecksBleibenBeiKlasseFachUndKanton",
+        "suite": "WiederblickTests",
+        "testId": "WiederblickTests.kommendeLektionschecksBleibenBeiKlasseFachUndKanton"
+      },
+      {
+        "definitionSha256": "f6df89a34e0f95dc9a95efff3043e51b48daafb8f17d700b8596df5b135c6795",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WiederblickTests.nurBelegteTermineAuchBeiFrueherStationUndEigenerWerkstatt",
+        "module": "TaskEngineTests",
+        "name": "nurBelegteTermineAuchBeiFrueherStationUndEigenerWerkstatt",
+        "suite": "WiederblickTests",
+        "testId": "WiederblickTests.nurBelegteTermineAuchBeiFrueherStationUndEigenerWerkstatt"
+      },
+      {
+        "definitionSha256": "445f30adde9711a6b0430c10ffc458b7d94e95d0338d4f9559d39f7a46944a97",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WiederblickTests.offeneUndFaelligeTageszieleSindKeineVorschau",
+        "module": "TaskEngineTests",
+        "name": "offeneUndFaelligeTageszieleSindKeineVorschau",
+        "suite": "WiederblickTests",
+        "testId": "WiederblickTests.offeneUndFaelligeTageszieleSindKeineVorschau"
+      },
+      {
+        "definitionSha256": "6840b22491667006e96f6e6f699a81d854d0b22f1d686d41d2e7d6a5acc764f5",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WiederblickTests.offenesSatzpaarBietetKeinenTerminVorDemAbschluss",
+        "module": "TaskEngineTests",
+        "name": "offenesSatzpaarBietetKeinenTerminVorDemAbschluss",
+        "suite": "WiederblickTests",
+        "testId": "WiederblickTests.offenesSatzpaarBietetKeinenTerminVorDemAbschluss"
+      }
+    ]
+  },
+  "gruppen": {
+    "ui": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      18,
+      17,
+      15
+    ],
+    "swiftdata": [
+      13,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "unverändert": 323
+  },
+  "lokalePrüfung": {
+    "musik": 22,
+    "satzbau": 6,
+    "lückensätze": 5,
+    "sprache": 14,
+    "tageswege": 8,
+    "textinventar": 7,
+    "jahresangaben": 7,
+    "lernzugang": 4,
+    "registrierung": 5,
+    "ipadfolgenMitVorzählungUndNachgebildetenErgebnissen": 138,
+    "sammelprobe": 105,
+    "gestalten": 20,
+    "fortsetzung": 2
+  },
+  "gesamtPython": 343,
+  "vorlagensummen": {
+    "steuerung/werkzeuge/lernreise/ipadfolgen/vorlagen/start-da9fc87.yml": "129bae2bd10e264fd49edb2a2a7b00fda4167ea60cf7bf2e863546bddfb96bf0",
+    "steuerung/werkzeuge/lernreise/ipadfolgen/vorlagen/ipad-da9fc87.yml": "06898f74aecf04adbd7d6d9a32dc2ea23c3696b1126f473c6f7c92e494c25467",
+    "steuerung/werkzeuge/lernreise/sammelprobe/vorlagen/lernheft-da9fc87.yml": "01c3860e5a0a73fdc7c4ae34746358932da0c5cd68a7c0ef653d03cf0097a4fc"
+  },
+  "gitAuswahl": {
+    "produkt": 344,
+    "werkzeug": 398,
+    "vorlagen": 75
+  },
+  "aufgabenansicht": [
+    70,
+    951,
+    99
+  ],
+  "reiseheft": 9,
+  "gestalten": [
+    {
+      "code": "BG.1.A.2.2c",
+      "titel": "Wolken auf Wanderschaft",
+      "felder": [
+        "auftrag"
+      ]
+    },
+    {
+      "code": "TTG.2.B.1.4d",
+      "titel": "Das langsame Karussell",
+      "felder": [
+        "beispiel"
+      ]
+    },
+    {
+      "code": "TTG.2.D.1.1a",
+      "titel": "Berge aus zwei Rissen",
+      "felder": [
+        "auftrag"
+      ]
+    },
+    {
+      "code": "TTG.2.D.1.4a",
+      "titel": "Ein Teppich für das Puppenhaus",
+      "felder": [
+        "beispiel"
+      ]
+    },
+    {
+      "code": "TTG.2.D.1.5a",
+      "titel": "Spuren einer Schwammstadt",
+      "felder": [
+        "beispiel"
+      ]
+    },
+    {
+      "code": "TTG.2.E.1.2a",
+      "titel": "Stopp vor der Linie",
+      "felder": [
+        "ideen"
+      ]
+    }
+  ],
+  "lesefragen": {
+    "fragen": 360,
+    "höflich": 1080,
+    "tastatur": 472,
+    "mitUmlaut": 212
+  }
+}

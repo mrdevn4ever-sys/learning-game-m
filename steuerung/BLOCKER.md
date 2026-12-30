@@ -1,5 +1,13 @@
 # Blocker
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../docs/lehrplan/uebungszeiten-da9fc87.md)
+
+Für da9fc87 fehlen die offizielle Swift-Messung, die Ausführung der Paket- und iPad-Tests sowie die Integration. Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) betrifft einen anderen App-Stand. Die lokale Eingabe dieser offenen Laufnummer verhinderte eine weitere Ausgabe.
+
+Der verfügbare GitHub-Zugang besitzt Schreibrechte in beiden Projekten. Die Trennung der Prüfrechte ist damit nicht belegt. Signierberechtigung und App-Store-Connect-Zuordnung sind unbestätigt. Für diesen Stand liegt kein verarbeiteter interner TestFlight-Build vor.
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../docs/lehrplan/sprachkarten-113d2ad.md)

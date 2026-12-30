@@ -1,5 +1,11 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../../../../docs/lehrplan/uebungszeiten-da9fc87.md)
+
+Der [Plan](plan.py) für da9fc87 verwendet 2’454 Paket-, 57 native und 266 UI-Definitionen. Die 323 Gerätefälle blieben in denselben zwölf Gruppen. 138 lokale Prüfungen mit eingesetzter Vorzählung und nachgebildeten Ergebnissen bestanden. Die [Startvorlage](vorlagen/start-da9fc87.yml) und die [zwölf Gruppen](vorlagen/ipad-da9fc87.yml) sind inaktiv.
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../../../../docs/lehrplan/sprachkarten-113d2ad.md)

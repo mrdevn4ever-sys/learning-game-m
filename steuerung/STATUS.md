@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../docs/lehrplan/uebungszeiten-da9fc87.md)
+
+Der nächste bekannte Übungstermin ist sichtbar und hörbar. Der Elternzugang widerruft ausgehändigte Kopien derselben Freigabe. Die Suche verarbeitet höfliche Fragen und bietet Umlautvarianten zur Bestätigung an. Sechs Aufgaben zu Gestalten und Technik wurden korrigiert.
+
+343 lokale Python-Tests bestanden. Die Vorzählung enthält zusätzlich 15 Pakettests. Die 323 Gerätefälle behalten ihre Einteilung. Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) lief um 15.39 Uhr UTC. Vor einem weiteren iPad-Auftrag den Abschluss und die tatsächlichen Schrittbefunde prüfen. Für da9fc87 sind alle [13 Kriterien](../docs/lehrplan/abnahme.md) offen.
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../docs/lehrplan/sprachkarten-113d2ad.md)

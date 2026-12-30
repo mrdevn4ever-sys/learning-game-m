@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](uebungszeiten-da9fc87.md)
+
+1. Je einen Lektionscheck, ein Satzpaar und eine Wortkarte anlegen. Den nächsten Termin mit und ohne Fachfilter lesen und vorlesen lassen. Die App vor dem Termin in den Hintergrund schicken. Nach der Rückkehr muss die inzwischen fällige Übung erreichbar sein. Prüfen, ob ein offener zweiter Satz seine Lösung verdeckt hält.
+2. Den Elternbericht öffnen und eine Datei vorbereiten. Vor der Übernahme abbrechen und erneut entsperren. Die alte Übergabe muss abgelehnt werden. Mit neuer Auswahl einen Export innerhalb der Frist versuchen. Separat den Ablauf während der Systemabfrage und den Wechsel der Figur prüfen.
+3. Eine Kinderantwort genau am Ende des Zeitlimits versuchen. In der nächsten Sitzung nur die vor Ablauf angenommenen Abgaben erwarten. Eine angefangene Sicherung muss vollständig lesbar bleiben.
+4. Die Mondfrage mit «Bitte,» und «zurueck» eingeben. Vor der Bestätigung der Tastaturvariante darf kein Quellenurteil erscheinen. Das Beispiel mit Verneinung und angehängter Frage wiederholen.
+5. Die sechs aufgeführten Gestaltungsaufträge mit Material erproben und unklare Handlungsfolgen festhalten.
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](sprachkarten-113d2ad.md)

@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 113d2ad die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-113d2ad.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-113d2ad.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand da9fc87 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-da9fc87.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-da9fc87.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../../../../docs/lehrplan/uebungszeiten-da9fc87.md)
+
+Die [neun Einstiege](../ipadfolgen/vorlagen/start-da9fc87.yml) und die [zwölf Gruppen](../ipadfolgen/vorlagen/ipad-da9fc87.yml) sind an da9fc87 und 8de6a1b gebunden. Die lokale Kombination umfasst 15 Jobs mit 63 Shellprogrammen. 105 lokale Tests bestanden. Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) verhinderte bei der Gegenprobe die Ausgabe einer neuen Diagnose.
 
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 

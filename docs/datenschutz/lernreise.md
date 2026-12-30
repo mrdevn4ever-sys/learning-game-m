@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](../lehrplan/uebungszeiten-da9fc87.md)
+
+Der gemeinsame Widerruf einer Anfrage, Sitzung und ihrer Aufträge besteht nur im Speicher. Das Schliessen erfasst auch eine noch nicht gelesene Dateikopie. Bereits vom System übernommene Dateien können ausserhalb der App verbleiben. Der nächste Übungstermin wird lokal aus dem jeweiligen Heft abgeleitet. Die Suche nach Umlautvarianten legt keine neue Suchhistorie an.
+
+Die App prüft vor einer neuen Lernaktion die aktive Figur, den Pfad und die Lernzeit. Das Verhalten bei Systemdialog, Fristablauf, Hintergrundwechsel und Wechsel der Figur bleibt auf dem iPad zu prüfen.
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../lehrplan/sprachkarten-113d2ad.md)

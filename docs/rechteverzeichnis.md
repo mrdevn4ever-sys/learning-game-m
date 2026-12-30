@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](lehrplan/uebungszeiten-da9fc87.md)
+
+Sechs eigene Gestaltungs- und Technikaufträge mit präzisierten Beispielen und Ideen sowie eigene Formulierungen für Vorschau und Gegenproben. Die Lesefragen und Quellen blieben gleich. Keine zusätzlichen fremden Medien oder Stimmen. Die unabhängige Prüfung steht aus.
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](lehrplan/sprachkarten-113d2ad.md)

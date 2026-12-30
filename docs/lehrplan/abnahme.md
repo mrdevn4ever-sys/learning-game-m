@@ -1,5 +1,27 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Übungszeiten und Elternzugang · 30. Dezember 2026
+
+[App da9fc87](https://github.com/mrdevn4ever-sys/learning-game-m/commit/da9fc87832df9e042101024f0afab0e95f0d5dd5) · [Änderungen und Prüfungen](uebungszeiten-da9fc87.md)
+
+Alle 13 Kriterien bleiben offen. Die folgenden Beobachtungen stammen aus der Entwicklung.
+
+| Nr. | Befund | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | 95 Gestaltungsstationen abgeglichen, sechs präzisiert. | Fachliche Tiefe und Lehrplanbezug aller Bereiche unabhängig prüfen. |
+| 2 | Die Vorschau nennt Fach, Thema, Art und Zeit der nächsten Übung. | Rückmeldungen in allen Anzeigen und Unterbrechungen vergleichen. |
+| 3 | Tastaturvarianten der Lesefragen erfordern eine Bestätigung. | Alle unbelegten und mehrdeutigen Fragen prüfen. |
+| 4 | 343 lokale Python-Tests bestanden. Vorzählung mit 2’777 Definitionen. | Offizielle Messung und Ausführung aller Pflichtprüfungen am selben Produkt. |
+| 5 | Sechs neue Gegenproben erkennen die früheren Widersprüche. | Beide Fehlerrichtungen verdeckt prüfen. |
+| 6 | Der getrennte Vergleich erkannte 95 vertauschte Lösungsschlüssel. | Unabhängige Kontrolle von Anzeige und manipulierten Kandidaten. |
+| 7 | Handschrifttests im Bestand erhalten. | Verdeckte Erkennungsprüfung je Gruppe und am Gerät. |
+| 8 | Der Übungsausblick ist Teil der vorgelesenen Übersicht. | VoiceOver, Zeitwechsel, Bedienungsarten und Audits auf dem iPad. |
+| 9 | Der Abbruch entzieht vorbereiteten Aufträgen die Freigabe. | Wiederherstellung, Löschung, Zeitgrenzen und Offlinebetrieb am Gerät. |
+| 10 | [Datenfluss](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) ergänzt. | Unabhängige Prüfung von Datenschutz und Kinderkategorie. |
+| 11 | Gemeinsamer Schreibzugang beider Projekte. | Getrennte Berechtigungen und erneute unabhängige Prüfung. |
+| 12 | Gestaltungsdaten, eingebettete Fassungen und Lesefragen verglichen. | Beleginventar für alle Medien und Berichte. |
+| 13 | Kein Upload von da9fc87. | Signierung und bestätigte Verarbeitung des internen Builds. |
+
 ## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
 
 [App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](sprachkarten-113d2ad.md)
