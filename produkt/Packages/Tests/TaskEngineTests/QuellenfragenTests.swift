@@ -447,7 +447,7 @@ struct QuellenfragenTests {
             #expect(tipps.count == 1)
             geprüft += 1
         }
-        #expect(geprüft == 120 && ergänzt == 28)
+        #expect(geprüft == 120 && ergänzt == 120)
     }
 
     @Test func lesefrageMitDreherErstNachBestaetigungBeantworten() throws {

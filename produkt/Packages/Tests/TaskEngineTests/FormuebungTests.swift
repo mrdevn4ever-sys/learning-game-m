@@ -136,6 +136,69 @@ struct FormuebungTests {
         }
     }
 
+    @Test func satzendeAbstandUndGrossschreibungBleibenOffen() throws {
+        let f = try #require(Freifrage.finden("deutsch-5-bezug-v1"))
+        let muster = "Wir warten, weil der Bus Verspätung hat."
+        let allgemein = try #require(f.eingabehinweis("Ein anderer Satz"))
+        for (eingabe, ort) in [
+            ("Wir warten, weil der Bus Verspätung hat", "Schau auf das Satzende"),
+            ("Wir warten, weil der Bus Verspätung hat?", "Schau auf das Satzende"),
+            ("wir warten, weil der Bus Verspätung hat.", "ersten Buchstaben"),
+            ("Wir warten, weil der bus Verspätung hat.", "Nomen"),
+            ("Wir warten , weil der Bus Verspätung hat.", "vor dem Komma"),
+            ("Wir warten,weil der Bus Verspätung hat.", "nach dem Komma"),
+            ("Wir warten, weil der Bus Verspätung hat .", "vor dem Punkt"),
+            ("Wir warten, weil der  Bus Verspätung hat.", "einziges Leerzeichen")
+        ] {
+            let tipp = try #require(f.eingabehinweis(eingabe))
+            #expect(tipp.contains(ort) && !tipp.contains(muster) && !tipp.contains(eingabe))
+            #expect(f.prüfen(eingabe) == .offen)
+            #expect(f.eingabehinweis("Nicht " + eingabe) == allgemein)
+        }
+        #expect(f.eingabehinweis(muster) == nil)
+        #expect(f.eingabehinweis("Wir warten weil, der Bus Verspätung hat.") == nil)
+        #expect(f.eingabehinweis("Wir warten, weil der Bus keine Verspätung hat") == allgemein)
+        #expect(f.eingabehinweis("Mein Name ist X. " + muster) == nil)
+    }
+
+    @Test func lampenReihePrueftDieFormOhneVerratDerSchaltfolge() throws {
+        let f = try #require(Freifrage.finden("informatik-4-pixel-v2"))
+        for (eingabe, ort) in [("101", "weniger Ziffern"), ("1 0", "weniger Ziffern"),
+                              ("0 1 0 1", "Abstände"), ("1 0 1 0", "Abstände"),
+                              ("0121", "beiden Ziffern"), ("0002", "beiden Ziffern")] {
+            let tipp = try #require(f.eingabehinweis(eingabe))
+            #expect(tipp.contains(ort) && !tipp.contains("0101") && !tipp.contains(eingabe))
+            #expect(f.prüfen(eingabe) == .offen)
+        }
+        #expect(f.eingabehinweis("0101") == nil && f.eingabehinweis("1010") == nil)
+        #expect(f.eingabehinweis("01010") == nil)
+        #expect(f.eingabehinweis("1 oder 0") == f.eingabehinweis("Unklar"))
+        #expect(f.eingabehinweis("Ich habe Angst. 101") == nil)
+    }
+
+    @Test func schleifenHinweisZaehltAlsHilfeUndNieAlsAbgabe() throws {
+        for ort in Reisekanton.allCases {
+            var h = Freiheft()
+            let b = try öffnen(&h, "informatik-6-schleifen-v1", ort: ort)
+            let f = b.frage
+            for (eingabe, stelle) in [("rrrKAuu", "mitten"), ("rrrkauuu", "mitten"),
+                                      ("RRR KA UU", "Leerstellen"), ("RRR KA UUU", "Leerstellen")] {
+                let tipp = try #require(f.eingabehinweis(eingabe))
+                #expect(tipp.contains(stelle) && !tipp.contains(eingabe) && !tipp.contains("RRRKAUU"))
+                #expect(f.prüfen(eingabe) == .offen)
+            }
+            #expect(f.eingabehinweis("nicht RRR KA UU") == f.eingabehinweis("Unklar"))
+            #expect(f.eingabehinweis("RRRKAUU") == nil && f.eingabehinweis("RRRKAUUU") == nil)
+            let t = try weiter(&h, b, .formhinweisV1)
+            #expect(t.formhinweis && t.abgaben.isEmpty && !t.fertig)
+            let gut = try befund(f, "RRRKAUU")
+            let ende = try weiter(&h, t, .abgeben(gut))
+            let a = try #require(ende.abgaben.first)
+            #expect(ende.fertig && ende.abgaben.count == 1 && a.befund.passt)
+            #expect(a.formhinweis && !a.ohneHilfe && !ende.bericht.contains("rrrKAuu"))
+        }
+    }
+
     @Test func lesartUnterscheidetLeerstellenGrossbuchstabenUndKomma() throws {
         for (id, wort) in [("informatik-4-pixel-v2", "Leerstelle"),
                            ("informatik-6-schleifen-v1", "gross B"),

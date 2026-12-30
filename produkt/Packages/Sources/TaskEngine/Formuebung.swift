@@ -184,6 +184,7 @@ public extension Freifrage {
             if geforderteZiffern != nil { return "Prüfe die Anzahl der Ziffern und lass andere Zeichen weg." }
             return "Lies noch einmal, was die Zahl angeben soll. In das Feld gehören bis zu vier Ziffern."
         case .genau:
+            if let tipp = abschrifthinweis(wert) { return tipp }
             switch id {
             case "deutsch-2-nomen-zusatz":
                 return "Prüfe den Wortanfang und schau nach, ob nach dem Nomen noch ein Zeichen steht."
@@ -210,5 +211,63 @@ public extension Freifrage {
             }
             return "Prüfe an einem anderen Beispiel, wie kurz oder lang die gesuchte Antwort sein soll."
         }
+    }
+
+    // Erst nach Schreibschutz und regulärem Vergleich. Geänderte Abstände
+    // oder Buchstaben dienen nur der Wahl eines Hinweises. Die eigentliche
+    // Eingabe bleibt offen und wird weder ersetzt noch als Abgabe gewertet.
+    private func abschrifthinweis(_ wert: String) -> String? {
+        guard let v = Antwortspur.vorgaben[id], v.art == .genau, let muster = v.passend.first else { return nil }
+        switch id {
+        case "deutsch-5-bezug-v1":
+            if muster.hasSuffix(".") && (wert == String(muster.dropLast()) ||
+                ((wert.last == "!" || wert.last == "?") && wert.dropLast() == muster.dropLast())) {
+                return "Schau auf das Satzende. Welches Zeichen verlangt der Auftrag nach dem letzten Wort?"
+            }
+            if wert.lowercased() == muster.lowercased() {
+                if wert.dropFirst() == muster.dropFirst() {
+                    return "Vergleiche den ersten Buchstaben mit der Vorlage. Wie beginnt ein Satz?"
+                }
+                return "Vergleiche die grossen und kleinen Buchstaben Wort für Wort mit der Vorlage. Auch mitten im Satz beginnen Nomen gross."
+            }
+            let einfach = wert.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            if einfach == muster {
+                return "Prüfe die Abstände zwischen den Wörtern. Ein einziges Leerzeichen genügt."
+            }
+            if einfach.replacingOccurrences(of: " ,", with: ",") == muster {
+                return "Prüfe den Abstand vor dem Komma. Es schliesst direkt an das Wort davor an."
+            }
+            if einfach.replacingOccurrences(of: ",", with: ", ") == muster {
+                return "Schau auf den Abstand nach dem Komma. Vor dem nächsten Wort braucht es ein Leerzeichen."
+            }
+            if einfach.replacingOccurrences(of: " .", with: ".") == muster {
+                return "Schau auf den Abstand vor dem Punkt. Der Punkt gehört direkt an das letzte Wort."
+            }
+        case "informatik-4-pixel-v2":
+            let zeichen = wert.filter { !$0.isWhitespace }
+            guard zeichen.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
+            if zeichen.contains(where: { $0 != "0" && $0 != "1" }) {
+                return "Für jede Lampe gibt es zwei Möglichkeiten. Welche beiden Ziffern stehen im ersten Satz für an und aus?"
+            }
+            if zeichen.count < 4 {
+                return "Du hast weniger Ziffern als Lampen. Zeige auf jede Lampe und zähle mit. Auch eine dunkle Lampe braucht eine Stelle."
+            }
+            if zeichen.count == 4 && zeichen != wert {
+                return "Prüfe die Abstände zwischen den Ziffern. Schreibe die vier Stellen für die Lampen direkt nebeneinander."
+            }
+        case "informatik-6-schleifen-v1":
+            let buchstaben = wert.filter { !$0.isWhitespace }
+            guard buchstaben.allSatisfy({ $0.isASCII && $0.isLetter }) else { return nil }
+            let gross = buchstaben.uppercased()
+            guard v.passend.contains(gross) || v.abweichend.contains(gross) else { return nil }
+            if wert != buchstaben {
+                return "Schau auf die Anzeige. Die Grossbuchstaben stehen direkt nebeneinander. Prüfe die Leerstellen in deiner Eingabe."
+            }
+            if buchstaben != gross {
+                return "Vergleiche die Buchstaben mit denen im Auftrag. Auch mitten in der Anzeige brauchst du Grossbuchstaben."
+            }
+        default: break
+        }
+        return nil
     }
 }

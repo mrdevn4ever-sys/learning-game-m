@@ -3122,38 +3122,24 @@ private struct Wiederleiste: View {
 
 /// Auch in einem schmalen Fenster gibt es nur eine vertikale Scrollfläche.
 /// Die grösste natürliche Höhe einer Zeile bestimmt den Abstand zur nächsten.
-private struct Reiseraster: Layout {
+struct Reiseraster: Layout {
     let gross: Bool
     var minimum: CGFloat = 224
-    private var lücke: CGFloat { 12 }
+    var heft = false
 
-    private func zeilen(_ breite: CGFloat, _ felder: Subviews) -> (CGSize, [CGRect]) {
-        let w = breite.isFinite ? max(breite, 1) : minimum
-        let n = gross ? 1 : min(3, max(1, Int(min(3, (w + lücke) / (minimum + lücke)))))
-        let spalten = min(n, max(felder.count, 1))
-        let platz = (w - CGFloat(spalten - 1) * lücke) / CGFloat(spalten)
-        let wunsch = ProposedViewSize(width: platz, height: nil)
-        var rahmen = [CGRect]()
-        var y: CGFloat = 0
-        for start in stride(from: 0, to: felder.count, by: spalten) {
-            let ende = min(felder.count, start + spalten)
-            let höhe = (start..<ende).map { felder[$0].sizeThatFits(wunsch).height }.max() ?? 0
-            if start > 0 { y += lücke }
-            for i in start..<ende {
-                let x = CGFloat(i - start) * (platz + lücke)
-                rahmen.append(CGRect(x: x, y: y, width: platz, height: höhe))
-            }
-            y += höhe
+    private func zeilen(_ breite: CGFloat?, _ felder: Subviews) -> (grösse: CGSize, rahmen: [CGRect]) {
+        let art: Reisefelder.Art = heft ? .heft : .lernreise(minimum: minimum)
+        return Reisefelder.messen(art, breite: breite, gross: gross, anzahl: felder.count) { i, platz in
+            felder[i].sizeThatFits(ProposedViewSize(width: platz, height: nil)).height
         }
-        return (CGSize(width: w, height: y), rahmen)
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        zeilen(proposal.width ?? minimum, subviews).0
+        zeilen(proposal.width, subviews).grösse
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        let rahmen = zeilen(bounds.width, subviews).1
+        let rahmen = zeilen(bounds.width, subviews).rahmen
         for i in subviews.indices {
             let feld = rahmen[i]
             subviews[i].place(at: CGPoint(x: bounds.minX + feld.minX, y: bounds.minY + feld.minY),

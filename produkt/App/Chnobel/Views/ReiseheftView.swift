@@ -124,7 +124,6 @@ struct ReiseheftView: View {
     @State private var loaded = false
     @State private var basis: URL?
     @State private var erstmalsAktiv = false
-    @State private var tafel = Hefttafel(breite: 0, grosseSchrift: false)
     @State private var ladeID = UUID()
     private var ladeauftrag: UUID? {
         !loaded && warning == nil && phase == .active ? ladeID : nil
@@ -332,24 +331,14 @@ struct ReiseheftView: View {
         panorama
 
         Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
-        // Vier Ziele genügen. Auch die letzte Zeile soll bereits vor
-        // der ersten Wischgeste für die Bedienungshilfen vorhanden sein.
-        let abstand = CGFloat(Hefttafel.abstand)
-        Grid(alignment: .topLeading, horizontalSpacing: abstand, verticalSpacing: abstand) {
-            ForEach(tafel.zeilen, id: \.self) { zeile in
-                GridRow {
-                    ForEach(zeile, id: \.self) { station in
-                        page(station)
-                    }
-                }
+        // Jede Taste behält ihre Identität. Eine geänderte Breite
+        // verschiebt nur die Karten und erzeugt keine neuen Zeilengruppen.
+        Reiseraster(gross: untereinander, heft: true) {
+            ForEach(Station.allCases.filter { $0 != .lernreise }, id: \.self) { station in
+                page(station)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .onGeometryChange(for: Hefttafel.self) { [gross = untereinander] rahmen in
-            Hefttafel(breite: Double(rahmen.size.width), grosseSchrift: gross)
-        } action: { neu in
-            tafel = neu
-        }
     }
 
     private var lernreiseEinstieg: some View {

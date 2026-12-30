@@ -9,8 +9,10 @@ final class LernreiseUITests: XCTestCase {
         print("ChnobelEinstieg1|start")
         app.launch()
         app.prüfeReiseheftStart()
+        // Der Starthelfer hat genau diese Taste ohne Wischen gefunden
+        // und auf Eindeutigkeit, Aktivierung und Treffbarkeit geprüft.
         print("ChnobelEinstieg1|tap")
-        tap("station-lernreise", app)
+        app.buttons["station-lernreise"].tap()
         print("ChnobelEinstieg1|klasse")
         let klasse = app.buttons["lernreise-klasse"]
         let offen = klasse.waitForExistence(timeout: 15)

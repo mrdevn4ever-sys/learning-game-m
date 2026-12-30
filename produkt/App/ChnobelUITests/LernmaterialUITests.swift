@@ -5081,8 +5081,10 @@ final class LernmaterialUITests: XCTestCase {
         print("ChnobelEinstieg1|start")
         app.launch()
         app.prüfeReiseheftStart()
+        // Der Starthelfer hat genau diese Taste ohne Wischen gefunden
+        // und auf Eindeutigkeit, Aktivierung und Treffbarkeit geprüft.
         print("ChnobelEinstieg1|tap")
-        tippe("station-lernreise", app)
+        app.buttons["station-lernreise"].tap()
         print("ChnobelEinstieg1|klasse")
         let klasse = app.buttons["lernreise-klasse"]
         let offen = klasse.waitForExistence(timeout: 15)
@@ -5325,8 +5327,17 @@ final class LernmaterialUITests: XCTestCase {
 
     @MainActor private func tippe(_ id: String, _ app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line) {
-        let ziel = finde(id, app, file: file, line: line)
-        tippe(ziel, id, app, file: file, line: line)
+        let ziel = element(id, app)
+        // Jede einzelne Abfrage geht über die Prozessgrenze. Bei einer
+        // bereits bedienbaren Taste genügen die drei direkten Prüfungen.
+        // Für verzögert erscheinende oder verdeckte Ziele bleiben alle
+        // Wartezeiten, Scrollgrenzen und Schlussprüfungen erhalten.
+        if ziel.exists && ziel.isEnabled && ziel.isHittable {
+            ziel.tap()
+            return
+        }
+        let gesucht = finde(id, app, file: file, line: line)
+        tippe(gesucht, id, app, file: file, line: line)
     }
 
     @MainActor private func tippe(_ ziel: XCUIElement, _ id: String, _ app: XCUIApplication,
@@ -5379,6 +5390,7 @@ final class LernmaterialUITests: XCTestCase {
     @MainActor private func warteAufText(_ id: String, _ text: String, _ app: XCUIApplication,
                                          file: StaticString = #filePath, line: UInt = #line) {
         let ziel = finde(id, app, file: file, line: line)
+        if ziel.label.contains(text) { return }
         let neu = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", text), object: ziel)
         XCTAssertEqual(XCTWaiter.wait(for: [neu], timeout: 8), .completed, id, file: file, line: line)
         XCTAssertTrue(ziel.label.contains(text), id, file: file, line: line)

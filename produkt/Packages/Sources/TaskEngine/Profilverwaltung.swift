@@ -27,6 +27,54 @@ public struct Hefttafel: Equatable, Sendable {
     }
 }
 
+/// Ein Messdurchgang verwendet für jede Karte genau die Breite, mit der
+/// sie anschliessend platziert wird. Die Reihenfolge der Elemente bleibt
+/// beim Drehen, im geteilten Fenster und beim Schriftwechsel dieselbe.
+public enum Reisefelder {
+    public enum Art: Sendable {
+        case heft
+        case lernreise(minimum: CGFloat)
+    }
+
+    public static func messen(_ art: Art, breite: CGFloat?, gross: Bool, anzahl: Int,
+                              höhe: (Int, CGFloat) -> CGFloat) -> (grösse: CGSize, rahmen: [CGRect]) {
+        let lücke: CGFloat
+        let w: CGFloat
+        let maximum: Int
+        switch art {
+        case .heft:
+            lücke = CGFloat(Hefttafel.abstand)
+            w = breite.flatMap { $0.isFinite ? max(1, $0) : nil } ?? 235
+            let tafel = Hefttafel(breite: Double(w), grosseSchrift: gross)
+            maximum = tafel.zeilen.first?.count ?? 1
+        case .lernreise(let minimum):
+            lücke = 12
+            let klein = minimum.isFinite ? max(1, minimum) : 224
+            w = breite.flatMap { $0.isFinite ? max(1, $0) : nil } ?? klein
+            maximum = gross ? 1 : max(1, Int(min(3, (w + lücke) / (klein + lücke))))
+        }
+        guard anzahl > 0 else { return (CGSize(width: w, height: 0), []) }
+        let spalten = min(anzahl, maximum)
+        let platz = (w - CGFloat(spalten - 1) * lücke) / CGFloat(spalten)
+        var rahmen = [CGRect]()
+        var y: CGFloat = 0
+        for start in stride(from: 0, to: anzahl, by: spalten) {
+            let ende = start + min(spalten, anzahl - start)
+            let zeile = (start..<ende).reduce(CGFloat.zero) { bisher, index in
+                let wert = höhe(index, platz)
+                return wert.isFinite ? max(bisher, wert) : bisher
+            }
+            if start > 0 { y += lücke }
+            for i in start..<ende {
+                let x = CGFloat(i - start) * (platz + lücke)
+                rahmen.append(CGRect(x: x, y: y, width: platz, height: zeile))
+            }
+            y += zeile
+        }
+        return (CGSize(width: w, height: y), rahmen)
+    }
+}
+
 public enum Heftroute: String, CaseIterable, Codable, Sendable {
     case zug, schiff
 }

@@ -5,6 +5,92 @@ import Testing
 
 @MainActor
 struct ProfilverwaltungTests {
+    @Test func dieselbenVierKartenBeimDrehenTeilenUndVergroessern() {
+        let ziele: [Heftseite] = [.rechnen, .lesen, .zeigen, .schreiben]
+        for w: CGFloat in [1120, 956, 700, 339, 487.9, 488, 993.9, 994, 1120] {
+            for gross in [false, true] {
+                var reihe = [Heftseite]()
+                let tafel = Reisefelder.messen(.heft, breite: w, gross: gross, anzahl: 4) { i, platz in
+                    reihe.append(ziele[i])
+                    return i == 3 ? 292 : 215
+                }
+                let n = gross || w < 488 ? 1 : w < 994 ? 2 : 4
+                #expect(reihe == ziele && tafel.rahmen.count == 4)
+                #expect(tafel.rahmen.filter { $0.minY == 0 }.count == n)
+                let blatt = tafel.rahmen[3]
+                #expect(abs(blatt.maxX - w) < 0.001 && blatt.maxY == tafel.grösse.height)
+                #expect(blatt.height == 292 && tafel.grösse.width == w)
+                #expect(tafel.grösse.height == 292 + CGFloat(4 / n - 1) * (215 + 18))
+            }
+        }
+    }
+
+    @Test func zeilenNehmenDenHoechstenTextOhneUeberlappung() {
+        for w in 280...1120 {
+            let wert = CGFloat(w)
+            let n = w >= 994 ? 4 : w >= 488 ? 2 : 1
+            let höhen: [CGFloat] = [319, 245, 215, 376]
+            var gemessen = [CGFloat]()
+            let m = Reisefelder.messen(.heft, breite: wert, gross: false, anzahl: 4) { i, platz in
+                gemessen.append(platz)
+                return höhen[i]
+            }
+            #expect(m.rahmen.count == 4 && gemessen.count == 4)
+            for i in m.rahmen.indices {
+                let r = m.rahmen[i]
+                #expect(r.height >= höhen[i] && gemessen[i] == r.width)
+                #expect(r.minX >= 0 && r.maxX <= wert && r.maxY <= m.grösse.height)
+                if i % n == 0 {
+                    #expect(r.minX == 0)
+                    if i > 0 { #expect(r.minY == m.rahmen[i - 1].maxY + 18) }
+                } else {
+                    #expect(r.minX == m.rahmen[i - 1].maxX + 18)
+                    #expect(r.minY == m.rahmen[i - 1].minY)
+                }
+            }
+        }
+    }
+
+    @Test func lernreiseHatWeiterhinBisZuDreiSpaltenUndEigeneAbstaende() {
+        for klein: CGFloat in [198, 212, 224, 300, 318] {
+            for n in [1, 2, 3, 4] {
+                for gross in [false, true] {
+                    let breite = CGFloat(n) * (klein + 12) - 12
+                    let m = Reisefelder.messen(.lernreise(minimum: klein), breite: breite,
+                                               gross: gross, anzahl: 11) { i, platz in
+                        #expect(platz >= klein)
+                        return 44
+                    }
+                    let spalten = gross ? 1 : min(3, n)
+                    #expect(m.rahmen.count == 11)
+                    for (i, feld) in m.rahmen.enumerated() {
+                        #expect(feld.minY == CGFloat(i / spalten) * 56)
+                        let links = CGFloat(i % spalten) * (feld.width + 12)
+                        #expect(abs(feld.minX - links) < 0.001)
+                    }
+                    #expect(m.grösse.height == CGFloat(10 / spalten) * 56 + 44)
+                }
+            }
+        }
+    }
+
+    @Test func keineKartenOderOffenerBreitenvorschlagBleibenMessbar() {
+        for w: CGFloat? in [nil, CGFloat.infinity, -CGFloat.infinity, CGFloat.nan, -1, 0] {
+            let leer = Reisefelder.messen(.heft, breite: w, gross: false, anzahl: 0) { _, _ in
+                Issue.record("Leere Tafel fordert eine Messung an")
+                return 1
+            }
+            #expect(leer.rahmen.isEmpty && leer.grösse.height == 0)
+            let feld = Reisefelder.messen(.heft, breite: w, gross: false, anzahl: 1) { _, _ in 215 }
+            #expect(feld.grösse.width.isFinite && feld.grösse.width > 0)
+            #expect(feld.rahmen == [CGRect(origin: .zero, size: feld.grösse)])
+            let reise = Reisefelder.messen(.lernreise(minimum: 224), breite: w,
+                                           gross: false, anzahl: 1) { _, _ in 70 }
+            #expect(reise.grösse.width.isFinite && reise.grösse.width > 0)
+            #expect(reise.rahmen.first?.height == 70)
+        }
+    }
+
     @Test func alleVierStartkartenSindUnabhaengigVomSichtbarenAusschnittVorhanden() {
         let ziele: [Heftseite] = [.rechnen, .lesen, .zeigen, .schreiben]
         for breite in [Double.nan, -.infinity, .infinity, -20, 0, 1, 180, 280, 487.9, 488, 960, 993.9, 994, 1120] {

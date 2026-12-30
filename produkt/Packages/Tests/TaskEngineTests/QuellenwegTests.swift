@@ -3,6 +3,161 @@ import Testing
 @testable import TaskEngine
 
 struct QuellenwegTests {
+    @Test func jedeKarteHatEineEigeneKurzeKorrektur() throws {
+        let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
+        let korrekturen = Set(register.values.map(\.gegenbeleg))
+        #expect(korrekturen.count == 120)
+        for k in Wissensbibliothek.karten {
+            let s = try #require(register[k.id])
+            let text = s.gegenbeleg
+            #expect((15...115).contains(text.count) && text.count < k.beleg.count, "\(k.id)")
+            #expect(!s.aussagen.contains(text) && text != s.lücke, "\(k.id)")
+            let punkte = text.filter { $0 == "." }.count
+            #expect(text.hasSuffix(".") && punkte == 1, "\(k.id)")
+        }
+    }
+
+    @Test func korrekturenBeziehenSichAufDieStreitigeStelle() throws {
+        // Die weiteren 28 Textstellen stehen in QuellenfragenTests.
+        let stellen: [(String, String, String)] = [
+            ("natur-jahreszeiten", "gegensätzliche Jahreszeiten", "gegensätzliche Jahreszeiten"),
+            ("natur-mond", "zurückgeworfene Sonnenlicht", "wirft Sonnenlicht zurück"),
+            ("natur-verdunstung", "unterhalb des Siedepunkts", "unter dem Siedepunkt"),
+            ("natur-kondensation", "Abkühlen feuchter Luft", "feuchte Luft abkühlt"),
+            ("natur-regen", "geschmolzenen Eiskristallen", "Eiskristalle schmelzen"),
+            ("natur-raupe", "aufreisst", "reisst auf"),
+            ("natur-falter", "vier Entwicklungsstadien", "vier Schritte"),
+            ("natur-schatten", "hinter einem Hindernis", "hinter dem Hindernis"),
+            ("natur-spiegel", "zwei Winkeln von null Grad", "beide null Grad"),
+            ("kultur-wasserleitung", "unterirdische Leitung", "unterirdischen Leitung"),
+            ("kultur-hypokaust", "Hohlraum für die warme Luft", "Platz für warme Luft"),
+            ("kultur-roemerbad", "Ausnahme bei der Bodenheizung", "eine Ausnahme"),
+            ("kultur-landessprachen", "vier Landessprachen", "vier Landessprachen"),
+            ("kultur-mundart", "regionale Unterschiede", "je nach Region"),
+            ("kultur-biel", "Ortstafeln und in Fahrplänen", "in Fahrplänen"),
+            ("kultur-alphorn", "Wuchs einer Tanne am Hang", "Tanne am Hang"),
+            ("kultur-jodel", "Naturjodel vom verbreiteten zweiteiligen Jodellied", "zwei verschiedene Formen"),
+            ("kultur-kuhglocke", "im Nebel und bei Nacht", "bei Nacht und im Nebel"),
+            ("kultur-bildausschnitt", "Wahl des Ausschnitts", "Wahl des Ausschnitts"),
+            ("kultur-klickkoeder", "versprochene Inhalt fehlen kann", "im Beitrag fehlen"),
+            ("kultur-fakt", "belegbare Tatsachen", "belegbaren Tatsachen"),
+            ("technik-seilrolle", "Einfluss der Reibung", "Einfluss die Reibung"),
+            ("weltall-sonne", "Verschmelzung von Wasserstoff zu Helium", "Wasserstoff zu Helium"),
+            ("weltall-saturn", "unterschiedlichen Umlaufgeschwindigkeiten", "schneller als andere"),
+            ("wetter-wind", "Einfluss der Erdrotation", "die Richtung des Windes"),
+            ("wetter-prognose", "leicht veränderte Ausgangswerte", "Startwerte leicht verändert"),
+            ("wetter-klima", "langjährigen Mittelwerten", "über viele Jahre"),
+            ("erde-gebirge", "stauchen und verdicken", "dicker"),
+            ("erde-erdbeben", "plötzlich gegeneinander gleiten", "plötzlich aneinander vorbei"),
+            ("schweiz-foederalismus", "eigenen politischen Einrichtungen der 26 Kantone", "26 Kantone"),
+            ("schweiz-parlament", "Gleichstellung beider Kammern", "gleichgestellt"),
+            ("schweiz-abstimmung", "Wahlen und Abstimmungen über Sachfragen", "Wahlen von Abstimmungen"),
+            ("geschichte-quelle", "Fragestellung den Erkenntniswert", "von deiner Frage"),
+            ("geschichte-verfassung", "Gewaltenteilung von 1848", "1848"),
+            ("karte-massstab", "einem Kartenzentimeter in 250 Meter", "250 Meter"),
+            ("karte-hoehe", "Abstand der Höhenlinien und Steilheit", "Abstand der Höhenlinien"),
+            ("kunst-collage", "verschiedene Papiere", "verschiedenen Papieren"),
+            ("kunst-farbkreis", "drei komplementäre Farbpaare", "drei Paare"),
+            ("pflanzen-keimung", "Wasserbedarf", "Samen Wasser brauchen"),
+            ("pflanzen-bestaeubung", "Tiere und Wind", "auch Tiere"),
+            ("pflanzen-verbreitung", "gebremste Fallbewegung", "gebremst"),
+            ("wald-totholz", "Käfer und Pilze", "auch Pilze"),
+            ("wald-pilz", "Versorgung des Pilzes mit Zucker", "mit Zucker versorgt"),
+            ("wald-laub", "Laubart, Wärme und Feuchtigkeit", "Feuchtigkeit den Abbau"),
+            ("tierwelt-igel", "Absinken der Körpertemperatur", "Körpertemperatur sinkt"),
+            ("tierwelt-schneehase", "Tageslänge als Signal", "Wechsel zwischen Sommer- und Winterfell"),
+            ("tierwelt-storch", "Überwintern einzelner Weissstörche", "Einige Weissstörche"),
+            ("stoffe-papier", "wichtige Quelle für Faserstoffe", "wichtige Quelle für Fasern"),
+            ("stoffe-glas", "Zuordnung weiterer Farben zu Grün", "zum Grünglas"),
+            ("stoffe-mehrweg", "erneute Befüllung", "erneut gefüllt"),
+            ("zahlen-strahl", "festen Längeneinheit", "gleich gross"),
+            ("zahlen-nachbarn", "unmittelbar folgende Zahl", "direkt davor und direkt danach"),
+            ("zahlen-buendel", "mit Nullen berücksichtigt", "Null als Platzhalter"),
+            ("zahlreihe-teiler", "kein Rest übrig bleibt", "ohne Rest"),
+            ("zahlreihe-vielfache", "kleinste gemeinsame positive Ergebnis", "kleinste positive Zahl"),
+            ("flaeche-rand", "zwei Paaren gleich langer gegenüberliegender Seiten", "zwei Paare"),
+            ("rund-kreis", "demselben festen Abstand", "denselben Abstand"),
+            ("rund-durchmesser", "doppelten Radiuslänge", "zwei Radien"),
+            ("wortart-nomen", "vorstellen oder empfinden", "Gefühle"),
+            ("zeichen-ende", "Punkt beendet im laufenden Text", "ein Punkt"),
+            ("zeichen-komma", "entfällt dort das Komma", "ohne Komma"),
+            ("zeichen-rede", "ausserhalb des Paars", "ausserhalb"),
+            ("wortbau-stamm", "auf dasselbe Grundwort zurückgehen", "derselben Wortfamilie"),
+            ("wortbau-chen", "gefühlsbetonte Sicht", "ein Gefühl"),
+            ("satz-zweit", "erste Einheit des Satzes", "eine ganze Einheit"),
+            ("satz-frage", "beginnt direkt mit der gebeugten Verbform", "direkt am Anfang"),
+            ("satz-klammer", "Klammer um andere Wörter", "andere Wörter einschliessen"),
+            ("sinn-gegenteil", "Bedeutung ihm entgegengesetzt", "entgegengesetzte Bedeutungen"),
+            ("luzern-kapellbruecke", "viele Bilder verloren gingen", "viele Gemälde verloren"),
+            ("luzern-nadelwehr", "von Hand bewegt", "von Hand"),
+            ("bern-aareschlaufe", "Halbinsel im Bogen der Aare", "Halbinsel"),
+            ("bern-zytglogge", "westlichen Stadteingang", "im Westen"),
+            ("bern-lauben", "vor Sonne und Regen schützen", "vor Regen und Sonne"),
+            ("alpen-wassen", "dreifachen Blick", "dreimal"),
+            ("seen-brienzersee", "feine Schwebstoffe aus den Zuflüssen", "Farbe und Trübung"),
+            ("alltag-eisschrank", "Nach der Lagerung", "im Sommer"),
+            ("alltag-waschtag", "seltenen, aufwendigen grossen Wäsche", "nur selten"),
+            ("alltag-schiefertafel", "Abwischen und Trocknen", "wieder beschreiben"),
+            ("saiten-geige", "erhöht die Reibung", "mehr Reibung"),
+            ("saiten-gitarre", "bei unveränderter Spannung", "Ton höher"),
+            ("saiten-klavier", "Hammerschlag auf die Saiten", "Hammer die Saiten"),
+            ("blasen-klarinette", "zum Schwingen", "Blatt am Mundstück zum Schwingen"),
+            ("blasen-querfloete", "trifft auf ihren fernen Rand", "erreicht den gegenüberliegenden Rand"),
+            ("blasen-posaune", "ändert sich die Rohrlänge", "Länge des Rohrs"),
+            ("schlag-pauke", "Mehr Spannung erhöht den Ton", "höher"),
+            ("schlag-trommel", "Fell auf der Unterseite", "Drähte unten"),
+            ("tanz-spiegel", "möglichst gleichzeitig", "gleichzeitig"),
+            ("tanz-kanon", "zeitlich versetzt", "nacheinander"),
+            ("tanz-hoehe", "andere Höhe im Raum", "Höhe verändern"),
+            ("textil-spinnen", "Vor dem Spinnen", "vor dem Spinnen"),
+            ("textil-weben", "im Wechsel von oben und unten", "unter dem nächsten"),
+            ("textil-stricken", "auch mit den Fingern", "mit den Fingern"),
+        ]
+        let ids = Set(stellen.map { $0.0 })
+        #expect(ids.count == 92 && stellen.count == ids.count)
+        for (id, stelle, kern) in stellen {
+            let karte = try #require(Wissensbibliothek.nachID[id])
+            let n = try #require(Quellenweg.nachfragen(karte).first { $0.urteil == .widerspricht })
+            #expect(karte.beleg.contains(stelle) && n.belegt.contains(kern), "\(id)")
+            let fund = try #require(Quellenweg.finden(n.frage))
+            #expect(fund == n && fund.antwort.contains(kern), "\(id)")
+        }
+    }
+
+    @Test func korrekturErstNachEntscheidInBeidenRunden() throws {
+        let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
+        for k in Wissensbibliothek.karten {
+            let s = try #require(register[k.id])
+            var r = try #require(Quellenweg(k, reihenfolge: 2))
+            for runde in 0..<2 {
+                #expect(r.zweiteRunde == (runde == 1))
+                r.helfen()
+                r.helfen()
+                let tipp = try #require(r.schritt)
+                let spur = try #require(r.spur)
+                #expect(tipp.contains(s.stelle) && !tipp.contains(s.gegenbeleg), "\(k.id)")
+                #expect(!spur.contains(s.gegenbeleg) && r.grund == nil && r.ergebnis == nil)
+                r.wählen(.belegt)
+                r.prüfen()
+                let rückfrage = try #require(r.rückfrage)
+                #expect(!rückfrage.contains(s.gegenbeleg) && r.grund == nil && r.ergebnis == nil)
+                r.wählen(.widerspricht)
+                r.prüfen()
+                let grund = try #require(r.grund)
+                #expect(grund.contains(s.gegenbeleg) && r.lesetext.contains(grund), "\(k.id)")
+                if runde == 0 {
+                    for u in [Quellenweg.Urteil.belegt, .offen] {
+                        r.weiter()
+                        r.wählen(u)
+                        r.prüfen()
+                    }
+                    #expect(r.anzahlZumÜben == 1)
+                    r.alsFragenÜben()
+                }
+            }
+        }
+    }
+
     @Test func achtMusterAusHinweisKorrekturUndAufdeckenJeLesekarte() throws {
         let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
         var läufe = 0
