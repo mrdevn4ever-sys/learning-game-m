@@ -13,10 +13,14 @@ import macstand
 from buendeln import fordere, lesen, pruefschritte
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "254c649a70d28f296963037d9c9ab3a5fdc1f282"
-ZWÖLF = frozenset({PRODUKT, "062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0", "a24b1c2d179085819a1e17ee888f0ed2bd4f1aea", "14f3fe01fd894e8797cc76efba1abe430dce0cf3", "a4a05c4dcfbadb4082e1a976669ef53439526d83", "6a7a9b2bfcaee02443d93c64890c402b5a0ff42e", "ff83c02e9643466557d54f520b2db58af57e8142", "ec94a0d78f21df294e9b8fac582a847878fe854d", "e0ba6d643f552af67b3c7aea54792d052161cf4d", "7610d7e2839b3d7a0bc7f4016914075b2f26d7e6", "da9fc87832df9e042101024f0afab0e95f0d5dd5", "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b", "775827cc498714f7cfccf4585a687d1f4a9487e7", "ba9ea062078e2a2f747af4a418a09e449751ac84"})
+PRODUKT = "654fabcfe1433d42fabee1427918d070c854a54f"
+SCHREIBBLATT = frozenset({PRODUKT, "254c649a70d28f296963037d9c9ab3a5fdc1f282"})
+ZWÖLF = frozenset({*SCHREIBBLATT, "062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0", "a24b1c2d179085819a1e17ee888f0ed2bd4f1aea", "14f3fe01fd894e8797cc76efba1abe430dce0cf3", "a4a05c4dcfbadb4082e1a976669ef53439526d83", "6a7a9b2bfcaee02443d93c64890c402b5a0ff42e", "ff83c02e9643466557d54f520b2db58af57e8142", "ec94a0d78f21df294e9b8fac582a847878fe854d", "e0ba6d643f552af67b3c7aea54792d052161cf4d", "7610d7e2839b3d7a0bc7f4016914075b2f26d7e6", "da9fc87832df9e042101024f0afab0e95f0d5dd5", "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b", "775827cc498714f7cfccf4585a687d1f4a9487e7", "ba9ea062078e2a2f747af4a418a09e449751ac84"})
 STÄNDE = {
-    PRODUKT: ("24fe25b052a87212a64b7adf430a866f54046669",
+    PRODUKT: ("c7f9e8c31af357a8a452f3821bb06a5571a98f27",
+              {"start": "0127294c29dd1b291c61e714db029be0e0cd5db4dce063989333878d3dc258f0",
+               "ipad": "89a22165d2416b48d48350ffc97e53d9fcf30a750c7486760dd3ffb1cb5aad32"}),
+    "254c649a70d28f296963037d9c9ab3a5fdc1f282": ("24fe25b052a87212a64b7adf430a866f54046669",
               {"start": "7596c2bf3e348824c4e2666868899ce5874767976ce7cc23cddb1ab96189f651",
                "ipad": "0812c744dbd7d9f365482c17796f5bd6a383a041d907a99bf9e226757ffc4d3c"}),
     "062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0": ("11daf8ac6bb42b924cfb751e39e12778e14ac165",
@@ -146,7 +150,7 @@ def startvergleich(schritte, produkt=PRODUKT):
     block = [s["run"] for s in schritte if "test_bildstellen.cjs" in s.get("run", "")]
     fordere(len(block) == 1, "Quellenvergleich fehlt oder doppelt")
     zeilen = block[0].splitlines()
-    aktuell = produkt == PRODUKT
+    aktuell = produkt in SCHREIBBLATT
     befehle = ["set -euo pipefail"]
     quelle = '"$datei"'
     if aktuell:

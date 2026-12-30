@@ -1,12 +1,16 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 254c649 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-254c649.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-254c649.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 654fabc die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-654fabc.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-654fabc.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Speicherbedarf der Suche · 30. Dezember 2026
+
+Für [654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/654fabcfe1433d42fabee1427918d070c854a54f) und die Prüfwerkzeuge c7f9e8c ergibt sich `ci/ipad-gemeinsam-54092c80f54074458b6a`. Die 2’545 Pakettests, 57 nativen Tests und 266 UI-Tests behalten sämtliche Kennungen und Definitionen. Die beiden zuvor abgebrochenen Suchtests bestanden unter Apple Swift. Die erneute iPad-Prüfung bindet die geänderte App an denselben Testumfang.
 
 ## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
 
 [App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../../../../docs/lehrplan/gegenbeispiele-254c649.md)
 
-Mit den [Prüfwerkzeugen 24fe25b](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24fe25b052a87212a64b7adf430a866f54046669) ergibt sich lokal die Kennung `ci/ipad-gemeinsam-9a6ac048efe0ec20d68b`. Die Tonanzeige und der Profilstart werden am früheren Testverzeichnis aus 51538bc geprüft. Für die aktuelle Datei gilt der Versatz von 136 Zeilen mit 14 statt 13 Einstiegshilfen im Reiseheft. Die 45 lokalen Tests der Vorlagen und der [Mac-Zuteilung](macstand.py) bestanden. Den gesamten Lauf erst nach erfolgreicher Zuteilung und Prüfung der vorhandenen Ergebnisse starten.
+Mit [Prüfwerkzeuge 6f94472](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16) ergibt sich lokal die Kennung `ci/ipad-gemeinsam-1b99f478a2adc48eca72`. Die 15 Jobs und 63 Shell-Blöcke wurden ohne Start geprüft. Nach Rücktausch der Standangaben stimmen die Prüfschritte mit dem Vorgänger überein. Die [Prüfung der Mac-Zuteilung](macstand.py) bleibt aktiv.
 
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
