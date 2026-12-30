@@ -1,5 +1,13 @@
 # Blocker
 
+## iPad und Berichtstexte für 3a9e342 · 30. Dezember 2026
+
+[Prüfergebnisse](../docs/lehrplan/ipadpruefung-3a9e342.md) · [Intel-Auftrag 52764742965](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · [Textstellen](../docs/lehrplan/berichtstexte-3a9e342.json)
+
+Um 14:05:22 UTC war der einzelne Intel-Auftrag noch offen. Die vollständige Reihe mit 54 Speicherfällen und 264 Bedienfällen ist weiter ausstehend. Die Zuteilung auf Intel gibt keine Auskunft zur Kapazität der Apple-Silicon-Runner. Für die verschärfte Gerätezuordnung steht die Prüfung mit einem echten Xcode-Ergebnis aus.
+
+Der Hauptzweig behält die vier Pflichtprüfungen. Der gemeinsame Zugang hat in beiden Projekten Schreibrechte. Unabhängige Abnahme mit getrenntem Zugriff, Signierung, Zugriff auf App Store Connect und Verarbeitung eines internen TestFlight-Builds bleiben unbestätigt.
+
 ## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
 
 [Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](../docs/lehrplan/sprachpause-3a9e342.md)

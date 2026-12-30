@@ -119,6 +119,7 @@ class IPad(unittest.TestCase):
         self.assertIn("a874b24a480240c66e7642f5851dc43c31ca9e4a", paare)
         self.assertIn("115e2a784cbeb16f86d7b022676115c851432b4b", paare)
         self.assertIn("49b8e9ad7fdf8870b08dda94dd4e370c667cd296", paare)
+        self.assertIn("3a9e3426ba2f4af3a03652ac4696834cf18fb9dc", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
@@ -292,6 +293,52 @@ class IPad(unittest.TestCase):
             self.assertEqual(ergebnis.stdout, b"")
 
     @unittest.skipUnless(shutil.which("bash"), "Bash erforderlich")
+    def test_beide_swift_berichte_aus_demselben_bau(self):
+        schritte = self.jobs["pakete"]["steps"]
+        block, = [s["run"] for s in schritte if "paketlauf.sh" in s.get("run", "")]
+        self.assertIn('{"packages": 2416, "swiftdata": 54, "ui": 264}', self.text)
+        self.assertEqual(self.text.count("f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8"), 4)
+        self.assertIn('test "$(swift --version)" = "$(xcrun swift --version)"', block)
+        self.assertEqual(block.count('bash "$skript" "$RUNNER_TEMP/Swiftberichte"'), 1)
+        self.assertEqual(block.count('result = pakete(ordner / "gesamt.xml", '
+                                     'ordner / "gesamt-swift-testing.xml", json.loads(raw)["packages"])'), 1)
+        self.assertIn('ordner = temp / "Swiftberichte"', block)
+        self.assertIn('hashlib.sha256(raw).hexdigest() != "f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8"', block)
+        self.assertNotIn("xcrun swift test", block)
+        self.assertNotIn("--filter", block)
+
+    def test_werkzeug_und_produkt_der_vier_abläufe(self):
+        for art in ("start", "ipad", "mess", "geraet"):
+            with self.subTest(art=art):
+                roh = (ipad.ORDNER / f"{art}-3a9e342.yml").read_bytes()
+                self.assertEqual(sha256(roh).hexdigest(), {
+                    "geraet": "fc1bf2bf6dc2d5ee88e6d352495983070b96a0ff4ee95887643dd5f557976cda",
+                    "ipad": "d7e82b9f62d857a32238c9d5830eab5b0cf666fd51db58ff4b88694d07097332",
+                    "mess": "82147d0a86d55276990cea4b35c0f21e54259a55ffacb4fbb9e3bb8ff104ba27",
+                    "start": "458ef3876b67cfa8690f3f2bfbc3fecde806b8f24bb99ebeba55491b739d0c30",
+                }[art])
+                d, _ = ipad.eingabe(art, roh, ipad.PRODUKT) if art in ("start", "ipad") else (lesen(roh.decode()), "")
+                self.assertEqual(d["permissions"], {"contents": "read"})
+                # Der Intel-Lauf startete vor der strengeren Gerätezuordnung.
+                quelle = "de3ff47057ba20a40df0300e2f5216a49d2d6e74" if art == "geraet" else "6f55b171c9f84064076873bd0ccea0be0baaef5d"
+                self.assertEqual(d["env"]["WERKZEUG"], quelle)
+                for marke in ("ZIELBINDUNG-TEST-V1 125 45", "ZIELBINDUNG-V1 5 600"):
+                    self.assertEqual(roh.decode().count(marke), int(art in ("start", "mess")))
+                self.assertIn("f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8", roh.decode())
+                for job in d["jobs"].values():
+                    for s in job["steps"]:
+                        if "run" in s:
+                            subprocess.run(["bash", "-n"], input=s["run"].encode(), check=True)
+                        elif s["uses"].startswith("actions/checkout@"):
+                            args = s["with"]
+                            quelle = args.get("path", "app")
+                            self.assertEqual(args["persist-credentials"], "false")
+                            self.assertEqual(args["ref"], {
+                                "app": ipad.PRODUKT,
+                                "quelle": d["env"]["WERKZEUG"],
+                                "vorher": "cb7fd963ae46824a182ebfef080c58561e84c9b0",
+                            }[quelle])
+
     def test_syntax_aller_shellschritte(self):
         programme = [s["run"] for j in self.jobs.values() for s in j["steps"] if "run" in s]
         self.assertEqual(len(programme), 59)

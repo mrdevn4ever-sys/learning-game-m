@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Text, Zeitpunkt und Sprachausgabe getrennt prüfen · 30. Dezember 2026
+
+[Zuordnung der Berichtstexte](berichtstexte-3a9e342.json) · [Prüfweg und Grenzen](ipadpruefung-3a9e342.md)
+
+1. Für Wortkarte, Nachricht und Satz eine Wiederholung vereinbaren. Den Zeitpunkt vor dem Hintergrundwechsel und bei der Rückkehr vergleichen. Am Fälligkeitstag und am Tag danach muss die Ansage zur sichtbaren Angabe passen. Das auch mit einem Wechsel der Sommerzeit prüfen. Keine Uhr eines privat genutzten Geräts verstellen.
+2. Mit VoiceOver die Wortkarte einschliesslich Termin in der vorgesehenen Reihenfolge lesen. Dasselbe ohne bekannten Termin wiederholen. Prüfen, dass kein alter Zeitpunkt hörbar bleibt und keine doppelte Ansage entsteht.
+3. Bei «Tipp» und «Beispiel» jeweils nur eine Hilfe, dann beide aufdecken. Wieder zudecken, den Besuch bestätigen und eine neue Frage öffnen. Die neue Frage darf die Angabe zur früheren Hilfe nicht der neuen Antwort zuordnen.
+4. Im Elternbericht Auswahl, Vorschau und tatsächlich gespeichertes PDF vergleichen. Nur die im jeweiligen Format vorgesehenen Texte prüfen. Für jede der drei Verwendungen Ergebnis oder begründete Nichtanwendbarkeit einzeln erfassen. Eine Textstelle im Quellcode belegt keine Geräteausgabe.
+
 ## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
 
 [Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](sprachpause-3a9e342.md)

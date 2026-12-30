@@ -2,13 +2,20 @@
 
 Die [vorab festgelegten Werte](https://github.com/mrdevn4ever-sys/learning-game-m/blob/13c04d2d01628adc2d2de4c2656950c851814cb2/steuerung/werkzeuge/lernreise/betrieb/grenzen-v1.json) und die [Bedingungen](../../../../docs/lehrplan/betriebsmessung.md) gelten für die erste Messreihe. Die Erfassung liegt ausschliesslich in Testzielen. Sie fügt der ausgelieferten App keine Protokollierung hinzu.
 
+## Zielgerät und Testbündel
+
+Ab [6f55b17](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f55b171c9f84064076873bd0ccea0be0baaef5d) verlangen die [Betriebsprüfung](simulator.cjs) und die [Bild- und Einstiegsprüfung](bildproben.cjs) für jeden Einzeltest den beim Start gewählten Simulator. Die Zusammenfassung muss genau eine Gerätekonfiguration für dieses Ziel und einen erfolgreichen Fall enthalten. Laufzeitwarnungen und widersprüchliche Kennungen sperren die Auswertung. Eine kurze Testkennung braucht eine eindeutige Zuordnung zum richtigen Modul. Das Programm vergleicht die Gerätekennung nur lokal.
+
+Die [Simulatorproben](test_simulator.cjs) prüfen 600 Varianten mit gültigen und fehlerhaften Angaben. Die [Bildproben](test_bildproben.cjs) verändern jeweils genau eine Position in 125 Bild- und 45 Einstiegsläufen. Die zusätzliche Ausgabe lautet `ZIELBINDUNG-V1 5 600` und `ZIELBINDUNG-TEST-V1 125 45`. Diese Markierungen belegen ausschliesslich die synthetischen Proben. Die Ergebnisse alter Läufe lassen sich damit nicht nachträglich einem Gerät zuordnen.
+
 ## Probe wiederholen
 
-Ab der Projektwurzel mit Node.js ab 18 lassen sich zuerst die beiden Gegenproben ohne Xcode ausführen. Sie verwenden synthetische Ausgaben. Keine Abhängigkeit installieren.
+Ab der Projektwurzel mit Node.js ab 18 lassen sich zuerst die drei Testprogramme ohne Xcode ausführen. Sie verwenden synthetische Ausgaben. Keine Abhängigkeit installieren.
 
 ```bash
 node steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
 node steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs
+node steuerung/werkzeuge/lernreise/betrieb/test_bildproben.cjs
 ```
 
 Die erste Gegenprobe prüft Vollständigkeit, Zuordnung, Einheiten, Perzentil, Randwerte und ungültige Eingaben. Die zweite spielt die Antworten der Xcode-Werkzeuge nach, auch für fremde Fälle, Ausfälle und Laufzeitwarnungen. Ein bestandener Gegenlauf belegt eine Eigenschaft des Messverfahrens. Er enthält keine Gerätewerte.

@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Sprachfristen und Fortsetzung nach einer Pause · 30. Dezember 2026
+
+[App 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Prüfplan de3ff47](https://github.com/mrdevn4ever-sys/learning-game-m/commit/de3ff47057ba20a40df0300e2f5216a49d2d6e74) · [Simulatorprüfung 6f55b17](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f55b171c9f84064076873bd0ccea0be0baaef5d) · [Prüfumfang](../../../../docs/lehrplan/ipadpruefung-3a9e342.md) · [Aufteilung](../../../../docs/lehrplan/ipadpruefung-3a9e342.json)
+
+Der [Prüfplan](plan.py) bindet das Inventar mit 2’416 Paketfällen, 54 SwiftData-Fällen und 264 Bedienfällen an das Produkt. Die Speicherfälle verteilen sich auf einmal 13, einmal fünf und neunmal vier. Jede Gruppe hat zusätzlich 24 Bedienfälle. Die Prüfung von `wort-termin` folgt beiden Ausgaben der gemeinsamen Sprachfrist. Sie prüft auch die zusammengefasste Ansage und den Zeitpunkt für die Gültigkeit. Der Quellvergleich ersetzt keinen Test mit VoiceOver.
+
+Für dieses Produkt sind [Einstieg](vorlagen/start-3a9e342.yml), [Gesamtprüfung](vorlagen/ipad-3a9e342.yml), [Messung](vorlagen/mess-3a9e342.yml) und [Intel-Geräteprüfung](vorlagen/geraet-3a9e342.yml) hinterlegt. Die Intel-Vorlage hält den ausgeführten Auftrag mit de3ff47 fest. Die anderen drei Vorlagen verwenden den strengeren Prüfstand 6f55b17. Die Dateien in diesem Verzeichnis starten selbst keine Aufträge. Vor einer Gesamtprüfung die [Bedingungen für den Mac](../sammelprobe/iPad.md) beachten.
+
 ## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
 
 [Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../../../../docs/lehrplan/lernwegwechsel-d8ce758.md)

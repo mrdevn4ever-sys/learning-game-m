@@ -1,0 +1,100 @@
+{
+  "aufträge": 64,
+  "ausschlüsse": [
+    "Anzeige auf dem iPad",
+    "Vorlesen",
+    "Darstellung im PDF",
+    "fachliche Richtigkeit der Vorlage",
+    "praktische Ausführung",
+    "Lernwirkung",
+    "unabhängige Freigabe"
+  ],
+  "belegstatus": {
+    "open": 918,
+    "passed": 2356
+  },
+  "belegstellen": 306,
+  "berichtSHA256": "885f37a129ec139cf6618fbe88890db442a0038eb22c9fb5a4c1088d96524ab7",
+  "fortsetzungen": {
+    "hinweis": "Ein synthetischer Testverlauf kann mehrere Textstellen betreffen. Die Zählung der Stellen misst weder Kinder noch unabhängige Versuche.",
+    "regeltests": {
+      "FreiheftTests.formhilfenZwischenAbgabenErstNachBestaetigungImExport": 7,
+      "KapitelschrittTests.nurHilfenDesBestaetigtenSeitenbesuchsImKapitelbericht": 3,
+      "KapitelschrittTests.vorschlagUnterscheidetOffeneUndWiederVerdeckteHilfen": 8,
+      "SprachjournalTests.jedeNachrichtMitGetrenntemErstvergleichUndBeispiel": 2,
+      "SprachjournalTests.sprachfristenNachPauseFuerKarteNachrichtUndSatz": 5,
+      "SprachjournalTests.sprachtageMitSommerzeitUndFrueherWiederholung": 1,
+      "SprachjournalTests.wiederholungNachOeffnenOhneAbgabeBleibtImBerichtErkennbar": 2
+    },
+    "stellen": 28,
+    "verwendungenOffen": 84
+  },
+  "freigabe": false,
+  "hilfewortlautOffen": [],
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52760138021/job/163298529344",
+  "produkt": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+  "protokollErneutGeprüft": true,
+  "quellstand": "1da8be63f6c7a96c8b0bd3360d30eb64d057ffc5",
+  "regeltestsJePrüfsatz": {
+    "FreiheftTests.formhilfenZwischenAbgabenErstNachBestaetigungImExport": 7,
+    "JahresmappeTests.einschaetzungUndVergleichNachNeustart": 372,
+    "JahresmappeTests.jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel": 868,
+    "JahresmappeTests.jahreshilfenNachUnterbrechungUndVorBestaetigung": 496,
+    "JahresmappeTests.jahrestonBleibtImElternberichtBeimRichtigenVersuch": 96,
+    "JahresmappeTests.terminUndZweiterSchrittJeAufgabeUndKanton": 496,
+    "KapitelschrittTests.nurHilfenDesBestaetigtenSeitenbesuchsImKapitelbericht": 3,
+    "KapitelschrittTests.vorschlagUnterscheidetOffeneUndWiederVerdeckteHilfen": 8,
+    "SprachjournalTests.jedeNachrichtMitGetrenntemErstvergleichUndBeispiel": 2,
+    "SprachjournalTests.sprachfristenNachPauseFuerKarteNachrichtUndSatz": 5,
+    "SprachjournalTests.sprachtageMitSommerzeitUndFrueherWiederholung": 1,
+    "SprachjournalTests.wiederholungNachOeffnenOhneAbgabeBleibtImBerichtErkennbar": 2
+  },
+  "schemaSHA256": "243616e7407d4a4328b043cf3dc8e60284580ad359f5a40685ad41c5b962aed7",
+  "swiftInventar": null,
+  "unabhängig": false,
+  "verfahren": {
+    "hilfe": {
+      "einheit": "Ein geladener Hilfestand mit zwei getrennten Wahl- und Bestätigungsfolgen",
+      "methode": "jahreshilfenNachUnterbrechungUndVorBestaetigung",
+      "verläufeJeZuordnung": 1
+    },
+    "rückblick": {
+      "einheit": "Ein Verlauf mit zweimaligem Laden",
+      "methode": "einschaetzungUndVergleichNachNeustart",
+      "verläufeJeZuordnung": 2
+    },
+    "termin": {
+      "einheit": "Ein Ausgangsverlauf mit sechs verschiedenen Öffnungszeiten",
+      "methode": "terminUndZweiterSchrittJeAufgabeUndKanton",
+      "verläufeJeZuordnung": 2
+    },
+    "ton": {
+      "einheit": "Ein Verlauf mit zwei Versuchen, vier Zeitpunkten und zwei Berichtsumfängen",
+      "methode": "jahrestonBleibtImElternberichtBeimRichtigenVersuch",
+      "verläufeJeZuordnung": 18
+    },
+    "wahl": {
+      "einheit": "Ein Verlauf mit Umwahl und sechs Berichtsständen",
+      "methode": "jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel",
+      "verläufeJeZuordnung": 8
+    }
+  },
+  "verwendungenOffen": [
+    "Anzeige auf dem iPad",
+    "Sprachausgabe",
+    "Darstellung im PDF"
+  ],
+  "wahlurteile": {
+    "ausgelassen": 0,
+    "entscheidungen": 11904,
+    "gesamt": 5952,
+    "ja": 1488,
+    "nein": 1488,
+    "offen": 2976,
+    "pflicht": 2976,
+    "unzulässig": 0,
+    "verbot": 8928
+  },
+  "zeilenSHA256": "5ba7e3e0eb3566e1dbf20333380a167e71e0c00c85c2f9a16553e260bb8e7036",
+  "zuordnungen": 124
+}

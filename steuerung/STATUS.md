@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## iPad und Berichtstexte für 3a9e342 · 30. Dezember 2026
+
+[Prüfergebnisse](../docs/lehrplan/ipadpruefung-3a9e342.md) · [Intel-Auftrag 52764742965](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · [Textstellen](../docs/lehrplan/berichtstexte-3a9e342.json)
+
+Stand am 30. Dezember 2026 um 14:05:22 UTC. Der [Intel-Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) hat den Auftrag übernommen. Die Prüfungen der Quellen, der Werkzeuge und des Inventars einschliesslich Xcode waren erfolgreich. Der Simulator und das Testprojekt werden vorbereitet. Die neun Einstiege sind noch nicht gestartet. Für den unsignierten Gerätebuild liegt noch kein abschliessender Befund vor.
+
+Die strengere [Prüfung der Simulatorzuordnung](werkzeuge/lernreise/betrieb/README.md) ist separat gesichert. Sie lief lokal mit synthetischen Antworten. Der bereits gestartete Auftrag verwendet noch de3ff47. 28 weitere Texte und Textteile sind einer geprüften Bedingung zugeordnet. Für alle 306 Stellen sind die jeweiligen Geräteverwendungen offen.
+
 ## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
 
 [Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](../docs/lehrplan/sprachpause-3a9e342.md)

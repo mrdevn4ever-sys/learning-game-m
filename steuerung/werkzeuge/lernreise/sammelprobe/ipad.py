@@ -13,9 +13,12 @@ import macstand
 from buendeln import fordere, lesen, pruefschritte
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "49b8e9ad7fdf8870b08dda94dd4e370c667cd296"
+PRODUKT = "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc"
 STÄNDE = {
-    PRODUKT: ("380fa18733f4b2579b01b43bcaab2a46b5e02506",
+    PRODUKT: ("6f55b171c9f84064076873bd0ccea0be0baaef5d",
+              {"start": "458ef3876b67cfa8690f3f2bfbc3fecde806b8f24bb99ebeba55491b739d0c30",
+               "ipad": "d7e82b9f62d857a32238c9d5830eab5b0cf666fd51db58ff4b88694d07097332"}),
+    "49b8e9ad7fdf8870b08dda94dd4e370c667cd296": ("380fa18733f4b2579b01b43bcaab2a46b5e02506",
               {"start": "ac7754826fed1bbc21991623a4f0b53b0da14d7d3e8de73374908a89d21c3551",
                "ipad": "4f1c1fcb86656c83ab2a38b13835a1a92c688db6738e595fd55889c31c3581e8"}),
     "115e2a784cbeb16f86d7b022676115c851432b4b": ("cdc05af55baff5c34c3033f62347d6038f775a23",
