@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Was ändert sich am Sinn? · 30. Dezember 2026
+
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](../docs/lehrplan/textpaare-8054156.md)
+
+Schreibheft und Hausaufgaben enthalten 14 freiwillige Übungen zur Bedeutung einer Textänderung. Die [2’193 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52657399902/job/162957062807) und [252 Abläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52657629481/job/162957814691) sind bestanden. Das Werkzeug für Build-Antworten ist mit Testdaten geprüft. Nächster Schritt ist die Auswertung der ausstehenden iPad-Starts und die Prüfung des sichtbaren Rückwegs. Der [frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) mit neun Fällen für 8a79169 wartete auf einen freien Platz (30. Dezember, 01:53 UTC). Dazu gehören die beiden Ausfälle aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Für 8054156 sind die Gerätepläne vorbereitet. Die Apple-Tests für diesen Stand wurden noch nicht ausgeführt.
+
 ## Das Reiseheft öffnen · 30. Dezember 2026
 
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](../docs/lehrplan/heftzugang-8a79169.md)

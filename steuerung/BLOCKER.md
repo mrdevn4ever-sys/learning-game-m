@@ -1,5 +1,13 @@
 # Blocker
 
+## Was ändert sich am Sinn? · 30. Dezember 2026
+
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](../docs/lehrplan/textpaare-8054156.md)
+
+Der [Betriebslauf für 378f42d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614798113/job/162936275736) liefert nach zwei fehlgeschlagenen Tests keine Start- oder Speicherwerte. Der [frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) mit neun Fällen für 8a79169 wartete auf einen freien Platz (30. Dezember, 01:53 UTC). Dazu gehören die beiden Ausfälle aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Für 8054156 sind die Gerätepläne vorbereitet. Die Apple-Tests für diesen Stand wurden noch nicht ausgeführt.
+
+Die zwölf Prüfungen der Build-Antwort mit künstlichen Daten ersetzen weder den getrennten Freigabedienst noch die echte Apple-Quittung. Der Signierzugang und eine unabhängige Abnahme mit getrennten Berechtigungen bleiben unbestätigt.
+
 ## Das Reiseheft öffnen · 30. Dezember 2026
 
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](../docs/lehrplan/heftzugang-8a79169.md)

@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Was ändert sich am Sinn? · 30. Dezember 2026
+
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](lehrplan/textpaare-8054156.md)
+
+Vierzehn neue deutschsprachige Textpaare mit Fragen, Wahlmöglichkeiten, je zwei Hilfen, Begründungen und Rückfragen sind eigene Projekttexte. Hinzu kommen feste Lesehinweise für Satzzeichen, Gross- und Kleinschreibung und Dezimalzahlen. Es wurden keine Bilder, Schriften oder Sprachdateien hinzugefügt.
+
 ## Das Reiseheft öffnen · 30. Dezember 2026
 
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](lehrplan/heftzugang-8a79169.md)

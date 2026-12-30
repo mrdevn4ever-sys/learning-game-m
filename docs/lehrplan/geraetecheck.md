@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Was ändert sich am Sinn? · 30. Dezember 2026
+
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](textpaare-8054156.md)
+
+1. In Klasse 1 im Schreibheft «Das Boot» und «Das rote Boot» eingeben. Änderungen ansehen und selbst ausprobieren. Die Ente mit der Mütze muss zuerst erscheinen. Beide Hilfen einzeln öffnen. Die Wahl zur Grösse versuchen und dann zur Farbe wechseln. Erst der Vergleich soll die Erklärung zeigen.
+2. Das schwierigere Beispiel wählen. Die erste Zeile mit dem Museum muss ohne Wischen sichtbar sein. Alte Hilfen und Rückmeldungen dürfen nicht mitwandern. Die Lösung anzeigen und über den unteren Knopf zur eigenen Stelle zurückkehren. Speichern und nach dem Neustart beide unveränderten Texte lesen.
+3. In Klasse 4 das Hausaufgabenblatt mit «Alle tragen Hüte.» und «Nicht alle tragen Hüte.» sowie einer Skizze öffnen. Die Erklärung der Verneinung und den einfacheren Weg ausprobieren. Über den oberen Knopf zurückkehren. Bei Änderung des Blatts, Sperre und Profilwechsel darf die offene Probe nicht mitwandern.
+4. Mit und ohne Stimme, bei grosser Schrift, mit VoiceOver, Tastatur und Schaltersteuerung wiederholen. Besonders die Lesefassung für Kommas und grosse Buchstaben, den Stopp der Ansage und die sichtbare Rückkehr prüfen. Das gespeicherte Blatt und der Lernstand dürfen keine Auswahl aus den Übungen enthalten.
+
 ## Das Reiseheft öffnen · 30. Dezember 2026
 
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](heftzugang-8a79169.md)

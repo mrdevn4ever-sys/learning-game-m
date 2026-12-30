@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Was ändert sich am Sinn? · 30. Dezember 2026
+
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](textpaare-8054156.md)
+
+Für die Kriterien 2 und 3 trennt die Übung das Zeigen einer Antwort von der passenden Wahl und gibt keine Bewertung des eigenen Satzes ab. Für Kriterium 8 bleibt der [Gerätetest](geraetecheck.md) offen. Der [Fachabgleich](auftragsabgleich-8054156.json), der [Bestand](erhaltung-8054156.json), die [Swift-Texte](swifttexte-8054156.json) und der [Bereichsvergleich](spannen-8054156.json) gehören zum gleichen Produkt. Die Übung mit TestFlight-Daten reicht für Kriterium 13 nicht aus. Keine Schlussabnahme.
+
 ## Das Reiseheft öffnen · 30. Dezember 2026
 
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](heftzugang-8a79169.md)

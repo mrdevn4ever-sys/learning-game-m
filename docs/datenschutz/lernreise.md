@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Was ändert sich am Sinn? · 30. Dezember 2026
+
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Prüfergebnisse](../lehrplan/textpaare-8054156.md)
+
+Die Übung übernimmt aus dem Blatt nur die Änderungsart und die Klasse. Die Antworten sind vorgegeben. Die App-Ansage enthält ausschliesslich die festen Texte und die geöffneten Hilfen. Die Originalwörter verbleiben in der geschützten Vergleichsansicht. Der Übungszustand wird bei Wechsel der Textstelle, Änderung des Blatts oder Verlassen der Ansicht verworfen. Keine Ablage der Wahl im Blatt, im Lernstand oder im Export. Das Vorlesen durch VoiceOver am eigenen Text ist auf dem Gerät separat zu prüfen.
+
 ## Das Reiseheft öffnen · 30. Dezember 2026
 
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Prüfergebnisse](../lehrplan/heftzugang-8a79169.md)

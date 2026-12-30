@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt 8054156](https://github.com/mrdevn4ever-sys/learning-game-m/commit/80541565c309a7cb17ef03c857562ed05491fb86) · [Plan](../../../../docs/lehrplan/ipadfolgen-8054156.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-8054156.yml) · [Elf Gruppen](vorlagen/ipad-8054156.yml) · [Neun Startproben](vorlagen/start-8054156.yml)
+
+Die bisherigen 318 Identitäten bleiben zugeordnet. Die Schreibheftprobe für zwei Fassungen ist um zwei Hilfen, eine erneute Wahl und den Rückweg erweitert. Alle 65 Shell-Schritte der drei Vorlagen wurden syntaktisch geprüft. Die Warteschlange und die Probe für 8a79169 sind historische Angaben. Für 8054156 wurde kein Apple-Lauf gestartet.
+
 [Produkt 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a791699b46d569ca3337799e510c0652b34c73c) · [Plan](../../../../docs/lehrplan/ipadfolgen-8a79169.json) · [Betrieb und 25 Bedienfälle](vorlagen/mess-8a79169.yml) · [Elf Gruppen](vorlagen/ipad-8a79169.yml) · [Neun Startproben](vorlagen/start-8a79169.yml)
 
 Alle 316 bisherigen Fälle bleiben zugeordnet. Zwei neue Fälle für vier ungültige Profilstarts ergänzen die Gruppen zehn und elf. Jede Gruppe enthält 24 Bedienfälle. Zusammen mit 54 nativen Prüfungen sind das 318 Fälle. Die engere Auswahl mit --einstieg prüft neun davon. Sie verändert die bestehende Auswahl von 25 Bedienfällen für die Betriebsprobe nicht.
