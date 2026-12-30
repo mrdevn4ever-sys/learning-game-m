@@ -295,11 +295,9 @@ extension Sprachjournal {
     /// Beim zweiten Satz verrät die Liste den gesuchten Ausdruck weder
     /// durch die Zeile noch indirekt durch ein Suchergebnis.
     public func satztreffer(_ s: Lernstation, suche: String, jetzt: Int64) -> Bool {
-        if suche.isEmpty { return true }
-        let felder = satzstand(s, jetzt: jetzt) == .offen
-            ? [s.code, s.bereich]
-            : [s.code, s.bereich, s.wort ?? "", s.sinn ?? "", s.titel]
-        return felder.contains { $0.localizedStandardContains(suche) }
+        if s.passtZurKarte(suche) { return true }
+        guard satzstand(s, jetzt: jetzt) != .offen else { return false }
+        return [s.wort ?? "", s.sinn ?? "", s.titel].contains { $0.localizedStandardContains(suche) }
     }
 }
 

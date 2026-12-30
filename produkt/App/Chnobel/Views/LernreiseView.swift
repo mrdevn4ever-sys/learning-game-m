@@ -3210,7 +3210,7 @@ private struct Wiederleiste: View {
                     .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                 }
                 .buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
-                ton.deutsch("Vorschlag hören · " + p.titel, p.ansage, id: "rueckblick-lese-" + p.id)
+                ton.deutsch("Vorschlag hören · " + p.titel + " · " + p.art, p.ansage, id: "rueckblick-lese-" + p.id)
             }
             if !anwendungen.isEmpty {
                 Text("Mit einer anderen Aufgabe ausprobieren").font(.headline).accessibilityAddTraits(.isHeader)
@@ -3223,7 +3223,7 @@ private struct Wiederleiste: View {
                         }.multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
                     }.buttonStyle(.bordered).accessibilityIdentifier("rueckblick-" + p.id)
-                    ton.deutsch("Vorschlag hören · " + p.titel, p.ansage, id: "rueckblick-lese-" + p.id)
+                    ton.deutsch("Vorschlag hören · " + p.titel + " · " + p.art, p.ansage, id: "rueckblick-lese-" + p.id)
                 }
             }
             if anzahl < max(punkte.count, anwendungen.count) {

@@ -3,6 +3,26 @@ import Testing
 @testable import TaskEngine
 
 struct WiederblickTests {
+    @Test func dreiWegeEinerKarteSagenThemaUndArtOhneKennungAn() throws {
+        var h = Lernreise()
+        let code = "FS1E.1.A.1.a"
+        let s = try #require(Lernstation.finden(code))
+        try schritt(&h, .profil(.luzern, 3))
+        try schritt(&h, .spracheV1(.luzern, 3, 1, .karte(code, .verstehen, .gleich)))
+        try schritt(&h, .spracheV1(.luzern, 3, 2, .karte(code, .schreiben, .gleich)))
+        var r = try #require(h.sprache.satzbeginn(s))
+        let start = r.abschliessen("", nachschauen: true)
+        let zug = try #require(start)
+        try schritt(&h, .spracheV1(.luzern, 3, 3, zug))
+        let punkte = plan(h, 3 * tag + 100).punkte
+        #expect(punkte.count == 3 && Set(punkte.map(\.ansage)).count == 3)
+        for p in punkte {
+            #expect(p.titel == "Hören · Bewegungsspiel" && p.ansage.contains(p.art))
+            #expect(!p.ansage.contains(code) && !p.ansage.localizedStandardContains("touch"))
+            #expect(!p.ansage.localizedStandardContains("berühren") && p.id.contains(code))
+        }
+    }
+
     @Test func uhrPruefenUndFristNeuWaehlenGetrennt() throws {
         var h = Lernreise()
         let sport = "sport-1-praxisweg-v1"

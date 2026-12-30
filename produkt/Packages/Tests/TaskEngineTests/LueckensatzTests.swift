@@ -3,6 +3,33 @@ import Testing
 @testable import TaskEngine
 
 struct LueckensatzTests {
+    @Test func alleKartenthemenSindEindeutigUndLassenDenZweitenSatzOffen() throws {
+        var gesehen = Set<String>()
+        for s in Lernstation.wortschatz {
+            let ort = try #require(s.kanton)
+            let wort = try #require(s.wort)
+            let sinn = try #require(s.sinn)
+            let thema = s.kartenthema
+            let neu = gesehen.insert(thema.lowercased()).inserted
+            #expect(neu && !thema.isEmpty && thema != s.bereich && thema != s.titel)
+            #expect(!thema.contains(s.code) && !thema.localizedStandardContains(wort))
+            #expect(!thema.localizedStandardContains(sinn))
+            var j = Sprachjournal()
+            #expect(j.satztreffer(s, suche: thema, jetzt: 100))
+            var runde = try #require(j.satzbeginn(s))
+            let abgabe = runde.abschliessen("", nachschauen: true)
+            let aktion = try #require(abgabe)
+            let ok = j.eintragen(aktion, ort: ort, klasse: s.klasse, nummer: 1, zeit: 100)
+            try #require(ok)
+            for feld in [thema.uppercased(), s.bereich, s.code] {
+                #expect(j.satztreffer(s, suche: feld, jetzt: 101))
+            }
+            #expect(!j.satztreffer(s, suche: wort, jetzt: 101))
+            #expect(!j.satztreffer(s, suche: sinn, jetzt: 101))
+        }
+        #expect(gesehen.count == 248)
+    }
+
     private func diktat() throws -> Satzdiktat {
         var r = try probe()
         r.zeigen()

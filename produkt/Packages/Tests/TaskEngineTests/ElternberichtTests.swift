@@ -550,4 +550,104 @@ struct ElternberichtTests {
             }
         }
     }
+
+    @Test func vorschauZaehltNurAusfluegeMitBestaetigungUndKurzvergleiche() throws {
+        let id = Lernreise().freiheft.nächste("mathematik-1-paare-zusatz", ort: .luzern)
+        let schritte: [Aktion] = [
+            .freiversuchV1(id, .beginnen),
+            .ausflugV1(.luzern, 1, 0, .fahren(.zug)),
+            .ausflugV1(.luzern, 1, 1, .wählen(0)),
+            .ausflugV1(.luzern, 1, 2, .prüfen),
+            .ausflugV1(.luzern, 1, 3, .weiter),
+            .ausflugV1(.luzern, 1, 4, .wählen(1)),
+            .ausflugV1(.luzern, 1, 5, .prüfen),
+            .freiversuchV1(id, .vergleichen),
+            .profil(.bern, 1),
+            .ausflugV1(.bern, 1, 6, .fahren(.schiff)),
+            .ausflugV1(.bern, 1, 7, .wählen(0)),
+            .ausflugV1(.bern, 1, 8, .prüfen)
+        ]
+        var h = Lernreise()
+        for (i, aktion) in schritte.enumerated() {
+            let ok = h.anwenden(aktion, zeit: 100 + Int64(i))
+            try #require(ok)
+            let anzahl = i < 3 ? 0 : (i < 11 ? 1 : 2)
+            #expect((h.berichtsposten.first { $0.id == .ausflüge }?.anzahl ?? 0) == anzahl)
+            #expect((h.berichtsposten.first { $0.id == .kurz }?.anzahl ?? 0) == (i < 7 ? 0 : 1))
+        }
+        let vorschau = Berichtsposten.vorschau(h.berichtsposten, für: [.ausflüge, .kurz])
+        #expect(vorschau == "In der Datei · 3 Einträge\nFahrten nach Luzern, Kurzaufgaben")
+        let fahrten = try #require(h.bericht(teile: [.ausflüge]))
+        let kurz = try #require(h.bericht(teile: [.kurz]))
+        #expect(fahrten.components(separatedBy: "Gewählt wurde «").count == 4)
+        #expect(!fahrten.contains("Kurzaufgabe") && !kurz.contains("Gewählt wurde «"))
+    }
+
+    @Test func worttermineBleibenBeiDerLetztenRichtungUndDemPassendenKanton() throws {
+        let code = "FS1E.1.A.1.a"
+        let h = try heft([.profil(.luzern, 3),
+            .spracheV1(.luzern, 3, 1, .karte(code, .verstehen, .gleich)),
+            .spracheV1(.luzern, 3, 2, .karte(code, .schreiben, .offen)),
+            .profil(.luzern, 6),
+            .spracheV1(.luzern, 6, 3, .karte(code, .verstehen, .gleich)),
+            .profil(.bern, 3),
+            .spracheV1(.bern, 3, 4, .karte("FS1F.1.A.1.a", .verstehen, .aufgedeckt))])
+        let text = try #require(h.bericht(teile: [.sprachen]))
+        let zeilen = text.components(separatedBy: "\n\n").filter { $0.contains("Wortkarte aus Klasse") }
+        let vorschlag = "Wortkarte in dieser Richtung erneut üben ab "
+        try #require(zeilen.count == 4)
+        #expect(!zeilen[0].contains(vorschlag))
+        #expect(zeilen[1].hasSuffix(vorschlag + "1970-01-02T00:01:42Z"))
+        // Früheres Üben in einer höheren Klasse verschiebt die Frist nicht.
+        #expect(zeilen[2].hasSuffix(vorschlag + "1970-01-04T00:01:41Z"))
+        #expect(zeilen[3].hasSuffix(vorschlag + "1970-01-02T00:01:46Z"))
+        #expect(h.bericht(teile: [.termine]) == nil)
+    }
+
+    @Test func satzpaarHatErstNachSatzZweiEinenTerminUndVerdecktKeineWortkarte() throws {
+        let code = "FS1E.1.A.1.a"
+        let s = try #require(Lernstation.finden(code))
+        var h = try heft([.profil(.luzern, 3), .spracheV1(.luzern, 3, 1, .karte(code, .verstehen, .gleich))])
+        let vorschlag = "Beide Beispielsätze erneut üben ab "
+        let offen = "Satz 2 steht noch aus."
+        for i in 1...3 {
+            var r = try #require(h.sprache.satzbeginn(s))
+            if i == 1 { r.helfen() }
+            if !r.zweiter {
+                for j in r.teile.indices { r.wählen(j) }
+            }
+            let vorlage = r.vorlage
+            let wert = r.abschliessen(vorlage)
+            let inhalt = try #require(wert)
+            let ok = h.anwenden(.spracheV1(.luzern, 3, i + 1, inhalt), zeit: 101 + Int64(i))
+            try #require(ok)
+            let text = try #require(h.bericht(teile: [.sprachen]))
+            #expect(text.contains("Wortkarte in dieser Richtung erneut üben ab 1970-01-04T00:01:41Z"))
+            if i == 2 {
+                #expect(text.hasSuffix(vorschlag + "1970-01-02T00:01:43Z"))
+                #expect(!text.contains(offen))
+            } else {
+                #expect(text.components(separatedBy: offen).count == 2)
+                #expect(!text.contains(vorschlag) && !text.contains("Übungstermin offen"))
+            }
+        }
+    }
+
+    @Test func nachUhrsprungKeineVeraltetenWortUndSatztermineImExport() throws {
+        let code = "FS1E.1.A.1.a"
+        let a = Satzrunde.Versuch(befund: .vorlage, gelegt: true, teileGesehen: true, hilfen: 0)
+        let b = Satzrunde.Versuch(befund: .vorlage, gelegt: false, teileGesehen: false, hilfen: 0)
+        var h = try heft([.werkstattV1("sport-1-praxisweg-v1", .tag), .profil(.luzern, 3),
+            .spracheV1(.luzern, 3, 1, .karte(code, .schreiben, .gleich)),
+            .spracheV1(.luzern, 3, 2, .satzV1(code, 1, a)),
+            .spracheV1(.luzern, 3, 3, .satzV1(code, 2, b))])
+        #expect(h.bericht().components(separatedBy: "erneut üben ab ").count == 3)
+        let ok = h.anwenden(.profil(.bern, 3), zeit: 90)
+        try #require(ok)
+        let text = try #require(h.bericht(teile: [.sprachen]))
+        #expect(!text.contains("erneut üben ab ") && !text.contains("Satz 2 steht noch aus."))
+        #expect(text.components(separatedBy: "Übungstermin offen").count == 3)
+        let nurWerkstatt = try #require(h.bericht(teile: [.termine]))
+        #expect(!nurWerkstatt.contains("Übungstermin offen") && !nurWerkstatt.contains(code))
+    }
 }

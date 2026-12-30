@@ -3,6 +3,36 @@ import Testing
 @testable import TaskEngine
 
 struct WeiterlernenTests {
+    @Test func zweiOffeneSaetzeProSpracheMitThemaUndVerdecktemWortWiederfinden() throws {
+        for kanton in Reisekanton.allCases {
+            for fach in [Reisefach.englisch, .franzoesisch] {
+                let karten = Array(Sprachjournal.vorrat(kanton, 6, fach).prefix(2))
+                try #require(karten.count == 2)
+                var h = Lernreise()
+                try schreibe(&h, .profil(kanton, 6))
+                for (i, s) in karten.enumerated() {
+                    var r = try #require(h.sprache.satzbeginn(s))
+                    let start = r.abschliessen("", nachschauen: true)
+                    let zug = try #require(start)
+                    try schreibe(&h, .spracheV1(kanton, 6, i + 1, zug))
+                }
+                let stellen = try neuLaden(h).weiterlernen
+                #expect(Set(stellen.map(\.ansage)).count == 2)
+                for s in karten {
+                    let auswahl = Weiterstelle.treffer(in: stellen, suche: s.kartenthema)
+                    try #require(auswahl.count == 1)
+                    #expect(Weiterstelle.treffer(in: stellen, suche: s.code) == auswahl)
+                    let a = auswahl[0]
+                    for text in [a.titel, a.ansage, a.bedienlabel] {
+                        #expect(text.contains(s.kartenthema) && !text.contains(s.code))
+                    }
+                    #expect(a.ansage.contains("Zweiter Satz"))
+                    #expect(a.weg == .satz(s.code, 1))
+                }
+            }
+        }
+    }
+
     private let z = "ma-1-doppelt"
     private let f = "mathematik-1-paare-zusatz"
 

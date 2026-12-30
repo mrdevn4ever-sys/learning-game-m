@@ -207,4 +207,37 @@ struct WortterminTests {
         let anderes = try speicher("hase").laden()
         #expect(anderes == Lernreise())
     }
+
+    @Test func listeWechseltSekundengenauZurFaelligenRundeJeRichtung() throws {
+        let a = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        let b = try #require(Lernstation.finden("FS1E.1.A.1.b"))
+        let auswahl = [a, b]
+        var h = Lernreise()
+        try schritt(&h, .profil(.luzern, 6), 100)
+        try karte(&h, a, .schreiben, .aufgedeckt, 101)
+        try karte(&h, a, .verstehen, .gleich, 108)
+        try karte(&h, b, .verstehen, .aufgedeckt, 117)
+        try karte(&h, b, .verstehen, .gleich, 151)
+        let j = h.sprache
+        #expect(j.nächsterWechsel(auswahl, richtung: .verstehen, jetzt: 150) == nil)
+        #expect(j.nächsterWechsel(auswahl, richtung: .schreiben, jetzt: 151) == 86_501)
+        #expect(j.nächsterWechsel(auswahl, richtung: nil, jetzt: 151) == nil)
+        #expect(j.nächsterWechsel([a], richtung: .verstehen, jetzt: 151) == 259_308)
+        #expect(j.nächsterWechsel(auswahl, richtung: .verstehen, jetzt: 86_516) == 86_517)
+        #expect(j.wiederAb(b, richtung: .verstehen, jetzt: 86_516) == 86_517)
+        #expect(j.wiederAb(b, richtung: .verstehen, jetzt: 86_517) == nil)
+        #expect(j.nächsterWechsel(auswahl, richtung: .verstehen, jetzt: 86_517) == 259_308)
+        #expect(j.nächsterWechsel(auswahl, richtung: .verstehen, jetzt: 259_308) == nil)
+
+        func runde(_ jetzt: Int64) -> Wortrunde? {
+            Wortrunde(journal: j, ort: .luzern, klasse: 6, fach: .englisch,
+                      richtung: .verstehen, auswahl: auswahl, jetzt: jetzt)
+        }
+        #expect(runde(86_516) == nil)
+        let plan = try #require(runde(86_517))
+        #expect(plan.karten.map(\.id) == [b.code])
+        #expect(plan.karten.first?.wiederholen == true)
+        try schritt(&h, .werkstattzeitNeuV1, 110)
+        #expect(h.sprache.nächsterWechsel(auswahl, richtung: .verstehen, jetzt: 160) == nil)
+    }
 }

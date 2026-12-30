@@ -46,10 +46,16 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
         let wort = suche.trimmingCharacters(in: .whitespacesAndNewlines)
         return wort.isEmpty ? stellen : stellen.filter {
             $0.titel.localizedStandardContains(wort) ||
+                $0.satzcode?.localizedStandardContains(wort) == true ||
                 $0.teilname?.localizedStandardContains(wort) == true ||
                 $0.fach?.titel.localizedStandardContains(wort) == true ||
                 $0.fach?.rawValue.localizedStandardContains(wort) == true
         }
+    }
+
+    private var satzcode: String? {
+        guard case .satz(let code, _) = weg else { return nil }
+        return code
     }
 
     private var teilname: String? {
@@ -70,7 +76,7 @@ public struct Weiterstelle: Identifiable, Equatable, Sendable {
     private var bezeichnung: String {
         let name: String
         switch weg {
-        case .satz: name = "Satzbau · Zweiter Satz"
+        case .satz: name = titel + " · Zweiter Satz"
         case .deutschpaar(let k): name = Lernstation.finden(k.code)?.titel ?? "Zwei Deutschaufgaben"
         default: name = titel
         }
@@ -192,7 +198,7 @@ extension Lernreise {
         case .spracheV1(let ort, _, _, .satzV1(let code, let nr, _)):
             let key = Unterbruch.satz(ort, code)
             if !nr.isMultiple(of: 2), let s = Lernstation.finden(code) {
-                unterbrüche[key] = stelle(.satz(code, nr), s.fach, "Satzbau · " + s.fach.titel + " · " + code,
+                unterbrüche[key] = stelle(.satz(code, nr), s.fach, "Satzbau · " + s.fach.titel + " · " + s.kartenthema,
                     "Der erste Satz ist im Heft. Mach mit dem zweiten Satz weiter.")
             } else {
                 unterbrüche[key] = nil

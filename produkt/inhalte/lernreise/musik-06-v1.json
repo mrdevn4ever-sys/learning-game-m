@@ -194,11 +194,11 @@
     "titel": "Punkte auf Wanderschaft",
     "ziel": "Du erkennst an den Noten, wo die Töne steigen und wo sie fallen.",
     "wissen": "Ein Notenkopf ist der runde Teil einer Note. Steht der nächste Kopf höher, geht die Melodie hinauf. Lies von links nach rechts.",
-    "auftrag": "Male acht Kästchen. Zeichne drei Notenköpfe wie eine Treppe hinauf. Lass ein Feld leer. Zeichne drei Köpfe wie eine Treppe hinab. Lass das letzte Feld leer. Höre die Folge und zeige mit. Passt das Bild?",
+    "auftrag": "Male acht Kästchen in einer Reihe. Zeichne drei Notenköpfe wie eine Treppe hinauf. Mache alle Stufen gleich hoch. Lass ein Feld leer. Der Kopf im fünften Feld steht gleich hoch wie der zweite. Zeichne von dort noch zwei Köpfe wie eine Treppe hinab. Lass das letzte Feld leer. Höre die Folge und zeige mit. Passt das Bild?",
     "motiv": "EFG-FED-",
     "tipp": "Achte auf den Weg nach der ersten Lücke.",
     "schritt": "Zeige für jeden Schlag auf ein Feld. Bleibe in den leeren Feldern still.",
-    "beispiel": "Das Bild passt. E, F und G steigen. F, E und D fallen. In beiden Hälften höre ich drei Töne und dann eine Pause.",
+    "beispiel": "E, F und G steigen. Nach der Pause fallen F, E und D. Beide F stehen gleich hoch. Das letzte D steht tiefer als das erste E. Dann folgt wieder eine Pause. Das Bild passt.",
     "frage": "Drei Notenköpfe stehen erst tief, dann hoch und dann wieder tief. Welchen Weg hörst du dazu?",
     "antworten": [
       "Die Töne steigen und fallen dann.",

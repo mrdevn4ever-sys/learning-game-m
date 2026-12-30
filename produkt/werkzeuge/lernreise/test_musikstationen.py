@@ -16,6 +16,55 @@ class Musikstationen(unittest.TestCase):
         for i, path in enumerate(n.ZIELE, 1):
             self.assertEqual(path.read_bytes(), n.erzeugen(self.daten, i).encode())
 
+    def station(self, code):
+        return next(t for t in self.daten if t["code"] == code)
+
+    def test_gefuehle_zu_zweit(self):
+        t = self.station("MU.1.B.1.2c")
+        self.assertEqual(t["motiv"][3:7], "----")
+        self.assertRegex(t["wechsel"], r"Ein Kind spricht.*[Dd]as andere.*rät.*[Rr]ollen")
+
+    def test_rap_und_marsch(self):
+        t = self.station("MU.2.B.1.c")
+        self.assertRegex(t["auftrag"], r"Rap mit gesprochenem Text")
+        self.assertIn("Marsch nur mit Instrumenten", t["auftrag"])
+
+    def test_bewegung_zu_den_spaeten_toenen(self):
+        t = self.station("MU.3.B.1.f")
+        self.assertEqual(t["motiv"][4:], "-C-E")
+        self.assertRegex(t["wechsel"], r"letzten vier.*sechs und acht")
+
+    def test_spiegeltanz_mit_fuehrungswechsel(self):
+        t = self.station("MU.5.B.1.d")
+        self.assertEqual(t["motiv"], "CEG--GDC")
+        self.assertRegex(t["beispiel"], r"rechten Arm.*linken Arm.*zwei Schläge.*sechs.*G.*D und C")
+        self.assertRegex(t["beispiel"], r"senkt.*linken Arm.*senke.*rechten")
+
+    def test_bandinstrumente_und_einsaetze(self):
+        t = self.station("MU.4.C.1.g")
+        for instrument in ("E-Bass", "Keyboard"):
+            self.assertIn(instrument, t["auftrag"])
+        self.assertIn(f'{t["motiv"][0]} und {t["motiv"][4]}', t["beispiel"])
+
+    def test_uebergang_zur_mitte(self):
+        t = self.station("MU.5.C.1.c")
+        self.assertEqual(t["motiv"][-1], "-")
+        self.assertIn("Klatscht danach den ersten Schlag von B", t["schritt"])
+        self.assertRegex(t["beispiel"], r"ersten Schlag von B klatschen.*zweiten patschen.*viermal.*acht Schlägen")
+
+    def test_klopfer_beider_gruppen(self):
+        t = self.station("MU.5.C.1.e")
+        self.assertEqual(t["motiv"][2:4], "-G")
+        self.assertEqual(t["motiv"][5:7], "D-")
+        self.assertRegex(t["beispiel"], r"auf drei.*D auf sechs.*G auf vier.*auf sieben")
+
+    def test_treppe_nach_der_pause(self):
+        t = self.station("MU.6.B.1.b")
+        self.assertEqual(t["motiv"][1], t["motiv"][4])
+        self.assertEqual(t["motiv"][3::4], "--")
+        self.assertRegex(t["auftrag"], r"fünften Feld.*gleich hoch.*zweite")
+        self.assertRegex(t["beispiel"], r"F.*gleich hoch.*D.*tiefer.*E")
+
     def test_keine_fremden_oder_doppelten_stufen(self):
         for code in ("MU.2.A.1.b", "MU.1.B.1.1z", "MU.2.C.1.1a", self.gruppen[0][1]["code"]):
             self.falsch(code=code)

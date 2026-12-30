@@ -62,6 +62,46 @@ struct Sprachfrist: View {
     }
 }
 
+/// Neu fällige Karten können die Sortierung, den Filter und den
+/// Rundenvorschlag ändern. Die laufende Runde selbst bleibt unverändert.
+@MainActor
+private struct Sprachliste<Inhalt: View>: View {
+    let journal: Sprachjournal
+    let vorrat: [Lernstation]
+    let richtung: Sprachjournal.Richtung?
+    let inhalt: @MainActor (Int64) -> Inhalt
+    @Environment(\.scenePhase) private var phase
+    @State private var stand = Date()
+
+    private struct Wecker: Equatable {
+        let stand: Date
+        let ab: Int64?
+    }
+
+    var body: some View {
+        TimelineView(.periodic(from: stand, by: 60)) { _ in
+            let jetzt = Int64(Date().timeIntervalSince1970)
+            let ab = journal.nächsterWechsel(vorrat, richtung: richtung, jetzt: jetzt)
+            inhalt(jetzt)
+                .task(id: Wecker(stand: stand, ab: phase == .active ? ab : nil)) {
+                    guard phase == .active, let ab else { return }
+                    let rest = Date(timeIntervalSince1970: TimeInterval(ab)).timeIntervalSinceNow
+                    if rest > 0 {
+                        do { try await Task.sleep(for: .seconds(rest)) } catch { return }
+                    }
+                    guard !Task.isCancelled, phase == .active else { return }
+                    stand = Date()
+                }
+        }
+        .onChange(of: phase) { _, neu in
+            if neu == .active { stand = Date() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            stand = Date()
+        }
+    }
+}
+
 @MainActor
 struct WortkartenView: View {
     let ort: Reisekanton
@@ -98,9 +138,8 @@ struct WortkartenView: View {
                           weiter: { auswahl = nil; satzcode = s.code })
                     .id("\(ort.rawValue)-\(klasse)-\(richtung.rawValue)-\(s.id)")
             } else {
-                TimelineView(.periodic(from: .now, by: 60)) { datum in
-                    liste(Int64(datum.date.timeIntervalSince1970))
-                }
+                Sprachliste(journal: journal, vorrat: Sprachjournal.vorrat(ort, klasse, fach),
+                             richtung: richtung) { jetzt in liste(jetzt) }
             }
         }.navigationTitle("Mein Wortschatz").navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -115,8 +154,7 @@ struct WortkartenView: View {
     private func liste(_ jetzt: Int64) -> some View {
         let alle = Sprachjournal.vorrat(ort, klasse, fach)
         let treffer = alle.filter { s in
-            (suche.isEmpty || richtung.aufgabe(s).localizedStandardContains(suche)
-                || s.bereich.localizedStandardContains(suche) || s.code.localizedStandardContains(suche))
+            s.passtZurKarte(suche) || richtung.aufgabe(s).localizedStandardContains(suche)
         }
         let gruppe = treffer.filter { !nurFällige || journal.stand($0, richtung, jetzt: jetzt) == .fällig }
         let geordnet = journal.sortieren(gruppe, richtung, jetzt: jetzt)
@@ -130,7 +168,7 @@ struct WortkartenView: View {
                     ForEach(Sprachjournal.Richtung.allCases, id: \.self) { r in Text(r.titel).tag(r) }
                 }.accessibilityIdentifier("wort-richtung")
                     .onChange(of: richtung) { suche = "" }
-                TextField("Vorderseite oder Bereich suchen", text: $suche)
+                TextField("Vorderseite, Thema oder Bereich suchen", text: $suche)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
                     .privacySensitive().writingToolsBehavior(.disabled)
                     .accessibilityIdentifier("wort-suche")
@@ -160,9 +198,9 @@ struct WortkartenView: View {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(richtung.aufgabe(s)).font(.title3.bold())
                                 .environment(\.locale, richtung == .verstehen ? fach.sprachort : Reisefach.deutsch.sprachort)
-                            Text("\(s.klasse). Klasse · " + s.bereich).foregroundStyle(.primary)
+                            Text("\(s.klasse). Klasse · " + s.bereich + " · " + s.kartenthema).foregroundStyle(.primary)
                             Text(stand.titel).font(.callout.bold())
-                            if case .warten(let zeit) = stand {
+                            if let zeit = journal.wiederAb(s, richtung: richtung, jetzt: jetzt) {
                                 Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
                                     .formatted(date: .abbreviated, time: .standard)).font(.footnote)
                             }
@@ -872,9 +910,8 @@ struct Satzliste: View {
                           eintragen: eintragen, wählen: { self.start = $0 })
                     .id("\(ort.rawValue)/\(klasse)/\(start.karte.code)/\(start.nummer)")
             } else {
-                TimelineView(.periodic(from: .now, by: 60)) { zeit in
-                    liste(Int64(zeit.date.timeIntervalSince1970))
-                }
+                Sprachliste(journal: journal, vorrat: Sprachjournal.vorrat(ort, klasse, fach),
+                             richtung: nil) { jetzt in liste(jetzt) }
             }
         }
         .navigationTitle("Sätze bauen").navigationBarTitleDisplayMode(.inline)
@@ -899,7 +936,7 @@ struct Satzliste: View {
             Section {
                 Text("\(fach.titel) · \(ort.rawValue) · bis Klasse \(klasse)").font(.headline)
                 Text("Lege einen Satz aus Teilen. Probiere den zweiten aus dem Kopf. Willst du lieber tippen oder legen? Du kannst bei beiden wechseln.")
-                Text("Bei einem offenen zweiten Satz kannst du nach dem Bereich oder dem Stationscode suchen. Das gesuchte Wort bleibt verdeckt.").font(.callout)
+                Text("Bei Satz 2 kannst du nach Thema, Bereich oder Stationscode suchen. Das gesuchte Wort bleibt verdeckt.").font(.callout)
                 TextField("Wort, Bedeutung oder Station suchen", text: $suche)
                     .privacySensitive().writingToolsBehavior(.disabled)
                     .autocorrectionDisabled().textInputAutocapitalization(.never)
@@ -920,14 +957,14 @@ struct Satzliste: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 5) {
                             if stand == .offen {
-                                Text(s.bereich).font(.title3.bold())
-                                Text("\(s.klasse). Klasse · " + s.code)
+                                Text(s.kartenthema).font(.title3.bold())
+                                Text("\(s.klasse). Klasse · " + s.bereich)
                             } else {
                                 Text(s.wort ?? "").font(.title3.bold()).environment(\.locale, fach.sprachort)
                                 Text(s.titel + " · \(s.klasse). Klasse").foregroundStyle(.primary)
                             }
                             Text(stand == .offen ? "Satz 2 fortsetzen" : stand.titel).font(.callout.bold())
-                            if case .warten(let zeit) = stand {
+                            if let zeit = journal.wiederAb(s, richtung: nil, jetzt: jetzt) {
                                 Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
                                     .formatted(date: .abbreviated, time: .standard)).font(.footnote)
                             }
@@ -1023,8 +1060,8 @@ struct Satzblatt: View {
                         aufgabe
                     }
                     if runde.zweiter && !bestätigt {
-                        Text("Wortkarte · " + s.code).font(.footnote)
-                    } else { Text("Wortkarte aus «" + s.titel + "» · " + s.code).font(.footnote) }
+                        Text("Wortkarte · " + s.kartenthema).font(.footnote)
+                    } else { Text("Wortkarte aus «" + s.titel + "» · " + s.kartenthema).font(.footnote) }
                 }
                 .buttonStyle(.bordered).controlSize(.large)
                 .frame(maxWidth: 680, alignment: .leading).padding().frame(maxWidth: .infinity)

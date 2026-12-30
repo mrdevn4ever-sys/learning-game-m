@@ -115,6 +115,22 @@ public struct Sprachjournal: Equatable, Sendable {
         }
     }
 
+    /// Nur ein noch ausstehender, gültiger Termin gehört in die Liste.
+    /// Auch kurze Fristen nach Hilfe oder Aufdecken haben eine genaue Uhrzeit.
+    public func wiederAb(_ s: Lernstation, richtung: Richtung?, jetzt: Int64) -> Int64? {
+        let termin: Termin?
+        if let richtung { termin = worttermin(s, richtung, jetzt: jetzt) }
+        else { termin = satztermin(s, jetzt: jetzt) }
+        guard let ab = termin?.ab, ab > jetzt else { return nil }
+        return ab
+    }
+
+    /// Vor dem Fälligkeitsfilter auswerten. Auch eine gerade leere Liste
+    /// kann in der nächsten Sekunde eine neue Wiederholung bekommen.
+    public func nächsterWechsel(_ auswahl: [Lernstation], richtung: Richtung?, jetzt: Int64) -> Int64? {
+        auswahl.compactMap { wiederAb($0, richtung: richtung, jetzt: jetzt) }.min()
+    }
+
     /// Die Textsuche findet vor der zeitlichen Einschränkung statt.
     /// Nur die bereits ausgewählte Sprache und Richtung berücksichtigen.
     public func leereAuswahl(_ auswahl: [Lernstation], richtung: Richtung?, jetzt: Int64) -> String {

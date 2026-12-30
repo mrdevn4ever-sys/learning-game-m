@@ -183,4 +183,28 @@ struct SatzterminTests {
         #expect(gelesen.sprache.satztermin(s, jetzt: 86_560)?.ab == 86_540)
         #expect(gelesen.sprache.worttermin(s, .schreiben, jetzt: 86_560)?.ab == 345_750)
     }
+
+    @Test func satzlistePlantNurFuerAbgeschlossenePaareMitKuenftigerFrist() throws {
+        let s = try #require(Lernstation.finden("FS1E.1.A.1.a"))
+        var h = try start(s)
+        try satz(&h, s, 110, hilfe: true)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 110) == nil)
+        try satz(&h, s, 121)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 120) == nil)
+        #expect(h.sprache.nächsterWechsel([s], richtung: .verstehen, jetzt: 121) == nil)
+        #expect(h.sprache.wiederAb(s, richtung: nil, jetzt: 121) == 86_521)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 86_520) == 86_521)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 86_521) == nil)
+
+        // Ein offenes Paar verdeckt die alte Frist. Beim Abschluss über
+        // diese Frist hinweg ist die Wiederholung schon fällig.
+        try satz(&h, s, 86_520)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 86_520) == nil)
+        try satz(&h, s, 86_522)
+        #expect(h.sprache.satzstand(s, jetzt: 86_522) == .fällig)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 86_522) == nil)
+        try satz(&h, s, 86_523)
+        try satz(&h, s, 86_524)
+        #expect(h.sprache.nächsterWechsel([s], richtung: nil, jetzt: 86_524) == 345_724)
+    }
 }

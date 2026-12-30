@@ -206,7 +206,7 @@ public struct Wiederblick: Equatable, Sendable {
                 }
                 for s in Sprachjournal.vorrat(k, klasse, fach) {
                     let satz = h.sprache.satzstand(s, jetzt: jetzt)
-                    let thema = s.bereich + " · " + s.code
+                    let thema = s.bereich + " · " + s.kartenthema
                     if satz == .offen || satz == .fällig {
                         aufnehmen(fach, thema, satz == .offen ? "Zweiten Satz schreiben" : "Sätze bauen",
                                   .satz(s.code), weiter: satz == .offen, bezug: [h.sprache.letzterIndex(s)])

@@ -42,13 +42,27 @@ public struct Berichtsposten: Identifiable, Sendable, Equatable {
     }
 }
 
+private extension Freiheft.Blatt {
+    var imKurzbericht: Bool { !abgaben.isEmpty || selbstVerglichen }
+}
+
+private extension Ausflug {
+    /// Ein Ausflug ergibt genau einen Eintrag, auch bei mehreren Halten.
+    /// Für die Vorschau sind weder die gewählte Antwort noch die Erklärung nötig.
+    var imReisebericht: Bool {
+        fahrten.contains { fahrt in
+            fahrt.halte.contains { $0.bestätigt && $0.wahl != nil }
+        }
+    }
+}
+
 /// Bestätigte Wahlen und getrennt davon ausdrücklich eingetragene
 /// Selbstauskünfte. Keine Entwürfe, Profilnamen, Fotos oder Aufnahmen.
 public extension Lernreise {
     /// Journalreihenfolge der letzten Abgabe oder des eigenen Vergleichs.
     /// Weder die Öffnungsreihenfolge noch eine verstellte Uhr sortiert um.
     var kurzberichte: [Freiheft.Blatt] {
-        let erfasst = freiheft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }
+        let erfasst = freiheft.blätter.filter(\.imKurzbericht)
         guard erfasst.count > 1 else { return erfasst }
         var offen = Dictionary(uniqueKeysWithValues: erfasst.map { ($0.id, $0) })
         var neueste = [Freiheft.Blatt]()
@@ -71,10 +85,10 @@ public extension Lernreise {
             let n = switch teil {
             case .auswahl: verlauf.count
             case .lektionen: lektionen.einträge.count
-            case .ausflüge: album.ausflüge.compactMap(\.bericht).count
+            case .ausflüge: album.ausflüge.lazy.filter(\.imReisebericht).count
             case .bilder: bildheft.einträge.count
             case .tage: tagesheft.blätter.count
-            case .kurz: kurzberichte.count
+            case .kurz: freiheft.blätter.lazy.filter(\.imKurzbericht).count
             case .sprachen: sprache.einträge.count
             case .stationen: atelier.blätter.count + denkbuch.belege.count + stationen.belege.count
                 + mathejournal.einträge.count + deutschjournal.einträge.count + forschen.abschlüsse.count
@@ -114,8 +128,8 @@ public extension Lernreise {
                 zeilen.append("Tipp und Vorlesewunsch beziehen sich auf die einzelne Abgabe. Eine Wahl belegt weder eine freie Antwort noch die praktische Ausführung.")
             }
         }
-        let freie = kurzberichte
-        let reisen = album.ausflüge.compactMap(\.bericht)
+        let freie = teile.contains(.kurz) ? kurzberichte : []
+        let reisen = teile.contains(.ausflüge) ? album.ausflüge.compactMap(\.bericht) : []
         if auswahl == nil && reisen.isEmpty && bildheft.einträge.isEmpty && tagesheft.blätter.isEmpty && freie.isEmpty && jahresmappe.blätter.allSatisfy({ $0.abgabe == nil }) && verlauf.isEmpty && zieljournal.belege.isEmpty && laborjournal.belege.isEmpty && medienmappe.blätter.isEmpty && stationen.belege.isEmpty && zahlenheft.blätter.isEmpty && ratsbuch.blätter.isEmpty && mathejournal.einträge.isEmpty && deutschjournal.einträge.isEmpty && sprache.einträge.isEmpty && forschen.abschlüsse.isEmpty && denkbuch.belege.isEmpty && atelier.blätter.isEmpty {
             zeilen.append(legeeinträge.isEmpty ? "Noch keine bestätigten Antworten." : "Noch keine bestätigten Auswahlantworten.")
         }
@@ -195,11 +209,33 @@ public extension Lernreise {
             for (index, e) in sprache.einträge.enumerated() {
                 let zeit = e.zeit == 0 ? "Zeit offen" : format.string(from: Date(timeIntervalSince1970: TimeInterval(e.zeit)))
                 zeilen += ["", zeit, e.bericht]
-                guard case .nachricht(let id, let nr, _) = e.inhalt,
-                      sprache.poststand(id, nummer: nr, ort: e.kanton, jetzt: standzeit)?.index == index else { continue }
-                if let t = sprache.nachrichtentermin(id, nummer: nr, ort: e.kanton, jetzt: standzeit) {
+                // Nur der letzte Eintrag je Übung trägt den aktuellen Vorschlag.
+                // Ein Satzpaar und beide Richtungen derselben Wortkarte laufen getrennt.
+                let termin: Sprachjournal.Termin?
+                let vorschlag: String
+                switch e.inhalt {
+                case .karte(let code, let richtung, _):
+                    guard let s = Lernstation.finden(code),
+                          sprache.letzterIndex(s, richtung: richtung) == index else { continue }
+                    termin = sprache.worttermin(s, richtung, jetzt: standzeit)
+                    vorschlag = "Wortkarte in dieser Richtung erneut üben ab "
+                case .satzV1(let code, _, _):
+                    guard let s = Lernstation.finden(code),
+                          sprache.letzterIndex(s) == index else { continue }
+                    if sprache.satzstand(s, jetzt: standzeit) == .offen {
+                        zeilen.append("Satz 2 steht noch aus. Nach dem zweiten Vergleich plant die App die Wiederholung.")
+                        continue
+                    }
+                    termin = sprache.satztermin(s, jetzt: standzeit)
+                    vorschlag = "Beide Beispielsätze erneut üben ab "
+                case .nachricht(let id, let nr, _):
+                    guard sprache.poststand(id, nummer: nr, ort: e.kanton, jetzt: standzeit)?.index == index else { continue }
+                    termin = sprache.nachrichtentermin(id, nummer: nr, ort: e.kanton, jetzt: standzeit)
+                    vorschlag = "Dieselbe Nachricht erneut üben ab "
+                }
+                if let t = termin {
                     let datum = format.string(from: Date(timeIntervalSince1970: TimeInterval(t.ab)))
-                    zeilen.append("Dieselbe Nachricht erneut üben ab " + datum)
+                    zeilen.append(vorschlag + datum)
                 } else {
                     zeilen.append("Übungstermin offen. Aus der Gerätezeit lässt sich kein verlässlicher Termin ableiten.")
                 }
