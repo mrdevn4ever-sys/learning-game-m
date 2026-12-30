@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
+
+[Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](jahresrueckmeldung-b80cd9f.md)
+
+Mit künstlichen Profilen auf dem iPad und mit grosser Schrift in beiden Ausrichtungen prüfen.
+
+1. Kontrollfrage bestätigen und die Selbstauskunft offen lassen. Die Übersicht darf keine angetretene Pause behaupten.
+2. Den zweiten Auftrag sofort öffnen, den Vergleich öffnen und beide Male die Rückkehr ins Heft prüfen. Bei Sport 6 muss die Zusatzbedingung zum vierten Pass nach dem Öffnen im Bericht stehen.
+3. Auch beim Rückblick die Angabe offen lassen. Die ursprüngliche Frist muss sichtbar bleiben. Das Öffnen allein belegt keine ausgeführte Übung.
+4. Die vier Einleitungen in Englisch und Französisch mit und ohne installierte Fremdsprachenstimme anhören. Der deutsche Tipp muss vollständig bleiben. Das eigentliche fremdsprachige Beispiel behält seine Sprache.
+5. Nach einem Zeitwechsel den Bericht mit der Tagesübersicht vergleichen. Eine ungeklärte Frist darf kein konkretes Fälligkeitsdatum erhalten.
+
+Für b80cd9f stehen 54 native Speicherfälle und 264 Bedienfälle auf der Apple-Plattform aus. Bei der Prüfung um 07:55:54 UTC waren 4 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Unabhängige Prüfung und getrennte Zuständigkeiten sind weiterhin offen. Der Zugang für die Signierung und den Upload zu App Store Connect ist nicht nachgewiesen. Ein verarbeiteter interner TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs sind unverändert.
+
 ## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
 
 [Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](jahresrueckmeldung-7ad8d38.md)

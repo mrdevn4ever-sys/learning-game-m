@@ -22,7 +22,7 @@ python3 -B steuerung/werkzeuge/lernreise/sammelprobe/buendeln.py kern.yml plan.y
 
 Die Prüfsummen beziehen sich auf die gesichteten Dateien einschliesslich der Shellprogramme. Bei anderen Vorlagen die Programme und alle Quellbindungen erneut prüfen. Eine Prüfsumme allein belegt keine Vertrauenswürdigkeit. Das Werkzeug liest nur lokale Dateien und schreibt die gemeinsame Vorlage auf die Standardausgabe. Es startet keine Workflows und ändert keine Einstellungen. Es ist kein Ersatz für eine unabhängige Prüfung, eine Sperre gegen gleichzeitige Starts oder eine Abfrage bei GitHub.
 
-Die beiden Jobs namens `teilprobe` bleiben vollständig erhalten. Der Job aus der zweiten Vorlage erhält den Schlüssel `teilprobe_werkstatt`. Die lokalen Werkzeugstände der Jobs haben Vorrang. Der erzeugte Zweigname hängt von der gemeinsamen Vorlage ab. Bei einem bekannten Namen wird vor der Ausgabe abgebrochen. Auch das blosse Umbenennen der Eingabezweige führt zum selben Namen.
+Die beiden Jobs namens `teilprobe` bleiben vollständig erhalten. Der Job aus der zweiten Vorlage erhält den Schlüssel `teilprobe_werkstatt`. Die lokalen Werkzeugstände der Jobs haben Vorrang. Der erzeugte Zweigname hängt von der gemeinsamen Vorlage ab. Wenn der Gesamtzweig oder bereits einer der beiden Einzelzweige in der Liste steht, bleibt die Ausgabe leer. Die Liste muss deshalb sowohl die Zweige mit `ci/lernheft-` als auch jene mit `ci/lernplan-` enthalten. Kurze Namen und vollständige Namen mit `refs/heads/` gelten als derselbe Zweig. Für die noch fehlende Gruppe den zugehörigen Einzelablauf prüfen. Bei einer umbenannten Einzelvorlage zusätzlich die früheren Quellstände, Jobs und Werkzeuge vergleichen. Für umbenannte Zweige dient zusätzlich die Option `--vorher datei.yml`. Für jede bereits gestartete Vorlage einmal angeben. Gleicher Stand, gleiche Umgebung, gleicher Runner und dieselben Schritte eines einzelnen Jobs stoppen die Ausgabe auch dann, wenn der Titel, der Zweigname oder die Jobkennung anders ist. Ohne übergebene Datei beschränkt sich der Vergleich auf die Namen aus der Liste. Geänderte Programme und unbekannte frühere Vorlagen müssen separat beurteilt werden. Auch das blosse Umbenennen der Eingabezweige führt zum selben Namen.
 
 ## Lokaler Befund für ae3a394
 
@@ -30,4 +30,4 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
+Für b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.

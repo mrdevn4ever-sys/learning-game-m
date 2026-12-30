@@ -1,5 +1,15 @@
 # Blocker
 
+## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
+
+[Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b80cd9f.md)
+
+Die [erste Inhaltsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52706196448/job/163117112607) des Zwischenstands 734de8d brach beim Pflanzenbeispiel ab. Das Beispiel hatte 184 Zeichen. Die anschliessende Prüfung aller Felder ergab auch 200 Zeichen für die Sportfrage. Beide Felder erlauben 155. Die gekürzten Texte haben 155 und 152 Zeichen. Die [bestehende Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52707049550/job/163119898318) lief unverändert mit 64 Aufgaben, 128 Fragen, acht Rechenproben und 384 absichtlichen Fehlern. Die Swift-Tests wenden jetzt dieselben Obergrenzen für die fünf kurzen Textfelder an.
+
+Der [ältere Teil 8](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52589627008/job/163106781314) gehört zu 3a5cb7c. Von 24 fehlgeschlagenen Bedienfällen endeten 20 beim Öffnen der Lernreise, einer beim Öffnen der Schreibstation, zwei am Profilknopf und einer am Bericht. Die damaligen Zeilen nennen die Stelle des Abbruchs. Sie belegen keine gemeinsame technische Ursache. Die aktuelle Startprüfung unterscheidet mehrere Zustände vor und nach der Auswahl der Lernreise. Der direkte Vergleich auf dem Gerät fehlt.
+
+Für b80cd9f stehen 54 native Speicherfälle und 264 Bedienfälle auf der Apple-Plattform aus. Bei der Prüfung um 07:55:54 UTC waren 4 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Unabhängige Prüfung und getrennte Zuständigkeiten sind weiterhin offen. Der Zugang für die Signierung und den Upload zu App Store Connect ist nicht nachgewiesen. Ein verarbeiteter interner TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs sind unverändert.
+
 ## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
 
 [Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-7ad8d38.md)

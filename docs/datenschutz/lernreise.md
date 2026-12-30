@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
+
+[Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-b80cd9f.md)
+
+Die Übersicht und der Bericht verwenden bestehende Zeitstempel, feste Aufgabenformulierungen und den gespeicherten Arbeitsschritt. Das Öffnen einer Aufgabe ergibt keinen Nachweis über das Ausführen einer praktischen Tätigkeit. Die neuen Messzeilen der Tests enthalten feste Aufgabenkennungen, Kanton, eine künstliche Versuchsnummer und Zähler. Sie enthalten keine Antworten aus einem Kinderprofil. Diese Änderung fügt weder eine Aufzeichnung der Stimme noch ein weiteres Speicherfeld oder einen Netzwerkaufruf hinzu.
+
 ## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
 
 [Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-7ad8d38.md)

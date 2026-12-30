@@ -76,9 +76,38 @@ def vorlage(roh, soll, namen):
     return d, text.split("\njobs:\n")[1]
 
 
-def buendeln(kern, plan, vorhanden=()):
+def ohne_wiederholung(aktuell, vorher):
+    # Bereits gestartete Vorlagen werden nur gelesen. Kein Schritt wird
+    # ausgeführt. Namen und Auslöser können sich bei einer Kopie ändern.
+    for roh in vorher:
+        alt = lesen(roh.decode("utf-8"))
+        fordere(isinstance(alt, dict) and isinstance(alt.get("jobs"), dict)
+                and isinstance(alt.get("env"), dict) and alt["jobs"]
+                and re.fullmatch("[a-f0-9]{40}", str(alt["env"].get("STAND", ""))),
+                "Frühere Vorlage unvollständig")
+        for job in alt["jobs"].values():
+            fordere(isinstance(job, dict) and isinstance(job.get("env", {}), dict)
+                    and isinstance(job.get("steps"), list) and job["steps"],
+                    "Früherer Job unvollständig")
+            for vorlage in aktuell:
+                for neu in vorlage["jobs"].values():
+                    if job["steps"] != neu["steps"] or job.get("runs-on") != neu["runs-on"]:
+                        continue
+                    zuvor = alt["env"] | job.get("env", {})
+                    jetzt = vorlage["env"] | neu.get("env", {})
+                    # Im Gesamtplan kommen Variablen des anderen Teils hinzu.
+                    # Bei abweichenden Quellen ist es eine andere Prüfung.
+                    if zuvor.get("STAND") != jetzt["STAND"]:
+                        continue
+                    gruppe = aktuell[0]["env"] | aktuell[1]["env"] | neu.get("env", {})
+                    if zuvor == jetzt or zuvor == gruppe:
+                        raise ValueError("Prüfschritte für dieselbe Quelle bereits vorhanden")
+
+
+def buendeln(kern, plan, vorhanden=(), vorher=()):
     a, erste = vorlage(*kern, KERN)
     b, zweite = vorlage(*plan, LERNPLAN)
+    ohne_wiederholung((a, b), vorher)
     env = a["env"] | b["env"]
     fordere(env == b["env"] and all(env[k] == v for k, v in a["env"].items())
             and env["WERKZEUG"] == env["WERKZEUGE"] and env["PRODUKT"] == env["STAND"],
@@ -94,7 +123,12 @@ def buendeln(kern, plan, vorhanden=()):
     zweig = ZWEIG + sha256(text.encode()).hexdigest()[:20]
     fertig = text.replace(ZWEIG, zweig, 1)
     fordere(lesen(fertig)["jobs"] == jobs and len(jobs) == 8, "Jobinhalt verändert")
-    fordere(zweig not in vorhanden, "Dieser Lauf ist bereits vorgesehen oder vorhanden")
+    # Ein bekannter Einzelzweig steht für fünf oder drei schon eingeplante
+    # Jobs. Ein neuer Gesamtzweig würde diesen Teil nochmals ausführen.
+    bekannt = {z.strip().removeprefix("refs/heads/") for z in vorhanden if z.strip()}
+    einzelzweige = {daten["on"]["push"]["branches"][0] for daten in (a, b)}
+    fordere(zweig not in bekannt, "Dieser Lauf ist bereits vorgesehen oder vorhanden")
+    fordere(not (einzelzweige & bekannt), "Ein Teil dieser Prüfung ist bereits vorgesehen oder vorhanden")
     return fertig
 
 
@@ -104,10 +138,13 @@ if __name__ == "__main__":
     parser.add_argument("plan", type=Path)
     parser.add_argument("--geprueft", nargs=2, required=True, metavar=("KERN_SHA256", "PLAN_SHA256"))
     parser.add_argument("--zweige", type=Path, required=True, help="Vorhandene und geplante Zweignamen, einer pro Zeile")
+    parser.add_argument("--vorher", type=Path, action="append", default=[],
+                        help="Bereits gestartete Linux-Vorlage, einmal je Datei")
     args = parser.parse_args()
     try:
         a, b = args.geprueft
         sys.stdout.buffer.write(buendeln((args.kern.read_bytes(), a), (args.plan.read_bytes(), b),
-                                        args.zweige.read_text(encoding="utf-8").splitlines()).encode())
+                                        args.zweige.read_text(encoding="utf-8").splitlines(),
+                                        (pfad.read_bytes() for pfad in args.vorher)).encode())
     except (KeyError, OSError, ValueError, TypeError, yaml.YAMLError) as fehler:
         sys.exit(str(fehler))

@@ -81,6 +81,29 @@ class IPad(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Vorlage"):
                     ipad.verbinden(*paar, produkt=stand)
 
+    def test_jeder_stand_nur_mit_eigener_startprobe(self):
+        paare = {}
+        for stand in ipad.STÄNDE:
+            paare[stand] = [(ipad.ORDNER / f"{art}-{stand[:7]}.yml").read_bytes()
+                             for art in ("start", "ipad")]
+        self.assertIn("7ad8d38ae41125924b357dac50f223d1d7aa9a64", paare)
+        self.assertIn("b80cd9f348cbc4855338133341d3cdae556a2119", paare)
+        namen = set()
+        for stand, (start, gesamt) in paare.items():
+            name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
+            self.assertIn(stand, ausgabe)
+            self.assertEqual(ipad.ausgabe(["ci/ipad-alt"], "", stand), ausgabe)
+            namen.add(name)
+            for anderer, (fremdstart, fremdtest) in paare.items():
+                if anderer == stand:
+                    continue
+                self.assertNotIn(anderer, ausgabe)
+                for paar in ((fremdstart, gesamt), (start, fremdtest)):
+                    with self.subTest(stand=stand, anderer=anderer):
+                        with self.assertRaisesRegex(ValueError, "Vorlage"):
+                            ipad.verbinden(*paar, produkt=stand)
+        self.assertEqual(len(namen), len(paare))
+
     def test_offene_auftraege(self):
         with self.assertRaisesRegex(ValueError, "offen"):
             ipad.ausgabe(["ci/ipad-alt"], "52589627008\n")

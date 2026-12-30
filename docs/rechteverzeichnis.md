@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
+
+[Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-b80cd9f.md)
+
+Die geänderten Aufgaben zu Fotoverteilung, Pflanzenwachstum, Klängen und Passwegen sowie die Termintexte wurden für Chnobel formuliert. Der Bericht übernimmt bei den geöffneten Aufgaben die vorhandenen Bedingungen aus demselben Lernheft. Es kamen keine externen Aufnahmen, Abbildungen oder Schriften hinzu. Die unabhängige Prüfung steht aus.
+
 ## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
 
 [Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-7ad8d38.md)

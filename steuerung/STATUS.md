@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Zweite Jahresaufträge, Termine und Vorlesen · 30. Dezember 2026
+
+[Produkt b80cd9f](https://github.com/mrdevn4ever-sys/learning-game-m/commit/b80cd9f348cbc4855338133341d3cdae556a2119) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-b80cd9f.md)
+
+[2’349 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52706817895/job/163119132055) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52707049550/job/163119898318) bestanden. Die [erste Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52706817895) hat fünf Jobs. Die [zweite](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52707049550) hat drei und benötigt das im ersten Lauf festgestellte Testinventar.
+
+Die [64 Jahresaufträge in 124 Kombinationen mit dem Kanton](../docs/lehrplan/jahresbelege-b80cd9f.json) enthalten je zwölf geprüfte Zeitverläufe. Bei 496 frühen Öffnungen blieb der Termin erhalten. 496 Öffnungen ab dem Termin hinterliessen nach dem Rückblick keine weitere Erinnerung. In 496 Fällen mit unklarer Uhr gab es keine erfundene Fälligkeit. Separat zeigten die zwei Aussagen zur bestätigten Wahl in 5’952 Berichtszuständen keine der geprüften Auslassungen oder falschen Meldungen.
+
+Für b80cd9f stehen 54 native Speicherfälle und 264 Bedienfälle auf der Apple-Plattform aus. Bei der Prüfung um 07:55:54 UTC waren 4 ältere iPad-Aufträge offen. Für diesen Stand wurde kein weiterer eingereiht. Unabhängige Prüfung und getrennte Zuständigkeiten sind weiterhin offen. Der Zugang für die Signierung und den Upload zu App Store Connect ist nicht nachgewiesen. Ein verarbeiteter interner TestFlight-Build fehlt. Die vier vorgeschriebenen Prüfungen des Hauptzweigs sind unverändert.
+
 ## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
 
 [Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-7ad8d38.md)
