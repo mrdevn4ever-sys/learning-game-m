@@ -623,4 +623,114 @@ struct FormuebungTests {
         #expect(wahl.schreibprobe?.tipps.isEmpty == true)
         #expect(wahl.hörteile.map(\.text) == teile && h == vorher && übung.abgaben.isEmpty)
     }
+
+    @Test func letzterTippHatVorrangVorVerzoegerterAntwort() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        #expect(p.lesewunsch == nil)
+        p.prüfen("4")
+        let antwort = try #require(p.lesewunsch)
+        #expect(antwort.ziel == .antwort && p.erlaubt(antwort, aktiv: true))
+        p.helfen(2, von: p.fassung, aktiv: true)
+        #expect(p.lesewunsch == antwort)
+        p.helfen(1, von: p.fassung, aktiv: true)
+        let erster = try #require(p.lesewunsch)
+        #expect(erster.ziel == .hilfe(1) && erster.fassung == antwort.fassung)
+        #expect(!p.erlaubt(antwort, aktiv: true))
+        p.helfen(2, von: p.fassung, aktiv: true)
+        let zweiter = try #require(p.lesewunsch)
+        #expect(zweiter.ziel == .hilfe(2) && p.erlaubt(zweiter, aktiv: true))
+        #expect(!p.erlaubt(erster, aktiv: true))
+        #expect(!p.erlaubt(zweiter, aktiv: false))
+    }
+
+    @Test func neuerVersuchLenktZumFrischenFeldBeiJederHilfestufe() throws {
+        for (id, daten) in Formschreibprobe.aufgaben {
+            for stufe in 0...2 {
+                var p = try #require(Formschreibprobe(für: id))
+                var text = daten.art == .zahl ? "9999" : "ProbeXYZ"
+                p.kontrollieren(&text, von: p.fassung, aktiv: true)
+                for i in 0..<stufe { p.helfen(i + 1, von: p.fassung, aktiv: true) }
+                let alt = try #require(p.lesewunsch)
+                p.erneut(&text, von: alt.fassung, aktiv: true)
+                let feld = try #require(p.lesewunsch)
+                #expect(feld.ziel == .eingabe && feld.fassung == p.fassung && feld.fassung != alt.fassung)
+                #expect(!p.erlaubt(alt, aktiv: true))
+                #expect(p.erlaubt(feld, aktiv: true) && text.isEmpty && p.tipps.count == stufe)
+                p.ändern(&text, auf: "alt", von: alt.fassung, aktiv: true)
+                #expect(p.lesewunsch == feld && text.isEmpty)
+                let passend = try #require(daten.loesungen.first)
+                p.ändern(&text, auf: passend, von: feld.fassung, aktiv: true)
+                #expect(!p.erlaubt(feld, aktiv: true))
+                p.kontrollieren(&text, von: feld.fassung, aktiv: true)
+                #expect(p.lesewunsch?.ziel == .antwort && p.stand == .passt)
+                let frage = try #require(p.rückmeldung)
+                #expect(frage.contains("einen Tipp geöffnet") == (stufe == 1))
+                #expect(frage.contains("beide Tipps geöffnet") == (stufe == 2))
+                #expect(!frage.contains(daten.grund))
+            }
+        }
+    }
+
+    @Test func nurVergleichDarfZurAufgabeZurueckfuehren() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4"
+        p.prüfen(text)
+        let alt = try #require(p.lesewunsch)
+        p.vonVorn(&text, von: p.fassung, aktiv: true)
+        #expect(p.lesewunsch == alt && text == "4")
+        p.helfen(1, von: p.fassung, aktiv: true)
+        p.vergleichen()
+        let vergleich = try #require(p.lesewunsch)
+        #expect(vergleich.ziel == .vergleich && vergleich.fassung != alt.fassung)
+        p.vonVorn(&text, von: alt.fassung, aktiv: true)
+        p.vonVorn(&text, von: vergleich.fassung, aktiv: false)
+        #expect(p.lesewunsch == vergleich && text == "4" && p.tipps.count == 1)
+        p.vonVorn(&text, von: vergleich.fassung, aktiv: true)
+        #expect(p.lesewunsch?.ziel == .aufgabe && p.stand == .bereit)
+        #expect(text.isEmpty && p.tipps.isEmpty && !p.erlaubt(vergleich, aktiv: true))
+    }
+
+    @Test func nachVerlassenKeinVerspaeteterSprungZurTastatur() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4 cm"
+        p.prüfen(text)
+        let form = try #require(p.lesewunsch)
+        #expect(form.ziel == .antwort && p.nächsteHilfe == nil)
+        p.erneut(&text, von: form.fassung, aktiv: true)
+        let feld = try #require(p.lesewunsch)
+        p.neu()
+        #expect(p.lesewunsch == nil && p.stand == .bereit)
+        #expect(!p.erlaubt(feld, aktiv: true))
+        p.ändern(&text, auf: "2", von: feld.fassung, aktiv: true)
+        #expect(text.isEmpty && p.lesewunsch == nil)
+    }
+
+    @Test func schutzUeberschreibtTippUndVerrateneAngaben() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4"
+        p.prüfen(text)
+        p.helfen(1, von: p.fassung, aktiv: true)
+        let tipp = try #require(p.lesewunsch)
+        p.ändern(&text, auf: "aaa@b.ch", von: tipp.fassung, aktiv: true)
+        p.kontrollieren(&text, von: tipp.fassung, aktiv: true)
+        #expect(p.lesewunsch?.ziel == .antwort && p.tipps.isEmpty && text.isEmpty)
+        #expect(!p.erlaubt(tipp, aktiv: true))
+        #expect(p.hörteile.allSatisfy { !$0.text.contains("aaa@b.ch") })
+        p.prüfen("2")
+        #expect(p.rückmeldung?.contains("Tipp") == false)
+    }
+
+    @Test func neueWorteLoeschenLeseauftragIdentischeTastaturmeldungNicht() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4"
+        p.prüfen(text)
+        let alt = try #require(p.lesewunsch)
+        p.ändern(&text, auf: "4", von: alt.fassung, aktiv: true)
+        #expect(p.erlaubt(alt, aktiv: true))
+        p.ändern(&text, auf: "2", von: alt.fassung, aktiv: true)
+        #expect(p.lesewunsch == nil && p.fassung == alt.fassung)
+        p.kontrollieren(&text, von: alt.fassung, aktiv: true)
+        #expect(p.stand == .passt && p.lesewunsch?.ziel == .antwort)
+        #expect(!p.erlaubt(alt, aktiv: true))
+    }
 }

@@ -2626,14 +2626,14 @@ private struct FormschreibprobeView: View {
     let zurück: () -> Void
     @State private var text = ""
     @Environment(\.scenePhase) private var phase
-    @FocusState private var schreibt: Bool
+    @FocusState private var schreibfeld: UUID?
     @State private var sichtbar = false
-    private enum Leseziel: Hashable { case aufgabe, antwort, vergleich, hilfe(Int) }
-    @AccessibilityFocusState private var leseziel: Leseziel?
+    @AccessibilityFocusState private var leseziel: Formschreibprobe.Leseziel?
     private var aktiv: Bool { sichtbar && phase == .active }
 
     var body: some View {
         let stand = probe.fassung
+        let wunsch = probe.lesewunsch
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -2645,17 +2645,22 @@ private struct FormschreibprobeView: View {
                     Text(probe.format).font(.headline)
                     Text("Lass persönliche Angaben weg. Dein Eintrag bleibt nur in dieser Übung.")
                         .font(.callout)
-                    eingabe(stand, scroll)
+                    eingabe(stand)
                     if let meldung = probe.rückmeldung {
                         Text(meldung).font(.headline).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                             .accessibilityFocused($leseziel, equals: probe.stand == .verglichen ? .vergleich : .antwort)
                             .accessibilityIdentifier("schreib-antwort").id("antwort")
                     }
-                    hilfen(stand, scroll)
+                    if probe.stand == .verglichen {
+                        Button("Noch einmal selbst schreiben") {
+                            probe.vonVorn(&text, von: stand, aktiv: aktiv)
+                        }.frame(minHeight: 44).accessibilityIdentifier("schreib-neu")
+                    }
+                    hilfen(stand)
                     if probe.kannVergleichen {
                         Button("Lösung und Erklärung vergleichen") {
                             guard aktiv, stand == probe.fassung else { return }
-                            schreibt = false
+                            schreibfeld = nil
                             probe.vergleichen()
                         }
                         .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
@@ -2668,17 +2673,22 @@ private struct FormschreibprobeView: View {
                 .frame(maxWidth: 640, alignment: .leading).padding()
             }
             .scrollDismissesKeyboard(.interactively)
-            .task(id: stand) {
-                guard probe.rückmeldung != nil else { return }
+            .task(id: wunsch) {
+                guard let wunsch else { return }
                 await Task.yield()
-                guard !Task.isCancelled, aktiv, stand == probe.fassung, probe.rückmeldung != nil else { return }
-                scroll.scrollTo("antwort", anchor: .top)
-                leseziel = probe.stand == .verglichen ? .vergleich : .antwort
-            }
-            .onChange(of: probe.tipps.count) { _, anzahl in
-                guard aktiv, anzahl > 0, probe.stand == .offen else { return }
-                scroll.scrollTo("schreib-tipp-\(anzahl)", anchor: .top)
-                leseziel = .hilfe(anzahl)
+                guard !Task.isCancelled, probe.erlaubt(wunsch, aktiv: aktiv) else { return }
+                switch wunsch.ziel {
+                case .aufgabe:
+                    scroll.scrollTo("aufgabe", anchor: .top)
+                case .eingabe:
+                    scroll.scrollTo(wunsch.fassung, anchor: .center)
+                    schreibfeld = wunsch.fassung
+                case .antwort, .vergleich:
+                    scroll.scrollTo("antwort", anchor: .top)
+                case .hilfe(let nummer):
+                    scroll.scrollTo("schreib-tipp-\(nummer)", anchor: .top)
+                }
+                leseziel = wunsch.ziel
             }
         }
         .navigationTitle("Selbst schreiben").navigationBarTitleDisplayMode(.inline)
@@ -2691,29 +2701,23 @@ private struct FormschreibprobeView: View {
         .onDisappear { sichtbar = false; leeren() }
     }
 
-    @ViewBuilder private func eingabe(_ stand: UUID, _ scroll: ScrollViewProxy) -> some View {
+    @ViewBuilder private func eingabe(_ stand: UUID) -> some View {
         TextField("Dein Eintrag", text: Binding(get: { text }, set: { wert in
             probe.ändern(&text, auf: wert, von: stand, aktiv: aktiv)
         }), axis: .vertical)
             .lineLimit(1...4).textFieldStyle(.roundedBorder)
             .autocorrectionDisabled().textInputAutocapitalization(.never)
             .writingToolsBehavior(.disabled)
-            .focused($schreibt)
+            .focused($schreibfeld, equals: stand)
+            .accessibilityFocused($leseziel, equals: .eingabe)
             .accessibilityIdentifier("schreib-eingabe")
             .disabled(probe.stand == .verglichen)
             .id(stand)
-        if case .verglichen = probe.stand {
-            Button("Noch einmal selbst schreiben") {
-                guard aktiv, stand == probe.fassung else { return }
-                leeren()
-                scroll.scrollTo("aufgabe", anchor: .top)
-                leseziel = .aufgabe
-            }.frame(minHeight: 44).accessibilityIdentifier("schreib-neu")
-        } else {
+        if probe.stand != .verglichen {
             Button("Eintrag prüfen") {
                 guard aktiv, stand == probe.fassung else { return }
                 probe.kontrollieren(&text, von: stand, aktiv: aktiv)
-                schreibt = false
+                schreibfeld = nil
             }
             .buttonStyle(.borderedProminent).frame(minHeight: 44)
             .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
@@ -2721,7 +2725,7 @@ private struct FormschreibprobeView: View {
         }
     }
 
-    @ViewBuilder private func hilfen(_ stand: UUID, _ scroll: ScrollViewProxy) -> some View {
+    @ViewBuilder private func hilfen(_ stand: UUID) -> some View {
         ForEach(Array(probe.tipps.enumerated()), id: \.offset) { index, tipp in
             let nummer = index + 1
             let titel = index == 0 ? "Denkanstoss" : "Anderer Weg"
@@ -2747,14 +2751,13 @@ private struct FormschreibprobeView: View {
                 guard aktiv, stand == probe.fassung, probe.kannErneut else { return }
                 probe.erneut(&text, von: stand, aktiv: aktiv)
                 leseziel = nil
-                scroll.scrollTo("aufgabe", anchor: .top)
-                schreibt = true
+                schreibfeld = nil
             }.frame(minHeight: 44).accessibilityIdentifier("schreib-erneut")
         }
     }
 
     private func leeren() {
-        schreibt = false
+        schreibfeld = nil
         leseziel = nil
         probe.neu()
         text = ""

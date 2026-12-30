@@ -811,7 +811,7 @@ struct LernreiseView: View {
     }
 
     @ViewBuilder private func sprachwiederholung(_ p: Wiederblick.Punkt) -> some View {
-        let eintragen: (Sprachjournal.Inhalt) -> Void = { inhalt in
+        let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void = { inhalt in
             schritt(.spracheV1(p.kanton, p.klasse, heft.sprache.einträge.count + 1, inhalt), für: p)
         }
         if status != .bereit {

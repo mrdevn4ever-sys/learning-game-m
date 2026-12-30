@@ -21,6 +21,7 @@ public struct Modulplan: Sendable {
     public let tage: Int?
     public let fälligAb: Int64?
     public let fällig: Bool
+    private let gleicheFehlwahl: Bool
     public var wechsel: String {
         wiederholung
             ? "Alle drei Fragen waren in deinem Profil schon an der Reihe. Jetzt kommt eine Wiederholung."
@@ -28,10 +29,17 @@ public struct Modulplan: Sendable {
     }
     public var zeittext: String? {
         if zuletztÜbersprungen { return "Zuletzt übersprungen. Du kannst gleich einen anderen Fall probieren." }
+        if gleicheFehlwahl {
+            return "Öffne «Letzte bestätigte Wahl anschauen». Bei dieser Frage hast du die letzten beiden Male dieselbe Antwort gewählt. " +
+                "Sie passte beide Male noch nicht. Vergleiche die beiden Antworten. Welcher Teil der Frage macht den Unterschied?"
+        }
         guard let tage else { return nil }
         guard fälligAb != nil else { return "Der Zeitabstand ist unklar. Du kannst frei üben." }
         if fällig {
-            return "Der geplante Termin ist laut Geräteuhr erreicht. Du kannst eine neue Frage öffnen."
+            let jetzt = wiederholung
+                ? "Überlege vor der Wahl, wie du deine Antwort erklären kannst."
+                : "Du kannst eine neue Frage öffnen."
+            return "Der geplante Termin ist laut Geräteuhr erreicht. " + jetzt
         }
         let dauer = tage == 1 ? "ein Tag" : "\(tage) Tage"
         return "Geplanter Abstand · " + dauer + ". Du kannst auch jetzt üben."
@@ -42,6 +50,8 @@ public struct Modulplan: Sendable {
         guard familie.count == 3 else { return nil }
         var zuletzt = [String: Int]()
         var vorigeAbgabe: Int64?
+        var fehlwahlen = [String: String]()
+        var gleich = false
         var erstmals = Set<String>()
         var ausgelassen = 0
         var offen = false
@@ -61,12 +71,19 @@ public struct Modulplan: Sendable {
             case .übersprungen:
                 ausgelassen += 1
                 offen = true
+                gleich = false
                 intervall = nil
                 termin = nil
             case .bestätigt(let index):
                 offen = false
                 guard heft.verlauf.indices.contains(index), heft.verlauf[index].karte.id == spur.id else { return nil }
                 let a = heft.verlauf[index]
+                // Nur die letzten beiden bestätigten Wahlen derselben Frage
+                // im aktuellen Kanton vergleichen. Der Knopf kann wechseln.
+                guard a.kanton == heft.kanton, a.karte.antworten.indices.contains(a.wahl) else { return nil }
+                let wahl = a.karte.antworten[a.wahl]
+                gleich = !a.passt && fehlwahlen[spur.id] == wahl
+                fehlwahlen[spur.id] = a.passt ? nil : wahl
                 let vorher = vorigeAbgabe
                 // Eine Abgabe nach einer Uhrenkorrektur kann noch zu einer
                 // vorher geöffneten Frage gehören. In diesem Fall fehlt der Anfang.
@@ -104,6 +121,7 @@ public struct Modulplan: Sendable {
         wiederholung = zuletzt[nächste.id] != nil
         übersprungen = ausgelassen
         zuletztÜbersprungen = offen
+        gleicheFehlwahl = gleich
         tage = intervall
         fälligAb = termin
         fällig = termin.map { jetzt >= $0 } ?? false

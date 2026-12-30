@@ -4550,21 +4550,25 @@ final class LernmaterialUITests: XCTestCase {
                                              file: StaticString = #filePath, line: UInt = #line) {
         let feld = finde("schreib-eingabe", app, file: file, line: line)
         // Ein leeres Textfeld kann den Platzhalter als Wert melden.
-        let leer = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "value == nil OR value == '' OR value == %@", "Dein Eintrag"),
-            object: feld)
-        XCTAssertEqual(XCTWaiter.wait(for: [leer], timeout: 8), .completed, file: file, line: line)
-        XCTAssertTrue(feld.wait(for: \.isEnabled, toEqual: true, timeout: 8), file: file, line: line)
+        let inhalt = feld.value
+        if !(inhalt == nil || (inhalt as? String) == "" || (inhalt as? String) == "Dein Eintrag") {
+            let leer = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == nil OR value == '' OR value == %@", "Dein Eintrag"),
+                object: feld)
+            XCTAssertEqual(XCTWaiter.wait(for: [leer], timeout: 8), .completed, file: file, line: line)
+        }
+        XCTAssertTrue(feld.isEnabled || feld.wait(for: \.isEnabled, toEqual: true, timeout: 8), file: file, line: line)
         let prüfen = finde("schreib-pruefen", app, file: file, line: line)
-        XCTAssertTrue(prüfen.wait(for: \.isEnabled, toEqual: false, timeout: 8), file: file, line: line)
+        XCTAssertTrue(!prüfen.isEnabled || prüfen.wait(for: \.isEnabled, toEqual: false, timeout: 8), file: file, line: line)
     }
 
     @MainActor private func schreibprobeOhneHilfen(_ app: XCUIApplication,
                                                    file: StaticString = #filePath, line: UInt = #line) {
-        for id in ["schreib-tipp-1", "schreib-tipp-2", "schreib-hilfe-1", "schreib-hilfe-2",
-                   "schreib-erneut", "schreib-vergleich"] {
-            XCTAssertTrue(element(id, app).waitForNonExistence(timeout: 8), id, file: file, line: line)
-        }
+        let ids = ["schreib-tipp-1", "schreib-tipp-2", "schreib-hilfe-1", "schreib-hilfe-2",
+                   "schreib-erneut", "schreib-vergleich"]
+        let reste = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ids as NSArray))
+        XCTAssertTrue(reste.firstMatch.waitForNonExistence(timeout: 8), file: file, line: line)
+        XCTAssertEqual(reste.count, 0, file: file, line: line)
     }
 
     @MainActor func testSchreibprobeNachFehlversuchBerichtigen() {
@@ -4586,6 +4590,7 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("schreib-tipp-2", "Finger", app)
         XCTAssertEqual(finde("schreib-eingabe", app).value as? String, "4")
         tippe("schreib-erneut", app)
+        direktErreichbar("schreib-eingabe", app)
         leeresSchreibfeld(app)
         XCTAssertTrue(element("schreib-antwort", app).waitForNonExistence(timeout: 8))
         XCTAssertFalse(element("schreib-vergleich", app).exists)
@@ -4593,7 +4598,7 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("schreib-tipp-2", "Finger", app)
         eingeben("schreib-eingabe", "2", app)
         tippe("schreib-pruefen", app)
-        warteAufText("schreib-antwort", "passt zu diesem Beispiel", app)
+        warteAufText("schreib-antwort", "passt zu diesem Beispiel. Du hast beide Tipps geöffnet", app)
         tippe("schreib-vergleich", app)
         warteAufText("schreib-antwort", "Plätzen", app)
         tippe("schreib-neu", app)

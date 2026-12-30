@@ -60,6 +60,27 @@ public struct Formschreibprobe: Sendable {
         case bereit, geschützt(String), form(String), offen, passt, verglichen
     }
 
+    /// Eine Meldung und ihre Tipps teilen sich die Feldfassung. Der zuletzt
+    /// angeforderte Leseschritt hat Vorrang, auch wenn die Tastatur nachläuft.
+    public enum Leseziel: Hashable, Sendable {
+        case aufgabe, eingabe, antwort, vergleich, hilfe(Int)
+    }
+
+    public struct Lesewunsch: Equatable, Sendable {
+        public let fassung: UUID
+        public let ziel: Leseziel
+    }
+
+    public private(set) var lesewunsch: Lesewunsch?
+
+    private mutating func zeige(_ ziel: Leseziel) {
+        lesewunsch = Lesewunsch(fassung: fassung, ziel: ziel)
+    }
+
+    public func erlaubt(_ wunsch: Lesewunsch, aktiv: Bool) -> Bool {
+        aktiv && wunsch.fassung == fassung && wunsch == lesewunsch
+    }
+
     public private(set) var stand = Stand.bereit
     public var kannVergleichen: Bool { stand == .offen || stand == .passt }
     public var rückmeldung: String? {
@@ -69,9 +90,17 @@ public struct Formschreibprobe: Sendable {
         case .offen:
             "Diese Antwort kann ich hier nicht bestätigen. Probiere es erneut oder vergleiche deinen Weg. Hier wird nichts gewertet."
         case .passt:
-            "Dein Eintrag passt zu diesem Beispiel. Schau dir an, wie du zur Antwort kommst."
+            "Dein Eintrag passt zu diesem Beispiel. " + weiterdenken
         case .verglichen:
             "Eine passende Antwort ist «" + daten.loesungen[0] + "». " + daten.grund
+        }
+    }
+
+    private var weiterdenken: String {
+        switch stufe {
+        case 2: "Du hast beide Tipps geöffnet. Welchen Weg würdest du einem anderen Kind zeigen? Erkläre ihn in eigenen Worten."
+        case 1: "Du hast einen Tipp geöffnet. Wie kommst du von diesem Tipp zu deiner Antwort?"
+        default: "Schau dir an, wie du zur Antwort kommst."
         }
     }
 
@@ -101,11 +130,13 @@ public struct Formschreibprobe: Sendable {
     public mutating func helfen(_ nummer: Int, von id: UUID, aktiv: Bool) {
         guard aktiv, id == fassung, nummer == nächsteHilfe else { return }
         stufe = nummer
+        zeige(.hilfe(nummer))
     }
 
     public mutating func ändern(_ text: inout String, auf neu: String, von id: UUID, aktiv: Bool) {
         guard aktiv, id == fassung, stand != .verglichen, text != neu else { return }
         text = neu
+        lesewunsch = nil
         stand = .bereit
     }
 
@@ -121,12 +152,21 @@ public struct Formschreibprobe: Sendable {
         text = ""
         stand = .bereit
         fassung = UUID()
+        zeige(.eingabe)
+    }
+
+    public mutating func vonVorn(_ text: inout String, von id: UUID, aktiv: Bool) {
+        guard aktiv, id == fassung, stand == .verglichen else { return }
+        text = ""
+        neu()
+        zeige(.aufgabe)
     }
 
     public mutating func neu() {
         stand = .bereit
         fassung = UUID()
         stufe = 0
+        lesewunsch = nil
     }
 
     public mutating func prüfen(_ text: String) {
@@ -134,6 +174,7 @@ public struct Formschreibprobe: Sendable {
         fassung = UUID()
         defer {
             if case .geschützt = stand { stufe = 0 }
+            zeige(.antwort)
         }
         guard text.utf8.count <= 2048 else {
             stand = .geschützt("Der lange Text wurde entfernt. Schreibe höchstens 80 Zeichen und lass persönliche Angaben weg.")
@@ -158,6 +199,7 @@ public struct Formschreibprobe: Sendable {
         guard kannVergleichen else { return }
         fassung = UUID()
         stand = .verglichen
+        zeige(.vergleich)
     }
 }
 

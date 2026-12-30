@@ -18,7 +18,7 @@ struct WortkartenView: View {
     let klasse: Int
     let fach: Reisefach
     let journal: Sprachjournal
-    let eintragen: (Sprachjournal.Inhalt) -> Void
+    let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void
     let bereit: Bool
     @State private var satzcode: String?
     var einstieg: (String, Sprachjournal.Richtung)? = nil
@@ -133,7 +133,7 @@ private struct Wortfolge: View {
     let fach: Reisefach
     let richtung: Sprachjournal.Richtung
     let bereit: Bool
-    let eintragen: (Sprachjournal.Inhalt) -> Void
+    let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void
     let beenden: () -> Void
     @State private var platz = 0
     @State private var übung: Lückenrunde?
@@ -218,7 +218,7 @@ struct Wortblatt: View {
     let ort: Reisekanton
     let klasse: Int
     let bereit: Bool
-    let eintragen: (Sprachjournal.Inhalt) -> Void
+    let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void
     let zurück: () -> Void
     var weiter: (() -> Void)? = nil
     var fortsetzen: (() -> Void)? = nil
@@ -813,7 +813,7 @@ struct Satzliste: View {
     let fach: Reisefach
     let journal: Sprachjournal
     let bereit: Bool
-    let eintragen: (Sprachjournal.Inhalt) -> Void
+    let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void
     var startcode: String? = nil
     @State private var geöffnet = false
     @State private var start: Satzrunde?
@@ -908,7 +908,7 @@ struct Satzblatt: View {
         return journal.bestätigt(.satzV1(s.code, runde.nummer, v), an: position, ort: ort, klasse: klasse)
     }
     let bereit: Bool
-    let eintragen: (Sprachjournal.Inhalt) -> Void
+    let eintragen: @MainActor (Sprachjournal.Inhalt) -> Void
     let wählen: (Satzrunde?) -> Void
     @State private var runde: Satzrunde
     @State private var neu: Lückenrunde?
@@ -926,7 +926,7 @@ struct Satzblatt: View {
     @ScaledMetric(relativeTo: .body) private var mindestbreite: CGFloat = 155
 
     init(s: Lernstation, start: Satzrunde, journal: Sprachjournal, ort: Reisekanton, klasse: Int, bereit: Bool, ausStation: Bool = false,
-         eintragen: @escaping (Sprachjournal.Inhalt) -> Void, wählen: @escaping (Satzrunde?) -> Void) {
+         eintragen: @escaping @MainActor (Sprachjournal.Inhalt) -> Void, wählen: @escaping (Satzrunde?) -> Void) {
         self.ausStation = ausStation
         self.s = s
         self.journal = journal

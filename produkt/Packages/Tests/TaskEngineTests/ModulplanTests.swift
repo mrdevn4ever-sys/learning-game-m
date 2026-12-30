@@ -252,4 +252,92 @@ struct ModulplanTests {
             }
         }
     }
+
+    private func kartenwahl(_ h: inout Lernreise, _ variante: String, _ text: String,
+                            tipp: Bool = false, auslassen: Bool = false) throws {
+        let id = "modul-v1-" + variante + "-" + ziel
+        try #require(h.anwenden(.modultestV1(.mathematik, [id]), zeit: 10) == true)
+        let k = try #require(h.runde?.karte)
+        let i = try #require(k.antworten.firstIndex(of: text))
+        if tipp { try #require(h.anwenden(.tipp, zeit: 10) == true) }
+        try #require(h.anwenden(.wählen(i), zeit: 10) == true)
+        if auslassen {
+            try #require(h.anwenden(.modulAuslassenV1, zeit: 10) == true)
+        } else {
+            try #require(h.anwenden(.prüfen, zeit: 10) == true)
+            try #require(h.anwenden(.weiter, zeit: 10) == true)
+        }
+        try #require(h.anwenden(.beenden, zeit: 10) == true)
+    }
+
+    @Test func gleicheAntwortAufAnderemKnopfFuehrtZumVergleich() throws {
+        for (variante, text) in [("A", "6"), ("C", "5")] {
+            var h = Lernreise()
+            try kartenwahl(&h, variante, text)
+            #expect(try stand(h, 10).zeittext == nil)
+            try kartenwahl(&h, variante, text, tipp: true)
+            #expect(h.verlauf[0].wahl != h.verlauf[1].wahl)
+            let a = try plan(h, 10).vorschlag
+            #expect(a.id == ziel && a.empfehlung == .eingabePrüfen)
+            #expect(a.grund.contains("die letzten beiden Male dieselbe Antwort") && a.grund.contains("Letzte bestätigte Wahl anschauen"))
+            #expect(a.grund.contains("Vergleiche die beiden Antworten") && !a.grund.contains(a.frage.karte.frage))
+            #expect(a.abgaben == 2 && a.mitTipp == 1 && a.plan?.fälligAb == nil)
+            let blick = try #require(Modulrückblick(a))
+            #expect(blick.wahl == text && blick.schritt != nil)
+        }
+    }
+
+    @Test func gleicherKnopfOderPassendeZwischenwahlSindKeineWiederholteFehlwahl() throws {
+        var h = Lernreise()
+        try kartenwahl(&h, "A", "6")
+        try kartenwahl(&h, "A", "4")
+        #expect(h.verlauf[0].wahl == h.verlauf[1].wahl)
+        #expect(try stand(h, 10).zeittext == nil)
+        try kartenwahl(&h, "A", "6")
+        #expect(try stand(h, 10).zeittext == nil)
+        try kartenwahl(&h, "A", "8")
+        #expect(try stand(h, 10).fälligAb == 10 + tag)
+        try kartenwahl(&h, "A", "6")
+        #expect(try stand(h, 10).zeittext == nil)
+        #expect(try plan(h, 10).vorschlag.empfehlung == .eingabePrüfen)
+    }
+
+    @Test func auslassenUndKantonswechselBestaetigenKeineZweiteWahl() throws {
+        var h = Lernreise()
+        try kartenwahl(&h, "A", "6")
+        try #require(h.anwenden(.profil(.bern, 1), zeit: 10) == true)
+        try kartenwahl(&h, "A", "6")
+        #expect(try stand(h, 10).zeittext == nil)
+        try kartenwahl(&h, "A", "6", auslassen: true)
+        #expect(try plan(h, 10).vorschlag.grund.contains("übersprungen"))
+        try kartenwahl(&h, "B", "Auf der 6")
+        #expect(try stand(h, 10).zeittext == nil)
+        try kartenwahl(&h, "C", "5")
+        let start = try #require(try plan(h, 10).einzelfrage(ziel))
+        #expect(start == .modultestV1(.mathematik, ["modul-v1-A-" + ziel]))
+        try kartenwahl(&h, "A", "6")
+        let a = try plan(h, 10).vorschlag
+        #expect(a.abgaben == 4 && a.grund.contains("die letzten beiden Male dieselbe Antwort"))
+        try kartenwahl(&h, "B", "Auf der 6", auslassen: true)
+        let b = try plan(h, 10).vorschlag
+        #expect(b.abgaben == 4 && b.grund.contains("übersprungen") && !b.grund.contains("dieselbe Antwort"))
+        try #require(h.anwenden(.profil(.luzern, 1), zeit: 10) == true)
+        #expect(try stand(h, 10).zeittext == nil)
+    }
+
+    @Test func terminNachAllenDreiFragenVersprichtKeineNeueFrage() throws {
+        var h = Lernreise()
+        try versuch(&h, 10)
+        let b = try stand(h, 10 + tag)
+        #expect(b.fällig && !b.wiederholung && b.zeittext?.contains("neue Frage") == true)
+        try versuch(&h, 10 + tag)
+        try versuch(&h, 10 + 4 * tag)
+        let termin = 10 + 11 * tag
+        #expect(try stand(h, termin - 1).fällig == false)
+        let a = try plan(h, termin).vorschlag
+        #expect(a.empfehlung == .nachPause && a.schonGezeigt && a.plan?.fälligAb == termin)
+        #expect(a.grund.contains("Geräteuhr") && a.grund.contains("vor der Wahl"))
+        #expect(!a.grund.contains("neue Frage") && a.plan?.wechsel.contains("Wiederholung") == true)
+        #expect(try stand(h, termin, unsicher: true).zeittext?.contains("unklar") == true)
+    }
 }
