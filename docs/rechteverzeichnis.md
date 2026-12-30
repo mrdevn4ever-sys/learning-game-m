@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
+
+[Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-bbddd3d.md)
+
+Die Texte für die Reihenfolge der Antwortmöglichkeiten und die Schalter sind für die App formuliert. Die neuen Beschriftungen verwenden die bereits enthaltenen Aufgaben und Systemzeichen. Es sind keine zusätzlichen Bilder, Tondateien oder Lehrmittel eingeflossen. Die unabhängige Prüfung bleibt offen.
+
 ## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
 
 [Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-35f1d9d.md)

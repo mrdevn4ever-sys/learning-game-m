@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
+
+[Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-bbddd3d.md)
+
+Die Reihenfolge der angenommenen Stationsschritte wird beim Laden aus den bereits gespeicherten Ereignissen aufgebaut. Der Zähler und der letzte Schritt pro Kanton und Stationscode bleiben im Arbeitsspeicher. Das Format der gespeicherten Schritte bleibt gleich. Das Öffnen eines Vorschlags zu einem bestehenden Versuch trägt weder einen neuen Versuch noch eine Einschätzung ein. Die Vorlesetexte verwenden lokale Aufgaben und Antwortmöglichkeiten. Für diese Änderung wird keine Tonaufnahme erstellt.
+
 ## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
 
 [Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-35f1d9d.md)

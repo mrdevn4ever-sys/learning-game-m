@@ -30,4 +30,8 @@ Sechs Tests mit künstlichen Eingaben bestanden. Die Zusammenführung der zwei t
 
 ## iPad
 
-Für 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
+Für bbddd3d, 35f1d9d, f829728, a3af9aa, b80cd9f, 7ad8d38 und d8ce758 lässt sich der [Einstieg mit der vollständigen iPad-Prüfung](iPad.md) in einem einzigen Diagnoseablauf verbinden. Die Vorprüfung hält bei bereits offenen Aufträgen an.
+
+### Schutz vor umbenannten iPad-Prüfungen
+
+Die [iPad-Prüfung](iPad.md) verlangt zu den Zweignamen die vollständigen Workflowdateien. Ein passender Job in einer anderen Datei sperrt die Ausgabe auch bei abweichender Beschriftung. Für einen abgebrochenen Auftrag zeigt die [Auswertung](Laufstand.md) separat, ob ausser dem Schlussvergleich überhaupt eine Prüfung starten konnte. Die Auswertung ändert die ursprünglichen Ergebnisse nicht.

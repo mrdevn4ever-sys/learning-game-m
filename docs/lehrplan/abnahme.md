@@ -1,5 +1,31 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
+
+[Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](jahresrueckmeldung-bbddd3d.md)
+
+Am 30. Dezember um 09:05:29 UTC war noch [ein früherer iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) aktiv. Für bbddd3d wurde kein weiterer Auftrag eingereiht. Die 54 nativen Speicherfälle, 264 Bedienfälle und die übrigen Apple-Prüfungen für diesen Produktstand stehen aus. Die Berechtigungen für Entwicklung und unabhängige Prüfung sind noch nicht getrennt. Zugriff auf Signierung und Upload zu App Store Connect ist unbestätigt. Ein von Apple verarbeiteter signierter interner TestFlight-Build und die unabhängigen Nachweise fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf bbddd3d. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Die App bestimmt aus den angenommenen Schritten, wo es weitergeht. Für 2’562 Stationen in beiden Profilen wurden je fünf Zustände geprüft. Die Frist der Kontrollfrage und das Angebot zur Einschätzung bleiben getrennt. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | In sieben Denkgebieten unterscheiden die Hilfen eine offene Frage von einer unpassenden Wahl. Geprüft wurden 189 Antwortfolgen und 14 freiwillige Zwischenschritte mit 28 Rückmeldungen. Die [Wortsuche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52717137219/job/163153498651) gab bei 609 Gegenproben keine gesicherte Antwort. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’358 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52716840406/job/163152518131) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52717137219/job/163153498219) bestanden. [Inventar](erhaltung-bbddd3d.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [5’952 Zustände und separat 1’488 Zeitfälle](jahresbelege-bbddd3d.json). Für die zwei kontrollierten Aussagen zur bestätigten Wahl keine falsche Meldung und keine Auslassung. [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52717137219/job/163153498548) zur Abgrenzung der Dateien. | Weitere zentrale Aussagen, verdeckte Gegenproben, unabhängige Messung beider Fehlerarten und Sichtprüfung. |
+| 6 | [Elf Gruppen](ipadfolgen-bbddd3d.json) mit 24 Bedienfällen je Gruppe und insgesamt 54 Speicherfällen. Die Quellprüfung für 54 Aufrufe des Starthelfers erkannte 58 absichtliche Abweichungen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52716840406/job/163152518634) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Für 14 Beispiele mit je drei und 14 Zwischenschritte mit je zwei Möglichkeiten sind 70 Ansagetexte mit Position und Satzende geprüft. Die [Bedienfälle](ipadfolgen-bbddd3d.json) enthalten die Rückkehr ohne Hilfsgeste. Ton und Fokus auf dem Gerät sind offen. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Bei sieben Testoptionen wurden 21 unvollständige Debug-Starts vor jedem Dateizugriff abgefangen. 21 Aufrufe im normalen Modus und 14 Zugriffe auf getrennte Testordner blieben möglich. Die vorhandene Profildatei blieb unverändert. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die Reihenfolge der Stationen und die getrennten Ansagen beschrieben. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-bbddd3d.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresrueckmeldung-bbddd3d.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
 
 [Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](jahresrueckmeldung-35f1d9d.md)

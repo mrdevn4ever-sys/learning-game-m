@@ -1,5 +1,13 @@
 # Blocker
 
+## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
+
+[Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-bbddd3d.md)
+
+Bei den älteren iPad-Läufen [52602037803](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803) und [52609398623](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623) wurde die Paketprüfung jeweils ohne zugeteilten Rechner abgebrochen. Alle elf Gruppen blieben je Lauf unausgeführt. Nur der [erste](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52602037803/job/163146769117) und der [zweite Schlussabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52609398623/job/163154649359) liefen an und meldeten die fehlenden Ergebnisse. Die Protokolle geben keinen Grund für die ausgebliebene Zuteilung an.
+
+Am 30. Dezember um 09:05:29 UTC war noch [ein früherer iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) aktiv. Für bbddd3d wurde kein weiterer Auftrag eingereiht. Die 54 nativen Speicherfälle, 264 Bedienfälle und die übrigen Apple-Prüfungen für diesen Produktstand stehen aus. Die Berechtigungen für Entwicklung und unabhängige Prüfung sind noch nicht getrennt. Zugriff auf Signierung und Upload zu App Store Connect ist unbestätigt. Ein von Apple verarbeiteter signierter interner TestFlight-Build und die unabhängigen Nachweise fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
 
 [Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-35f1d9d.md)

@@ -11,9 +11,12 @@ import yaml
 from buendeln import fordere, lesen
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-PRODUKT = "35f1d9d04eacead7839d51073be0e43023eddd5a"
+PRODUKT = "bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5"
 STÄNDE = {
-    PRODUKT: ("1a0fea56fe11a7fe40490693d846efdf8bc09dd6",
+    PRODUKT: ("59dd3e4212725deac9bc3414ab28dcb839317172",
+              {"start": "256d297794f11b7036f1e090077f3968d28152cf03bfea3164e6e79a7bf72a85",
+               "ipad": "5f4aa4f030d0a538b9c93d6f51d619d1e5bec6741497d2730d3fecbb03d42f66"}),
+    "35f1d9d04eacead7839d51073be0e43023eddd5a": ("1a0fea56fe11a7fe40490693d846efdf8bc09dd6",
               {"start": "adf7b85ec9eefd2542734407c6d931dfb2031b5b56ca855fbf188aec62046a76",
                "ipad": "ffd43e986b657964a30bd28fdd9c72812e7290e9b1759f4551e8388da6f4969f"}),
     "f829728fb694be15a6850332557081714458d700": ("95f8a2dfaf8993a96d2032ddc3ed6cd7e90d54d2",
@@ -101,7 +104,52 @@ def verbinden(start, ipad, produkt=PRODUKT):
     return zweig, fertig
 
 
-def ausgabe(zweige, offen, produkt=PRODUKT):
+def zweigname(name):
+    return re.fullmatch(r"ci/ipad-[a-z0-9][a-z0-9-]*", name)
+
+
+def pruefschritte(job):
+    # Die fest gebundenen Checkout-Referenzen sind in den Schritten enthalten.
+    # Geänderte Beschriftungen und Namen der Jobs ändern die Prüfung nicht.
+    fordere(isinstance(job, dict) and job.get("runs-on") and isinstance(job.get("steps"), list)
+            and job["steps"], "Früherer Job unvollständig")
+    schritte = []
+    for schritt in job["steps"]:
+        fordere(isinstance(schritt, dict) and ("uses" in schritt) != ("run" in schritt),
+                "Prüfschritt unvollständig")
+        eintrag = {k: v for k, v in schritt.items() if k != "name"}
+        if "run" in eintrag:
+            eintrag["run"] = eintrag["run"].strip()
+        schritte.append(eintrag)
+    return job["runs-on"], schritte
+
+
+def abgleichen(bekannt, aktuell, vorher):
+    gesucht = [pruefschritte(j) for j in aktuell["jobs"].values()]
+    gefunden = set()
+    for roh in vorher:
+        daten = lesen(roh.decode("utf-8"))
+        fordere(isinstance(daten, dict) and isinstance(daten.get("jobs"), dict)
+                and daten["jobs"], "Frühere Vorlage unvollständig")
+        zweige = daten["on"]["push"]["branches"]
+        fordere(isinstance(zweige, list) and len(zweige) == 1 and zweigname(zweige[0])
+                and zweige[0] in bekannt, "Frühere Vorlage ohne passenden Zweig")
+        gefunden.add(zweige[0])
+        for job in daten["jobs"].values():
+            fordere(pruefschritte(job) not in gesucht,
+                    "Diese Prüfschritte sind bereits in einer früheren Vorlage enthalten")
+    fordere(gefunden == bekannt, "Zu mindestens einem Zweig fehlt die frühere Vorlage")
+
+
+def vorlagen(ordner):
+    fordere(ordner is not None and ordner.is_dir(), "Ordner der früheren Vorlagen fehlt")
+    for datei in sorted(ordner.iterdir()):
+        fordere(datei.is_file() and datei.suffix in {".yml", ".yaml"},
+                "Der Ordner muss nur Workflowdateien enthalten")
+        yield datei.read_bytes()
+
+
+def ausgabe(zweige, offen, produkt=PRODUKT, *, vorher=()):
     # Keine laufenden Aufträge verdrängen. Auch eine der getrennten Diagnosen
     # desselben Stands hat Vorrang vor der neuen Kombination.
     fordere(not offen, "Ältere iPad-Aufträge sind noch offen")
@@ -109,10 +157,11 @@ def ausgabe(zweige, offen, produkt=PRODUKT):
     roh = [(ORDNER / f"{art}-{produkt[:7]}.yml").read_bytes() for art in ("start", "ipad")]
     name, text = verbinden(*roh, produkt=produkt)
     bekannt = {z.strip().removeprefix("refs/heads/") for z in zweige if z.strip()}
-    fordere(bekannt and all(re.fullmatch(r"ci/ipad-[a-z0-9-]+", z) for z in bekannt),
+    fordere(bekannt and all(zweigname(z) for z in bekannt),
             "Liste der Diagnosezweige fehlt oder ist ungültig")
     einzeln = {lesen(r.decode())["on"]["push"]["branches"][0] for r in roh}
     fordere(not (bekannt & (einzeln | {name})), "Diagnose bereits vorhanden oder geplant")
+    abgleichen(bekannt, lesen(text), vorher)
     return text
 
 
@@ -120,11 +169,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--zweige", type=Path, required=True)
     parser.add_argument("--offen", type=Path, required=True)
+    parser.add_argument("--vorlagen", type=Path, help="Ordner mit allen früheren und geplanten iPad-Workflows")
     parser.add_argument("--produkt", choices=STÄNDE, default=PRODUKT)
     args = parser.parse_args()
     try:
         daten = ausgabe(args.zweige.read_text(encoding="utf-8").splitlines(),
-                        args.offen.read_text(encoding="utf-8").strip(), args.produkt)
+                        args.offen.read_text(encoding="utf-8").strip(), args.produkt,
+                        vorher=vorlagen(args.vorlagen))
         sys.stdout.buffer.write(daten.encode())
-    except (KeyError, OSError, ValueError, TypeError, yaml.YAMLError) as fehler:
+    except (KeyError, OSError, ValueError, TypeError, AttributeError, yaml.YAMLError) as fehler:
         sys.exit(str(fehler))

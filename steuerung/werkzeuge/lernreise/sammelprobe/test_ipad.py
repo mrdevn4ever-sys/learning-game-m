@@ -7,8 +7,22 @@ from pathlib import Path
 import subprocess
 import unittest
 
+from copy import deepcopy
+import yaml
+
 import ipad
 from buendeln import lesen
+
+
+ALT = b"""on:
+  push:
+    branches: [ci/ipad-alt]
+jobs:
+  anders:
+    runs-on: macos-26
+    steps:
+      - run: probe
+"""
 
 
 class IPad(unittest.TestCase):
@@ -65,7 +79,7 @@ class IPad(unittest.TestCase):
 
     def test_beide_produkte_getrennt_pruefen(self):
         alt = "d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881"
-        ausgabe = ipad.ausgabe(["ci/ipad-alt"], "", alt)
+        ausgabe = ipad.ausgabe(["ci/ipad-alt"], "", alt, vorher=[ALT])
         self.assertEqual(lesen(ausgabe)["on"]["push"]["branches"], ["ci/ipad-gemeinsam-d05ca98975d6227439e2"])
         self.assertIn(alt, ausgabe)
         self.assertNotIn(ipad.PRODUKT, ausgabe)
@@ -91,11 +105,12 @@ class IPad(unittest.TestCase):
         self.assertIn("a3af9aa77acbf4d4545c7fb4367a96de6b8091ea", paare)
         self.assertIn("f829728fb694be15a6850332557081714458d700", paare)
         self.assertIn("35f1d9d04eacead7839d51073be0e43023eddd5a", paare)
+        self.assertIn("bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
             self.assertIn(stand, ausgabe)
-            self.assertEqual(ipad.ausgabe(["ci/ipad-alt"], "", stand), ausgabe)
+            self.assertEqual(ipad.ausgabe(["ci/ipad-alt"], "", stand, vorher=[ALT]), ausgabe)
             namen.add(name)
             for anderer, (fremdstart, fremdtest) in paare.items():
                 if anderer == stand:
@@ -120,7 +135,7 @@ class IPad(unittest.TestCase):
         for fehler in ([], ["  "], ["main"], ["ci/ipad-?"]):
             with self.assertRaisesRegex(ValueError, "Liste"):
                 ipad.ausgabe(fehler, "")
-        wieder = ipad.ausgabe(["ci/ipad-alt"], "")
+        wieder = ipad.ausgabe(["ci/ipad-alt"], "", vorher=[ALT])
         self.assertEqual(wieder, self.text)
         self.assertEqual(self.name, ipad.ZWEIG + sha256(
             wieder.replace(self.name, ipad.ZWEIG).encode()).hexdigest()[:20])
@@ -137,6 +152,63 @@ class IPad(unittest.TestCase):
                 self.assertNotEqual(antwort.returncode, 0)
                 self.assertEqual(antwort.stdout, b"")
                 self.assertTrue(antwort.stderr)
+
+
+    def test_umbenannte_auftraege_und_einzelne_gruppen(self):
+        alias = "ci/ipad-kopie"
+        for alt in self.einzeln + [self.daten]:
+            with self.subTest(alt=alt["name"]):
+                neu = deepcopy(alt)
+                neu["name"] = "Neue Beschriftung"
+                neu["on"]["push"]["branches"] = [alias]
+                neu["jobs"] = {"teil" + str(i): v for i, v in enumerate(neu["jobs"].values())}
+                for job in neu["jobs"].values():
+                    for i, schritt in enumerate(job["steps"]):
+                        schritt["name"] = "Schritt " + str(i)
+                with self.assertRaisesRegex(ValueError, "bereits"):
+                    ipad.ausgabe([alias], "", vorher=[yaml.safe_dump(neu).encode()])
+        for key, job in self.jobs.items():
+            with self.subTest(teil=key), self.assertRaisesRegex(ValueError, "bereits"):
+                alt = {"on": {"push": {"branches": [alias]}}, "jobs": {"einzeln": job}}
+                ipad.ausgabe([alias], "", vorher=[yaml.safe_dump(alt).encode()])
+
+    def test_luecken_und_fremde_zweige(self):
+        for namen, daten in [(["ci/ipad-alt"], []),
+                             (["ci/ipad-alt", "ci/ipad-fehlt"], [ALT]),
+                             (["ci/ipad-fremd"], [ALT]), (["ci/ipad--"], [ALT]),
+                             (["ci/ipad-alt"], [ALT.replace(b"jobs:", b"jobs: {}\njobs:")]),
+                             (["ci/ipad-alt"], [ALT.replace(b"run: probe", b"name: leer")])]:
+            with self.subTest(zweige=namen), self.assertRaises(ValueError):
+                ipad.ausgabe(namen, "", vorher=daten)
+
+    def test_alle_fassungen_desselben_zweigs(self):
+        alt = self.text.replace(self.name, "ci/ipad-alt", 1).encode()
+        for reihe in ([ALT, alt], [alt, ALT]):
+            with self.assertRaisesRegex(ValueError, "bereits"):
+                ipad.ausgabe(["refs/heads/ci/ipad-alt"], "", vorher=reihe)
+
+    def test_konsole_liefert_erst_nach_vollstaendigem_vergleich(self):
+        with tempfile.TemporaryDirectory() as verzeichnis:
+            basis = Path(verzeichnis)
+            ordner = basis / "vorlagen"
+            ordner.mkdir()
+            (basis / "zweige").write_text("ci/ipad-alt\n")
+            (basis / "offen").write_text("")
+            cmd = [sys.executable, "-B", ipad.__file__, "--zweige", basis / "zweige",
+                   "--offen", basis / "offen"]
+            for zusatz in ([], ["--vorlagen", ordner]):
+                ergebnis = subprocess.run(cmd + zusatz, capture_output=True)
+                self.assertNotEqual(ergebnis.returncode, 0)
+                self.assertEqual(ergebnis.stdout, b"")
+            cmd += ["--vorlagen", ordner]
+            (ordner / "andere.yml").write_bytes(ALT)
+            ergebnis = subprocess.run(cmd, capture_output=True, check=True)
+            self.assertEqual(ergebnis.stdout, self.text.encode())
+            (ordner / "kopie.yaml").write_text(self.text.replace(self.name, "ci/ipad-alt", 1))
+            ergebnis = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(ergebnis.returncode, 0)
+            self.assertIn(b"bereits", ergebnis.stderr)
+            self.assertEqual(ergebnis.stdout, b"")
 
     @unittest.skipUnless(shutil.which("bash"), "Bash erforderlich")
     def test_syntax_aller_shellschritte(self):

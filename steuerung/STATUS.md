@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
+
+[Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-bbddd3d.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52716840406) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52717137219) bestanden im ersten Versuch. Darin enthalten sind [2’358 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52716840406/job/163152518131) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52717137219/job/163153498219).
+
+Die Stationsliste und «Weiterlernen» greifen bei mehreren offenen Stationen auf den letzten angenommenen Arbeitsschritt zurück. Wenn ein Kind zuerst eine zweite Aufgabe beginnt, danach eine andere Station öffnet und schliesslich zur ersten Aufgabe zurückkehrt, erscheint dort der Vorschlag «Fortsetzen». Die Geräteuhr entscheidet über den Zeitpunkt einer Wiederholung. Für die Reihenfolge der offenen Stationen zählt die Abfolge im Heft.
+
+Beim Öffnen eines Zwischenschritts verschwinden die Antworttasten zum Hauptbeispiel. Die Beispielfrage bleibt hörbar. Ihre ausgeblendeten Antwortmöglichkeiten werden dabei weggelassen. Zum Zwischenschritt spricht die App die beiden tatsächlich verfügbaren Möglichkeiten. Bei «Zurück zum Beispiel» soll die Frage wieder im sichtbaren Bereich liegen.
+
+Am 30. Dezember um 09:05:29 UTC war noch [ein früherer iPad-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) aktiv. Für bbddd3d wurde kein weiterer Auftrag eingereiht. Die 54 nativen Speicherfälle, 264 Bedienfälle und die übrigen Apple-Prüfungen für diesen Produktstand stehen aus. Die Berechtigungen für Entwicklung und unabhängige Prüfung sind noch nicht getrennt. Zugriff auf Signierung und Upload zu App Store Connect ist unbestätigt. Ein von Apple verarbeiteter signierter interner TestFlight-Build und die unabhängigen Nachweise fehlen. Die vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
 
 [Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-35f1d9d.md)

@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Die letzte Station wiederfinden und nur sichtbare Antworten vorlesen · 30. Dezember 2026
+
+[Produkt bbddd3d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/bbddd3d93d5b96e2140c48601b9d9ac2d34a8fc5) · [Prüfergebnisse](jahresrueckmeldung-bbddd3d.md)
+
+Auf dem iPad offen.
+
+1. In der ersten Klasse die Mathematikstation «Am Teich» lösen und «Selbst vergleichen» wählen. Vor der Einschätzung zu «Alle Stationen» zurückkehren. «Fortsetzen» muss den Vergleich mit unverändertem Termin öffnen. Jetzt eine Einschätzung wählen und das Ergebnis nach Neustart prüfen.
+2. Zwei Stationen unterbrechen und auf dem älteren Blatt eine Hilfe öffnen. Über die Liste und «Weiterlernen» zurückkehren. Den Ablauf mit einer zweiten Aufgabe und nach einem Kantonswechsel wiederholen. Eine fällige Kontrollfrage muss trotz offener freiwilliger Einschätzung verfügbar bleiben.
+3. Im Würfelbeispiel bei grosser Schrift und mit VoiceOver die drei Möglichkeiten anhören. Den Zwischenschritt öffnen. Die Hauptfrage darf jetzt keine ausgeblendete Möglichkeit nennen. Mit und ohne Stimme die Wahl Ja und Nein wechseln. Zurückkehren und vor jeder Wischgeste prüfen, ob die Frage sichtbar ist. Nach erneutem Öffnen des Zwischenschritts darf dort keine Antwort ausgewählt sein. Die zuvor gewählte Beispielantwort bleibt bis zum Schliessen des Beispiels erhalten.
+
 ## Lernseiten nach ausgelassenen Fragen und freiwillige Zwischenschritte · 30. Dezember 2026
 
 [Produkt 35f1d9d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f1d9d04eacead7839d51073be0e43023eddd5a) · [Prüfergebnisse](jahresrueckmeldung-35f1d9d.md)

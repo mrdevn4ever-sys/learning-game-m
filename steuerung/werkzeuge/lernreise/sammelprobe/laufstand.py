@@ -18,6 +18,55 @@ def nummer(n):
     return type(n) is int and n > 0
 
 
+def nur_abgleich(job):
+    """Die Vereinigung darf keine weiteren, unbekannten Prüfungen enthalten."""
+    if job["conclusion"] != "failure" or not nummer(job["runner_id"]):
+        return False
+    vergleiche = 0
+    for s in job["steps"]:
+        name, ende = s["name"], s["conclusion"]
+        if s.get("status") != "completed":
+            return False
+        if re.fullmatch(r"Jede der [1-9][0-9]* Identitäten für diesen Versuch genau einmal abgleichen", name):
+            if ende != "failure":
+                return False
+            vergleiche += 1
+        elif name in ("Set up job", "Beide unveränderten Quellstände prüfen", "Complete job"):
+            if ende != "success":
+                return False
+        elif re.fullmatch(r"(Post )?Run actions/(checkout|setup-python)@[0-9a-f]{40}", name):
+            if ende != "success" and not (name.startswith("Post ") and ende == "skipped"):
+                return False
+        else:
+            return False
+    return vergleiche == 1
+
+
+def pruefausfuehrung(jobs, ohne, ende):
+    """Nur den Ausschluss eines Prüfstarts ableiten, nie einen positiven Testnachweis."""
+    fehlt = sorted(j["id"] for j in jobs if j["conclusion"] == "skipped"
+                   and j["runner_id"] in (None, 0) and not j["steps"])
+    info = dict(status="ungeklaert", grund=None, uebersprungen=fehlt, abgleich=None)
+    if not ohne or ende not in ("failure", "cancelled"):
+        return info
+    if len(ohne) + len(fehlt) == len(jobs):
+        return dict(info, status="nicht_gestartet", grund="keine_zuteilung")
+
+    # Ein alter Schlussjob konnte auch nach elf ausgelassenen Gruppen starten.
+    # Alle Namen eindeutig prüfen, unabhängig von der Reihenfolge der API-Seiten.
+    rollen = {j.get("name"): j for j in jobs}
+    soll = {"pakete", "vereinigung", *(f"folge{i}" for i in range(1, 12))}
+    if "einstieg" in rollen:
+        soll.add("einstieg")
+    if ende != "failure" or len(rollen) != len(jobs) or rollen.keys() != soll:
+        return info
+    vergleich = rollen["vereinigung"]
+    if (ohne == [rollen["pakete"]["id"]] and len(fehlt) == len(jobs) - 2
+            and nur_abgleich(vergleich)):
+        return dict(info, status="nicht_gestartet", grund="nur_abgleich", abgleich=vergleich["id"])
+    return info
+
+
 def befund(lauf, aufträge):
     nr, sha, versuch = lauf["id"], lauf["head_sha"], lauf["run_attempt"]
     fordere(nummer(nr) and nummer(versuch) and re.fullmatch("[a-f0-9]{40}", sha)
@@ -32,14 +81,21 @@ def befund(lauf, aufträge):
         fordere(nummer(j["id"]) and j["id"] not in ids and j["status"] == "completed",
                 "Jobkennung oder Zustand")
         ids.add(j["id"])
-        fordere((j["run_id"], j["head_sha"], j["run_attempt"]) == (nr, sha, versuch),
+        fordere(nummer(j["run_id"]) and nummer(j["run_attempt"])
+                and (j["run_id"], j["head_sha"], j["run_attempt"]) == (nr, sha, versuch),
                 "Stand, Versuch oder Lauf abweichend")
         status, runner, schritte = j["conclusion"], j["runner_id"], j["steps"]
+        fordere(runner is None or (type(runner) is int and runner >= 0), "Ungültige Runnerkennung")
         fordere(isinstance(schritte, list) and status in
                 ("success", "cancelled", "failure", "timed_out", "skipped", "neutral", "startup_failure"),
                 "Unbekannter Jobzustand")
+        fordere(all(isinstance(s, dict) and isinstance(s.get("name"), str)
+                    and s["name"].strip() and "conclusion" in s for s in schritte),
+                "Unvollständige Schrittangabe")
         probleme = [s["name"] for s in schritte if s["conclusion"] in ("failure", "timed_out")]
-        if (status == "success" and nummer(runner) and not probleme
+        if (status == "success" and nummer(runner)
+                and all(s.get("status", "completed") == "completed"
+                        and s["conclusion"] in ("success", "skipped") for s in schritte)
                 and any(s["conclusion"] == "success" for s in schritte)):
             continue
         if status == "cancelled" and runner in (0, None) and not schritte:
@@ -60,7 +116,7 @@ def befund(lauf, aufträge):
         art = "Ungeklärt"
     return dict(lauf=nr, workflowCommit=sha, versuch=versuch, github=ende, befund=art,
                 schrittfehler=fehlgeschlagen, ohneZuteilung=sorted(ohne), weitere=sorted(rest),
-                freigabe=False)
+                pruefausfuehrung=pruefausfuehrung(jobs, ohne, ende), freigabe=False)
 
 
 def einordnen(liste):
