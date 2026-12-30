@@ -1,32 +1,43 @@
 'use strict';
-const { messen, untersuchen, faelle, spitzen } = require('./simulator.cjs');
+const { messen, untersuchen, einzeltest, faelle, spitzen } = require('./simulator.cjs');
 const plan = require('./grenzen-v1.json');
 const sha = '9'.repeat(40);
 const ziel = '11111111-abcd-1234-5678-999999999999';
 const status = { result: 'Passed', totalTestCount: 1, passedTests: 1,
-    failedTests: 0, skippedTests: 0, expectedFailures: 0, testFailures: [] };
+    failedTests: 0, skippedTests: 0, expectedFailures: 0, testFailures: [],
+    devicesAndConfigurations: [{ device: { deviceId: ziel.toUpperCase() } }] };
 const baum = (test, kinder = []) => ({
-    testNodes: [{ children: [{ nodeType: 'Test Case', result: 'Passed', nodeIdentifier: test, children: kinder }] }]
+    testNodes: [{ nodeType: 'Test Case', result: 'Passed', nodeIdentifier: test, children: kinder }]
 });
+function pfad(test) {
+    const [modul, klasse, name] = test.replace(/\(\)$/, '').split('/');
+    const art = modul === 'ChnobelUITests' ? 'UI test bundle' : 'Unit test bundle';
+    const blatt = { nodeType: 'Test Case', result: 'Passed', name: name + '()',
+        nodeIdentifier: klasse + '/' + name, children: [] };
+    const suite = { nodeType: 'Test Suite', name: klasse, result: 'Passed', children: [blatt] };
+    const bündel = { nodeType: art, name: modul + '.xctest', result: 'Passed', children: [suite] };
+    const plan = { nodeType: 'Test Plan', name: 'Chnobel', result: 'Passed', children: [bündel] };
+    return { plan, bündel, suite, blatt, baum: { testNodes: [plan] } };
+}
 let n = 0;
 function check(wert) {
     if (!wert) throw new Error('Prüfung ' + (n + 1));
     n++;
 }
 for (const [i, id] of faelle.entries()) {
-    check(untersuchen(id, 0, status, baum(id)));
-    check(untersuchen(id, 0, status, baum(id.split('/').slice(1).join('/').replace('()', ''))));
-    check(!untersuchen(id, 1, status, baum(id)));
-    check(!untersuchen(id, 0, status, baum(faelle[(i + 1) % 4])));
-    check(!untersuchen(id, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }])));
-    check(!untersuchen(id, 0, status, { testNodes: [] }));
-    check(!untersuchen(id, 0, { ...status, totalTestCount: 2 }, baum(id)));
-    check(!untersuchen(id, 0, { ...status, result: 'Failed' }, baum(id)));
+    check(untersuchen(id, 0, status, baum(id), ziel));
+    check(untersuchen(id, 0, status, pfad(id).baum, ziel));
+    check(!untersuchen(id, 1, status, baum(id), ziel));
+    check(!untersuchen(id, 0, status, baum(faelle[(i + 1) % 4]), ziel));
+    check(!untersuchen(id, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }]), ziel));
+    check(!untersuchen(id, 0, status, { testNodes: [] }, ziel));
+    check(!untersuchen(id, 0, { ...status, totalTestCount: 2 }, baum(id), ziel));
+    check(!untersuchen(id, 0, { ...status, result: 'Failed' }, baum(id), ziel));
 }
 
 for (const falsch of [{ failedTests: 1 }, { skippedTests: 1 }, { expectedFailures: 1 },
     { testFailures: ['Hinweis'] }, { testFailures: undefined }]) {
-    check(!untersuchen(faelle[0], 0, { ...status, ...falsch }, baum(faelle[0])));
+    check(!untersuchen(faelle[0], 0, { ...status, ...falsch }, baum(faelle[0]), ziel));
 }
 
 const id = 'com.apple.dt.XCTMetric_Memory-ch.chnobel.app.';
@@ -120,6 +131,10 @@ function fall(fehler, gebunden = false) {
             const quelle = daten(werte);
             if (fehler === 'Gerät') quelle[0].testRuns[0].device.deviceId = 'Privat-' + ziel;
             return { stdout: JSON.stringify(quelle), status: fehler === 'Export' ? 1 : 0 };
+        }
+        if (nummer === 1 && args[3] === 'summary' && fehler === 'Ziel') {
+            return { stdout: JSON.stringify({ ...status, devicesAndConfigurations: [{ device: {
+                deviceId: ziel.replace('a', 'e') } }] }), status: 0 };
         }
         const inhalt = args[3] === 'summary' ? status : baum(aktuell,
             fehler === 'Warnung' && nummer === 1 ? [{ nodeType: 'Runtime Warning' }] : []);
@@ -228,3 +243,95 @@ for (const [art, zeile] of [['Starttaste', 598], ['Zugtaste', 629]]) {
     assert.deepEqual(original, fall(art, false));
 }
 console.log('BETRIEBSSTELLEN-V1 ' + schritte.size + ' 2');
+
+// Die vier Simulatorfälle und die zusätzlichen Einzelproben verwenden
+// dieselbe Grenze. Den Geräteschlüssel nur im Arbeitsspeicher vergleichen.
+const zielabweichung = fall('Ziel');
+assert.equal(zielabweichung.diagnoseOK, false);
+assert.deepEqual(zielabweichung.fehlgeschlagen, [faelle[1]]);
+assert.equal(zielabweichung.fehler[0].schritt, 'abgleich');
+assert.ok(!JSON.stringify(zielabweichung).toLowerCase().includes(ziel.slice(0, 8)));
+
+let gegenproben = 0;
+const startfall = 'ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben';
+for (const test of [...faelle, startfall]) {
+    const [modul, klasse] = test.split('/');
+    const kurz = test.slice(test.indexOf('/') + 1);
+    function prüfe(s, t, z, erwartet) {
+        const vorher = JSON.stringify([s, t]);
+        assert.equal(einzeltest(test, 0, s, t, z), erwartet);
+        assert.equal(JSON.stringify([s, t]), vorher);
+        if (!erwartet) gegenproben++;
+    }
+    for (const variante of [test, test.replace('/', '.'), test.replaceAll('/', '.')]) {
+        prüfe(status, baum(variante), ziel, true);
+    }
+    const echt = pfad(test);
+    echt.bündel.nodeIdentifier = modul;
+    echt.suite.nodeIdentifier = modul + '/' + klasse;
+    prüfe(status, echt.baum, ziel, true);
+    prüfe(status, { testNodes: [echt.bündel] }, ziel, true);
+    prüfe(status, { testNodes: [echt.suite] }, ziel, true);
+    prüfe(status, baum(kurz), ziel, false);
+    const ohneEltern = baum(kurz);
+    ohneEltern.testNodes[0].name = test.replaceAll('/', '.');
+    prüfe(status, ohneEltern, ziel, true);
+    prüfe(status, baum(test, [{ nodeType: 'Test Case Run', result: 'Passed' }]), ziel, false);
+
+    for (const falsch of [undefined, null, '', 10, [ziel], ziel.slice(1), ziel + ' ', ziel.replace('a', 'f')]) {
+        prüfe(status, echt.baum, falsch, false);
+        prüfe({ ...status, devicesAndConfigurations: [{ device: { deviceId: falsch } }] }, echt.baum, ziel, false);
+    }
+    for (const geräte of [null, undefined, [], [null], [{}], [{ device: {} }], {},
+        [...status.devicesAndConfigurations, ...status.devicesAndConfigurations]]) {
+        prüfe({ ...status, devicesAndConfigurations: geräte }, echt.baum, ziel, false);
+    }
+    for (const feld of ['warnings', 'warningCount', 'runtimeWarnings', 'runtimeWarningCount']) {
+        for (const ok of [0, []]) prüfe({ ...status, [feld]: ok }, echt.baum, ziel, true);
+        for (const falsch of [1, true, false, [1], '0', null]) {
+            prüfe({ ...status, [feld]: falsch }, echt.baum, ziel, false);
+        }
+    }
+    for (const feld of ['errors', 'failures', 'disabledTests']) {
+        prüfe({ ...status, [feld]: 1 }, echt.baum, ziel, false);
+    }
+    for (const teil of ['plan', 'bündel', 'suite', 'blatt']) {
+        for (const falsch of [{ result: 'Skipped' }, { result: 'Failed' }, { result: undefined },
+            { testFailures: ['Fehler'] }, { errors: 1 }, { failures: 1 }, { expectedFailures: 1 },
+            { disabledTests: 1 }, { failedTests: 1 }, { skippedTests: 1 }, { warnings: [1] },
+            { nodeType: 'Runtime Warning' }, { children: null }]) {
+            const pf = pfad(test);
+            Object.assign(pf[teil], falsch);
+            prüfe(status, pf.baum, ziel, false);
+        }
+    }
+    for (const art of ['Test Bundle', modul === 'ChnobelUITests' ? 'UI test bundle' : 'Unit test bundle']) {
+        const pf = pfad(test);
+        pf.bündel.nodeType = art;
+        prüfe(status, pf.baum, ziel, true);
+    }
+    for (const ändern of [
+        p => { p.bündel.name = 'Fremd.xctest'; },
+        p => { p.bündel.nodeIdentifier = 'Fremd'; },
+        p => { p.bündel.nodeType = modul === 'ChnobelUITests' ? 'Unit test bundle' : 'UI test bundle'; },
+        p => { p.suite.name = 'Fremd'; },
+        p => { p.suite.nodeIdentifier = 'Fremd.' + klasse; },
+        p => { p.suite.name = 'Fremd.' + klasse; },
+        p => { p.blatt.name = 'testAndererFall()'; },
+        p => { p.blatt.name = 'Fremd/' + kurz; },
+        p => { p.blatt.nodeIdentifier = 'Fremd/' + kurz; },
+        p => { p.blatt.nodeIdentifier = undefined; },
+        p => { p.plan.children = [p.suite]; },
+        p => { p.suite.children.push(p.blatt); },
+        p => { p.bündel.children.push({ nodeType: 'Test Suite', name: klasse, result: 'Passed' }); },
+        p => { p.baum.testNodes.push(p.plan); },
+        p => { p.suite.children = [{ ...p.bündel, children: [p.blatt] }]; }
+    ]) {
+        // Auch eine vollständige Kennung darf widersprüchliche Eltern nicht überstimmen.
+        const pf = pfad(test);
+        pf.blatt.nodeIdentifier = test;
+        ändern(pf);
+        prüfe(status, pf.baum, ziel, false);
+    }
+}
+console.log('ZIELBINDUNG-V1', faelle.length + 1, gegenproben);

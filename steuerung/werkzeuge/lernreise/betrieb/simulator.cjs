@@ -61,27 +61,87 @@ function spitzen(daten, regel, ziel) {
         messwerte: werte, quelle: 'xcresult der Einzelprobe', bündelUnabhängigGeprüft: false };
 }
 
-function untersuchen(fall, code, status, baum) {
-    return faelle.includes(fall) && einzeltest(fall, code, status, baum);
+function untersuchen(fall, code, status, baum, ziel) {
+    return faelle.includes(fall) && einzeltest(fall, code, status, baum, ziel);
 }
 
-function einzeltest(fall, code, status, baum) {
-    if (code !== 0 || status.result !== 'Passed' ||
+function ohneBefund(wert) {
+    if (!wert || typeof wert !== 'object' || Array.isArray(wert)) return false;
+    for (const feld of ['errors', 'failures', 'disabledTests', 'failedTests', 'skippedTests', 'expectedFailures']) {
+        if (Object.hasOwn(wert, feld) && wert[feld] !== 0) return false;
+    }
+    for (const feld of ['warnings', 'runtimeWarnings', 'warningCount', 'runtimeWarningCount']) {
+        if (!Object.hasOwn(wert, feld)) continue;
+        const z = wert[feld];
+        if (z !== 0 && !(Array.isArray(z) && z.length === 0)) return false;
+    }
+    return !Object.hasOwn(wert, 'testFailures') || (Array.isArray(wert.testFailures) && !wert.testFailures.length);
+}
+
+// Die ausgewählte Simulator-ID nie aus dem Bericht übernehmen oder ausgeben.
+function gleichesZiel(status, ziel) {
+    const geräte = status.devicesAndConfigurations;
+    if (typeof ziel !== 'string' || !simulatorID.test(ziel) ||
+        !Array.isArray(geräte) || geräte.length !== 1 || !ohneBefund(geräte[0])) return false;
+    const id = geräte[0].device?.deviceId;
+    return typeof id === 'string' && simulatorID.test(id) && id.toLowerCase() === ziel.toLowerCase();
+}
+
+function kennung(wert) {
+    return typeof wert === 'string' ? wert.replace(/\(\)$/, '').replaceAll('/', '.') : '';
+}
+
+// Ein einzelner Test hat genau einen Pfad. Jedes angegebene Bündel und
+// jede Suite müssen auch dann passen, wenn der Test voll qualifiziert ist.
+function einzelbaum(fall, baum) {
+    if (typeof fall !== 'string' ||
+        !/^(ChnobelTests|ChnobelUITests)\/[A-Za-z_]\w*\/[A-Za-z_]\w*(?:\(\))?$/.test(fall)) return false;
+    const voll = kennung(fall);
+    const [modul, suite, methode] = voll.split('.');
+    const klasse = modul + '.' + suite;
+    const lokal = suite + '.' + methode;
+    let bündel = false, gruppe = false;
+    let ebene = baum?.testNodes;
+    for (let tiefe = 0; tiefe <= 3; tiefe++) {
+        if (!Array.isArray(ebene) || ebene.length !== 1) return false;
+        const k = ebene[0];
+        if (!ohneBefund(k) || k.result !== 'Passed') return false;
+        const kinder = Object.hasOwn(k, 'children') ? k.children : [];
+        if (!Array.isArray(kinder)) return false;
+        const art = k.nodeType;
+        if (art === 'Test Case') {
+            if (kinder.length) return false;
+            const id = kennung(k.nodeIdentifier);
+            const name = Object.hasOwn(k, 'name') ? kennung(k.name) : id;
+            if (!bündel && !gruppe && id !== voll && name !== voll) return false;
+            if (id !== voll && id !== lokal) return false;
+            return name === voll || name === lokal || (name === methode && (gruppe || id === voll));
+        }
+        if (art === 'Test Plan') {
+            if (tiefe !== 0) return false;
+        } else if (art === 'Test Bundle' || art === (modul === 'ChnobelUITests' ? 'UI test bundle' : 'Unit test bundle')) {
+            const passt = z => z === modul || z === modul + '.xctest';
+            if (bündel || gruppe || !passt(k.name) ||
+                (Object.hasOwn(k, 'nodeIdentifier') && !passt(k.nodeIdentifier))) return false;
+            bündel = true;
+        } else if (art === 'Test Suite') {
+            const name = kennung(k.name);
+            const id = Object.hasOwn(k, 'nodeIdentifier') ? kennung(k.nodeIdentifier) : name;
+            const passt = z => z === klasse || z === suite;
+            if (gruppe || !passt(name) || !passt(id) || (!bündel && name !== klasse && id !== klasse)) return false;
+            gruppe = true;
+        } else return false;
+        ebene = kinder;
+    }
+    return false;
+}
+
+function einzeltest(fall, code, status, baum, ziel) {
+    if (code !== 0 || !ohneBefund(status) || status.result !== 'Passed' ||
         status.totalTestCount !== 1 || status.passedTests !== 1 ||
         status.failedTests !== 0 || status.skippedTests !== 0 || status.expectedFailures !== 0 ||
-        !Array.isArray(status.testFailures) || status.testFailures.length !== 0 ||
-        !Array.isArray(baum.testNodes)) return false;
-    const liste = [];
-    function knoten(e) {
-        liste.push(e);
-        if (e.children) e.children.forEach(knoten);
-    }
-    baum.testNodes.forEach(knoten);
-    const tests = liste.filter(e => e.nodeType === 'Test Case');
-    if (tests.length !== 1 || tests[0].result !== 'Passed' ||
-        liste.some(e => e.nodeType === 'Runtime Warning' || e.result === 'Failed' ||
-            e.result === 'Skipped' || (e.testFailures && e.testFailures.length))) return false;
-    return passtZumFall(fall, tests[0].nodeIdentifier);
+        !Array.isArray(status.testFailures) || status.testFailures.length !== 0) return false;
+    return gleichesZiel(status, ziel) && einzelbaum(fall, baum);
 }
 
 // Nur feste Bezeichnungen und Zahlen, niemals Meldungen oder Gerätekennungen.
@@ -230,7 +290,7 @@ function messen(sha, temp, ziel, starten, gebunden = false) {
             const status = lesen('summary');
             const baum = lesen('tests');
             schritt = 'abgleich';
-            if (!untersuchen(test, lauf.status, status, baum)) {
+            if (!untersuchen(test, lauf.status, status, baum, ziel)) {
                 if (hinweis(baum)) throw new Error('Laufzeitwarnung');
                 if (lauf.status !== 0 || status?.failedTests > 0) {
                     stelle = fehlerstelle(nr, lauf, gebunden);

@@ -54,10 +54,10 @@ function baumhinweis(baum) {
     return grund;
 }
 
-function prüfen(nr, code, status, baum) {
+function prüfen(nr, code, status, baum, ziel) {
     if (!Number.isInteger(nr) || nr < 0 || nr >= proben.length) return false;
     try {
-        return baumhinweis(baum) === null && einzeltest(proben[nr], code, status, baum);
+        return baumhinweis(baum) === null && einzeltest(proben[nr], code, status, baum, ziel);
     } catch {
         return false;
     }
@@ -163,7 +163,7 @@ function durchlauf(liste, soll, präfix, sha, temp, ziel, aufruf, melden) {
         if (git('rev-parse', 'HEAD') !== sha || git('status', '--porcelain')) throw new Error('Quelle');
     }
     if (!/^[0-9a-f]{40}$/.test(sha) || !temp?.startsWith('/') ||
-        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(ziel)) throw new Error('Konfiguration');
+        typeof ziel !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(ziel)) throw new Error('Konfiguration');
     quelle();
     // Erst bei vollständiger Zuordnung aller Methoden den Simulator starten.
     const dateien = new Map();
@@ -219,8 +219,8 @@ function durchlauf(liste, soll, präfix, sha, temp, ziel, aufruf, melden) {
             if (grund) eintrag.baumhinweis = grund;
             eintrag.bestanden = !eintrag.zuordnungUnklar && !eintrag.startzeilen &&
                 eintrag.zeilen.length === 0 && (liste === proben
-                    ? prüfen(nr, antwort.status, status, baum)
-                    : !grund && einzeltest(fall, antwort.status, status, baum));
+                    ? prüfen(nr, antwort.status, status, baum, ziel)
+                    : !grund && einzeltest(fall, antwort.status, status, baum, ziel));
         } catch {
             // Nur der feste Schrittname gelangt in den Bericht. Alle
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.

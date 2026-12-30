@@ -6,10 +6,29 @@ const { ausführen, proben, prüfen } = require('./bildproben.cjs');
 const { untersuchen } = require('./simulator.cjs');
 const sha = '6'.repeat(40), ziel = '33333333-4444-5555-6666-111111111111';
 const status = { result: 'Passed', totalTestCount: 1, passedTests: 1, failedTests: 0, skippedTests: 0,
-    expectedFailures: 0, testFailures: [] };
+    expectedFailures: 0, testFailures: [], devicesAndConfigurations: [{ device: { deviceId: ziel } }] };
 const baum = (id, children = []) => ({ testNodes: [
     { nodeType: 'Test Case', nodeIdentifier: id, result: 'Passed', children }
 ] });
+const unterBundle = (t, name = 'ChnobelUITests.xctest') => ({ testNodes: [
+    { nodeType: 'UI test bundle', name, result: 'Passed', children: t.testNodes }
+] });
+function abweichung(art, zusammenfassung, testbaum) {
+    switch (art) {
+        case 'Fremdgerät':
+            return [{ ...zusammenfassung, devicesAndConfigurations: [{ device: { deviceId: ziel.replace('3', '4') } }] }, testbaum];
+        case 'Doppelgerät':
+            return [{ ...zusammenfassung, devicesAndConfigurations: status.devicesAndConfigurations.concat(status.devicesAndConfigurations) }, testbaum];
+        case 'Warnung':
+            return [{ ...zusammenfassung, runtimeWarningCount: 1 }, testbaum];
+        case 'Fremdbündel':
+            return [zusammenfassung, unterBundle(testbaum, 'PRIVAT.xctest')];
+        case 'Fremdkürzel':
+            return [zusammenfassung, unterBundle(baum(testbaum.testNodes[0].nodeIdentifier.split('/').slice(1).join('/')), 'PRIVAT.xctest')];
+        default:
+            return [zusammenfassung, testbaum];
+    }
+}
 assert.deepEqual(proben, [
     'ReiseheftUITests/testBildhilfeStartOhneTonUndWiederkehr',
     'ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe',
@@ -38,26 +57,29 @@ assert.deepEqual(proben, [
     'LernmaterialUITests/testWeiterBildwahlNurImPassendenKantonNachNeustart'
 ].map(id => 'ChnobelUITests/' + id));
 assert.equal(new Set(proben).size, 25);
-for (const i of [-1, 1.5, 25, '9', null]) assert.equal(prüfen(i, 0, status, baum(proben[0])), false);
+for (const i of [-1, 1.5, 25, '9', null]) assert.equal(prüfen(i, 0, status, baum(proben[0]), ziel), false);
 for (const [i, id] of proben.entries()) {
     const t = baum(id);
-    assert.equal(prüfen(i, 0, status, t), true);
-    assert.equal(untersuchen(id, 0, status, t), false);
+    assert.equal(prüfen(i, 0, status, t, ziel), true);
+    assert.equal(untersuchen(id, 0, status, t, ziel), false);
+    assert.equal(prüfen(i, 0, status, t), false);
     for (const variante of [id, id.slice(id.indexOf('/') + 1), id.replace('/', '.')]) {
         for (const form of [variante, variante + '()']) {
-            const bericht = baum(form);
-            for (const j of proben.keys()) assert.equal(prüfen(j, 0, status, bericht), j === i);
+            const bericht = unterBundle(baum(form));
+            const kurz = !form.startsWith('ChnobelUITests');
+            assert.equal(prüfen(i, 0, status, baum(form), ziel), !kurz);
+            for (const j of proben.keys()) assert.equal(prüfen(j, 0, status, bericht, ziel), j === i);
         }
     }
-    assert.equal(prüfen(i, 65, status, t), false);
-    assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }])), false);
-    assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Issue', result: 'Passed' }])), false);
-    assert.equal(prüfen(i, 0, status, baum(id, null)), false);
-    assert.equal(prüfen(i, 0, status, { testNodes: [] }), false);
-    assert.equal(prüfen(i, 0, status, { testNodes: [...t.testNodes, ...t.testNodes] }), false);
+    assert.equal(prüfen(i, 65, status, t, ziel), false);
+    assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }]), ziel), false);
+    assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Issue', result: 'Passed' }]), ziel), false);
+    assert.equal(prüfen(i, 0, status, baum(id, null), ziel), false);
+    assert.equal(prüfen(i, 0, status, { testNodes: [] }, ziel), false);
+    assert.equal(prüfen(i, 0, status, { testNodes: [...t.testNodes, ...t.testNodes] }, ziel), false);
     for (const z of [{ passedTests: 0 }, { totalTestCount: 0 }, { failedTests: 1 }, { expectedFailures: 1 },
         { skippedTests: 1 }, { testFailures: ['fehler'] }, { result: 'Skipped' }]) {
-        assert.equal(prüfen(i, 0, { ...status, ...z }, t), false);
+        assert.equal(prüfen(i, 0, { ...status, ...z }, t, ziel), false);
     }
 }
 const reise = readFileSync('produkt/App/ChnobelUITests/LernreiseUITests.swift', 'utf8').split(/\r?\n/);
@@ -161,7 +183,9 @@ function lauf(störung, fremdeProbe, heftfehler) {
             [{ nodeType: störung === 'Laufzeitwarnung' ? 'Runtime Warning' : 'PRIVAT ' + ziel,
                 result: 'Passed', name: 'PRIVAT ' + ziel }] : [];
         const probe = störung === 'Fremdbaum' + nummer ? fremdeProbe : nummer;
-        const antwort = args[3] === 'summary' ? status : baum(proben[probe], kinder);
+        const art = nummer === fremdeProbe ? störung : '';
+        const [kurz, lang] = abweichung(art, status, baum(proben[probe], kinder));
+        const antwort = args[3] === 'summary' ? kurz : lang;
         if (störung === 'Zeit' + nummer && störungen.get(nummer)[0] === args[3]) {
             return { ...zeitfehler, stdout: JSON.stringify(antwort) };
         }
@@ -192,7 +216,7 @@ function lauf(störung, fremdeProbe, heftfehler) {
     assert.equal(stand, 2);
     assert.equal(ergebnis.resultate.length, 25);
     assert.deepEqual(ergebnis.resultate.map(e => e.fall), proben);
-    assert.doesNotMatch(JSON.stringify(ergebnis), /PRIVAT|Privat|33333333-|Profiltext|\.swift|\/tmp\/|\.xcresult/);
+    assert.doesNotMatch(JSON.stringify(ergebnis), /PRIVAT|Privat|33333333-|43333333-|Profiltext|\.swift|\/tmp\/|\.xcresult/);
     assert.equal(ergebnis.freigabe, false);
     return ergebnis;
 }
@@ -327,9 +351,10 @@ function einstiegSimulieren(fehler = '', nr = -1) {
         assert.equal(cmd, 'xcrun');
         const art = args[3];
         const störung = index === nr ? fehler : '';
-        const aus = art === 'summary' ? { ...status, skippedTests: störung === 'Übersprungen' ? 1 : 0 } :
+        const [kurz, lang] = abweichung(störung, { ...status, skippedTests: störung === 'Übersprungen' ? 1 : 0 },
             baum(einstieg[störung === 'Vertauscht' ? (index + 1) % 9 : index],
-                störung === 'Unterknoten' ? [{ nodeType: 'Issue', result: 'Passed' }] : []);
+                störung === 'Unterknoten' ? [{ nodeType: 'Issue', result: 'Passed' }] : []));
+        const aus = art === 'summary' ? kurz : lang;
         return { status: 0, stdout: störung === 'Daten' ? 'PRIVAT' : JSON.stringify(aus) };
     }, m => signale.push(m));
     assert.equal(stand, 2);
@@ -339,7 +364,7 @@ function einstiegSimulieren(fehler = '', nr = -1) {
     assert.equal(ausgabe.bestanden, nr === -1);
     assert.equal(ausgabe.produkt, sha);
     assert.deepEqual(ausgabe.resultate.map(t => t.fall), einstieg);
-    assert.doesNotMatch(JSON.stringify([ausgabe, signale]), /PRIVAT|33333333|\/tmp\/|\.swift|\.xcresult/);
+    assert.doesNotMatch(JSON.stringify([ausgabe, signale]), /PRIVAT|33333333|43333333|\/tmp\/|\.swift|\.xcresult/);
     for (const [i, ergebnis] of ausgabe.resultate.entries()) {
         assert.equal(ergebnis.bestanden, i !== nr);
         assert.deepEqual(ergebnis.spur, i === nr && fehler === 'Zeit' ? [] : phasen);
@@ -461,7 +486,7 @@ function spurprobe(modus, code) {
         { encoding: 'utf8', env: { RUNNER_TEMP: '/tmp/spurprobe', IPAD_ID: modus === 'Fremd' ? '' : ziel } });
     assert.equal(r.status, code);
     assert.equal(r.stderr, '');
-    assert.doesNotMatch(r.stdout, /PRIVAT|33333333|\.swift|\/tmp\/|\.xcresult|bestanden|freigabe|Fehler|ETIMEDOUT/);
+    assert.doesNotMatch(r.stdout, /PRIVAT|33333333|43333333|\.swift|\/tmp\/|\.xcresult|bestanden|freigabe|Fehler|ETIMEDOUT/);
     return r.stdout.trim().split('\n').map(s => s.startsWith('EINSTIEG-SPUR-V1 ') ?
         JSON.parse(s.slice('EINSTIEG-SPUR-V1 '.length)) : s);
 }
@@ -479,3 +504,18 @@ assert.deepEqual(spurprobe('Quelle', 10), ganzespur);
 assert.deepEqual(spurprobe('Fremd', 0), ganzespur.filter(s => typeof s === 'string'));
 assert.deepEqual(spurprobe('Bilder', 0), proben.slice(2).map((_, i) => 'lesen ' + (i + 3)));
 console.log('EINSTIEG-SPUR-TEST-V1', gemessen.filter(s => typeof s === 'object').length, teilspur.length - 1);
+
+// Eine einzelne falsche Zuordnung sperrt den gesamten Durchlauf. Die bisher
+// geprüften Positionen und die folgenden Fälle bleiben einzeln auswertbar.
+const davor = [läufe, versuche];
+for (const art of ['Fremdgerät', 'Doppelgerät', 'Warnung', 'Fremdbündel', 'Fremdkürzel']) {
+    for (const nr of proben.keys()) {
+        const r = lauf(art, nr);
+        assert.equal(r.bestanden, false);
+        assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== nr));
+        assert.equal(r.resultate[nr].schritt, 'abgleich');
+    }
+    for (const nr of einstieg.keys()) einstiegSimulieren(art, nr);
+}
+assert.deepEqual([läufe - davor[0], versuche - davor[1]], [125, 45]);
+console.log('ZIELBINDUNG-TEST-V1', läufe - davor[0], versuche - davor[1]);
