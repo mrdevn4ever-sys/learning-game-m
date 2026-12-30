@@ -549,7 +549,8 @@ struct QuellenfragenTests {
 
     @Test func lesefrageErlaubtGenauEineLokaleKorrektur() {
         for wort in ["Sonnenlich", "Sonennlicht", "Sonnenlichtt", "Sonnenlixht"] {
-            #expect(Quellenweg.fragevorschläge("Bitte  wirft der Mond " + wort + "  .") ==
+            #expect(Quellenweg.fragevorschläge("Bitte  wirft der Mond " + wort + "  .").isEmpty)
+            #expect(Quellenweg.fragevorschläge("Bitte  wirft der Mond " + wort + " zurück  .") ==
                     ["Wirft der Mond Sonnenlicht zurück?"])
         }
         for wort in ["Sonnnlict", "Sonn3nlicht", "Sonnen-licht", "Sonnen licht", "Sonnenlicht?"] {

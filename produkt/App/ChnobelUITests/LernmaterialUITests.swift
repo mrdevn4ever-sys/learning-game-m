@@ -1813,6 +1813,18 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("wissen-fall-pruefen", app).exists)
         tippe("wissen-fall-zu", app)
         XCTAssertTrue(element("wissen-fall", app).waitForNonExistence(timeout: 8))
+        aufklappen("wissen-zeichnen", app)
+        XCTAssertTrue(finde("wissen-skizze", app).exists)
+        aufklappen("wissen-vergleichen", app)
+        XCTAssertTrue(finde("wissen-probe", app).exists)
+        tippe("wissen-fall-start", app)
+        tippe("wissen-fall-loesung", app)
+        tippe("wissen-fall-anwenden", app)
+        XCTAssertTrue(element("wissen-fall", app).waitForNonExistence(timeout: 8))
+        direktErreichbar("wissen-text-zeigen", app)
+        XCTAssertFalse(element("wissen-probe", app).exists)
+        XCTAssertEqual(finde("wissen-zeichnen", app).value as? String, "Geöffnet")
+        XCTAssertTrue(finde("wissen-skizze", app).exists)
     }
 
     @MainActor func testWortErstNachDemVergleichenAufdecken() {

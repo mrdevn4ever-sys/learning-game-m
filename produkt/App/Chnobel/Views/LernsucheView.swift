@@ -92,7 +92,9 @@ struct LernsucheView: View {
                     guard let ziel else { return }
                     lesestart = nil
                     let treffer = stellen.contains { ziel == "stelle-\(nummer)-\($0.code)" }
-                    let karte = zeigtKarte && bildseite == .wörter && (ziel == "wissen-beleg" || ziel == "wissen-probe")
+                    let auftrag = ziel == "wissen-anfang" && faden?.sicht == .zeigen
+                    let karte = zeigtKarte && bildseite == .wörter &&
+                        (auftrag || ziel == "wissen-beleg" || ziel == "wissen-probe")
                     guard phase == .active, frage.isEmpty, treffer || karte else { return }
                     scroll.scrollTo(ziel, anchor: .top)
                     textFokus = ziel
@@ -1656,13 +1658,19 @@ private struct FragekarteView: View {
             Text(faden.überschrift)
         }
         .onChange(of: quelleOffen) { lesestart = quelleOffen ? "wissen-beleg" : nil }
-        .onChange(of: vergleichOffen) { lesestart = vergleichOffen ? "wissen-probe" : nil }
+        .onChange(of: vergleichOffen) {
+            if vergleichOffen { lesestart = "wissen-probe" }
+            else if lesestart == "wissen-probe" { lesestart = nil }
+        }
         .sheet(item: $quellenweg) { weg in QuellenwegView(runde: weg) }
         .sheet(item: $probe, onDismiss: {
             guard anwenden, phase == .active else { anwenden = false; return }
             anwenden = false
             if faden.sicht == .zeigen {
+                // Die bestehende Zeichnung gehört zu diesem Auftrag.
+                // Die Ansicht behalten und nur zum Anfang springen.
                 vergleichOffen = false
+                lesestart = "wissen-anfang"
             } else {
                 wählen(faden.wechseln(.zeigen))
             }
