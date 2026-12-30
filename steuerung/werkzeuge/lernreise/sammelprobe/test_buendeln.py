@@ -1,4 +1,5 @@
 from hashlib import sha256
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
@@ -278,6 +279,67 @@ class BuendelTests(unittest.TestCase):
                        {"run": "  "}, {"run": "test", "uses": "a"}):
             with self.subTest(falsch=falsch), self.assertRaisesRegex(ValueError, "unvollst"):
                 b.pruefschritte(dict(job, steps=[falsch]))
+
+    def test_altstand_vor_jeder_ausgabe_beider_werkzeuge(self):
+        import altstand
+        import einzelprobe
+        with TemporaryDirectory() as ordner:
+            kern, plan, alt, liste, beleg = [Path(ordner) / f for f in
+                                             ("kern", "plan", "alt", "zweige", "erhaltung")]
+            liste.write_text("")
+            alt.write_bytes(beispiel(b.KERN, "c" * 40))
+            daten = {"commit": P, "basis": altstand.BASIS,
+                     "quellbäume": {k: dict(basis=v, jetzt=v, gleich=True)
+                                    for k, v in altstand.BAEUME.items()}}
+            richtig = json.dumps(daten)
+            daten["quellbäume"]["produkt/App"].update(jetzt="e" * 40, gleich=False)
+            falsch = json.dumps(daten)
+            aufruf = {"run": "python -B produkt/werkzeuge/ci/phase0_preflight.py --suite phase0-ci"}
+            for fall in ("kern", "plan", "beide", "einzel", "ohne", "einzel-ohne"):
+                a, p = b.lesen(self.a), b.lesen(self.b)
+                einzeln = fall.startswith("einzel")
+                if einzeln:
+                    a["jobs"] = {"inventar": a["jobs"]["inventar"]}
+                if fall in ("kern", "beide", "einzel"):
+                    a["jobs"]["inventar"]["steps"].append(dict(aufruf))
+                if fall in ("plan", "beide"):
+                    p["jobs"]["teilprobe"]["steps"].append(dict(aufruf))
+                for datei, wert in ((kern, a), (plan, p)):
+                    datei.write_bytes(yaml.safe_dump(wert, sort_keys=False).encode())
+                ka, pa = eingabe(kern.read_bytes()), eingabe(plan.read_bytes())
+                if einzeln:
+                    cmd = [sys.executable, "-B", einzelprobe.__file__, kern, "--geprueft", ka[1], "--vorher", alt]
+                else:
+                    cmd = [sys.executable, "-B", b.__file__, kern, plan, "--geprueft", ka[1], pa[1]]
+                cmd.extend(["--zweige", liste])
+                with self.subTest(fall=fall):
+                    if fall.endswith("ohne"):
+                        normal = subprocess.run(cmd, check=True, capture_output=True)
+                        extra = subprocess.run(cmd + ["--erhaltung", Path(ordner) / "fehlt"],
+                                               check=True, capture_output=True)
+                        self.assertEqual(normal.stdout, extra.stdout)
+                        continue
+                    for inhalt, hinweis in [(None, "--erhaltung"), ("", "ZUORDNUNG OFFEN"),
+                                             (richtig.replace(P, W), "ZUORDNUNG OFFEN"),
+                                             (falsch, "ABWEICHUNG produkt/App")]:
+                        args = list(cmd)
+                        if inhalt is not None:
+                            beleg.write_text(inhalt)
+                            args.extend(["--erhaltung", beleg])
+                        r = subprocess.run(args, capture_output=True)
+                        self.assertNotEqual(r.returncode, 0)
+                        self.assertEqual(r.stdout, b"")
+                        self.assertIn(hinweis, r.stderr.decode())
+                    beleg.write_text(richtig)
+                    ok = subprocess.run(cmd + ["--erhaltung", beleg], check=True, capture_output=True)
+                    self.assertEqual(ok.stderr, b"")
+                    if einzeln:
+                        self.assertEqual(ok.stdout, ("EINZELPROBE-V1 " + P + "\n").encode())
+                    else:
+                        jobs = b.lesen(ok.stdout)["jobs"]
+                        self.assertEqual(len(jobs), 8)
+                        self.assertEqual(jobs["inventar"], a["jobs"]["inventar"])
+                        self.assertEqual(jobs["teilprobe_werkstatt"], p["jobs"]["teilprobe"])
 
     def test_einzelprobe_liefert_nur_bei_geaendertem_inhalt_eine_kennung(self):
         import einzelprobe

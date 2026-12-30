@@ -28,7 +28,11 @@ def eindeutig(paare):
 
 def abweichungen(roh, erhaltung):
     """Liest die bekannten Vorlagen. Führt keine Befehle aus und ändert keine Tests."""
-    daten = lesen(roh.decode("utf-8"))
+    return vergleichen(lesen(roh.decode("utf-8")), erhaltung)
+
+
+def vergleichen(daten, erhaltung):
+    """Die Datei erst nach einem direkten Aufruf öffnen."""
     env = daten["env"]
     stand = env["STAND"]
     fordere(re.fullmatch("[0-9a-f]{40}", stand) and env["EXPECTED_SOURCE_SHA"] == stand
@@ -49,6 +53,9 @@ def abweichungen(roh, erhaltung):
     if not prueft:
         return None
 
+    fordere(erhaltung is not None, "ALTSTAND-V1 --erhaltung für phase0-ci erforderlich")
+    if isinstance(erhaltung, Path):
+        erhaltung = erhaltung.read_bytes()
     bericht = json.loads(erhaltung, object_pairs_hook=eindeutig)
     felder = bericht["quellbäume"]
     fordere(bericht["basis"] == BASIS and bericht["commit"] == stand and felder.keys() == BAEUME.keys(),
@@ -70,7 +77,7 @@ if __name__ == "__main__":
     parser.add_argument("erhaltung", type=Path)
     args = parser.parse_args()
     try:
-        anders = abweichungen(args.vorlage.read_bytes(), args.erhaltung.read_bytes())
+        anders = abweichungen(args.vorlage.read_bytes(), args.erhaltung)
     except (OSError, KeyError, AttributeError, TypeError, ValueError, yaml.YAMLError):
         sys.exit("ALTSTAND-V1 ZUORDNUNG OFFEN")
     if anders:

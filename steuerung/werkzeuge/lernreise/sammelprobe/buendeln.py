@@ -208,10 +208,25 @@ def ansichten(plan, app):
     fordere(ist[0] == ziel[0][2], f"Aufgabenansicht weicht ab. Vorlage {ziel[0][2]}, lokal {ist[0]}")
 
 
-def buendeln(kern, plan, vorhanden=(), vorher=(), *, app=None):
+def erhaltungsprobe(daten, erhaltung):
+    # altstand nutzt denselben strengen YAML-Leser wie die Vorlagenprüfung.
+    from altstand import vergleichen
+    try:
+        anders = vergleichen(daten, erhaltung)
+    except (OSError, KeyError, AttributeError, TypeError, ValueError, RecursionError) as fehler:
+        if erhaltung is None:
+            raise ValueError("ALTSTAND-V1 --erhaltung für phase0-ci erforderlich") from fehler
+        raise ValueError("ALTSTAND-V1 ZUORDNUNG OFFEN") from fehler
+    if anders:
+        raise ValueError("ALTSTAND-V1 ABWEICHUNG " + " ".join(anders))
+
+
+def buendeln(kern, plan, vorhanden=(), vorher=(), *, app=None, erhaltung=None):
     a, erste = vorlage(*kern, KERN)
     paketlauf(a)
     b, zweite = vorlage(*plan, LERNPLAN)
+    for daten in (a, b):
+        erhaltungsprobe(daten, erhaltung)
     ohne_wiederholung((a, b), vorher)
     env = a["env"] | b["env"]
     fordere(env == b["env"] and all(env[k] == v for k, v in a["env"].items())
@@ -253,11 +268,13 @@ if __name__ == "__main__":
     parser.add_argument("--vorher", type=Path, action="append", default=[],
                         help="Bereits gestartete Linux-Vorlage, einmal je Datei")
     parser.add_argument("--app", type=Path, help="Produktverzeichnis mit produkt/App für die lokale Gegenprobe")
+    parser.add_argument("--erhaltung", type=Path, help="Erhaltungsbericht zum Produkt bei direktem phase0-ci")
     args = parser.parse_args()
     try:
         a, b = args.geprueft
         sys.stdout.buffer.write(buendeln((args.kern.read_bytes(), a), (args.plan.read_bytes(), b),
                                         args.zweige.read_text(encoding="utf-8").splitlines(),
-                                        (pfad.read_bytes() for pfad in args.vorher), app=args.app).encode())
+                                        (pfad.read_bytes() for pfad in args.vorher), app=args.app,
+                                        erhaltung=args.erhaltung).encode())
     except (KeyError, OSError, ValueError, TypeError, yaml.YAMLError) as fehler:
         sys.exit(str(fehler))
