@@ -10,6 +10,32 @@ TON = "Lesetipp mit zwei bestätigten Wiedergabestarts"
 UT = re.compile(r"Test Case '-\[(ChnobelUITests\.\w+) (\w+)\]' (started|passed|failed|skipped)\b")
 UUID = re.compile("[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 
+# Xcode kann eine Prioritätswarnung nur im Prozessprotokoll ausgeben.
+# Nur die bekannten technischen Vorspanne entfernen. Bei der UI-Automation
+# kommen auch eingegebene Texte und die Beschriftungen gesuchter Tasten vor.
+FARBE = re.compile(r"\x1b\[[0-9;]*m")
+LOGKOPF = re.compile(
+    r"(?:(?:\d{4}-\d\d-\d\d[ T])?\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:?\d\d)? )?"
+    r"(?:[\w.-]+(?:\([\w.-]+\))?\[\d+(?::[0-9a-fA-Fx]+)?\]:? )?"
+    r"(?:\[RuntimeIssues\] )?", re.I)
+DIAGNOSE = re.compile(r"(?:(?:Thread Performance Checker|Runtime Warning|Warning): *"
+                      r"|\[Thread Performance Checker\] *){1,3}", re.I)
+WARTEKETTE = re.compile(r"Thread running at [\w-]+ quality-of-service class "
+                        r"waiting on a lower QoS thread\b", re.I)
+PRIORITAET = re.compile(r"priority inversions?\b", re.I)
+
+
+def prioritaetswarnung(protokoll):
+    for roh in protokoll.splitlines():
+        zeile = " ".join(FARBE.sub("", roh).split())
+        kopf = LOGKOPF.match(zeile).end()
+        meldung = DIAGNOSE.match(zeile, kopf)
+        if meldung and PRIORITAET.match(zeile, meldung.end()):
+            return True
+        if WARTEKETTE.match(zeile, meldung.end() if meldung else kopf):
+            return True
+    return False
+
 
 def ohne_doppel(schluessel):
     verlange(len(dict(schluessel)) == len(schluessel), "Doppeltes JSON-Feld")
@@ -79,6 +105,7 @@ def ergebnis(nr, gruppe, kontext, ipad, status, summary, baum, protokoll):
     # Unveränderter Prüfer. Ein Runtime-Warning-Kind am Testfall sperrt den Teil.
     geprueft = validate_ipad(summary, baum, gruppe)
     ids = {g: geprueft[g]["executedTestIds"] for g in GRUPPEN}
+    verlange(not prioritaetswarnung(protokoll), "Prioritätswarnung im Xcode-Protokoll")
     ui_verlauf(protokoll, ids["ui"])
     tonpruefung(protokoll, LESETIPP in ids["ui"])
     return {"bindung": zuordnung(nr, gruppe, *kontext), "ids": ids}

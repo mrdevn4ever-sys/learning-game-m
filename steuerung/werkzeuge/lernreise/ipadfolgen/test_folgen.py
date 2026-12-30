@@ -42,6 +42,68 @@ def probe(folge):
     return [summary, {"testNodes": faelle}, text]
 
 
+class Prioritaet(unittest.TestCase):
+    kette = ("Thread running at User-interactive quality-of-service class waiting on a lower QoS "
+             "thread running at Default quality-of-service class. Investigate ways to avoid priority inversions")
+    warnung = "Thread Performance Checker: " + kette
+
+    def setUp(self):
+        def gruppe(modul, suite, name, art):
+            fall = suite + "." + name
+            return dict(expected=1, definitions=[dict(module=modul, suite=suite, name=name, framework=art,
+                                                      testId=fall, id=modul + "." + fall)])
+        self.gruppe = {
+            "swiftdata": gruppe("ChnobelTests", "TonpfadTests", "stimmenwahlOhneSynthese", "swift-testing"),
+            "ui": gruppe("ChnobelUITests", "ReiseheftUITests", "testReadingHintReportsTwoPlaybackStarts", "xctest"),
+        }
+        self.summary, self.baum, self.log = probe(self.gruppe)
+
+    def auswerten(self, log):
+        return ergebnis(1, self.gruppe, KONTEXT, IPAD, 0, self.summary, self.baum, log)
+
+    def test_nur_im_protokoll_trotz_zweier_starts(self):
+        self.assertEqual(self.auswerten(self.log)["ids"]["ui"], [LESETIPP])
+        for zeile in (
+            self.warnung, self.kette,
+            "2026-12-29 07:19:07.618+0100 Chnobel[12:854] [RuntimeIssues] " + self.kette,
+            "2026-12-29T07:19:07.618Z Chnobel[12:0xabc] " + self.warnung,
+            "\x1b[33mRuntime Warning:\x1b[0m [Thread Performance Checker] " + self.kette,
+            "warning: Thread Performance Checker: Priority inversion in /privater/pfad",
+            "  [Thread Performance Checker]  PRIORITY INVERSION",
+        ):
+            with self.subTest(zeile=zeile), redirect_stdout(StringIO()) as ausgabe:
+                log = self.log.replace(TON, zeile + "\r\n" + TON)
+                with self.assertRaises(ValueError) as fehler:
+                    self.auswerten(log)
+                self.assertEqual(str(fehler.exception), "Prioritätswarnung im Xcode-Protokoll")
+                self.assertEqual(ausgabe.getvalue(), "")
+
+    def test_spaete_warnung_und_reiner_testlauf_ohne_lesetipp(self):
+        for log in (self.warnung + "\n" + self.log, self.log + "\n" + self.warnung):
+            with self.assertRaisesRegex(ValueError, "Prioritätswarnung"):
+                self.auswerten(log)
+        self.gruppe["ui"]["definitions"][0].update(
+            name="testOhneTon", testId="ReiseheftUITests.testOhneTon",
+            id="ChnobelUITests.ReiseheftUITests.testOhneTon")
+        self.summary, self.baum, log = probe(self.gruppe)
+        self.auswerten(log)
+        with self.assertRaisesRegex(ValueError, "Prioritätswarnung"):
+            self.auswerten(log + "\n" + self.kette)
+
+    def test_keine_warnung_durch_ui_texte_oder_werkzeugmeldungen(self):
+        erwartet = self.auswerten(self.log)
+        for zeile in (
+            't =  1.25s Type "' + self.warnung + '"',
+            't =  2.50s Find the "' + self.kette + '" StaticText',
+            't =  3.00s Tap "Runtime Warning: Priority inversion" Button',
+            "Chnobel[12:854] Eingabe: " + self.warnung,
+            "Thread Performance Checker: enabled", "No priority inversions found",
+            "Thread running at Default quality-of-service class", "Priority inversion",
+        ):
+            with self.subTest(zeile=zeile):
+                self.assertEqual(self.auswerten(self.log.replace(TON, zeile + "\n" + TON)), erwartet)
+
+
 class Folgen(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
