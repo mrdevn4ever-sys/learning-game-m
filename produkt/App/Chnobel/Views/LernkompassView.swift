@@ -538,6 +538,9 @@ struct TageszieleView: View {
                 .accessibilityIdentifier("tag-ziel")
                 .accessibilityFocused($fokus, equals: .thema)
             Text(idee.grund).accessibilityIdentifier("tag-grund")
+            if let blick = idee.modulblick {
+                Tageswahlhilfe(blick: blick).id(blick)
+            }
             kurzaufgabe(w)
             if let kurz = idee.wiederaufnahme {
                 weiterüben(w, kurz)
@@ -697,6 +700,46 @@ struct TageszieleView: View {
                 kurzaufgabe(b.weg)
                 andereWege(b.weg)
             }.frame(maxWidth: 680, alignment: .leading).padding()
+        }
+    }
+}
+
+@MainActor
+private struct Tageswahlhilfe: View {
+    let blick: Tagesidee.Modulblick
+    @Environment(\.scenePhase) private var phase
+    @State private var offen = false
+    @AccessibilityFocusState private var frage: Bool
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button {
+                guard phase == .active else { return }
+                offen.toggle()
+            } label: {
+                Label(offen ? "Hinweis zudecken" : "Meine letzte Wahl prüfen",
+                      systemImage: offen ? "chevron.up" : "chevron.down")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("tag-modul-taste")
+            if offen && phase == .active {
+                Text(blick.frage)
+                    .font(.headline)
+                    .accessibilityIdentifier("tag-modul-frage")
+                    .accessibilityFocused($frage)
+                    .onAppear { frage = true }
+                Text("Damals gewählt · " + blick.wahl)
+                    .accessibilityIdentifier("tag-modul-wahl")
+                Text(blick.schritt)
+                    .accessibilityIdentifier("tag-modul-hinweis")
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .privacySensitive()
+        .onDisappear { offen = false }
+        .onChange(of: phase) { _, neu in
+            if neu != .active { offen = false }
         }
     }
 }

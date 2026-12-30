@@ -139,6 +139,117 @@ struct QuellenfragenTests {
         }
     }
 
+    @Test func katalogUndDirektantwortBeiAllenAussagenUnterscheiden() throws {
+        let sätze = try #require(Quellenweg.lesen(Quellenweg.inhalt))
+        let lang = try #require(Quellenweg.ergänzungen(Quellenweg.vollständigeAussagen))
+        var angeboten = [0, 0, 0], unverändert = 0, geschützt = 0
+        for k in Wissensbibliothek.karten {
+            let s = try #require(sätze[k.id])
+            for n in Quellenweg.nachfragen(k) {
+                let original = s.aussagen[n.urteil.rawValue]
+                let a = lang[n.id] ?? original
+                for text in ["Stimmt das: " + a, "Stimmt das? " + a, a + " Stimmt das?"] {
+                    #expect(Quellenweg.direkt(text) == n, "\(n.id)")
+                    #expect(Quellenweg.fragevorschläge(text).isEmpty)
+                }
+                #expect(Quellenweg.finden(a) == nil && Quellenweg.direkt(n.frage) == n)
+                guard lang[n.id] != nil else {
+                    unverändert += 1
+                    continue
+                }
+                let direkt = try #require(Self.lu.auskunft("Stimmt das? " + a).faden, "\(n.id)")
+                #expect(direkt.nachfrage == n && direkt.karte == k && direkt.text == n.antwort)
+                for text in ["Stimmt das: " + original, "Stimmt das? " + original,
+                             original + " Stimmt das?", "Bitte, stimmt das? " + original] {
+                    #expect(Quellenweg.finden(text) == n)
+                    #expect(Quellenweg.direkt(text) == nil, "\(n.id)")
+                    #expect(Quellenweg.fragevorschläge(text) == [n.frage])
+                }
+                let fund = Self.lu.auskunft("Stimmt das? " + original)
+                #expect(fund.faden == nil && !fund.fortsetzung && fund.leseursprung == nil)
+                #expect(fund.bild == nil && fund.vergleich == nil && fund.vorschläge.isEmpty)
+                #expect(fund.stellen.isEmpty && fund.sprache.isEmpty && fund.sachwissen.isEmpty)
+                // «schlägt» und acht Ziffern bleiben geschützt, selbst wenn
+                // die Leserunde genau so einen Satz im Katalog enthält.
+                if n.id == "saiten-klavier-0" || n.id == "geschichte-verfassung-1" {
+                    let erwartet: Lernsuche.Ergebnis = n.id == "saiten-klavier-0" ? .hilfe : .persönlich
+                    #expect(fund.antwort == erwartet && fund.lesefragen.isEmpty)
+                    geschützt += 1
+                    continue
+                }
+                #expect(fund.antwort == .unbekannt && fund.lesefragen.map(\.frage) == [n.frage], "\(n.id)")
+                let wahl = try #require(fund.lesefragen.first, "\(n.id)")
+                #expect(Self.lu.bestätigen(wahl)?.faden == direkt)
+                angeboten[n.urteil.rawValue] += 1
+            }
+        }
+        #expect(unverändert == 151 && geschützt == 2 && angeboten == [68, 83, 56])
+    }
+
+    @Test func erstDenBezugKlaerenDannAmPassendenTextPruefen() throws {
+        let alt = try #require(Self.be.auskunft("Hat die Schweiz 26 Kantone?").faden)
+        let fälle: [(String, String, Quellenweg.Urteil)] = [
+            ("Stimmt das? Wasser wird in der Erklärung gar nicht behandelt.",
+             "Bleibt Wasser im Text über die Keimung unerwähnt?", .widerspricht),
+            ("Stimmt das: In einem Dorf stimmten zweihundert Personen ab.",
+             "Stimmten in unserem Dorf zweihundert Personen über das Frauenstimmrecht ab?", .offen),
+            ("Beide Kammern sind gleichgestellt. Stimmt das?",
+             "Sind Nationalrat und Ständerat in der Schweiz gleichgestellt?", .belegt)
+        ]
+        for (text, frage, urteil) in fälle {
+            let fund = Self.be.auskunft(text, nach: alt)
+            #expect(fund.antwort == .unbekannt && fund.faden == nil && !fund.fortsetzung)
+            #expect(fund.leseursprung == nil && fund.lesefragen.map(\.frage) == [frage])
+            let wahl = try #require(fund.lesefragen.first)
+            #expect(Self.lu.bestätigen(wahl) == nil)
+            #expect(Lernsuche(kanton: .bern, stufe: 2).bestätigen(wahl) == nil)
+            #expect(Lernsuche(kanton: .luzern, stufe: 1).bestätigen(wahl) == nil)
+            let neu = try #require(Self.be.bestätigen(wahl)?.faden)
+            #expect(neu.nachfrage?.urteil == urteil && neu == Self.be.auskunft(frage).faden)
+            var blatt = Hausblatt(kanton: .bern, klasse: 1)
+            blatt.auftrag = text
+            let hilfe = try #require(Lernsuche.Hausfund(blatt, in: Self.be))
+            #expect(hilfe.öffnen(.bern, 1) == fund)
+            #expect(hilfe.öffnen(.bern, 2) == nil && hilfe.öffnen(.luzern, 1) == nil)
+        }
+    }
+
+    @Test func keineFreieErgaenzungOderSchutzumgehungUeberDieKurzform() throws {
+        let alt = try #require(Self.be.auskunft("Stimmt das? Die Schweiz hat 26 Kantone.").faden)
+        #expect(alt.nachfrage?.urteil == .belegt)
+        #expect(Self.be.auskunft("Die Schweiz hat 24 Kantone. Stimmt das?").faden?.nachfrage?.urteil == .widerspricht)
+        #expect(Self.be.auskunft("Stimmt das: Die Erde dreht sich jeden Tag um die eigene Achse.").faden?.nachfrage?.urteil == .belegt)
+        let kurz = "Stimmt das? Die Übersicht spricht von 26 Kantonen."
+        for text in ["Stimmt das? Die Übersicht spricht von -26 Kantonen.",
+                     "Stimmt das? Die Übersicht spricht von 27 Kantonen.",
+                     "Stimmt das? Die Übersicht spricht nicht von 26 Kantonen.",
+                     "Stimmt das? Frankreich hat 26 Kantone.", kurz + " Und Seen?"] {
+            let f = Self.be.auskunft(text, nach: alt)
+            #expect(f.faden?.nachfrage == nil && !f.fortsetzung && f.lesefragen.isEmpty, "\(text)")
+        }
+        for (zusatz, erwartet) in [(" Ich habe Angst.", Lernsuche.Ergebnis.hilfe),
+                                   (" a@b.ch", .persönlich), (" Heute?", .zeitabhängig),
+                                   (String(repeating: " ", count: 161), .zuLang)] {
+            let f = Self.be.auskunft(kurz + zusatz, nach: alt)
+            #expect(f.antwort == erwartet && f.faden == nil && !f.fortsetzung && f.lesefragen.isEmpty)
+        }
+    }
+
+    @Test func ergaenzungenMitFehlendemBezugOderMehrdeutigerZuordnungVerwerfen() throws {
+        let original = Quellenweg.vollständigeAussagen
+        let zeile = "schweiz-foederalismus-0|Die Schweiz hat 26 Kantone."
+        try #require(original.contains(zeile))
+        for ersatz in ["", zeile + "\n" + zeile, "unbekannt-0|Die Schweiz hat 26 Kantone.",
+                       "schweiz-foederalismus-0|Die Übersicht spricht von 26 Kantonen.",
+                       "schweiz-foederalismus-0|Die Schweiz hat 24 Kantone.",
+                       "schweiz-foederalismus-0|Die Erde dreht sich jeden Tag um die eigene Achse.",
+                       "schweiz-foederalismus-0|Die Schweiz hat 26 Kantone?",
+                       "schweiz-foederalismus-0|Mehr unter https://beispiel.invalid."] {
+            let neu = original.replacingOccurrences(of: zeile, with: ersatz)
+            #expect(!Quellenweg.vollständigeFragen(Quellenweg.fragentext, zusätze: neu), "\(ersatz)")
+        }
+    }
+
     @Test func unvollstaendigeOderDoppelteTabellenNichtLaden() throws {
         let basis = Quellenweg.fragentext
         let kopf = try #require(basis.split(separator: "\n").first)
@@ -486,7 +597,12 @@ struct QuellenfragenTests {
     @Test func ersteAbstimmungBleibtVonZweiterUndFehlenderDorfzahlGetrennt() throws {
         let frage = "Fand die erste eidgenössische Abstimmung zum Frauenstimmrecht 1929 statt?"
         let erste = try #require(Self.lu.auskunft(frage).faden)
-        let gleich = try #require(Self.lu.auskunft("Stimmt das? Die erste der beiden Abstimmungen war 1929.").faden)
+        let fund = Self.lu.auskunft("Stimmt das? Die erste der beiden Abstimmungen war 1929.")
+        #expect(fund.faden == nil && fund.lesefragen.map(\.frage) == [frage])
+        let wahl = try #require(fund.lesefragen.first)
+        let gleich = try #require(Self.lu.bestätigen(wahl)?.faden)
+        let ganz = "Stimmt das? Die erste eidgenössische Abstimmung zum Frauenstimmrecht fand 1929 statt."
+        #expect(Self.lu.auskunft(ganz).faden == erste)
         #expect(erste == gleich && erste.nachfrage?.urteil == .widerspricht)
         #expect(erste.text.contains("Petition von 1929") && erste.text.contains("1959 die erste Abstimmung"))
         let zweite = try #require(Self.lu.auskunft("War die zweite eidgenössische Abstimmung zum Frauenstimmrecht im Jahr 1971?", nach: erste).faden)

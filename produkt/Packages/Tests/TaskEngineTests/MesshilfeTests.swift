@@ -169,6 +169,93 @@ struct MesshilfeTests {
         try prüfe(aufgabe(.gewicht, "0.000001", ""), ["1000 g", "0,001 g"])
     }
 
+    @Test func gleicheZahlBeiEinerAnderenEinheitInAllenRichtungen() throws {
+        var anzahl = 0
+        for art in [Messhilfe.Art.laenge, .gewicht, .inhalt] {
+            for von in art.einheiten {
+                for nach in art.einheiten where von != nach {
+                    var e = Eingabe(art)
+                    e.von = von
+                    e.nach = nach
+                    e.eins = "2"
+                    let weg = try e.aufgabe()
+                    let ohne = weg.abschliessen("2", mit: nil)
+                    guard case .prüfen(let text) = ohne else {
+                        Issue.record("Rückfrage fehlt bei \(von) und \(nach)")
+                        continue
+                    }
+                    #expect(text.contains("gleich geblieben"))
+                    #expect(text.contains("Von \(von.name) zu \(nach.name)"))
+                    #expect(!text.contains(where: { $0.isNumber }))
+                    #expect(weg.schritte[1].prüfen("2,00 " + nach.rawValue) == ohne)
+                    #expect(!weg.schritte[0].prüfen("1").text.contains("gleich geblieben"))
+                    let andere = weg.abschliessen("2 " + von.rawValue, mit: nil)
+                    #expect(!andere.passend && andere.text.contains("Menge stimmt"))
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 44)
+    }
+
+    @Test func zahlenZuAnderenEinheitenNurBeiGenauemVerhaeltnis() throws {
+        let weg = try aufgabe(.laenge, "2,5 m", "")
+        let schritt = try #require(weg.schritte.last)
+        #expect(schritt.prüfen("250 cm").passend)
+        #expect(schritt.prüfen("2.50 cm").text.contains("gleich geblieben"))
+        let daneben = schritt.prüfen("249,9 cm")
+        for (zahl, einheit, richtung) in [("25 cm", "Dezimeter", "kleiner"), ("2500 cm", "Millimeter", "grösser")] {
+            let antwort = weg.abschliessen(zahl, mit: nil)
+            guard case .prüfen(let text) = antwort else {
+                Issue.record("Einheitenvergleich fehlt bei \(zahl)")
+                continue
+            }
+            #expect(text.contains(einheit) && text.contains(richtung))
+            #expect(!text.contains("250") && !text.contains("gleich geblieben"))
+        }
+        // Ein Millimeter neben dem Vergleichswert ist kein exaktes Verhältnis.
+        for text in ["2,4", "2,6", "24,9", "25,1", "250,1", "2499,9", "2500,1", "0"] {
+            #expect(schritt.prüfen(text) == daneben)
+        }
+        #expect(!daneben.passend && !daneben.text.contains("würde"))
+        #expect(schritt.prüfen("25 dm").text.contains("Menge stimmt"))
+        guard case .format = schritt.prüfen("25,01 cm") else {
+            Issue.record("Bruchteile eines Millimeters müssen als Formatfehler erkennbar bleiben")
+            return
+        }
+        let null = try aufgabe(.laenge, "0", "")
+        #expect(null.abschliessen("0 cm", mit: nil).passend)
+        #expect(null.abschliessen("1 cm", mit: nil) == daneben)
+    }
+
+    @Test func umkehrungUndFaktorenOhneBenannteZwischenstufe() throws {
+        var e = Eingabe(.inhalt)
+        e.von = .ml
+        e.nach = .dl
+        e.eins = "250"
+        let weg = try e.aufgabe()
+        #expect(weg.abschliessen("2,5 dL", mit: nil).passend)
+        #expect(weg.abschliessen("25 dl", mit: nil).text.contains("Von Zentiliter zu Deziliter wird die Einheit grösser"))
+        #expect(weg.abschliessen("0,25 dl", mit: nil).text.contains("Von Liter zu Deziliter wird die Einheit kleiner"))
+
+        let gewicht = try aufgabe(.gewicht, "2,5 kg", "")
+        for (zahl, richtung) in [("250 g", "zu klein"), ("25'000 g", "zu gross")] {
+            let text = gewicht.abschliessen(zahl, mit: nil).text
+            #expect(text.contains(richtung) && text.contains("Komma"))
+            #expect(!text.contains("würde") && !text.contains(where: { $0.isNumber }))
+        }
+        #expect(!gewicht.abschliessen("249,999 g", mit: nil).text.contains("Komma"))
+        #expect(!gewicht.abschliessen("25'000,001 g", mit: nil).text.contains("Komma"))
+        var grenze = Eingabe(.gewicht)
+        grenze.von = .t
+        grenze.nach = .mg
+        grenze.eins = "999'999 t"
+        let gross = try grenze.aufgabe()
+        #expect(gross.abschliessen("999'999 mg", mit: nil).text.contains("gleich geblieben"))
+        #expect(gross.abschliessen("999'999'000'000'000 mg", mit: nil).passend)
+        #expect(!gross.abschliessen("999'998'999'999'999 mg", mit: nil).text.contains("würde"))
+    }
+
     @Test func grossUndKleinBeiVorsilbenNichtVertauschen() throws {
         let fälle: [(Messhilfe.Art, Messhilfe.Einheit, Messhilfe.Einheit, String, String)] = [
             (.gewicht, .g, .mg, "1000 mg", "1000 Mg"),

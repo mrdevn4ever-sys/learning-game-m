@@ -21,6 +21,104 @@ struct TagesimpulsTests {
         return id
     }
 
+    @Test func zurBestaetigtenModulwahlGibtEsNurDenPassendenPruefschritt() throws {
+        var fragen = Set<String>()
+        var hinweise = 0
+        var treffer = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var start = Lernreise()
+                if ort != start.kanton || klasse != start.stufe {
+                    try #require(start.anwenden(.profil(ort, klasse), zeit: 100) == true)
+                }
+                for w in Tagesweg.angebot(ort, klasse: klasse) {
+                    for m in Modulfrage.familie(w.id) {
+                        fragen.insert(m.id)
+                        var h = start
+                        // Die richtige Antwort zuletzt. Sie muss einen vorigen Hinweis ablösen.
+                        for text in m.karte.antworten.reversed() {
+                            try #require(h.anwenden(.modultestV1(m.karte.fach, [m.id]), zeit: 100) == true)
+                            let k = try #require(h.runde?.karte)
+                            let i = try #require(k.antworten.firstIndex(of: text))
+                            for s: Lernreise.Aktion in [.wählen(i), .prüfen, .weiter, .beenden] {
+                                try #require(h.anwenden(s, zeit: 100) == true)
+                            }
+                            let a = try #require(h.verlauf.last)
+                            let idee = try #require(h.tagesideen([w], jetzt: 100).first)
+                            #expect(idee.anlass == .modul)
+                            if a.passt {
+                                #expect(idee.art == .knacknuss && idee.modulblick == nil)
+                                treffer += 1
+                            } else {
+                                let blick = try #require(idee.modulblick)
+                                let schritt = try #require(m.prüfschritt(für: a))
+                                #expect(idee.art == .einstieg && blick.frage == m.karte.frage)
+                                #expect(blick.wahl == text && blick.schritt == schritt)
+                                hinweise += 1
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #expect(fragen.count == 441 && hinweise == 1710 && treffer == 855)
+    }
+
+    @Test func modulblickBleibtBeiPauseUndInAnderemProfilVerdeckt() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let m = try #require(Modulfrage.paar(ziel).first)
+        var h = Lernreise()
+        try #require(h.anwenden(.modultestV1(.mathematik, [m.id]), zeit: 100) == true)
+        let karte = try #require(h.runde?.karte)
+        let i = try #require(karte.antworten.firstIndex(of: "3"))
+        try #require(h.anwenden(.wählen(i), zeit: 100) == true)
+        #expect(h.tagesideen([w], jetzt: 100).first?.anlass == .start)
+        for s: Lernreise.Aktion in [.tipp, .vorlesen, .prüfen, .beenden] {
+            try #require(h.anwenden(s, zeit: 100) == true)
+            #expect(h.tagesideen([w], jetzt: 100).first?.modulblick == nil)
+        }
+        let pause = try #require(h.modulpause(.mathematik))
+        for s: Lernreise.Aktion in [.fortsetzen(pause.nummer), .weiter, .beenden] {
+            try #require(h.anwenden(s, zeit: 100) == true)
+        }
+        let idee = try #require(h.tagesideen([w], jetzt: 100).first)
+        #expect(idee.modulblick?.wahl == "3")
+        #expect(idee.modulblick?.schritt.contains("offenen Dosen") == true)
+        #expect(idee.grund.contains("Tipp geöffnet") && idee.grund.contains("Vorlesen angefragt"))
+        let daten = try JSONEncoder().encode(h.schritte)
+        var neu = Lernreise()
+        for s in try JSONDecoder().decode([Lernreise.Schritt].self, from: daten) {
+            try #require(neu.anwenden(s.aktion, zeit: s.zeit) == true)
+        }
+        #expect(neu.tagesideen([w], jetzt: 100).first == idee)
+        try #require(neu.anwenden(.profil(.bern, 1), zeit: 100) == true)
+        let anderer = try #require(Tagesweg.finden(ziel, ort: .bern))
+        #expect(neu.tagesideen([anderer], jetzt: 100).first?.modulblick == nil)
+        try #require(neu.anwenden(.profil(.luzern, 1), zeit: 100) == true)
+        #expect(neu.tagesideen([w], jetzt: 100).first == idee)
+        _ = try kontrollfrage(&neu, w)
+        let danach = try #require(neu.tagesideen([w], jetzt: 100).first)
+        #expect(danach.anlass == .station && danach.modulblick == nil)
+    }
+
+    @Test func passendeWahlMitTippUndVorleseanfrageBleibenUnterscheidbar() throws {
+        let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
+        let m = try #require(Modulfrage.paar(ziel).first)
+        for tipp in [true, false] {
+            var h = Lernreise()
+            try #require(h.anwenden(.modultestV1(.mathematik, [m.id]), zeit: 100) == true)
+            let k = try #require(h.runde?.karte)
+            for s: Lernreise.Aktion in [tipp ? .tipp : .vorlesen, .wählen(k.richtig), .prüfen, .weiter, .beenden] {
+                try #require(h.anwenden(s, zeit: 100) == true)
+            }
+            let idee = try #require(h.tagesideen([w], jetzt: 100).first)
+            #expect(idee.modulblick == nil && idee.grund.contains("im Modultest passte"))
+            #expect(idee.grund.contains("Tipp geöffnet") == tipp)
+            #expect(idee.grund.contains("Vorlesen angefragt") != tipp)
+            #expect(idee.art == (tipp ? .einstieg : .knacknuss))
+        }
+    }
+
     @Test func offeneHilfenUndAbschlussOhneAngabeLassenDenTagesvorschlagStehen() throws {
         let w = try #require(Tagesweg.finden(ziel, ort: .luzern))
         var h = Lernreise()

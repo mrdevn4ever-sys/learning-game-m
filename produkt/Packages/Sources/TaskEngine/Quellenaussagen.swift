@@ -123,4 +123,219 @@ textil-spinnen|Vor dem Spinnen|Die Wollfasern werden zuerst gekämmt.|Das Kämme
 textil-weben|Wechsel von oben und unten|Der Querfaden läuft abwechselnd über und unter den Kettfäden.|Bei diesem Gewebe läuft der Querfaden immer oben über alle Kettfäden.|Der Stoff für die Tasche hat zehn Kettfäden.|Die Zahl der Kettfäden im Stoff ist hier offen.
 textil-stricken|auch mit den Fingern|Für das Stricken kann man auch die Finger nutzen.|Stricken geht ausschliesslich mit Nadeln.|Der fertige Schal ist einen Meter lang.|Die Technik verrät nicht, wie lang der Schal wird.
 """#
+
+    // Im Quiz steht der Lesetext neben der Aussage. Beim freien Nachfragen
+    // fehlt er. Diese Sätze benennen den Bezug der jeweiligen Frage selbst.
+    // Die Nummer ist die Kennung der geprüften Lesefrage, kein Suchmuster.
+    static let vollständigeAussagen = #"""
+natur-fuchs-1|Die Raupen des Kleinen Fuchses fressen neben Brennnesseln auch Gras.
+natur-fuchs-2|Auf der Brennnessel vor dem Haus liegen Eier des Kleinen Fuchses.
+natur-raupe-0|Die alte Haut einer Raupe kann sich nur ein Stück weit dehnen.
+natur-raupe-1|Die Haut einer Raupe wächst ohne Grenze mit.
+natur-falter-0|Das Museum beschreibt vier Schritte in der Entwicklung des Schmetterlings.
+natur-falter-1|Das Museum zählt genau drei Schritte in der Entwicklung des Schmetterlings.
+natur-falter-2|Die Puppenzeit bei diesem Schmetterling dauert genau zwölf Tage.
+natur-spiegel-0|Die beiden Winkel am Spiegel sind gleich gross, wenn man sie zum Lot misst.
+natur-spiegel-1|Die beiden Winkel zum Lot am Spiegel sind verschieden gross.
+kultur-wasserleitung-0|Ein Teil der Wasserleitung nach Augusta Raurica verlief unter der Erde.
+kultur-wasserleitung-1|Die ganze Leitung zum Wasserturm von Augusta Raurica verlief über der Erde.
+kultur-wasserleitung-2|Der Bau der Wasserleitung nach Augusta Raurica dauerte sechs Jahre.
+kultur-hypokaust-0|Zwischen den Pfeilern der römischen Bodenheizung war Platz für warme Luft.
+kultur-hypokaust-1|Der Raum zwischen den Pfeilern der römischen Bodenheizung war ganz mit Stein gefüllt.
+kultur-hypokaust-2|Im römischen Speisesaal mit der Bodenheizung assen zehn Personen zusammen.
+kultur-roemerbad-0|Im Römerbad von Augusta Raurica gab es bei der Bodenheizung eine Ausnahme.
+kultur-roemerbad-1|Alle Räume im Römerbad von Augusta Raurica hatten die gleiche Bodenheizung.
+kultur-roemerbad-2|Der Eintritt ins Römerbad von Augusta Raurica kostete zwei Münzen.
+kultur-mundart-1|Die Schweizer Mundart klingt laut Text überall genau gleich.
+kultur-biel-0|Der Doppelname Biel/Bienne steht auch in Fahrplänen.
+kultur-biel-1|Der Doppelname Biel/Bienne steht laut Stadtkanzlei nur auf Ortstafeln.
+kultur-alphorn-0|Die Biegung des Alphorns kommt vom Wuchs einer Tanne am Hang.
+kultur-alphorn-1|Die Biegung des Alphorns hat laut Text nichts mit dem Wuchs der Tanne zu tun.
+kultur-jodel-1|Naturjodel und zweiteiliges Jodellied meinen im Text genau dasselbe.
+kultur-kuhglocke-1|Um Weidetiere zu finden, nutzte man Glocken nur bei guter Sicht.
+kultur-kuhglocke-2|Auf der Kuhglocke im Stall ist eine Blume zu sehen.
+kultur-bildausschnitt-1|Ein Foto wirkt immer gleich, egal welchen Ausschnitt man zeigt.
+kultur-fakt-0|Das Medienquiz unterscheidet Tatsachen und persönliche Meinungen.
+kultur-fakt-1|Im Medienquiz zählen persönliche Meinungen immer als belegte Tatsachen.
+kultur-fakt-2|Unsere Klasse fand das Medienquiz leicht.
+technik-hebel-0|Für das Gleichgewicht eines Hebels zählt auch die Länge der Hebelarme.
+technik-hebel-1|Ob ein Hebel im Gleichgewicht ist, entscheidet allein die Kraft.
+technik-seilrolle-0|Beim Vergleich fester und loser Seilrollen zählt auch die Reibung.
+technik-seilrolle-1|Der Vergleich der Seilrollen schliesst die Reibung ausdrücklich aus.
+technik-seilrolle-2|Das Seil im Versuch mit den Rollen ist blau.
+technik-rampe-0|Beim gleichmässigen Ziehen auf einer idealen Rampe bleibt Kraft mal Weg gleich.
+technik-rampe-1|Beim gleichmässigen Ziehen auf einer idealen Rampe wird Kraft mal Weg immer kleiner.
+weltall-sonne-1|Laut Text entsteht im Kern der Sonne aus Helium Wasserstoff.
+weltall-sonne-2|Die Zeichnung der Sonne auf der Seite hat fünf Farben.
+weltall-mars-0|Eisen im Marsboden trägt zur rötlichen Farbe des Mars bei.
+weltall-mars-1|Die rote Farbe des Mars hat laut Text gar nichts mit seinem Boden zu tun.
+weltall-saturn-2|Das kleinste beschriebene Teilchen der Saturnringe ist einen Millimeter gross.
+wetter-prognose-0|Die Wettervorhersage wird mit leicht veränderten Startwerten erneut berechnet.
+wetter-prognose-1|Die Wettermodelle rechnen jedes Mal mit genau denselben Startwerten.
+wetter-prognose-2|Die Fachleute haben die Wetterprognose genau zwölfmal berechnet.
+erde-gebirge-0|Die Erdkruste kann dicker werden, wenn zwei Kontinente zusammenstossen.
+erde-gebirge-1|Die Erdkruste wird dünner, wenn die Kontinente sie zusammenstauchen.
+erde-gebirge-2|Die höchste Stelle des beschriebenen Gebirges ist achttausend Meter hoch.
+erde-erdbeben-0|Die verhakten Gesteinsblöcke bewegen sich bei einem Erdbeben plötzlich.
+erde-erdbeben-1|Die Gesteinsblöcke bleiben beim Erdbeben die ganze Zeit still.
+erde-erdbeben-2|Das beschriebene Erdbeben dauerte eine Minute.
+erde-vulkan-0|Der Text über Vulkane beschreibt auch, wie das geschmolzene Gestein erstarrt.
+erde-vulkan-1|Der Text zum Vulkan endet, bevor die Schmelze an die Oberfläche tritt.
+erde-vulkan-2|Das geschmolzene Gestein legte beim Vulkanausbruch hundert Meter zurück.
+schweiz-foederalismus-0|Die Schweiz hat 26 Kantone.
+schweiz-foederalismus-1|Die Schweiz hat 24 Kantone.
+schweiz-foederalismus-2|Die Schweizer Karte in der Übersicht über die Kantone ist grün.
+schweiz-parlament-0|Nationalrat und Ständerat sind in der Schweiz gleichgestellt.
+schweiz-parlament-1|Im Schweizer Parlament steht eine Kammer über der anderen.
+schweiz-parlament-2|Die Säle von Nationalrat und Ständerat haben gleich viele Fenster.
+schweiz-abstimmung-0|Das Schweizer Portal unterscheidet Wahlen und Abstimmungen über Sachfragen.
+schweiz-abstimmung-1|Wahl und Sachabstimmung bedeuten auf dem Schweizer Portal genau dasselbe.
+schweiz-abstimmung-2|In der Schweiz gab es am letzten Sonntag drei Abstimmungsvorlagen.
+geschichte-quelle-1|Aus einer alten Quelle lernen wir dasselbe, egal welche Frage wir stellen.
+geschichte-verfassung-0|Das Schweizer Bundesarchiv erklärt die Gewaltenteilung von 1848.
+geschichte-verfassung-1|Das Schweizer Bundesarchiv nennt 1948 als Jahr der Gewaltenteilung.
+geschichte-verfassung-2|Der erste Entwurf der Schweizer Bundesverfassung von 1848 hatte dreissig Seiten.
+geschichte-frauenstimmrecht-0|Die zweite eidgenössische Abstimmung zum Frauenstimmrecht war 1971.
+geschichte-frauenstimmrecht-1|Die erste eidgenössische Abstimmung zum Frauenstimmrecht fand 1929 statt.
+geschichte-frauenstimmrecht-2|In unserem Dorf stimmten zweihundert Personen über das Frauenstimmrecht ab.
+karte-massstab-0|Ein Zentimeter auf einer Karte im Massstab eins zu fünfundzwanzigtausend steht für 250 Meter.
+karte-massstab-1|Ein Zentimeter im Massstab eins zu fünfundzwanzigtausend entspricht nur 25 Metern.
+karte-hoehe-0|Der Abstand der Höhenlinien auf einer Karte zeigt, wie steil das Gelände ist.
+karte-hoehe-1|Der Abstand der Höhenlinien auf einer Karte hat nichts mit der Steilheit zu tun.
+karte-hoehe-2|Der Wanderweg auf unserer Karte steigt vom Start bis zum Ziel um achtzig Meter an.
+karte-legende-0|Eine Kartenlegende kann auch Abkürzungen erklären.
+karte-legende-1|Eine Kartenlegende erklärt nur die Farben.
+kunst-collage-0|Romare Bearden verwendete für seine Collage verschiedene Papiersorten.
+kunst-collage-1|Romare Bearden nahm für seine Collage nur eine Sorte Papier.
+kunst-collage-2|Die Collage von Romare Bearden hängt im zweiten Stock des Museums.
+kunst-farbkreis-0|Das Arbeitsblatt zum Malfarbkreis nennt drei Paare von Komplementärfarben.
+kunst-farbkreis-1|Das Arbeitsblatt zum Malfarbkreis führt vier Paare von Komplementärfarben auf.
+kunst-farbkreis-2|Das Arbeitsblatt zum Malfarbkreis hat eine gelbe Überschrift.
+kunst-hochdruck-0|Beim Holzschnitt tragen die erhöhten Stellen die Druckfarbe.
+kunst-hochdruck-1|Beim Holzschnitt liegt die Druckfarbe in den Vertiefungen.
+kunst-hochdruck-2|Der Holzschnitt im Museum wurde auf rotes Papier gedruckt.
+pflanzen-keimung-1|Wasser wird im Text über die Keimung gar nicht behandelt.
+pflanzen-bestaeubung-1|Laut dem Text zur Bestäubung kann nur der Wind Pollen übertragen.
+pflanzen-verbreitung-1|Der Löwenzahnsamen fällt laut Zeichnung völlig ungebremst.
+pflanzen-verbreitung-2|Der Löwenzahnsamen landet neben der Parkbank.
+wald-totholz-0|Der Text über Totholz nennt Käfer und Pilze.
+wald-totholz-1|Im Text über Totholz kommen nur Käfer als Lebewesen vor.
+wald-pilz-0|Der Wurzelpilz bekommt Zucker.
+wald-pilz-1|Der Wurzelpilz bleibt laut Text ohne Zucker.
+wald-pilz-2|Die Baumwurzel im Beispiel mit dem Pilz stammt von einer Buche.
+wald-laub-1|Beim Abbau von Laub spielt die Feuchtigkeit keine Rolle.
+wald-laub-2|Das Blatt auf dem Waldweg zerfällt in acht Wochen.
+tierwelt-igel-1|Im Winterschlaf steigt die Körpertemperatur des Igels an.
+tierwelt-schneehase-0|Die Länge des Tages ist für den Schneehasen ein Signal zum Fellwechsel.
+tierwelt-schneehase-1|Die Tageslänge spielt beim Fellwechsel des Schneehasen keine Rolle.
+tierwelt-schneehase-2|Das Foto vom Schneehasen wurde um sechs Uhr aufgenommen.
+tierwelt-storch-2|Ein Storchenpaar überwintert auf dem Schulhausdach in unserem Dorf.
+stoffe-glas-0|VetroSwiss ordnet weitere Farben von Glasverpackungen dem Grünglas zu.
+stoffe-glas-1|VetroSwiss ordnet alle weiteren Farben von Glasverpackungen dem Weissglas zu.
+stoffe-glas-2|Unser Altglasbehälter wird am Mittwoch geleert.
+stoffe-mehrweg-0|Mehrwegflaschen werden gereinigt und wieder gefüllt.
+stoffe-mehrweg-1|Nach einer Füllung endet für Mehrwegflaschen jede weitere Nutzung.
+stoffe-mehrweg-2|Die Mehrwegflasche auf dem Tisch wurde schon sechsmal gefüllt.
+zahlen-strahl-1|Auf dem Zahlenstrahl wechselt die Längeneinheit bei jedem Schritt.
+zahlen-nachbarn-0|Die nächste Zahl beim Vorwärtszählen ist eine Nachbarzahl.
+zahlen-nachbarn-1|Die nächste Zahl beim Vorwärtszählen ist keine Nachbarzahl.
+zahlen-nachbarn-2|Bei der Aufgabe zu den Nachbarzahlen steht die 47 in der Mitte.
+zahlen-buendel-0|Eine leere Stelle zwischen zwei Ziffern in der Stellentafel liest man als Null.
+zahlen-buendel-1|Beim Ablesen der Stellentafel überspringt man leere Stellen zwischen den Ziffern.
+zahlen-buendel-2|Die Stellentafel in unserem Schulzimmer hat fünf Spalten.
+zahlreihe-vielfache-1|Im Text über Vielfache geht es um das grösste gemeinsame Vielfache.
+flaeche-rand-0|Die gegenüberliegenden Seiten eines Rechtecks sind gleich lang.
+flaeche-rand-2|Das Rechteck auf dem Übungsblatt hat einen Umfang von zwanzig Zentimetern.
+flaeche-rechteck-0|Für die Rechteckfläche rechnet man Länge mal Breite in derselben Masseinheit.
+flaeche-rechteck-1|Für die Fläche eines Rechtecks zählt man die Länge und die Breite zusammen.
+flaeche-dreieck-0|Die Diagonale teilt ein Rechteck in zwei Dreiecke mit je der halben Fläche.
+flaeche-dreieck-1|Die Diagonale eines Rechtecks schneidet ein Dreieck mit einem Viertel der Fläche ab.
+flaeche-dreieck-2|Das Dreieck auf unserem Plan ist vier Quadratmeter gross.
+rund-kreis-2|Der Kreisrand in unserer Zeichnung ist fünf Zentimeter vom Mittelpunkt entfernt.
+rund-radius-1|Die beiden Enden eines Radius liegen auf der Kreislinie.
+rund-radius-2|Der Zirkel für unseren Kreis war auf acht Zentimeter eingestellt.
+daten-anteil-0|Für die relative Häufigkeit teilen wir die Trefferzahl durch die Zahl aller Versuche.
+daten-anteil-1|Für die relative Häufigkeit teilen wir die Zahl aller Versuche durch die Trefferzahl.
+wortart-verb-0|Für die Verbform spielt die Einzahl oder Mehrzahl des Subjekts eine Rolle.
+zeichen-komma-0|Das Komma entfällt, wenn «und» zwei gleichrangige Wörter einer Aufzählung verbindet.
+zeichen-komma-1|Zwei gleichrangige Wörter in einer Aufzählung brauchen ein Komma vor «und».
+wortbau-grundwort-0|Bei der beschriebenen Wortzusammensetzung bestimmt der rechte Teil die Grundbedeutung.
+wortbau-grundwort-1|Bei der beschriebenen Wortzusammensetzung bestimmt der linke Teil allein die Grundbedeutung.
+wortbau-chen-0|Die Endung «-chen» kann auch ein Gefühl ausdrücken.
+wortbau-chen-1|Die Endung «-chen» zeigt immer nur die wirkliche Grösse an.
+satz-zweit-0|In einem Verbzweitsatz können mehrere Wörter vor dem gebeugten Verb stehen.
+satz-zweit-1|In einem Verbzweitsatz steht immer genau ein Wort vor dem gebeugten Verb.
+satz-frage-1|Bei typischen Ja-Nein-Fragen steht immer ein Satzglied vor dem gebeugten Verb.
+sinn-synonym-2|Im Gedicht klingt das zweite Wort feierlicher als das erste.
+luzern-kapellbruecke-0|Beim Brand der Luzerner Kapellbrücke 1993 gingen viele Bilder verloren.
+luzern-kapellbruecke-1|Beim Brand der Luzerner Kapellbrücke 1993 blieben alle Bilder erhalten.
+luzern-kapellbruecke-2|Ein Besucher fotografierte die Bilder der Kapellbrücke am Tag vor dem Brand.
+luzern-spreuerbruecke-0|Der Name der Luzerner Spreuerbrücke hat mit Mühlen zu tun.
+luzern-spreuerbruecke-1|Der Name der Spreuerbrücke hat laut Luzerner Brückenportal nichts mit Mühlen zu tun.
+luzern-spreuerbruecke-2|Der alte Steg zu den Luzerner Mühlen war genau zwei Meter breit.
+luzern-nadelwehr-0|Menschen bewegen die langen Hölzer am Luzerner Nadelwehr von Hand.
+luzern-nadelwehr-1|Nur Maschinen bewegen die langen Hölzer am Luzerner Nadelwehr.
+bern-aareschlaufe-0|Der alte Stadtkern von Bern liegt im Bogen der Aare.
+bern-aareschlaufe-1|Der alte Stadtkern von Bern liegt weit weg von der Aare.
+bern-aareschlaufe-2|In der Berner Altstadt stehen fünfzig Bäume an der Aare.
+bern-zytglogge-0|Der Zytglogge schützte früher den westlichen Eingang von Bern.
+bern-zytglogge-1|Der Zytglogge schützte den Eingang von Bern im Osten statt im Westen.
+bern-zytglogge-2|Die Uhr am Berner Zytglogge wurde im Frühling eingebaut.
+bern-lauben-0|Die Berner Lauben schützen auch vor Regen.
+bern-lauben-1|Die Berner Lauben bieten bei Regen keinen Schutz.
+bern-lauben-2|Unter der ersten Berner Laube gibt es einen Buchladen.
+alpen-grimsel-0|Maultiere trugen Waren über den Grimselpass.
+alpen-grimsel-1|Nur Pferde trugen Waren über den Grimselpass.
+alpen-grimsel-2|Ein Händler führte acht Tiere über den Grimselpass.
+alpen-wassen-0|Bei der Bergfahrt mit dem Zug sieht man die Kirche von Wassen dreimal.
+alpen-wassen-1|Bei der Bergfahrt mit dem Zug sieht man die Kirche von Wassen nur einmal.
+alpen-rigi-0|Die Zahnräder der Rigibahn ab Vitznau greifen in eine feste Stange.
+alpen-rigi-1|Die Stange zwischen den Schienen fährt mit dem Zug die Rigi hinauf.
+alpen-rigi-2|Im Zug von Vitznau auf die Rigi sitzen vierzig Personen.
+seen-brienzersee-0|Kleine Teilchen im Wasser beeinflussen die Farbe des Brienzersees.
+seen-brienzersee-1|Die Teilchen im Wasser haben gar keinen Einfluss auf die Farbe des Brienzersees.
+seen-bodensee-0|Der Text nennt zwei Bundesländer am deutschen Ufer des Bodensees.
+seen-bodensee-1|Der Text nennt für das deutsche Ufer des Bodensees nur Bayern.
+seen-bodensee-2|Das Schweizer Ufer des Bodensees ist hundert Kilometer lang.
+alltag-eisschrank-1|Das Eis aus den Juraseen wurde nur im Winter zum Kühlen genutzt.
+alltag-eisschrank-2|Der grösste Eisblock aus den Juraseen wog fünfzig Kilogramm.
+alltag-schiefertafel-0|Die Kinder konnten ihre Schiefertafeln mehrmals benutzen.
+alltag-schiefertafel-1|Nach dem ersten Beschreiben mussten die Kinder jede Schiefertafel wegwerfen.
+alltag-schiefertafel-2|Das Kind schrieb zuerst seinen Namen auf die Schiefertafel.
+saiten-geige-1|Das Harz verringert die Reibung zwischen Geigenbogen und Saite.
+saiten-geige-2|Der Geigenbogen wurde vor dem Konzert zweimal mit Harz eingerieben.
+saiten-gitarre-0|Bei gleicher Spannung steigt der Ton, wenn der schwingende Teil der Gitarrensaite kürzer wird.
+saiten-gitarre-1|Bei gleicher Spannung sinkt der Ton, wenn der schwingende Teil der Gitarrensaite kürzer wird.
+saiten-gitarre-2|Die Gitarrensaite war zu Beginn des Versuchs sechzig Zentimeter lang.
+saiten-klavier-0|Beim Drücken einer Klaviertaste trifft ein Hammer die Saiten.
+blasen-klarinette-0|Der Luftstrom bringt das dünne Blatt der Klarinette zum Schwingen.
+blasen-klarinette-1|Das Blatt der Klarinette bleibt beim Hineinblasen völlig ruhig.
+blasen-querfloete-0|Der Luftstrahl trifft bei der Querflöte auf den gegenüberliegenden Rand der Öffnung.
+blasen-querfloete-1|Bei der Querflöte endet der Luftstrahl schon vor dem gegenüberliegenden Rand der Öffnung.
+blasen-querfloete-2|Die Querflöte ist aus Silber.
+blasen-posaune-0|Der Zug der Posaune verändert die Länge des Rohrs.
+blasen-posaune-1|Beim Bewegen des Zugs bleibt das Rohr der Posaune gleich lang.
+schlag-pauke-0|Der Ton der Pauke wird höher, wenn das Fell stärker gespannt ist.
+schlag-pauke-1|Der Ton der Pauke wird tiefer, wenn das Fell stärker gespannt ist.
+schlag-trommel-0|Die Drähte der kleinen Trommel schwingen am unteren Fell.
+schlag-trommel-1|Die Drähte der kleinen Trommel liegen nur auf dem oberen Fell.
+schlag-trommel-2|An der kleinen Trommel sind genau zwanzig Drähte gespannt.
+schlag-xylophon-0|Ein schnelles Wechselspiel beider Schlägel kann den Xylophonton länger wirken lassen.
+schlag-xylophon-1|Den Wirbel auf dem Xylophon spielt man mit nur einem Schlägel.
+schlag-xylophon-2|Der Wirbel auf dem Xylophon im Musikstück dauert vier Sekunden.
+tanz-spiegel-0|Beim Spiegeltanz versuchen die Kinder, sich gleichzeitig zu bewegen.
+tanz-spiegel-1|Beim Spiegeltanz soll das zweite Kind erst anfangen, wenn der ganze Tanz vorbei ist.
+tanz-spiegel-2|Beide Kinder tragen beim Spiegeltanz blaue Schuhe.
+tanz-kanon-0|Beim Tanzkanon beginnen die Kinder zu verschiedenen Zeiten mit derselben Bewegung.
+tanz-kanon-1|Beim Tanzkanon beginnen alle gleichzeitig mit derselben Bewegung.
+tanz-kanon-2|Die Gruppe beim Tanzkanon besteht aus sieben Kindern.
+tanz-hoehe-0|Man kann dieselbe Tanzbewegung weiter oben oder weiter unten ausführen.
+tanz-hoehe-1|Beim Abwandeln einer Tanzbewegung muss man immer auf derselben Höhe bleiben.
+textil-spinnen-0|Vor dem Spinnen werden die Wollfasern gekämmt.
+textil-spinnen-1|Die Wollfasern werden erst nach dem Spinnen gekämmt.
+textil-spinnen-2|Der fertig gesponnene Wollfaden ist rot.
+textil-weben-0|Beim einfachen Weben läuft der Querfaden abwechselnd über und unter den Kettfäden.
+textil-weben-1|Beim einfachen Weben läuft der Querfaden immer über alle Kettfäden.
+textil-stricken-2|Der fertig gestrickte Schal ist einen Meter lang.
+"""#
 }

@@ -205,6 +205,15 @@ public struct Lernsuche: Sendable {
         // der Französischkarte «aide-moi» immer an die Hilfe.
         if Self.hilfMir(roh) { return (.hilfe, [], [], []) }
         let e = frage(roh)
+        // Eine Karte könnte gemeint sein, der kurze Satz allein benennt sie
+        // aber nicht. Weder eine Unterrichtsseite noch ein Worttreffer darf
+        // die Rückfrage vorwegnehmen. Schutz und Zeitbezug haben Vorrang.
+        if Quellenweg.aussageZurWahl(roh) != nil {
+            switch e {
+            case .unbekannt, .ähnlich, .gefunden, .nachfragen: return (.unbekannt, [], [], [])
+            default: return (e, [], [], [])
+            }
+        }
         if let wort = Self.begriffsfrage(roh) {
             switch e {
             case .unbekannt, .ähnlich, .nachfragen, .gefunden: break
@@ -228,7 +237,7 @@ public struct Lernsuche: Sendable {
             return (sprache.antwort, sprache.karten, wortstellen(wort), [])
         }
         // Im Heft führen wir direkt zur Aufgabe. Nebentreffer könnten die Lösung nennen.
-        if Heftfrage.kennung(roh) != nil || Quellenweg.finden(roh) != nil { return (e, [], [], []) }
+        if Heftfrage.kennung(roh) != nil || Quellenweg.direkt(roh) != nil { return (e, [], [], []) }
         // Ohne vorangehende Auswahl ist ein Anschluss kein neuer Suchbegriff.
         if e == .unbekannt, Fragefaden.anschluss(roh) != nil { return (e, [], [], []) }
         // Zu «Wie teile ich ein Foto?» sind Texte mit dem Nomen «Teile»

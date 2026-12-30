@@ -229,7 +229,7 @@ public struct Messhilfe: Sendable, Equatable {
         }
 
         fileprivate enum Feld: Sendable, Equatable {
-            case rappen, franken, minuten, uhr, tage, mass(Einheit)
+            case rappen, franken, minuten, uhr, tage, mass(Einheit, von: Einheit?)
         }
 
         public let frage, tipp, ansatz, lösung: String
@@ -255,8 +255,37 @@ public struct Messhilfe: Sendable, Equatable {
             case .minuten: "Minuten"
             case .uhr: "Uhrzeit"
             case .tage: "Tageswechsel"
-            case .mass(let e): e.name + " (\(e.rawValue))"
+            case .mass(let e, _): e.name + " (\(e.rawValue))"
             }
+        }
+
+        /// Nur beim Umrechnen der Ausgangsmenge. Beide Werte sind ganze
+        /// Millimeter, Milligramm oder Milliliter. Ein Zahlenverhältnis
+        /// belegt keine bestimmte Rechenstrategie.
+        private func masshinweis(_ n: Int, von: Einheit?, nach: Einheit) -> String {
+            let allgemein = "Vergleiche die Einheiten. Für die gleiche Menge brauchst du mehr kleine Einheiten als grosse, ausser bei null."
+            guard let von, wert > 0, n > 0, n != wert else { return allgemein }
+
+            // Alle Einheitengrössen sind Zehnerpotenzen. Nur ein exakter
+            // Faktor kommt infrage. Auch bei Tonnen keine grossen Produkte bilden.
+            let (faktor, rest) = max(wert, n).quotientAndRemainder(dividingBy: min(wert, n))
+            guard rest == 0 else { return allgemein }
+            let zuKlein = n < wert
+            if let passend = nach.familie.einheiten.first(where: { e in
+                (zuKlein ? e.grösse / nach.grösse : nach.grösse / e.grösse) == faktor
+            }) {
+                let vergleich = passend == von ? "Die Zahl ist gleich geblieben." :
+                    "Deine Zahl würde zur Einheit «\(passend.name)» passen."
+                let richtung = zuKlein ? "kleiner" : "grösser"
+                return "\(vergleich) Von \(passend.name) zu \(nach.name) wird die Einheit \(richtung). Brauchst du dann mehr oder weniger davon?"
+            }
+            // Etwa zwischen Kilogramm und Gramm gibt es in der Leiter
+            // keine eigene Einheit für jede einzelne Zehnerstelle.
+            if faktor == 10 {
+                let lage = zuKlein ? "zu klein" : "zu gross"
+                return "Die Zahl ist \(lage). Prüfe die Stelle des Kommas. Wie viele Nullen hat der Faktor bei jedem Schritt auf der Leiter?"
+            }
+            return allgemein
         }
 
         public func prüfen(_ eingabe: String) -> Abgleich {
@@ -314,7 +343,7 @@ public struct Messhilfe: Sendable, Equatable {
                 gelesen = tage
                 antwort = gelesen == 1 ? "Am nächsten Tag" : "Am selben Tag"
                 hinweis = "Ein ganzer Tag hat 24 mal 60 Minuten. Prüfe, ob die Fahrt über Mitternacht führt."
-            case .mass(let e):
+            case .mass(let e, let von):
                 guard let (n, geschrieben) = Messhilfe.menge(text, einheit: e) else {
                     return .format("Schreibe den Wert in \(e.rawValue). Prüfe die Gross- und Kleinschreibung der Einheit und die Nachkommastellen.")
                 }
@@ -324,7 +353,7 @@ public struct Messhilfe: Sendable, Equatable {
                 }
                 gelesen = n
                 antwort = e.zeigen(n) + " " + e.rawValue
-                hinweis = "Vergleiche die Einheiten. Für die gleiche Menge brauchst du mehr kleine Einheiten als grosse, ausser bei null."
+                hinweis = masshinweis(n, von: von, nach: e)
             }
             if gelesen == wert { return .passt("\(antwort) passt zu diesem Schritt.") }
             if gelesen == verwechslung {
@@ -522,12 +551,12 @@ public struct Messhilfe: Sendable, Equatable {
         bild = stationen
         let rechnung = "\(start) \(kleiner ? "×" : "÷") \(Self.zahl(faktor))"
         schritte = [
-            Schritt("Wie viele \(klein.rawValue) sind 1 \(gross.rawValue)?", .mass(klein), gross.grösse,
+            Schritt("Wie viele \(klein.rawValue) sind 1 \(gross.rawValue)?", .mass(klein, von: nil), gross.grösse,
                     "Gehe von der grösseren Einheit zur kleineren.",
                     kleiner ? "Folge der Leiter. Multipliziere alle Faktoren auf dem Weg." :
                         "Gehe die Leiter rückwärts. Multipliziere dabei mit den Zahlen, durch die du auf dem Hinweg teilst.",
                     "1 \(gross.rawValue) = \(Self.zahl(faktor)) \(klein.rawValue)."),
-            Schritt("Welcher Wert gehört zu \(nach.rawValue)?", .mass(nach), wert,
+            Schritt("Welcher Wert gehört zu \(nach.rawValue)?", .mass(nach, von: von), wert,
                     kleiner ? "Die Zieleinheit ist kleiner. Wie viele kleine Einheiten ergeben eine grosse?" :
                         "Die Zieleinheit ist grösser. Wie viele kleine Einheiten gehören zu einer Gruppe?",
                     "Rechne \(rechnung).",

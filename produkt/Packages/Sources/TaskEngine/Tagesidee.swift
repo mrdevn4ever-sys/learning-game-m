@@ -25,6 +25,14 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
     public let art: Tagesweg.Art
     public let anlass: Anlass
     public let grund: String
+    /// Aus der bestätigten Wahl abgeleitet. Das Aufklappen ist kein neuer Versuch.
+    public struct Modulblick: Sendable, Hashable {
+        public let frage: String
+        public let wahl: String
+        public let schritt: String
+        fileprivate let folge: Int
+    }
+    public let modulblick: Modulblick?
     public struct Wiederaufnahme: Sendable, Equatable {
         public let teil: Zielweg.Teil
         public let belegtIn: Reisekanton?
@@ -112,6 +120,7 @@ public extension Lernreise {
     func tagesideen(_ wege: [Tagesweg], jetzt: Int64) -> [Tagesidee] {
         typealias Beobachtung = (Tagesidee.Anlass, Tagesweg.Art, String, Int)
         var infos = [String: Beobachtung]()
+        var modulwahlen = [String: Antwort]()
         // Die freiwillige Einschätzung entscheidet über den Termin. Sie
         // liefert keine neue Antwort auf eine frühere Kontrollfrage.
         var angaben = [String: (wert: Tagesheft.Angabe, folge: Int)]()
@@ -146,13 +155,18 @@ public extension Lernreise {
             case .prüfen:
                 guard let a = wahl.next(), a.kanton == kanton,
                       let m = Modulfrage.finden(a.karte.id), gesehen.contains(m.abschnitt) else { continue }
+                modulwahlen[m.abschnitt] = a
+                var text = a.passt ? "Deine Wahl im Modultest passte." : "Im Modultest wich deine Wahl ab."
+                if a.mitTipp { text += " Du hattest den Tipp geöffnet." }
+                if a.tonAngefordert { text += " Du hast Vorlesen angefragt." }
                 if !a.passt {
-                    infos[m.abschnitt] = (.modul, .einstieg, "Im Modultest wich deine Wahl ab. Schau dir die Idee an einem kleineren Beispiel an.", nr)
+                    text += " Schau dir die Idee an einem kleineren Beispiel an."
                 } else if a.mitTipp {
-                    infos[m.abschnitt] = (.modul, .einstieg, "Im Modultest war der Tipp offen. Probiere den ersten Schritt in einer anderen Aufgabe selbst.", nr)
+                    text += " Probiere den ersten Schritt in einer anderen Aufgabe selbst."
                 } else {
-                    infos[m.abschnitt] = (.modul, .knacknuss, "Deine Wahl im Modultest passte. Jetzt kannst du selbst einen Weg finden und erklären.", nr)
+                    text += " Jetzt kannst du selbst einen Weg finden und erklären."
                 }
+                infos[m.abschnitt] = (.modul, a.passt && !a.mitTipp ? .knacknuss : .einstieg, text, nr)
             case .zielwegV1(let id, let aktion), .zielwegV2(let id, let aktion):
                 switch aktion {
                 case .abgeben, .probeV1(.einschätzen), .probeV1(.antwort):
@@ -268,7 +282,16 @@ public extension Lernreise {
             let kurz = abschlüsse[w.id].flatMap {
                 nachKurzaufgabe($0, beginn: beginn[w.id] ?? [:], jetzt: jetzt)
             }
-            return Tagesidee(weg: w, art: info.1, anlass: info.0, grund: info.2,
+            // Keine frühere Karte neben einer laufenden oder pausierten Prüfung
+            // im selben Fach zeigen. Der Prüfschritt validiert auch die gemischte Wahl.
+            var blick: Tagesidee.Modulblick?
+            if info.0 == .modul, let a = modulwahlen[w.id], !a.passt,
+               runde?.istModultest != true, modulpause(a.karte.fach) == nil,
+               let m = Modulfrage.finden(a.karte.id), let schritt = m.prüfschritt(für: a) {
+                blick = .init(frage: a.karte.frage, wahl: a.karte.antworten[a.wahl],
+                              schritt: schritt, folge: info.3)
+            }
+            return Tagesidee(weg: w, art: info.1, anlass: info.0, grund: info.2, modulblick: blick,
                              wiederaufnahme: kurz, frist: frist, folge: info.3)
         }
         return ergebnis.sorted { a, b in

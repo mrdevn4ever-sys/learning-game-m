@@ -367,6 +367,22 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
     private struct Fragenbuch: Sendable {
         let themen: [String: [Nachfrage]]
         let wortlaut: [String: Nachfrage]
+        // Bei einem Satz ohne eindeutigen Gegenstand nur den Wortlaut der
+        // vollständigen Frage anbieten. Kein Urteil in diesem Verzeichnis.
+        let zurWahl: [String: String]
+    }
+
+    static func ergänzungen(_ text: String) -> [String: String]? {
+        var liste = [String: String]()
+        for zeile in text.split(whereSeparator: \.isNewline) {
+            let f = zeile.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+            guard f.count == 2, !f[0].isEmpty, (15...115).contains(f[1].count),
+                  f[1].hasSuffix("."), !f[1].contains("?"),
+                  f[1] == f[1].trimmingCharacters(in: .whitespaces),
+                  !f[1].contains("://"), !f[1].contains("@"),
+                  liste.updateValue(f[1], forKey: f[0]) == nil else { return nil }
+        }
+        return liste.count == 209 ? liste : nil
     }
 
     // Bindestriche, Vorzeichen, Zahlen, Wortfolge und Akzente tragen
@@ -393,9 +409,15 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         return satz
     }
 
-    private static func buch(_ text: String) -> Fragenbuch? {
-        guard let register else { return nil }
+    private static func aussageformen(_ satz: String) -> [String] {
+        let a = wortlaut(satz)
+        return ["stimmt das: " + a, "stimmt das? " + a, a + ". stimmt das"]
+    }
+
+    private static func buch(_ text: String, zusätze: String) -> Fragenbuch? {
+        guard let register, let lang = ergänzungen(zusätze) else { return nil }
         var themen = [String: [Nachfrage]](), index = [String: Nachfrage]()
+        var wahl = [String: String]()
         for zeile in text.split(whereSeparator: \.isNewline) {
             let f = zeile.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
             guard f.count == 5, let satz = register[f[0]], themen[f[0]] == nil,
@@ -417,20 +439,36 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
                                   urteil: u, stelle: satz.stelle,
                                   belegt: u == .widerspricht ? satz.gegenbeleg : satz.aussagen[0],
                                   lücke: lücke, nachsehen: f[4])
-                let aussage = wortlaut(satz.aussagen[u.rawValue])
-                for key in [wortlaut(frage), "stimmt das: " + aussage, "stimmt das? " + aussage,
-                            aussage + ". stimmt das"] {
+                let original = satz.aussagen[u.rawValue]
+                if lang[n.id] != nil {
+                    for key in aussageformen(original) {
+                        guard wahl.updateValue(frage, forKey: key) == nil else { return nil }
+                    }
+                }
+                for key in [wortlaut(frage)] + aussageformen(lang[n.id] ?? original) {
                     guard index.updateValue(n, forKey: key) == nil else { return nil }
                 }
                 themen[f[0], default: []].append(n)
             }
         }
-        guard themen.count == register.count, index.count == 12 * register.count else { return nil }
-        return Fragenbuch(themen: themen, wortlaut: index)
+        guard themen.count == register.count, index.count == 12 * register.count,
+              wahl.count == 3 * lang.count, wahl.keys.allSatisfy({ index[$0] == nil }) else { return nil }
+        return Fragenbuch(themen: themen, wortlaut: index, zurWahl: wahl)
     }
 
-    static func vollständigeFragen(_ text: String) -> Bool { buch(text) != nil }
-    private static let fragenbuch = buch(fragentext)
+    static func vollständigeFragen(_ text: String) -> Bool {
+        vollständigeFragen(text, zusätze: vollständigeAussagen)
+    }
+
+    static func vollständigeFragen(_ text: String, zusätze: String) -> Bool {
+        buch(text, zusätze: zusätze) != nil
+    }
+    private static let fragenbuch = buch(fragentext, zusätze: vollständigeAussagen)
+
+    static func aussageZurWahl(_ eingabe: String) -> String? {
+        guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
+        return fragenbuch?.zurWahl[anfrage(eingabe)]
+    }
 
     public static func nachfragen(_ karte: Wissenskarte) -> [Nachfrage] {
         guard Wissensbibliothek.nachID[karte.id] == karte else { return [] }
@@ -502,6 +540,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return [] }
         let satz = anfrage(eingabe)
         guard fragenbuch?.wortlaut[satz] == nil else { return [] }
+        if let frage = fragenbuch?.zurWahl[satz] { return [frage] }
         // Ein vollständiger Nebensatz darf nur nach einem bekannten
         // Frageanfang zur Auswahl führen. Bestätigt wird wie bisher die
         // direkte Frage der Karte, niemals der freie Eingabetext.
@@ -566,7 +605,14 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         return nil
     }
 
+    /// Zuordnung im Fragenbuch, einschliesslich der kurzen Sätze der
+    /// Leserunde. Für eine Auskunft ohne Rückfrage nur `direkt` verwenden.
     static func finden(_ eingabe: String) -> Nachfrage? {
+        if let frage = aussageZurWahl(eingabe) { return direkt(frage) }
+        return direkt(eingabe)
+    }
+
+    static func direkt(_ eingabe: String) -> Nachfrage? {
         guard eingabe.utf8.count <= 600, eingabe.count <= 160 else { return nil }
         let satz = anfrage(eingabe)
         if let direkt = fragenbuch?.wortlaut[satz] { return direkt }

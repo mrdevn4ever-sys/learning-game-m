@@ -299,7 +299,7 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
 
         for zahl in ["1", "die 1", "eins", "die eins"] {
             if kern == "ist " + zahl + " eine primzahl" || kern == "ob " + zahl + " eine primzahl ist" {
-                guard let frage = Quellenweg.finden("Ist die Eins eine Primzahl?") else { return nil }
+                guard let frage = Quellenweg.direkt("Ist die Eins eine Primzahl?") else { return nil }
                 return Fragefaden(karte).nachlesen(frage)
             }
             for wort in ["warum", "wieso", "weshalb"] {
@@ -929,7 +929,7 @@ public extension Lernsuche {
 
     func bestätigen(_ vorschlag: Lesefrage) -> Auskunft? {
         guard vorschlag.ort == ort, vorschlag.klasse == klasse,
-              Quellenweg.finden(vorschlag.frage)?.frage == vorschlag.frage else { return nil }
+              Quellenweg.direkt(vorschlag.frage)?.frage == vorschlag.frage else { return nil }
         let neu = auskunft(vorschlag.frage)
         guard neu.faden?.nachfrage?.frage == vorschlag.frage else { return nil }
         return neu
@@ -963,7 +963,11 @@ public extension Lernsuche {
         }
         // Hier sind Schutz, Tagesbezug und gültige Klasse bereits geprüft.
         // Bei den Textfragen dürfen keine ähnlichen Antworten einspringen.
-        if let frage = Quellenweg.finden(text), let k = Wissensbibliothek.nachID[frage.thema],
+        if let frage = Quellenweg.aussageZurWahl(text) {
+            let wahl = Lesefrage(frage: frage, ort: ort, klasse: klasse)
+            return Auskunft(.unbekannt, lesefragen: [wahl])
+        }
+        if let frage = Quellenweg.direkt(text), let k = Wissensbibliothek.nachID[frage.thema],
            let f = Fragefaden(k).nachlesen(frage) {
             return Auskunft(.unbekannt, faden: f)
         }
