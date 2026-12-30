@@ -1687,4 +1687,107 @@ extension LektionsheftTests {
             }
         }
     }
+
+    @Test func lesetextUndFrageGetrenntNurAusDerSichtbarenRunde() throws {
+        let fälle = [
+            ("deutsch-1-lesen-zusatz",
+             "«Eine Nuss liegt im Boot. Ein Hut liegt neben dem Boot.»", "Was liegt im Boot?",
+             "«Im Glas ist Saft. Neben dem Glas liegt eine Birne.»", "Wo ist die Birne?"),
+            ("deutsch-1-spur-v1",
+             "«Der Bär malt. Der Fuchs liest.»", "Wer malt?",
+             "«Ein Käfer krabbelt. Ein Vogel singt.»", "Was tut der Käfer?")
+        ]
+        func prüfe(_ r: Lektionswahl, _ l: Lernlektion, _ text: String, _ frage: String) throws {
+            let teile = r.lesefrage
+            let lesetext = try #require(teile.lesetext)
+            #expect(lesetext == text && teile.frage == frage)
+            #expect(lesetext + " " + teile.frage == (r.neueFrage ?? r.frage))
+            for teil in [lesetext, teile.frage] {
+                let ton = Lesestück.aufteilen(l.sprechtext(teil), fach: l.fach)
+                #expect(ton.map(\.text) == [teil] && ton.map(\.fach) == [.deutsch])
+            }
+        }
+        for ort in Reisekanton.allCases {
+            let lektionen = Lernmaterial.fachthemen(fach: .deutsch, stufe: 1, kanton: ort)
+            for (id, text, frage, neu, anschluss) in fälle {
+                let l = try #require(lektionen.first { $0.id == id })
+                for vorne in [true, false] {
+                    for tipp in [false, true] {
+                        var r = try #require(Lektionswahl.für(l, mitTipp: tipp, passendZuerst: vorne))
+                        let start = r
+                        try prüfe(r, l, text, frage)
+                        #expect(r == start && r.tippOffen == tipp)
+                        #expect(r.neueFrage == nil && r.richtigeAntwort == nil && r.beispiel == nil)
+                        r.ausführen(.wählen(vorne ? 1 : 0))
+                        r.ausführen(.prüfen)
+                        try #require(r.phase == .überdenken && r.tippOffen)
+                        try prüfe(r, l, text, frage)
+                        #expect(r.begründung == nil && r.richtigeAntwort == nil && r.neueFrage == nil)
+                        if vorne {
+                            r.ausführen(.wählen(0))
+                            r.ausführen(.prüfen)
+                        } else {
+                            r.ausführen(.zeigen)
+                        }
+                        try #require(r.phase == .begründen)
+                        try prüfe(r, l, text, frage)
+                        r.ausführen(.anwenden)
+                        try #require(r.phase == .anwenden && r.beispiel == nil)
+                        try prüfe(r, l, neu, anschluss)
+                        let verdeckt = r
+                        r.ausführen(.vergleichen)
+                        try #require(r.beispiel != nil)
+                        try prüfe(r, l, neu, anschluss)
+                        r.ausführen(.verdecken)
+                        try prüfe(r, l, neu, anschluss)
+                        #expect(r == verdeckt)
+                    }
+                }
+            }
+        }
+    }
+
+    @Test func lesestelleInAllenKlassenUndZitateImAuftrag() throws {
+        let erste: Set<String> = [
+            "deutsch-1-lesen-zusatz", "deutsch-1-spur-v1", "deutsch-2-ablauf-v1", "deutsch-2-spur-zusatz",
+            "deutsch-3-anleitung-zusatz", "deutsch-3-perspektive-v1", "deutsch-3-verb-v1",
+            "deutsch-4-hinweis-v1", "deutsch-4-notiz-zusatz", "deutsch-4-synonym-v1", "deutsch-4-ueberschrift-zusatz",
+            "deutsch-5-bezug-v1", "deutsch-5-fakten-zusatz", "deutsch-5-stichworte-zusatz", "deutsch-5-vergleich-v1",
+            "deutsch-6-indirekt-v1", "deutsch-6-sicht-v1", "deutsch-6-ueberarbeiten-zusatz", "deutsch-6-zusammenfassen-zusatz"
+        ]
+        let nächste: Set<String> = [
+            "deutsch-1-lesen-zusatz", "deutsch-1-spur-v1", "deutsch-2-ablauf-v1", "deutsch-2-spur-zusatz",
+            "deutsch-3-anleitung-zusatz", "deutsch-3-perspektive-v1", "deutsch-4-hinweis-v1",
+            "deutsch-4-synonym-v1", "deutsch-4-ueberschrift-zusatz", "deutsch-5-bezug-v1", "deutsch-6-sicht-v1"
+        ]
+        var getrennt = 0
+        var zusammen = 0
+        for (id, felder) in Lektionswahl.katalog {
+            let l = try wahllektion(id)
+            var r = try #require(Lektionswahl.für(l, passendZuerst: true))
+            for spalte in [1, 6] {
+                let original = felder[spalte]
+                let teil = r.lesefrage
+                if (spalte == 1 ? erste : nächste).contains(id) {
+                    let zitat = try #require(teil.lesetext)
+                    #expect(zitat.hasPrefix("«") && zitat.hasSuffix("»"))
+                    #expect(zitat.filter { $0 == "»" }.count == 1)
+                    #expect((zitat + " " + teil.frage).utf8.elementsEqual(original.utf8))
+                    if id == "deutsch-4-synonym-v1" && spalte == 6 {
+                        #expect(teil.frage == "Ersetze «eben».")
+                    }
+                    getrennt += 1
+                } else {
+                    #expect(teil.lesetext == nil && teil.frage == original)
+                    zusammen += 1
+                }
+                if spalte == 1 {
+                    r.ausführen(.wählen(0))
+                    r.ausführen(.prüfen)
+                    r.ausführen(.anwenden)
+                }
+            }
+        }
+        #expect(getrennt == 30 && zusammen == 650)
+    }
 }

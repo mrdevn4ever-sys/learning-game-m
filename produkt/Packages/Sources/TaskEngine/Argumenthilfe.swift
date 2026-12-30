@@ -64,6 +64,7 @@ public struct Argumenthilfe: Sendable {
 
     public enum Befund: Equatable, Sendable {
         case leer, ohneWort, satzanfang, wiederholt(Teil), verneinung(Teil)
+        case satzvergleich(Teil, hier: Int, dort: Int, verneinung: Bool)
         case wortfolgeWieImBeispiel, verneinungZumBeispiel, signal(String), offen
 
         public func hinweis(_ teil: Teil) -> String {
@@ -75,6 +76,17 @@ public struct Argumenthilfe: Sendable {
                 return "Die Wörter stehen in derselben Reihenfolge wie bei «\(anderes.titel)». " + teil.frage
             case .verneinung(let anderes):
                 return "Bei «\(anderes.titel)» ist ein Wort wie «nicht» anders. Soll der Sinn unterschiedlich sein?"
+            case .satzvergleich(let anderes, let hier, let dort, let verneinung):
+                let ort = "Vergleiche Satz \(hier) mit Satz \(dort) bei «\(anderes.titel)». "
+                let vergleich = verneinung
+                    ? "Bis auf Wörter wie «nicht» ist die Wortfolge gleich. Was ändert sich dadurch? "
+                    : "Die Wörter stehen in derselben Reihenfolge. "
+                switch teil {
+                case .meinung: return ort + vergleich + "Wo wird dein Vorschlag am deutlichsten?"
+                case .grund: return ort + vergleich + "Welche Stelle erklärt, warum dein Vorschlag helfen könnte?"
+                case .beispiel: return ort + vergleich + "Was kann man in deiner Szene sehen oder hören?"
+                case .einwand: return ort + vergleich + "Welchen Grund könnte die andere Person nennen?"
+                }
             case .wortfolgeWieImBeispiel:
                 return "Die Wörter stehen in derselben Reihenfolge wie im geöffneten Beispiel. Findest du noch eine eigene Formulierung?"
             case .verneinungZumBeispiel:
@@ -234,6 +246,50 @@ public struct Argumenthilfe: Sendable {
         return !ohne.isEmpty && a != b && ohne == b.filter { !nein.contains($0) }
     }
 
+    // Nur einfache Satzgrenzen. Zitate, Datumsangaben und Abkürzungen
+    // können Satznummern verfälschen. Im Zweifel bleibt der normale Tipp.
+    private static func sätze(_ text: String) -> [[String]] {
+        guard !text.contains(where: { "«»„“”\"…".contains($0) }) else { return [] }
+        var liste = [[String]]()
+        var start = text.startIndex
+        for i in text.indices where ".!?".contains(text[i]) {
+            let danach = text.index(after: i)
+            guard danach == text.endIndex || text[danach].isWhitespace else { continue }
+            let satz = wörter(String(text[start..<i]))
+            guard let ende = satz.last else { return [] }
+            if text[i] == ".", danach != text.endIndex,
+               ende.count == 1 || ende.last?.isNumber == true || ["dr", "nr", "bzw", "usw", "ca"].contains(ende) {
+                return []
+            }
+            liste.append(satz)
+            start = danach
+        }
+        let rest = wörter(String(text[start...]))
+        if !rest.isEmpty { liste.append(rest) }
+        return liste
+    }
+
+    private func satzvergleich(_ teil: Teil) -> Befund? {
+        let hier = Self.sätze(text(teil))
+        var wiederholung: Befund?
+        for anderes in Teil.allCases where anderes != teil {
+            let dort = Self.sätze(text(anderes))
+            guard hier.count > 1 || dort.count > 1 else { continue }
+            for (i, a) in hier.enumerated() {
+                guard a.filter({ !Self.nein.contains($0) && $0.contains(where: \.isLetter) }).count >= 3 else { continue }
+                for (j, b) in dort.enumerated() {
+                    if Self.verneint(a, b) {
+                        return .satzvergleich(anderes, hier: i + 1, dort: j + 1, verneinung: true)
+                    }
+                    if a == b && wiederholung == nil {
+                        wiederholung = .satzvergleich(anderes, hier: i + 1, dort: j + 1, verneinung: false)
+                    }
+                }
+            }
+        }
+        return wiederholung
+    }
+
     public func änderung(_ teil: Teil) -> Änderung? {
         guard schutz == nil, let alt = vorher(teil) else { return nil }
         let neu = text(teil)
@@ -269,6 +325,7 @@ public struct Argumenthilfe: Sendable {
                 if Self.verneint(w, idee) { return .verneinungZumBeispiel }
             }
         }
+        if let vergleich = satzvergleich(teil) { return vergleich }
         let signale: [String]
         switch teil {
         case .meinung: signale = ["finde", "möchte", "sollten", "soll", "schlage"]

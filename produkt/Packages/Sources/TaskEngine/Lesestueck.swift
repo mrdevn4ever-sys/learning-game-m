@@ -73,3 +73,28 @@ public struct Lesestück: Sendable, Equatable {
         return teile
     }
 }
+
+extension Lektionswahl {
+    /// Nur die gerade sichtbare Frage. Beim ersten Lesen kann das Kind die
+    /// Frage hören und den davor stehenden Lesetext selbst entziffern.
+    public var lesefrage: (lesetext: String?, frage: String) {
+        let text = neueFrage ?? frage
+        // In den deutschen Wahlaufgaben steht die Lesestelle am Anfang.
+        // Ein einzelnes Zitat im Auftrag («Wir», «steil») gehört zur Frage.
+        guard id.hasPrefix("deutsch-"), text.first == "«",
+              let ende = text.firstIndex(of: "»") else {
+            return (nil, text)
+        }
+        let zitat = text[...ende]
+        let rest = text[text.index(after: ende)...]
+        guard zitat.contains(where: { $0.isLetter }), !zitat.dropFirst().contains("«"),
+              rest.first == " ", rest.dropFirst().first?.isLetter == true else { return (nil, text) }
+        var imZitat = false
+        for zeichen in rest where zeichen == "«" || zeichen == "»" {
+            guard (zeichen == "«") != imZitat else { return (nil, text) }
+            imZitat.toggle()
+        }
+        guard !imZitat else { return (nil, text) }
+        return (String(zitat), String(rest.dropFirst()))
+    }
+}

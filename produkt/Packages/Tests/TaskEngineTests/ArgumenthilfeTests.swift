@@ -200,4 +200,67 @@ struct ArgumenthilfeTests {
             #expect(a.text(.grund) == voll)
         }
     }
+
+    @Test func satzstellenInAllenVierFeldernStattBlossemSignalwort() throws {
+        let fragen: [(Argumenthilfe.Teil, String)] = [
+            (.meinung, "dein Vorschlag"), (.grund, "warum dein Vorschlag"),
+            (.beispiel, "deiner Szene"), (.einwand, "die andere Person")
+        ]
+        for (teil, frage) in fragen {
+            for anderes in Argumenthilfe.Teil.allCases where anderes != teil {
+                var a = Argumenthilfe(thema: .pause)
+                a.ändern(anderes, "Was wünschen wir uns?\nWir wollen Musik.")
+                a.ändern(teil, "WIR wollen   Musik! Aber wie wäre es mit einer Ruhezone?")
+                #expect(a.befund(teil) == nil)
+                a.prüfen()
+                let b = try #require(a.befund(teil))
+                #expect(b == .satzvergleich(anderes, hier: 1, dort: 2, verneinung: false))
+                let tipp = b.hinweis(teil)
+                #expect(tipp.contains("Satz 1 mit Satz 2") && tipp.contains(anderes.titel))
+                #expect(tipp.contains(frage) && !tipp.contains("Musik") && !tipp.contains("Ruhezone"))
+                #expect(a.befund(anderes) == .satzvergleich(teil, hier: 2, dort: 1, verneinung: false))
+            }
+        }
+    }
+
+    @Test func verneinungImEinwandNichtAlsUrteilUeberDenText() throws {
+        var a = Argumenthilfe()
+        a.ändern(.meinung, "Wir wollen Musik.")
+        a.ändern(.grund, "Wir können tanzen.")
+        a.ändern(.einwand, "Wir können tanzen. Wir wollen keine Musik. Aber wie geht das?")
+        a.prüfen()
+        let b = try #require(a.befund(.einwand))
+        #expect(b == .satzvergleich(.meinung, hier: 2, dort: 1, verneinung: true))
+        #expect(b.hinweis(.einwand).contains("Was ändert sich dadurch?"))
+        a.merken()
+        a.ändern(.einwand, "Wir können tanzen. Wir wollen Musik. Aber wie geht das?")
+        #expect(a.änderung(.einwand) == .verneinung && a.befund(.einwand) == nil)
+        a.prüfen()
+        #expect(a.befund(.einwand) == .satzvergleich(.meinung, hier: 2, dort: 1, verneinung: false))
+        a.wechseln()
+        a.prüfen()
+        #expect(a.befund(.einwand) == .leer)
+        a.wechseln()
+        a.ändern(.beispiel, "Hilf mir!")
+        a.prüfen()
+        #expect(a.schutz == .hilfe && a.befund(.einwand) == nil)
+    }
+
+    @Test func keineTeilsatztrefferUndKeineGeratenenSatznummern() {
+        var a = Argumenthilfe()
+        a.ändern(.meinung, "Wir wollen Musik.")
+        for einwand in [
+            "Wir wollen Musik hören. Aber wann?", "Aber wir wollen Musik. Heute auch.",
+            "Wir wollen z. B. Musik. Aber wann?", "Am 3. Mai. Wir wollen Musik. Aber wann?",
+            "«Wir wollen Musik.» Aber wer sagt das?", "Wir wollen Musík. Aber wann?"
+        ] {
+            a.ändern(.einwand, einwand)
+            a.prüfen()
+            #expect(a.befund(.einwand) == .signal("aber"))
+        }
+        a.ändern(.meinung, "Mehr Musik!")
+        a.ändern(.einwand, "Mehr Musik? Aber wohin mit der Band?")
+        a.prüfen()
+        #expect(a.befund(.einwand) == .signal("aber"))
+    }
 }

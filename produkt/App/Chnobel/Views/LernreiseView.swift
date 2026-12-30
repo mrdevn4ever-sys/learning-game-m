@@ -1564,7 +1564,7 @@ struct LernreiseView: View {
         ProgressView(value: Double(runde.index + 1), total: Double(runde.karten.count))
             .tint(.teal).accessibilityHidden(true)
         Kartenkopf(karte: karte, runde: runde, stimmen: kartenstimmen, bereit: geprüft,
-                   fehlt: wiedergabeFehlt, abspielen: { feld, id in
+                   fehlt: wiedergabeFehlt, tonStoppen: stoppen, abspielen: { feld, id in
                        karteHören(feld, stimme: id, in: runde)
                    })
             .id(karte.id)
@@ -1836,19 +1836,34 @@ struct LernreiseView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text(a.karte.frage).font(.headline)
-                .accessibilityLabel(Text(a.karte.sprechtext(a.karte.frage)))
+            let felder = a.karte.lesefelder(tipp: false)
+            let frage = Text(a.karte.frage).font(.headline)
+            if let auftrag = felder.first(where: { $0.id == .auftrag }),
+               let lesetext = felder.first(where: { $0.id == .lesetext }) {
+                frage.accessibilityRepresentation {
+                    VStack {
+                        Text(auftrag.gesprochen).accessibilityAddTraits(.isHeader)
+                        Text(lesetext.gesprochen)
+                    }
+                }
+                if !datum {
+                    Lesefenster(text: lesetext.text, fach: lesetext.sprache,
+                                ort: "rueckblick-" + a.karte.id, beimÖffnen: stoppen)
+                }
+            } else {
+                frage.accessibilityLabel(Text(a.karte.sprechtext(a.karte.frage)))
+            }
             Text("Deine Wahl war «" + a.karte.antworten[a.wahl] + "».")
             Text(rückmeldung(a)).font(.headline)
             Text(a.karte.grund).accessibilityLabel(Text(a.karte.sprechtext(a.karte.grund)))
-            if !datum, Modulfrage.finden(a.karte.id) != nil {
+            if !datum, !felder.isEmpty {
                 ModulantwortTon(a: a, ton: lernstimmen)
                 lernstimmen.tasten("Erklärung hören", a.karte.grund, a.karte)
             }
             if a.mitTipp { Label("Tipp geöffnet", systemImage: "lightbulb") }
             if a.tonAngefordert {
                 Label("Vorlesen gewählt", systemImage: "speaker.wave.2")
-                Text(a.kartenstimme.bericht).font(.callout)
+                Text(a.vorlesebericht).font(.callout)
             }
         }
         .font(.body).frame(maxWidth: .infinity, alignment: .leading)
@@ -2087,6 +2102,7 @@ private struct Kartenkopf: View {
     let stimmen: [Reisefach: String]
     let bereit: Bool
     let fehlt: Bool
+    let tonStoppen: () -> Void
     let abspielen: (Kartenstimme.Feld, String) -> Void
     @State private var auswahl = false
 
@@ -2094,7 +2110,7 @@ private struct Kartenkopf: View {
         let felder = karte.lesefelder(tipp: runde.tipp)
         VStack(alignment: .leading, spacing: 12) {
             frage(felder)
-            Lesefenster(text: karte.frage, fach: karte.fach, ort: "karte").id(karte.id)
+            Lesefenster(text: karte.frage, fach: karte.fach, ort: "karte", beimÖffnen: tonStoppen).id(karte.id)
             if let auftrag = felder.first {
                 taste(auftrag)
                 DisclosureGroup(isExpanded: $auswahl) {

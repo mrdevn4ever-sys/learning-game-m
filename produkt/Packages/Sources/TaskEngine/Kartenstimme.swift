@@ -84,15 +84,23 @@ public struct Kartenstimme: Sendable, Equatable {
     private var offen: Bezug?
     var frühereAnfrage = false
 
-    public var bericht: String {
+    public var bericht: String { formatieren(antworten: []) }
+
+    fileprivate func formatieren(antworten: [String]) -> String {
         var sätze = [String]()
         if frühereAnfrage { sätze.append("Frühere Anfrage ohne Angabe des Abschnitts.") }
+        let plätze: [Teil] = [.erste, .zweite, .dritte]
         for teil in Teil.allCases {
             var schritte = [String]()
             for e in einträge where e.teil == teil && !schritte.contains(e.stand) {
                 schritte.append(e.stand)
             }
-            if !schritte.isEmpty { sätze.append(teil.titel + " · " + schritte.joined(separator: ", ") + ".") }
+            guard !schritte.isEmpty else { continue }
+            var zeile = teil.titel + " · " + schritte.joined(separator: ", ")
+            if let i = plätze.firstIndex(of: teil), antworten.indices.contains(i) {
+                zeile += " · «" + antworten[i] + "»"
+            }
+            sätze.append(zeile + ".")
         }
         if !sätze.isEmpty { sätze.append("Ob zugehört oder selbst gelesen wurde, bleibt offen.") }
         return sätze.joined(separator: " ")
@@ -132,6 +140,12 @@ public struct Kartenstimme: Sendable, Equatable {
         }
         return liste.count == 132 ? liste : [:]
     }()
+}
+
+public extension Lernreise.Antwort {
+    /// Erst nach der Abgabe steht beim angefragten Platz der Wortlaut
+    /// aus genau dieser Runde. Im Journal bleibt nur der Bezug gespeichert.
+    var vorlesebericht: String { kartenstimme.formatieren(antworten: karte.antworten) }
 }
 
 public extension Lernreise.Runde {

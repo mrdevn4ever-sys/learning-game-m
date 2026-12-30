@@ -28,6 +28,7 @@ struct LesespurView: View {
                     Text("Du darfst dir den Text auch anhören. Deine Wahl bleibt auf dieser Seite. Du bekommst dafür keine Note.")
                     Zielton(text: ([spur.titel] + spur.absätze + [spur.frage]).joined(separator: " … "),
                             fach: .deutsch, freigegeben: true) {}
+                    Lesefenster(text: spur.absätze.joined(separator: "\n"), fach: .deutsch, ort: "lesespur")
                     Toggle("Grössere Schrift und mehr Abstand", isOn: $lupe)
                     ForEach(spur.absätze.indices, id: \.self) { i in
                         VStack(alignment: .leading, spacing: 6) {

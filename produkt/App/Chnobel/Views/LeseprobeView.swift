@@ -135,6 +135,10 @@ private struct Leserunde: View {
                 .font(karte.anlaut ? .largeTitle.bold() : .title2.weight(.medium))
                 .lineSpacing(6)
                 .accessibilityIdentifier("leseprobe-text")
+            if !karte.anlaut {
+                Lesefenster(text: karte.text, fach: .deutsch, ort: "leseprobe", beimÖffnen: stoppeTon)
+                    .id(karte.rawValue)
+            }
             Divider()
             Text(karte.frage)
                 .font(.title2.bold())

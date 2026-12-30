@@ -102,4 +102,96 @@ struct LesestreifenTests {
         #expect(module.count == 441 && proben.count == 441 && klärungen.count == 294)
         #expect(stationen.count == 1405)
     }
+
+    /// Auch die Rückwärtstasten müssen jede Gruppe wieder erreichen.
+    private func lesen(_ text: String, kurz: Bool) throws -> [String] {
+        let fenster = Lesestreifen.Fenster(text)
+        var stellen = [Lesestreifen.Fenster.Stelle]()
+        var position = 0
+        let erste = fenster.stelle(0, kürzer: kurz)
+        try #require(erste.anzahl > 0 && erste.vorher == 0 && erste.index == 0)
+        for i in 0..<erste.anzahl {
+            let s = fenster.stelle(position, kürzer: kurz)
+            try #require(s.index == i && s.anzahl == erste.anzahl)
+            if kurz {
+                let ganz = fenster.stelle(position, kürzer: false)
+                #expect(ganz.text.contains(s.text))
+                #expect(fenster.stelle(position, kürzer: true) == s)
+            }
+            stellen.append(s)
+            position = s.nachher
+        }
+        for erwartet in stellen.reversed() {
+            let s = fenster.stelle(position, kürzer: kurz)
+            try #require(s == erwartet)
+            position = s.vorher
+        }
+        #expect(position == 0)
+        let teile = stellen.map(\.text)
+        #expect(teile.joined().utf8.elementsEqual(text.utf8))
+        return teile
+    }
+
+    @Test func umschaltenHaeltDieKleineStelleImLangenAbschnitt() throws {
+        let wer = try lesen("Mia malt. Ueli singt.", kurz: true)
+        #expect(wer == ["Mia malt. ", "Ueli singt."])
+        let satz = "Ein roter Bus hält neben der Schule. "
+        let text = satz + "Ein Kind öffnet leise die Türe."
+        let f = Lesestreifen.Fenster(text)
+        #expect(f.teilbar)
+        let start = f.stelle(0, kürzer: true)
+        let mitte = f.stelle(start.nachher, kürzer: true)
+        #expect(mitte.index == 1 && mitte.anzahl == 4)
+        #expect(mitte.text == "hält neben der Schule. ")
+        let ganz = f.stelle(start.nachher, kürzer: false)
+        #expect(ganz.text == satz && ganz.index == 0 && ganz.anzahl == 2)
+        #expect(ganz.vorher == start.nachher)
+        #expect(f.stelle(ganz.nachher, kürzer: true).text == "Ein Kind öffnet ")
+        #expect(f.stelle(Int.min, kürzer: true) == start)
+        #expect(f.stelle(Int.max, kürzer: false).index == 1)
+        for kürzer in [true, false] {
+            for leer in ["", "\n", "Maus", "7 × 3 + 1 = 22"] {
+                #expect(try lesen(leer, kurz: kürzer) == [leer])
+                #expect(!Lesestreifen.Fenster(leer).teilbar)
+            }
+        }
+    }
+
+    @Test func gemischteMassePreiseUndRechnungenBleibenAuchImKurzmodusZusammen() throws {
+        for mass in ["1 h 15 min", "2 Stunden 1 Minute", "1 Stunde 20 Minuten", "2 min 40 s",
+                     "1 kg 750 g", "3 km 250 m", "2 m 15 cm", "3 l 2 dl", "6 Franken 50 Rappen",
+                     "2 Fr. 20 Rp.", "Fr. 68.–", "CHF 45.60", "1\u{202F}200 cm²", "9’151 − 2’966",
+                     "12 : 3 = 4", "3 × (4 + 2) = 18"] {
+            for n in 1...10 {
+                let text = String(repeating: "Wort ", count: n) + mass + " steht auf dem grossen Blatt."
+                for kürzer in [true, false] {
+                    let teile = try lesen(text, kurz: kürzer)
+                    #expect(teile.contains { $0.contains(mass) }, "\(text) · \(teile)")
+                }
+            }
+        }
+        #expect(Lesestreifen("Das sind 3 kg.\n2 g liegen daneben.").teile.count == 2)
+    }
+
+    @Test func kartenUndGeschichtenBleibenInBeidenGroessenUnveraendert() throws {
+        var texte = Leseprobe.Aufgabe.allCases.map(\.text)
+        for klasse in 1...6 {
+            let spur = try #require(Lesespur.für(klasse))
+            texte.append(spur.absätze.joined(separator: "\n"))
+        }
+        texte += ["Schau hin.\r\n\tWas ist das?", "« Où est mon livre ? »\nIl est là.",
+                  "Eine 👩🏽‍🔬 arbeitet im Labor. Danach geht sie ins Cafe\u{301}."]
+        for text in texte {
+            let gross = try lesen(text, kurz: false)
+            let klein = try lesen(text, kurz: true)
+            #expect(gross == Lesestreifen(text).teile)
+            #expect(klein.count >= gross.count)
+            #expect(klein.allSatisfy { !$0.allSatisfy(\.isWhitespace) })
+        }
+        for n in 1...48 {
+            let text = Array(repeating: "Wort", count: n).joined(separator: " ")
+            let teile = try lesen(text, kurz: true)
+            #expect(teile.allSatisfy { $0.split(whereSeparator: \.isWhitespace).count <= 4 })
+        }
+    }
 }

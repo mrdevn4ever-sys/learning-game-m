@@ -153,7 +153,7 @@ public extension Lernreise {
             if a.mitTipp { zeilen.append("Tipp geöffnet.") }
             if a.tonAngefordert {
                 zeilen.append("Vorlesen angefordert.")
-                zeilen.append(a.kartenstimme.bericht)
+                zeilen.append(a.vorlesebericht)
             }
         }
         if teile.contains(.lektionen), !lektionen.einträge.isEmpty {

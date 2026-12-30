@@ -107,6 +107,93 @@ struct KartenstimmeTests {
         #expect(h.runde?.kartenstimme.einträge.isEmpty == true && h.runde?.ton == false)
     }
 
+    @Test func werMaltBehaeltDenWortlautJeRundeAuchBeiOffenerZeitUndNachNeustart() throws {
+        var h = Lernreise()
+        let id = "deutsch-1-spur-v1"
+        for zeit: Int64 in [100, 0] {
+            try #require(h.anwenden(.fachrunde(.deutsch), zeit: zeit) == true)
+            for _ in 0..<3 {
+                let karte = try #require(h.runde?.karte)
+                if karte.id == id {
+                    let vorher = h.bericht()
+                    let b = try #require(h.runde?.bezug(.erste))
+                    try #require(h.anwenden(.kartentonV1(b, .anfragen), zeit: zeit) == true)
+                    try #require(h.anwenden(.kartentonV1(b, .rückmeldung(gestartet: true)), zeit: zeit) == true)
+                    let offen = try #require(h.runde?.kartenstimme.bericht)
+                    #expect(!offen.contains("«"))
+                    #expect(h.bericht() == vorher)
+                }
+                for aktion: Lernreise.Aktion in [.wählen(karte.richtig), .prüfen, .weiter] {
+                    try #require(h.anwenden(aktion, zeit: zeit) == true)
+                }
+            }
+            try #require(h.anwenden(.beenden, zeit: zeit) == true)
+        }
+        let daten = try JSONEncoder().encode(h.schritte)
+        let journal = String(decoding: daten, as: UTF8.self)
+        #expect(!journal.contains("Mia") && !journal.contains("Ueli") && !journal.contains("Beide"))
+        var geladen = Lernreise()
+        for s in try JSONDecoder().decode([Lernreise.Schritt].self, from: daten) {
+            try #require(geladen.wiedergeben(s) == true)
+        }
+        let abgaben = geladen.verlauf.filter { $0.karte.id == id }
+        try #require(abgaben.count == 2)
+        #expect(abgaben.map(\.zeit) == [100, 0])
+        #expect(abgaben.map { $0.karte.antworten[0] } == ["Beide", "Mia"])
+        let zeilen = abgaben.map(\.vorlesebericht)
+        #expect(zeilen == h.verlauf.filter { $0.karte.id == id }.map(\.vorlesebericht))
+        let auszug = try #require(geladen.bericht(teile: [.auswahl]))
+        #expect(auszug.contains("Zeit offen"))
+        for (text, wort) in zip(zeilen, ["Beide", "Mia"]) {
+            #expect(text == "Erste Antwort · Wiedergabe gestartet · «" + wort + "». Ob zugehört oder selbst gelesen wurde, bleibt offen.")
+            #expect(auszug.contains(text) && geladen.bericht().contains(text))
+        }
+    }
+
+    @Test func nurAngefragtePlaetzeImBerichtAuchBeiFehlerUndUnterbruch() throws {
+        var h = Lernreise()
+        let id = "modul-v1-B-deutsch-1-silben-v1"
+        try #require(h.anwenden(.modultestV1(.deutsch, [id]), zeit: 1) == true)
+        let karte = try #require(h.runde?.karte)
+        let b = try #require(h.runde?.bezug(.zweite))
+        try #require(h.anwenden(.kartentonV1(b, .anfragen), zeit: 2) == true)
+        try #require(h.anwenden(.kartentonV1(b, .rückmeldung(gestartet: false)), zeit: 3) == true)
+        let c = try #require(h.runde?.bezug(.dritte))
+        try #require(h.anwenden(.kartentonV1(c, .anfragen), zeit: 4) == true)
+        try #require(h.anwenden(.wählen(0), zeit: 5) == true)
+        #expect(h.bericht(teile: [.auswahl]) == nil)
+        try #require(h.anwenden(.prüfen, zeit: 6) == true)
+        let text = try #require(h.verlauf.last?.vorlesebericht)
+        #expect(text.contains("Zweite Antwort · Start fehlgeschlagen · «" + karte.antworten[1] + "»."))
+        #expect(text.contains("Dritte Antwort · Anfrage ohne bestätigten Start · «" + karte.antworten[2] + "»."))
+        #expect(!text.contains(karte.antworten[0]) && !text.contains("Wiedergabe gestartet"))
+        #expect(h.bericht().contains(text))
+        let jahr = try #require(Jahresbilanz(heft: h, fach: .deutsch, jetzt: 7))
+        let stand = try #require(jahr.abschnitte.first { $0.letzte?.karte.id == id })
+        #expect(stand.hinweis.contains(text))
+        #expect(h.anwenden(.kartentonV1(c, .rückmeldung(gestartet: true)), zeit: 8) == false)
+        #expect(h.verlauf.last?.vorlesebericht == text)
+    }
+
+    @Test func ganzeKarteUndAlteAnfragenErfindenKeinenAntwortplatz() throws {
+        var h = Lernreise()
+        try #require(h.anwenden(.fachrunde(.deutsch), zeit: 1) == true)
+        try #require(h.anwenden(.vorlesen, zeit: 2) == true)
+        try #require(h.anwenden(.tipp, zeit: 3) == true)
+        for teil: Kartenstimme.Teil in [.auftrag, .lesetext, .tipp, .ganzeKarte] {
+            let b = try #require(h.runde?.bezug(teil))
+            try #require(h.anwenden(.kartentonV1(b, .anfragen), zeit: 4) == true)
+            try #require(h.anwenden(.kartentonV1(b, .rückmeldung(gestartet: true)), zeit: 5) == true)
+        }
+        try #require(h.anwenden(.wählen(1), zeit: 6) == true)
+        try #require(h.anwenden(.prüfen, zeit: 7) == true)
+        let a = try #require(h.verlauf.last)
+        #expect(a.vorlesebericht == a.kartenstimme.bericht)
+        #expect(a.vorlesebericht.contains("Frühere Anfrage ohne Angabe des Abschnitts."))
+        #expect(a.vorlesebericht.contains("Ganze Karte · Wiedergabe gestartet."))
+        #expect(!a.vorlesebericht.contains("«"))
+    }
+
     @Test func nurPassendeRueckmeldungZaehltAuchBeiSchnellemWechsel() throws {
         var h = Lernreise()
         try #require(h.anwenden(.fachrunde(.deutsch), zeit: 1) == true)

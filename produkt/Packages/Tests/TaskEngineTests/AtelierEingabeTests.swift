@@ -122,4 +122,48 @@ struct AtelierEingabeTests {
             #expect(reihen[index].allSatisfy { $0.zusatzHinweis?.contains("Freiwillig") == true })
         }
     }
+
+    @Test func rappenstrichNurBeiGanzenFrankenImGeldfeld() {
+        let geld = Matheatelier.Format.hundertstel("Franken")
+        for strich in ["–", "—", "-"] {
+            let preis = "68." + strich
+            for text in [preis, "Fr. " + preis, "CHF" + preis, preis + " Fr.", preis + " Franken"] {
+                #expect(geld.lesen(text) == 6_800)
+                #expect(Matheatelier.Format.zahl("Franken").lesen(text) == nil)
+                #expect(Matheatelier.Format.zahl("Rappen").lesen(text) == nil)
+                #expect(Matheatelier.Format.hundertstel("m").lesen(text) == nil)
+            }
+            #expect(Lernansage.rechnung("Fr. " + preis) == "68 Franken")
+        }
+        #expect(geld.lesen("Fr. 0.–") == 0)
+        #expect(geld.lesen("1’250.– CHF") == 125_000)
+        #expect(geld.lesen("  CHF 999\u{202f}999.–  ") == 99_999_900)
+        #expect(geld.lesen(String(repeating: " ", count: 58) + "68.–") == 6_800)
+        #expect(geld.lesen(String(repeating: " ", count: 59) + "68.–") == nil)
+        for text in ["Fr. .–", "68–", "68,–", "68.—5", "68.−", "−68.–", "68.–.–", "68.--",
+                     "68.00.–", "68,50.– Fr.", "CHF 68.– Fr.", "68.– Rp.", "68.– Fr. 5 Rp.",
+                     "Fr. 68. –", "1’25.–", "1'000'000.–", "0000001.–", "68.– + 2", "68.-2"] {
+            #expect(geld.lesen(text) == nil)
+        }
+    }
+
+    @Test func rueckgeldMitRappenstrichBrauchtAuchDieRichtigeDeutung() throws {
+        var eingabe = Messhilfe.Eingabe(.wechsel)
+        eingabe.eins = "Fr. 32.–"
+        eingabe.zwei = "CHF 100.-"
+        let weg = try eingabe.aufgabe()
+        #expect(weg.abschliessen("Fr. 68.–", mit: .zurück).passend)
+        #expect(!weg.abschliessen("Fr. 68.–", mit: .fehlt).passend)
+        #expect(!weg.abschliessen("Fr. 67.–", mit: .zurück).passend)
+        let erster = try #require(weg.schritte.first)
+        guard case .andereEinheit(let hinweis) = erster.prüfen("Fr. 32.–") else {
+            Issue.record("Im ersten Schritt sind Rappen gefragt")
+            return
+        }
+        #expect(hinweis.contains("Geldbetrag stimmt"))
+        #expect(erster.prüfen("3200 Rp.").passend)
+        eingabe.eins = "CHF 100'000.–"
+        let zuHoch = eingabe
+        #expect(throws: Messhilfe.Fehler.betrag("Preis")) { try zuHoch.aufgabe() }
+    }
 }

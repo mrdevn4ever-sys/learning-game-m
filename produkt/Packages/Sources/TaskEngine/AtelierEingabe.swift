@@ -106,10 +106,19 @@ extension Matheatelier.Format {
             // Wechsel der Einheit. Ohne Rappenangabe bleibt die alte Grenze.
             return ganz(betrag[...], bis: 8)
         }
+        let betrag: String
         if let prefix = franken.first(where: { text.hasPrefix($0) }) {
-            return dezimal(text.dropFirst(prefix.count).trimmingCharacters(in: .whitespaces))
+            betrag = text.dropFirst(prefix.count).trimmingCharacters(in: .whitespaces)
+        } else {
+            betrag = ohneEinheit(text, franken) ?? text
         }
-        return dezimal(ohneEinheit(text, franken) ?? text)
+        // Der Strich nach dem Punkt steht bei einem Preis für null Rappen.
+        // Vor dem Punkt muss ein vollständiger, ganzer Frankenbetrag stehen.
+        if betrag.hasSuffix(".–") || betrag.hasSuffix(".—") || betrag.hasSuffix(".-") {
+            guard let ganze = ganz(betrag.dropLast(2)) else { return nil }
+            return ganze * 100
+        }
+        return dezimal(betrag)
     }
 
     private static func uhr(_ text: String) -> Int? {

@@ -1369,10 +1369,18 @@ struct Lesefenster: View {
     let text: String
     let fach: Reisefach
     let ort: String
+    var beimÖffnen: () -> Void = {}
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.vorlesegruppe) private var stimmen
+    @AccessibilityFocusState private var zurückAmKnopf: Bool
     @State private var offen = false
+    @State private var wahl = Lesewahl()
 
     var body: some View {
         Button {
+            guard phase == .active else { return }
+            stimmen?.stoppen()
+            beimÖffnen()
             offen = true
         } label: {
             Label("In kleinen Teilen lesen", systemImage: "text.magnifyingglass")
@@ -1380,26 +1388,42 @@ struct Lesefenster: View {
                 .frame(minHeight: 44)
         }
         .accessibilityIdentifier("lesefenster-" + ort)
-        .sheet(isPresented: $offen) {
-            Leseausschnitt(streifen: Lesestreifen(text), fach: fach).id(text)
+        .accessibilityFocused($zurückAmKnopf)
+        .sheet(isPresented: $offen, onDismiss: { zurückAmKnopf = true }) {
+            Leseausschnitt(fenster: Lesestreifen.Fenster(text), fach: fach, wahl: $wahl).id(text)
         }
+        .onChange(of: text) { zurücksetzen() }
+        .onChange(of: fach) { zurücksetzen() }
+        .onChange(of: ort) { zurücksetzen() }
     }
+
+    private func zurücksetzen() {
+        offen = false
+        wahl = Lesewahl()
+    }
+}
+
+/// Nur innerhalb der gerade sichtbaren Aufgabe. Keine Kopie des Lesetexts.
+private struct Lesewahl {
+    var position = 0
+    var kurz = false
+    var gross = false
+    var weit = true
+    var luft = true
 }
 
 @MainActor
 private struct Leseausschnitt: View {
-    let streifen: Lesestreifen
+    let fenster: Lesestreifen.Fenster
     let fach: Reisefach
+    @Binding var wahl: Lesewahl
     @Environment(\.dismiss) private var zurück
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: Bool
-    @State private var index = 0
-    @State private var gross = false
-    @State private var weit = true
-    @State private var luft = true
-
-    private var stand: String { "Teil \(index + 1) von \(streifen.teile.count)" }
-    private var teil: String { streifen.teile[index] }
+    private var stelle: Lesestreifen.Fenster.Stelle {
+        fenster.stelle(wahl.position, kürzer: wahl.kurz)
+    }
+    private var stand: String { "Teil \(stelle.index + 1) von \(stelle.anzahl)" }
 
     var body: some View {
         NavigationStack {
@@ -1408,24 +1432,27 @@ private struct Leseausschnitt: View {
                     VStack(alignment: .leading, spacing: 20) {
                         Text(stand).font(.headline)
                             .accessibilityIdentifier("streifen-position").id("anfang")
-                        ProgressView(value: Double(index + 1), total: Double(streifen.teile.count))
+                        ProgressView(value: Double(stelle.index + 1), total: Double(stelle.anzahl))
                             .accessibilityHidden(true)
                         ausschnitt
-                        if streifen.teile.count > 1 {
+                        if stelle.anzahl > 1 {
                             ViewThatFits(in: .horizontal) {
                                 HStack(spacing: 14) { navigation }.fixedSize(horizontal: true, vertical: false)
                                 VStack(alignment: .leading, spacing: 12) { navigation }
                             }
                         }
                         Divider()
-                        Toggle("Grössere Schrift", isOn: $gross).accessibilityIdentifier("streifen-gross")
-                        Toggle("Mehr Wortabstand", isOn: $weit).accessibilityIdentifier("streifen-weit")
-                        Toggle("Mehr Zeilenabstand", isOn: $luft).accessibilityIdentifier("streifen-luft")
+                        if fenster.teilbar {
+                            Toggle("Kürzere Teile", isOn: $wahl.kurz).accessibilityIdentifier("streifen-kurz")
+                        }
+                        Toggle("Grössere Schrift", isOn: $wahl.gross).accessibilityIdentifier("streifen-gross")
+                        Toggle("Mehr Wortabstand", isOn: $wahl.weit).accessibilityIdentifier("streifen-weit")
+                        Toggle("Mehr Zeilenabstand", isOn: $wahl.luft).accessibilityIdentifier("streifen-luft")
                     }
                     .frame(maxWidth: 680, alignment: .leading)
                     .padding(20).frame(maxWidth: .infinity)
                 }
-                .onChange(of: index) {
+                .onChange(of: stelle) {
                     scroll.scrollTo("anfang", anchor: .top)
                     fokus = true
                 }
@@ -1435,6 +1462,7 @@ private struct Leseausschnitt: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Zurück") { zurück() }
                         .accessibilityIdentifier("streifen-schliessen")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }
@@ -1447,40 +1475,42 @@ private struct Leseausschnitt: View {
     }
 
     private var ausschnitt: some View {
-        Text(verbatim: Lesestreifen.anzeige(teil, weit: weit))
-            .font(gross ? .largeTitle : .title2)
+        Text(verbatim: Lesestreifen.anzeige(stelle.text, weit: wahl.weit))
+            .font(wahl.gross ? .largeTitle : .title2)
             .fontDesign(.rounded)
-            .lineSpacing(luft ? 12 : 4)
+            .lineSpacing(wahl.luft ? 12 : 4)
             .fixedSize(horizontal: false, vertical: true)
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
             .background(.teal.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
             .accessibilityIdentifier("streifen-teil")
-            .accessibilityLabel(Text(Reisekarte.sprechtext(teil, fach: fach)))
+            .accessibilityLabel(Text(Reisekarte.sprechtext(stelle.text, fach: fach)))
             .accessibilityValue(Text(stand))
             .accessibilityFocused($fokus)
             .accessibilityAdjustableAction { richtung in
                 switch richtung {
-                case .increment: index = min(index + 1, streifen.teile.count - 1)
-                case .decrement: index = max(0, index - 1)
+                case .increment: wahl.position = stelle.nachher
+                case .decrement: wahl.position = stelle.vorher
                 @unknown default: break
                 }
             }
-            .id(index)
+            .id(stand)
     }
 
     @ViewBuilder private var navigation: some View {
-        Button { index = max(0, index - 1) } label: {
+        Button { wahl.position = stelle.vorher } label: {
             Label("Vorheriger Teil", systemImage: "chevron.left").frame(minHeight: 44)
         }
-        .buttonStyle(.bordered).disabled(index == 0)
+        .buttonStyle(.bordered).disabled(stelle.index == 0)
+        .keyboardShortcut(.leftArrow, modifiers: .command)
         .accessibilityIdentifier("streifen-zurueck")
-        if index + 1 < streifen.teile.count {
-            Button { index = min(index + 1, streifen.teile.count - 1) } label: {
+        if stelle.index + 1 < stelle.anzahl {
+            Button { wahl.position = stelle.nachher } label: {
                 Label("Weiter", systemImage: "chevron.right").frame(minHeight: 44)
             }
             .buttonStyle(.borderedProminent).accessibilityIdentifier("streifen-weiter")
+            .keyboardShortcut(.rightArrow, modifiers: .command)
         } else {
-            Button { index = 0 } label: {
+            Button { wahl.position = 0 } label: {
                 Label("Von vorn", systemImage: "arrow.counterclockwise").frame(minHeight: 44)
             }
             .buttonStyle(.bordered).accessibilityIdentifier("streifen-anfang")
@@ -2089,11 +2119,34 @@ private struct LektionswahlView: View {
         } else if let ziel { zeige(ziel) }
     }
 
-    @ViewBuilder private func zeile(_ text: String, _ id: String, _ titel: String) -> some View {
+    private func wortlaut(_ text: String, _ id: String) -> some View {
         Text(text).fixedSize(horizontal: false, vertical: true)
             .accessibilityLabel(Text(lektion.sprechtext(text)))
-            .id(id).accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
+            .accessibilityFocused($fokus, equals: id).accessibilityIdentifier(id)
+    }
+
+    @ViewBuilder private func zeile(_ text: String, _ id: String, _ titel: String) -> some View {
+        wortlaut(text, id).id(id)
         hören(text, titel, id)
+    }
+
+    @ViewBuilder private func lesefrage(_ r: Lektionswahl, _ id: String, _ titel: String) -> some View {
+        let teile = r.lesefrage
+        if let lesetext = teile.lesetext {
+            // Zum Anfang des Textes scrollen, den Fokus auf die Frage legen.
+            VStack(alignment: .leading, spacing: 12) {
+                wortlaut(lesetext, id + "-lesetext")
+                wortlaut(teile.frage, id).font(.headline)
+                Lesefenster(text: lesetext, fach: .deutsch, ort: id + "-lesetext", beimÖffnen: ton.stoppen)
+                hören(teile.frage, titel, id)
+                if ton.stimmen[.deutsch] != nil {
+                    hören(lesetext, "Lesetext hören", id + "-lesetext")
+                }
+            }
+            .id(id)
+        } else {
+            zeile(teile.frage, id, titel)
+        }
     }
 
     private func hören(_ text: String, _ titel: String, _ id: String) -> some View {
@@ -2104,7 +2157,7 @@ private struct LektionswahlView: View {
     }
 
     @ViewBuilder private func auswahl(_ r: Lektionswahl) -> some View {
-        zeile(r.frage, "wahl-frage", "Frage hören")
+        lesefrage(r, "wahl-frage", "Frage hören")
         if let text = r.rückmeldung {
             zeile(text, "wahl-rueckmeldung", "Rückmeldung hören")
             if let i = r.ersteWahl {
@@ -2143,7 +2196,7 @@ private struct LektionswahlView: View {
     @ViewBuilder private func erklärung(_ r: Lektionswahl) -> some View {
         if let text = r.rückmeldung, let antwort = r.richtigeAntwort, let grund = r.begründung {
             zeile(text, "wahl-ergebnis", "Ergebnis hören")
-            zeile(r.frage, "wahl-nochmals", "Frage nochmals hören")
+            lesefrage(r, "wahl-nochmals", "Frage nochmals hören")
             Text("Das passt").font(.headline)
             zeile(antwort, "wahl-passend", "Passende Idee hören")
             zeile(grund, "wahl-grund", "Begründung hören")
@@ -2162,8 +2215,8 @@ private struct LektionswahlView: View {
     }
 
     @ViewBuilder private func transfer(_ r: Lektionswahl) -> some View {
-        if let frage = r.neueFrage {
-            zeile(frage, "wahl-neu", "Neue Frage hören")
+        if r.neueFrage != nil {
+            lesefrage(r, "wahl-neu", "Neue Frage hören")
             Text("Sag oder zeige deinen Weg. Du vergleichst ihn selbst.").font(.callout)
             Lernentwurf(notiz: entwurf, mitSchreibknopf: false, tastatur: $schreibt, wahlaufgabe: true)
                 .id(sitzung)
