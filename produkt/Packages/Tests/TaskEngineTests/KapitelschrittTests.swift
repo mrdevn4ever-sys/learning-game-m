@@ -240,7 +240,7 @@ struct KapitelschrittTests {
         #expect(beide.contains { $0.fragetipp?.contains("Wagen") == true })
     }
 
-    @Test func kleineFrageOhneEinschätzungBleibtFreiwillig() throws {
+    @Test func kleineFrageOhneEinschaetzungBleibtFreiwillig() throws {
         let a = try #require(Transferaufgabe.angebote(.musik, stufe: 3).first)
         var hilfe = KapitelFragetipp()
         #expect(!hilfe.geöffnet && !hilfe.sichtbar)

@@ -976,7 +976,7 @@ struct QuellenfragenTests {
         }
     }
 
-    @Test func indirekteUmschriftBehältUrteilQuelleUndProfilErstNachBestaetigung() throws {
+    @Test func indirekteUmschriftBehaeltUrteilQuelleUndProfilErstNachBestaetigung() throws {
         let paare = [
             ("Ist es wahr dass man auch Nomen fuer Gefühle grossschreibt?", "wortart-nomen-0"),
             ("Stimmt es, dass der Mond gar kein Sonnenlicht zurueckwirft?", "natur-mond-1"),
