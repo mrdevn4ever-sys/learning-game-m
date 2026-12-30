@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
+
+[Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](lehrplan/fragenwahl-3d8f617.md)
+
+Die Rückfrage verwendet dieselben bereits hinterlegten Lesefragen. Die kurzen Beispiele mit Wasser, Bleistift und Apfel sowie die Bedienhinweise sind eigene Formulierungen. Es kommen keine fremden Bilder, Aufnahmen, Netzaufrufe oder Bibliotheken hinzu. Die Quellen der Sachkarten bleiben zugeordnet. Die unabhängige Rechteprüfung des Gesamtstands ist offen.
+
 ## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
 
 [Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](lehrplan/lesestart-03094be.md)

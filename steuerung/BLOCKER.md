@@ -1,5 +1,15 @@
 # Blocker
 
+## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
+
+[Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](../docs/lehrplan/fragenwahl-3d8f617.md)
+
+Auf [22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835) sind sieben Gruppen mit 168 Bedienfällen ausgewertet. 19 waren erfolgreich, 149 scheiterten. 129 Fehler traten beim Öffnen der Lernreise auf. In [Gruppe 8](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162951318721) scheiterte der Skizzentest schon beim Öffnen des Schreibblatts in [Zeile 1929](https://github.com/mrdevn4ever-sys/learning-game-m/blob/22a404f789e86d4bfb61018ab1a8210b6ba51a6e/produkt/App/ChnobelUITests/LernmaterialUITests.swift#L1929). Bis zur Stiftbewegung kam der Test dort nicht. Der Fehlerort allein belegt keine Ursache.
+
+Bei den [neun iPad-Proben zu 8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540/job/162949764789) bestanden die zwei Prüfungen für fehlende und doppelte Testkennungen. Sechs Versuche erreichten den Profilknopf nicht. Bei fünf davon war die App zuerst im Vordergrund. Der siebte Fehler betraf das Öffnen des Schreibblatts. Die beiden Fälle aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterten hier bereits vor den damals beanstandeten Eingaben. Für die [Proben zu 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52663310449) meldete GitHub «queued» um 02:57 UTC. Für 3d8f617 sind die 54 Speicher- und 264 Bedienfälle zugeordnet. Die Ausführung im Apple-Simulator fehlt auf diesem Stand.
+
+Für die unabhängige Prüfung fehlen getrennte Berechtigungen und der Freigabedienst. Der Signierzugang und ein von Apple verarbeiteter interner TestFlight-Build dieses Stands sind nicht nachgewiesen. Die Integrationssperre bleibt bestehen.
+
 ## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
 
 [Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](../docs/lehrplan/lesestart-03094be.md)

@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
+
+[Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](fragenwahl-3d8f617.md)
+
+1. «Wirft der Mond Sonennlicht zurück?» eingeben und vorlesen lassen. Vor der Auswahl darf kein Urteil zu hören oder zu sehen sein. Mit «Neue Frage» verwerfen, erneut eingeben, bestätigen und «Warum?» wählen. Sonnenlicht und Beleg müssen zur Mondkarte gehören.
+2. «Wirft der Mond gar kein Sonennlicht zurück?» als Hausaufgabe eingeben. Die Verneinung muss in der Rückfrage erhalten bleiben. Bei «Hat die Schweiz 27 Kantnoe?» darf keine Zahl ersetzt werden. Eigene Skizze und Text nach der Rückkehr prüfen.
+3. In beiden Kantonen in Klasse 6 «Wie heisst Bitte auf Englisch?» und die französische Variante eingeben. Beide Bedeutungen, die deutschen Erklärungen und die Aussprache der Fremdwörter prüfen. Dann die Wortgruppe «eine Bitte» verwenden. Nur das Nomen passt.
+4. Zwei Karten vergleichen, Plätze tauschen, einen Beleg öffnen und einen verdeckt lassen. Von der Einzelkarte zurückspringen. Reihenfolge, offene Hinweise und geschlossene Lösung prüfen. Bei der Mondaufgabe die Zeichenfläche und die Vergleichslösung öffnen, über ein Übungsbeispiel erneut «Jetzt selbst ausprobieren» wählen. Der eigene Auftrag soll sofort zu sehen sein. Zeichnung sichtbar, Vergleich wieder geschlossen. Die Runde zum Lesetext vorlesen lassen. Die Schlussfrage darf erst am Ende ertönen. Alles mit VoiceOver, grosser Schrift und beiden Ausrichtungen wiederholen.
+
 ## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
 
 [Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](lesestart-03094be.md)

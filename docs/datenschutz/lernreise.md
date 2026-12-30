@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
+
+[Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](../lehrplan/fragenwahl-3d8f617.md)
+
+Die Fragehilfe bildet das Suchmuster im Speicher. Zur Bestätigung zeigt sie ausschliesslich vorhandene Fragen. Beim Übergang vom Hausaufgabenblatt bleiben der eigene Lösungsweg und die Zeichnung auf dem Blatt. Der Vorschlag enthält die hinterlegte Frage, den Kanton und die Klasse. Die Bestätigung prüft beides und sucht die Frage nochmals. Eine abweichende Stufe oder ein anderer Kanton sperrt diese Übergabe. Der Rückweg im Vergleich liegt im Zustand der Ansicht. Die Prüfung auf dem Gerät mit Profilwechsel, Hintergrund und Bedienungshilfen bleibt offen.
+
 ## Die Lernreise öffnen und Gegenfragen beantworten · 30. Dezember 2026
 
 [Produkt 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/commit/03094be92f2d3316354d1272897dc721daaccc1c) · [Prüfergebnisse](../lehrplan/lesestart-03094be.md)
