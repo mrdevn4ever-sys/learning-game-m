@@ -364,4 +364,177 @@ struct FormuebungTests {
         code.vergleichen()
         #expect(code.hörteile.contains { $0.text.contains("0, 1, 1, 0") })
     }
+
+    @Test func jederSchreibauftragHatZweiEigeneHilfenOhneAntwortwort() throws {
+        let alle = Formschreibprobe.hilfen
+        #expect(Set(alle.keys) == Set(Formschreibprobe.aufgaben.keys))
+        #expect(Set(alle.values.flatMap { $0 }).count == 294)
+        for (id, aufgabe) in Formschreibprobe.aufgaben {
+            let paar = try #require(alle[id])
+            #expect(paar.count == 2)
+            for hilfe in paar {
+                #expect((24...160).contains(hilfe.count))
+                #expect(hilfe.last.map { ".!?".contains($0) } == true)
+                #expect(!hilfe.contains("@") && !hilfe.contains("://") && !hilfe.contains("\n"))
+                #expect(hilfe != aufgabe.frage && hilfe != aufgabe.grund)
+                let wörter = hilfe.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init)
+                let satz = " " + wörter.joined(separator: " ") + " "
+                for antwort in aufgabe.loesungen {
+                    let teile = antwort.lowercased().split { !$0.isLetter && !$0.isNumber }
+                    let folge = " " + teile.joined(separator: " ") + " "
+                    #expect(!satz.contains(folge), "Lösung im Tipp für \(id)")
+                }
+            }
+        }
+    }
+
+    @Test func hilfenErstNachEinemVersuchUndInReihenfolge() throws {
+        for (id, daten) in Formschreibprobe.aufgaben {
+            var p = try #require(Formschreibprobe(für: id))
+            p.helfen(1, von: p.fassung, aktiv: true)
+            #expect(p.tipps.isEmpty && p.nächsteHilfe == nil)
+            p.prüfen(daten.art == .zahl ? "9999" : "ProbeXYZ")
+            let zeiger = p.fassung
+            #expect(p.stand == .offen && p.nächsteHilfe == 1)
+            p.helfen(2, von: zeiger, aktiv: true)
+            p.helfen(1, von: zeiger, aktiv: false)
+            #expect(p.tipps.isEmpty)
+            p.helfen(1, von: zeiger, aktiv: true)
+            p.helfen(1, von: zeiger, aktiv: true)
+            #expect(p.tipps.count == 1 && p.nächsteHilfe == 2)
+            p.helfen(2, von: zeiger, aktiv: true)
+            #expect(p.tipps == Formschreibprobe.hilfen[id] && p.nächsteHilfe == nil)
+            #expect(p.stand == .offen && p.rückmeldung?.contains(daten.grund) == false)
+        }
+    }
+
+    @Test func gleicheTastaturmeldungLoeschtKeineRueckmeldung() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "2"
+        let alt = p.fassung
+        p.kontrollieren(&text, von: alt, aktiv: true)
+        let geprüft = p.fassung
+        #expect(alt != geprüft)
+        p.ändern(&text, auf: "", von: alt, aktiv: true)
+        p.ändern(&text, auf: "2", von: geprüft, aktiv: true)
+        #expect(text == "2" && p.stand == .passt && p.kannVergleichen)
+        p.ändern(&text, auf: "4", von: geprüft, aktiv: true)
+        #expect(text == "4" && p.rückmeldung == nil && !p.kannVergleichen)
+        p.vergleichen()
+        #expect(p.stand == .bereit)
+    }
+
+    @Test func nachHilfeNochEinmalSelbstLoesenBeiAllenSchreibaufgaben() throws {
+        for (id, daten) in Formschreibprobe.aufgaben {
+            var p = try #require(Formschreibprobe(für: id))
+            var text = daten.art == .zahl ? "9999" : "ProbeXYZ"
+            p.kontrollieren(&text, von: p.fassung, aktiv: true)
+            let alt = p.fassung
+            p.helfen(1, von: alt, aktiv: true)
+            p.erneut(&text, von: alt, aktiv: true)
+            #expect(text.isEmpty && p.stand == .bereit && p.tipps.count == 1)
+            #expect(p.fassung != alt && !p.kannVergleichen && p.nächsteHilfe == nil)
+            p.ändern(&text, auf: "9999", von: alt, aktiv: true)
+            #expect(text.isEmpty)
+            let lösung = try #require(daten.loesungen.first)
+            p.ändern(&text, auf: lösung, von: p.fassung, aktiv: true)
+            p.kontrollieren(&text, von: p.fassung, aktiv: true)
+            #expect(p.stand == .passt && !p.kannErneut && p.nächsteHilfe == nil)
+            p.vergleichen()
+            #expect(p.rückmeldung?.contains(daten.grund) == true)
+            p.neu()
+            #expect(p.tipps.isEmpty && p.rückmeldung == nil)
+        }
+    }
+
+    @Test func schutzLeertEintragUndHilfenUndSperrtAlteEingabe() throws {
+        for wert in ["123456", "ich habe Angst", "aaa@b.ch", String(repeating: "b", count: 2049)] {
+            var p = try #require(Formschreibprobe(für: ziel))
+            p.prüfen("4")
+            let alt = p.fassung
+            p.helfen(1, von: alt, aktiv: true)
+            var text = "4"
+            p.ändern(&text, auf: wert, von: alt, aktiv: true)
+            p.kontrollieren(&text, von: alt, aktiv: true)
+            p.ändern(&text, auf: wert, von: alt, aktiv: true)
+            guard case .geschützt = p.stand else { Issue.record("Schutzmeldung fehlt"); continue }
+            #expect(text.isEmpty && p.tipps.isEmpty && !p.kannVergleichen && !p.kannErneut)
+            #expect(p.hörteile.allSatisfy { !$0.text.contains(wert) })
+        }
+    }
+
+    @Test func schreibformatVorLernhilfeAuchOhneTastaturwechsel() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "2 cm"
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        guard case .form = p.stand else { Issue.record("Formhinweis fehlt"); return }
+        p.helfen(1, von: p.fassung, aktiv: true)
+        #expect(text == "2 cm" && p.kannErneut && p.tipps.isEmpty && !p.kannVergleichen)
+        p.erneut(&text, von: p.fassung, aktiv: true)
+        #expect(text.isEmpty && p.stand == .bereit)
+        text = "  "
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        #expect(p.stand == .bereit)
+    }
+
+    @Test func inaktiveSchreibprobeNimmtKeineAktionAn() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4"
+        let alt = p.fassung
+        p.ändern(&text, auf: "2", von: alt, aktiv: false)
+        p.kontrollieren(&text, von: alt, aktiv: false)
+        #expect(text == "4" && p.stand == .bereit && p.fassung == alt)
+        p.kontrollieren(&text, von: alt, aktiv: true)
+        p.erneut(&text, von: p.fassung, aktiv: false)
+        p.helfen(1, von: alt, aktiv: true)
+        #expect(text == "4" && p.stand == .offen && p.tipps.isEmpty)
+        p.neu()
+        p.kontrollieren(&text, von: alt, aktiv: true)
+        #expect(p.rückmeldung == nil)
+    }
+
+    @Test func vergleichBleibtBisZumBewusstenNeustartErhalten() throws {
+        var p = try #require(Formschreibprobe(für: ziel))
+        var text = "4"
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        let alt = p.fassung
+        p.vergleichen()
+        for id in [alt, p.fassung] {
+            p.ändern(&text, auf: "2", von: id, aktiv: true)
+            p.erneut(&text, von: id, aktiv: true)
+            p.helfen(1, von: id, aktiv: true)
+            p.kontrollieren(&text, von: id, aktiv: true)
+        }
+        #expect(p.stand == .verglichen && text == "4" && p.tipps.isEmpty)
+        #expect(p.rückmeldung?.contains("Plätzen") == true)
+    }
+
+    @Test func schreibcodeBleibtBeimKorrigierenStellengenau() throws {
+        var p = try #require(Formschreibprobe(für: "informatik-4-pixel-v2"))
+        var text = "110"
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        p.helfen(1, von: p.fassung, aktiv: true)
+        p.ändern(&text, auf: "0110", von: p.fassung, aktiv: true)
+        #expect(p.stand == .bereit && p.tipps.count == 1)
+        p.kontrollieren(&text, von: p.fassung, aktiv: true)
+        #expect(p.stand == .passt && text == "0110")
+    }
+
+    @Test func schreibtippsAendernWederAbgabeNochAuswahl() throws {
+        var h = Freiheft()
+        let blatt = try öffnen(&h, ziel)
+        let übung = try weiter(&h, blatt, .formhilfeV1)
+        let vorher = h
+        var wahl = try #require(Formübung(auf: übung, tauschen: false))
+        wahl.wählen(0)
+        wahl.prüfen()
+        let teile = wahl.hörteile.map(\.text)
+        var p = try #require(wahl.schreibprobe)
+        p.prüfen("4")
+        p.helfen(1, von: p.fassung, aktiv: true)
+        p.helfen(2, von: p.fassung, aktiv: true)
+        #expect(p.tipps.count == 2)
+        #expect(wahl.schreibprobe?.tipps.isEmpty == true)
+        #expect(wahl.hörteile.map(\.text) == teile && h == vorher && übung.abgaben.isEmpty)
+    }
 }

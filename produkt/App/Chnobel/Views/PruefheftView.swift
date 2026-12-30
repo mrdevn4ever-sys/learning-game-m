@@ -2531,10 +2531,13 @@ private struct FormschreibprobeView: View {
     @State private var text = ""
     @Environment(\.scenePhase) private var phase
     @FocusState private var schreibt: Bool
-    private enum Leseziel: Hashable { case aufgabe, antwort, vergleich }
+    @State private var sichtbar = false
+    private enum Leseziel: Hashable { case aufgabe, antwort, vergleich, hilfe(Int) }
     @AccessibilityFocusState private var leseziel: Leseziel?
+    private var aktiv: Bool { sichtbar && phase == .active }
 
     var body: some View {
+        let stand = probe.fassung
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
@@ -2546,41 +2549,20 @@ private struct FormschreibprobeView: View {
                     Text(probe.format).font(.headline)
                     Text("Lass persönliche Angaben weg. Dein Eintrag bleibt nur in dieser Übung.")
                         .font(.callout)
-                    TextField("Dein Eintrag", text: Binding(get: { text }, set: {
-                        text = $0
-                        probe.neu()
-                    }), axis: .vertical)
-                        .lineLimit(1...4).textFieldStyle(.roundedBorder)
-                        .autocorrectionDisabled().textInputAutocapitalization(.never)
-                        .focused($schreibt)
-                        .accessibilityIdentifier("schreib-eingabe")
-                        .disabled(probe.stand == .verglichen)
-                    if case .verglichen = probe.stand {
-                        Button("Noch einmal selbst schreiben") {
-                            text = ""
-                            probe.neu()
-                            scroll.scrollTo("aufgabe", anchor: .top)
-                            leseziel = .aufgabe
-                        }.frame(minHeight: 44).accessibilityIdentifier("schreib-neu")
-                    } else {
-                        Button("Eintrag prüfen") {
-                            guard phase == .active else { return }
-                            schreibt = false
-                            probe.prüfen(text)
-                            if case .geschützt = probe.stand { text = "" }
-                        }
-                        .buttonStyle(.borderedProminent).frame(minHeight: 44)
-                        .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityIdentifier("schreib-pruefen")
-                    }
+                    eingabe(stand, scroll)
                     if let meldung = probe.rückmeldung {
                         Text(meldung).font(.headline).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                             .accessibilityFocused($leseziel, equals: probe.stand == .verglichen ? .vergleich : .antwort)
                             .accessibilityIdentifier("schreib-antwort").id("antwort")
-                        if probe.kannVergleichen {
-                            Button("Lösung und Erklärung vergleichen") { probe.vergleichen() }
-                                .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
+                    }
+                    hilfen(stand, scroll)
+                    if probe.kannVergleichen {
+                        Button("Lösung und Erklärung vergleichen") {
+                            guard aktiv, stand == probe.fassung else { return }
+                            schreibt = false
+                            probe.vergleichen()
                         }
+                        .frame(minHeight: 44).accessibilityIdentifier("schreib-vergleich")
                     }
                     Formleser(teile: probe.hörteile, kennung: "schreib-ton")
                         .id(probe.rückmeldung ?? probe.frage)
@@ -2590,26 +2572,98 @@ private struct FormschreibprobeView: View {
                 .frame(maxWidth: 640, alignment: .leading).padding()
             }
             .scrollDismissesKeyboard(.interactively)
-            .onChange(of: probe.stand) {
-                if probe.rückmeldung != nil {
-                    scroll.scrollTo("antwort", anchor: .top)
-                    leseziel = probe.stand == .verglichen ? .vergleich : .antwort
-                }
+            .task(id: stand) {
+                guard probe.rückmeldung != nil else { return }
+                await Task.yield()
+                guard !Task.isCancelled, aktiv, stand == probe.fassung, probe.rückmeldung != nil else { return }
+                scroll.scrollTo("antwort", anchor: .top)
+                leseziel = probe.stand == .verglichen ? .vergleich : .antwort
+            }
+            .onChange(of: probe.tipps.count) { _, anzahl in
+                guard aktiv, anzahl > 0, probe.stand == .offen else { return }
+                scroll.scrollTo("schreib-tipp-\(anzahl)", anchor: .top)
+                leseziel = .hilfe(anzahl)
             }
         }
         .navigationTitle("Selbst schreiben").navigationBarTitleDisplayMode(.inline)
         .privacySensitive()
         .accessibilityHidden(phase != .active)
+        .onAppear { sichtbar = true }
         .onChange(of: phase) {
             if phase != .active { leeren() }
         }
-        .onDisappear { leeren() }
+        .onDisappear { sichtbar = false; leeren() }
+    }
+
+    @ViewBuilder private func eingabe(_ stand: UUID, _ scroll: ScrollViewProxy) -> some View {
+        TextField("Dein Eintrag", text: Binding(get: { text }, set: { wert in
+            probe.ändern(&text, auf: wert, von: stand, aktiv: aktiv)
+        }), axis: .vertical)
+            .lineLimit(1...4).textFieldStyle(.roundedBorder)
+            .autocorrectionDisabled().textInputAutocapitalization(.never)
+            .writingToolsBehavior(.disabled)
+            .focused($schreibt)
+            .accessibilityIdentifier("schreib-eingabe")
+            .disabled(probe.stand == .verglichen)
+            .id(stand)
+        if case .verglichen = probe.stand {
+            Button("Noch einmal selbst schreiben") {
+                guard aktiv, stand == probe.fassung else { return }
+                leeren()
+                scroll.scrollTo("aufgabe", anchor: .top)
+                leseziel = .aufgabe
+            }.frame(minHeight: 44).accessibilityIdentifier("schreib-neu")
+        } else {
+            Button("Eintrag prüfen") {
+                guard aktiv, stand == probe.fassung else { return }
+                probe.kontrollieren(&text, von: stand, aktiv: aktiv)
+                schreibt = false
+            }
+            .buttonStyle(.borderedProminent).frame(minHeight: 44)
+            .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .accessibilityIdentifier("schreib-pruefen")
+        }
+    }
+
+    @ViewBuilder private func hilfen(_ stand: UUID, _ scroll: ScrollViewProxy) -> some View {
+        ForEach(Array(probe.tipps.enumerated()), id: \.offset) { index, tipp in
+            let nummer = index + 1
+            let titel = index == 0 ? "Denkanstoss" : "Anderer Weg"
+            VStack(alignment: .leading, spacing: 8) {
+                Text(titel).font(.headline).accessibilityAddTraits(.isHeader)
+                Text(tipp).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($leseziel, equals: .hilfe(nummer))
+                    .accessibilityIdentifier("schreib-tipp-\(nummer)")
+                Zielton(text: tipp, fach: .deutsch, freigegeben: aktiv,
+                        kennung: "schreib-ton-\(nummer)", bezeichnung: titel, anfragen: {})
+            }
+            .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+            .id("schreib-tipp-\(nummer)")
+        }
+        if let nummer = probe.nächsteHilfe {
+            Button(nummer == 1 ? "Gib mir einen Tipp" : "Zeig mir einen anderen Weg") {
+                probe.helfen(nummer, von: stand, aktiv: aktiv)
+            }
+            .buttonStyle(.bordered).frame(minHeight: 44)
+            .accessibilityIdentifier("schreib-hilfe-\(nummer)")
+        }
+        if probe.kannErneut {
+            Button("Feld leeren und neu versuchen") {
+                guard aktiv, stand == probe.fassung, probe.kannErneut else { return }
+                probe.erneut(&text, von: stand, aktiv: aktiv)
+                leseziel = nil
+                scroll.scrollTo("aufgabe", anchor: .top)
+                schreibt = true
+            }.frame(minHeight: 44).accessibilityIdentifier("schreib-erneut")
+        }
     }
 
     private func leeren() {
         schreibt = false
-        text = ""
+        leseziel = nil
         probe.neu()
+        text = ""
     }
 }
 

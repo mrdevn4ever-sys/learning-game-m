@@ -4362,8 +4362,10 @@ final class LernmaterialUITests: XCTestCase {
         XCTAssertFalse(element("schreib-vergleich", app).exists)
         eingeben("schreib-eingabe", "2", app)
         tippe("schreib-pruefen", app)
+        warteAufText("schreib-antwort", "passt zu diesem Beispiel", app)
         XCTAssertTrue(finde("schreib-antwort", app).label.contains("passt zu diesem Beispiel"))
         tippe("schreib-vergleich", app)
+        warteAufText("schreib-antwort", "Plätzen", app)
         XCTAssertTrue(finde("schreib-antwort", app).label.contains("Plätzen"))
         tippe("schreib-neu", app)
         XCTAssertFalse(element("schreib-antwort", app).exists)
@@ -4371,6 +4373,104 @@ final class LernmaterialUITests: XCTestCase {
         tippe("schreib-zurueck", app)
         XCTAssertEqual(finde("frei-antwort", app).value as? String, "3 cm")
         XCTAssertFalse(element("frei-stand", app).exists)
+    }
+
+    @MainActor private func schreibprobeAusBeispiel(_ app: XCUIApplication) {
+        tippe("frei-form-start", app)
+        _ = finde("form-frage", app)
+        XCTAssertFalse(element("form-selbst", app).exists)
+        tippe("form-wahl-0", app)
+        tippe("form-pruefen", app)
+        tippe("form-selbst", app)
+        warteAufText("schreib-frage", "Enten", app)
+    }
+
+    @MainActor private func leeresSchreibfeld(_ app: XCUIApplication,
+                                             file: StaticString = #filePath, line: UInt = #line) {
+        let feld = finde("schreib-eingabe", app, file: file, line: line)
+        // Ein leeres Textfeld kann den Platzhalter als Wert melden.
+        let leer = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == nil OR value == '' OR value == %@", "Dein Eintrag"),
+            object: feld)
+        XCTAssertEqual(XCTWaiter.wait(for: [leer], timeout: 8), .completed, file: file, line: line)
+        XCTAssertTrue(feld.wait(for: \.isEnabled, toEqual: true, timeout: 8), file: file, line: line)
+        let prüfen = finde("schreib-pruefen", app, file: file, line: line)
+        XCTAssertTrue(prüfen.wait(for: \.isEnabled, toEqual: false, timeout: 8), file: file, line: line)
+    }
+
+    @MainActor private func schreibprobeOhneHilfen(_ app: XCUIApplication,
+                                                   file: StaticString = #filePath, line: UInt = #line) {
+        for id in ["schreib-tipp-1", "schreib-tipp-2", "schreib-hilfe-1", "schreib-hilfe-2",
+                   "schreib-erneut", "schreib-vergleich"] {
+            XCTAssertTrue(element(id, app).waitForNonExistence(timeout: 8), id, file: file, line: line)
+        }
+    }
+
+    @MainActor func testSchreibprobeNachFehlversuchBerichtigen() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "3 cm", app)
+        tippe("frei-pruefen", app)
+        schreibprobeAusBeispiel(app)
+        eingeben("schreib-eingabe", "4", app)
+        tippe("schreib-pruefen", app)
+        warteAufText("schreib-antwort", "nicht bestätigen", app)
+        XCTAssertFalse(element("schreib-tipp-1", app).exists)
+        XCTAssertFalse(element("schreib-tipp-2", app).exists)
+        tippe("schreib-hilfe-1", app)
+        warteAufText("schreib-tipp-1", "Platz", app)
+        XCTAssertFalse(element("schreib-tipp-2", app).exists)
+        tippe("schreib-hilfe-2", app)
+        warteAufText("schreib-tipp-2", "Finger", app)
+        XCTAssertEqual(finde("schreib-eingabe", app).value as? String, "4")
+        tippe("schreib-erneut", app)
+        leeresSchreibfeld(app)
+        XCTAssertTrue(element("schreib-antwort", app).waitForNonExistence(timeout: 8))
+        XCTAssertFalse(element("schreib-vergleich", app).exists)
+        warteAufText("schreib-tipp-1", "Platz", app)
+        warteAufText("schreib-tipp-2", "Finger", app)
+        eingeben("schreib-eingabe", "2", app)
+        tippe("schreib-pruefen", app)
+        warteAufText("schreib-antwort", "passt zu diesem Beispiel", app)
+        tippe("schreib-vergleich", app)
+        warteAufText("schreib-antwort", "Plätzen", app)
+        tippe("schreib-neu", app)
+        leeresSchreibfeld(app)
+        XCTAssertTrue(element("schreib-antwort", app).waitForNonExistence(timeout: 8))
+        schreibprobeOhneHilfen(app)
+        tippe("schreib-zurueck", app)
+        XCTAssertTrue(element("schreib-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("frei-antwort", app).value as? String, "3 cm")
+        XCTAssertFalse(element("frei-stand", app).exists)
+        XCTAssertFalse(element("frei-loesung", app).exists)
+    }
+
+    @MainActor func testSchreibprobeSchutzUndWechselOhneUebernahme() {
+        let app = start()
+        freieFrage(app)
+        tippe("frei-start", app)
+        eingeben("frei-antwort", "3 cm", app)
+        tippe("frei-pruefen", app)
+        schreibprobeAusBeispiel(app)
+        eingeben("schreib-eingabe", "123456", app)
+        tippe("schreib-pruefen", app)
+        warteAufText("schreib-antwort", "Kontaktdaten", app)
+        XCTAssertFalse(finde("schreib-antwort", app).label.contains("123456"))
+        leeresSchreibfeld(app)
+        schreibprobeOhneHilfen(app)
+        eingeben("schreib-eingabe", "2", app)
+        tippe("schreib-pruefen", app)
+        warteAufText("schreib-antwort", "passt zu diesem Beispiel", app)
+        tippe("schreib-zurueck", app)
+        XCTAssertTrue(element("schreib-frage", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("frei-antwort", app).value as? String, "3 cm")
+        XCTAssertFalse(element("frei-stand", app).exists)
+        XCTAssertFalse(element("frei-loesung", app).exists)
+        schreibprobeAusBeispiel(app)
+        leeresSchreibfeld(app)
+        XCTAssertFalse(element("schreib-antwort", app).exists)
+        schreibprobeOhneHilfen(app)
     }
 
     @MainActor func testFormhinweisOhneBeispielZaehltBeiErsterAbgabe() {

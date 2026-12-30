@@ -159,6 +159,7 @@ struct ReiseheftView: View {
     private let ink = Color(red: 0.065, green: 0.21, blue: 0.23)
     private let paper = Color(red: 0.985, green: 0.97, blue: 0.93)
     private var compact: Bool { width == .compact || typeSize.isAccessibilitySize }
+    private var untereinander: Bool { compact || typeSize >= .xxLarge }
     private var profile: Reiseprofil { bookmark.profil }
 
     var body: some View {
@@ -304,27 +305,9 @@ struct ReiseheftView: View {
     }
 
     @ViewBuilder private var angebote: some View {
-        // In schmalen Fenstern und bei grosser Schrift bleibt der Einstieg vor dem hohen Reisemotiv.
-        if !compact { panorama }
-        Button { open(.lernreise) } label: {
-            HStack(spacing: 16) {
-                Image(systemName: Station.lernreise.symbol).font(.largeTitle)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Lernreise").font(.title2.bold())
-                    Text("1. bis 6. Klasse · Luzern und Bern").font(.headline)
-                    Text("Lernmaterial und Aufgaben").font(.subheadline)
-                }
-                Spacer()
-                Image(systemName: "chevron.right").accessibilityHidden(true)
-            }
-            .multilineTextAlignment(.leading)
-            .padding(20)
-            .background(Station.lernreise.color, in: RoundedRectangle(cornerRadius: 22))
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("station-lernreise")
-        if compact { panorama }
+        // Auch nach dem Drehen bleibt die Lernreise vor der Wegwahl und dem Reisemotiv.
+        lernreiseEinstieg
+        panorama
 
         Text("Etwas entdecken").font(.title.bold()).accessibilityAddTraits(.isHeader)
         LazyVGrid(columns: [GridItem(.adaptive(minimum: compact ? 280 : 235), spacing: 18)],
@@ -335,14 +318,52 @@ struct ReiseheftView: View {
         }
     }
 
+    private var lernreiseEinstieg: some View {
+        let stapeln = compact && typeSize >= .xxLarge
+        let anordnung = stapeln
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: compact ? 10 : 16))
+        let karte = RoundedRectangle(cornerRadius: 22)
+        return Button { open(.lernreise) } label: {
+            anordnung {
+                HStack {
+                    Image(systemName: Station.lernreise.symbol).font(.largeTitle)
+                    if stapeln {
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right")
+                    }
+                }
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Lernreise").font(.title2.bold())
+                    Text("1. bis 6. Klasse · Luzern und Bern").font(.headline)
+                    Text("Lernmaterial und Aufgaben").font(.subheadline)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                if !stapeln {
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").accessibilityHidden(true)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .padding(compact ? 14 : 20)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Station.lernreise.color, in: karte)
+            .contentShape(karte)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(Text(Station.lernreise.prompt))
+        .accessibilityIdentifier("station-lernreise")
+    }
+
     private var header: some View {
-        let anordnung = compact || typeSize >= .xxLarge
+        let anordnung = untereinander
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
             : AnyLayout(HStackLayout())
         return anordnung {
             Label("Chnobel", systemImage: "book.closed.fill").font(.title.bold())
                 .accessibilityAddTraits(.isHeader)
-            if !compact && typeSize < .xxLarge { Spacer() }
+            if !untereinander { Spacer() }
             HStack(spacing: 12) {
                 if bereit {
                     Heftbildtaste(weg: .start(weiter: bookmark.seiten[profile] != nil, geschützt: bookmark.wechselGeschützt),
@@ -426,6 +447,7 @@ struct ReiseheftView: View {
                 .frame(minHeight: 48)
                 .background(selected ? Station.rechnen.color : Color.white, in: Capsule())
                 .overlay(Capsule().strokeBorder(ink.opacity(selected ? 1 : 0.3), lineWidth: 2))
+                .contentShape(Capsule())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Mit dem " + weg.title + " nach Luzern")
@@ -436,7 +458,6 @@ struct ReiseheftView: View {
 
     private var panorama: some View {
         VStack(spacing: 0) {
-            if compact { LuzernPanorama(weg: bookmark.weg).aspectRatio(2.65, contentMode: .fit) }
             VStack(alignment: .leading, spacing: 16) {
                 Text("Auf nach Luzern!").font(.system(.largeTitle, design: .rounded, weight: .heavy))
                     .accessibilityAddTraits(.isHeader)
@@ -454,22 +475,27 @@ struct ReiseheftView: View {
                     Label(last.map { "Weiterlernen · " + $0.title } ?? "Mit Rechnen starten",
                           systemImage: "arrow.right.circle.fill")
                         .font(.headline).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 18).padding(.vertical, 15)
                         .foregroundStyle(.white).background(ink, in: RoundedRectangle(cornerRadius: 16))
+                        .contentShape(RoundedRectangle(cornerRadius: 16))
                 }
                 .buttonStyle(.plain).accessibilityIdentifier("weiterlernen")
             }
-            .frame(maxWidth: compact ? .infinity : 330, alignment: .leading)
-            .padding(compact ? 22 : 32)
-            .frame(maxWidth: .infinity, minHeight: compact ? 0 : 315, alignment: .leading)
+            .frame(maxWidth: untereinander ? .infinity : 330, alignment: .leading)
+            .padding(untereinander ? 22 : 32)
+            .frame(maxWidth: .infinity, minHeight: untereinander ? 0 : 315, alignment: .leading)
             .background {
-                if !compact {
+                if !untereinander {
                     LuzernPanorama(weg: bookmark.weg)
                     LinearGradient(stops: [
                         .init(color: paper, location: 0), .init(color: paper, location: 0.32),
                         .init(color: .clear, location: 0.57)
                     ], startPoint: .leading, endPoint: .trailing)
                 }
+            }
+            if untereinander {
+                LuzernPanorama(weg: bookmark.weg).aspectRatio(2.65, contentMode: .fit)
             }
         }
         .background(.white)
