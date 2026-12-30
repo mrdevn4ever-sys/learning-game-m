@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
+
+[App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](lehrplan/sprachkarten-113d2ad.md)
+
+248 neue kurze deutsche Themen, die Texte für Fälligkeit und Suche sowie neun Textänderungen in acht vorhandenen Musikstationen sind eigene Formulierungen. Vorhandene Lehrplanverweise bleiben erhalten. Keine neue Aufnahme, fremde Melodie, Schriftart oder Bilddatei. Die unabhängige Gesamtprüfung steht aus.
+
 ## Tagesziele und Ziffern · 30. Dezember 2026
 
 [App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](lehrplan/tagesempfehlung-775827c.md)

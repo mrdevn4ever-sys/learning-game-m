@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
+
+[App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../lehrplan/sprachkarten-113d2ad.md)
+
+Die Kartenthemen sind feste Texte. Der bestehende Sprachverlauf liefert Richtung und Übungszeit. Die Liste bestimmt daraus die nächste Aktualisierung, ohne einen zusätzlichen Verlauf oder eine Systemmitteilung anzulegen. Der ausgewählte Sprachbericht enthält jetzt auch Wiederholungszeitpunkte und Hinweise auf unvollständige Satzpaare. Die Vorschau zählt Kurzaufgaben und Ausflüge ohne das Formatieren der Antworten. Die Prüfung von Sperre, Export, Löschung und Wiederherstellung auf dem Gerät ist offen.
+
 ## Tagesziele und Ziffern · 30. Dezember 2026
 
 [App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../lehrplan/tagesempfehlung-775827c.md)

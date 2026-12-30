@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
+
+[App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](sprachkarten-113d2ad.md)
+
+1. In Luzern und Bern je zwei Satzpaare auf Englisch und Französisch beginnen. Nach einem Neustart mit dem Thema und dann mit der Kennung suchen. Bei Satz 2 dürfen Wort und Übersetzung als Suchbegriff die Karte nicht verraten. Mit VoiceOver Titel und Wiederholungsart vergleichen.
+2. In derselben Wortkarte Verstehen und Schreiben mit verschiedenen Fristen üben. Vor dem Termin den Filter für fällige Aufgaben einschalten. Die Liste im Vordergrund sowie nach einer Pause über die Frist beobachten. Die Reihenfolge einer schon begonnenen Runde kontrollieren.
+3. Im Elternbereich nach einem und nach zwei Sätzen nur Sprachen auswählen. Die jüngste Aufgabe und die zwei Wortrichtungen im Bericht vergleichen. Bei unklarer Uhr darf kein überholter Termin erscheinen. Ausflüge mit mehreren Halten je Fahrtfolge einmal zählen und die Vorschau mit dem Export abgleichen.
+4. Die acht dokumentierten Musikaufträge mit einer zweiten Person ausführen. Links und rechts beim Spiegeln, erste Geste, Gruppeneinsätze und Tonhöhen prüfen und beobachtete Mehrdeutigkeiten vermerken.
+
 ## Tagesziele und Ziffern · 30. Dezember 2026
 
 [App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](tagesempfehlung-775827c.md)

@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
+
+[App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../docs/lehrplan/sprachkarten-113d2ad.md)
+
+Die Sprachkarten tragen 248 kurze Themen. Der Elternbericht nennt getrennte Wiederholungstermine. Acht Musikstationen wurden präzisiert. 320 lokale Python-Tests bestanden. Die Vorzählung ergibt 2’762 Swift-Testdefinitionen. Die Geräteausführung ist offen.
+
+Beide [lokalen Startwerkzeuge](werkzeuge/lernreise/sammelprobe/README.md) prüfen beim direkten historischen Vergleich vor der Ausgabe die Angaben zum App-Baum. Der gemeinsame Abgleich erkannte alle 84 archivierten Fälle. Auf dem älteren Stand lief der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) um 15.24 Uhr UTC. Für den neuen Stand wurde kein neuer Lauf gestartet.
+
 ## Tagesziele und Ziffern · 30. Dezember 2026
 
 [App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../docs/lehrplan/tagesempfehlung-775827c.md)

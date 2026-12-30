@@ -1,5 +1,13 @@
 # Blocker
 
+## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
+
+[App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](../docs/lehrplan/sprachkarten-113d2ad.md)
+
+Die lokalen Zusatzprüfungen verhindern die Ausgabe bei erkannten Abweichungen am historischen Baum. Der Integrationsbefund bleibt bestehen. Direkte Pushes laufen ausserhalb dieser lokalen Kontrolle. Für 113d2ad fehlen die offizielle Swift-Messung und die Ausführung der Paket- und Gerätetests. Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) gehört zu einer früheren Version.
+
+Der verfügbare Zugang hat Schreibrechte in beiden Projekten. Für die unabhängige Prüfung fehlen getrennte Rollen. Die Signierberechtigung und die Zuordnung zu App Store Connect sind unbestätigt. Für diesen Stand liegt kein verarbeiteter interner Build vor.
+
 ## Tagesziele und Ziffern · 30. Dezember 2026
 
 [App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](../docs/lehrplan/tagesempfehlung-775827c.md)

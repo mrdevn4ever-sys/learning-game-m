@@ -1,0 +1,644 @@
+{
+  "produkt": "113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b",
+  "baum": "d1bb86790f384d726ca72c9f12400a8004823719",
+  "produktverzeichnis": "bdd9d2d54c5ffe9417c7cc04fb34b3d68dce63d9",
+  "vorher": "6375de1c1a3aea9e47f597cef798ee60e7ee59eb",
+  "werkzeug": "729152813ee5a7414a6551e355c9b387d5bdec7d",
+  "vorlagen": "de0d192d88c1918be2ffe6f2b33178690d96a418",
+  "zugang": {
+    "zeit": "2026-12-30T15:22:37.376Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T15:22:37.376Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ],
+      "schutz": "unbestätigt",
+      "umgebung": "unbestätigt",
+      "signiernamen": "unbestätigt"
+    }
+  },
+  "freigabe": false,
+  "unabhängigeAbnahme": false,
+  "signiert": false,
+  "hochgeladen": false,
+  "neueLäufe": 0,
+  "aktiverAuftrag": {
+    "standAm": "2026-12-30T15:24:31.151Z",
+    "nummer": 52764742965,
+    "job": 163314184757,
+    "geprüft": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "workflow": "95b002e71b48985c48073953a2719d5cbdb9690f",
+    "schritt": 10,
+    "status": "in_progress"
+  },
+  "wiederholungen": {
+    "quelle": "altstand-2026-12-29.json",
+    "auslöser": {
+      "quelle": "GitHub Actions, Informationen zum Workflow-Lauf",
+      "pfad": ".github/workflows/geraeteprobe.yml",
+      "verschiedeneZweige": 145,
+      "verschiedeneWorkflowCommits": 145,
+      "push": 145,
+      "ersterVersuch": 145,
+      "spätereVersuche": 0,
+      "ersteFehlermeldungZumAltstand": 52403669084,
+      "danachGestartetMitGleichemBefund": 83
+    },
+    "vergleich": "84 archivierte Vorlagen aus den jeweiligen Workflow-Commits, ohne Ausführung gelesen. 63 zugehörige Berichte und 21 Vergleiche der sechs Verzeichnisse im jeweiligen Git-Baum. Die in beiden lokalen Startwerkzeugen verwendete Funktion erhaltungsprobe verweigert die Ausgabe mit dem abweichenden Befund und ohne Nachweis. Keine serverseitige Sperre.",
+    "abweichungen": [
+      "produkt/App",
+      "produkt/Packages"
+    ],
+    "vorlagen": [
+      [
+        52403669084,
+        "0f20014d97d58b56f44111a1d3eebb28b755c09358db32ec3dbe05ec85590535"
+      ],
+      [
+        52407995212,
+        "a7677e8fc618ec4d3e8d54c0ee193445c3eae2de53a87ac93404a84361ef842f"
+      ],
+      [
+        52409513561,
+        "516cd483ace0bce9d9a79080592d415059ec3aee4de9cda49ab58da771d18704"
+      ],
+      [
+        52413271868,
+        "8e8a81162065b15990eb8756b342e9fdb21c590d7323d0ee737551e6c6151f47"
+      ],
+      [
+        52414126210,
+        "0ebc036295e4c8d0c5618b739c14ac1d735f6ea75f846a9c8edf9afe8d708f97"
+      ],
+      [
+        52417227749,
+        "162555edbf77f063aaa0ec03976f23012e19f554c887d285f324f4118f614977"
+      ],
+      [
+        52417902983,
+        "40514ecca6ee769bedc2f6a8193cd82939f0ece3423129e88d4df09b2e5d3771"
+      ],
+      [
+        52418977192,
+        "af23a1147628a82b8ad21a70be6e96fe61db676a283e36bf75f2d576b8337c10"
+      ],
+      [
+        52422395538,
+        "4f6ba0676d4679f652c09748f06cba67bac5a5d079ff24938b8b219bee237deb"
+      ],
+      [
+        52423336787,
+        "0af0f9403698f074bdf1697eeda3621e85f4cf6b075aba28d9adc8a888ea2188"
+      ],
+      [
+        52426125650,
+        "702451f5396bedb3619a15276cb4bc1be1dfb205f720a21be58e6608e18c8976"
+      ],
+      [
+        52429440982,
+        "9b98e439927c7803fc2ff54c6e7ff33fc46765e1b8786424f8e56e08c5897bd5"
+      ],
+      [
+        52430127808,
+        "08b08418f5dc21e551887df22563abe505dfbd4b6ad7f15bf155da016cff8356"
+      ],
+      [
+        52431230556,
+        "a094c81b12ebb6fcbf5e74b0fdbc50d71fb89fdfed63503a61aada50ce59a91a"
+      ],
+      [
+        52435414881,
+        "88dc6cfcd3fc18a14e4b17bab0cc293f388a7b1c9bdffa297c509c5d6cc28654"
+      ],
+      [
+        52436454361,
+        "43763035d008a1eba0757a4043e0d23e0cb999342d5e0ccb318240eeafec2ff9"
+      ],
+      [
+        52440420701,
+        "928d9f2298f2e132514fdd8edcd67813b02f48fe18e408136f3cb7422b87aa50"
+      ],
+      [
+        52443256646,
+        "33285f6020b995c5331e75234853364883ea142d959ac6d6c3265bd9e0042536"
+      ],
+      [
+        52445575193,
+        "03d218b056af01cb36aa3fd8d8ca6220cd52668c3905742ee6e7c8756a9f8432"
+      ],
+      [
+        52445895611,
+        "0c6255db56768f1bfea5513e730979d9ecbb085899595dc41c5950669e264c22"
+      ],
+      [
+        52448473794,
+        "1e7c443eeb5ab8965d1d4dbd93b671241e7e84a6fb70b19ddaa81248c12043cd"
+      ],
+      [
+        52449399866,
+        "9a89242c56835fcd93f4963fda0542a9552b0573814acab45e2b1941fcddfeb9"
+      ],
+      [
+        52449853570,
+        "47b847aa1588697b248d6e456248c93ea4d24bab5c09f51bfdf453a9590c185f"
+      ],
+      [
+        52452502607,
+        "3597061cdc8246eafd4b923797bb50cb8a7dea536ff00e6b61a07d0c72bd4be3"
+      ],
+      [
+        52452829720,
+        "ff4b01dafe24ebaa11af657240a3ea0c74144f21a662c669c39aed045a4831f7"
+      ],
+      [
+        52455810623,
+        "4c50a26a7b8ea3757c7bcc0e91f39a56ec3f5fca2c1c5c839660f7455f2c4e97"
+      ],
+      [
+        52456177441,
+        "4b1e2d1a28f95bb6047cc0f326e55ed397002ce2631260e2985029ddf847f821"
+      ],
+      [
+        52456759855,
+        "bc09250f0c9a9ecc1579df964c052f5bd89c58a376eb1b87554693b445e22ede"
+      ],
+      [
+        52457281265,
+        "8095e60e25d054169a120c263c7a4ed1ac2394ce034bc70a5fcdcc6faf5061ab"
+      ],
+      [
+        52457648923,
+        "9954e25d9bc5c46b4e1ab8ec199d037c2374c7cca796edec63066b9009067e21"
+      ],
+      [
+        52459830702,
+        "1c80a04bea2e6be0179907218bc8c57198563e1e6b97e5a0976287f3dcb24d3f"
+      ],
+      [
+        52460143818,
+        "5887ca20b366916b51f8029f8b7436788a32181be285dc3a707cb2cdad7013a3"
+      ],
+      [
+        52461279795,
+        "e5857a79b2176422830f917b13909366cc504afb1758710978f17eae197b813a"
+      ],
+      [
+        52463522387,
+        "806ee43eff5a2c4ceee0e4cbfeb876b34c0688dfd9a1f5a40a0ea9130a3805db"
+      ],
+      [
+        52464693062,
+        "6a7fecfc1a8bdb507bc57db1c42942d3b12d10d21c7940c62e9f352c5d046861"
+      ],
+      [
+        52465180094,
+        "27cfa0de1f0efb69948f8f3b2be692852a86758f5c945e4cc6dc5dedb94bdada"
+      ],
+      [
+        52467673132,
+        "df3630bca56254e1f966fd543f85127419ca92630fc2d18349c3ed621bd42d45"
+      ],
+      [
+        52468674096,
+        "1d6df86e9eb24b0cf791e223da750d00c32d18f1d18637bfa80be20cd9e91edb"
+      ],
+      [
+        52471158252,
+        "f98d90ae82d8b4cacdf2869112c14048222deb883fb485f3aa30d69cba676022"
+      ],
+      [
+        52472160759,
+        "4d13131c892912eace496dd43a1a02f919b45cd3fb00b4506e13fef856b99ef1"
+      ],
+      [
+        52474324636,
+        "5b88eba09e5230f5b0a4977eda3892aab5929abdf69758b166ef267f7d8f4df7"
+      ],
+      [
+        52476887306,
+        "69f7757e129cd2753640e7ddf67218d860f787b134b32afb581b59ffe6051053"
+      ],
+      [
+        52480786188,
+        "faa89618c69a17b5e359ba15f7c94eeb006c222350aa685585c0d0e845fcba0e"
+      ],
+      [
+        52484304725,
+        "c3a0a1f6d776909aa0508e0bbd4d7295bc24149002f4e2a5f11b5f4146cf76b6"
+      ],
+      [
+        52488412939,
+        "45a0512bf0c764ecac72bfcd3a39b2d5ab8c3fec56b71789ae1314f0343d2873"
+      ],
+      [
+        52489980172,
+        "47321462cea181c9f611a44bdbe740a2a42162a63c27e37cb9013f70575ed79b"
+      ],
+      [
+        52493863697,
+        "f9f762f78a9cc40a593c8b0417d2513f98ea0902896619c7fda2280f75771040"
+      ],
+      [
+        52494419635,
+        "580953f3bbea1903416e8fa552b4a0ad28e30c48a4a448d72f36fce13984ac95"
+      ],
+      [
+        52495102245,
+        "de89cb3e2256d46afb36f6617ab13a400608b55a881101cbc2b4ab2482e9425e"
+      ],
+      [
+        52499508255,
+        "4680ab831b25415e042cae4e18cb7efb284ec9c81e62f50954811837c3ba3be4"
+      ],
+      [
+        52501215864,
+        "9ffdaa4b49422616890e51676e809e68cb0fd056239d626fb560f3f10ec544e6"
+      ],
+      [
+        52503468238,
+        "3c9fabbb97447f751951254dd764fa9ef97077a6897e7fea9b4751b86cff6040"
+      ],
+      [
+        52505002605,
+        "6115bb6f7391126ba51bf31abd25dc582ccdaca3acfba9de6fbbebeeb578426a"
+      ],
+      [
+        52505828443,
+        "e5efd2a304a5cb3bfc59a59146e910bffb4576105094850921f1e3f8e86c8704"
+      ],
+      [
+        52509767938,
+        "c0f9c803da16c8fb0df918ed43bd7d3241dfc9d4199b0d7e66c4c2abb2627977"
+      ],
+      [
+        52510293673,
+        "e6678dc9cd2fc8a932019338b37429c39bc18b507f703b383a85bb5af4b1ba6e"
+      ],
+      [
+        52511781252,
+        "81006b576657ce7120848c209a4a3f8bb42ca0baee31263a839d72b982544508"
+      ],
+      [
+        52513802614,
+        "28aa7e1c3763d98350850866048315f33d85b5e12b35cb984ad719a963e51b3b"
+      ],
+      [
+        52515533929,
+        "4079dd598d0643df4a77d098fdc0253dde5abc74a5b0fa945d01eccd28ecfa09"
+      ],
+      [
+        52516708277,
+        "017f64a99adc12e4cafa3d4be286f6ebcff879d5e47d2249da7f44f1a77ca567"
+      ],
+      [
+        52520342448,
+        "ccc7c69db701594246de6aa8667afc1dc083426c676bca0d2058d9ef7f4f8942"
+      ],
+      [
+        52524807382,
+        "3f81b0c28fbc2f8603ee87bfab0010d146537809b590c1e06c21627bc94811fd"
+      ],
+      [
+        52528488021,
+        "7e94a4b18f0f34b58b551ffc7067e31848e0d450d2b09ddb3834bd0052f9c175"
+      ],
+      [
+        52530069791,
+        "564f48ba94abb2f4dec1403703799e71a888bd79da40cabfe1cad5b2964ad3ee"
+      ],
+      [
+        52533639885,
+        "99288e2d2ff37b2913c9eb3581aea761f086ff200312a900f1b49ff8bb23c182"
+      ],
+      [
+        52534626788,
+        "46f6240bbc851c6b9063c22ac1ae2d6fcb881bce0df695bed66f5b5797c9aefb"
+      ],
+      [
+        52539325694,
+        "e82d868ff06557e84da4c9edf648a18ee150a1bb1d19dfba91f2dba9334a4fd7"
+      ],
+      [
+        52539590836,
+        "b43d07f5f51eefa8231b8fd74299a4ba86c3343eed1a49881660bd1b25d95054"
+      ],
+      [
+        52541102829,
+        "4e0c8be47a535a21424a83679560982d411f0637dd2ff73f7af8075b214772b1"
+      ],
+      [
+        52546412346,
+        "83b5dc9d47d24fba3ed35a0eba058d213eb4aba91182be085aeb33db19fd55fb"
+      ],
+      [
+        52547230545,
+        "b2f682f0ab33ff6fa157c6dccc9b14610ab05745c5ce95a38c11c917c029e731"
+      ],
+      [
+        52552145693,
+        "4687cdd44dd123bd73a847816671168a382d68b289d3e26d4c5e9460a11910cb"
+      ],
+      [
+        52553815240,
+        "69603631c11b7107c7d9f80193845e75a6dcad17ac4e616aae51328eb7b6395d"
+      ],
+      [
+        52555929706,
+        "0135f8872bacd4a29aff5cb472204f417df9c38d74e83cb29928eccc9502c6ad"
+      ],
+      [
+        52560872284,
+        "e8a13262691fe2e524836f2bdd2c4d72ff7b57650989f21ca9a3feee1b70c418"
+      ],
+      [
+        52562615373,
+        "f5b7a2b762458d04c0210ec601a9b81503ee964a25c78af946e1f68621a45f6a"
+      ],
+      [
+        52567618164,
+        "0d5d2b8d7d2b05ef3e54c8baa0addf744915fbe91acb5668287c7bb8807be1cd"
+      ],
+      [
+        52569105108,
+        "7da67f8c310da7d0eb375178e0143ccaca98cec8a317dbe1f11cc196b5e75273"
+      ],
+      [
+        52572569741,
+        "ae0ab28c271e8ce3a08a92b3a5b3c65a4783245c33e7b67fc04e892249ca9d97"
+      ],
+      [
+        52574261056,
+        "b53da11473507b440d2470bdccfc7f183d3f8e1b72c2328cb330d2623c0227ec"
+      ],
+      [
+        52579184786,
+        "e321b5e5b31dd413ef18a07b7aa6b8b07bade76819f2e23c626196cdc76e3641"
+      ],
+      [
+        52580014826,
+        "ed7539f24280111623f08cfd6762aea9044163e91183fb526dcd25f15604a87f"
+      ],
+      [
+        52586160810,
+        "a02889608bb41d8b1a9b45c29cf548c1fded51ab38b7f4b6a57156441f9ad7ad"
+      ],
+      [
+        52588262178,
+        "c5ff2f28784d133b852288bd0a368977fa8137c5f75c0ed7e57389e05e8d2b3b"
+      ]
+    ]
+  },
+  "musik": [
+    {
+      "code": "MU.1.B.1.2c",
+      "titel": "Wer ist da?",
+      "felder": [
+        "wechsel"
+      ]
+    },
+    {
+      "code": "MU.2.B.1.c",
+      "titel": "Rap oder Marsch",
+      "felder": [
+        "auftrag"
+      ]
+    },
+    {
+      "code": "MU.3.B.1.f",
+      "titel": "Der Hut verwandelt sich",
+      "felder": [
+        "wechsel"
+      ]
+    },
+    {
+      "code": "MU.4.C.1.g",
+      "titel": "Wer spielt in der Band?",
+      "felder": [
+        "auftrag"
+      ]
+    },
+    {
+      "code": "MU.5.B.1.d",
+      "titel": "Ein Tanz mit Spiegelbild",
+      "felder": [
+        "beispiel"
+      ]
+    },
+    {
+      "code": "MU.5.C.1.c",
+      "titel": "Drei Teile für die Klasse",
+      "felder": [
+        "beispiel"
+      ]
+    },
+    {
+      "code": "MU.5.C.1.e",
+      "titel": "Was ich tatsächlich gehört habe",
+      "felder": [
+        "beispiel"
+      ]
+    },
+    {
+      "code": "MU.6.B.1.b",
+      "titel": "Punkte auf Wanderschaft",
+      "felder": [
+        "auftrag",
+        "beispiel"
+      ]
+    }
+  ],
+  "sprachen": {
+    "themen": 248,
+    "profile": 4,
+    "stichwörterJeProfil": 62,
+    "hilfen": 496,
+    "änderungenErkannt": 1240
+  },
+  "vorzählung": {
+    "vorher": 2753,
+    "gesamt": 2762,
+    "packages": 2439,
+    "swiftdata": 57,
+    "ui": 266,
+    "sha256": "b6e8e3312aaa2bac87c5ae7d5ecb9a3b19490892563de8768edbf44540164ad1",
+    "eingaben": 214,
+    "offiziellesInventar": false,
+    "swiftAusgeführt": false,
+    "neueTests": [
+      {
+        "definitionSha256": "281b33c1f87c0faaf763fdfafc8e552390663390649291a0ea58c78464a2b2d7",
+        "file": "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.ElternberichtTests.nachUhrsprungKeineVeraltetenWortUndSatztermineImExport",
+        "module": "TaskEngineTests",
+        "name": "nachUhrsprungKeineVeraltetenWortUndSatztermineImExport",
+        "suite": "ElternberichtTests",
+        "testId": "ElternberichtTests.nachUhrsprungKeineVeraltetenWortUndSatztermineImExport"
+      },
+      {
+        "definitionSha256": "2776c5d16dfd6ab0554e371de68fd2ea1b3a893d3d9b01da4f5d5dae61f72937",
+        "file": "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.ElternberichtTests.satzpaarHatErstNachSatzZweiEinenTerminUndVerdecktKeineWortkarte",
+        "module": "TaskEngineTests",
+        "name": "satzpaarHatErstNachSatzZweiEinenTerminUndVerdecktKeineWortkarte",
+        "suite": "ElternberichtTests",
+        "testId": "ElternberichtTests.satzpaarHatErstNachSatzZweiEinenTerminUndVerdecktKeineWortkarte"
+      },
+      {
+        "definitionSha256": "3eb44b20001b96c18973ff75f2b3cea4f9bcb03ea0104904a78601bfc95a1070",
+        "file": "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.ElternberichtTests.vorschauZaehltNurAusfluegeMitBestaetigungUndKurzvergleiche",
+        "module": "TaskEngineTests",
+        "name": "vorschauZaehltNurAusfluegeMitBestaetigungUndKurzvergleiche",
+        "suite": "ElternberichtTests",
+        "testId": "ElternberichtTests.vorschauZaehltNurAusfluegeMitBestaetigungUndKurzvergleiche"
+      },
+      {
+        "definitionSha256": "ebc0b98561a75d279d5e58640c5cb553476706efa18283450cbd9930c2a14d01",
+        "file": "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.ElternberichtTests.worttermineBleibenBeiDerLetztenRichtungUndDemPassendenKanton",
+        "module": "TaskEngineTests",
+        "name": "worttermineBleibenBeiDerLetztenRichtungUndDemPassendenKanton",
+        "suite": "ElternberichtTests",
+        "testId": "ElternberichtTests.worttermineBleibenBeiDerLetztenRichtungUndDemPassendenKanton"
+      },
+      {
+        "definitionSha256": "7ae8a5bdd02ada1a7212a87c212d413295fcfc083c74ae827a2c9f47004a0bf3",
+        "file": "produkt/Packages/Tests/TaskEngineTests/LueckensatzTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.LueckensatzTests.alleKartenthemenSindEindeutigUndLassenDenZweitenSatzOffen",
+        "module": "TaskEngineTests",
+        "name": "alleKartenthemenSindEindeutigUndLassenDenZweitenSatzOffen",
+        "suite": "LueckensatzTests",
+        "testId": "LueckensatzTests.alleKartenthemenSindEindeutigUndLassenDenZweitenSatzOffen"
+      },
+      {
+        "definitionSha256": "f0ce61cdde0a5b8a333cae34b427116c951cb1613b2bd779630a13a647b9c37d",
+        "file": "produkt/Packages/Tests/TaskEngineTests/SatzterminTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.SatzterminTests.satzlistePlantNurFuerAbgeschlossenePaareMitKuenftigerFrist",
+        "module": "TaskEngineTests",
+        "name": "satzlistePlantNurFuerAbgeschlossenePaareMitKuenftigerFrist",
+        "suite": "SatzterminTests",
+        "testId": "SatzterminTests.satzlistePlantNurFuerAbgeschlossenePaareMitKuenftigerFrist"
+      },
+      {
+        "definitionSha256": "910885b37254390b1333c420c46920f5f28cfa60a297c2214325cc25ae958411",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WeiterlernenTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WeiterlernenTests.zweiOffeneSaetzeProSpracheMitThemaUndVerdecktemWortWiederfinden",
+        "module": "TaskEngineTests",
+        "name": "zweiOffeneSaetzeProSpracheMitThemaUndVerdecktemWortWiederfinden",
+        "suite": "WeiterlernenTests",
+        "testId": "WeiterlernenTests.zweiOffeneSaetzeProSpracheMitThemaUndVerdecktemWortWiederfinden"
+      },
+      {
+        "definitionSha256": "23d464aa7c9658c51fc113c21efe62ddaf538361caa6c44cfc139bff59a94e1a",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WiederblickTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WiederblickTests.dreiWegeEinerKarteSagenThemaUndArtOhneKennungAn",
+        "module": "TaskEngineTests",
+        "name": "dreiWegeEinerKarteSagenThemaUndArtOhneKennungAn",
+        "suite": "WiederblickTests",
+        "testId": "WiederblickTests.dreiWegeEinerKarteSagenThemaUndArtOhneKennungAn"
+      },
+      {
+        "definitionSha256": "f3ec6722f3b10928a4123ae7dd35b5fd60aef337fbcd5d7638e19b2d5294fe1a",
+        "file": "produkt/Packages/Tests/TaskEngineTests/WortterminTests.swift",
+        "framework": "swift-testing",
+        "id": "TaskEngineTests.WortterminTests.listeWechseltSekundengenauZurFaelligenRundeJeRichtung",
+        "module": "TaskEngineTests",
+        "name": "listeWechseltSekundengenauZurFaelligenRundeJeRichtung",
+        "suite": "WortterminTests",
+        "testId": "WortterminTests.listeWechseltSekundengenauZurFaelligenRundeJeRichtung"
+      }
+    ]
+  },
+  "gruppen": {
+    "ui": [
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      24,
+      18,
+      17,
+      15
+    ],
+    "swiftdata": [
+      13,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "unverändert": 323
+  },
+  "lokalePrüfung": {
+    "musik": 22,
+    "satzbau": 6,
+    "lückensätze": 5,
+    "sprache": 14,
+    "tageswege": 8,
+    "textinventar": 7,
+    "jahresangaben": 7,
+    "lernzugang": 4,
+    "registrierung": 5,
+    "ipadfolgenMitVorzählungUndNachgebildetenErgebnissen": 138,
+    "sammelprobe": 104
+  },
+  "gesamtPython": 320,
+  "vorlagensummen": {
+    "steuerung/werkzeuge/lernreise/ipadfolgen/vorlagen/start-113d2ad.yml": "141ac12faa3f98b8b6669aa2669107f2aa8bf0d9f8a9a68aa3384e22217b6f59",
+    "steuerung/werkzeuge/lernreise/ipadfolgen/vorlagen/ipad-113d2ad.yml": "c134dac5472a77328421b64cea67200fcb4eede4d27e24b7f606a88ad77a4f24",
+    "steuerung/werkzeuge/lernreise/sammelprobe/vorlagen/lernheft-113d2ad.yml": "804547665e37fc55c4718a2c5aad1be857fdfd94041e357ce264d72781967da8"
+  },
+  "gitAuswahl": {
+    "produkt": 334,
+    "werkzeug": 388,
+    "vorlagen": 72
+  },
+  "aufgabenansicht": [
+    70,
+    951,
+    99
+  ],
+  "reiseheft": 9
+}

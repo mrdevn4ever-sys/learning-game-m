@@ -1,5 +1,27 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Sprachkarten, Musik und Startkontrolle · 30. Dezember 2026
+
+[App 113d2ad](https://github.com/mrdevn4ever-sys/learning-game-m/commit/113d2ad1cb663b0d0b86ab7420d8605f1fd86e2b) · [Änderungen und Prüfungen](sprachkarten-113d2ad.md)
+
+Alle 13 Kriterien sind offen. Die folgenden Beobachtungen stammen aus der Entwicklung.
+
+| Nr. | Befund | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | 110 Musikstationen technisch abgeglichen, acht davon präzisiert. | Fachliche Zuordnung und Tiefe in allen Lernbereichen. |
+| 2 | 248 Sprachthemen und getrennte Angaben zu den nächsten Terminen. | Vollständigkeit der sichtbaren Erklärungen und Rückmeldungen. |
+| 3 | Beim offenen Satzpaar bleibt die Lösungssuche eingeschränkt. | Alle Fälle mit unzureichender Grundlage prüfen. |
+| 4 | 320 lokale Python-Tests bestanden. Zwei Vorzählungen mit 2’762 Definitionen. | Offizielle Messung und alle Pflichtprüfungen am selben Produkt. |
+| 5 | Acht frühere Musikfehler durch Gegenproben erkannt. | Verdeckte Prüfung beider Fehlerrichtungen. |
+| 6 | Gemeinsamer Vorabgleich erkannte 84 archivierte Abweichungen. | Unabhängige Prüfung der tatsächlichen Anzeigen und manipulierter Kandidaten. |
+| 7 | Bisherige Handschrifttests im Inventar erhalten. | Verdeckte Erkennungsprüfung nach Gruppen und am Gerät. |
+| 8 | Vorlesetasten unterscheiden Thema und Aufgabe. | VoiceOver, Bedienungsarten und Audits auf dem iPad. |
+| 9 | Vorschau zählt ohne Erzeugung der Ausflugsantworten. | Wiederherstellung, Löschung, Offlinebetrieb und Migration. |
+| 10 | [Datenfluss](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) ergänzt. | Prüfung von Datenschutz und Kinderkategorie. |
+| 11 | Gemeinsamer Schreibzugang beider Projekte. | Getrennte Berechtigungen und unabhängige Nachprüfung. |
+| 12 | Übungsdaten und Einbettungen verglichen. | Vollständiges Beleginventar für alle Medien und Berichte. |
+| 13 | Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) betrifft einen anderen Stand. | Signierung, interner Upload und abgeschlossene Verarbeitung. |
+
 ## Tagesziele und Ziffern · 30. Dezember 2026
 
 [App 775827c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/775827cc498714f7cfccf4585a687d1f4a9487e7) · [Änderungen und Prüfungen](tagesempfehlung-775827c.md)
