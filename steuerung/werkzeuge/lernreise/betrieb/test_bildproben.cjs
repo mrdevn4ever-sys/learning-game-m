@@ -357,7 +357,7 @@ assert.throws(() => einstiegSimulieren('Quelle'), /Quelle/);
 assert.equal(versuche, 62);
 console.log('EINSTIEG-TEST-V1', einstieg.length, versuche);
 
-// Regulärer Start, die zwei Neustarts und die Bildhilfe. Die gesperrte
+// Regulärer Start und Bildhilfe. Die historischen Neustarts, die gesperrte
 // Zeitpause und die eigenen Zeit- und Speichermessungen bleiben getrennt.
 const heft = readFileSync('produkt/App/ChnobelUITests/ReiseheftUITests.swift', 'utf8');
 const [fälle, betrieb] = heft.split('final class BetriebUITests: XCTestCase {');
@@ -369,7 +369,7 @@ assert.equal(bilder, 2);
 const startfolge = 'print("ChnobelEinstieg1|start")\napp.launch()\napp.prüfeReiseheftStart()';
 const mitHelfer = fälle.split(/\s+@MainActor /).filter(m => m.includes('app.prüfeReiseheftStart()'));
 assert.deepEqual(mitHelfer.map(m => /func (\w+)\(/.exec(m)[1]), [
-    'start', 'testLuzernRouteBelongsToProfileAfterRestart', 'testReadingBookmarkRestoresOwnPage', 'bildstart'
+    'start', 'bildstart'
 ]);
 for (const m of mitHelfer) {
     assert.ok(m.split(/\r?\n/).map(z => z.trim()).join('\n').includes(startfolge));

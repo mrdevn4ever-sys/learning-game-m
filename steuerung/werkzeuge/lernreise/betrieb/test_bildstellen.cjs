@@ -13,7 +13,7 @@ const einstieg = 'final class BetriebUITests: XCTestCase {';
 for (const t of text) assert.equal(t.split(einstieg).length, 2);
 assert.equal(alt.split(einstieg)[1], neu.split(einstieg)[1]);
 const abstand = neu.split(einstieg)[0].split('\n').length - alt.split(einstieg)[0].split('\n').length;
-assert.equal(abstand, option[0] === '--profilstart' ? 92 : option.length === 1 ? 84 : 61);
+assert.equal(abstand, option[0] === '--profilstart' ? 88 : option.length === 1 ? 84 : 61);
 const vorher = bindung(alt), nachher = bindung(neu);
 assert.equal(vorher, true);
 assert.ok(nachher && nachher !== vorher);
@@ -36,7 +36,7 @@ for (const [nr, zeilen] of [[2, [596, 598, 601, 605]],
         const wert = fehlerstelle(nr, { stdout: b, stderr: b }, nachher);
         assert.deepEqual(wert, { zeile: jetzt, prüfschritt: basis.prüfschritt });
         assert.doesNotMatch(JSON.stringify(wert), /PRIVAT|UNBEKANNT/);
-        for (const falsch of [true, false, 61, 84, 92, 'Profilstart', Symbol('Profilstart'), 'Bildanleitung', Symbol('Bildanleitung'), 'Tonanzeige', Symbol('Tonanzeige')]) {
+        for (const falsch of [true, false, 61, 84, 88, 92, 'Profilstart', Symbol('Profilstart'), 'Bildanleitung', Symbol('Bildanleitung'), 'Tonanzeige', Symbol('Tonanzeige')]) {
             assert.equal(fehlerstelle(nr, { stdout: b }, falsch), null);
         }
         assert.equal(fehlerstelle(nr, { stdout: a }, nachher), null);
@@ -56,7 +56,7 @@ if (option[0] === '--profilstart') {
     const start = /^( *)print\("ChnobelEinstieg1\|start"\)\n\1app\.launch\(\)\n\1app\.prüfeReiseheftStart\(\)$/gmu;
     const weiter = /^( *)print\("ChnobelEinstieg1\|start"\)\n\1app\.launch\(\)\n\1app\.prüfeReiseheftStart\(\)(?=\n\1(?:tap|tippe)\("weiterlernen", app\))/gmu;
     const prüfungen = [
-        [neu, start, 4, 'dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613'],
+        [neu, start, 2, 'dad46130fcf6cd35cd13f6b37435504938428f6c0955ef772e2119f2ca467613'],
         [fs.readFileSync(join(ordner, 'LernreiseUITests.swift'), 'utf8'), weiter, 3,
             '21506636ee5b4eeb283d25a61dcd84bd87646969205826cc6b4e98c778ac4a42'],
         [fs.readFileSync(join(ordner, 'LernmaterialUITests.swift'), 'utf8'), weiter, 4,
@@ -76,6 +76,6 @@ if (option[0] === '--profilstart') {
             gegenproben++;
         }
     }
-    assert.equal(gegenproben, 11);
+    assert.equal(gegenproben, 9);
     console.log('HEFTEINSTIEG-V1', ...prüfungen.map(p => p[2]), gegenproben);
 }
