@@ -90,7 +90,21 @@ struct LesestueckTests {
             seite.wechseln(.mitmachen)
             #expect(hörbar() == l.versuchen)
         }
-        let soll = fach == .englisch ? [66, 37, 29, 19, 32, 34, 25, 35] : [79, 38, 29, 18, 30, 32, 27, 39]
+        // Die beiden überarbeiteten Lektionen müssen genau die vorgesehenen
+        // Fremdtexte liefern. Die Summe allein entdeckt keinen Tausch.
+        func zitate(_ text: String) -> [String] {
+            Lesestück.aufteilen(text, fach: fach).filter { $0.fach == fach }.map(\.text)
+        }
+        if fach == .englisch {
+            let farbe = liste.first { $0.id == "englisch-3-farbe-v1" }
+            #expect(zitate(farbe?.beispiel ?? "") == ["«A red ball»", "«A blue bag»"])
+        } else {
+            let menge = liste.first { $0.id == "franzoesisch-5-menge-v1" }
+            let zahlen = ["«Six»", "«seize»", "«dix-sept»", "«Douze»", "«quinze»", "«vingt»"]
+            #expect(zitate(menge?.wissen ?? "") == zahlen)
+            #expect(zitate(menge?.beispiel ?? "") == ["«Douze sacs»", "«Livres»", "«crayons»"])
+        }
+        let soll = fach == .englisch ? [66, 38, 29, 19, 32, 34, 25, 35] : [80, 40, 29, 18, 30, 32, 27, 39]
         #expect(anzahl == soll)
     }
 

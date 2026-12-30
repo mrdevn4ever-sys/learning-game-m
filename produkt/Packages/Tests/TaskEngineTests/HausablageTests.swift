@@ -51,9 +51,21 @@ struct HausablageTests {
             #expect(frei.tageskopie(neueFassung: wahl, ort: .bern, stufe: 1) == nil)
             #expect(frei.tageskopie(neueFassung: wahl, ort: .luzern, stufe: 2) == nil)
         }
+        // Das Ziel allein schaltet das aktive Bildprofil nicht um.
+        await #expect(throws: Hausablage.Fehler.profil) { try await queue.hausblatt(anderes) }
+        var zeichen = Reisezeichen()
+        zeichen.profil = .hase
+        try zeichen.speichern(in: basis)
         let fremd = try await queue.hausblatt(anderes)
+        #expect(fremd.blatt == nil && !fremd.beschädigt)
+        await #expect(throws: Hausablage.Fehler.profil) { try await queue.hausblatt(ziel) }
+        await #expect(throws: Hausablage.Fehler.profil) {
+            try await queue.hausblatt(ziel, ersetzen: nil, nach: neu)
+        }
+        zeichen.profil = .fuchs
+        try zeichen.speichern(in: basis)
         let haus = try await queue.hausblatt(ort(basis))
-        #expect(fremd.blatt == nil && haus.blatt == nil)
+        #expect(haus.blatt == nil && !haus.beschädigt)
         let gleich = try await queue.hausblatt(ziel)
         #expect(gleich.blatt == text)
         let weg = try await queue.hausblatt(ziel, ersetzen: nil, nach: gleich)
