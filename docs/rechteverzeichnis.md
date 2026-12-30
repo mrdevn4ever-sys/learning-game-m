@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
+
+[Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Umfang](lehrplan/hauszeichnung-35f0e12.md)
+
+Die Bedienhinweise und die Beispieltexte für das Hausblatt sind eigene Texte. Die beiden Pfeile arrow.uturn.backward und arrow.uturn.forward werden über SwiftUI angezeigt. Die Tests erzeugen die Linien erst durch Gesten. Keine mitgelieferten Kinderzeichnungen oder zusätzlichen Schrift-, Ton- oder Bilddateien.
+
 ## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
 
 [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Umfang](lehrplan/themenwahl-5ce61a6.md)

@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
+
+[Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](../lehrplan/hauszeichnung-35f0e12.md)
+
+Rückgenommene Striche liegen im Arbeitsspeicher der offenen Ansicht. Zuklappen behält sie für die Rückkehr. Ein neuer Strich verwirft den zurückgenommenen Teil. Leeren, Blattwechsel und Laden bauen die Strichliste neu auf. Die Ablage erhält weiterhin nur das sichtbare Bild im bisherigen Feld des Hausblatts. Die Korrektur ergänzt weder Lernereignisse noch einen Text aus Handschrifterkennung. Das Verhalten bei Unterbrechung und Profilwechsel ist am Gerät zu prüfen.
+
 ## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
 
 [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](../lehrplan/themenwahl-5ce61a6.md)

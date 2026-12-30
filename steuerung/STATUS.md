@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
+
+[Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](../docs/lehrplan/hauszeichnung-35f0e12.md)
+
+Wenn eine Zeichnung zu gross wird, kann das Kind jetzt den letzten Strich zurücknehmen. Die beiden Texte und der Auftrag bleiben erhalten. Das gilt auch nach dem Öffnen eines gespeicherten Bilds.
+
+[2’156 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647217051/job/162923374862) und [94 Prüfungen der Geräteabläufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647517945/job/162924399307) bestanden. Die 312 Apple-Fälle sind zugeordnet. Am selben Stand fehlen die tatsächliche Geräteprüfung, die unabhängige Abnahme und ein signierter und verarbeiteter interner TestFlight-Build.
+
 ## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
 
 [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](../docs/lehrplan/themenwahl-5ce61a6.md)

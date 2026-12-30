@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
+
+[Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](hauszeichnung-35f0e12.md)
+
+Ein eigener Strich darf unabhängig von Auftrag und beiden Texten zurückgenommen werden. Die [Modellprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647217051/job/162923374862) vergleicht alle 7’776 Folgen von fünf Schritten mit einer zweiten Darstellung. Zwei Ablageprüfungen verwenden synthetische Daten. Für den [Geräteplan](ipadfolgen-35f0e12.json) bleiben 54 native und 258 Bedienfälle offen. Der [Abgleich](auftragsabgleich-35f0e12.json) erfasst 64 Jahresaufträge in elf Bereichen und je 25 Nachfolgekarten für Luzern und das deutschsprachige Bern. Die fachliche Tiefe und alle 13 Kriterien brauchen eine unabhängige Abnahme.
+
 ## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
 
 [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](themenwahl-5ce61a6.md)

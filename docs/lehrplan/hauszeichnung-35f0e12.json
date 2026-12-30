@@ -1,0 +1,159 @@
+{
+  "produkt": "35f0e128b97c99cc948d54427aaf74481c6981d9",
+  "baum": "d5d7a2c8bd433996560e4beb1d59d65f08d417cd",
+  "inventar": "d92cce35cf3dc77f11e931a0dca4a810bbba08d80f2d49d2292535bcb043ed42",
+  "werkzeuge": "0812e697de9f81188bc87b89e491c5ef2bfd6cb9",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647217051/job/162923374862",
+      "tests": 2156,
+      "suiten": 198
+    },
+    "zeichnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647217051/job/162923374862",
+      "modelltestsNeu": 6,
+      "aktionsfolgen": 7776,
+      "aktionenProFolge": 5,
+      "ablageprüfungenNeu": 2,
+      "ablagedaten": "Synthetische Bytes",
+      "pencilKitAusgeführt": false
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647217051/job/162923375249",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647217051/job/162923374862",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647517945/job/162924399307",
+      "werkzeugtests": 94,
+      "nativ": 54,
+      "ui": 258,
+      "appleGesamtlaufAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647517945/job/162924399776",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52647517945/job/162924399307",
+      "bezug": "auftragsabgleich-35f0e12.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "a47a9982a988928c6bd3ca2143e2d9eaf85d19cd",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/162754321203",
+      "fehler": [
+        "Skizzenfläche nach dem Öffnen nicht gefunden"
+      ],
+      "zeilen": [
+        911
+      ],
+      "erfolgreichLautKonsole": 20,
+      "abnahme": false
+    },
+    {
+      "produkt": "ca10299af3fb08d078a3a271890c3bb161841e20",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870/job/161576260036",
+      "ausgeführt": 210,
+      "erfolgreich": 200,
+      "übersprungen": 0,
+      "fehler": [
+        {
+          "fall": "LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern",
+          "zeileAlt": 111,
+          "stelle": "Bildhinweis nach Kantonswechsel",
+          "aktuelleMethodeAbZeile": 906,
+          "zusätzlichInEinzelprobe": true
+        },
+        {
+          "fall": "LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          "zeileAlt": 775,
+          "stelle": "Skizzenfeld nach Öffnen",
+          "aktuelleMethodeAbZeile": 2172,
+          "zusätzlichInEinzelprobe": true
+        },
+        {
+          "fall": "LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+          "zeileAlt": 1686,
+          "stelle": "Deutschaufgabe beim Wiederaufruf",
+          "aktuelleMethodeAbZeile": 4111,
+          "zusätzlichInEinzelprobe": true
+        },
+        {
+          "fall": "LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild",
+          "zeileAlt": 975,
+          "stelle": "Dunkelblau als aktuelle Farbe",
+          "aktuelleMethodeAbZeile": 2531,
+          "zusätzlichInEinzelprobe": false
+        },
+        {
+          "fall": "LernmaterialUITests/testSameEnvelopeWithAChangedPlan",
+          "zeileAlt": 2104,
+          "stelle": "Feld im Bauplan",
+          "aktuelleMethodeAbZeile": 5833,
+          "zusätzlichInEinzelprobe": false
+        },
+        {
+          "fall": "LernmaterialUITests/testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe",
+          "zeileAlt": 1858,
+          "stelle": "Themenfilter zur Schweiz",
+          "aktuelleMethodeAbZeile": 4488,
+          "zusätzlichInEinzelprobe": false
+        },
+        {
+          "fall": "LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+          "zeileAlt": 1719,
+          "stelle": "Leere Wiederholungsliste",
+          "aktuelleMethodeAbZeile": 4162,
+          "zusätzlichInEinzelprobe": true
+        },
+        {
+          "fall": "LernmaterialUITests/testWeiterBildwahlNurImPassendenKantonNachNeustart",
+          "zeileAlt": 162,
+          "stelle": "Bildhinweis nach Sprachwahl",
+          "aktuelleMethodeAbZeile": 970,
+          "zusätzlichInEinzelprobe": false
+        },
+        {
+          "fall": "LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+          "zeileAlt": 649,
+          "stelle": "Quelle zum Mondbeispiel",
+          "aktuelleMethodeAbZeile": 1762,
+          "zusätzlichInEinzelprobe": true
+        },
+        {
+          "fall": "LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch",
+          "zeileAlt": 67,
+          "stelle": "Antwort bei der ersten Fahrt",
+          "aktuelleMethodeAbZeile": 50,
+          "zusätzlichInEinzelprobe": true
+        }
+      ],
+      "abnahme": false
+    }
+  ]
+}

@@ -2,6 +2,16 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
+
+[Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](hauszeichnung-35f0e12.md)
+
+1. Das Hausblatt im schmalen Fenster mit grosser Schrift und mit VoiceOver öffnen. «Mein erster Weg» ausfüllen, die Tastatur schliessen und «Meine Skizze öffnen» wählen. Die Fläche muss ohne Wischen erreichbar sein. Genau ein Element mit «Platz für deine eigene Skizze» muss «Leeres Blatt» melden.
+2. Einen Kreis und eine Trennlinie mit Finger oder Stift zeichnen. Bei zwei Strichen einen zurücknehmen. Zuklappen, «Mein zweiter Weg» ausfüllen und wieder öffnen. Die Linie wiederherstellen. Nur der Kreis und die Linie dürfen betroffen sein.
+3. Nach erneuter Rücknahme eine andere Linie ziehen. Die alte Richtung darf nicht wiederherstellbar sein. Bis zum leeren Bild zurückgehen, einen Strich wiederherstellen und «Skizze entfernen» erst abbrechen, dann bestätigen. Beide Texte müssen erhalten bleiben.
+4. Ein Bild mit zwei Strichen speichern, die App neu öffnen und das Blatt ausdrücklich laden. Einzeln zurücknehmen und zum gespeicherten Zustand zurückkehren. «Speichern» muss jetzt wieder inaktiv sein. Nach dem Wechsel auf ein leeres Blatt darf kein Strich zurückkehren.
+5. Während einer Eingabe unterbrechen, zurückkehren und danach das Profil wechseln. Auf dem anderen Blatt dürfen weder Striche noch Rücknahmen des ersten Blatts erscheinen. Das letzte gespeicherte Blatt bei zu grossem Bild und bei unterbrochener Ablage erneut kontrollieren.
+
 ## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
 
 [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](themenwahl-5ce61a6.md)

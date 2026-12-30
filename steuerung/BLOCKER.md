@@ -1,5 +1,13 @@
 # Blocker
 
+## Einzelne Striche auf dem Hausblatt korrigieren · 30. Dezember 2026
+
+[Produkt 35f0e12](https://github.com/mrdevn4ever-sys/learning-game-m/commit/35f0e128b97c99cc948d54427aaf74481c6981d9) · [Prüfergebnisse](../docs/lehrplan/hauszeichnung-35f0e12.md)
+
+Der [inzwischen abgeschlossene Lauf von ca10299](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52249203870/job/161576260036) meldet 200 bestandene und zehn fehlgeschlagene Prüfungen. Das Warten auf die Hausaufgabenskizze scheiterte dort in Zeile 775 und [bei a47a998](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52312598265/job/162754321203) in Zeile 911. Auch der [gemeldete Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) bleibt als Fehler dokumentiert. Eine gemeinsame Ursache ist nicht nachgewiesen. Die zehn Methoden sind im aktuellen Produkt weiter vorhanden. Die Rahmenkennung und die neue Bedienung müssen sich mit PencilKit und VoiceOver bewähren. Beim letzten Abruf waren noch 17 ältere Apple-Läufe offen. Für diesen Stand wurde kein weiterer in die Warteschlange gestellt.
+
+Der Hauptzweig bleibt geschützt. Die vier Pflichtprüfungen einschliesslich der Integrationssperre wegen der drei archivierten Fehlbefunde bleiben bestehen. Schutzdetails lieferten HTTP 403, die Abfragen zur Umgebung release-internal und zur Liste der Schlüsselnamen HTTP 400. Ein Signierzugriff ist damit unbestätigt. Kein Upload.
+
 ## Themen wiederfinden und Wiederholungen planen · 30. Dezember 2026
 
 [Produkt 5ce61a6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/5ce61a66245d4680a2e964c5b211b7d4fd41dc84) · [Prüfergebnisse](../docs/lehrplan/themenwahl-5ce61a6.md)
