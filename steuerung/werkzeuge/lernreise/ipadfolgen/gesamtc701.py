@@ -32,7 +32,7 @@ def prüfe():
                       "HausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen")}, "Fünf Auszüge")
     plan = verteilen(inventory())
     ui = {r["id"]: i for i, f in enumerate(plan, 1) for r in expected_rows(f["ui"])}
-    verlange(len(ui) == 258 and len(plan) == 11 and set(a) <= set(ui), "Oberfläche")
+    verlange(len(ui) == 260 and len(plan) == 11 and set(a) <= set(ui), "Oberfläche")
     for k, wert in sorted(a.items()):
         if wert != "passed":
             print("VORLAUF-C701 " + json.dumps({"id": k, "teil": ui[k], "alt": wert,

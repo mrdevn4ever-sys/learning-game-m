@@ -1,6 +1,6 @@
 # Sechs Fensterbilder zum Ausprobieren
 
-[Zur Werkmappe](gestalten-entdecken.md) · [Zu den Aufgaben der App](https://github.com/mrdevn4ever-sys/learning-game-m/blob/35f0e128b97c99cc948d54427aaf74481c6981d9/produkt/Packages/Sources/TaskEngine/Kontrasttafel.swift)
+[Zur Werkmappe](gestalten-entdecken.md) · [Zu den Aufgaben der App](https://github.com/mrdevn4ever-sys/learning-game-m/blob/4d66fdfdaedb772c58e338cf866154859ee6f1bb/produkt/Packages/Sources/TaskEngine/Kontrasttafel.swift)
 
 ## So geht es
 

@@ -1,9 +1,9 @@
 'use strict';
 
-// Einundzwanzig einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
+// 25 einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
 // Ausgabe ohne Gerätemerkmale, Textinhalte, Pfade oder Xcode-Rohprotokoll.
 const { einzeltest } = require('./simulator.cjs');
-const { existsSync, readFileSync } = require('node:fs');
+const { existsSync, readFileSync, writeSync } = require('node:fs');
 const { spawnSync } = require('node:child_process');
 const { join } = require('node:path');
 
@@ -28,7 +28,11 @@ const proben = [
     'LernmaterialUITests/testHausKurzaufgabeMitFachwechselUndFrischemBlatt',
     'LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema',
     'LernmaterialUITests/testHausSkizzeStricheUndTextGetrenntBerichtigen',
-    'LernmaterialUITests/testHausSkizzeNachSpeichernWiederOeffnen'
+    'LernmaterialUITests/testHausSkizzeNachSpeichernWiederOeffnen',
+    'LernmaterialUITests/testKontrastUrteilErstZumGeaendertenBild',
+    'LernmaterialUITests/testSameEnvelopeWithAChangedPlan',
+    'LernmaterialUITests/testSchweizerThemenfilternOhneSuchwortMitEigenerAufgabe',
+    'LernmaterialUITests/testWeiterBildwahlNurImPassendenKantonNachNeustart'
 ].map(t => 'ChnobelUITests/' + t);
 
 // Gleiche Grenze wie im vollständigen iPad-Abgleich. Kinder eines
@@ -108,9 +112,9 @@ function befehl(programm, args, timeout) {
     return spawnSync(programm, args, { encoding: 'utf8', timeout, maxBuffer: 64 * 1024 * 1024 });
 }
 
-function ausführen(sha, temp, ziel, aufruf) {
-    // 21 Einzelproben mit je zwei Auswertungen und vier Git-Aufrufe
-    // ergeben zusammen 240 Minuten und 40 Sekunden Prozessbudget.
+function ausführen(sha, temp, ziel, aufruf, melden = () => {}) {
+    // 25 Einzelproben mit je zwei Auswertungen und vier Git-Aufrufe
+    // ergeben zusammen 286 Minuten Prozessbudget.
     function start(programm, args) {
         return aufruf(programm, args, programm === 'xcodebuild' ? 600000 : 40000);
     }
@@ -146,6 +150,9 @@ function ausführen(sha, temp, ziel, aufruf) {
         if (existsSync(pfad)) throw new Error('Bündel schon vorhanden');
         const eintrag = { fall, bestanden: false, schritt: 'xcodebuild', zeilen: [] };
         resultate.push(eintrag);
+        // Vor dem Schlussabgleich nur die Position und den letzten
+        // Arbeitsschritt melden. Bei einem Abbruch gibt es kein Urteil.
+        melden({ position: nr + 1, schritt: 'start' });
         try {
             const antwort = start('xcodebuild', ['-project', 'produkt/App/Chnobel.xcodeproj', '-scheme', 'Chnobel',
                 '-destination', 'platform=iOS Simulator,id=' + ziel, '-derivedDataPath', join(temp, 'DerivedData'),
@@ -166,19 +173,22 @@ function ausführen(sha, temp, ziel, aufruf) {
             eintrag.bestanden = !eintrag.zuordnungUnklar && !eintrag.startzeilen &&
                 eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle 21
+            // Nur der feste Schrittname gelangt in den Bericht. Alle 25
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
+        } finally {
+            melden({ position: nr + 1, schritt: eintrag.schritt });
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 21 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === 25 && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 
 module.exports = { proben, prüfen, zeilen, ausführen };
 if (require.main === module) {
     try {
-        const r = ausführen(process.argv[2], process.env.RUNNER_TEMP, process.env.IPAD_ID, befehl);
+        const r = ausführen(process.argv[2], process.env.RUNNER_TEMP, process.env.IPAD_ID, befehl,
+            m => writeSync(1, 'BILDWEG-STAND-V1 ' + JSON.stringify(m) + '\n'));
         console.log('BILDPROBEN-V1', JSON.stringify(r));
         if (!r.bestanden) process.exitCode = 1;
     } catch {

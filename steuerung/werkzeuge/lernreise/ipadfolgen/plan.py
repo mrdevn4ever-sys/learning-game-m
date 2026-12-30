@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "35f0e128b97c99cc948d54427aaf74481c6981d9"
-INVENTAR = "d92cce35cf3dc77f11e931a0dca4a810bbba08d80f2d49d2292535bcb043ed42"
-ANZAHL = {"packages": 2156, "swiftdata": 54, "ui": 258}
+STAND = "4d66fdfdaedb772c58e338cf866154859ee6f1bb"
+INVENTAR = "e05c7e20d11db3af389a2c2fc7b51fccf3f80f7424ce494d137cf53db0219b33"
+ANZAHL = {"packages": 2165, "swiftdata": 54, "ui": 260}
 BISHER = 9
 FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
@@ -96,6 +96,10 @@ FACHWAHL = (
 HAUSSKIZZEN = (
     "ChnobelUITests.LernmaterialUITests.testHausSkizzeStricheUndTextGetrenntBerichtigen",
     "ChnobelUITests.LernmaterialUITests.testHausSkizzeNachSpeichernWiederOeffnen",
+)
+RUECKWEGE = (
+    "ChnobelUITests.LernmaterialUITests.testSchweizerThemenwechselUndRueckkehrZurFrage",
+    "ChnobelUITests.LernmaterialUITests.testBauplanErsteWahlUndRueckkehrZumFeld",
 )
 HEFTSTART = (
     "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
@@ -253,8 +257,12 @@ def verteilen(daten):
     verlange(len(HAUSSKIZZEN) == len(set(HAUSSKIZZEN)) == 2
              and Counter(r["id"] for r in skizzen) == Counter(HAUSSKIZZEN),
              "Hausskizzen unvollständig oder doppelt")
+    rueckwege = [r for r in soll["ui"] if r["id"] in RUECKWEGE]
+    verlange(len(RUECKWEGE) == len(set(RUECKWEGE)) == 2
+             and Counter(r["id"] for r in rueckwege) == Counter(RUECKWEGE),
+             "Rückwege unvollständig oder doppelt")
     gebundene_ui = (sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
-                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder + fachwahl + skizzen)
+                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder + fachwahl + skizzen + rueckwege)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
@@ -282,7 +290,7 @@ def verteilen(daten):
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
     grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
               - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE)
-              - len(SCHREIBSTART) - len(ZAEHLBILDER) - len(FACHWAHL) - len(HAUSSKIZZEN) + BISHER - 1) // BISHER
+              - len(SCHREIBSTART) - len(ZAEHLBILDER) - len(FACHWAHL) - len(HAUSSKIZZEN) - len(RUECKWEGE) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -349,6 +357,10 @@ def verteilen(daten):
     for i, name in enumerate(HAUSSKIZZEN, BISHER):
         verlange(len(folgen[i]["ui"]) == 20, "Bisherige Belegung vor den Hausskizzen")
         folgen[i]["ui"].append(next(r for r in skizzen if r["id"] == name))
+    # Die bisherigen 312 Fälle bleiben in derselben Folge.
+    for i, name in enumerate(RUECKWEGE, BISHER):
+        verlange(len(folgen[i]["ui"]) == 21, "Bisherige Belegung vor den Rückwegen")
+        folgen[i]["ui"].append(next(r for r in rueckwege if r["id"] == name))
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
@@ -366,8 +378,8 @@ def filterliste(folge):
         zeilen = expected_rows(folge[g])
         if g == "ui":
             # Die Definitionen bleiben nach Kennung sortiert. Nur der Filter hängt
-            # die Hausskizzen an die unveränderte Reihenfolge der bisherigen Fälle.
-            paare = (RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, FACHWAHL, HAUSSKIZZEN)
+            # die Rückwege an die unveränderte Reihenfolge der bisherigen Fälle.
+            paare = (RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, FACHWAHL, HAUSSKIZZEN, RUECKWEGE)
             nachrang = {name: rang for rang, paar in enumerate(paare, 1) for name in paar}
             zeilen = sorted(zeilen, key=lambda r: nachrang.get(r["id"], 0))
         if g == "swiftdata" and all(not r["suite"] for r in zeilen):
