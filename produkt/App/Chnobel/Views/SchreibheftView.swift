@@ -261,58 +261,62 @@ struct SchreibheftView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    Text("Entwerfen und überarbeiten").font(.title2.bold())
-                    Text("Nur auf diesem Gerät. Ein Blatt für dein Bildprofil. Wer dieses Profil öffnet, kann den Text lesen. Lass persönliche Angaben weg. Die Texte kommen nicht in den Bericht.")
-                    if stand == nil && !arbeitet {
-                        Button("Speicherstand neu prüfen") { Task { await prüfen() } }
-                            .accessibilityIdentifier("schreibheft-erneut")
+            ScrollViewReader { liste in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text("Entwerfen und überarbeiten").font(.title2.bold())
+                        Text("Nur auf diesem Gerät. Ein Blatt für dein Bildprofil. Wer dieses Profil öffnet, kann den Text lesen. Lass persönliche Angaben weg. Die Texte kommen nicht in den Bericht.")
+                        if stand == nil && !arbeitet {
+                            Button("Speicherstand neu prüfen") { Task { await prüfen() } }
+                                .accessibilityIdentifier("schreibheft-erneut")
+                        }
+                        if let gesichert = stand?.blatt {
+                            Button("Gesichertes Blatt öffnen · " + bezeichnung(gesichert)) {
+                                if geändert { wunsch = .laden } else { laden(gesichert) }
+                            }.accessibilityIdentifier("schreibheft-laden")
+                        } else if stand?.beschädigt == true {
+                            Text("Das gespeicherte Blatt ist nicht lesbar. Es lässt sich nur löschen.")
+                        }
+                        Text(bezeichnung(text)).font(.headline)
+                            .accessibilityIdentifier("schreibheft-klasse")
+                        if let s = Lernstation.finden(text.auftrag) {
+                            Text(s.auftrag)
+                            if !s.hörtext, let impuls = s.impuls { Text(impuls).italic() }
+                        }
+                        feld("Erste Fassung", $text.weg, 1)
+                        if text.hinweis == nil && !text.weg.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && text.fassung.isEmpty {
+                            Button("Eine Kopie überarbeiten") {
+                                text.fassung = text.weg
+                                fokus = 2
+                            }.accessibilityIdentifier("schreibheft-kopie")
+                        }
+                        feld("Neue Fassung", $text.fassung, 2)
+                        if let vergleich = text.vergleich {
+                            Text(vergleich).accessibilityIdentifier("schreibheft-vergleich")
+                            FassungenView(blatt: text, kennung: "schreibheft", liste: liste, blattID: blattID) {
+                                fokus = nil
+                            }.id(blattID)
+                        }
+                        if leer || text.hinweis == nil {
+                            DisclosureGroup("Eine Meinung begründen", isExpanded: $plan) {
+                                VStack(alignment: .leading, spacing: 12) {
+                                    Text("Schreibe deine Meinung, deinen Grund und ein Beispiel auf je eine Zeile. Ich vergleiche nur die Zeilen. Du prüfst, ob die Gedanken zusammenpassen.")
+                                    ForEach(Schreibplan.prüfen(text.fassung.isEmpty ? text.weg : text.fassung), id: \.self) { s in
+                                        Text(s)
+                                    }
+                                }.padding(.vertical, 10)
+                            }.accessibilityIdentifier("schreibheft-plan")
+                        }
+                        if !leer, let grund = text.hinweis { Text(grund.text) }
+                        if geändert { Text("Änderungen noch nicht gesichert.").font(.callout.bold()) }
+                        if vorhanden {
+                            Button("Gesichertes Blatt löschen", role: .destructive) { wunsch = .löschen }
+                                .accessibilityIdentifier("schreibheft-loeschen")
+                        }
                     }
-                    if let gesichert = stand?.blatt {
-                        Button("Gesichertes Blatt öffnen · " + bezeichnung(gesichert)) {
-                            if geändert { wunsch = .laden } else { laden(gesichert) }
-                        }.accessibilityIdentifier("schreibheft-laden")
-                    } else if stand?.beschädigt == true {
-                        Text("Das gespeicherte Blatt ist nicht lesbar. Es lässt sich nur löschen.")
-                    }
-                    Text(bezeichnung(text)).font(.headline)
-                        .accessibilityIdentifier("schreibheft-klasse")
-                    if let s = Lernstation.finden(text.auftrag) {
-                        Text(s.auftrag)
-                        if !s.hörtext, let impuls = s.impuls { Text(impuls).italic() }
-                    }
-                    feld("Erste Fassung", $text.weg, 1)
-                    if text.hinweis == nil && !text.weg.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && text.fassung.isEmpty {
-                        Button("Eine Kopie überarbeiten") {
-                            text.fassung = text.weg
-                            fokus = 2
-                        }.accessibilityIdentifier("schreibheft-kopie")
-                    }
-                    feld("Neue Fassung", $text.fassung, 2)
-                    if let vergleich = text.vergleich {
-                        Text(vergleich).accessibilityIdentifier("schreibheft-vergleich")
-                        FassungenView(blatt: text, kennung: "schreibheft") { fokus = nil }
-                    }
-                    if leer || text.hinweis == nil {
-                        DisclosureGroup("Eine Meinung begründen", isExpanded: $plan) {
-                            VStack(alignment: .leading, spacing: 12) {
-                                Text("Schreibe deine Meinung, deinen Grund und ein Beispiel auf je eine Zeile. Ich vergleiche nur die Zeilen. Du prüfst, ob die Gedanken zusammenpassen.")
-                                ForEach(Schreibplan.prüfen(text.fassung.isEmpty ? text.weg : text.fassung), id: \.self) { s in
-                                    Text(s)
-                                }
-                            }.padding(.vertical, 10)
-                        }.accessibilityIdentifier("schreibheft-plan")
-                    }
-                    if !leer, let grund = text.hinweis { Text(grund.text) }
-                    if geändert { Text("Änderungen noch nicht gesichert.").font(.callout.bold()) }
-                    if vorhanden {
-                        Button("Gesichertes Blatt löschen", role: .destructive) { wunsch = .löschen }
-                            .accessibilityIdentifier("schreibheft-loeschen")
-                    }
+                    .buttonStyle(.bordered).controlSize(.large)
+                    .frame(maxWidth: 680, alignment: .leading).padding(20)
                 }
-                .buttonStyle(.bordered).controlSize(.large)
-                .frame(maxWidth: 680, alignment: .leading).padding(20)
             }
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle("Schreibheft")
@@ -461,6 +465,8 @@ struct SchreibheftView: View {
 struct FassungenView: View {
     let blatt: Hausblatt
     let kennung: String
+    let liste: ScrollViewProxy
+    let blattID: UUID
     let tastaturSchliessen: () -> Void
     @State private var offen = false
     @State private var index = 0
@@ -475,17 +481,27 @@ struct FassungenView: View {
             Button {
                 guard phase == .active else { return }
                 tastaturSchliessen()
+                if probe != nil {
+                    zurückZurStelle()
+                    return
+                }
                 index = 0
                 beispiel = false
                 probe = nil
                 übungsfokus = nil
                 offen.toggle()
             } label: {
-                Label(offen ? "Vergleich schliessen" : "Änderungen ansehen",
-                      systemImage: offen ? "chevron.up" : "text.magnifyingglass")
+                Label(probe != nil ? "Zurück zu meiner Stelle" : (offen ? "Vergleich schliessen" : "Änderungen ansehen"),
+                      systemImage: probe != nil ? "arrow.uturn.backward" : (offen ? "chevron.up" : "text.magnifyingglass"))
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             }.accessibilityIdentifier(kennung + "-aenderungen")
-            if offen, phase == .active, let v = blatt.änderungen {
+            if offen, phase == .active, let probe {
+                übung(probe)
+                Zielton(text: probe.hörtext, fach: .deutsch, freigegeben: true,
+                        kennung: kennung + "-probe-ton", bezeichnung: "Übung") {}
+                Button("Zurück zu meiner Stelle") { zurückZurStelle() }
+                    .accessibilityIdentifier(kennung + "-probe-zurueck")
+            } else if offen, phase == .active, let v = blatt.änderungen {
                 if v.stellen.indices.contains(index) {
                     stelle(v.stellen[index], gesamt: v.stellen.count)
                 } else if v.stellen.isEmpty {
@@ -500,8 +516,19 @@ struct FassungenView: View {
         }
         .buttonStyle(.bordered)
         .onChange(of: blatt) { zuklappen() }
+        .onChange(of: probe?.jung) {
+            guard offen, phase == .active else { return }
+            liste.scrollTo(blattID, anchor: .top)
+            if probe != nil { übungsfokus = .anfang } else { hier = true }
+        }
         .onChange(of: phase) { if phase != .active { zuklappen() } }
         .onDisappear { zuklappen() }
+    }
+
+    private func zurückZurStelle() {
+        guard phase == .active else { return }
+        probe = nil
+        übungsfokus = nil
     }
 
     private func zuklappen() {
@@ -530,24 +557,13 @@ struct FassungenView: View {
         Button {
             guard phase == .active else { return }
             tastaturSchliessen()
-            if probe == nil {
-                probe = Änderungsprobe(art: s.art, klasse: blatt.klasse)
-                übungsfokus = .anfang
-            } else {
-                probe = nil
-                hier = true
-            }
+            probe = Änderungsprobe(art: s.art, klasse: blatt.klasse)
         } label: {
-            Label(probe == nil ? "Selbst ausprobieren" : "Zurück zu meiner Stelle",
-                  systemImage: probe == nil ? "rectangle.on.rectangle" : "arrow.uturn.backward")
+            Label("Selbst ausprobieren", systemImage: "rectangle.on.rectangle")
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }.accessibilityIdentifier(kennung + "-probe")
-        if let probe {
-            übung(probe)
-        }
-        let hinweis = s.hörtext + (beispiel ? " " + s.art.beispiel : "") + (blatt.schlüssel.map { " " + $0.überarbeiten } ?? "")
-        Zielton(text: probe?.hörtext ?? hinweis, fach: .deutsch, freigegeben: true,
-                kennung: kennung + "-hinweis-ton", bezeichnung: probe == nil ? nil : "Übung") {}
+        let hilfe = s.hörtext + (beispiel ? " " + s.art.beispiel : "") + (blatt.schlüssel.map { " " + $0.überarbeiten } ?? "")
+        Zielton(text: hilfe, fach: .deutsch, freigegeben: true, kennung: kennung + "-hinweis-ton") {}
             .id(index)
         if gesamt > 1 {
             Button("Vorige Stelle") { wechseln(index - 1) }
@@ -600,10 +616,9 @@ struct FassungenView: View {
                 Text(vergleich).accessibilityIdentifier(kennung + "-probe-grund")
                 Text("Und bei dir?").font(.headline)
                 Text(weiter).accessibilityIdentifier(kennung + "-probe-weiter")
-                Button("Ein anderes Beispiel") {
+                Button(p.jung ? "Kniffligeres Beispiel ausprobieren" : "Einfacheres Beispiel ausprobieren") {
                     guard phase == .active, probe == p, let neu = p.anderesBeispiel() else { return }
                     probe = neu
-                    übungsfokus = .anfang
                 }.accessibilityIdentifier(kennung + "-probe-wechsel")
             } else {
                 if p.hilfen < 2 {

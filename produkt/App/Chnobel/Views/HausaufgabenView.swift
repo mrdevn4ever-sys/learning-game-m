@@ -94,7 +94,7 @@ struct HausaufgabenView: View {
                     auftrag
                     ziel
                     themenwahl
-                    entwürfe
+                    entwürfe(liste)
                     sichern
                 }
                 .onAppear { sichtbar = true }
@@ -555,7 +555,7 @@ struct HausaufgabenView: View {
             .accessibilityHint(Text("Bis \(grenze) Zeichen."))
     }
 
-    private var entwürfe: some View {
+    private func entwürfe(_ liste: ScrollViewProxy) -> some View {
         Section {
             feld("Mein erster Weg", $blatt.weg, "haus-weg", 600)
             Button {
@@ -599,7 +599,7 @@ struct HausaufgabenView: View {
             feld("Mein zweiter Weg", $blatt.fassung, "haus-fassung", 600)
             if let vergleich = blatt.vergleich {
                 Text(vergleich).accessibilityIdentifier("haus-vergleich")
-                FassungenView(blatt: blatt, kennung: "haus") { schreibt = nil }.id(blattID)
+                FassungenView(blatt: blatt, kennung: "haus", liste: liste, blattID: blattID) { schreibt = nil }.id(blattID)
             }
             if let schutz = blatt.hinweis, schutz != .leer {
                 Text(schutz.text).accessibilityIdentifier("haus-entwurf-schutz")
