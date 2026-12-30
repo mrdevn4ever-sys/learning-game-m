@@ -5,6 +5,18 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
+
+[Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../docs/lehrplan/lernwegwechsel-d8ce758.md)
+
+[2’343 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52698642413/job/163092396603) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52698872073/job/163093157013) bestanden. Wer eine Antwort auswählt und erst danach den Tipp öffnet, hat beim Prüfen dieselben sichtbaren Hilfen wie ein Kind, das den Tipp zuerst geöffnet hat. In beiden Fällen lautet die Meldung «Deine Wahl passte. Beim Prüfen war der Tipp zur Karte offen.» Ob das Kind die Hilfe gelesen hat, bleibt unbekannt. Auch nach mehr als zwei Versuchen beziehen sich die Hinweise auf die letzten bestätigten Wahlen.
+
+Der Einstieg in die Lernseite erhält nur den zum Profil und zum aktuellen Heft passenden Vorschlag. Der Wechsel zu einem anderen Abschnitt entfernt die Rückfrage aus dem sichtbaren und dem vorgelesenen Text. Nach dem Speichern einer neuen Angabe bleibt die bisherige Rückfrage auch beim Zurückblättern verborgen. Änderungen an der sichtbaren Hilfe stoppen die laufende Ausgabe und schliessen ein offenes Beispiel.
+
+Zwei Läufe prüfen d8ce758. Die [erste Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52698642413) umfasst fünf Jobs für die Pakete, die Antwortfolgen, das Schreiben, die Heftprobe und die Gerätequellen. Die [zweite Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52698872073) vergleicht die Textfragen, den Umfang der Änderungen und die Lerninhalte mit der gebundenen Testliste. Die acht Jobs liefen unter Linux. Die [lokale Zusammenführung](../../steuerung/werkzeuge/lernreise/sammelprobe/README.md) wurde separat geprüft.
+
+Für d8ce758 steht der iPad-Test aus. Beim Abruf um 07:00:12 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für d8ce758 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
 
 [Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../docs/lehrplan/werkfragen-ae3a394.md)

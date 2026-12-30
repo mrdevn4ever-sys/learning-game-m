@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
+
+[Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](lehrplan/lernwegwechsel-d8ce758.md)
+
+Die neuen deutschen Hinweise zur Tippanzeige und zur Wiederholung sowie die Überschrift der Zusatzfrage sind eigene Formulierungen. Keine zusätzlichen Medien, Sprachaufnahmen oder Dienste. Die unabhängige Prüfung der Anzeige steht noch aus.
+
 ## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
 
 [Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](lehrplan/werkfragen-ae3a394.md)

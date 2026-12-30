@@ -1,5 +1,13 @@
 # Blocker
 
+## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
+
+[Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../docs/lehrplan/lernwegwechsel-d8ce758.md)
+
+Der [Gerätelauf zum Stand bff4d4d](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) ist bei GitHub als fehlgeschlagen geführt. Für den einzigen Job ist kein Runner eingetragen. Er wurde ohne ausgeführten Schritt abgebrochen. Die genaue Ursache ist aus den Jobdaten nicht ersichtlich. In den [Prüfdaten](../docs/lehrplan/lernwegwechsel-d8ce758.json) stehen ausserdem die 38 iPad-Fehlerläufe mit Abschluss am 29. Dezember nach Schweizer Zeit. 33 weisen mindestens einen fehlgeschlagenen Schritt aus. Vier endeten ohne Zuteilung und ein weiterer nur mit Teilergebnissen. Die Zuordnung zählt den Status von Jobs. Sie kann weder den Inhalt eines Fehlers erklären noch eine Apple-Abnahme bestätigen.
+
+Für d8ce758 steht der iPad-Test aus. Beim Abruf um 07:00:12 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für d8ce758 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen. Der gleiche technische Zugang hat weiterhin Administrationsrechte im Produkt und im privaten Prüfbereich. Die Prüfung erfasste nur Berechtigungen. Eine getrennte Prüfidentität, ein unabhängiges Freigabeurteil, die Apple-Verträge für die App und der Signierweg sind nicht bestätigt. 38 lokale Prüfungen verwendeten künstliche Apple-Antworten und Testdateien. Es fand kein Upload statt.
+
 ## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
 
 [Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../docs/lehrplan/werkfragen-ae3a394.md)

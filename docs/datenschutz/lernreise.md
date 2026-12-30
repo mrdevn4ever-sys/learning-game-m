@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
+
+[Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../lehrplan/lernwegwechsel-d8ce758.md)
+
+Für das aktuell geöffnete Blatt werden die vorhandene Heftangabe, der Kartenverlauf und der Zustand der Geräteuhr geprüft. Die Ansicht merkt sich einen gemeldeten Zeitwechsel nur vorübergehend. Die Änderung speichert keine Hörhistorie, keine zusätzliche Profilangabe und keine Annahme über die Nutzung eines Tipps.
+
 ## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
 
 [Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../lehrplan/werkfragen-ae3a394.md)

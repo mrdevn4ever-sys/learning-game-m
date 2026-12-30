@@ -1,5 +1,15 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
+
+[Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](../../../../docs/lehrplan/lernwegwechsel-d8ce758.md)
+
+[Prüfwerkzeuge f5a5f73](https://github.com/mrdevn4ever-sys/learning-game-m/commit/f5a5f73d8f9411f1157f7f6552ab3e22b04d7e66) · [Aufteilung](../../../../docs/lehrplan/ipadfolgen-d8ce758.json)
+
+Die vier Vorlagen [iPad](vorlagen/ipad-d8ce758.yml), [Messung](vorlagen/mess-d8ce758.yml), [Einstieg](vorlagen/start-d8ce758.yml) und [Gerät](vorlagen/geraet-d8ce758.yml) gehören zu d8ce758. Für d8ce758 steht der iPad-Test aus. Beim Abruf um 07:00:12 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht.
+
+Die [zusätzliche Prüfung im gebauten Lernkern](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52698872073/job/163093156679) verteilte 21 Frageformen für je 203 Begriffe auf die zwölf Profile. Alle 4’263 Anfragen lieferten den erwarteten Kurztext und die Quelle. Bei 203 Nachfragen blieb das Thema erhalten. In 609 Gegenproben mit den Zusätzen «nicht», «kein» oder «kaum» blieb die Antwort offen. Der [Swift-Prüfer](../wortfragen/Wortfragen.swift) setzt eine zum Produkt passende Paketfassung voraus. Der Lauf gibt am Ende die Zahl der Wortfragen, Gegenproben, Anschlussfragen, Profile und Abweichungen aus.
+
 ## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
 
 [Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](../../../../docs/lehrplan/werkfragen-ae3a394.md)

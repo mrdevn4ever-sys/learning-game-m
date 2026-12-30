@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
+
+[Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](lernwegwechsel-d8ce758.md)
+
+Für d8ce758 steht der iPad-Test aus. Beim Abruf um 07:00:12 UTC waren noch ältere Diagnosen offen. Es wurde kein zusätzlicher Apple-Lauf eingereiht. Im [gemeldeten Lauf e82529b](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) scheiterten das Öffnen der Deutschaufgabe in den Hausaufgaben und die Probe für freie Entwürfe und Skizzen. Die beiden Fälle stehen im [iPad-Lauf 8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660) auf bestanden. Von neun Fällen bestanden dort acht. Das Berichtigen eines Schreibversuchs überschritt das Zeitlimit. Auf dem [Zwischenstand 8429028](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52689489886) bestanden alle neun gezielten Tests im iPad-Simulator. Dazu gehören die beiden gemeldeten Fälle und die zuvor zu langsame Schreibkorrektur. Jeder dieser Befunde gehört nur zum genannten Produkt.
+
+Die folgenden Beobachtungen für beide Kantone, beide Ausrichtungen, grosse Schrift und VoiceOver festhalten.
+
+1. Informatik, erste Klasse. In der Musterfrage die zweite Form zu einem Kreis ändern. Im Kompass die Rückfrage zu zwei Kreisen öffnen und mit dem ersten Abschnitt des Lesefensters vergleichen.
+2. Von «Mitmachen» zu «Selbst probieren» und wieder zurück wechseln. Beim Vorlesen muss die Rückfrage nur im Einstieg hörbar sein.
+3. Die neue Angabe «Schritt» speichern. Beim Zurückblättern und nach dem Wiederöffnen muss die aktuelle Angabe Vorrang haben.
+4. Dieselbe Antwort einmal vor und einmal nach dem Öffnen eines Tipps wählen. Der Text beschreibt jeweils die Sichtbarkeit zur Bestätigung.
+5. Nach dem belegten Kartenabstand die weitere Frage öffnen. Bei einem Zeitwechsel die laufende Ausgabe, den Tipp und das Beispiel prüfen. Die bereits passende Wahl bleibt im Kompass erhalten.
+
 ## Eine andere Wahl verstehen und einen neuen Fall versuchen · 30. Dezember 2026
 
 [Produkt ae3a394](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ae3a394d519916ba57e422d94b9dc70c1816291e) · [Prüfergebnisse](werkfragen-ae3a394.md)
