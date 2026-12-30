@@ -1,0 +1,40 @@
+{
+  "projekt": "mrdevn4ever-sys/learning-game-m",
+  "stand": "06b08e4e2908ad4625344218bd3e5787b201042b",
+  "baum": "d37ab2d1920536fefebcb6468fb14711daf5603e",
+  "datum": "2026-12-30",
+  "verfahren": "GitHub Compare, erste und letzte Seite mit je einem Commit. Zusammenfassung der Antwortfelder ohne Namen und E-Mail-Adressen.",
+  "hinweis": "Getrennte Online-Beobachtung. Keine unabhängige Freigabe und kein lokaler Nachweis der Abstammung durch den Baumexport.",
+  "vergleiche": [
+    {
+      "name": "Basis",
+      "vorgänger": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "gemeinsameBasis": "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+      "vor": 662,
+      "zurück": 0,
+      "endstand": "06b08e4e2908ad4625344218bd3e5787b201042b",
+      "baum": "d37ab2d1920536fefebcb6468fb14711daf5603e",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2...06b08e4e2908ad4625344218bd3e5787b201042b?per_page=1&page=662"
+    },
+    {
+      "name": "Heft",
+      "vorgänger": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "gemeinsameBasis": "1ce15ff878cd82b2d4e39aab701671ce758a55f9",
+      "vor": 642,
+      "zurück": 0,
+      "endstand": "06b08e4e2908ad4625344218bd3e5787b201042b",
+      "baum": "d37ab2d1920536fefebcb6468fb14711daf5603e",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/1ce15ff878cd82b2d4e39aab701671ce758a55f9...06b08e4e2908ad4625344218bd3e5787b201042b?per_page=1&page=642"
+    },
+    {
+      "name": "Werkzeuge",
+      "vorgänger": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "gemeinsameBasis": "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+      "vor": 631,
+      "zurück": 0,
+      "endstand": "06b08e4e2908ad4625344218bd3e5787b201042b",
+      "baum": "d37ab2d1920536fefebcb6468fb14711daf5603e",
+      "abfrage": "https://api.github.com/repos/mrdevn4ever-sys/learning-game-m/compare/4f8bc662dc79ff93f21bb9c3eac1fffd7599734c...06b08e4e2908ad4625344218bd3e5787b201042b?per_page=1&page=631"
+    }
+  ]
+}
