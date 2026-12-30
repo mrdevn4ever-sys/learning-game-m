@@ -239,44 +239,247 @@ public struct Werkstattpraxis: Equatable, Sendable {
     ]
 }
 
+/// Ein frischer Auftrag nach einer späteren, bestätigten Kartenwahl.
+/// Der Selbstvergleich bleibt lokal auf dieser Seite und hat keine Abgabe.
+public struct Werkstattwechsel: Equatable, Sendable {
+    public enum Teil: Equatable, Sendable { case tipp, vergleich }
+
+    public let frage: String
+    fileprivate let hilfe: String
+    fileprivate let lösung: String
+    public private(set) var tippOffen = false
+    public private(set) var vergleichOffen = false
+
+    fileprivate init(_ frage: String, _ hilfe: String, _ lösung: String) {
+        self.frage = frage
+        self.hilfe = hilfe
+        self.lösung = lösung
+    }
+
+    public var tipp: String? { tippOffen ? hilfe : nil }
+    public var vergleich: String? { vergleichOffen ? lösung : nil }
+
+    /// Lesefenster und Stimme erhalten nur den sichtbaren Teil.
+    public var lesestoff: [String] {
+        var zeilen = [frage]
+        if let tipp { zeilen.append("Tipp. " + tipp) }
+        if let vergleich { zeilen.append("Zum Vergleichen. " + vergleich) }
+        return zeilen
+    }
+
+    public mutating func wechseln(_ teil: Teil, von früher: Self, aktiv: Bool) -> Bool {
+        guard aktiv, self == früher else { return false }
+        switch teil {
+        case .tipp: tippOffen.toggle()
+        case .vergleich: vergleichOffen.toggle()
+        }
+        return true
+    }
+
+    public mutating func zudecken() {
+        tippOffen = false
+        vergleichOffen = false
+    }
+}
+
 extension Werkstattpraxis {
-    /// Die Karten werden vor jeder Runde gemischt. Nur der bestätigte
-    /// Wortlaut der aktuellen Karte bestimmt die Gegenfrage. Ein Werkstück
-    /// oder die Ursache einer abweichenden Wahl wird damit nicht beurteilt.
-    static func technikImpuls(_ thema: Lernkompass.Thema) -> String? {
+    struct Anstoss: Equatable, Sendable {
+        let frage: String
+        let wechsel: Werkstattwechsel?
+    }
+
+    /// Vorherige Versuche zählen nach dem Wortlaut der Wahl, auch wenn
+    /// das Mischen die Antwort beim zweiten Mal an eine andere Stelle setzt.
+    static func anstoss(_ thema: Lernkompass.Thema) -> Anstoss? {
         let a = thema.letzte
         let k = a.karte
-        guard k.fach == .technik, karten[k.id] != nil,
-              let paar = Fachaufgaben.nachID[k.id], paar.lektion == thema.lektion,
+        guard karten[k.id] != nil, let paar = Fachaufgaben.nachID[k.id],
+              paar.lektion == thema.lektion, k.fach == paar.karte.fach,
               k.stufe == paar.karte.stufe, k.frage == paar.karte.frage,
               k.tipp == paar.karte.tipp, k.grund == paar.karte.grund,
               k.antworten.indices.contains(a.wahl), k.antworten.indices.contains(k.richtig),
+              paar.karte.antworten.indices.contains(paar.karte.richtig),
               k.antworten.count == paar.karte.antworten.count,
               Set(k.antworten) == Set(paar.karte.antworten),
               k.antworten[k.richtig] == paar.karte.antworten[paar.karte.richtig] else { return nil }
 
         if a.passt {
-            // Der Abstand endet bei der ersten Anzeige, auch wenn das Kind
-            // die Karte erst Tage danach bestätigt. Keine neue Merkfrist.
+            // Das Ende der Wartezeit ist die erste Anzeige, nicht die Abgabe.
             guard !a.mitTipp, thema.begegnung == .gleicheFrage,
-                  let abstand = thema.abstand, abstand >= 86_400 else { return nil }
-            switch k.id {
-            case "technik-3-messen-v2":
-                return "Ein Haarband soll sich dehnen und danach wieder gleich lang sein. Wann misst du seine Länge?"
-            case "technik-3-modell-v2":
-                return "Vergleiche zwei Papierbrücken mit verschieden hohen Rändern. Wie misst du bei jeder, wie weit die Mitte sinkt?"
-            case "technik-5-muster-v2":
-                return "Lege vier Quadrate mit dem Pfeil nach oben auf ein Raster mit drei mal drei Feldern. Wie bleibt die rechte Spalte frei?"
-            case "technik-5-massstab-v2":
-                return "Eine Modellbank wackelt. Wie vergleichst du eine und zwei Stecklaschen bei gleicher Sitzfläche?"
-            case "technik-6-verbrauch-v2":
-                return "Drei Papierstreifen sind je 12 cm lang. Die Reihe soll 30 cm lang werden. Wie breit ist jede der zwei gleichen Überlappungen?"
-            default: return nil
-            }
+                  let abstand = thema.abstand, abstand >= 86_400,
+                  let wechsel = weitereAufgabe(k.id) else { return nil }
+            return Anstoss(frage: wechsel.frage, wechsel: wechsel)
         }
+        guard let frage = rückfrage(k.id, k.antworten[a.wahl], wieder: thema.gleicheAbweichung)
+        else { return nil }
+        return Anstoss(frage: frage, wechsel: nil)
+    }
 
-        let wieder = thema.gleicheAbweichung
-        switch (k.id, k.antworten[a.wahl]) {
+    private static func weitereAufgabe(_ id: String) -> Werkstattwechsel? {
+        switch id {
+        case "nmg-4-vergleich-v2":
+            return Werkstattwechsel(
+                "Du planst einen Versuch mit zwei Kressepflanzen. Wie prüfst du, ob mehr Lichtstunden am Tag das Wachstum in die Höhe verändern?",
+                "Stell dir vor, die Pflanze mit mehr Lichtstunden bekommt auch mehr Wasser. Was wäre dann schwer zu erklären?",
+                "Ich nehme zwei gleich grosse Kressepflanzen. Erde, Wassermenge, Wärme und Lichtstärke sind gleich. Eine bekommt täglich länger Licht. Nach einer Woche vergleiche ich, wie viel jede gewachsen ist. Das gilt für dieses Paar.")
+        case "informatik-1-muster-v2":
+            return Werkstattwechsel(
+                "Ein Tierpaar ruft immer «miau, wau». Du hörst «miau, wau, miau, miau». Welchen Laut tauschst du aus?",
+                "Mach nach je zwei Lauten eine kleine Pause. Klingen beide Paare gleich?",
+                "Ich ersetze das letzte «miau» durch «wau». Jetzt höre ich «miau, wau» und noch einmal «miau, wau».")
+        case "informatik-3-quelle-v2":
+            return Werkstattwechsel(
+                "Das Plakat zum Puppenspiel zeigt zwei Hasen. Im Plan des Theaters steht «Puppenspiel heute in Saal 3». Womit prüfst du den Ort?",
+                "Wo findest du den Namen der Vorstellung, den Tag und die Nummer des Saals zusammen?",
+                "Im heutigen Plan des Theaters finde ich das Puppenspiel in Saal 3. Die zwei Hasen auf dem Plakat verraten mir den Saal nicht. Ob sich der Plan noch ändert, bleibt offen.")
+        case "informatik-4-pixel-v2":
+            return Werkstattwechsel(
+                "Eins heisst voll, Null heisst leer. Fünf Felder sind voll, leer, voll, leer, voll. Du leerst nur die Mitte. Wie lautet der neue Code?",
+                "Zähle von links bis zur Mitte der fünf Felder. Welche Ziffer brauchst du dort für ein leeres Feld?",
+                "In der Mitte liegt Feld drei. Es wird leer. Jetzt sind nur die beiden äusseren Felder voll. Von links lese ich Eins, Null, Null, Null, Eins.")
+        case "technik-3-messen-v2":
+            return Werkstattwechsel(
+                "Ein Haarband soll sich dehnen und danach wieder gleich lang sein. Wann misst du seine Länge?",
+                "Stell dir vor, das Band bleibt nach dem Ziehen ein kleines Stück länger. Womit kannst du seine Länge dann vergleichen?",
+                "Ich messe zwischen denselben zwei Stellen vor dem Dehnen, beim Dehnen und nach dem Loslassen. Bei 8 cm, dann 10 cm und wieder 8 cm hat das Band seine erste Länge wieder erreicht.")
+        case "technik-3-modell-v2":
+            return Werkstattwechsel(
+                "Vergleiche zwei Papierbrücken mit verschieden hohen Rändern. Wie misst du bei jeder, wie weit die Mitte sinkt?",
+                "Denk an zwei Bilder derselben Brücke. Auf einem liegt die Last in der Mitte, auf dem anderen fehlt sie. Welche Höhen brauchst du?",
+                "Ich halte den Abstand der Stützen gleich. Ich messe bei jeder Brücke die Höhe der Mitte über dem Tisch, erst ohne Last und dann mit demselben Gewicht in der Mitte. Die erste Höhe minus die zweite zeigt, wie weit die Mitte sinkt.")
+        case "technik-5-muster-v2":
+            return Werkstattwechsel(
+                "Lege vier Quadrate mit dem Pfeil nach oben auf ein Raster mit drei mal drei Feldern. Wie bleibt die rechte Spalte frei?",
+                "Halte die Spalte ganz rechts in Gedanken frei. Wie viele Felder kannst du in den anderen beiden Spalten nutzen?",
+                "Ich belege oben links einen Block aus zwei Reihen mit je zwei Quadraten. Alle Pfeile zeigen nach oben. Die drei Felder der rechten Spalte und die ganze unterste Reihe bleiben frei.")
+        case "technik-5-massstab-v2":
+            return Werkstattwechsel(
+                "Eine Modellbank wackelt. Wie vergleichst du eine und zwei Stecklaschen bei gleicher Sitzfläche?",
+                "Wenn du bei einer Bank stärker drückst als bei der anderen, was könnte das Wackeln noch erklären?",
+                "Nur die Zahl der Laschen ändert sich. Ich drücke bei beiden Modellen an denselben zwei Stellen gleich leicht auf den Sitz, zuerst links und dann rechts. Ich vergleiche, wie weit sich der Sitz gegenüber den Füssen bewegt.")
+        case "technik-6-verbrauch-v2":
+            return Werkstattwechsel(
+                "Drei Papierstreifen sind je 12 cm lang. Die Reihe soll 30 cm lang werden. Wie breit ist jede der zwei gleichen Überlappungen?",
+                "Um wie viel länger als 30 cm sind die drei Streifen, wenn du sie nur aneinanderlegst? Wie verteilst du den Unterschied auf zwei Verbindungen?",
+                "Dreimal 12 cm sind 36 cm. Damit 30 cm bleiben, müssen insgesamt 6 cm doppelt liegen. Ich teile die 6 cm gleich auf. Jede Überlappung ist 3 cm breit. Zur Probe rechne ich 36 cm minus 3 cm minus 3 cm. Das ergibt 30 cm.")
+        case "musik-1-paar-v2":
+            return Werkstattwechsel(
+                "Vier Schläge. Nur beim zweiten und beim dritten ruft ein Vogel. Bei welchen beiden Schlägen bleibt es still?",
+                "Denk an vier Plätze in einer Reihe. Welche zwei sind schon mit einem Ruf besetzt?",
+                "Erst ist es still. Dann kommt zweimal ein Ruf. Am Schluss ist es wieder still. Die Pausen liegen auf dem ersten und dem vierten Schlag.")
+        case "musik-5-begriffe-v2":
+            return Werkstattwechsel(
+                "Ein Ton pro Schlag, immer gleich hoch. Erst leise, dann zweimal laut, zuletzt leise. Wie liegen die vier Punkte und wie gross sind sie?",
+                "Die Punktgrösse zeigt die Lautstärke. Was verraten dir der gleichmässige Puls und die Tonhöhe über die Mitte jedes Punktes?",
+                "Alle Punkte liegen auf gleicher Höhe. Von Mitte zu Mitte ist es immer gleich weit. Für die Lautstärke stehen der Reihe nach ein kleiner, zwei grosse und ein kleiner Punkt.")
+        case "musik-6-tempozahl-v2":
+            return Werkstattwechsel(
+                "Drei Töne dauern einen, drei und zwei Schläge. Jeder Schlag dauert eine Sekunde. Wie lange dauert jeder Ton bei doppeltem Tempo?",
+                "Wie lange dauert ein einzelner Schlag, wenn nun zwei Schläge in eine Sekunde passen?",
+                "Die Zahl der Schläge pro Ton bleibt gleich. Jeder Schlag dauert jetzt eine halbe Sekunde. Der erste Ton dauert eine halbe Sekunde, der zweite dreimal so lange, also anderthalb Sekunden, und der dritte eine Sekunde.")
+        case "musik-6-aufnahme-v2":
+            return Werkstattwechsel(
+                "Sechs Töne folgen lückenlos aufeinander. Wie bildest du mit zwei kurzen Pausen drei Zweiergruppen, ohne die Tonanfänge zu verschieben?",
+                "Stell dir die Töne als sechs Balken vor. Welcher Balken müsste für eine Pause direkt nach dem ersten Paar etwas kürzer werden?",
+                "Der zweite und der vierte Ton enden etwas früher. So entsteht je eine Pause vor Ton drei und vor Ton fünf. Alle Töne beginnen wie vorher. Die Paare sind eins und zwei, drei und vier, fünf und sechs.")
+        case "gestalten-2-bildteil-v2":
+            return Werkstattwechsel(
+                "Ein Fuchs steht neben einem Busch. Im nächsten Bild ragt nur noch seine Schwanzspitze aus dem Busch. Welche Geschichte passt dazu?",
+                "Was könnten die Blätter jetzt verdecken?",
+                "Der Fuchs könnte sich im Busch versteckt haben. Die Blätter verdecken fast den ganzen Fuchs. Nur seine Schwanzspitze schaut heraus. Vielleicht sucht er dort auch etwas.")
+        case "gestalten-6-perspektive-v2":
+            return Werkstattwechsel(
+                "Zwei gleich grosse Ballone schweben am Himmel. Der gestreifte soll näher wirken als der gepunktete. Welche zwei Bildideen helfen dabei?",
+                "Denke an die Grösse im Bild und an die Stelle, wo sich die Ballone überdecken. Welcher Rand soll dort durchlaufen?",
+                "Ich zeichne den gestreiften Ballon grösser. Er verdeckt einen Teil des gepunkteten. Der Rand des gestreiften läuft durch, der andere ist unterbrochen. Beide Merkmale lassen den gestreiften Ballon näher wirken.")
+        case "gestalten-6-beleg-v2":
+            return Werkstattwechsel(
+                "Der Stern auf einem Plan ist schwer zu finden. Einmal wird er grösser, einmal bekommt er mehr Platz. Wie prüfst du, was hilft?",
+                "Vergleiche die Entwürfe mit dem ersten Plan. Was sollte beim Betrachten jedes Plans gleich bleiben?",
+                "Ich vergleiche alle drei Pläne bei gleichem Licht aus derselben Entfernung. Ich prüfe bei jedem Entwurf, ob ich den Stern deutlicher erkenne als im ersten Plan. Beide Änderungen könnten gleich gut helfen.")
+        case "sport-1-richtung-v2":
+            return Werkstattwechsel(
+                "Eine Kiste sperrt eine von zwei Bahnen. Erst rollt der Ball links frei zum Tor, dann rechts. Wo steht die Kiste jeweils?",
+                "Denk dir für jede Fahrt eine Spur für den Ball. Welche Bahn bleibt für die Kiste übrig?",
+                "Zuerst steht die Kiste rechts. So ist links Platz für den Ball. Danach steht die Kiste links. Jetzt ist die rechte Bahn frei.")
+        case "sport-1-punkte-v2":
+            return Werkstattwechsel(
+                "Ball A liegt ganz im Kreis. Ball B liegt auf dem Rand. Erst zählt der Rand mit, dann nur noch das Innere. Welcher Ball zählt nicht mehr?",
+                "Denk an jeden Ball einzeln. Wo wird aus einem Ja ein Nein?",
+                "Ball B zählt nicht mehr. Er liegt auf dem Rand. Ball A liegt ganz im Kreis und zählt beide Male.")
+        case "sport-2-wechsel-v2":
+            return Werkstattwechsel(
+                "Lio sucht und Bea versteckt sich. Beim Mond tauschen sie. Bei der Sonne bleibt es so. Die Bilder zeigen Mond, Sonne, Mond. Wer sucht jeweils?",
+                "Am Start steht Lios Name. Unter welchen Bildern wechselt der Name?",
+                "Nach dem ersten Mond sucht Bea. Bei der Sonne sucht Bea weiter. Der zweite Mond bringt den nächsten Tausch. Nun sucht wieder Lio.")
+        case "sport-3-staffel-v2":
+            return Werkstattwechsel(
+                "Beide Bahnen führen gerade nach unten. Wechsel im Kreis auf «Los». Welche zwei Pfeile und welches Wort zeichnest du in den Kreis?",
+                "Denk an zwei Pfeile nebeneinander. Wo liegt das Ziel und welches Wort löst den Wechsel aus?",
+                "Im Kreis zeigen beide Pfeile nach unten zum Ziel. Zwischen ihnen steht «Los». Die Übergabe ist im Kreis bei diesem Zeichen geplant.")
+        case "sport-3-bogen-v2":
+            return Werkstattwechsel(
+                "Ziel vorne, Teich links, Wiese rechts. Ein Weg führt am Teich vorbei zum Ziel, der andere über die Wiese. Der Teichweg ist zu. Welcher Weg ist frei?",
+                "Male das Ziel oben auf ein Blatt. Auf welcher Seite bleibt ein Weg, wenn du den Teichweg streichst?",
+                "Auf dem Plan liegt der Teich links und die Wiese rechts. Der freie Weg führt vom Start nach rechts über die Wiese und von dort zum Ziel vorne.")
+        case "sport-4-beobachtung-v2":
+            return Werkstattwechsel(
+                "Figur A geht zweimal tief nach links. B geht tief nach links und dann tief nach rechts. Was ändert sich in den Bildern und was bleibt gleich?",
+                "Vergleiche die Richtung der Füsse und die Höhe des Kopfes. Wie viele Schritte hat jede Folge?",
+                "Beide Figuren machen zwei tiefe Schritte. Der erste geht bei beiden nach links. Nur der zweite ist anders. A geht nach links und B nach rechts.")
+        case "sport-5-rhythmus-v2":
+            return Werkstattwechsel(
+                "Sechs Schläge kommen in gleichen Abständen. Nur 2 und 5 sind betont. Dort stehen grosse Schritte, sonst kleine. Wie lautet die Folge im Plan?",
+                "Zeichne sechs Kästchen. Wo gehören die beiden Zeichen für die starken Schläge hin?",
+                "Klein, gross, klein, klein, gross, klein. Die grossen Schritte stehen auf 2 und 5. Die Zeit zwischen den Schlägen bleibt gleich.")
+        case "sport-6-teilung-v2":
+            return Werkstattwechsel(
+                "Fünf Felder liegen in einer Reihe von 1 bis 5. Ball in 3, Ziele in 1 und 5. Deckung erst in 2, dann in 5. Welcher gerade Pass ist jeweils frei?",
+                "Prüfe für beide Ziele das Feld dazwischen und das Ziel selbst. Wo liegt jeweils die Deckung?",
+                "Zuerst ist der Pass über 4 nach 5 frei. In 2 ist der Weg nach 1 gesperrt. Danach ist 5 selbst gedeckt und der Pass über 2 nach 1 frei.")
+        case "sport-6-plan-v2":
+            return Werkstattwechsel(
+                "Die Figur blickt in beiden Plänen zuerst nach links. Erst ist das rechte Ziel gesperrt, dann das linke. Wann braucht sie vor dem Pass eine Drehung?",
+                "Welche Seite liegt für die Figur vorne und in welchem Bild ist der Weg dorthin frei?",
+                "Im ersten Bild ist links frei. Der direkte Pass nach links ist möglich. Im zweiten Bild ist nur rechts frei. Dazu braucht die Figur eine Drehung.")
+        default: return nil
+        }
+    }
+
+    private static func rückfrage(_ id: String, _ wahl: String, wieder: Bool) -> String? {
+        switch (id, wahl) {
+        case ("nmg-4-vergleich-v2", "Ich stelle B in einen dunklen Schrank und gebe A mehr Wasser."):
+            return wieder
+                ? "Folge in Gedanken dem Licht vom Fenster zu Topf A und dann zum geschlossenen Schrank. Wie viel Licht erreicht dort Topf B?"
+                : "Topf B steht im dunklen Schrank, A am Fenster. Was ändert sich für die Samen ausser der Wassermenge?"
+        case ("nmg-4-vergleich-v2", "Ich benutze für A andere Samen und giesse beide gleich."):
+            return wieder
+                ? "Stell dir an jedem Topf ein Schild mit der Samensorte und der Wassermenge vor. Welche Angabe ist auf beiden Schildern gleich?"
+                : "Du nimmst für A andere Samen und giesst beide Töpfe gleich. Was kannst du dabei über verschiedene Wassermengen erfahren?"
+        case ("informatik-1-muster-v2", "Die erste Form wird ein Stern."):
+            return wieder
+                ? "Sage für einen Kreis «rund» und für einen Stern «zack». Klingt das erste Paar auf dem Stempel wie «zack, zack»?"
+                : "Machst du aus dem ersten Kreis einen Stern, stehen vorne zwei Sterne. Wie beginnt das Paar auf dem Stempel?"
+        case ("informatik-1-muster-v2", "Die zweite Form wird ein Kreis."):
+            return wieder
+                ? "Für den Kreis machst du eine Faust. Für den Stern öffnest du die Hand. Was macht deine Hand beim zweiten Bild des Stempels?"
+                : "Wenn du das zweite Bild änderst, hast du vorne zwei Kreise. Was kommt auf dem Stempel nach dem ersten Kreis?"
+        case ("informatik-3-quelle-v2", "Mit der Grösse der Schrift auf dem Plakat"):
+            return wieder
+                ? "Flüstere «Mit uns blitzschnell zum See!» und sage es dann laut. Welche Uhrzeit hörst du dabei?"
+                : "Was verrät die Grösse der Buchstaben darüber, wann die Linie 3 heute abfahren soll?"
+        case ("informatik-3-quelle-v2", "Mit dem Bild des schnellsten Busses"):
+            return wieder
+                ? "Stell dir zwei Fahrten vor. Derselbe Bus fährt am Morgen und am Abend. Wie unterscheidest du die Fahrten, wenn du nur das Bild des Busses hast?"
+                : "Du siehst einen schnellen Bus auf dem Bild. Welche Angabe fehlt dir, um die Abfahrt an deiner Haltestelle zu prüfen?"
+        case ("informatik-4-pixel-v2", "Das erste Feld wird leer."):
+            return wieder
+                ? "Hebe bei einer Eins einen Finger und lass ihn bei einer Null unten. Was macht dein Finger am Anfang der alten und der neuen Zeile?"
+                : "Schau ganz links auf die erste Ziffer der neuen Zeile. Welche Ziffer müsste dort stehen, damit das Feld leer wird?"
+        case ("informatik-4-pixel-v2", "Das vierte Feld wird gefüllt."):
+            return wieder
+                ? "Sprich bei jeder Eins «Ton» und bei jeder Null «Pause». Was sagst du in der alten und der neuen Zeile jeweils am vierten Platz?"
+                : "Vergleiche die letzte Ziffer beider Zeilen. Was müsste sich dort ändern, damit das vierte Feld gefüllt wird?"
         case ("technik-3-messen-v2", "Band B"):
             return wieder
                 ? "Fahre mit dem Finger eine Schlaufe nach. Wo müsste sich das steife Band B biegen?"
@@ -317,6 +520,134 @@ extension Werkstattpraxis {
             return wieder
                 ? "Zeichne zwei Streifen von je 24 cm mit 4 cm Überlappung. Fahre die Reihe nur einmal ab. Wo berührst du beide Streifen zugleich?"
                 : "Wie viele doppelte Abschnitte entstehen, wenn du die zwei Enden an einer Stelle übereinanderlegst?"
+        case ("musik-1-paar-v2", "Beim ersten Schritt"):
+            return wieder
+                ? "Stell dir vier Nester vor. Im ersten, dritten und vierten piepst ein Küken. In welchem Nest ist es still?"
+                : "Du hast den ersten Schritt gewählt. Klingt es schon beim Start oder erst danach?"
+        case ("musik-1-paar-v2", "Beim vierten Schritt"):
+            return wieder
+                ? "Denk an vier Türen. An der ersten und an den letzten beiden hängt je eine Glocke. Welche Tür hat keine?"
+                : "Du hast den letzten Schritt gewählt. Wie viele Töne kommen ganz am Schluss direkt nacheinander?"
+        case ("musik-5-begriffe-v2", "Gleich grosse Punkte rücken näher zusammen."):
+            return wieder
+                ? "Zu jedem Ticken einer Uhr klingt ein Trommelschlag. Jeder Schlag ist lauter als der vorige. Wie zeigst du das mit Punkten?"
+                : "Bei deiner Wahl rücken die Punkte enger zusammen. Was passiert dann mit der Zeit von einem Tonanfang bis zum nächsten?"
+        case ("musik-5-begriffe-v2", "Gleich grosse Punkte liegen immer höher und weiter auseinander."):
+            return wieder
+                ? "Stell dir vor, jeder Punkt der ersten Fassung hat eine feste Mitte. Was kannst du an den Punkten ändern, ohne ihre Mitte zu verschieben?"
+                : "Die gewählten Punkte steigen und rücken auseinander. Zeigen sie damit eine Änderung der Lautstärke oder der Tonhöhe und der Zeitabstände?"
+        case ("musik-6-tempozahl-v2", "Nur der lange Ton dauert jetzt einen Schlag."):
+            return wieder
+                ? "Der erste Ton füllt zwei Kästchen, die beiden anderen je eines. Alle Kästchen werden schmaler. Wie viele gehören noch zum ersten Ton?"
+                : "Der erste Ton dauert bei deiner Wahl einen Schlag. Wie lang ist er damit im Vergleich zum zweiten Ton?"
+        case ("musik-6-tempozahl-v2", "Alle Töne dauern jetzt zwei Schläge."):
+            return wieder
+                ? "Die ganze Figur passt in vier Felder. Ein Feld steht für einen Schlag. Wie viele Felder bräuchtest du für drei Töne mit je zwei Schlägen?"
+                : "Bei deiner Wahl dauert jeder Ton zwei Schläge. Ist der erste Ton dann noch doppelt so lang wie der zweite?"
+        case ("musik-6-aufnahme-v2", "In B wurde der vierte Ton höher."):
+            return wieder
+                ? "Stell dir jeden Ton als Balken vor. Alle Anfänge bleiben fest. Nur der dritte Balken endet früher. Wo entsteht freier Platz?"
+                : "Du hast einen höheren vierten Ton gewählt. Was verrät dir die Stille vor diesem Ton über seine Höhe?"
+        case ("musik-6-aufnahme-v2", "In B hat der erste Ton später begonnen."):
+            return wieder
+                ? "Vier Lampen leuchten nacheinander ohne Pause auf. Nur die dritte Lampe geht nun etwas früher aus. Wann ist es kurz dunkel?"
+                : "Du hast einen späteren Start gewählt. Wann beginnt der erste Ton in der zweiten Fassung im Vergleich zur ersten?"
+        case ("gestalten-2-bildteil-v2", "Der Berg wird durchsichtig."):
+            return wieder
+                ? "Denk an einen gelben Kreis. Ein Buch deckt die untere Hälfte zu. Welcher Teil des Kreises ist noch zu sehen?"
+                : "Du hast einen durchsichtigen Berg gewählt. Könnte er dann die halbe Sonne verstecken?"
+        case ("gestalten-2-bildteil-v2", "Der Himmel hat jetzt eine andere Farbe."):
+            return wieder
+                ? "Stell dir den Himmel als blaues Blatt vor. Ein gelber Kreis rutscht hinter einen Berg aus Papier. Welche Farbe hat das Blatt jetzt?"
+                : "Du hast eine neue Himmelsfarbe gewählt. Musst du den Himmel neu malen, wenn die Sonne im Bild tiefer rutscht?"
+        case ("gestalten-6-perspektive-v2", "Ich zeichne das rote kleiner und lasse es vom blauen verdecken."):
+            return wieder
+                ? "Stell dir zwei Papierboote vor. Das grössere blaue liegt zum Teil auf dem kleineren roten. Welchen Umriss kannst du ganz verfolgen?"
+                : "Das blaue Boot verdeckt bei deiner Wahl einen Teil des roten. Welches Boot wirkt dadurch näher?"
+        case ("gestalten-6-perspektive-v2", "Ich zeichne beide gleich gross nebeneinander."):
+            return wieder
+                ? "Denk an zwei gleich grosse Tassen. Eine steht im Bild halb vor der anderen. Von welcher Tasse ist noch der ganze Umriss zu sehen?"
+                : "Bei deiner Wahl sind die Boote gleich gross und nebeneinander. Verdeckt dabei ein Boot einen Teil des anderen?"
+        case ("gestalten-6-beleg-v2", "Ich zähle, welche Fassung mehr Farben hat."):
+            return wieder
+                ? "Hellgelb auf Weiss und Schwarz auf Weiss haben je zwei Farben. Bei welcher Schrift ist der Unterschied zum Hintergrund grösser?"
+                : "Du hast das Zählen der Farben gewählt. Was sagt dir ihre Anzahl darüber, ob du den Titel von Weitem lesen kannst?"
+        case ("gestalten-6-beleg-v2", "Ich wähle die Fassung, die zuletzt fertig war."):
+            return wieder
+                ? "Zwei Plakate hängen am Ende eines Gangs. Ein Titel ist schon von hier zu lesen, der andere erst auf halbem Weg. Was zeigt das über ihre Lesbarkeit?"
+                : "Deine Wahl hängt davon ab, welches Plakat zuletzt fertig war. Wie prüfst du die Lesbarkeit, wenn du die Reihenfolge gar nicht kennst?"
+        case ("sport-1-richtung-v2", "Immer rechts"):
+            return wieder
+                ? "Male zwei Wege zum Tor. Streiche für den zweiten Versuch den rechten Weg durch. Welcher Weg bleibt frei?"
+                : "Du hast «Immer rechts» gewählt. Was steht beim zweiten Mal auf der rechten Bahn?"
+        case ("sport-1-richtung-v2", "Erst links, dann rechts"):
+            return wieder
+                ? "Ein Kreuz steht für die Kiste. Im ersten Bild ist es links, im zweiten rechts. Auf welcher Seite fehlt das Kreuz jeweils?"
+                : "Bei «Erst links» soll der Ball links rollen. Ist beim Start dort Platz oder steht dort die Kiste?"
+        case ("sport-1-punkte-v2", "Der Ball hinter der Linie"):
+            return wieder
+                ? "Denk dir für jeden Treffer einen Stern. Welcher Ball hatte schon vor dem Wechsel einen Stern?"
+                : "Du hast «Der Ball hinter der Linie» gewählt. Zählte er schon bei der ersten Regel?"
+        case ("sport-1-punkte-v2", "Keiner von beiden"):
+            return wieder
+                ? "Male einen Punkt direkt auf die Linie. Darf er beim ersten Mal zählen und wie ist es beim zweiten Mal?"
+                : "Bei «Keiner von beiden» kommt kein Treffer dazu. Was sagt die neue Regel über die Linie?"
+        case ("sport-2-wechsel-v2", "Erst Jan, dann Mia"):
+            return wieder
+                ? "Am Anfang steht auf dem Blatt «Mia fängt». Bei welchem Zeichen muss sich der Name ändern?"
+                : "Bei «Erst Jan» fängt Jan schon nach einer Fahne. Tauschen die Kinder bei diesem Zeichen?"
+        case ("sport-2-wechsel-v2", "Beide Male Jan"):
+            return wieder
+                ? "Zwei Kästchen zeigen die Zeit vor und nach dem Tausch. Kann in beiden Kästchen Jan als Fänger stehen?"
+                : "Bei «Beide Male Jan» bleibt der Name gleich. Was passiert aber beim Zeichen mit zwei Fahnen?"
+        case ("sport-3-staffel-v2", "Wir treffen uns vor dem Streifen auf «Jetzt»."):
+            return wieder
+                ? "Male den Streifen auf Papier aus. Muss der Punkt für die Übergabe in der farbigen Fläche oder vor ihr liegen?"
+                : "In deiner Absprache steht «vor dem Streifen». Ist die Stelle für die Übergabe dort schon erreicht, wenn «Jetzt» ertönt?"
+        case ("sport-3-staffel-v2", "Wir laufen im Streifen aufeinander zu."):
+            return wieder
+                ? "Auf dem Plan liegt das Ziel rechts. Zwei Pfeilspitzen zeigen zueinander. Was muss sich ändern, damit beide zum Ziel zeigen?"
+                : "In deiner Wahl laufen beide «aufeinander zu». Zeigen ihre Wege im Streifen dann in dieselbe Richtung?"
+        case ("sport-3-bogen-v2", "Turm vorne, Brunnen rechts. Ich gehe nach rechts."):
+            return wieder
+                ? "Male den Turm oben in die Mitte und den Brunnen links. Auf welcher Seite vom geraden Weg liegt der Umweg?"
+                : "Du hast «Brunnen rechts» gewählt. Auf welcher Seite ist der Brunnen in der Aufgabe, wenn der Turm vorne ist?"
+        case ("sport-3-bogen-v2", "Turm vorne, Brunnen links. Ich gehe geradeaus."):
+            return wieder
+                ? "Stell dir vor, der gerade Strich zum Turm ist ausradiert. An welchem Ort führt der übrige Weg vorbei?"
+                : "Dein Weg führt «geradeaus». Ist der direkte Weg zum Turm auf dem Plan offen oder gesperrt?"
+        case ("sport-4-beobachtung-v2", "Die Figur wechselt nach links."):
+            return wieder
+                ? "Für jeden Schritt steht ein Pfeil, für den Kopf ein Punkt. Was ändert sich im letzten Bild von B, die Pfeilrichtung oder die Höhe des Punktes?"
+                : "Bei «nach links» müsste sich die Richtung ändern. Wohin führt der zweite Schritt in Bildfolge B?"
+        case ("sport-4-beobachtung-v2", "Die Figur macht einen Schritt weniger."):
+            return wieder
+                ? "Ordne jedem Schritt von A einen Schritt von B zu. Fehlt ein Partner oder unterscheiden sich die beiden letzten Bilder in der Höhe?"
+                : "Du hast «einen Schritt weniger» gewählt. Wie viele Schritte bleiben in B, wenn du auch den tiefen Schritt zählst?"
+        case ("sport-5-rhythmus-v2", "Gross, klein, klein, klein"):
+            return wieder
+                ? "Ein Stern zeigt den Akzent. Er wandert von Feld 1 zwei Felder weiter. Über welchem Schritt steht der Stern jetzt?"
+                : "Deine Folge beginnt mit «Gross». Passt der grosse Schritt zum früheren oder zum neuen starken Schlag?"
+        case ("sport-5-rhythmus-v2", "Klein, gross, klein, klein"):
+            return wieder
+                ? "Denke an eine Reihe mit vier Feldern. Vor dem neuen Akzent liegen zwei kleine Schritte. Welche Nummer hat das nächste Feld?"
+                : "In «Klein, gross, klein, klein» steht der grosse Schritt an zweiter Stelle. Liegt dort der stärkste Schlag nach dem Wechsel?"
+        case ("sport-6-teilung-v2", "Das Ziel geht von Zone 3 nach Zone 4, die Deckung bleibt."):
+            return wieder
+                ? "Zeichne vier Felder in einer Reihe. Ein Kreuz sperrt Feld 2. Kann eine gerade Linie von 1 nach 4 das gesperrte Feld auslassen?"
+                : "In deiner Wahl geht das Ziel «nach Zone 4». Durch welche Zonen führt der gerade Weg von 1 bis 4 und wo bleibt die Deckung?"
+        case ("sport-6-teilung-v2", "Das Ziel geht zur Deckung in Zone 2."):
+            return wieder
+                ? "Im Plan liegt das Ziel direkt neben dem Ball. Es gibt kein Feld dazwischen. Wo kann die Deckung den Pass trotzdem noch blockieren?"
+                : "Bei «zur Deckung in Zone 2» liegen Ziel und Deckung am selben Ort. Ist die Zielzone selbst frei?"
+        case ("sport-6-plan-v2", "Beide Male direkt nach vorne passen"):
+            return wieder
+                ? "Im Plan liegt ein Ziel vor der Figur und eins hinter ihr. Der Weg nach vorne ist durchgestrichen. Welches Ziel bleibt für einen Pass?"
+                : "Bei «Beide Male direkt nach vorne» braucht es zweimal einen freien Weg nach vorne. Wo steht die Deckung im ersten Bild?"
+        case ("sport-6-plan-v2", "Erst direkt nach vorne passen, dann drehen und nach hinten passen"):
+            return wieder
+                ? "Zeichne zwei Pläne mit gleichem Blick nach vorne. In Plan 1 ist der Weg vor der Figur zu, in Plan 2 der hinter ihr. Wann braucht sie eine Drehung?"
+                : "Dein Plan beginnt mit «Erst direkt nach vorne». In welcher der beiden Szenen ist der Weg nach vorne tatsächlich offen?"
         default: return nil
         }
     }

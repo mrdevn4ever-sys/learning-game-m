@@ -346,6 +346,18 @@ public struct Lektionsweg: Equatable, Sendable {
     public let einstieg: Lernseite.Teil
     public let abschnitt: Zielweg
     public let grund: String
+    private let wechsel: Werkstattwechsel?
+    public var hatWerkfrage: Bool { wechsel != nil }
+    public let werkRückfrage: String?
+
+    /// Eine neue Angabe oder das Öffnen in einem anderen Profil beendet
+    /// den Vorschlag. Der zusätzliche Vergleich hat keinen Einfluss aufs Heft.
+    public func werkfrage(im heft: Lektionsheft, kanton ort: Reisekanton, klasse: Int) -> Werkstattwechsel? {
+        guard let wechsel, einstieg == .selbst, ort == kanton, klasse == lektion.stufe,
+              heft.letzter(ort, lektion.id)?.id == angabe, heft.aktiv(lektion, kanton: ort, klasse: klasse)
+        else { return nil }
+        return wechsel
+    }
     fileprivate let angabe: Int?
     fileprivate let quelle: Lernreise.Antwort?
 
@@ -364,10 +376,15 @@ public struct Lektionsweg: Equatable, Sendable {
         // damit eine inzwischen ersetzte Empfehlung nicht geöffnet werden kann.
         angabe = check?.id
         if let e = check, e.id >= (quelle?.lektionsstand ?? 0) {
+            wechsel = nil
+            werkRückfrage = nil
             einstieg = e.angabe.einstieg
             grund = "Deine letzte Angabe zu dieser Seite war «" + e.angabe.text + "»"
         } else if let thema {
-            let impuls = Werkstattpraxis.technikImpuls(thema)
+            let angebot = Werkstattpraxis.anstoss(thema)
+            wechsel = angebot?.wechsel
+            werkRückfrage = thema.letzte.passt ? nil : angebot?.frage
+            let impuls = angebot?.frage
             if thema.gleicheAbweichung {
                 einstieg = .verstehen
                 grund = "Du hast bei derselben Frage zweimal dieselbe Antwort gewählt. Sie passte noch nicht. "
@@ -387,6 +404,8 @@ public struct Lektionsweg: Equatable, Sendable {
                     : "Deine Wahl passte. " + (impuls ?? "Zeig nun deinen eigenen Weg.")
             }
         } else if let modul {
+            wechsel = nil
+            werkRückfrage = nil
             einstieg = modul.passt ? .selbst : .mitmachen
             grund = modul.passt
                 ? "Bei der passenden Wahl in der Modulfrage war ein Tipp offen. Probiere den Auftrag."

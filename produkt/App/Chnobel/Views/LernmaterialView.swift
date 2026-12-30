@@ -291,6 +291,7 @@ struct LernlektionView: View {
     @State private var erwartet: Int?
 
     private let lernweg: Lektionsweg?
+    @State private var werkstand: Werkstattwechsel?
     @State private var aussageOffen: Bool
     @State private var probeOffen: Bool
     init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, lernweg: Lektionsweg? = nil,
@@ -324,8 +325,70 @@ struct LernlektionView: View {
     @Environment(\.scenePhase) private var phase
     @AccessibilityFocusState private var fokus: String?
 
+    /// In einem anderen Profil und nach einer neuen Angabe zur Lernseite
+    /// darf der frühere Vorschlag nicht wieder auftauchen.
+    private var werkvorlage: Werkstattwechsel? {
+        guard seite.teil == .selbst, let z = zugang, z.bereit, let lernweg,
+              lernweg.lektion == lektion, !aussageOffen else { return nil }
+        return lernweg.werkfrage(im: z.heft, kanton: z.kanton, klasse: z.klasse)
+    }
+
+    private var werkfrage: Werkstattwechsel? {
+        guard phase == .active, let vorlage = werkvorlage else { return nil }
+        guard var geschlossen = werkstand else { return vorlage }
+        geschlossen.zudecken()
+        return geschlossen == vorlage ? werkstand : vorlage
+    }
+
+    private var lesetext: [String] {
+        let stoff = seite.lesestoff(lektion)
+        if let frage = werkfrage { return frage.lesestoff + ["Jetzt zur Aufgabe der Lernseite."] + stoff }
+        if let lernweg, lernweg.lektion == lektion, lernweg.einstieg == seite.teil,
+           let frage = lernweg.werkRückfrage { return [frage] + stoff }
+        return stoff
+    }
+
+    private func werkhilfe(_ teil: Werkstattwechsel.Teil, für stand: Werkstattwechsel) {
+        guard var frage = werkfrage, zugang?.beschäftigt == false,
+              frage.wechseln(teil, von: stand, aktiv: phase == .active) else { return }
+        gelesen.stoppe()
+        wiedergabeFehlt = false
+        werkstand = frage
+    }
+
+    @ViewBuilder private func werkangebot(_ frage: Werkstattwechsel, grund: String) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("Nach der Pause · Eine neue Frage", systemImage: "lightbulb")
+                .font(.headline).accessibilityAddTraits(.isHeader)
+            Text(grund).font(.title3).tracking(locker ? 1.1 : 0)
+                .lineSpacing(locker ? 11 : 4).fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("lernen-weg-grund")
+            Text("Erkläre oder zeige deine Idee. Hier wird nichts eingetragen.")
+                .font(.callout).fixedSize(horizontal: false, vertical: true)
+            Button(frage.tippOffen ? "Tipp zudecken" : "Tipp zur neuen Frage") {
+                werkhilfe(.tipp, für: frage)
+            }
+            .frame(minHeight: 44).buttonStyle(.bordered)
+            .accessibilityIdentifier("lernen-werk-tipp-taste")
+            if let tipp = frage.tipp {
+                block("Ein erster Schritt", tipp, "arrow.turn.down.right", "werk-tipp")
+            }
+            Button(frage.vergleichOffen ? "Beispiel zudecken" : "Mit einem Beispiel vergleichen") {
+                werkhilfe(.vergleich, für: frage)
+            }
+            .frame(minHeight: 44).buttonStyle(.bordered)
+            .accessibilityIdentifier("lernen-werk-vergleich-taste")
+            if let vergleich = frage.vergleich {
+                block("Ein möglicher Weg", vergleich, "text.book.closed", "werk-vergleich")
+            }
+        }
+        .padding(16).frame(maxWidth: .infinity, alignment: .leading)
+        .background(lektion.fach.farbe.opacity(0.11), in: RoundedRectangle(cornerRadius: 18))
+        .disabled(zugang?.beschäftigt != false)
+    }
+
     private var texte: [String] {
-        var stoff = seite.lesestoff(lektion)
+        var stoff = lesetext
         if let plan = Fachversuch.für(lektion.id, teil: seite.teil) {
             stoff.append(plan.auftrag)
             for feld in plan.felder { stoff.append(feld.titel + ". " + feld.auswahl.joined(separator: ". ")) }
@@ -401,6 +464,15 @@ struct LernlektionView: View {
                     fokus = ziel
                 }
             }
+            .onChange(of: werkstand) { vorher, neu in
+                guard let neu, werkfrage == neu else { return }
+                let ziel: String
+                if neu.tippOffen && vorher?.tippOffen != true { ziel = "werk-tipp" }
+                else if neu.vergleichOffen && vorher?.vergleichOffen != true { ziel = "werk-vergleich" }
+                else { return }
+                scroll.scrollTo(ziel, anchor: .center)
+                fokus = ziel
+            }
             .onChange(of: schreibAntwort) {
                 scroll.scrollTo("schreibprobe-rueckmeldung", anchor: .center)
             }
@@ -416,10 +488,15 @@ struct LernlektionView: View {
         .schreibklasse(lektion.stufe)
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
-        .onDisappear { gelesen.stoppe() }
+        .onDisappear { gelesen.stoppe(); werkstand = nil }
+        .onChange(of: werkvorlage) {
+            gelesen.stoppe()
+            werkstand = nil
+        }
         .onChange(of: phase) {
             if phase != .active {
                 gelesen.stoppe()
+                werkstand = nil
                 wahlSprung = nil
                 probeOffen = false
                 wahlsitzung = UUID()
@@ -462,11 +539,15 @@ struct LernlektionView: View {
             ProgressView(value: Double(seite.teil.rawValue + 1), total: 3)
                 .tint(.teal).accessibilityHidden(true)
             if let lernweg {
-                Text(lernweg.grund).font(.callout).accessibilityIdentifier("lernen-weg-grund")
+                if let frage = werkfrage {
+                    werkangebot(frage, grund: lernweg.grund)
+                } else if !lernweg.hatWerkfrage {
+                    Text(lernweg.grund).font(.callout).accessibilityIdentifier("lernen-weg-grund")
+                }
             }
             Toggle("Mehr Leseabstand", isOn: $locker)
                 .font(.callout).accessibilityIdentifier("lernen-abstand")
-            Lesefenster(text: seite.lesestoff(lektion).joined(separator: "\n"), fach: lektion.fach, ort: "lektion")
+            Lesefenster(text: lesetext.joined(separator: "\n"), fach: lektion.fach, ort: "lektion")
             if !fremdsprache, let stimme {
                 Button {
                     guard phase == .active else { return }
@@ -717,6 +798,7 @@ struct LernlektionView: View {
         gelesen.stoppe()
         wiedergabeFehlt = false
         if teil != seite.teil {
+            werkstand = nil
             angabe = nil
             probeOffen = false
             // Beim Zurückblättern keine bereits aufgedeckte Lösung vorlesen.

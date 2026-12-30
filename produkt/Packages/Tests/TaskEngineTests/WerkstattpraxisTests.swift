@@ -344,4 +344,181 @@ struct WerkstattpraxisTests {
         for s in h.schritte { try #require(kopie.anwenden(s.aktion, zeit: s.zeit) == true) }
         #expect(try technikWeg(kopie, id) == nachher)
     }
+
+    private func werkRunde(_ h: inout Lernreise, karte: Reisekarte, beginn: Int64,
+                              ende: Int64? = nil, wahl: String? = nil, tipp: Bool = false) throws {
+        let aktion: Lernreise.Aktion = h.verlauf.isEmpty ? .fachrunde(karte.fach) : .kompass(karte.id)
+        try #require(h.anwenden(aktion, zeit: beginn) == true)
+        let zeit = ende ?? beginn
+        var gefunden = false
+        var rest = 3
+        while let k = h.runde?.karte {
+            try #require(rest > 0)
+            rest -= 1
+            var i = k.richtig
+            if k.id == karte.id {
+                gefunden = true
+                if let wahl { i = try #require(k.antworten.firstIndex(of: wahl)) }
+                if tipp { try #require(h.anwenden(.tipp, zeit: zeit) == true) }
+            }
+            for schritt in [Lernreise.Aktion.wählen(i), .prüfen, .weiter] {
+                try #require(h.anwenden(schritt, zeit: zeit) == true)
+            }
+        }
+        try #require(gefunden)
+        try #require(h.anwenden(.beenden, zeit: zeit) == true)
+    }
+
+    private func startheft(_ k: Reisekarte, _ ort: Reisekanton) throws -> Lernreise {
+        var h = Lernreise()
+        if ort != h.kanton || k.stufe != h.stufe {
+            try #require(h.anwenden(.profil(ort, k.stufe), zeit: 1) == true)
+        }
+        return h
+    }
+
+    private func werkwechsel(_ id: String, _ ort: Reisekanton = .luzern) throws -> Werkstattwechsel {
+        let k = try #require(Fachaufgaben.nachID[id]?.karte)
+        var h = try startheft(k, ort)
+        try werkRunde(&h, karte: k, beginn: 100)
+        try werkRunde(&h, karte: k, beginn: 86_500)
+        let weg = try technikWeg(h, id)
+        return try #require(weg.werkfrage(im: h.lektionen, kanton: ort, klasse: k.stufe))
+    }
+
+    @Test func werkstattUnterscheidetAlleFuenfzigWahlenUndIhreWiederholung() throws {
+        for ort in Reisekanton.allCases {
+            var fragen = Set<String>()
+            for id in Werkstattpraxis.karten.keys.sorted() {
+                let k = try #require(Fachaufgaben.nachID[id]?.karte)
+                let abweichungen = k.antworten.filter { $0 != k.antworten[k.richtig] }
+                try #require(abweichungen.count == 2)
+                for wahl in abweichungen {
+                    var h = try startheft(k, ort)
+                    try werkRunde(&h, karte: k, beginn: 100, wahl: wahl)
+                    let eins = try technikWeg(h, id)
+                    let erste = try #require(eins.werkRückfrage)
+                    #expect(eins.einstieg == .mitmachen && eins.grund.hasSuffix(erste))
+                    try werkRunde(&h, karte: k, beginn: 101, wahl: wahl)
+                    let zwei = try technikWeg(h, id)
+                    let erneut = try #require(zwei.werkRückfrage)
+                    #expect(zwei.einstieg == .verstehen && zwei.grund.hasSuffix(erneut))
+                    #expect(zwei.grund.contains("zweimal") && erste != erneut)
+                    #expect(!zwei.hatWerkfrage && !eins.hatWerkfrage && !h.verfügbar(eins))
+                    for frage in [erste, erneut] {
+                        #expect(frage.hasSuffix("?") && frage.count <= 160)
+                        fragen.insert(frage)
+                    }
+                    let andere = try #require(abweichungen.first { $0 != wahl })
+                    try werkRunde(&h, karte: k, beginn: 102, wahl: andere)
+                    let drei = try technikWeg(h, id)
+                    let neu = try #require(drei.werkRückfrage)
+                    #expect(!drei.grund.contains("zweimal") && neu != erste && neu != erneut)
+                    #expect(drei.einstieg == .verstehen && !h.verfügbar(zwei))
+                }
+            }
+            #expect(fragen.count == 100)
+        }
+    }
+
+    @Test func werkstattNurBeiRechtzeitigerAnzeigeOhneTippUndMitSichererUhr() throws {
+        for ort in Reisekanton.allCases {
+            for id in Werkstattpraxis.karten.keys.sorted() {
+                let k = try #require(Fachaufgaben.nachID[id]?.karte)
+                var h = try startheft(k, ort)
+                try werkRunde(&h, karte: k, beginn: 100)
+                #expect(try technikWeg(h, id).hatWerkfrage == false)
+                var früh = h, tipp = h
+                try werkRunde(&früh, karte: k, beginn: 86_499, ende: 90_000)
+                #expect(try technikWeg(früh, id).hatWerkfrage == false)
+                try werkRunde(&tipp, karte: k, beginn: 86_500, tipp: true)
+                #expect(try technikWeg(tipp, id).hatWerkfrage == false)
+                try werkRunde(&h, karte: k, beginn: 86_500)
+                let weg = try technikWeg(h, id)
+                #expect(weg.hatWerkfrage && weg.werkRückfrage == nil && weg.einstieg == .selbst)
+                #expect(try technikWeg(h, id, unsicher: true).hatWerkfrage == false)
+                let auftrag = try #require(weg.werkfrage(im: h.lektionen, kanton: ort, klasse: k.stufe))
+                #expect(weg.grund.hasSuffix(auftrag.frage) && auftrag.frage.hasSuffix("?"))
+                #expect(h.verfügbar(weg) && h.alleVormerkungen.isEmpty)
+            }
+        }
+    }
+
+    @Test func werkstattVerwirftDenAuftragBeiNeuerAngabeOderFalschemProfil() throws {
+        for ort in Reisekanton.allCases {
+            let fremd: Reisekanton = ort == .bern ? .luzern : .bern
+            for id in Werkstattpraxis.karten.keys.sorted() {
+                let k = try #require(Fachaufgaben.nachID[id]?.karte)
+                var h = try startheft(k, ort)
+                try werkRunde(&h, karte: k, beginn: 100)
+                try werkRunde(&h, karte: k, beginn: 86_500)
+                let weg = try technikWeg(h, id)
+                #expect(weg.werkfrage(im: h.lektionen, kanton: fremd, klasse: k.stufe) == nil)
+                #expect(weg.werkfrage(im: h.lektionen, kanton: ort, klasse: k.stufe % 6 + 1) == nil)
+                let aktion = Lernreise.Aktion.lektionscheckV1(ort, k.stufe, 0, id, .schritt, 0)
+                try #require(h.anwenden(aktion, zeit: 86_501) == true)
+                #expect(weg.werkfrage(im: h.lektionen, kanton: ort, klasse: k.stufe) == nil)
+                let neu = try technikWeg(h, id)
+                #expect(!h.verfügbar(weg) && !neu.hatWerkfrage && neu.einstieg == .mitmachen)
+            }
+        }
+    }
+
+    @Test func werkstattLiestNurDenGeradeOffenenTeilUndDecktBeidesWiederZu() throws {
+        var inhalte = Set<String>()
+        for id in Werkstattpraxis.karten.keys.sorted() {
+            let start = try werkwechsel(id)
+            #expect(start.lesestoff == [start.frage] && start.tipp == nil && start.vergleich == nil)
+            var w = start
+            let a = w.wechseln(.tipp, von: start, aktiv: true)
+            let tipp = try #require(w.tipp)
+            #expect(a && w.vergleich == nil && w.lesestoff == [start.frage, "Tipp. " + tipp])
+            let mitTipp = w
+            let b = w.wechseln(.vergleich, von: mitTipp, aktiv: true)
+            let bild = try #require(w.vergleich)
+            #expect(b && w.lesestoff == mitTipp.lesestoff + ["Zum Vergleichen. " + bild])
+            let beide = w
+            let c = w.wechseln(.tipp, von: beide, aktiv: true)
+            #expect(c && w.tipp == nil && w.lesestoff == [start.frage, "Zum Vergleichen. " + bild])
+            w.zudecken()
+            #expect(w == start && w.lesestoff == [start.frage])
+            inhalte.formUnion([start.frage, tipp, bild])
+        }
+        #expect(inhalte.count == 75)
+    }
+
+    @Test func werkstattKeineVerzoegerteTasteUndKeinVerratenNachWechsel() throws {
+        let start = try werkwechsel("musik-6-tempozahl-v2")
+        let fremd = try werkwechsel("sport-6-teilung-v2")
+        var w = start
+        let inaktiv = w.wechseln(.vergleich, von: start, aktiv: false)
+        let quer = w.wechseln(.tipp, von: fremd, aktiv: true)
+        #expect(!inaktiv && !quer && w == start)
+        let direkt = w.wechseln(.vergleich, von: start, aktiv: true)
+        let doppelt = w.wechseln(.vergleich, von: start, aktiv: true)
+        #expect(direkt && !doppelt && w.tipp == nil && w.vergleichOffen)
+        let offen = w
+        w.zudecken()
+        let alt = w.wechseln(.tipp, von: offen, aktiv: true)
+        #expect(!alt && w == start)
+    }
+
+    @Test func werkstattBeispielePassenZuTonlaengenPasswegenUndZeichenketten() throws {
+        let fälle = [
+            "musik-6-tempozahl-v2": ["halbe Sekunde", "anderthalb Sekunden", "eine Sekunde"],
+            "sport-6-teilung-v2": ["über 4 nach 5", "über 2 nach 1"],
+            "informatik-1-muster-v2": ["letzte «miau»", "«wau»"],
+            "sport-3-staffel-v2": ["beide Pfeile nach unten", "«Los»"]
+        ]
+        for (id, stellen) in fälle {
+            let start = try werkwechsel(id, .bern)
+            var w = start
+            let ok = w.wechseln(.vergleich, von: start, aktiv: true)
+            let text = try #require(w.vergleich)
+            #expect(ok && stellen.allSatisfy { text.contains($0) })
+            let abdeckung = w
+            let zu = w.wechseln(.vergleich, von: abdeckung, aktiv: true)
+            #expect(zu && w == start)
+        }
+    }
 }
