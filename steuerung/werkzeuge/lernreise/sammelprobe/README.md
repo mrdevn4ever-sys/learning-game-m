@@ -33,7 +33,7 @@ python3 -B steuerung/werkzeuge/lernreise/sammelprobe/bestand.py "$VORLAGE" "$INV
     --einzel-summe "$SUMME"
 ```
 
-Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Einzelvorlage für 113d2ad](vorlagen/lernheft-113d2ad.yml) enthält diese Prüfung. Sie ist inaktiv. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
+Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Einzelvorlage für da9fc87](vorlagen/lernheft-da9fc87.yml) enthält diese Prüfung. Sie ist inaktiv. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
 
 Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung. Fehlende Vorlagen und gleichzeitige Starts kann diese Prüfung nicht entdecken. Sie ist keine serverseitige Sperre.
 
