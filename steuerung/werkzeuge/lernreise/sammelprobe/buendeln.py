@@ -1,5 +1,6 @@
 """Erstellt lokal aus zwei geprüften Linux-Diagnosen eine gemeinsame YAML-Datei."""
 import argparse
+import json
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -24,6 +25,57 @@ def lesen(text):
 def fordere(ok, meldung):
     if not ok:
         raise ValueError(meldung)
+
+
+OFFEN = ("queued", "in_progress", "waiting", "requested", "pending")
+PROJEKT = "mrdevn4ever-sys/learning-game-m"
+
+
+def eindeutige_felder(paare):
+    werte = dict(paare)
+    fordere(len(werte) == len(paare), "Doppelter JSON-Schlüssel in der Laufabfrage")
+    return werte
+
+
+def keine_parallele_probe(ordner):
+    """Lies nur lokale GitHub-Antworten. Ein anderer Stand kann bereits in Ausführung sein."""
+    gesehen = {}
+    laufend = set()
+    for status in (*OFFEN, "aktuell"):
+        roh = (ordner / (status + ".json")).read_text(encoding="utf-8")
+        daten = json.loads(roh, object_pairs_hook=eindeutige_felder)
+        fordere(isinstance(daten, dict), "Laufabfrage unlesbar")
+        n, zeilen = daten["total_count"], daten["workflow_runs"]
+        fordere(type(n) is int and n >= 0 and isinstance(zeilen, list), "Laufabfrage unvollständig")
+        # Im Unterschied zu den Statusfiltern ist die letzte Abfrage eine Stichprobe.
+        if status == "aktuell":
+            fordere(n > 0 and len(zeilen) == min(n, 100), "Aktuelle Vergleichsseite fehlt")
+        else:
+            fordere(n == len(zeilen), "Statusabfrage unvollständig")
+        seite = set()
+        for zeile in zeilen:
+            fordere(isinstance(zeile, dict) and zeile["repository"]["full_name"] == PROJEKT,
+                    "Fremder Lauf oder fehlende Projektangabe")
+            nr, zustand, ende = zeile["id"], zeile["status"], zeile["conclusion"]
+            fordere(type(nr) is int and nr > 0 and nr not in seite, "Ungültige oder doppelte Laufnummer")
+            seite.add(nr)
+            fordere(isinstance(zeile["head_branch"], str) and zeile["head_branch"].strip()
+                    and zeile["head_branch"].strip() == zeile["head_branch"], "Zweig fehlt")
+            zweig = zeile["head_branch"].removeprefix("refs/heads/")
+            if status != "aktuell":
+                fordere(zustand == status and nr not in gesehen, "Zustandswechsel, Abfragen erneuern")
+                gesehen[nr] = (zweig, status)
+            elif nr in gesehen:
+                fordere(gesehen[nr] == (zweig, zustand), "Widersprüchlicher Laufstand")
+            if zustand == "completed":
+                fordere(isinstance(ende, str) and ende.strip(), "Abschluss ohne Ergebnis")
+                continue
+            fordere(zustand in OFFEN and ende is None, "Offener Lauf mit unklarem Zustand")
+            if zweig.startswith(("ci/lernheft-", "ci/lernplan-")):
+                laufend.add(nr)
+            elif status == "aktuell":
+                fordere(nr in gesehen, "Neuer laufender Auftrag, Abfragen erneuern")
+    fordere(not laufend, "Linux-Prüfung noch offen · " + ", ".join(map(str, sorted(laufend))))
 
 
 KERN = {"inventar", "antwortfolgen", "teilprobe", "schreibprobe", "verlauf"}
@@ -290,8 +342,10 @@ if __name__ == "__main__":
                         help="Bereits gestartete Linux-Vorlage, einmal je Datei")
     parser.add_argument("--app", type=Path, help="Produktverzeichnis mit produkt/App für die lokale Gegenprobe")
     parser.add_argument("--erhaltung", type=Path, help="Erhaltungsbericht zum Produkt bei direktem phase0-ci")
+    parser.add_argument("--laufstand", type=Path, required=True, help="Lokale GitHub-Antworten zu offenen Läufen")
     args = parser.parse_args()
     try:
+        keine_parallele_probe(args.laufstand)
         a, b = args.geprueft
         sys.stdout.buffer.write(buendeln((args.kern.read_bytes(), a), (args.plan.read_bytes(), b),
                                         args.zweige.read_text(encoding="utf-8").splitlines(),

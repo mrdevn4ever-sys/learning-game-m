@@ -28,7 +28,7 @@ def folge(text, *erwartet):
         pos = i + len(wort)
 
 
-def prüfen(reise, heft, ziele, kern):
+def prüfen(reise, heft, ziele, kern, auftrag):
     wahl = block(reise, "@ViewBuilder private var berichtSichern:")
     folge(wahl, "let umfang = Berichtsposten.vorschau(posten, für: ausgewählt)",
           "Jeder gewählte Bereich umfasst alle gespeicherten Einträge dieses Profils aus allen Klassen und beiden Kantonen.",
@@ -59,7 +59,24 @@ def prüfen(reise, heft, ziele, kern):
           "let text = try await Reiseablage.gemeinsam.ausgeben(ort, erwartet: stand, auftrag: aufgabe)",
           "guard sichtbar, abfrage === kontext, phase == .active else { schliessen(); return }",
           "guard let sitzung, sitzung.gültig(für: profil) else { schliessen(); return }",
-          "export = Reisedokument(text: text, ende: sitzung.ende) exportieren = true")
+          "export = Reisedokument(text: text, sitzung: sitzung) exportieren = true")
+    # Eine kopierte Frist allein erlaubt nach dem Schliessen des Elternbereichs
+    # noch einen Export. Der Puffer muss dieselbe widerrufbare Sitzung behalten.
+    folge(block(reise, "private func schliessen()"),
+          "exportieren = false export?.schliessen() export = nil", "ende()")
+    dokument = block(reise, "private struct Reisedokument: FileDocument")
+    folge(dokument, "private let puffer: Berichtsübergabe",
+          "init(text: String, sitzung: Buchfreigabe.Sitzung) { puffer = Berichtsübergabe(text: text, sitzung: sitzung) }",
+          "func schliessen() { puffer.schliessen() }",
+          "throws -> FileWrapper { try puffer.mitDaten { FileWrapper(regularFileWithContents: $0) } }")
+    folge(block(auftrag, "public init(text: String, sitzung: Buchfreigabe.Sitzung)"),
+          "self.sitzung = sitzung ende = sitzung.ende inhalt = Data(text.utf8)")
+    folge(block(auftrag, "public func mitDaten<T>"), "try sperre.withLock {",
+          "guard let daten = inhalt, ContinuousClock.now < ende else {",
+          "inhalt = nil throw CocoaError(.userCancelled) }",
+          "guard let sitzung else { return kopieren(daten) }",
+          "do { return try sitzung.verwenden { kopieren(daten) } } catch {",
+          "inhalt = nil throw CocoaError(.userCancelled) }")
     folge(reise, ".fileExporter(isPresented: $exportieren, document: export, contentType: .plainText,")
     folge(block(kern, "public static func vorschau("), "guard !teile.isEmpty else { return nil }",
           "guard eintrag.anzahl > 0, gesehen.insert(eintrag.id).inserted else { return nil }",
@@ -98,11 +115,16 @@ def prüfen(reise, heft, ziele, kern):
           "die Art der Eingabe und die Zahl der geöffneten Hilfen vermerkt.",
           "ob Satzteile eingeblendet waren. Eigene Sätze stehen nicht in der Datei. Ein Tonstart belegt kein Zuhören.",
           "for (index, e) in sprache.einträge.enumerated() {")
-    folge(block(kern, "var kurzberichte:"), "freiheft.blätter.filter { !$0.abgaben.isEmpty || $0.selbstVerglichen }")
-    folge(block(kern, "private func formatieren("), "let freie = kurzberichte")
+    folge(block(kern, "private extension Freiheft.Blatt"),
+          "var imKurzbericht: Bool { !abgaben.isEmpty || selbstVerglichen }")
+    folge(block(kern, "var kurzberichte:"), r"let erfasst = freiheft.blätter.filter(\.imKurzbericht)",
+          "for eintrag in schritte.reversed()", "case .abgeben, .vergleichen:",
+          "if let b = offen.removeValue(forKey: id) { neueste.append(b) }",
+          "return erfasst.filter { offen[$0.id] != nil } + neueste.reversed()")
+    folge(block(kern, "private func formatieren("), "let freie = teile.contains(.kurz) ? kurzberichte : []")
     posten = block(kern, "var berichtsposten:")
     folge(posten, "Berichtsteil.allCases.compactMap { teil in",
-          "case .kurz: kurzberichte.count", "case .sprachen: sprache.einträge.count",
+          r"case .kurz: freiheft.blätter.lazy.filter(\.imKurzbericht).count", "case .sprachen: sprache.einträge.count",
           "case .jahr: jahresmappe.blätter.count case .kapitel:", "return n > 0 ? Berichtsposten(id: teil, anzahl: n) : nil")
     for teil, quellen in {
         "stationen": "atelier.blätter denkbuch.belege stationen.belege mathejournal.einträge deutschjournal.einträge forschen.abschlüsse zahlenheft.blätter ratsbuch.blätter",
@@ -121,10 +143,30 @@ class BerichtsauswahlTests(unittest.TestCase):
         produkt = WURZEL / "produkt"
         pfade = [produkt / "App/Chnobel/Views" / (name + ".swift") for name in ANSICHTEN]
         pfade.append(produkt / "Packages/Sources/TaskEngine/Reisebericht.swift")
+        pfade.append(produkt / "Packages/Sources/TaskEngine/Buchauftrag.swift")
         cls.quellen = [p.read_text(encoding="utf-8") for p in pfade]
 
     def test_verbindung_der_berichtsteile(self):
         prüfen(*self.quellen)
+
+    def test_export_behaelt_frist_und_widerruf_bis_zur_datei(self):
+        prüfen(*self.quellen)
+        for nr, alt, neu in (
+            (0, "Reisedokument(text: text, sitzung: sitzung)", "Reisedokument(text: text, ende: sitzung.ende)"),
+            (0, "Berichtsübergabe(text: text, sitzung: sitzung)", "Berichtsübergabe(text: text, ende: sitzung.ende)"),
+            (0, "func schliessen() { puffer.schliessen() }", "func schliessen() {}"),
+            (0, "try puffer.mitDaten", "try ungeschützt.mitDaten"),
+            (4, "self.sitzung = sitzung", "self.sitzung = nil"),
+            (4, "ende = sitzung.ende", "ende = .now + .seconds(3600)"),
+            (4, "ContinuousClock.now < ende else", "true else"),
+            (4, "return try sitzung.verwenden { kopieren(daten) }", "return kopieren(daten)"),
+        ):
+            with self.subTest(stelle=alt):
+                kopie = self.quellen.copy()
+                self.assertIn(alt, kopie[nr])
+                kopie[nr] = kopie[nr].replace(alt, neu)
+                with self.assertRaises(AssertionError):
+                    prüfen(*kopie)
 
     def test_einzelne_aenderungen_werden_erkannt(self):
         for nr, alt, neu in (
@@ -146,6 +188,11 @@ class BerichtsauswahlTests(unittest.TestCase):
             (3, "guard !teile.isEmpty, teile.isSubset(of: Set(berichtsposten.map(\\.id))) else { return nil }", "if teile.isEmpty { return formatieren(nil) }"),
             (3, "guard !teile.isEmpty else { return nil }", "if teile.isEmpty { return \"Alle Bereiche\" }"),
             (0, ".disabled(ausgewählt.isEmpty || umfang == nil)", ".disabled(false)"),
+            (3, "!abgaben.isEmpty || selbstVerglichen", "!abgaben.isEmpty && selbstVerglichen"),
+            (3, r"freiheft.blätter.lazy.filter(\.imKurzbericht).count", "freiheft.blätter.count"),
+            (3, r"let erfasst = freiheft.blätter.filter(\.imKurzbericht)", "let erfasst = freiheft.blätter"),
+            (3, "for eintrag in schritte.reversed()", "for eintrag in schritte"),
+            (3, "let freie = teile.contains(.kurz) ? kurzberichte : []", "let freie = kurzberichte"),
             (3, " + ratsbuch.blätter.count", ""),
             (3, "if teile.contains(eintrag.id)", "if true"),
             (3, "guard !überlauf else", "guard überlauf else"),

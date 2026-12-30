@@ -40,6 +40,23 @@ def beispiel(namen, produkt=P):
                           sort_keys=False).encode()
 
 
+def lauf(nr=41, status="in_progress", zweig="ci/lernheft-pruefung"):
+    return dict(id=nr, head_branch=zweig, status=status, conclusion=None,
+                repository={"full_name": b.PROJEKT})
+
+
+def schreibe(ordner, status, zeilen, anzahl=None):
+    wert = dict(total_count=len(zeilen) if anzahl is None else anzahl, workflow_runs=zeilen)
+    (Path(ordner) / (status + ".json")).write_text(json.dumps(wert), encoding="utf-8")
+
+
+def freier_stand(ordner):
+    for status in b.OFFEN:
+        schreibe(ordner, status, [])
+    schreibe(ordner, "aktuell", [dict(lauf(status="completed"), conclusion="success")])
+    return Path(ordner)
+
+
 class BuendelTests(unittest.TestCase):
     def setUp(self):
         self.a, self.b = beispiel(b.KERN), beispiel(b.LERNPLAN)
@@ -59,6 +76,79 @@ class BuendelTests(unittest.TestCase):
         schritte.pop()
         schritte.extend(pakete)
         return eingabe(yaml.safe_dump(d, sort_keys=False).encode())
+
+    def test_vor_beiden_ausgaben_auch_andere_staende_abwarten(self):
+        import einzelprobe
+        with TemporaryDirectory() as ordner:
+            wurzel = freier_stand(ordner)
+            kern, plan, einzel, liste = [wurzel / f for f in ("kern", "plan", "einzel", "liste")]
+            kern.write_bytes(self.a)
+            plan.write_bytes(self.b)
+            a = b.lesen(self.a)
+            a["jobs"] = {"inventar": a["jobs"]["inventar"]}
+            einzel.write_bytes(yaml.safe_dump(a, sort_keys=False).encode())
+            liste.write_text("")
+            for status in b.OFFEN:
+                auftrag = lauf(status=status, zweig="refs/heads/ci/lernplan-andererstand")
+                freier_stand(ordner)
+                schreibe(wurzel, status, [auftrag])
+                schreibe(wurzel, "aktuell", [auftrag])
+                with self.subTest(status=status), self.assertRaisesRegex(ValueError, "noch offen .*41"):
+                    b.keine_parallele_probe(wurzel)
+            for args in ([b.__file__, kern, plan, "--geprueft", eingabe(self.a)[1], eingabe(self.b)[1]],
+                         [einzelprobe.__file__, einzel, "--geprueft", eingabe(einzel.read_bytes())[1],
+                          "--vorher", plan]):
+                cmd = [sys.executable, "-B", *args, "--zweige", liste]
+                for option in ([], ["--laufstand", wurzel]):
+                    ergebnis = subprocess.run(cmd + option, capture_output=True)
+                    self.assertNotEqual(ergebnis.returncode, 0)
+                    self.assertEqual(ergebnis.stdout, b"")
+                    self.assertIn(b"noch offen" if option else b"--laufstand", ergebnis.stderr)
+
+    def test_macjob_allein_und_abgeschlossene_proben(self):
+        with TemporaryDirectory() as ordner:
+            wurzel = freier_stand(ordner)
+            tablet = lauf(22, zweig="ci/ipad-sprachpause")
+            schreibe(wurzel, "in_progress", [tablet])
+            schreibe(wurzel, "aktuell", [tablet, dict(lauf(status="completed"), conclusion="failure")])
+            b.keine_parallele_probe(wurzel)
+            # Auch eine spät sichtbare Warteschlange auf der jüngsten Seite zählt.
+            schreibe(wurzel, "aktuell", [tablet, lauf(23, status="queued")])
+            with self.assertRaisesRegex(ValueError, "noch offen .*23"):
+                b.keine_parallele_probe(wurzel)
+
+    def test_laufantworten_nicht_aus_unvollstaendigen_daten_ableiten(self):
+        with TemporaryDirectory() as ordner:
+            for status, zeilen, n in (
+                ("in_progress", [], 1), ("in_progress", [], False), ("aktuell", [], 0),
+                ("aktuell", [lauf()], 101), ("in_progress", [lauf(), lauf()], 2),
+                ("queued", [lauf()], 1), ("in_progress", [dict(lauf(), id=True)], 1),
+                ("in_progress", [dict(lauf(), conclusion="success")], 1),
+                ("in_progress", [dict(lauf(), repository={"full_name": "fremd/app"})], 1),
+                ("aktuell", [lauf(status="completed")], 1), ("aktuell", [lauf(status="unbekannt")], 1),
+            ):
+                wurzel = freier_stand(ordner)
+                schreibe(wurzel, status, zeilen, n)
+                with self.subTest(status=status, n=n, zeilen=zeilen), self.assertRaises(ValueError):
+                    b.keine_parallele_probe(wurzel)
+            wurzel = freier_stand(ordner)
+            (wurzel / "pending.json").write_text('{"total_count":1,"total_count":0,"workflow_runs":[]}')
+            with self.assertRaisesRegex(ValueError, "Doppelter JSON"):
+                b.keine_parallele_probe(wurzel)
+            (wurzel / "pending.json").unlink()
+            with self.assertRaises(OSError):
+                b.keine_parallele_probe(wurzel)
+
+    def test_unvereinbare_zeitpunkte_nicht_mischen(self):
+        with TemporaryDirectory() as ordner:
+            wurzel = freier_stand(ordner)
+            tablet = lauf(zweig="ci/ipad-sprachpause")
+            schreibe(wurzel, "in_progress", [tablet])
+            with self.assertRaisesRegex(ValueError, "Widersprüchlicher"):
+                b.keine_parallele_probe(wurzel)
+            schreibe(wurzel, "queued", [dict(tablet, status="queued")])
+            with self.assertRaisesRegex(ValueError, "Zustandswechsel"):
+                b.keine_parallele_probe(wurzel)
 
     def test_paketlauf_nur_im_neuen_inventar(self):
         alt = {"run": "swift test --parallel --num-workers 1 --xunit-output /ausgabe/gesamt.xml"}
@@ -164,7 +254,7 @@ class BuendelTests(unittest.TestCase):
             p.write_bytes(plan)
             liste.write_text("")
             cmd = [sys.executable, "-B", b.__file__, a, p, "--geprueft", eingabe(self.a)[1], wert,
-                   "--zweige", liste, "--app", ordner]
+                   "--laufstand", freier_stand(liste.parent), "--zweige", liste, "--app", ordner]
             probe = subprocess.run(cmd, capture_output=True)
             self.assertNotEqual(probe.returncode, 0)
             self.assertEqual(probe.stdout, b"")
@@ -234,7 +324,7 @@ class BuendelTests(unittest.TestCase):
             p.write_bytes(self.b)
             liste.write_text("refs/heads/ci/lernheft-einzeln\n")
             cmd = [sys.executable, "-B", b.__file__, a, p, "--geprueft",
-                   eingabe(kern)[1], eingabe(self.b)[1], "--zweige", liste]
+                   eingabe(kern)[1], eingabe(self.b)[1], "--laufstand", freier_stand(liste.parent), "--zweige", liste]
             neu = subprocess.run(cmd, capture_output=True)
             self.assertNotEqual(neu.returncode, 0)
             self.assertEqual(neu.stdout, b"")
@@ -311,7 +401,7 @@ class BuendelTests(unittest.TestCase):
                     cmd = [sys.executable, "-B", einzelprobe.__file__, kern, "--geprueft", ka[1], "--vorher", alt]
                 else:
                     cmd = [sys.executable, "-B", b.__file__, kern, plan, "--geprueft", ka[1], pa[1]]
-                cmd.extend(["--zweige", liste])
+                cmd.extend(["--laufstand", freier_stand(liste.parent), "--zweige", liste])
                 with self.subTest(fall=fall):
                     if fall.endswith("ohne"):
                         normal = subprocess.run(cmd, check=True, capture_output=True)
@@ -363,7 +453,7 @@ class BuendelTests(unittest.TestCase):
             alt.write_text(b.buendeln(eingabe(self.a), eingabe(self.b)))
             liste.write_text(b.lesen(alt.read_bytes())["on"]["push"]["branches"][0] + "\n")
             cmd = [sys.executable, "-B", einzelprobe.__file__, neu, "--geprueft",
-                   eingabe(neu.read_bytes())[1], "--zweige", liste, "--vorher", alt]
+                   eingabe(neu.read_bytes())[1], "--laufstand", freier_stand(liste.parent), "--zweige", liste, "--vorher", alt]
             ergebnis = subprocess.run(cmd, capture_output=True)
             self.assertNotEqual(ergebnis.returncode, 0)
             self.assertEqual(ergebnis.stdout, b"")
@@ -428,7 +518,7 @@ class BuendelTests(unittest.TestCase):
             liste.write_text("")
             alt.write_bytes(self.a.replace(b"Beide XML-Berichte", b"Andere Beschriftung"))
             cmd = [sys.executable, "-B", einzelprobe.__file__, neu, "--geprueft",
-                   eingabe(neu.read_bytes())[1], "--zweige", liste, "--vorher", alt]
+                   eingabe(neu.read_bytes())[1], "--laufstand", freier_stand(liste.parent), "--zweige", liste, "--vorher", alt]
             ergebnis = subprocess.run(cmd, capture_output=True)
             self.assertNotEqual(ergebnis.returncode, 0)
             self.assertEqual(ergebnis.stdout, b"")
@@ -460,7 +550,7 @@ class BuendelTests(unittest.TestCase):
             p.write_bytes(self.b)
             liste.write_text("")
             cmd = [sys.executable, "-B", b.__file__, a, p, "--geprueft",
-                   eingabe(self.a)[1], eingabe(self.b)[1], "--zweige", liste]
+                   eingabe(self.a)[1], eingabe(self.b)[1], "--laufstand", freier_stand(liste.parent), "--zweige", liste]
             aus = subprocess.run(cmd, check=True, capture_output=True)
             zweig, = b.lesen(aus.stdout)["on"]["push"]["branches"]
             liste.write_text(zweig + "\n")

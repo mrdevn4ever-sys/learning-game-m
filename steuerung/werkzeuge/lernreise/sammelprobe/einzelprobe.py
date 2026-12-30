@@ -5,7 +5,7 @@ import sys
 
 import yaml
 
-from buendeln import erhaltungsprobe, fordere, ohne_wiederholung, paketlauf, vorlage
+from buendeln import erhaltungsprobe, fordere, keine_parallele_probe, ohne_wiederholung, paketlauf, vorlage
 
 
 def pruefen(roh, summe, zweige, vorher, *, erhaltung=None):
@@ -27,8 +27,10 @@ if __name__ == "__main__":
     parser.add_argument("--zweige", type=Path, required=True)
     parser.add_argument("--vorher", type=Path, action="append", required=True)
     parser.add_argument("--erhaltung", type=Path, help="Erhaltungsbericht zum Produkt bei direktem phase0-ci")
+    parser.add_argument("--laufstand", type=Path, required=True, help="Lokale GitHub-Antworten zu offenen Läufen")
     args = parser.parse_args()
     try:
+        keine_parallele_probe(args.laufstand)
         stand = pruefen(args.datei.read_bytes(), args.geprueft,
                         args.zweige.read_text(encoding="utf-8").splitlines(),
                         [p.read_bytes() for p in args.vorher], erhaltung=args.erhaltung)

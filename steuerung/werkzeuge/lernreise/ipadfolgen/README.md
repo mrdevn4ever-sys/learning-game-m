@@ -1,5 +1,11 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Fragen zum Lesetext und offene Aufträge · 30. Dezember 2026
+
+[App e0ba6d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0ba6d643f552af67b3c7aea54792d052161cf4d) · [Prüfplan 45320a4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/45320a493203257f2614ca4c2769f15d22cc713b)
+
+Der [Plan](plan.py) ordnet weiterhin 266 Oberflächen- und 57 Speichertests zwölf Gruppen zu. Der Wechsel zwischen direkter Frage und Vermutung erweitert den bestehenden Fall für das Lesefenster. Die [Startprobe](vorlagen/start-e0ba6d6.yml) und der [Gesamtplan](vorlagen/ipad-e0ba6d6.yml) sind inaktiv. Bei einem offenen iPad-Auftrag keine weitere Ausführung einreihen.
+
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
 [App 7610d7e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7610d7e2839b3d7a0bc7f4016914075b2f26d7e6) · [Prüfbefund](../../../../docs/lehrplan/fachwahl-7610d7e.md)

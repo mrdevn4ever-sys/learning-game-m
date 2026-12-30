@@ -22,18 +22,38 @@ Sowohl [Einzelprobe](einzelprobe.py) als auch [Sammelprobe](buendeln.py) prüfen
 
 Der Leser prüft direkte Aufrufe mit der Zeichenfolge `phase0-ci` in den Shellschritten der bekannten Vorlagen. Er prüft die gebundene Checkout-Quelle und alle sechs Baumkennungen. Bei einer Abweichung oder mehrdeutigen Zuordnung endet er mit Fehler und leerer Standardausgabe. Die Ursache vor einem weiteren Diagnosezweig klären. Bei unbekannten Programmen, Variablen, indirekten Aufrufen oder mehreren Quellen den Ablauf zusätzlich lesen. Das Ergebnis bestätigt weder das Änderungsverzeichnis noch den Ursprung des Berichts. Die unveränderten Pflichtprüfungen bleiben für die Integration erforderlich.
 
+## Offene Linux-Prüfungen vor beiden Aufrufen abgleichen
+
+Am 29. Dezember 2026 begannen 323 Prüfungen auf Lernheft- und Lernplanzweigen. Bei 224 lag der Start eines früheren Auftrags vor dem neuen Start und dessen letzte Aktualisierung danach. Der Vergleich verwendet Schweizer Kalendertage und die GitHub-Felder `created_at` und `updated_at`. Er erfasst zeitliche Überschneidungen. Über die gleichzeitig belegten Rechner und die Zahl der E-Mails sagt er nichts aus.
+
+Die beiden Befehle für Einzelprobe und Sammelprobe erwarten über `--laufstand` einen gemeinsamen Ordner. Unmittelbar vor der Entscheidung die fünf offenen Zustände und danach die jüngsten 100 Läufe ohne Statusfilter lesen. Beispiel mit GitHub CLI und Leserechten im Projekt. Die Antworten bleiben ausserhalb der Arbeitskopie.
+
+```bash
+set -euo pipefail
+laufstand="$(mktemp -d)"
+projekt=mrdevn4ever-sys/learning-game-m
+for status in queued in_progress waiting requested pending; do
+  gh api "repos/$projekt/actions/runs?per_page=100&status=$status" > "$laufstand/$status.json"
+done
+gh api "repos/$projekt/actions/runs?per_page=100" > "$laufstand/aktuell.json"
+```
+
+Ein offener Zweig mit `ci/lernheft-` oder `ci/lernplan-` unterbindet eine zweite Ausgabe, auch mit neuem Namen oder Commit. Zuerst die betroffenen Ergebnisse auswerten und die Änderungen gemeinsam prüfen. Eine laufende iPad-Prüfung allein belegt keinen Linux-Auftrag. Die [getrennte iPad-Sperre](iPad.md) bleibt bestehen. Ein abgeschlossener Lauf mit Fehler erfordert weiterhin eine Ursachenprüfung.
+
+Bei fehlenden Dateien, widersprüchlichen Zuständen oder unvollständigen Statuslisten bleibt die Ausgabe leer. Bei mehr als 100 Treffern pro Status alle Seiten desselben Zustands zusammenführen, die Gesamtzahl dabei nur einmal übernehmen. Verschiebt sich ein Auftrag zwischen zwei Abfragen, alle Antworten neu lesen. Die jüngste ungefilterte Seite dient als Gegenprobe. Die Prüfung kann Alter und Herkunft lokaler Dateien, Starts nach der Abfrage und direkte Aufrufe ausserhalb der beiden Programme nicht absichern.
+
 ## Einen einzelnen Paketlauf vergleichen
 
 Für die Vorlage mit genau einem Job `inventar` die vorhandenen und geplanten Zweige in einer Textdatei sammeln. Jede zum Vergleich benötigte frühere Vorlage mit `--vorher` übergeben. Mindestens eine Datei ist erforderlich. Die Prüfsumme muss aus der vorab geprüften Fassung stammen.
 
 ```sh
 python3 -B steuerung/werkzeuge/lernreise/sammelprobe/einzelprobe.py "$VORLAGE" \
-    --geprueft "$SUMME" --zweige "$LISTE" --vorher "$VORHER"
+    --geprueft "$SUMME" --laufstand "$laufstand" --zweige "$LISTE" --vorher "$VORHER"
 python3 -B steuerung/werkzeuge/lernreise/sammelprobe/bestand.py "$VORLAGE" "$INVENTAR" "$STAND" \
     --einzel-summe "$SUMME"
 ```
 
-Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Einzelvorlage für 7610d7e](vorlagen/lernheft-7610d7e.yml) enthält diese Prüfung. Sie ist inaktiv. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
+Der zweite Aufruf vergleicht die drei Zahlen und die direkte UI-Registrierung mit dem Inventar für den gewählten App-Stand. Die Eingabedatei entsteht wie im folgenden Abschnitt. Er prüft auch die Vorlagensumme, den Paketbefehl und die feste Prüfsumme des vollständigen Inventars direkt nach der Messung. Die [Einzelvorlage für e0ba6d6](vorlagen/lernheft-e0ba6d6.yml) enthält diese Prüfung. Die Datei unter diesem Pfad ist inaktiv. [Der separate Linux-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52788787469) hat diese Fassung bereits ausgeführt. Für denselben Auftrag den vorhandenen Befund verwenden. Nur die Einzelvorlage liefert `EINZELBESTAND-V1`. Für `TESTBESTAND-V1` bleiben alle acht Aufträge und der Vergleich der gebundenen Inventarprüfsumme erforderlich.
 
 Das Programm liest nur lokale Dateien. Es kontrolliert den Paketaufruf und vergleicht Umgebung, Quelle, Runner und Schritte. Die Beschriftung des Schritts und äusserer Leerraum des Befehls zählen beim Vergleich nicht. Geschachtelte Argumente wie `with.name` bleiben erhalten. Bei einem Treffer bleibt die Standardausgabe leer. Für eine tatsächlich geänderte Vorlage erscheint die Produktkennung.
 
@@ -92,7 +112,7 @@ python3 -B -m unittest discover -s steuerung/werkzeuge/lernreise/sammelprobe
 python3 -B steuerung/werkzeuge/lernreise/sammelprobe/buendeln.py kern.yml plan.yml \
   --geprueft 7bcc70e0e308fecef0335fad13a0eea11bcd04f2e607a26b9024908d48a3b8f9 \
              f997c57791ed72ae133d846188e238ef68be087e6ef328bc9ec898d84c6b8d4c \
-  --zweige zweige.txt
+  --laufstand "$laufstand" --zweige zweige.txt
 ```
 
 Die Prüfsummen beziehen sich auf die gesichteten Dateien einschliesslich der Shellprogramme. Bei anderen Vorlagen die Programme und alle Quellbindungen erneut prüfen. Eine Prüfsumme allein belegt keine Vertrauenswürdigkeit. Das Werkzeug liest nur lokale Dateien und schreibt die gemeinsame Vorlage auf die Standardausgabe. Es startet keine Workflows und ändert keine Einstellungen. Es ist kein Ersatz für eine unabhängige Prüfung, eine Sperre gegen gleichzeitige Starts oder eine Abfrage bei GitHub.

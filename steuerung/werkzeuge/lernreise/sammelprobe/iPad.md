@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 7610d7e die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-7610d7e.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-7610d7e.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand e0ba6d6 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-e0ba6d6.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-e0ba6d6.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Fragen zum Lesetext und offene Aufträge · 30. Dezember 2026
+
+[App e0ba6d6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0ba6d643f552af67b3c7aea54792d052161cf4d) · [Prüfplan 45320a4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/45320a493203257f2614ca4c2769f15d22cc713b)
+
+Die lokale Vorlage vergleicht 2’471 Pakettests und alle 323 Apple-Fälle. Die Startkontrolle lehnte mit der Kennung [52764742965](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965) des älteren laufenden iPad-Auftrags eine weitere Ausgabe ab. Der Abgleich der früheren Fassung 7610d7e umfasst zusätzlich deren Zweignamen, Werkzeugstand und Inventar.
 
 ## Fachwahl, Zeitlimit und Prüfstarts · 30. Dezember 2026
 
