@@ -62,6 +62,68 @@ struct DenkansageTests {
         }
     }
 
+    @Test func auftragBuchstabiertUndOffenlassenBleibtOhneWertung() throws {
+        var aufträge = 0, buchstabiert = 0, offen = 0, gewählt = 0
+        let folgen = ["S, C, H, A, L", "S, C, H, U, M, O", "F, I, S, C, H"]
+        for g in Denkgebiet.allCases {
+            for nr in 0..<3 {
+                for hilfen in 0...3 {
+                    let (vor, id) = try aufgabe(g, nr, hilfen: hilfen)
+                    let frage = try #require(vor.ansage(id, beobachtet: true))
+                    let hinweis = "Buchstaben der Reihe nach. "
+                    if g == .laut {
+                        let reihe = hinweis + folgen[nr]
+                        #expect(frage.buchstaben == reihe)
+                        #expect(frage.auftrag.hasSuffix(reihe + ". " + frage.frageAmBildschirm))
+                        #expect(frage.auftrag.components(separatedBy: hinweis).count == 2)
+                        #expect(frage.auftrag.contains("Das Wort ist erfunden.") == (nr == 1))
+                        buchstabiert += 1
+                    } else {
+                        #expect(frage.buchstaben == nil && !frage.auftrag.contains(hinweis))
+                    }
+                    if g == .gleich && nr == 1 {
+                        #expect(frage.auftrag.contains("Alle Gewichte sind gleich schwer."))
+                        #expect(frage.auftrag.contains("Der leere Beutel zählt nicht mit."))
+                        #expect(frage.auftrag.contains("Wie viele Gewichte sind im Beutel?"))
+                    }
+                    aufträge += 1
+                    for wahl in [nil, 0, 1, 2] as [Int?] {
+                        for sicher in [true, false] {
+                            var b = vor
+                            try #require(b.anwenden(id, .antwort(wahl, sicher: sicher), zeit: 5) == true)
+                            let beleg = try #require(b.belege.last)
+                            let nach = try #require(b.ansage(stand(b, g), beobachtet: true))
+                            let text = try #require(nach.rückmeldung)
+                            #expect(nach.buchstaben == nil && !nach.auftrag.contains(hinweis))
+                            #expect(text.contains("Es gibt keine Wertung.") == (wahl == nil))
+                            #expect(text.contains("Deine Angabe gilt für das Offenlassen.") == (wahl == nil))
+                            if let wahl {
+                                #expect(text.hasPrefix("Deine Wahl. " + frage.antworten[wahl] + ". "))
+                                if g == .stelle && nr == 2 && wahl == 0 {
+                                    #expect(beleg.text.contains("52 hat fünf Zehner und zwei Einer."))
+                                }
+                                if g == .wasser && nr == 0 && wahl == 0 {
+                                    #expect(beleg.anschluss.contains("Wasseroberfläche"))
+                                    #expect(!beleg.anschluss.contains("schwerer"))
+                                }
+                                gewählt += 1
+                            } else {
+                                #expect(!text.contains("Deine Wahl.") && !text.contains("gewählte Zahl"))
+                                #expect(!text.contains("Das passt") && beleg.art == .offen)
+                                if g == .gleich && nr == 0 {
+                                    #expect(text.contains("Probiere eine Zahl im Kästchen aus"))
+                                }
+                                offen += 1
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        #expect(aufträge == 84 && buchstabiert == 12 && offen == 168 && gewählt == 504)
+        print("DENKSTIMME-V1", aufträge, buchstabiert, offen, gewählt)
+    }
+
     @Test func wasserVermutungOhneVerdeckteBeobachtung() throws {
         for stufe in 0...3 {
             let (b, k) = try aufgabe(.wasser, 0, hilfen: stufe)

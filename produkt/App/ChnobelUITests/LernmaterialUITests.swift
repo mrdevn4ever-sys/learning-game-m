@@ -1257,6 +1257,12 @@ final class LernmaterialUITests: XCTestCase {
             XCTAssertEqual(XCTWaiter.wait(for: [karte], timeout: 12), .completed)
             tippe("modul-auslassen", app)
             XCTAssertTrue(finde("modul-anzahl", app).label.contains("Bestätigte Antworten · 0"))
+            XCTAssertTrue(finde("modul-nachlesen-mathematik-1-paare-zusatz", app).exists)
+            tippe("modul-nachlesen-ma-1-doppelt", app)
+            XCTAssertTrue(finde("lernen-titel", app).exists)
+            tippe("lernen-schliessen", app)
+            XCTAssertTrue(element("lernen-schliessen", app).waitForNonExistence(timeout: 8))
+            XCTAssertEqual(finde("modul-anzahl", app).label, "Übersprungen · 2. Bestätigte Antworten · 0.")
             tippe("lernreise-ende", app)
             neuLaden()
         }
@@ -2574,7 +2580,21 @@ final class LernmaterialUITests: XCTestCase {
             .init(wahl: "12", hilfe: false, sicher: true),
             .init(wahl: "7", hilfe: true, sicher: false),
             .init(wahl: nil, hilfe: false, sicher: false)
-        ])
+        ]) {
+            tippe("denk-extra-oeffnen", app)
+            tippe("denk-schritt-oeffnen", app)
+            XCTAssertTrue(finde("denk-schritt-frage", app).label.contains("Würfel"))
+            XCTAssertFalse(element("denk-extra-vergleich", app).exists)
+            tippe("denk-schritt-wahl-0", app)
+            warteAufText("denk-schritt-grund", "Prüfe den Schritt", app)
+            tippe("denk-schritt-wahl-1", app)
+            warteAufText("denk-schritt-grund", "Das passt.", app)
+            tippe("denk-schritt-zurueck", app)
+            XCTAssertTrue(element("denk-schritt-frage", app).waitForNonExistence(timeout: 8))
+            XCTAssertFalse(element("denk-extra-vergleich", app).exists)
+            tippe("denk-extra-0", app)
+            warteAufText("denk-extra-vergleich", "Das passt.", app)
+        }
         XCTAssertEqual(antworten.count, 3)
         guard antworten.count == 3 else { return }
         XCTAssertTrue(antworten[0].hasPrefix("Das passt hier noch nicht."))
@@ -6632,6 +6652,13 @@ final class LernmaterialUITests: XCTestCase {
         let stand = element("modul-anzahl", app)
         XCTAssertTrue(stand.waitForExistence(timeout: 8))
         XCTAssertEqual(stand.label, "Übersprungen · 1. Bestätigte Antworten · 1.")
+        XCTAssertFalse(element("modul-nachlesen-ma-1-doppelt", app).exists)
+        tippe("modul-nachlesen-mathematik-1-paare-zusatz", app)
+        XCTAssertTrue(finde("lernen-titel", app).exists)
+        tippe("lernen-schliessen", app)
+        XCTAssertTrue(element("lernen-schliessen", app).waitForNonExistence(timeout: 8))
+        XCTAssertEqual(finde("modul-anzahl", app).label, "Übersprungen · 1. Bestätigte Antworten · 1.")
+        XCTAssertFalse(element("lernreise-hilfe", app).exists)
     }
 
     @MainActor func testSchreibstartWaehltZahlUndWechseltZuTasten() {
@@ -8176,7 +8203,8 @@ enum Denkbedienung {
         let sicher: Bool
     }
 
-    static func spielen(_ app: XCUIApplication, gebiet: String, schritte: [Eingabe]) -> [String] {
+    static func spielen(_ app: XCUIApplication, gebiet: String, schritte: [Eingabe],
+                        beispiel: @MainActor () -> Void = {}) -> [String] {
         guard schritte.count == 3 else {
             XCTFail("Für ein Gebiet braucht es drei Eingaben.")
             return []
@@ -8203,6 +8231,7 @@ enum Denkbedienung {
                   tippen(eingabe.sicher ? "Sicher abgeben" : "Unsicher abgeben"),
                   let text = sichtbar(app, texte, anfang) else { return gelesen }
             gelesen.append(String(text.label.dropFirst(anfang.count)))
+            if index == 2 { beispiel() }
             guard tippen(index < 2 ? "Anders probieren" : "Zur Übersicht") else { return gelesen }
         }
         _ = tippen("Schliessen")

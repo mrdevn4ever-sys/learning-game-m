@@ -153,4 +153,92 @@ struct ModulrueckblickTests {
         #expect(!vorher.fällig && vorher.einstiegstext.contains("Pause"))
         #expect(jetzt.fällig && !jetzt.einstiegstext.contains("Pause"))
     }
+
+    @Test func ausgelasseneAbschnitteFuehrenNurZurPassendenLernseite() throws {
+        var pfade = 0, ganz = 0, gemischt = 0, seiten = 0, bestätigt = 0
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                var profil = Lernreise()
+                if profil.kanton != ort || profil.stufe != klasse {
+                    try schritte(&profil, [.profil(ort, klasse)])
+                }
+                for fach in profil.fächer {
+                    let teile = try bilanz(profil, fach).abschnitte
+                    pfade += 1
+                    for variante in ["A", "B", "C"] {
+                        let ids = teile.map { "modul-v1-" + variante + "-" + $0.id }
+                        // Beide Reihenfolgen von Wahl und Überspringen prüfen.
+                        for muster in 0...2 {
+                            var h = profil
+                            try schritte(&h, [.modultestV1(fach, ids)])
+                            var offen = [Jahresbilanz.Abschnitt]()
+                            var gewählt = [String]()
+                            for (i, teil) in teile.enumerated() {
+                                let k = try #require(h.runde?.karte)
+                                #expect(k.id == ids[i] && h.offeneModulthemen.isEmpty)
+                                if muster == 0 || i % 2 == muster - 1 {
+                                    try schritte(&h, [.tipp, .wählen(k.richtig), .modulAuslassenV1])
+                                    offen.append(teil)
+                                } else {
+                                    let nr = muster == 1 ? k.richtig : (k.richtig + 1) % 3
+                                    try schritte(&h, [.wählen(nr), .prüfen, .weiter])
+                                    gewählt.append(k.id)
+                                }
+                            }
+                            let vorher = h
+                            let themen = h.offeneModulthemen
+                            try #require(!themen.isEmpty && themen.count == offen.count)
+                            #expect(themen.map(\.id) == offen.map(\.id))
+                            #expect(h.verlauf.map { $0.karte.id } == gewählt)
+                            if muster == 0 {
+                                #expect(h.verlauf.isEmpty)
+                                ganz += 1
+                            } else {
+                                try #require(!gewählt.isEmpty)
+                                gemischt += 1
+                            }
+                            for (thema, teil) in zip(themen, offen) {
+                                let f = try #require(Modulfrage.finden("modul-v1-" + variante + "-" + teil.id))
+                                let seite = try #require(h.nachlesen(thema))
+                                #expect(thema.titel == teil.ziel.titel)
+                                #expect(seite == f.hilfe?.seite && teil.ziel.lektionen.contains(seite))
+                                #expect(seite.fach == fach && seite.stufe == klasse)
+                                seiten += 1
+                            }
+                            #expect(h == vorher)
+                            bestätigt += h.verlauf.count
+                            try schritte(&h, [.beenden])
+                            #expect(h.offeneModulthemen.isEmpty && h.pausen.isEmpty)
+                            #expect(h.nachlesen(themen[0]) == nil)
+                        }
+                    }
+                }
+            }
+        }
+
+        var h = Lernreise()
+        #expect(h.offeneModulthemen.isEmpty)
+        #expect(h.anwenden(.modultestV1(.mathematik, []), zeit: 100) == false)
+        try schritte(&h, [.klassenmathe])
+        while let k = h.runde?.karte {
+            try schritte(&h, [.wählen(k.richtig), .prüfen, .weiter])
+        }
+        #expect(h.runde?.fertig == true && h.offeneModulthemen.isEmpty)
+        try schritte(&h, [.beenden])
+        let id = "modul-v1-B-" + ziel
+        let start = Lernreise.Aktion.modultestV1(.mathematik, [id])
+        try schritte(&h, [start, .wählen(0), .prüfen, .weiter])
+        #expect(h.offeneModulthemen.isEmpty)
+        try schritte(&h, [.beenden, start, .modulAuslassenV1])
+        let alt = try #require(h.offeneModulthemen.first)
+        #expect(h.nachlesen(alt)?.id == "ma-1-differenz")
+        var kopie = Lernreise()
+        for s in h.schritte { try #require(kopie.wiedergeben(s) == true) }
+        #expect(kopie.offeneModulthemen == [alt])
+        try schritte(&kopie, [.beenden, start, .modulAuslassenV1])
+        #expect(kopie.nachlesen(alt) == nil && kopie.offeneModulthemen.count == 1)
+        #expect(pfade == 120 && ganz == 360 && gemischt == 720)
+        #expect(seiten == 1710 && bestätigt == 855)
+        print("MODULOFFEN-V1", pfade, ganz, gemischt, seiten, bestätigt)
+    }
 }

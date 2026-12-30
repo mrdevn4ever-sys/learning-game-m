@@ -26,9 +26,10 @@ public struct Denkansage: Sendable {
         return teile.joined(separator: " ") + " Du darfst die Wahl auch offen lassen."
     }
 
-    public var buchstaben: String? {
-        guard let wort else { return nil }
-        return "Buchstaben der Reihe nach. " + Self.buchstabieren(wort)
+    public var buchstaben: String? { wort.map(Self.buchstabenfolge) }
+
+    private static func buchstabenfolge(_ text: String) -> String {
+        "Buchstaben der Reihe nach. " + buchstabieren(text)
     }
 
     private static func buchstabieren(_ text: String) -> String {
@@ -68,8 +69,15 @@ public struct Denkansage: Sendable {
             frage = fassung(a.frage)
         }
         frageAmBildschirm = frage
-        wort = laut && !id.abgegeben ? ["Schal", "Schumo", "Fisch"][id.schritt] : nil
-        auftrag = (id.abgegeben ? "" : vorher) + frage
+        // Die Vorlesetaste nennt wie VoiceOver vor der Abgabe die
+        // einzelnen Buchstaben, ohne das ganze Wort vorzusprechen.
+        let zielwort = laut && !id.abgegeben ? ["Schal", "Schumo", "Fisch"][id.schritt] : nil
+        wort = zielwort
+        let buchstabiert = zielwort.map { text in
+            let hinweis = id.schritt == 1 ? "Das Wort ist erfunden. " : ""
+            return hinweis + Self.buchstabenfolge(text) + ". "
+        } ?? ""
+        auftrag = (id.abgegeben ? "" : vorher) + buchstabiert + frage
         func wahltext(_ text: String) -> String {
             if laut { return Self.buchstabieren(text) }
             if id.gebiet == .bruch {

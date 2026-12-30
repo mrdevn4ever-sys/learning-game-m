@@ -56,6 +56,9 @@ public struct Denkbeleg: Equatable, Sendable {
         }
         if id.hilfen > 0 { satz += " Du hast den Tipp geöffnet." }
         if !sicher { satz += " Du hast «unsicher» gewählt." }
+        if art == .offen {
+            satz += " Deine Angabe gilt für das Offenlassen. Es gibt keine Wertung."
+        }
         if id.hilfen >= 2 { satz += " Der Zwischenschritt war sichtbar." }
         if id.hilfen == 3 { satz += " Der Lösungsweg war sichtbar." }
         if let wahl { satz += " " + id.aufgabe.vergleich[wahl] }
@@ -103,7 +106,7 @@ public struct Denkbeleg: Equatable, Sendable {
                 return wahl == 0 ? "Schau diesmal vom letzten Vokal bis zum Wortende."
                     : "Prüfe, ob mehrere Buchstaben am Ende zusammengehören."
             case (.wasser, 0):
-                return wahl == 0 ? "Lies im Protokoll nach, wo der schwerere Gegenstand liegt."
+                return wahl == 0 ? "Suche im Protokoll den Gegenstand an der Wasseroberfläche."
                     : "Suche im Protokoll getrennt nach oben und unten."
             case (.wasser, 1):
                 return wahl == 0 ? "Vergleiche den Gegenstand vor und nach dem Umformen."

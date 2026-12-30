@@ -1747,13 +1747,14 @@ struct LernreiseView: View {
     }
 
     @ViewBuilder private func ziel(_ runde: Lernreise.Runde) -> some View {
-        Label("Am Ziel!", systemImage: "flag.checkered")
+        Label(runde.ausgelassen > 0 ? "Deine Runde" : "Am Ziel!", systemImage: "flag.checkered")
             .font(.largeTitle.bold()).accessibilityAddTraits(.isHeader)
             .accessibilityFocused($fokus, equals: .titel).accessibilityIdentifier("lernreise-ziel")
         if runde.ausgelassen > 0 {
             Text("Übersprungen · \(runde.ausgelassen). Bestätigte Antworten · \(runde.antworten.count).")
                 .accessibilityIdentifier("modul-anzahl")
             Text("Übersprungene Fragen zählen nicht als Antwort.")
+            offeneThemen(runde)
         } else {
             Text("Du hast alle Antworten dieser Runde bestätigt. Hier kannst du sie nochmals anschauen.")
         }
@@ -1761,6 +1762,29 @@ struct LernreiseView: View {
             .buttonStyle(.borderedProminent).controlSize(.large)
             .keyboardShortcut(.defaultAction).accessibilityIdentifier("lernreise-ende")
         ForEach(runde.antworten, id: \.karte.id) { antwort in zeile(antwort, datum: false) }
+    }
+
+    @ViewBuilder private func offeneThemen(_ runde: Lernreise.Runde) -> some View {
+        let themen = heft.offeneModulthemen
+        if !themen.isEmpty, let fach = runde.karten.first?.fach {
+            Text("Möchtest du ein Beispiel anschauen?").font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            ForEach(themen) { thema in
+                Button {
+                    guard sichtbar, phase == .active, status == .bereit, !beschäftigt,
+                          sitzung == nil, lernstart == nil, let seite = heft.nachlesen(thema) else { return }
+                    stoppen()
+                    lernstart = .aufgabe(seite)
+                } label: {
+                    Label(thema.titel, systemImage: "book")
+                        .multilineTextAlignment(.leading).frame(minHeight: 44)
+                }
+                .accessibilityHint("Öffnet ein Beispiel zur übersprungenen Frage. Danach kommst du hierher zurück.")
+                .accessibilityIdentifier("modul-nachlesen-" + thema.id)
+            }
+            Text("Für eine andere Frage geh zurück zu den Fächern. Öffne «Lernchecks und Jahresbilanz» und wähle «" + fach.titel + "».")
+                .font(.callout)
+        }
     }
 
     private func zeile(_ a: Lernreise.Antwort, datum: Bool) -> some View {

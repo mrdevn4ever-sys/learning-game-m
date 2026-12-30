@@ -155,6 +155,108 @@ struct DenkangebotTests: Stationsprobe {
         return (b, aktuell())
     }
 
+    @Test func jedesExtrablattBietetEinenGetrenntenSchritt() throws {
+        let soll: [Denkgebiet: [String]] = [
+            .menge: ["Sie bleibt gleich.", "Drei"], .stelle: ["Bei den Zehnern", "405"],
+            .gleich: ["Nein", "Zehn"], .bruch: ["Sechs Zentimeter", "Sechs Zentimeter"],
+            .laut: ["Den gleichen Laut", "Am Ende"], .wasser: ["Am Boden", "Die Menge Knete"],
+            .schleife: ["Zwei", "An der dritten"]
+        ]
+        var fragen = Set<String>(), texte = Set<String>()
+        for g in Denkgebiet.allCases {
+            for i in 0...1 {
+                let (b, k) = try fertig(g, offen: i == 0)
+                let vor = b
+                let termin = try #require(b.frist(k, jetzt: 2))
+                let x = try #require(b.beispiel(k))
+                let z = x.schritt
+                fragen.insert(z.frage)
+                #expect(!x.ansage.contains(z.frage) && !z.ansage.contains(x.frage))
+                #expect(z.ansage.hasPrefix(z.frage))
+                #expect(z.rückmeldung(nil) == nil && z.rückmeldung(-1) == nil && z.rückmeldung(2) == nil)
+                let wert = try #require(soll[g]?[i])
+                try #require(z.antworten.count == 2 && Set(z.antworten).count == 2)
+                #expect(z.antworten.contains(wert))
+                for (nr, wahl) in z.antworten.enumerated() {
+                    let text = try #require(z.rückmeldung(nr))
+                    #expect(z.ansage.contains(wahl))
+                    #expect(!z.ansage.contains(text) && !x.ansage.contains(text))
+                    #expect(text.hasPrefix("Das passt. ") == (wahl == wert))
+                    #expect(text.hasPrefix("Prüfe den Schritt noch einmal. ") == (wahl != wert))
+                    texte.insert(text)
+                }
+                if g == .bruch && i == 0 {
+                    #expect(x.frage.contains("eine Hälfte") && x.frage.contains("ein Viertel"))
+                }
+                if g == .gleich && i == 1 { #expect(x.frage.contains("gleich viel wert")) }
+                if g == .stelle && i == 1 {
+                    #expect(x.frage.contains("einen Einer weg") && x.frage.contains("einen Zehner dazu"))
+                }
+                #expect(x.rückmeldung(nil) == nil)
+                #expect(b == vor && b.frist(k, jetzt: 2) == termin)
+            }
+        }
+        #expect(fragen.count == 14 && texte.count == 28)
+        print("DENKSCHRITT-V1", fragen.count, texte.count)
+    }
+
+    @Test func begruendungTrenntOffeneUndAndereAntwortenAuchBeiMischungen() throws {
+        var gesamt = 0, mitOffen = 0, mitBeidem = 0, ganzOffen = 0
+        for g in Denkgebiet.allCases {
+            for folge in 0..<27 {
+                var b = Denkbuch()
+                func stand() -> Denkkennung { b.kennung(g, ort: "Luzern", klasse: 1) }
+                var offen = [Int](), anders = [Int]()
+                var muster = folge
+                for n in 1...3 {
+                    let k = stand()
+                    let ziel = k.aufgabe.ziel
+                    let wahl: Int?
+                    switch muster % 3 {
+                    case 0: wahl = ziel
+                    case 1: wahl = (ziel + 1) % 3; anders.append(n)
+                    default: wahl = nil; offen.append(n)
+                    }
+                    muster /= 3
+                    try #require(b.anwenden(k, .antwort(wahl, sicher: true), zeit: 10) == true)
+                    if n < 3 {
+                        let weiter = stand()
+                        try #require(b.anwenden(weiter, .weiter, zeit: 10) == true)
+                    }
+                }
+                let k = stand()
+                let x = try #require(b.beispiel(k))
+                #expect(x.grund.contains("offengelassen") == !offen.isEmpty)
+                #expect(x.grund.contains("keine Wertung") == !offen.isEmpty)
+                #expect(x.grund.contains("war deine Wahl anders") == !anders.isEmpty)
+                #expect(x.grund.contains("Alle drei Wahlen passen") == (folge == 0))
+                if let n = anders.first {
+                    #expect(x.grund.contains("Bei Aufgabe \(n) war deine Wahl anders."))
+                    #expect(x.grund.contains(g.aufgaben[n - 1].auftrag))
+                } else if let n = offen.first {
+                    #expect(x.grund.contains("Tipp zu Aufgabe \(n)"))
+                    #expect(x.grund.contains(g.aufgaben[n - 1].tipp))
+                }
+                if !offen.isEmpty {
+                    mitOffen += 1
+                    if !anders.isEmpty { mitBeidem += 1 }
+                    if offen.count == 3 {
+                        #expect(x.grund.contains("alle drei Aufgaben offengelassen"))
+                        ganzOffen += 1
+                    } else {
+                        let zahlen = offen.map { String($0) }.joined(separator: " und ")
+                        #expect(x.grund.contains(zahlen + " offengelassen"))
+                    }
+                }
+                try #require(b.anwenden(k, .nochmals, zeit: 86_410) == true)
+                #expect(b.beispiel(k) == nil && b.beispiel(stand()) == nil)
+                gesamt += 1
+            }
+        }
+        #expect(gesamt == 189 && mitOffen == 133 && mitBeidem == 84 && ganzOffen == 7)
+        print("DENKMISCHUNG-V1", gesamt, mitOffen, mitBeidem, ganzOffen)
+    }
+
     @Test func vierzehnAndereAufgabenUndAlleZweiundvierzigAntworten() throws {
         let soll: [Denkgebiet: [String]] = [
             .menge: ["Vier", "Sechs"], .stelle: ["206", "415"], .gleich: ["Fünf", "Fünf"],

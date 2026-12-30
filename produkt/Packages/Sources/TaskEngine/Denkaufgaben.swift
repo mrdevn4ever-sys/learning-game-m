@@ -44,7 +44,7 @@ extension Denkgebiet {
         case .stelle:
             [
                 Denkaufgabe(
-                    "Lege drei Hunderter und vier Einer. Welches Zahlzeichen passt?",
+                    "Lege drei Hunderter und vier Einer. Welche Zahl passt dazu?",
                     "Zeige nacheinander auf Hunderter, Zehner und Einer.",
                     ["304","34","340"], 0,
                     "Die Position jeder Ziffer zählt.",
@@ -66,25 +66,25 @@ extension Denkgebiet {
                     "Welches Feld bleibt leer?",
                     "Fünf Hunderter sind 500. Zwei Einer sind weniger als ein Zehner.",
                     "500 und 2 ergeben 502. An der Zehnerstelle steht eine Null.",
-                    ["52 enthält nur fünf Zehner.","520 hat zwanzig mehr als 500.","In 502 steht die Zwei bei den Einern."])
+                    ["52 hat fünf Zehner und zwei Einer. Du brauchst fünf Hunderter.","520 hat zwei Zehner und keine Einer. Du brauchst zwei Einer.","In 502 steht die Zwei bei den Einern."])
             ]
         case .gleich:
             [
                 Denkaufgabe(
                     "8 + 4 = □ + 5. Welche Zahl fehlt im Kästchen?",
-                    "Setze die gewählte Zahl ein und vergleiche beide Seiten.",
+                    "Probiere eine Zahl im Kästchen aus und vergleiche beide Seiten.",
                     ["12","7","17"], 1,
                     "Rechts kommt noch etwas zum Kästchen dazu.",
                     "Links steht 12. Wie viel fehlt der 5 bis zu 12?",
                     "Sieben plus fünf ist zwölf. Acht plus vier ist ebenfalls zwölf.",
                     ["Mit 12 im Kästchen ergäbe die rechte Seite 17.","Beide Seiten haben denselben Wert.","Mit 17 im Kästchen ergäbe die rechte Seite 22."]),
                 Denkaufgabe(
-                    "Die Waage ist im Gleichgewicht. Links liegen 12, rechts 5 und ein Beutel. Wie viel steckt im Beutel? Alle Gewichte sind gleich schwer. Der leere Beutel zählt nicht mit.",
+                    "Die Waage ist im Gleichgewicht. Alle Gewichte sind gleich schwer. Links liegen zwölf Gewichte. Rechts liegen fünf und ein Beutel mit weiteren Gewichten. Der leere Beutel zählt nicht mit. Wie viele Gewichte sind im Beutel?",
                     "Nimm auf beiden Seiten gleich viel weg.",
                     ["5","12","7"], 2,
                     "Vergleiche die ganzen Waagschalen.",
                     "Nimm rechts die fünf weg und links ebenfalls fünf.",
-                    "Links bleiben sieben Gewichte, rechts nur der Beutel. Er enthält also sieben.",
+                    "Links bleiben sieben Gewichte, rechts nur der Beutel. Im Beutel sind also sieben Gewichte.",
                     ["Zwei Fünfer ergeben nur zehn.","Zwölf und fünf wären mehr als links.","Fünf Gewichte und sieben weitere gleichen die zwölf Gewichte auf der anderen Seite aus."]),
                 Denkaufgabe(
                     "6 + □ = 9 + 3. Was gehört jetzt links ins Kästchen?",
@@ -168,10 +168,10 @@ extension Denkgebiet {
                     "Die Holzplatte blieb an der Oberfläche. Die Glaskugel lag unten.",
                     ["Die Glaskugel wurde unten beobachtet.","Das ist die Beobachtung zu diesem Versuch.","Die beiden Stücke liegen verschieden hoch."]),
                 Denkaufgabe(
-                    "Eine Kugel aus Knete sinkt. Aus derselben Knete entsteht ein schwimmendes Boot. Was wurde verändert?",
+                    "Eine Kugel aus Knete sinkt. Dasselbe Stück Knete schwimmt als Boot. Was wurde verändert?",
                     "Erkläre den Unterschied mit dem Platz, den das Boot im Wasser einnimmt.",
                     ["Masse","Farbe","Form"], 2,
-                    "Es wurde keine Knete weggenommen.",
+                    "Die Menge der Knete bleibt gleich. Was sieht jetzt anders aus?",
                     "Die Kugel ist kompakt. Das Boot ist breit und innen hohl.",
                     "Die Form ändert sich. Als Boot kann die Knete mehr Wasser verdrängen, bevor Wasser hineinläuft.",
                     ["Die Masse der Knete bleibt gleich.","Die Farbe wurde nicht verändert.","Das Boot hat eine andere Form als die Kugel."])

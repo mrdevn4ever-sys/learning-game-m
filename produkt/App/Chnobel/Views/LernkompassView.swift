@@ -896,10 +896,10 @@ struct DenkwegeView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(sicher ? "Noch einmal üben" : "Zeitabstand unklar").font(.title.bold()).accessibilityAddTraits(.isHeader)
                 if !fällig || zeitHinweis == id {
-                    Text("Die Uhrzeit hat sich geändert. Prüfe die Gerätezeit. Deine Antworten bleiben verdeckt.")
+                    Text("Die Uhrzeit hat sich geändert. Prüfe die Gerätezeit. Deine bisherigen Einträge bleiben verdeckt.")
                         .accessibilityIdentifier("denk-zeit")
                 } else {
-                    Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine früheren Antworten bleiben zuerst verdeckt.")
+                    Text("Du kannst die drei Aufgaben erneut ausprobieren. Deine bisherigen Einträge bleiben zuerst verdeckt.")
                 }
                 Button {
                     guard heft.denkbuch.wiederholungFällig(id, jetzt: Int64(Date().timeIntervalSince1970)) else {
@@ -949,7 +949,7 @@ struct DenkwegeView: View {
                         .multilineTextAlignment(.leading).padding(8).frame(minHeight: 52)
                     }.buttonStyle(.bordered).accessibilityLabel(g.titel).accessibilityValue(ort)
                 }
-                Text("Das Reisebuch zeigt deine bestätigten Antworten, welche Hilfen du geöffnet hast und ob du «sicher» oder «unsicher» gewählt hast. Was du hier nur ausprobierst, wird nicht als Antwort gespeichert.")
+                Text("Im Reisebuch siehst du, was du gewählt oder offengelassen hast. Dort steht auch, welche Tipps du bis zur Abgabe geöffnet hast. Beim zusätzlichen Beispiel bleibt deine Wahl auf diesem Bildschirm.")
                     .font(.callout)
             }.padding().frame(maxWidth: 680)
         }
@@ -1024,6 +1024,10 @@ private struct Denkseite: View {
     private var ansage: Denkansage? { buch.ansage(id, beobachtet: beobachtet) }
     @State private var extraOffen = false
     @State private var extraTipp = false
+    @State private var schrittOffen = false
+    @State private var schrittWahl: Int?
+    @AccessibilityFocusState private var schrittFokus: Bool
+    @AccessibilityFocusState private var beispielFokus: Bool
     @State private var extraWahl: Int?
     @State private var frühere: Denkkennung?
     @AccessibilityFocusState private var extraFokus: Bool
@@ -1156,10 +1160,54 @@ private struct Denkseite: View {
                 Text(blatt.text)
                 Text(blatt.id.aufgabe.auftrag)
                 Denkbild(id: blatt.id)
-                vorlesen(blatt.ansage, "Aufgabe \(nr) und Wahl hören", "alt-\(nr)")
+                vorlesen(blatt.ansage, "Aufgabe \(nr) und Rückmeldung hören", "alt-\(nr)")
             }.frame(maxWidth: .infinity, alignment: .leading)
         } label: {
-            Text("Aufgabe \(nr) mit meiner Wahl ansehen").frame(minHeight: 44)
+            Text("Aufgabe \(nr) mit Rückmeldung ansehen").frame(minHeight: 44)
+        }
+    }
+
+    private func zwischenschritt(_ s: Denkbeispiel.Zwischenschritt) -> some View {
+        DisclosureGroup(isExpanded: $schrittOffen) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(s.frage).font(.headline)
+                    .accessibilityIdentifier("denk-schritt-frage")
+                vorlesen(s.ansage, "Zwischenschritt und Möglichkeiten hören", "schritt")
+                ForEach(s.antworten.indices, id: \.self) { i in
+                    Button {
+                        stoppen()
+                        schrittWahl = i
+                        schrittFokus = true
+                    } label: {
+                        Label(s.antworten[i], systemImage: schrittWahl == i ? "record.circle" : "circle")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .multilineTextAlignment(.leading)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityAddTraits(schrittWahl == i ? .isSelected : [])
+                    .accessibilityIdentifier("denk-schritt-wahl-\(i)")
+                }
+                if let text = s.rückmeldung(schrittWahl) {
+                    Text(text).accessibilityFocused($schrittFokus)
+                        .accessibilityIdentifier("denk-schritt-grund")
+                    vorlesen(text, "Hinweis zum Zwischenschritt hören", "schrittvergleich")
+                }
+                taste("Zurück zum Beispiel") {
+                    stoppen()
+                    schrittOffen = false
+                    beispielFokus = true
+                }
+                .accessibilityIdentifier("denk-schritt-zurueck")
+            }
+            .padding(.leading, 8)
+        } label: {
+            Label("Einen Schritt ausprobieren", systemImage: "square.on.square")
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("denk-schritt-oeffnen")
+        .onChange(of: schrittOffen) {
+            stoppen()
+            if !schrittOffen { schrittWahl = nil }
         }
     }
 
@@ -1168,7 +1216,7 @@ private struct Denkseite: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(x.grund)
                 Text("Probiere jede Möglichkeit aus. Deine Wahl hier wird nicht gespeichert.").font(.callout)
-                Text(x.frage).font(.headline)
+                Text(x.frage).font(.headline).accessibilityFocused($beispielFokus)
                 vorlesen(x.ansage, "Beispiel und Möglichkeiten hören", "extra")
                 if extraTipp {
                     Text(x.tipp)
@@ -1179,6 +1227,7 @@ private struct Denkseite: View {
                         extraTipp = true
                     }
                 }
+                zwischenschritt(x.schritt)
                 ForEach(x.antworten.indices, id: \.self) { i in
                     Button {
                         stoppen()
@@ -1200,7 +1249,17 @@ private struct Denkseite: View {
         } label: {
             Label("Ein neues Beispiel ausprobieren", systemImage: "lightbulb")
                 .font(.headline).frame(minHeight: 44)
-        }.onChange(of: extraOffen) { stoppen() }
+        }
+        .accessibilityIdentifier("denk-extra-oeffnen")
+        .onChange(of: extraOffen) {
+            stoppen()
+            if !extraOffen {
+                schrittWahl = nil
+                schrittOffen = false
+                extraWahl = nil
+                extraTipp = false
+            }
+        }
     }
 
     @ViewBuilder private func ergebnis(_ beleg: Denkbeleg) -> some View {
@@ -1228,7 +1287,7 @@ private struct Denkseite: View {
                         Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
                     }
                 } else {
-                    Text("Die Zeit ist unklar. Deine drei Antworten bleiben im Rückblick.")
+                    Text("Die Zeit ist unklar. Du kannst die drei Aufgaben im Rückblick ansehen.")
                     if let ab = buch.termin(id), jetzt >= ab {
                         taste("Erneut ausprobieren") { bestätigen(.nochmals) }.buttonStyle(.bordered)
                     }
@@ -1277,6 +1336,8 @@ private struct Denkseite: View {
                 extraWahl = nil
                 extraOffen = false
                 extraTipp = false
+                schrittOffen = false
+                schrittWahl = nil
                 frühere = nil
             }
         }
