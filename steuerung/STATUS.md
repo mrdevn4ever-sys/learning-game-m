@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Suchtests unter Apple Swift · 30. Dezember 2026
+
+Die [Änderung 654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/654fabcfe1433d42fabee1427918d070c854a54f) speichert die umfangreichen Inhalte einer Suchauskunft unveränderlich und behält den Wertvergleich bei. Der [Paketabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52847922056) bestätigte auf Linux und unter Apple Swift je alle 2’545 ursprünglichen Tests. Auch die beiden Suchfälle liefen vollständig durch. Der isolierte Versuch mit aufgeteiltem Profiltest wurde nicht übernommen. Kein Test wurde verändert oder ausgeschlossen.
+
+Die [iPad-Prüfung für 654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52854295928) ist gebündelt gestartet. Auf den Gerätebuild und neun gezielte Einstiege folgen bei Erfolg die zwölf Testgruppen mit 323 unterschiedlichen Fällen. Vor jedem weiteren Start die vorhandenen Ergebnisse prüfen.
+
 ## Stabilisierung und Gerätebuild · 30. Dezember 2026
 
 Für [App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) bestanden im [ersten Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52823456434/job/163514794620) alle 2’545 Swift-Pakettests ohne Überspringen. Zwei veraltete Quellvergleiche liessen den Gesamtlauf scheitern. Die [Korrektur](https://github.com/mrdevn4ever-sys/learning-game-m/commit/24fe25b052a87212a64b7adf430a866f54046669) prüft die drei Vorleseansichten und trennt die Fassungen der Eingabetests. Der Produktbaum blieb unverändert. Die [Nachprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52825402726) bestand einschliesslich aller neun iPad-Simulatorproben, 112 statischer Tests und des unsignierten Release-Builds für die iPadOS-Geräteplattform. Die Schreibprobe nach Fehlversuch brauchte 373’986 ms von 600’000 ms.

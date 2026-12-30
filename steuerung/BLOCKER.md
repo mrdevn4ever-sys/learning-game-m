@@ -1,5 +1,11 @@
 # Blocker
 
+## Suchtests unter Apple Swift · 30. Dezember 2026
+
+Auf 254c649 scheiterte [Apple Swift](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52835448362/job/163555516215) mit Signal 10. Alle zwölf Testgruppen wurden übersprungen. Im [Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52842713937/job/163589015675) liess sich der Profiltest isoliert reproduzieren. Eine Aufteilung nur dieses Tests liess den nachfolgenden Fall zu den drei Lesarten offen. Unter [654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52847922056/job/163606213372) bestehen beide Originalfälle. Die genaue Ursache des Signals wurde nicht mit einem Absturzbericht bestätigt.
+
+Die früheren neun erfolgreichen iPad-Proben und der Gerätebuild beziehen sich auf 254c649. Für den geänderten Stand bleibt das [Gesamtergebnis](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52854295928) abzuwarten. Unabhängige Abnahme, Betriebsnachweis, Signierung und Verarbeitung des internen TestFlight-Builds sind weiterhin offen.
+
 ## Stabilisierung und Gerätebuild · 30. Dezember 2026
 
 Die frühere Zeitüberschreitung der Schreibprobe trat auf 254c649 in der [Einstiegsprüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52825402726/job/163521381122) nicht wieder auf. Eine Ursache ist damit nicht bewiesen. Der Mac wurde zugeteilt. Für eine Freigabe fehlen das Ergebnis der [vollständigen iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52835448362), der unabhängige Abgleich, der getrennte Betriebsnachweis und der Nachweis des signierten internen Builds in App Store Connect. Für ch.chnobel.app sind Apple-Konto, Verträge und Signierberechtigung im isolierten Dienst noch zu bestätigen. Der öffentliche Gerätebuild war unsigniert. Kein Upload.
