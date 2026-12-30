@@ -215,6 +215,96 @@ struct SatzbauTests {
         }
     }
 
+    @Test func englischeKurzformenAufDenKartenBeiderProfile() throws {
+        let formen = ["is": "isn’t", "are": "aren’t", "Is": "Isn’t", "Are": "Aren’t",
+                      "Will": "Won’t", "Would": "Wouldn’t"]
+        var anzahl = [String: Int]()
+        for s in Lernstation.wortschatz where s.fach == .englisch {
+            let karte = try #require(Satzbau.finden(s.code))
+            for zweite in [false, true] {
+                let text = karte.teile(zweiter: zweite).joined(separator: " ")
+                let wörter = text.components(separatedBy: " ")
+                guard !wörter.contains("never") else { continue }
+                for i in wörter.indices {
+                    guard let kurz = formen[wörter[i]] else { continue }
+                    var anders = wörter
+                    anders[i] = kurz
+                    let eingabe = anders.joined(separator: " ")
+                    #expect(Satzrunde.prüfen(eingabe, mit: text, fach: s.fach) == .verneinung)
+                    #expect(Satzrunde.vergleichen(text, mit: eingabe) == .verneinung)
+                    #expect(Satzrunde.prüfen(eingabe, mit: text, fach: .franzoesisch) == .offen)
+                    anzahl[String(s.code.prefix(4)), default: 0] += 1
+                }
+            }
+        }
+        #expect(anzahl == ["FS1E": 28, "FS2E": 23])
+    }
+
+    @Test func franzoesischeVerneinungMitJeUndArtikelwechsel() throws {
+        for (code, zweite, eingabe) in [
+            ("FS1F.2.A.1.c", false, "Derrière le canapé, je n’ai pas retrouvé la télécommande."),
+            ("FS1F.4.A.1.b", false, "Je n'ai pas trouvé de clé sous le banc."),
+            ("FS1F.4.A.1.b", true, "Ce matin, je n’ai pas trouvé de pièce dans ma poche."),
+            ("FS2F.2.A.1.b", true, "Je n’achète pas de carnet pour mes dessins."),
+            ("FS2F.3.A.1.b", false, "Je n’aime pas la neige. Et toi ?"),
+            ("FS2F.3.A.1.b", true, "Je n’y vais pas à pied. Et toi ?"),
+            ("FS2F.5.A.2.a", false, "Mon cousin a un piano et moi, je n’ai pas de violon."),
+            ("FS2F.5.E.1.b", true, "Je n’entends pas de bruit. Qui est là ?")
+        ] {
+            let karte = try #require(Satzbau.finden(code))
+            let text = karte.teile(zweiter: zweite).joined(separator: " ")
+            #expect(Satzrunde.prüfen(eingabe, mit: text, fach: .franzoesisch) == .verneinung)
+            #expect(Satzrunde.vergleichen(text, mit: eingabe) == .verneinung)
+            #expect(Satzrunde.prüfen(eingabe, mit: text, fach: .englisch) == .offen)
+        }
+    }
+
+    @Test func weitererUnterschiedUndDoppelteVerneinungBleibenOffen() {
+        for (eingabe, text) in [
+            ("My hat isn't too big.", "My cap is too big."),
+            ("My cap isn’t too big?", "My cap is too big."),
+            ("My cousin isn’t never late for school.", "My cousin is never late for school."),
+            ("Aren’t you ready?", "Is he ready?"),
+            ("Won’t you help me?", "Would you help me?"),
+            ("Je n’aime pas la pluie.", "J’aime la neige."),
+            ("Je n’aime pas la neige.", "J’aime la neige ?"),
+            ("Je n’ai pas trouvé de clé.", "J’ai trouvé la clé."),
+            ("Je n’achète pas de carnet.", "J’achète deux carnets."),
+            ("Je n’y vais pas en train.", "J’y vais à pied.")
+        ] {
+            #expect(Satzrunde.vergleichen(eingabe, mit: text) == .offen)
+            #expect(Satzrunde.vergleichen(text, mit: eingabe) == .offen)
+        }
+    }
+
+    @Test func kurzformFuehrtZurSprachhilfeUndWiederholungNachEinemTag() throws {
+        for (code, eingabe, merkmal) in [
+            ("FS1E.3.A.1.b", "My cap isn’t too big.", "isn’t"),
+            ("FS2E.3.B.1.b", "These trainers aren’t too small for me.", "aren’t"),
+            ("FS1F.4.A.1.b", "Je n’ai pas trouvé de clé sous le banc.", "Vor «n’»"),
+            ("FS2F.3.A.1.b", "Je n’aime pas la neige. Et toi ?", "Vor «n’»")
+        ] {
+            let s = try #require(Lernstation.finden(code))
+            let ort = try #require(s.kanton)
+            var h = Lernreise()
+            try #require(h.anwenden(.profil(ort, s.klasse), zeit: 100) == true)
+            var r = try #require(h.sprache.satzbeginn(s))
+            r.wechseln()
+            let a = try abschliessen(&r, eingabe)
+            #expect(r.ergebnis?.befund == .verneinung && r.ergebnis?.hilfen == 0)
+            #expect(r.hinweisZurWiederholung.contains(merkmal))
+            try #require(h.anwenden(.spracheV1(ort, s.klasse, 1, a), zeit: 101) == true)
+            var z = try #require(h.sprache.satzbeginn(s))
+            #expect(z.ersteHilfe.contains("Verneinung") && !z.teileGesehen)
+            let text = z.vorlage
+            let b = try abschliessen(&z, text)
+            try #require(h.anwenden(.spracheV1(ort, s.klasse, 2, b), zeit: 102) == true)
+            #expect(z.ergebnis?.befund == .vorlage && z.ergebnis?.hilfen == 0)
+            #expect(h.sprache.satzstand(s, jetzt: 86_501) == .nochmals)
+            #expect(h.sprache.satzstand(s, jetzt: 86_502) == .fällig)
+        }
+    }
+
     @Test func hilfenBleibenBegrenztUndDerZweiteAuftragReagiertAufDenErsten() throws {
         let s = try karte()
         var h = Lernreise()

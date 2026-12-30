@@ -657,4 +657,142 @@ struct QuellenfragenTests {
         let regel = try #require(Self.be.auskunft("Bleibt beim Teilen einer Zahl durch einen ihrer Teiler immer der Rest eins?", nach: anders).faden)
         #expect(regel.nachfrage?.urteil == .widerspricht && regel.text.contains("ohne Rest"))
     }
+
+    @Test func pruefwegErstNachAufloesungDerOffenenAussage() throws {
+        let register = try #require(Quellenweg.lesen(Quellenweg.inhalt))
+        var wege = Set<String>()
+        for k in Wissensbibliothek.karten {
+            let s = try #require(register[k.id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .offen })
+            var r = try #require(Quellenweg(k, reihenfolge: 4))
+            #expect(r.aussage == s.aussagen[2])
+            let start = r.lesetext
+            r.helfen()
+            let spur = r.lesetext
+            r.helfen()
+            r.wählen(.widerspricht)
+            r.prüfen()
+            let neuerVersuch = r.lesetext
+            #expect(r.grund == nil && r.rückfrage != nil)
+            var aufgedeckt = r
+            aufgedeckt.helfen()
+            r.wählen(.offen)
+            r.prüfen()
+            let grund = try #require(r.grund)
+            #expect(aufgedeckt.aufgedeckt && aufgedeckt.grund == grund && !r.aufgedeckt)
+            #expect(grund.hasPrefix(s.lücke) && r.lesetext.contains(grund), "\(k.id)")
+            let teile = grund.components(separatedBy: "\n\nSo kannst du es prüfen\n")
+            try #require(teile.count == 2)
+            let weg = teile[1]
+            #expect((20...160).contains(weg.count))
+            wege.insert(weg)
+            for vorher in [start, spur, neuerVersuch] {
+                #expect(!vorher.contains(weg) && !vorher.contains(s.lücke), "\(k.id)")
+            }
+            if k.id != "natur-fuchs" && k.id != "seen-genfersee" {
+                #expect(weg == n.nachsehen, "\(k.id)")
+            }
+            for u in [Quellenweg.Urteil.belegt, .widerspricht] {
+                r.weiter()
+                r.wählen(u)
+                r.prüfen()
+                #expect(r.fertig && !r.lesetext.contains(weg) && !r.lesetext.contains(n.nachsehen))
+            }
+        }
+        #expect(wege.count == 120)
+    }
+
+    @Test func derKonkretePruefwegBleibtInDerFragerundeZuerstVerdeckt() throws {
+        var durchgänge = 0
+        for k in Wissensbibliothek.karten {
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .offen })
+            var r = try #require(Quellenweg(k, reihenfolge: 0))
+            for u in Quellenweg.Urteil.allCases {
+                if u == .offen { r.helfen() }
+                r.wählen(u)
+                r.prüfen()
+                r.weiter()
+            }
+            try #require(r.anzahlZumÜben == 1)
+            let ersterGrund = try #require(r.grund)
+            r.alsFragenÜben()
+            try #require(r.zweiteRunde && r.aussage == n.frage)
+            r.helfen()
+            r.helfen()
+            r.wählen(.belegt)
+            r.prüfen()
+            #expect(r.grund == nil && !r.lesetext.contains(ersterGrund))
+            #expect(!r.lesetext.contains(n.nachsehen) && !r.lesetext.contains(n.lücke))
+            r.wählen(.offen)
+            r.prüfen()
+            let grund = try #require(r.grund)
+            #expect(grund.contains(n.lücke) && grund.hasSuffix(n.nachsehen))
+            #expect(n.antwort == n.frage + "\n\n" + grund && !r.weitere)
+            durchgänge += 1
+        }
+        #expect(durchgänge == 120)
+    }
+
+    @Test func zeitOrtUndTierartNurSoGenauWieInDerAussage() throws {
+        let fälle = [
+            ("natur-fuchs", "Kannst du Eier erkennen?", "die Art noch offen"),
+            ("seen-genfersee", "Welches Gewässer bei Genf", "die Rhone bei Genf"),
+            ("seen-brienzersee", "Farbe heute", "zu diesem Zeitpunkt"),
+            ("wetter-wind", "Beobachtung von heute", "Für diesen Tag"),
+            ("luzern-nadelwehr", "heute dort arbeiten", "Die Zahl der Menschen am Wehr")
+        ]
+        for (id, zurAussage, zurFrage) in fälle {
+            let k = try #require(Wissensbibliothek.nachID[id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .offen })
+            var r = try #require(Quellenweg(k, reihenfolge: 4))
+            r.wählen(.offen)
+            r.prüfen()
+            let grund = try #require(r.grund)
+            #expect(grund.contains(zurAussage) && !grund.contains(zurFrage), "\(id)")
+            #expect(n.antwort.contains(zurFrage) && !n.antwort.contains(zurAussage), "\(id)")
+            if id == "seen-genfersee" { #expect(!grund.contains("Rhone")) }
+            if id == "natur-fuchs" { #expect(!grund.contains("Kleinen Fuchses")) }
+        }
+    }
+
+    @Test func nachpruefenTrenntHinweiseVonDenGesuchtenAngaben() throws {
+        let fälle = [
+            ("natur-jahreszeiten", "wie viele Regentage", "Vergleicht erst danach"),
+            ("natur-falter", "derselben Puppe", "Datum und Uhrzeit"),
+            ("kultur-hypokaust", "wirklich dabei", "Liste der Eingeladenen"),
+            ("kultur-landessprachen", "anonyme Übersicht", "Fehlen Antworten"),
+            ("kultur-alphorn", "genau dem Alphorn", "auf der Bühne"),
+            ("technik-rampe", "senkrechte Höhe", "schrägen Bahn"),
+            ("weltall-mars", "Missionsbericht", "nur für diese Reise"),
+            ("wetter-wind", "woher der Wind kommt", "wohin er weht"),
+            ("erde-vulkan", "auch die Kurven", "Massstab in Meter"),
+            ("karte-hoehe", "Höhe am Start", "Ziel 80 Meter höher"),
+            ("wald-totholz", "jede Art einmal", "zur selben Art"),
+            ("stoffe-papier", "Seiten und den Umschlag", "100 Prozent"),
+            ("daten-anteil", "mindestens einen Versuch", "Verdopple die Trefferzahl"),
+            ("daten-mittel", "mindestens einen Messwert", "derselben Einheit"),
+            ("zeichen-rede", "Begleitsatz", "dieselbe Figur"),
+            ("wortbau-chen", "den Namen erklärt", "allein verrät den Grund nicht"),
+            ("sinn-gegenteil", "Markierungen des Kindes", "die Paare"),
+            ("luzern-nadelwehr", "tatsächlich dort", "wer eingeteilt war"),
+            ("alltag-waschtag", "mehrere Einträge", "einzelner Dienstag"),
+            ("blasen-querfloete", "Material", "silberne Farbe"),
+            ("tanz-kanon", "jedes Kind einmal", "Zahl der Einsätze"),
+            ("textil-stricken", "ohne ihn zu dehnen", "100 Zentimeter")
+        ]
+        #expect(Set(fälle.map { $0.0 }).count == 22)
+        for (id, merkmal, grenze) in fälle {
+            let k = try #require(Wissensbibliothek.nachID[id])
+            let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .offen })
+            #expect(n.nachsehen.contains(merkmal) && n.nachsehen.contains(grenze), "\(id)")
+            for suche in [Self.lu, Self.be] {
+                let fund = try #require(suche.auskunft(n.frage).faden)
+                #expect(fund.nachfrage == n && fund.quelle == k.herkunft)
+                let warum = try #require(suche.auskunft("Wie kann ich das prüfen?", nach: fund).faden)
+                #expect(warum.text.contains(k.beleg) && warum.text.contains(n.nachsehen))
+                let kurz = warum.wechseln(.kurz)
+                #expect(kurz.text.contains(n.lücke) && !kurz.text.contains(n.nachsehen))
+            }
+        }
+    }
 }

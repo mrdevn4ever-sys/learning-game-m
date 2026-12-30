@@ -487,9 +487,10 @@ struct Jahresbericht: View {
                                 Text(bezug.kapitelgrenze)
                                 if let m = Mappenvergleich(b.aufgabe, ort: b.id.ort) {
                                     Text("Freiwillige Zusatzübung · Eine Mappe für zwei Gruppen").font(.headline)
-                                    Text("Teilbezug zur Nutzung eines Produkts · \(m.code) · 2. Zyklus. Kosten, Abfall und Teilen werden getrennt besprochen. Die App speichert weder die Teilnahme noch das Ergebnis dieser Übung.")
+                                    Text("Die Kontrollfrage im Jahresauftrag betrifft die Rückgabe eines Rahmens. Erst die Zusatzübung behandelt die Folgen eines Kaufs · Teilbezug \(m.code) · 2. Zyklus. Die App speichert weder die Teilnahme noch das Ergebnis dieser Übung.")
+                                    Text(verbatim: "Kompetenz im Lehrplan\n" + m.quelle).font(.footnote)
                                     Text(verbatim: "Ausgabe " + m.ausgabe + " · Abruf 2026-12-30 · PDF-Blatt " +
-                                         m.seiten.map(String.init).joined(separator: ", ") + "\n" + m.quelle).font(.footnote)
+                                         m.seiten.map(String.init).joined(separator: ", ") + "\n" + m.pdf).font(.footnote)
                                 }
                                 ForEach(bezug.marken.indices, id: \.self) { i in Text(bezug.marken[i]) }
                                 Text("Lehrplanquellen").font(.headline)
@@ -566,21 +567,38 @@ struct JahresblattView: View {
                     .frame(maxWidth: .infinity)
                     .disabled(beschäftigt)
                 }
-                .onChange(of: mappenrunde) { _, neu in
+                .onChange(of: mappenrunde) { alt, neu in
                     guard phase == .active, blatt?.phase == .fertig, verfügbar else { return }
-                    let ziel = neu == nil ? "jahr-rueckblick" : (neu?.wahl == nil ? "mappe-kopf" : "mappe-grund")
+                    let ziel: String
+                    if let neu, alt?.fertig == true && neu.fertig {
+                        if neu.plan(.zimmer) == nil { ziel = "mappe-zimmer" }
+                        else if neu.plan(.rucksack) == nil { ziel = "mappe-rucksack" }
+                        else { ziel = "mappe-folgen" }
+                    } else {
+                        ziel = neu == nil ? "jahr-rueckblick" : (neu?.wahl == nil ? "mappe-kopf" : "mappe-grund")
+                    }
                     scroll.scrollTo(ziel, anchor: .top)
                     ideenFokus = ziel
                 }
-                .onChange(of: ideenrunde?.phase) { _, neu in
+                .onChange(of: mappenbeispiel) { _, offen in
+                    guard phase == .active, verfügbar, offen, mappenrunde?.fertig == true else { return }
+                    scroll.scrollTo("mappe-vorschlag", anchor: .top)
+                    ideenFokus = "mappe-vorschlag"
+                }
+                .onChange(of: ideenrunde) { alt, runde in
                     guard phase == .active, blatt?.phase == .fertig, verfügbar else { return }
                     let ziel: String
-                    switch neu {
-                    case nil: ziel = "jahr-rueckblick"
-                    case .wählen: ziel = "ideen-kopf"
-                    case .erklären: ziel = "ideen-erklaerung"
-                    case .selber: ziel = "ideen-selber"
-                    case .aufgedeckt: ziel = "ideen-beispiel"
+                    if alt?.phase == runde?.phase {
+                        guard let runde, runde.phase == .selber else { return }
+                        ziel = "ideen-impuls-" + String(runde.denkhilfen.count)
+                    } else {
+                        switch runde?.phase {
+                        case nil: ziel = "jahr-rueckblick"
+                        case .wählen: ziel = "ideen-kopf"
+                        case .erklären: ziel = "ideen-erklaerung"
+                        case .selber: ziel = "ideen-selber"
+                        case .aufgedeckt: ziel = "ideen-beispiel"
+                        }
                     }
                     scroll.scrollTo(ziel, anchor: .top)
                     ideenFokus = ziel
@@ -1106,6 +1124,7 @@ struct JahresblattView: View {
         if m.fertig {
             Text(m.wechsel).font(.headline).accessibilityIdentifier("mappe-wechsel")
             hören(m.wechsel, "Eine Mappe teilen")
+            transportplan(m)
             Button(mappenbeispiel ? "Beispiel schliessen" : "Eine mögliche Lösung anschauen") {
                 guard phase == .active, mappenrunde == m else { return }
                 anhalten()
@@ -1113,6 +1132,7 @@ struct JahresblattView: View {
             }.frame(minHeight: 44).accessibilityIdentifier("mappe-beispiel")
             if mappenbeispiel {
                 Text(m.beispiel).accessibilityIdentifier("mappe-vorschlag")
+                    .id("mappe-vorschlag").accessibilityFocused($ideenFokus, equals: "mappe-vorschlag")
                 hören(m.beispiel, "Eine mögliche Lösung")
             }
         } else {
@@ -1138,6 +1158,41 @@ struct JahresblattView: View {
                 Button(m.nummer == 3 ? "Gemeinsam eine Lösung finden" : "Nächste Frage") {
                     mappeÄndern(m)
                 }.frame(minHeight: 44).accessibilityIdentifier("mappe-weiter")
+            }
+        }
+    }
+
+    @ViewBuilder private func transportplan(_ m: Mappenvergleich) -> some View {
+        ForEach(Mappenvergleich.Weg.allCases, id: \.rawValue) { weg in
+            let ziel = "mappe-" + weg.rawValue
+            Text(weg.titel).font(.headline).accessibilityAddTraits(.isHeader)
+                .id(ziel).accessibilityFocused($ideenFokus, equals: ziel)
+            ForEach(Mappenvergleich.Schutz.allCases, id: \.rawValue) { art in
+                let gewählt = m.plan(weg) == art
+                Button {
+                    guard phase == .active, verfügbar, !beschäftigt, blatt?.phase == .fertig,
+                          mappenrunde == m else { return }
+                    var neu = m
+                    guard neu.planen(art, für: weg) else { return }
+                    anhalten()
+                    mappenbeispiel = false
+                    mappenrunde = neu
+                } label: {
+                    Label(art.titel, systemImage: gewählt ? "checkmark.circle.fill" : "circle")
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityLabel(weg.titel + " · " + art.titel)
+                .accessibilityAddTraits(gewählt ? .isSelected : [])
+                .accessibilityIdentifier(ziel + "-" + art.rawValue)
+            }
+        }
+        if !m.vergleich.isEmpty {
+            Text("Das bedeutet euer Plan").font(.headline).accessibilityAddTraits(.isHeader)
+                .id("mappe-folgen").accessibilityFocused($ideenFokus, equals: "mappe-folgen")
+            ForEach(m.vergleich.indices, id: \.self) { i in
+                Text(m.vergleich[i]).lineSpacing(4).accessibilityIdentifier("mappe-folge-" + String(i))
+                hören(m.vergleich[i], "Euer Plan, Teil " + String(i + 1))
             }
         }
     }
@@ -1239,6 +1294,16 @@ struct JahresblattView: View {
             .id("ideen-selber").accessibilityFocused($ideenFokus, equals: "ideen-selber")
         hören(r.karte.weiter, "Neue Frage")
         Text("Sag oder zeig deine Idee. Du vergleichst selbst.").font(.callout)
+        ForEach(r.denkhilfen.indices, id: \.self) { i in
+            ideenHilfe(i == 0 ? "So kannst du anfangen" : "Probiere diesen Schritt",
+                       r.denkhilfen[i], "ideen-impuls-" + String(i + 1))
+        }
+        if let stufe = r.nächsterImpuls {
+            Button(stufe == 1 ? "Wie fange ich an?" : "Zeig mir einen Schritt") {
+                reagieren(r, .vertiefen(stufe))
+            }.buttonStyle(.bordered).frame(minHeight: 44)
+                .accessibilityIdentifier("ideen-vertiefen-" + String(stufe))
+        }
         if r.phase == .selber {
             Button("Meine Idee vergleichen") { reagieren(r, .aufdecken) }
                 .buttonStyle(.borderedProminent).frame(minHeight: 44)

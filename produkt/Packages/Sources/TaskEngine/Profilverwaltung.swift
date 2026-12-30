@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 
 /// Rohwerte und das Format der Wörterbücher müssen auch für vorhandene
 /// Lesezeichen erhalten bleiben. Keine frei wählbaren Pfadbestandteile.
@@ -67,7 +70,9 @@ public enum Reisefelder {
             if start > 0 { y += lücke }
             for i in start..<ende {
                 let x = CGFloat(i - start) * (platz + lücke)
-                rahmen.append(CGRect(x: x, y: y, width: platz, height: zeile))
+                let ursprung = CGPoint(x: x, y: y)
+                let grösse = CGSize(width: platz, height: zeile)
+                rahmen.append(CGRect(origin: ursprung, size: grösse))
             }
             y += zeile
         }

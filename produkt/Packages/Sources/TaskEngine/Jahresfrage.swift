@@ -314,6 +314,9 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
     public let richtig: Int
     public let tipp, schritt, grund, weiter, beispiel: String
 
+    public let anstoss, versuch: String
+    public var vertiefung: [String] { [anstoss, versuch] }
+
     public var texte: [String] { [frage] + ideen + [tipp, schritt, grund, weiter, beispiel] }
 
     fileprivate static let anwendungen: [String: Self] = {
@@ -322,7 +325,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
               daten.values.allSatisfy({ v in
                   v.ideen.count == 2 && v.ideen.indices.contains(v.richtig)
                       && v.frage.hasSuffix("?") && v.weiter.hasSuffix("?")
-                      && Set(v.texte).count == 8 && v.texte.allSatisfy { !$0.isEmpty }
+                      && Set(v.texte + v.vertiefung).count == 10 && v.texte.allSatisfy { !$0.isEmpty }
+                      && v.vertiefung.allSatisfy { (20...180).contains($0.count) }
               }) else { return [:] }
         return daten
     }()
@@ -330,6 +334,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
     private static let ideenblatt = #"""
     {
      "mathematik-1-praxis-v1": {
+      "anstoss": "Zeichne eine Schnur mit zehn leeren Plätzen. Wo fängst du an?",
+      "versuch": "Male für jede Perle einen Punkt. Schiebe zuerst die blauen auf die Schnur. Zähle zum Schluss nur die Punkte neben der Schnur.",
       "frage": "Im Nest liegen 9 braune Eier. 6 weisse kommen dazu. Der Korb fasst 10 Eier. Du nimmst alle braunen und füllst ihn ganz. Wie viele Eier bleiben im Nest?",
       "ideen": [
        "6 Eier bleiben im Nest.",
@@ -343,6 +349,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Eine Perle bleibt lose. Zu den 8 blauen brauche ich noch 2 rote. Von den 3 roten bleibt eine."
      },
      "deutsch-1-praxis-v1": {
+      "anstoss": "Sag Tasse ganz langsam. Welchen Laut hörst du ganz am Anfang?",
+      "versuch": "Sprich von jedem Wort nur den Anfang bis zum ersten A. Lege die Wörter mit dem gleichen Anfang zusammen.",
       "frage": "Im Bilderbuch piepst eine kleine Maus. Welches Wort reimt sich auf «Maus»?",
       "ideen": [
        "Das Wort «Milch».",
@@ -356,6 +364,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Tasche und Tasse beginnen mit t. Gasse reimt sich auf Tasse, fängt aber mit g an."
      },
      "nmg-1-praxis-v1": {
+      "anstoss": "Stell dir vor, alle Knöpfe wären grau. Wonach kannst du sie noch ordnen?",
+      "versuch": "Fahre mit dem Finger am Rand entlang. Wo kommst du ohne Ecke wieder zum Start?",
       "frage": "Ein roter und ein blauer Schal sind gleich lang. Ein zweiter roter Schal ist kürzer. Welcher Schal ist so lang wie der lange rote?",
       "ideen": [
        "Der kurze rote Schal.",
@@ -369,6 +379,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Der grüne Knopf passt. Er ist auch rund. Beim eckigen gelben ist nur die Farbe gleich."
      },
      "informatik-1-praxis-v1": {
+      "anstoss": "Zeichne drei Stockwerke übereinander. Markiere den Start und das Ziel.",
+      "versuch": "Setze den Finger auf die Drei. Zeichne für jeden Wechsel zum nächsten Stock einen eigenen Pfeil.",
       "frage": "Vier Stufen führen nach oben. Der Kater steht auf Stufe 2. Mit jedem Schritt geht er eine Stufe. Wie kommt er auf Stufe 4?",
       "ideen": [
        "Hinauf, hinunter.",
@@ -382,6 +394,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Zweimal hinunter. Vom dritten Stock geht es zum zweiten und dann zum ersten."
      },
      "musik-1-praxis-v1": {
+      "anstoss": "Gib jedem Pieps ein eigenes Kästchen. Welcher Pieps braucht am meisten Zeit?",
+      "versuch": "Fahre mit dem Finger über die Kästchen. Male für ein kurzes Tippen einen Punkt und für ein langes Ziehen einen Strich.",
       "frage": "Beim Fest hupt ein Auto lang, kurz, lang. Ein Strich heisst lang, ein Punkt kurz. Wie malst du die drei Töne?",
       "ideen": [
        "Strich, Punkt, Strich.",
@@ -395,6 +409,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Punkt, Punkt, Strich. Die ersten beiden Töne sind kurz. Der letzte dauert länger."
      },
      "gestalten-1-praxis-v1": {
+      "anstoss": "Lass die Farbe weg. Fahre mit einem Finger den beiden Schlangen nach.",
+      "versuch": "Schau, wohin dein Finger zeigt. Bei welcher Schlange ändert er unterwegs die Richtung?",
       "frage": "Für ein Bild vom Meer malst du zweimal dieselbe blaue Wellenlinie. Eine ist ganz dünn, eine ganz dick. Was hast du verändert?",
       "ideen": [
        "Wie die Linie sich biegt.",
@@ -408,6 +424,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Die Form ist anders. Eine Linie läuft gerade, die andere dreht sich ein. Beide sind gleich dick."
      },
      "technik-1-praxis-v1": {
+      "anstoss": "Stell dir vor, du siehst das Papierhaus von der Seite. Was hat die Falte geändert?",
+      "versuch": "Zeige mit dem Finger auf jede Stelle, an der Papier und Tisch sich berühren. Welche Stelle kommt beim Falten dazu?",
       "frage": "Ein Papierbaum soll stehen. Du faltest unten einen Fuss nach vorn. Wie findest du heraus, ob ihm der Fuss hilft?",
       "ideen": [
        "Ich stelle ihn mit Fuss auf den Tisch und ohne Fuss auf ein Kissen.",
@@ -421,6 +439,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich schaue unten auf den Tisch. Wenn die Ecke dort aufliegt, kann sie das Haus stützen."
      },
      "sport-1-praxis-v1": {
+      "anstoss": "Zeichne den Zaun und lass eine Lücke für das Tor. Wo ist der Spielplatz?",
+      "versuch": "Fahre beide Wege mit dem Finger nach. Schaffst du es bis auf den Platz, ohne über den Zaun zu springen?",
       "frage": "Auf dem Plan führt links ein Steg über den Bach zum Zelt. Rechts endet ein Weg am Bach. Du willst trocken zum Zelt. Welchen Weg nimmst du?",
       "ideen": [
        "Rechts bis zum Bach.",
@@ -434,6 +454,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich nehme den langen Weg. Durch das offene Tor komme ich auf den Platz. Am Zaun komme ich nicht weiter."
      },
      "bne-1-praxis-v1": {
+      "anstoss": "Lege für jedes Kind ein Plättchen hin. Nenne die drei Namen.",
+      "versuch": "Schiebe bei jedem Läuten das passende Plättchen weg. Wessen Plättchen liegt noch da?",
       "frage": "Ada, Kim und Lou wollen schaukeln. Es gibt drei Runden. Pro Runde schaukelt ein Kind. Wie kommt jedes Kind dran?",
       "ideen": [
        "Lou, Ada, Kim.",
@@ -447,6 +469,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ria ist dran. Mo und Isa durften schon läuten. Ria wartet noch."
      },
      "mathematik-2-praxis-v1": {
+      "anstoss": "Kannst du fünf Perlen weggeben, wenn alle Schachteln zu bleiben?",
+      "versuch": "Tausche eine volle Schachtel gegen zehn einzelne Perlen. Nimm fünf weg und zähle volle Schachteln und lose Perlen getrennt.",
       "frage": "Du hast 3 Bündel mit je 10 Strohhalmen und 4 lose Halme. Du gibst 9 Halme ab. Wie viele bleiben?",
       "ideen": [
        "25 Halme.",
@@ -460,6 +484,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich öffne eine Schachtel. Von den 13 losen Perlen bleiben 8. Mit den 5 vollen Schachteln sind das 58. Zur Probe zähle ich 5 dazu und komme auf 63."
      },
      "deutsch-2-praxis-v1": {
+      "anstoss": "Stell dir beide Beutel nebeneinander vor. Welches Merkmal hat nur einer?",
+      "versuch": "Schreibe drei kurze Zeilen. Wie sieht der Beutel aus? Wo wurde er gefunden? Wo bekommt man ihn zurück?",
       "frage": "Im Bus blieben zwei blaue Mützen liegen. Nur eine hat einen Stern. Sie liegt jetzt am Bahnhof. Welcher Zettel beschreibt genau diese Mütze zur Abholung?",
       "ideen": [
        "Blaue Mütze mit Stern im Bus gefunden. Bitte am Bahnhof abholen.",
@@ -473,6 +499,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«Schwarzer Beutel mit Streifen im Tram gefunden. Im Fundbüro abholen.» Die Streifen zeigen, welcher Beutel gemeint ist. Der Ort hilft beim Abholen."
      },
      "nmg-2-praxis-v1": {
+      "anstoss": "Was kannst du auf dem Bild mit dem Finger zeigen?",
+      "versuch": "Denk an zwei Wege, wie eine Jacke nass werden kann. Welche Aussage stimmt in beiden Fällen?",
       "frage": "Auf dem Foto liegt ein Blumentopf auf der Seite. Erde liegt daneben. Welcher Satz beschreibt nur, was du auf dem Bild sehen kannst?",
       "ideen": [
        "Neben dem Topf liegt Erde.",
@@ -486,6 +514,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich sehe die nasse Jacke. Regen ist eine Vermutung. Auch ein Spritzer aus dem Brunnen könnte die Jacke nass gemacht haben."
      },
      "informatik-2-praxis-v1": {
+      "anstoss": "Teile den Spruch in zwei Aussagen. Für welche brauchst du nur den Ball?",
+      "versuch": "Dreh den Ball in Gedanken einmal herum. Was kannst du dabei zählen? Was müsstest du erst Mitspielende fragen?",
       "frage": "Am Spielregal steht «12 Teile. Das lustigste Puzzle der Stadt!» Welche Angabe kannst du am Puzzle selbst prüfen?",
       "ideen": [
        "Das Puzzle hat 12 Teile.",
@@ -499,6 +529,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich kann nachsehen und die Farben zählen. Ob jedes Spiel ein Fest wird, verraten mir die Farben nicht."
      },
      "musik-2-praxis-v1": {
+      "anstoss": "Klopfe den Rhythmus mit einem Finger. Was bleibt zwischen den Schlägen gleich?",
+      "versuch": "Setze vier kleine Punkte in gleichem Abstand. Mach nur den Punkt grösser, bei dem du lauter klopfst.",
       "frage": "Du klatschst dreimal in gleichem Abstand. Nur der letzte Schlag ist leise. Gross heisst laut, klein heisst leise. Wie zeichnest du die Punkte?",
       "ideen": [
        "Gross, gross, klein. Zwischen den letzten beiden Punktmitten ist mehr Platz.",
@@ -512,6 +544,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ein grosser Punkt kommt vor drei kleinen. Die Mitten sind gleich weit auseinander. Nur die Lautstärke ändert sich, der Takt bleibt gleich."
      },
      "gestalten-2-praxis-v1": {
+      "anstoss": "Decke auf dem grossen Bild alles ausser dem Stern zu. Was verschwindet?",
+      "versuch": "Öffne den Ausschnitt nach unten. Ergänze den Satz «Jetzt sehe ich, wo der Stern …».",
       "frage": "Du siehst nur einen runden Henkel. Dann zeigt das ganze Bild den Henkel an einer Tasse. Was erfährst du erst durch das ganze Bild?",
       "ideen": [
        "Der Henkel gehört zu einer Tasse.",
@@ -525,6 +559,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Es zeigt mir den Platz des Sterns an der Spitze des Baums. Die Farbe und die Form kenne ich schon vom kleinen Bild."
      },
      "technik-2-praxis-v1": {
+      "anstoss": "Wo könnte ein Bild aus der Tüte rutschen?",
+      "versuch": "Nimm zuerst einen gleich grossen Papierrest. Bleibe dicht über dem Tisch und beobachte beim Anheben die untere Kante.",
       "frage": "Du faltest eine Tasche für ein Billet. Oben steckt eine Klappe im Schlitz. Wie prüfst du, ob die Klappe das Billet in der Tasche hält?",
       "ideen": [
        "Ich schliesse die leere Tasche und drehe sie um.",
@@ -538,6 +574,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich lege das Bild hinein und hebe die Tüte über dem Tisch an. So sehe ich, ob das Bild unten durch den Spalt rutscht."
      },
      "sport-2-praxis-v1": {
+      "anstoss": "Male für Nilo und Ela je einen Kreis. Lege eine Marke zu dem Kind, das vormacht.",
+      "versuch": "Schiebe die Marke beim ersten Pfiff zum anderen Kreis. Mach beim zweiten Pfiff dasselbe. Wo ist die Marke jetzt?",
       "frage": "Liv tanzt vor, Jan tanzt nach. Bei «Tausch» wechseln sie. Bei «Halt» bleiben beide stehen. Erst hörst du «Tausch», dann «Halt». Was passiert?",
       "ideen": [
        "Jan tanzt vor. Dann tanzt Liv wieder vor.",
@@ -551,6 +589,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Nilo macht wieder vor. Beim ersten Pfiff übernimmt Ela. Beim zweiten Pfiff gibt sie die Rolle an Nilo zurück."
      },
      "bne-2-praxis-v1": {
+      "anstoss": "Zeichne einen Streifen für die 25 Minuten. Welche drei Teile müssen hineinpassen?",
+      "versuch": "Trage erst elf Minuten ein, dann den Wechsel und dann die zweite Übungszeit. Vergleiche das Ende mit Minute 25.",
       "frage": "Zwei Gruppen teilen die Bühne für 20 Minuten. Der Chor singt 8 Minuten. Der Umbau dauert 3 Minuten. Wie lange kann die Tanzgruppe noch proben?",
       "ideen": [
        "12 Minuten.",
@@ -564,6 +604,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Es fehlt eine Minute. Beide Gruppen brauchen zusammen 22 Minuten. Mit dem Wechsel wären es 26 Minuten. Frei sind nur 25."
      },
      "mathematik-3-praxis-v1": {
+      "anstoss": "Zeichne zuerst die leeren Teller. Welche Zahl steht schon fest, bevor du verteilst?",
+      "versuch": "Lege reihum je einen Punkt auf jeden Teller, bis alle Nüsse verteilt sind. Zeige, was du auf einem einzigen Teller zählst.",
       "frage": "Für den Markt packst du 18 Äpfel in Beutel zu je 3 Äpfeln. Du rechnest 18 geteilt durch 3 gleich 6. Was zählt die 6?",
       "ideen": [
        "Ich brauche 6 Beutel.",
@@ -577,6 +619,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Die 5 zählt die Nüsse pro Teller. Die 4 Teller stehen schon bereit und 4 mal 5 Nüsse sind 20."
      },
      "deutsch-3-praxis-v1": {
+      "anstoss": "Zeige auf den Ort, an dem die bisherige Wegbeschreibung endet.",
+      "versuch": "Stell dich in Gedanken am Tor mit dem Rücken zum Hof hin. Welche Richtung und welches Ziel fehlen noch?",
       "frage": "Im Park geht es am Teich links zum Kiosk, dort rechts zur Schaukel. Du schreibst «Am Kiosk nach rechts zur Schaukel.» Welcher Satz gehört davor?",
       "ideen": [
        "Biege am Teich links zum Kiosk ab.",
@@ -590,6 +634,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Am Tor biegst du links zum Bach ab. Das Tor ist die Stelle, an der sich die Richtung ändert."
      },
      "englisch-3-praxis-v1": {
+      "anstoss": "Zeige von links nach rechts auf die Fahrzeuge. Welche Farbe gehört zu welchem Fahrzeug?",
+      "versuch": "Sprich zuerst das Farbewort und dann das Fahrzeug auf Englisch. Verbinde die beiden Wortgruppen, ohne sie zu vertauschen.",
       "frage": "Auf einem Schild steht «a red ball». Du malst den Ball blau und zeichnest daneben einen roten Hut. Wie beschriftest du nur den Ball?",
       "ideen": [
        "«a blue ball»",
@@ -603,6 +649,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«A green car and a yellow bus.» Mit «green» beschreibe ich das Auto, mit «yellow» den Bus. So bleibt die Reihenfolge gleich."
      },
      "franzoesisch-3-praxis-v1": {
+      "anstoss": "Zeige erst auf Max, dann auf dich und zum Schluss auf Zoé.",
+      "versuch": "Sprich drei kurze Teile auf Französisch. Begrüsse dein Gegenüber, nenne deinen Namen im Spiel und stelle die dritte Person vor.",
       "frage": "Im Puppentheater spielst du Luz. Neben dir steht Tom. Wie grüsst du Kim auf Französisch und stellst erst dich und dann Tom vor?",
       "ideen": [
        "«Salut, Kim ! Je m’appelle Tom. Voici Luz.»",
@@ -616,6 +664,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«Bonjour, Max ! Moi, c’est Lou. Voici Zoé.» Mit «moi» meine ich meine Rolle Lou. Dann stelle ich Zoé vor."
      },
      "nmg-3-praxis-v1": {
+      "anstoss": "An welcher Stelle beginnt der Schatten? Was muss bei jeder Messung gleich bleiben?",
+      "versuch": "Markiere die Spitze des Schattens auf einer Skizze. Zeichne vom Mast aus einen Pfeil und notiere dazu Uhrzeit und Länge in derselben Einheit.",
       "frage": "Vom selben Ort siehst du den Mastschatten um 9 Uhr fünf Schritte nach links und um 12 Uhr zwei nach rechts. Die Schritte sind gleich gross. Was fällt auf?",
       "ideen": [
        "Der Schatten ist kürzer und zeigt zur anderen Seite.",
@@ -629,6 +679,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich schaue vom gleichen Ort, zähle gleich grosse Schritte vom Mast bis zur Spitze und notiere die Richtung. So kann ich beides vergleichen."
      },
      "informatik-3-praxis-v1": {
+      "anstoss": "Nummeriere die sieben Felder. Der Käfer steht schon vor dem ersten Schritt auf einem Feld.",
+      "versuch": "Zeichne pro Durchgang zwei kleine Bögen nach rechts. Zähle die Bögen und lies erst dann die Nummer des letzten Feldes.",
       "frage": "Ein Spielstein zieht je ein Feld vor, links, vor, links, vor, links. Wie beschreibst du alle Züge mit einer Wiederholung?",
       "ideen": [
        "Zuerst dreimal ein Feld vor, dann dreimal ein Feld nach links.",
@@ -642,6 +694,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Auf dem fünften Feld von links. Er startet auf Feld eins, erreicht erst Feld drei und dann Feld fünf."
      },
      "musik-3-praxis-v1": {
+      "anstoss": "Lege vier Steine auf zwei Höhen. Welche Steine dürfen sich gar nicht bewegen?",
+      "versuch": "Vergleiche die ersten drei Plätze mit dem Ruf. Schiebe nur den letzten Stein auf die jeweils andere Höhe.",
       "frage": "Eine Klingel klingt hoch, hoch, tief, tief. Dein Echo soll genau gleich klingen. Was summst du?",
       "ideen": [
        "Hoch, hoch, tief, tief.",
@@ -655,6 +709,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Tief, hoch, hoch, hoch. Die ersten drei Töne bleiben gleich. Beim letzten Ton bleibe ich oben, statt wieder hinunterzugehen."
      },
      "gestalten-3-praxis-v1": {
+      "anstoss": "Was liegt in deinem Bild vorne? Wo kannst du das Holz noch sehen?",
+      "versuch": "Zeichne zuerst den Ball. Führe eine gerade Papierkante hinter dem Ball weiter und zeichne nur die sichtbaren Stücke des Pfostens.",
       "frage": "Ein roter Becher verdeckt ein Stück vom Rand eines blauen Tellers. Du zeichnest nur, was du siehst. Welche Linie lässt du dort aus?",
       "ideen": [
        "Ich lasse ein Stück vom Tellerrand aus.",
@@ -668,6 +724,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich zeichne die Kanten oberhalb und unterhalb des Balls. Dazwischen verdeckt der Ball das Holz."
      },
      "technik-3-praxis-v1": {
+      "anstoss": "Schreibe die Folge des ersten Streifens zweimal nebeneinander.",
+      "versuch": "Zeichne darunter sechs leere Felder. Vergleiche immer nur ein Paar senkrecht übereinander. Wo einer oben liegt, muss der andere unten liegen.",
       "frage": "Beim Flechten läuft ein Band oben, oben, unten, oben. Das nächste soll an jeder Kreuzung anders liegen. Was passt?",
       "ideen": [
        "Unten, unten, oben, unten.",
@@ -681,6 +739,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Oben, unten, unten, oben, unten, unten. Nach drei Stellen beginnt die Folge neu. An jedem Platz liegt das Gegenstück anders."
      },
      "sport-3-praxis-v1": {
+      "anstoss": "Denk an zwei verschiedene Augenblicke. Wann ist das Säckchen noch unterwegs und wann schon bei dir?",
+      "versuch": "Zeichne das gelbe Feld zweimal. Zeige im ersten Bild ein Zeichen vor dem Wechsel und im zweiten ein anderes nach dem Empfang.",
       "frage": "Im Staffelspiel dürft ihr den Stab nur auf der Matte wechseln. Lia wartet dort. Wie zeigt ihr, wann Lia bereit ist und wann sie den Stab hat?",
       "ideen": [
        "Lia ruft «Hab ihn!», öffnet die Hand und greift dann auf der Matte den Stab.",
@@ -694,6 +754,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Im Feld strecke ich beide Hände aus. Sobald ich das Säckchen halte, nicke ich. So kannst du Bereitschaft und Empfang unterscheiden."
      },
      "bne-3-praxis-v1": {
+      "anstoss": "Vergleiche das Holzauto mit der aufgeklebten Papiereule. Was kann unterwegs leicht knicken?",
+      "versuch": "Zeige den kurzen Weg zum Tisch. Erkläre, was das Papier schützen würde und was du nach dem Auspacken damit machen würdest.",
       "frage": "Ein Tonvogel soll heil ankommen. Du hast eine gepolsterte Leihdose oder dünnes Wegwerfpapier. Was spricht für die Dose und was kostet sie dich an Mühe?",
       "ideen": [
        "Sie dämpft Stösse. Nach dem Zurückbringen wird sie wie das Papier weggeworfen.",
@@ -707,6 +769,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich trage es ohne Papier. Für den kurzen Weg braucht es kaum Schutz und so bleibt kein Papierabfall. Dafür muss ich es gut festhalten."
      },
      "mathematik-4-praxis-v1": {
+      "anstoss": "Setze 487, 500 und 506 auf einen Zahlenstrahl. Wo endet der erste Sprung?",
+      "versuch": "Schreibe über jeden der beiden Bögen seine Länge. Addiere beide Längen und prüfe, ob du damit von 487 genau bei 506 landest.",
       "frage": "Beim Fest verteilt ihr 298 von 642 Lesezeichen. Um den Rest zu finden, rechnest du zuerst 642 minus 300. Wie geht es weiter?",
       "ideen": [
        "Ich ziehe vom Ergebnis noch 2 ab.",
@@ -720,6 +784,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Bis 500 fehlen 13, dann noch 6. Das sind 19. Zur Probe nehme ich von 506 erst 500 weg und gebe 13 zurück, weil ich nur 487 abziehen wollte."
      },
      "deutsch-4-praxis-v1": {
+      "anstoss": "Was verändert der Vorhang am Licht? Welche Rolle könnte die Lampe dabei spielen?",
+      "versuch": "Beginne zweimal mit «Vielleicht möchte Leo …». Zeige für jede Idee eine Stelle im Text, die dazu passt.",
       "frage": "Ada legt Gummistiefel vor die Tür und spannt einen Schirm auf. Welcher Satz nennt eine Vermutung zu dieser Szene?",
       "ideen": [
        "Ada rechnet wohl mit Regen.",
@@ -733,6 +799,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Vielleicht will Leo das Boot fotografieren oder seinen Schatten zeigen. Der Vorhang hält Licht ab und die Lampe beleuchtet das Boot. Beides passt."
      },
      "englisch-4-praxis-v1": {
+      "anstoss": "Achte auf das Wort, mit dem sich die Person verbessert. Welche Zahl folgt danach?",
+      "versuch": "Schreibe die letzte gehörte Zahl als zwei Ziffern auf. Lies erst die ganze Zahl, dann jede Ziffer einzeln auf Englisch vor.",
       "frage": "Am Telefon hörst du «We need thirteen bags. Sorry, thirty bags.» Wie bestätigst du die verbesserte Zahl auf Englisch mit den einzelnen Ziffern?",
       "ideen": [
        "«Thirty bags, three zero?»",
@@ -746,6 +814,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«Eighteen cups, one eight?» Nach «sorry» gilt «eighteen». Die 1 steht vorne, die 8 hinten."
      },
      "franzoesisch-4-praxis-v1": {
+      "anstoss": "Zeichne für den Strauss acht leere Kreise. Wie viele gelbe Rosen kannst du bekommen?",
+      "versuch": "Färbe zuerst alle verfügbaren gelben Rosen ein. Zähle die freien Kreise und formuliere die Bitte mit beiden Mengen und Farben auf Französisch.",
       "frage": "Du brauchst vier Bälle und willst so viele weisse wie möglich. «Il reste un ballon blanc et cinq ballons noirs.» Wie bittest du auf Französisch darum?",
       "ideen": [
        "«Trois ballons blancs et un ballon noir, s’il vous plaît.»",
@@ -759,6 +829,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«Cinq roses jaunes et trois roses rouges, s’il vous plaît.» Fünf gelbe und drei rote ergeben acht. Von beiden Farben sind genug da."
      },
      "nmg-4-praxis-v1": {
+      "anstoss": "Stell dir zwei Töpfe vor. Worin dürfen sie sich für diesen Vergleich unterscheiden?",
+      "versuch": "Notiere für beide Töpfe Licht, Erde, Wassermenge und Messzeit. Miss die Pflanzen zu Beginn und am Ende vom gleichen Punkt aus. Vergleiche die Zunahme.",
       "frage": "Ihr prüft, wie Licht das Wachstum von Bohnen beeinflusst. Die Töpfe sind gleich. Eine Gruppe steht heller. Wie giesst und misst du die Pflanzen?",
       "ideen": [
        "Ich gebe gleich viel Wasser und messe am selben Tag ab der Erde bis zur Spitze.",
@@ -772,6 +844,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich ändere nur die Wassermenge und messe bei allen nach einer Woche von der Erde bis zur Spitze. So kann ich die Höhen vergleichen."
      },
      "informatik-4-praxis-v1": {
+      "anstoss": "Zeichne fünf Lampen und markiere die ganz links und die ganz rechts.",
+      "versuch": "Übernimm die drei mittleren Stellen unverändert. Prüfe an jedem Rand einzeln, ob das Licht dort seinen Zustand wechseln soll.",
       "frage": "Ein Leuchtband zeigt von links 0 1 0 0 1 0. Eine 1 bedeutet Licht. Das dritte Feld soll zusätzlich leuchten. Welcher Code passt?",
       "ideen": [
        "0 1 1 0 1 0",
@@ -785,6 +859,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "0 0 0 0 1. Nur die erste 1 wechselt zu 0. Die 1 am rechten Rand bleibt stehen."
      },
      "musik-4-praxis-v1": {
+      "anstoss": "Zeichne für jeden Schlag ein gleich breites Kästchen. In welches gehört das doppelte Geräusch?",
+      "versuch": "Halbiere nur das letzte Kästchen. Tippe gleichmässig weiter und sprich in jede Hälfte eine Silbe. Wann ist der äussere Rand erreicht?",
       "frage": "Für einen Sprechvers klopfst du drei Schläge. Auf Schlag zwei sollen zwei kurze Silben zu hören sein. Wie bleibt der nächste Schlag im Takt?",
       "ideen": [
        "Ich spreche beide Silben gleich lang innerhalb des zweiten Schlags.",
@@ -798,6 +874,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Er endet nach fünf Schlägen. Jedes «pa» dauert einen halben Schlag. Zusammen füllen sie nur den letzten Schlag."
      },
      "gestalten-4-praxis-v1": {
+      "anstoss": "Was macht diese Maus auch dann erkennbar, wenn du nur ein Stück von ihr siehst?",
+      "versuch": "Zeichne die Kiste dreimal am gleichen Ort. Fahre den Weg von rechts nach links nach. Welche Teile verdeckt die Kiste im mittleren Bild?",
       "frage": "Ein Hund mit gepunktetem Halsband läuft von links hinter eine Mauer. Wie zeigst du im letzten Bild ohne Farbe, dass er rechts wieder hervorkommt?",
       "ideen": [
        "Ich zeichne ihn rechts mit einem gestreiften Halsband und ohne die Punkte.",
@@ -811,6 +889,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Rechts siehst du die Maus mit dem Knick, dann ragt nur ihr Schwanz rechts hervor. Links taucht die Maus mit dem Knick wieder auf. So erkennst du sie."
      },
      "technik-4-praxis-v1": {
+      "anstoss": "Zeichne zwei Kreise, die sich berühren. Wo liegt der Treffpunkt auf dem linken Kreis?",
+      "versuch": "Male am Treffpunkt einen Pfeil nach unten. Folge dem Rand des linken Rads von dort weiter und vergleiche mit einer Uhr.",
       "frage": "Im Spielzeug greifen zwei Zahnräder nebeneinander ineinander. Am Treffpunkt bewegt sich der Rand des linken Rads nach oben. Was tut dort das rechte Rad?",
       "ideen": [
        "Sein linker Rand geht nach unten. Das Rad dreht gegen den Uhrzeigersinn.",
@@ -824,6 +904,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Im Uhrzeigersinn. Der Treffpunkt ist am rechten Rand des linken Rads. Dort bewegt sich die Spitze eines Uhrzeigers nach unten."
      },
      "sport-4-praxis-v1": {
+      "anstoss": "Stell dir eine Schnur zwischen dir und Jan vor. Wo könnte ein Gegner noch eingreifen?",
+      "versuch": "Markiere alle Personen auf dem Spielfeld. Ziehe die Linie bis zu Jan und suche auch in der Mitte nach einem Hindernis.",
       "frage": "Du planst auf einem Spielfeld. Vom Tor zur Bank steht ein Fänger auf der Linie. Vom Tor zum Baum ist niemand. Welcher direkte Wurf ist frei?",
       "ideen": [
        "Ich werfe gerade zur Bank, weil dort am Ziel niemand steht.",
@@ -837,6 +919,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich prüfe die ganze gerade Linie zu Jan. Ist sie frei, kann ich direkt zu ihm spielen. Der Weg zu Mia ist jetzt gedeckt."
      },
      "bne-4-praxis-v1": {
+      "anstoss": "Was braucht ihr, damit alle dem Hörspiel folgen können? Trenne das von den Extras.",
+      "versuch": "Ziehe zuerst Hörspiel und Text vom Budget ab. Vergleiche den Rest mit dem Preis der Deko. Frage offen, welche Hilfe das Kind braucht.",
       "frage": "Ihr habt 40 Franken. Das Spiel kostet 26. Ein Kind braucht fühlbare Zeichen für 12 Franken. Ein Wimpel kostet 6. Wie können alle mitspielen?",
       "ideen": [
        "Spiel und Wimpel. Ich frage das Kind, ob ihm die Farbe des Wimpels gefällt.",
@@ -850,6 +934,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Hörspiel und Text kosten 28 Franken. Für die Deko fehlen 2. Ich lasse sie weg und frage das Kind, ob es dem Hörspiel mit dem Text gut folgen kann."
      },
      "mathematik-5-praxis-v1": {
+      "anstoss": "Die Hälfte bezieht sich hier jedes Mal auf einen anderen ganzen Chor.",
+      "versuch": "Zeichne pro Chor zwei gleich grosse Gruppen. Verdopple die Zahl der hohen Stimmen zur Probe. Kommst du jeweils auf die ganze Gruppe?",
       "frage": "Im roten Beutel sind 12 Murmeln, im blauen 20. In beiden ist ein Viertel gelb. Wo sind mehr gelbe Murmeln?",
       "ideen": [
        "Im blauen Beutel sind zwei gelbe Murmeln mehr.",
@@ -863,6 +949,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Im kleinen Chor sind es 7, im grossen 11. Ich teile die Zahl der Stimmen in jedem Chor durch zwei."
      },
      "deutsch-5-praxis-v1": {
+      "anstoss": "Schreibe zu jeder Zahl auf, wer sie nennt, was gezählt wurde und für welchen Tag.",
+      "versuch": "Vergleiche zuerst Tag und Gegenstand. Wie kannst du beide Angaben nennen und zeigen, welche Belege du noch prüfen musst?",
       "frage": "Im Blatt steht, der schönste Umzug habe 32 Wagen gehabt. Der Verein nennt 25 Vereine beim Umzug. Was kannst du daraus schliessen?",
       "ideen": [
        "Die beiden Berichte nennen verschiedene Zahlen für die Wagen.",
@@ -876,6 +964,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich nenne beide Zahlen mit ihren Quellen und prüfe die Belege. Hier geht es zweimal um verkaufte Kürbisse am selben Tag."
      },
      "englisch-5-praxis-v1": {
+      "anstoss": "Welcher Zugang ist noch offen? Zeige den Weg auf einer kleinen Skizze.",
+      "versuch": "Beginne auf Englisch mit der Richtung zum Strand. Ergänze anschliessend einen Satz dazu, warum du den anderen Weg nicht empfiehlst.",
       "frage": "«The bridge to the tower is closed. You can still reach the tower through the rose garden.» Wie führst du einen Gast zum Turm?",
       "ideen": [
        "«Go through the rose garden to get to the tower.»",
@@ -889,6 +979,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«Take the steps to the beach. The tunnel is closed.» Die Treppe bleibt als offener Zugang zum Strand."
      },
      "franzoesisch-5-praxis-v1": {
+      "anstoss": "Ordne die Angaben dem Tag, der Anzahl der Kinder und dem Ort zu. Welche Information passt auf eine Uhr?",
+      "versuch": "Stell dir ein Feld für Stunden und Minuten vor. Bilde auf Französisch eine Frage, deren Antwort genau in dieses Feld passt.",
       "frage": "Du hörst «Mardi, onze enfants arrivent à seize heures.» Was trägst du für den Besuch ein?",
       "ideen": [
        "Dienstag, 11 Kinder, Ankunft um 16 Uhr.",
@@ -902,6 +994,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Der Montag ist bekannt. «Six» zählt die Kinder. Nach der Uhrzeit frage ich mit «À quelle heure est-ce qu’ils jouent ?»"
      },
      "nmg-5-praxis-v1": {
+      "anstoss": "Was verrät ein Plan über die Stege? Was musst du vor Ort zählen?",
+      "versuch": "Zeichne zwei Tabellen für die Zeit vor und nach dem Bau. Wähle vergleichbare Zeiten und bilde jeweils die Summe über alle Übergänge.",
       "frage": "Auf zwei gleich verkleinerten Plänen bleibt die Post am gleichen Ort. Daneben ist 2004 eine Wiese und 2024 ein Spielplatz. Was belegen die Pläne?",
       "ideen": [
        "Die Post liegt auf beiden Plänen am selben Ort. Es gibt jetzt mehr Kinder im Ort.",
@@ -915,6 +1009,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich vergleiche Zählungen an allen Stegen vor und nach dem Bau zu ähnlichen Zeiten. Ein neuer Steg allein zeigt keine Zahl."
      },
      "informatik-5-praxis-v1": {
+      "anstoss": "Zeichne auf einer Zahlenreihe die erlaubten Bildzahlen ein. Wo endet die Reihe?",
+      "versuch": "Teste eine Zahl knapp unter der Grenze, die Grenze selbst und eine darüber. Vergleiche für jede Zahl die Vorgabe mit dem Verhalten des Programms.",
       "frage": "Eine Anzeige soll ab 8 Uhr leuchten. Eine Regel prüft später als 8 Uhr, die andere ab 8 Uhr. Welche Testzeit trennt die beiden Regeln?",
       "ideen": [
        "Ich teste genau 8 Uhr.",
@@ -928,6 +1024,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich lade genau 15 Bilder. Die Vorgabe lässt diese Zahl zu, das Programm würde sie ablehnen."
      },
      "musik-5-praxis-v1": {
+      "anstoss": "Welches Geräusch kommt im neuen Ruf zweimal vor und hat dasselbe Zeichen verdient?",
+      "versuch": "Schreibe die vier Geräusche untereinander. Ändere nur die letzte Zeile und suche weiter oben das Zeichen für denselben Klang.",
       "frage": "Im Hörspiel folgen Glocke, Trommel, Flöte, Glocke, Trommel, Glocke. Gleiche Klänge erhalten dasselbe Zeichen. Welcher Plan passt?",
       "ideen": [
        "A B C A B A",
@@ -941,6 +1039,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Es wird A B A B. Jetzt klingt der letzte Teil wie der zweite, deshalb bekommt er dasselbe Zeichen."
      },
      "gestalten-5-praxis-v1": {
+      "anstoss": "Behalte die kleine Silhouette des Vogels. Schau auf die Fläche direkt um seinen Rand.",
+      "versuch": "Zeichne den Vogel gleich gross auf zwei unterschiedlich helle Flächen. Auf welcher kannst du die Umrisse aus der Ferne besser erkennen?",
       "frage": "Auf dem Nachtbild soll eine helle Laterne zuerst auffallen. Ihre Grösse und ihr Platz bleiben gleich. Welche Idee hilft eher?",
       "ideen": [
        "Ich male den Himmel direkt um die Laterne fast so hell wie ihr Licht.",
@@ -954,6 +1054,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich lasse hinter dem Vogel eine helle Wolke. Dadurch hebt sich seine dunkle Form trotz der kleinen Grösse ab."
      },
      "technik-5-praxis-v1": {
+      "anstoss": "Markiere auf beiden Etiketten mit einem Pfeil, wo oben ist.",
+      "versuch": "Vergleiche die Breite zweier Etiketten nebeneinander mit der Bogenbreite. Prüfe dann die Höhe beider Etiketten übereinander. Die Pfeile bleiben nach oben gerichtet.",
       "frage": "Eine Karte ist 17 cm breit und 8 cm hoch. Zwei Bilder mit je einem Baum sind je 8 cm breit und 7 cm hoch. Wie passen sie ohne Drehen darauf?",
       "ideen": [
        "Nebeneinander brauche ich 16 cm Breite und 7 cm Höhe.",
@@ -967,6 +1069,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich setze sie untereinander. Die Höhe ist zweimal 8 cm, die Breite bleibt 5 cm. Sie passen ohne Drehung auf den Bogen."
      },
      "sport-5-praxis-v1": {
+      "anstoss": "Markiere deine Spalte und die beiden gedeckten Nachbarfelder als einen Streifen.",
+      "versuch": "Verschiebe den ganzen Streifen jeweils eine Spalte nach links. Prüfe nach jedem Schritt, ob die Fünf noch unter dem Streifen liegt.",
       "frage": "Der Pass geht durch die ganze Reihe 3. Du stehst in der Mitte dieser Reihe und deckst nur dein Feld. Welcher Schritt gibt den Pass frei?",
       "ideen": [
        "Ich gehe ein Feld nach unten.",
@@ -980,6 +1084,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Zwei Felder bis in Spalte 3. Von Spalte 4 aus würdest du mit dem rechten Nachbarfeld noch die Passlinie decken."
      },
      "bne-5-praxis-v1": {
+      "anstoss": "Bei jeder Tasche gibt es zwei Angaben mit verschiedenen Einheiten. Welche entscheidet über das Budget?",
+      "versuch": "Lege je eine Zeile für X und Y an. Rechne Franken und Liter jeweils für vier Taschen aus. Vergleiche erst die Kosten mit dem Budget, dann die Wassermengen.",
       "frage": "Für sechs Becher sind 40 Franken da. A kostet je 7 Franken und braucht im Modell 2 Liter Wasser, B je 6 Franken und 4 Liter. Was passt?",
       "ideen": [
        "B passt ins Budget. A braucht im Modell weniger Wasser.",
@@ -993,6 +1099,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Beide passen ins Budget. X kostet 32 Franken und braucht 12 Liter im Modell. Y kostet 24 Franken und braucht 20 Liter."
      },
      "mathematik-6-praxis-v1": {
+      "anstoss": "Wie viele Lieder sind es nach der Änderung? Welche Zeit kommt insgesamt dazu?",
+      "versuch": "Verteile die zusätzlichen Minuten gleichmässig auf alle Lieder. Prüfe mit der Summe aller Zeiten vor und nach der Änderung.",
       "frage": "Fünf Busse warten 1, 2, 3, 4 und 5 Minuten. Der letzte wartet neu 20 Minuten. Was ändert sich am Durchschnitt und an der mittleren Zeit?",
       "ideen": [
        "Der Durchschnitt steigt um 3 Minuten. In der Mitte bleiben 3 Minuten.",
@@ -1006,6 +1114,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Er steigt um eine Minute. Die vier zusätzlichen Minuten verteilen sich beim Rechnen auf vier Lieder."
      },
      "deutsch-6-praxis-v1": {
+      "anstoss": "Zeichne ein, wo Kinder durch die Tür gehen und wo sie an der Kiste stehen bleiben.",
+      "versuch": "Verschiebe die Kiste auf deinem Plan. Woran würdest du in der Pause erkennen, ob sich die beiden Wege jetzt weniger kreuzen?",
       "frage": "Töpfe sollen das Fensterbrett begrünen. Ein Kind befürchtet, dass sich das Fenster dann nicht mehr öffnen lässt. Wie prüft ihr den Einwand?",
       "ideen": [
        "Wir nehmen hellere Töpfe und prüfen, wie viel Licht ins Zimmer fällt.",
@@ -1019,6 +1129,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich stelle die Kiste in eine freie Ecke. So bleibt der Eingang frei. In der Pause beobachten wir, ob alle gut vorbeikommen."
      },
      "englisch-6-praxis-v1": {
+      "anstoss": "Markiere Abfahrtszeit und Ankunft an der Haltestelle getrennt. Welche Zahl nennt nur den Ort?",
+      "versuch": "Zähle die Minuten von der Abfahrt bis zu eurer Ankunft. Formuliere auf Englisch, was zu diesem Zeitpunkt bereits geschehen ist.",
       "frage": "«The train leaves at nine forty, not nine fourteen, from platform eight.» Ihr seid um 9.25 Uhr am Bahnhof. Welche Meldung passt zum Fahrplan?",
       "ideen": [
        "«Platform eight. We have fifteen minutes before the train leaves.»",
@@ -1032,6 +1144,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«We are at stop three. The bus left five minutes ago.» Zwischen 10.12 Uhr und 10.17 Uhr liegen fünf Minuten."
      },
      "franzoesisch-6-praxis-v1": {
+      "anstoss": "Unterstreiche den Tag und den Treffpunkt. Kreise nur die Angabe ein, die du ändern möchtest.",
+      "versuch": "Tausche in deiner französischen Frage nur die Uhrzeit aus. Bitte am Ende um Bestätigung und prüfe, ob der Ort gleich geblieben ist.",
       "frage": "«Mercredi à treize heures, devant la gare ou au musée ?» Du bist ab 14 Uhr frei. Welche Antwort schlägt ein passendes Treffen vor?",
       "ideen": [
        "«Mercredi à treize heures au musée, ça te va ?»",
@@ -1045,6 +1159,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "«Dimanche à onze heures au marché, ça te va ?» So bleiben Tag und Markt gleich. Elf Uhr passt und ich bitte um Bestätigung."
      },
      "nmg-6-praxis-v1": {
+      "anstoss": "Markiere die beiden Messwerte und den langjährigen Wert auf einer Zahlengeraden.",
+      "versuch": "Finde die Mitte zwischen den beiden Abendwerten. Gehe von dort zum langjährigen Wert. Wie gross ist der Abstand und in welche Richtung gehst du?",
       "frage": "Im Juni sind es an drei Mittagen 18, 21 und 24 Grad. Der langjährige Wert zur selben Zeit liegt bei 19 Grad. Was lässt sich sagen?",
       "ideen": [
        "Diese drei Mittage liegen im Mittel 2 Grad über dem Vergleichswert.",
@@ -1058,6 +1174,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Das Mittel beträgt 5 Grad und liegt 2 Grad tiefer. Über den ganzen November sagen zwei Abende wenig aus."
      },
      "informatik-6-praxis-v1": {
+      "anstoss": "Welche Kinder kämen bei einer Umfrage nur im Gartenverein gar nicht zu Wort?",
+      "versuch": "Stelle dir einen Plan mit allen Klassen vor. Wie kannst du in jeder Klasse unabhängig vom Interesse am Garten auswählen und auch ablehnende Antworten zulassen?",
       "frage": "Vor der Kletterhalle wünschen sich 18 von 20 Befragten eine zweite Wand. Welche Meldung passt zu den Daten?",
       "ideen": [
        "Neun von zehn Menschen in der Stadt wünschen sich eine zweite Wand.",
@@ -1071,6 +1189,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich lose Kinder aus jeder Klasse aus und frage nach gewünschten Angeboten. So kommen auch andere Interessen vor."
      },
      "musik-6-praxis-v1": {
+      "anstoss": "Zeichne drei Punkte in gleichem Abstand. Wie kannst du mit ihrer Höhe zeigen, was du singst?",
+      "versuch": "Zeichne eine zweite Reihe darunter. Vergleiche den Abstand, die Silbe und die Lage jedes Punkts getrennt mit der ersten Reihe.",
       "frage": "Du singst dieselbe Tonfolge zum gleichen Trommelschlag, erst auf ma, dann auf mi. Pro Schlag kommt ein Ton. Was hörst du anders?",
       "ideen": [
        "Die Klangfarbe der Stimme verändert sich durch den anderen Vokal.",
@@ -1084,6 +1204,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Die Höhe des letzten Tons ändert sich. Die Silbe und die Abstände der Schläge bleiben gleich."
      },
      "gestalten-6-praxis-v1": {
+      "anstoss": "Stell dir die Einladung ohne Rot vor. Welches Zeichen könnte auch ohne Farbe auffallen?",
+      "versuch": "Probiere eine Form oder ein gut lesbares Wort beim Treffpunkt aus. Prüfe in der kleinen grauen Fassung, ob der Ort eindeutig zu finden ist.",
       "frage": "Ein kleines Abzeichen zeigt einen Fuchs und den Namen des Klubs. Die dünnen Buchstaben im Fell sind kaum zu lesen. Was hilft beim Verkleinern?",
       "ideen": [
        "Ich setze den Namen in einen freien Streifen und prüfe die kleine Fassung.",
@@ -1097,6 +1219,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich rahme den Treffpunkt mit einer dunklen Linie ein und prüfe die Kopie. Die Form des Rahmens bleibt auch ohne Farbe sichtbar."
      },
      "technik-6-praxis-v1": {
+      "anstoss": "Welche Nähte schaffen die geforderte Zahl von Zügen? Prüfe auch den Fall genau an der Grenze.",
+      "versuch": "Markiere alle Nähte, die mindestens 50 Züge halten. Vergleiche nur bei diesen die Fadenlängen und berechne den Unterschied.",
       "frage": "Ein Griff soll 40 Züge halten. Eine Naht mit 15 cm Faden hält 35, eine mit 22 cm hält 45, eine mit 30 cm hält 60. Was spart Faden und reicht?",
       "ideen": [
        "Ich nehme die Naht mit 15 cm Faden.",
@@ -1110,6 +1234,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Die Naht mit 28 cm erfüllt das Ziel mit genau 50 Zügen. Sie braucht 4 cm weniger Faden als die andere."
      },
      "sport-6-praxis-v1": {
+      "anstoss": "Zeichne vier Punkte im Kreis. Markiere das Kind mit dem Ball schon vor dem ersten Pass.",
+      "versuch": "Zeichne drei Pfeile, jeweils zu einem Nachbarn. Markiere jedes Kind beim ersten Ballkontakt. Führt ein Pfeil zu einem schon markierten Punkt?",
       "frage": "Rot, Blau, Gelb und Grün stehen im Kreis. Nur der Pass zwischen Blau und Grün ist gesperrt. Welcher Plan ab Rot erreicht alle mit drei Pässen?",
       "ideen": [
        "Rot zu Gelb, Gelb zu Grün, Grün zu Blau.",
@@ -1123,6 +1249,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ich spiele reihum in dieselbe Richtung. Mit jedem Pass kommt der Ball zu einem neuen Kind, bis ihn alle einmal hatten."
      },
      "bne-6-praxis-v1": {
+      "anstoss": "Zeichne für jeden Abend ein Feld. Wie viel Zeit braucht jede Gruppe am Stück?",
+      "versuch": "Trage die Vorstellungen ein. Wer wartet länger? Formuliere eine Frage, mit der beide Gruppen die Reihenfolge beurteilen können.",
       "frage": "Ihr plant 12 Minuten Pausenmusik. 17 Kinder wünschen sich Tanzlieder. 5 Kinder wünschen sich ruhige Stücke. Wie plant und prüft ihr beides?",
       "ideen": [
        "Wir spielen 12 Minuten Tanzlieder und befragen danach nur die grössere Gruppe.",
@@ -1136,6 +1264,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Jede Gruppe bekommt einen Abend. Eine muss warten. Ich frage danach beide Gruppen, ob die Reihenfolge für sie gepasst hat."
      },
      "mathematik-1-zug-v1": {
+      "anstoss": "Male zehn Sitze in einer Reihe. Markiere die bereits belegten.",
+      "versuch": "Zeichne für die einsteigenden Kinder vier Punkte. Verbinde jeden Punkt mit höchstens einem freien Sitz. Welcher Punkt hat keinen Platz?",
       "frage": "Auf ein Blech passen 10 Guetzli. Schon 8 liegen darauf. Du hast noch 5. Wie machst du das Blech voll?",
       "ideen": [
        "Ich lege 3 dazu. 2 bleiben übrig.",
@@ -1149,6 +1279,8 @@ public struct Jahresidee: Decodable, Sendable, Equatable {
       "beispiel": "Ein Kind bleibt ohne Sitz. Drei Kinder können sitzen, denn 7 und 3 sind 10."
      },
      "mathematik-5-garten-v1": {
+      "anstoss": "Zeichne beide Rechtecke. Welche Strecken würdest du ablaufen, wenn du einmal am Rand entlanggehst?",
+      "versuch": "Schreibe an jede der vier Seiten die Länge. Addiere pro Teppich die vier Zahlen. Welche Einheit passt zum Rand und welche zur Fläche?",
       "frage": "Ein Beet ist 7 m lang und 3 m breit. Ein zweites ist 6 m lang und 4 m breit. Was gilt für den Zaun rundherum und die Fläche?",
       "ideen": [
        "Beide brauchen 20 m Zaun. Darum sind auch beide Flächen gleich gross.",
@@ -1189,7 +1321,7 @@ public struct Jahresvergleich: Sendable, Equatable {
     }
     public enum Phase: Equatable, Sendable { case wählen, erklären, selber, aufgedeckt }
     public enum Aktion: Sendable {
-        case wählen(Int), hilfe, bestätigen, vorzeigen, wechseln, aufdecken
+        case wählen(Int), hilfe, bestätigen, vorzeigen, wechseln, vertiefen(Int), aufdecken
     }
 
     public let id: Jahresmappe.Kennung
@@ -1198,6 +1330,17 @@ public struct Jahresvergleich: Sendable, Equatable {
     public private(set) var phase: Phase = .wählen
     public private(set) var wahl: Int?
     public private(set) var hilfe: Int
+    private var stufe = 0
+
+    public var denkhilfen: [String] {
+        guard phase == .selber || phase == .aufgedeckt else { return [] }
+        return Array(karte.vertiefung.prefix(stufe))
+    }
+
+    public var nächsterImpuls: Int? {
+        guard phase == .selber, stufe < karte.vertiefung.count else { return nil }
+        return stufe + 1
+    }
 
     public init?(_ blatt: Jahresmappe.Blatt) {
         guard blatt.phase == .fertig, let passt = blatt.passt,
@@ -1245,7 +1388,13 @@ public struct Jahresvergleich: Sendable, Equatable {
             wahl = nil
             phase = .erklären
         case (.erklären, .wechseln):
+            // Wer nur verglichen oder die andere Idee gewählt hat, erhält
+            // einen Anfang. Das Beispiel bleibt in jedem Fall verdeckt.
+            stufe = passt == true ? 0 : 1
             phase = .selber
+        case (.selber, .vertiefen(let nummer)):
+            guard nummer == nächsterImpuls else { return false }
+            stufe = nummer
         case (.selber, .aufdecken):
             phase = .aufgedeckt
         default: return false

@@ -1,10 +1,26 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 import Synchronization
 import Testing
 @testable import TaskEngine
 
 @MainActor
 struct ProfilverwaltungTests {
+    @Test func angebrocheneZeileBehaeltUrsprungUndGroesseBeiHalbenPunkten() {
+        let messung = Reisefelder.messen(.lernreise(minimum: 224), breite: 697.5, gross: false, anzahl: 5) { i, _ in
+            [45.5, 54, 47.5, 66, 58][i]
+        }
+        let ecken = [CGPoint(x: 0, y: 0), CGPoint(x: 236.5, y: 0), CGPoint(x: 473, y: 0),
+                     CGPoint(x: 0, y: 66), CGPoint(x: 236.5, y: 66)]
+        #expect(messung.rahmen.map(\.origin) == ecken)
+        #expect(messung.grösse == CGSize(width: 697.5, height: 132))
+        for (i, feld) in messung.rahmen.enumerated() {
+            #expect(feld.size == CGSize(width: 224.5, height: i < 3 ? 54 : 66))
+        }
+    }
+
     @Test func dieselbenVierKartenBeimDrehenTeilenUndVergroessern() {
         let ziele: [Heftseite] = [.rechnen, .lesen, .zeigen, .schreiben]
         for w: CGFloat in [1120, 956, 700, 339, 487.9, 488, 993.9, 994, 1120] {

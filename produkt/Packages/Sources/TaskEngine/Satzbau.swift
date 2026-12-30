@@ -159,9 +159,18 @@ public struct Satzrunde: Equatable, Sendable {
         case .zeichen: return "Prüfe die kleinen Zeichen über und unter den Buchstaben."
         case .ende: return "Was für ein Satz ist das? Welches Satzzeichen passt am Schluss?"
         case .verneinung:
-            return Lernstation.finden(karte.code)?.fach == .franzoesisch
-                ? "Vergleiche den Sinn. Brauchst du «ne» oder «n’» mit «pas» oder «plus»?"
-                : "Vergleiche den Sinn. Brauchst du hier «not», «never» oder eine Kurzform mit «n’t»?"
+            if Lernstation.finden(karte.code)?.fach == .franzoesisch {
+                if Lernstation.schreibform(vorlage).lowercased().split(separator: " ").contains(where: { $0.hasPrefix("j'") }) {
+                    return "Suche «j’» im Beispiel. Vor «n’» wird daraus wieder «je». Brauchst du hier «n’» und «pas»?"
+                }
+                return "Vergleiche den Sinn. Brauchst du «ne» oder «n’» mit «pas» oder «plus»?"
+            }
+            let wörter = vorlage.split(separator: " ")
+            for (wort, kurz) in [("is", "isn’t"), ("are", "aren’t"), ("will", "won’t"), ("would", "wouldn’t")]
+                where !wörter.contains("never") && wörter.contains(where: { $0.lowercased() == wort }) {
+                return "Vergleiche «" + wort + "» und «" + kurz + "». «n’t» steht für «not». Welche Form passt zum Auftrag?"
+            }
+            return "Vergleiche den Sinn. Brauchst du hier «not», «never» oder eine Kurzform mit «n’t»?"
         case .kürzer: return "Das Beispiel hatte ein Wort mehr. Prüfe jede Wortgruppe einzeln."
         case .länger: return "Dein erster Satz hatte ein Wort mehr. Vergleiche die Wortgruppen."
         case .vorlage, .gezeigt, .offen: return "Lies den Auftrag nochmals. Sprich den Satz leise vor dich hin und schreibe ihn dann."
@@ -202,6 +211,24 @@ public struct Satzrunde: Equatable, Sendable {
         "see", "sell", "share", "sing", "sit", "swap", "swim", "wish"
     ]
 
+    private static let ohneNot = [
+        "can't": "can", "Can't": "Can", "cannot": "can", "Cannot": "Can",
+        "isn't": "is", "Isn't": "Is", "aren't": "are", "Aren't": "Are",
+        "won't": "will", "Won't": "Will", "wouldn't": "would", "Wouldn't": "Would"
+    ]
+
+    // Nur belegte Wortgruppen der beiden französischen Kartensätze.
+    // «de» kann hier zu «un» oder «une» werden. Keine pauschale Ersetzung.
+    private static let nachJe: [([String], [String])] = [
+        (["n'aime", "pas", "la"], ["aime", "la"]),
+        (["n'y", "vais", "pas"], ["y", "vais"]),
+        (["n'ai", "pas", "retrouvé", "la"], ["ai", "retrouvé", "la"]),
+        (["n'ai", "pas", "trouvé", "de"], ["ai", "trouvé", "une"]),
+        (["n'ai", "pas", "de"], ["ai", "un"]),
+        (["n'achète", "pas", "de"], ["achète", "un"]),
+        (["n'entends", "pas", "de"], ["entends", "un"])
+    ]
+
     static func prüfen(_ eingabe: String, mit beispiel: String, fach: Reisefach?) -> Befund? {
         guard eingabe.utf8.count <= 1024, eingabe.count <= 240 else { return nil }
         let text = Lernstation.schreibform(eingabe)
@@ -217,6 +244,7 @@ public struct Satzrunde: Equatable, Sendable {
         }
         let a = ohneEnde(text), b = ohneEnde(ziel)
         if a.trimmingCharacters(in: .whitespaces) == b.trimmingCharacters(in: .whitespaces) { return .ende }
+        let gleichesEnde = text.dropFirst(a.count) == ziel.dropFirst(b.count)
         let w = a.split(separator: " "), z = b.split(separator: " ")
         if w.sorted() == z.sorted() { return .folge }
         func einsMehr(_ lang: [Substring], _ kurz: [Substring]) -> Bool {
@@ -240,11 +268,16 @@ public struct Satzrunde: Equatable, Sendable {
                 if rest.first == "don't", rest.dropFirst().elementsEqual(ziel.dropFirst()) { return true }
                 if rest.starts(with: ["do", "not"]), rest.dropFirst(2).elementsEqual(ziel.dropFirst()) { return true }
             }
-            // Nur der Wechsel can ↔ can’t oder cannot bei sonst gleichem Satz.
-            if fach != .franzoesisch, worte.count == ziel.count {
+            // Bei Kurzformen müssen auch Frageform und Person gleich
+            // bleiben. Eine weitere Verneinung lässt den Sinn offen.
+            if fach != .franzoesisch, gleichesEnde, worte.count == ziel.count {
                 let anders = worte.indices.filter { worte[$0] != ziel[$0] }
                 if anders.count == 1, let i = anders.first, i + 1 < worte.count,
-                   ["can't", "cannot"].contains(klein[i]), ziel[i].lowercased() == "can" { return true }
+                   Self.ohneNot[worte[i]] == ziel[i],
+                   !ziel.contains(where: {
+                       let wort = $0.lowercased()
+                       return ["not", "never", "cannot"].contains(wort) || wort.hasSuffix("n't")
+                   }) { return true }
             }
             let englisch = klein.indices.filter { ["not", "never"].contains(klein[$0]) }
             if fach != .franzoesisch, englisch.count == 1, let i = englisch.first,
@@ -260,6 +293,15 @@ public struct Satzrunde: Equatable, Sendable {
             guard fach != .englisch, starts.count == 1, enden.count == 1,
                   let i = starts.first, let j = enden.first, i < j,
                   (klein[i] == "ne" ? j > i + 1 : klein[i].count > 2) else { return false }
+            if i > 0, ["Je", "je"].contains(worte[i - 1]), klein[i].hasPrefix("n'"), gleichesEnde {
+                for (negativ, positiv) in Self.nachJe where worte[i...].starts(with: negativ) {
+                    var vergleich = worte
+                    var gruppe = positiv
+                    gruppe[0] = (worte[i - 1] == "Je" ? "J'" : "j'") + gruppe[0]
+                    vergleich.replaceSubrange((i - 1)..<(i + negativ.count), with: gruppe)
+                    if vergleich == ziel { return true }
+                }
+            }
             var ohne = worte
             if klein[j].hasSuffix(",") { ohne[j - 1].append(",") }
             ohne.remove(at: j)

@@ -537,3 +537,105 @@ extension JahresmappeTests {
         #expect(weg.last == "B" && Set(weg).count == 3)
     }
 }
+
+extension JahresmappeTests {
+    @Test func jedeNeueIdeeHatZweiEigeneVorlesbareSchritte() throws {
+        var texte = Set<String>()
+        var fächer = Set<Reisefach>()
+        for a in Jahresauftrag.alle {
+            let karte = try #require(a.ideenvergleich)
+            fächer.insert(a.fach)
+            try #require(karte.vertiefung.count == 2)
+            for text in karte.vertiefung {
+                let neu = texte.insert(text).inserted
+                #expect(neu && !karte.texte.contains(text))
+                #expect((20...180).contains(text.count))
+                #expect(!text.contains(karte.beispiel) && !text.contains(karte.grund))
+                let teile = try #require(a.sprechstücke(text))
+                #expect(teile.map(\.text).joined() == text)
+                #expect(teile.allSatisfy { $0.sprache == .deutsch })
+            }
+        }
+        #expect(texte.count == 128 && fächer.count == 11)
+    }
+
+    @Test func auswahlLenktNurDenAnfangDerNeuenFrage() throws {
+        var fälle = 0
+        for ort in Reisekanton.allCases {
+            for a in Jahresauftrag.alle where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                let h = bisZumSchluss(a, ort, wahl: a.richtig)
+                let blatt = try #require(h.jahresmappe.blätter.last)
+                let termin = try #require(h.jahresmappe.termin(blatt.id, jetzt: 131))
+                let bericht = blatt.bericht
+                for wahl in [0, 1] {
+                    var r = try #require(Jahresvergleich(blatt))
+                    r.anwenden(.wählen(wahl))
+                    r.anwenden(.bestätigen)
+                    let urteil = r.rückmeldung
+                    let stimmt = wahl == r.karte.richtig
+                    #expect(r.denkhilfen.isEmpty && r.nächsterImpuls == nil)
+                    r.anwenden(.wechseln)
+                    #expect(r.denkhilfen == (stimmt ? [] : [r.karte.anstoss]))
+                    #expect(r.nächsterImpuls == (stimmt ? 1 : 2))
+                    if stimmt { r.anwenden(.vertiefen(1)) }
+                    r.anwenden(.vertiefen(2))
+                    #expect(r.phase == .selber && r.denkhilfen == r.karte.vertiefung)
+                    r.anwenden(.aufdecken)
+                    #expect(r.phase == .aufgedeckt && r.nächsterImpuls == nil)
+                    #expect(r.rückmeldung == urteil && r.passt == stimmt)
+                    #expect(h.jahresmappe.termin(blatt.id, jetzt: 131) == termin)
+                    #expect(h.jahresmappe.blätter.last?.bericht == bericht)
+                    fälle += 1
+                }
+            }
+        }
+        #expect(fälle == 248)
+    }
+
+    @Test func vorzeigenBeginntMitAnstossOhneVermeintlichBestaetigteAntwort() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-mathematik-1-praxis-v1"))
+        let h = bisZumSchluss(a, .luzern, wahl: 1 - a.richtig)
+        let blatt = try #require(h.jahresmappe.blätter.last)
+        var r = try #require(Jahresvergleich(blatt))
+        r.anwenden(.wählen(1))
+        r.anwenden(.hilfe)
+        r.anwenden(.vorzeigen)
+        r.anwenden(.wechseln)
+        #expect(r.phase == .selber && r.passt == nil && r.wahl == nil)
+        #expect(r.denkhilfen.count == 1 && r.denkhilfen.first?.contains("Schnur") == true)
+        r.anwenden(.vertiefen(2))
+        #expect(r.denkhilfen.last?.contains("Punkt") == true)
+        #expect(r.passt == nil && r.rückmeldung?.contains("keine Wahl bestätigt") == true)
+        let neu = try #require(Jahresvergleich(blatt))
+        #expect(neu.denkhilfen.isEmpty && neu.nächsterImpuls == nil)
+    }
+
+    @Test func doppeltippenOeffnetWederZweitenImpulsNochLoesung() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        let h = bisZumSchluss(a, .bern, wahl: a.richtig)
+        let blatt = try #require(h.jahresmappe.blätter.last)
+        var r = try #require(Jahresvergleich(blatt))
+        func sperre(_ nummer: Int) {
+            let alt = r
+            let ok = r.anwenden(.vertiefen(nummer))
+            #expect(!ok && r == alt)
+        }
+        sperre(1)
+        r.anwenden(.wählen(r.karte.richtig))
+        r.anwenden(.bestätigen)
+        sperre(1)
+        r.anwenden(.wechseln)
+        for i in [Int.min, -1, 0, 2, Int.max] { sperre(i) }
+        r.anwenden(.vertiefen(1))
+        sperre(1)
+        #expect(r.denkhilfen.count == 1 && r.nächsterImpuls == 2)
+        r.anwenden(.vertiefen(2))
+        sperre(2)
+        sperre(3)
+        #expect(r.phase == .selber && r.nächsterImpuls == nil)
+        r.anwenden(.aufdecken)
+        sperre(1)
+        sperre(2)
+        #expect(r.denkhilfen == r.karte.vertiefung && r.phase == .aufgedeckt)
+    }
+}

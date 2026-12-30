@@ -567,7 +567,22 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
         case .widerspricht:
             return "Vergleiche «" + satz.stelle + "» mit der Aussage. " + satz.gegenbeleg
         case .offen:
-            return satz.lücke + " Der Text reicht für diese Entscheidung nicht aus."
+            // Die Aussage und die spätere Frage können Ort, Datum oder
+            // Gegenstand unterschiedlich genau nennen. Die Lücke gehört
+            // zum aktuellen Wortlaut. Kein Prüfauftrag vor der Auflösung.
+            guard let offen = Self.fragenbuch?.themen[karte.id]?.first(where: { $0.urteil == .offen }) else {
+                return satz.lücke + " Der Text reicht für diese Entscheidung nicht aus."
+            }
+            let weg: String
+            switch karte.id {
+            case "natur-fuchs":
+                weg = "Schau mit einer erwachsenen Person aus Abstand auf die Blätter dieser Brennnessel. Lass sie stehen. Kannst du Eier erkennen?"
+            case "seen-genfersee":
+                weg = "Welches Gewässer bei Genf ist gemeint? Suche in der Messtabelle dieses Gewässer und den gestrigen Tag. Lies die Wassertemperatur ab."
+            default:
+                weg = offen.nachsehen
+            }
+            return satz.lücke + "\n\nSo kannst du es prüfen\n" + weg
         }
     }
 

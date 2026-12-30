@@ -69,6 +69,7 @@ public extension Jahresauftrag {
 public struct Mappenvergleich: Equatable, Sendable {
     public let code: String
     public let quelle: String
+    public let pdf: String
     public let seiten: [Int]
     public let ausgabe: String
     public let lage = "Eine feste Mappe kannst du bis Freitag gratis ausleihen. Eine dünne Hülle kostet 2 Franken. Nach dem Ausflug wirfst du sie weg."
@@ -83,6 +84,7 @@ public struct Mappenvergleich: Equatable, Sendable {
                   zeile.stufen2.contains { zeile.verweis($0) == "TTG.3.B.1.a" }
               }), !fund.seiten.isEmpty else { return nil }
         code = "TTG.3.B.1.a"
+        pdf = fund.url
         seiten = fund.seiten
         ausgabe = fund.ausgabe
         let kürzel = ort == .luzern ? "lu" : "be"
@@ -127,11 +129,71 @@ public struct Mappenvergleich: Equatable, Sendable {
     }
 
     public var wechsel: String {
-        fertig ? "Zwei Gruppen brauchen die Mappe am gleichen Tag. Eine trägt die Bilder nur ins Nebenzimmer. Findet eine faire Lösung. Was kostet sie? Was bleibt übrig?" : ""
+        fertig ? "Beide Gruppen gehen gleichzeitig los. Eine trägt Bilder ins Nebenzimmer. Die andere nimmt die Papiereule im vollen Rucksack mit. Ihr habt zusammen 3 Franken und eine Leihmappe. Was wählt ihr für jeden Weg?" : ""
     }
 
     public var beispiel: String {
-        fertig ? "Für den kurzen Weg tragen wir die Bilder flach in der Hand. Die andere Gruppe leiht die Mappe. Beide Gruppen stimmen zu. Wir kaufen keine Hülle." : ""
+        fertig ? "Beide Gruppen könnten sich so einigen. Wir tragen die Bilder flach in der Hand ins Nebenzimmer. Dafür brauchen wir freie Hände. Die Mappe schützt die Eule und kommt am Freitag zurück. Alle 3 Franken bleiben übrig. Wir werfen keine Hülle weg." : ""
+    }
+
+    public enum Weg: String, CaseIterable, Sendable {
+        case zimmer, rucksack
+
+        public var titel: String {
+            self == .zimmer ? "Bilder ins Nebenzimmer" : "Papiereule im Rucksack"
+        }
+    }
+
+    public enum Schutz: String, CaseIterable, Sendable {
+        case ohne, mappe, hülle
+
+        public var titel: String {
+            switch self {
+            case .ohne: "Ohne Verpackung"
+            case .mappe: "Mappe ausleihen"
+            case .hülle: "Hülle für 2 Franken kaufen"
+            }
+        }
+    }
+
+    private var auswahl = [Weg: Schutz]()
+
+    public func plan(_ weg: Weg) -> Schutz? { auswahl[weg] }
+
+    public mutating func planen(_ schutz: Schutz, für weg: Weg) -> Bool {
+        guard fertig, auswahl[weg] != schutz else { return false }
+        auswahl[weg] = schutz
+        return true
+    }
+
+    /// Erst beide Wege zusammen zeigen den Engpass. Kinder dürfen
+    /// ihren Plan ändern. Eine Einigung lässt sich daraus nicht ableiten.
+    public var vergleich: [String] {
+        guard fertig, let kurz = plan(.zimmer), let weit = plan(.rucksack) else { return [] }
+        if kurz == .mappe && weit == .mappe {
+            return ["Ihr plant mit zwei Mappen. Es gibt nur eine und beide Gruppen starten gleichzeitig.",
+                    "Welcher Weg kommt mit weniger Schutz aus? Ändere eine Wahl."]
+        }
+        if kurz == .hülle && weit == .hülle {
+            return ["Zwei Hüllen kosten 4 Franken. Euch fehlt 1 Franken. So könnt ihr die Hüllen nicht kaufen.",
+                    "Überlege, welche Gruppe ohne Kauf auskommt. Ändere eine Wahl."]
+        }
+        let kosten = auswahl.values.contains(.hülle)
+            ? "Eine Hülle kostet 2 Franken. Es bleibt 1 Franken. Nach dem Ausflug landet eine Hülle im Abfall."
+            : "Ihr kauft nichts. Alle 3 Franken bleiben übrig. Es gibt keine Hülle zum Wegwerfen."
+        let schutz: String
+        switch weit {
+        case .ohne: schutz = "Zwischen den Sachen im Rucksack kann die Eule knicken. Wie könntet ihr sie besser schützen?"
+        case .hülle: schutz = "Die dünne Hülle hält die Teile zusammen, kann aber im Rucksack knicken. Was könnte die Eule besser schützen?"
+        case .mappe: schutz = "Die feste Mappe schützt die Eule vor Knicken. Wie bringt ihr die Mappe am Freitag zurück?"
+        }
+        let nah: String
+        switch kurz {
+        case .ohne: nah = "Für die losen Bilder braucht ihr freie Hände. Geht das auf dem kurzen Weg?"
+        case .hülle: nah = "Die Bilder sind in einer Hülle. Könntet ihr sie bis ins Nebenzimmer auch ohne Hülle tragen?"
+        case .mappe: nah = "Die Bilder sind in der Mappe. Dann fehlt sie im Rucksack. Wer könnte sie dringender brauchen?"
+        }
+        return [kosten, schutz, nah, "Frage beide Gruppen, was ihnen an eurem Plan gefällt und was sie ändern möchten."]
     }
 
     public mutating func wählen(_ index: Int) -> Bool {

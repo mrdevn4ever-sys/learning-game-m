@@ -132,6 +132,7 @@ struct JahresbezugTests {
                 let thema = try #require(Lehrplanbezug.für(a.bezug, kanton: ort))
                 let m = try #require(Mappenvergleich(a, ort: ort))
                 #expect(a.fach == .bne && a.stufe == 3 && a.titel.contains("Papiereule"))
+                #expect(m.pdf == pdf && m.pdf != m.quelle)
                 #expect(m.code == code && m.quelle == quelle && m.ausgabe == zeile.ausgabe && m.seiten == zeile.seiten)
                 #expect(thema.code == nil && n.code == nil && n.marken.isEmpty)
                 #expect(n.einordnung.contains("Themenbezug") && !n.einordnung.contains(code))
@@ -198,6 +199,94 @@ struct JahresbezugTests {
                 #expect(!erneut && m == ende)
                 #expect(a.nachweis(ort) == thema && thema.code == nil)
             }
+        }
+    }
+}
+
+extension JahresbezugTests {
+    private func bisZumPlan(_ ort: Reisekanton) throws -> Mappenvergleich {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        var m = try #require(Mappenvergleich(a, ort: ort))
+        for i in 1...3 {
+            let früh = m.planen(.mappe, für: .zimmer)
+            #expect(!früh && m.vergleich.isEmpty && m.plan(.zimmer) == nil)
+            let gewählt = m.wählen(i % 2)
+            let weiter = m.weiter()
+            try #require(gewählt && weiter)
+        }
+        try #require(m.fertig && m.wechsel.contains("3 Franken") && m.wechsel.contains("Papiereule"))
+        return m
+    }
+
+    @Test func zweiWegeBrauchenEineGemeinsameKostenUndMaterialprobe() throws {
+        var anzahl = 0
+        for ort in Reisekanton.allCases {
+            var texte = Set<[String]>()
+            for kurz in Mappenvergleich.Schutz.allCases {
+                for weit in Mappenvergleich.Schutz.allCases {
+                    var m = try bisZumPlan(ort)
+                    let z = m.planen(kurz, für: .zimmer)
+                    #expect(z && m.vergleich.isEmpty)
+                    let r = m.planen(weit, für: .rucksack)
+                    let sichtbar = m.vergleich
+                    let neu = texte.insert(sichtbar).inserted
+                    try #require(r && neu && !sichtbar.isEmpty)
+                    if kurz == .mappe && weit == .mappe {
+                        #expect(sichtbar.count == 2 && sichtbar[0].contains("nur eine"))
+                    } else if kurz == .hülle && weit == .hülle {
+                        #expect(sichtbar.count == 2 && sichtbar[0].contains("4 Franken") && sichtbar[0].contains("fehlt 1 Franken"))
+                    } else {
+                        try #require(sichtbar.count == 4)
+                        let kauf = kurz == .hülle || weit == .hülle
+                        #expect(sichtbar[0].contains(kauf ? "1 Franken" : "3 Franken"))
+                        #expect(sichtbar[0].contains("im Abfall") == kauf)
+                        #expect(sichtbar[1].contains("Freitag") == (weit == .mappe))
+                        #expect(sichtbar[2].contains("freie Hände") == (kurz == .ohne))
+                        #expect(sichtbar[3].contains("beide Gruppen"))
+                    }
+                    #expect(m.passt == nil && m.wahl == nil && m.erklärung == nil)
+                    anzahl += 1
+                }
+            }
+        }
+        #expect(anzahl == 18)
+    }
+
+    @Test func ueberarbeiteterTransportplanOhneAenderungDesThemenbezugs() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        for ort in Reisekanton.allCases {
+            let bezug = try #require(a.nachweis(ort))
+            var m = try bisZumPlan(ort)
+            let eins = m.planen(.mappe, für: .rucksack)
+            #expect(eins && m.vergleich.isEmpty)
+            let zwei = m.planen(.mappe, für: .zimmer)
+            #expect(zwei && m.vergleich.count == 2)
+            let alt = m
+            let doppelt = m.planen(.mappe, für: .zimmer)
+            #expect(!doppelt && m == alt)
+            let drei = m.planen(.ohne, für: .zimmer)
+            #expect(drei && m.vergleich.count == 4 && m.plan(.rucksack) == .mappe)
+            #expect(m.beispiel.contains("3 Franken") && m.beispiel.contains("Freitag"))
+            #expect(bezug.code == nil && a.nachweis(ort) == bezug)
+            let neu = try bisZumPlan(ort)
+            #expect(neu.vergleich.isEmpty && neu.plan(.zimmer) == nil && neu.plan(.rucksack) == nil)
+        }
+    }
+
+    @Test func beideWegeUndAllePlanfolgenLassenSichVorlesen() throws {
+        let a = try #require(Jahresauftrag.finden("jahr-v1-bne-3-praxis-v1"))
+        var m = try bisZumPlan(.luzern)
+        var texte = [m.wechsel, m.beispiel]
+        for z in Mappenvergleich.Schutz.allCases {
+            _ = m.planen(z, für: .zimmer)
+            for r in Mappenvergleich.Schutz.allCases {
+                _ = m.planen(r, für: .rucksack)
+                texte += m.vergleich
+            }
+        }
+        for text in texte {
+            let teile = try #require(a.sprechstücke(text))
+            #expect(teile.map(\.text).joined() == text && teile.allSatisfy { $0.sprache == .deutsch })
         }
     }
 }
