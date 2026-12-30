@@ -2,6 +2,14 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
+
+[App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](hoerauftraege-6a7a9b2.md)
+
+1. Luzern, Klasse 3, Englisch. In «Farben vor dem Ding» den Hörsatz abspielen. Bus und Ball getrennt zuordnen. Beim Öffnen des Hinweises bleiben Satz und Übersetzung zu. Mit VoiceOver den Hörtipp öffnen, schliessen und die Fokusrückkehr prüfen.
+2. Luzern und Bern, Klasse 5, Französisch. Bei «Zahlen im Reisegepäck» zuerst die drei Gegenstände hören. 16 Bücher, 6 Taschen und 17 Stifte zuordnen. Bei der Stimme auf die Unterscheidbarkeit von «six» und «seize» achten.
+3. Dieselbe Folge ohne passende Fremdsprachenstimme, danach mit ausgeschalteter deutscher Stimme prüfen. Original und Übersetzung getrennt aufklappen. Mit grosser Schrift den Hörtipp öffnen und die App in den Hintergrund schicken. Der Tipp soll beim Zurückkehren wieder geschlossen sein. Im Reisebuch darf durch das Lesen und Öffnen kein bestätigter Versuch entstehen.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](fragetipp-ff83c02.md)

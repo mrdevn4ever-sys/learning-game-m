@@ -23,6 +23,12 @@ python3 -IB steuerung/werkzeuge/lernreise/sammelprobe/zeitspur.py "$PROTOKOLL" 3
 
 Die zusätzliche Laufzeit bis 900 Sekunden dient der Fehlersuche. Die Grenze von 600 Sekunden bleibt bestehen. Weder die neun Fälle noch die lokalen [Gegenproben](test_zeitspur.py) liefern eine Freigabe.
 
+## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
+
+[App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](../../../../docs/lehrplan/hoerauftraege-6a7a9b2.md)
+
+Die lokal geprüfte Kombination für 6a7a9b2 ergibt `ci/ipad-gemeinsam-0497c9004ffc2b04637f`. Vorherige Vorlagen behalten ihr jeweiliges Inventar. Die Zusammenführung ist keine Ausführung.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/fragetipp-ff83c02.md)

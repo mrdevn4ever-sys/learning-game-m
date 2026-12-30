@@ -6,6 +6,12 @@
 
 Der [Plan](plan.py) ordnet weiterhin 266 Oberflächen- und 57 Speichertests zwölf Gruppen zu. Der Wechsel zwischen direkter Frage und Vermutung erweitert den bestehenden Fall für das Lesefenster. Die [Startprobe](vorlagen/start-e0ba6d6.yml) und der [Gesamtplan](vorlagen/ipad-e0ba6d6.yml) sind inaktiv. Bei einem offenen iPad-Auftrag keine weitere Ausführung einreihen.
 
+## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
+
+[App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](../../../../docs/lehrplan/hoerauftraege-6a7a9b2.md)
+
+[Prüfplan](https://github.com/mrdevn4ever-sys/learning-game-m/commit/aa23e8fbc8f73b7c4e0c5b0120259c7d597661d3) · [Start](vorlagen/start-6a7a9b2.yml) · [Gesamtplan](vorlagen/ipad-6a7a9b2.yml). Alle 323 Apple-Kennungen wurden je einmal zugeteilt. Kein neuer iPad-Lauf.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/fragetipp-ff83c02.md)

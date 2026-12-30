@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
+
+[App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](../docs/lehrplan/hoerauftraege-6a7a9b2.md)
+
+48 Sprachlektionen enthalten jetzt eine Hörfrage und einen getrennten Hörtipp. Die 354 lokalen Prüfungen zu Inhalten und Werkzeugen bestanden. Das Vorlesen und die Bedienung sind noch auf dem Gerät zu prüfen. Die Vorlagen wurden ohne Prüflauf abgelegt. Alle [13 Kriterien](../docs/lehrplan/abnahme.md) sind offen.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../docs/lehrplan/fragetipp-ff83c02.md)

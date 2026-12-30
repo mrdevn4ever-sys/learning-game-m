@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
+
+[App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](hoerauftraege-6a7a9b2.md)
+
+Für die Hörfragen prüfen, ob der Wortschatz vor dem Üben verständlich ist, die Stimme zur Sprache passt und der Hinweis mit der sichtbaren Darstellung übereinstimmt. Der verfügbare Textzugang ist kein Nachweis für Hörverstehen. Alle 13 Kriterien sind offen.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](fragetipp-ff83c02.md)

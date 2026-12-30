@@ -1,5 +1,11 @@
 # Blocker
 
+## Hörfragen in 48 Sprachlektionen · 30. Dezember 2026
+
+[App 6a7a9b2](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6a7a9b2bfcaee02443d93c64890c402b5a0ff42e) · [Prüfbericht](../docs/lehrplan/hoerauftraege-6a7a9b2.md)
+
+Für den Stand 6a7a9b2 fehlen der echte Swift-Lauf und die Apple-Prüfungen. [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · Stand 17.16 Uhr UTC. Der Simulatorbuild war erfolgreich. Der Schritt mit neun Bedienproben schlug fehl. GitHub führte den Gerätebuild weiterhin als laufend. Das Einzelprotokoll lag noch nicht vor. Die unabhängige Prüfung mit getrennten Rollen, Signierung, Zuordnung in App Store Connect und die Verarbeitung des internen Builds sind weiterhin nicht nachgewiesen.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../docs/lehrplan/fragetipp-ff83c02.md)
