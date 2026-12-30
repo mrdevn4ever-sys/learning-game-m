@@ -3191,14 +3191,23 @@ private struct Wiederleiste: View {
     }
 
     @ViewBuilder private func liste(_ plan: Wiederblick) -> some View {
-        let fächer = heft.fächer.filter { fach in
-            !plan.bereich(fach).isEmpty || plan.anwendungen.contains { $0.fach == fach }
-        }
-        let aktiv = fach.flatMap { fächer.contains($0) ? $0 : nil }
+        let wahl = plan.fachwahl(heft.fächer, gewählt: fach)
+        let aktiv = wahl.aktiv
         let punkte = plan.bereich(aktiv)
         let anwendungen = plan.anwendungen.filter { aktiv == nil || $0.fach == aktiv }
         let nachher = plan.ausblick(aktiv).map { vorschau($0) }
         let ansage = plan.ansage(aktiv) + (nachher.map { " " + $0 + "." } ?? "")
+        if wahl.filterZeigen {
+            Menu {
+                Button("Alle Fächer") { ton.stoppen(); fach = nil; anzahl = 6 }
+                ForEach(wahl.fächer, id: \.self) { f in
+                    Button(f.titel) { ton.stoppen(); fach = f; anzahl = 6 }
+                }
+            } label: {
+                Label(aktiv?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
+                    .frame(minHeight: 44)
+            }.accessibilityIdentifier("rueckblick-filter")
+        }
         ton.deutsch("Übersicht hören", ansage, id: "rueckblick-plan")
         if let nachher {
             Label(nachher, systemImage: "calendar")
@@ -3218,25 +3227,12 @@ private struct Wiederleiste: View {
             Button(weg, action: werkstätten)
                 .frame(minHeight: 44).accessibilityIdentifier("rueckblick-werk")
         }
-        if plan.punkte.isEmpty && plan.anwendungen.isEmpty {
-            Text(plan.kartenpause || plan.werkstattWeg != nil || plan.zeitUnklar
-                 ? "Für diese Klasse gibt es gerade keine weiteren Vorschläge."
-                 : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage.")
+        if punkte.isEmpty && anwendungen.isEmpty {
+            Text(plan.leerhinweis(aktiv))
                 .accessibilityIdentifier("rueckblick-leer")
         } else {
             Text("Du entscheidest, was du noch einmal übst. Bei «Weiter» kannst du eine angefangene Aufgabe beenden.")
                 .font(.callout)
-            if fächer.count > 1 || fach != nil {
-                Menu {
-                    Button("Alle Fächer") { ton.stoppen(); fach = nil; anzahl = 6 }
-                    ForEach(fächer, id: \.self) { f in
-                        Button(f.titel) { ton.stoppen(); fach = f; anzahl = 6 }
-                    }
-                } label: {
-                    Label(aktiv?.titel ?? "Alle Fächer", systemImage: "line.3.horizontal.decrease.circle")
-                        .frame(minHeight: 44)
-                }.accessibilityIdentifier("rueckblick-filter")
-            }
             ForEach(punkte.prefix(anzahl)) { p in
                 Button { öffnen(p) } label: {
                     HStack(alignment: .top, spacing: 12) {

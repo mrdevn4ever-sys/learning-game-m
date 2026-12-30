@@ -105,6 +105,7 @@ def vorlage(roh, soll, namen):
     fordere(re.fullmatch("[a-f0-9]{40}", quelle) and env["EXPECTED_SOURCE_SHA"] == quelle,
             "Ungültiger Quellstand")
     for name, job in d["jobs"].items():
+        fordere("strategy" not in job, "Keine Matrix für die lokale Diagnosevorlage")
         fordere(not ({"if", "permissions", "needs", "uses", "environment", "secrets"} & set(job))
                 and job["runs-on"] == "ubuntu-24.04", "Keine eigenständige Linux-Diagnose")
         lokal = env | job.get("env", {})
@@ -154,6 +155,24 @@ def pruefschritte(job):
     return job["runs-on"], schritte
 
 
+def inventar_aus_gruppe(alt, zuvor, jetzt, neu):
+    """Der Gesamtplan ergänzt drei globale Angaben für seine Lernplanjobs."""
+    if len(alt["jobs"]) != len(KERN) + len(LERNPLAN):
+        return False
+    zusatz = {"PRODUKT", "WERKZEUG", "WERKZEUGE"}
+    if zusatz & jetzt.keys() or zuvor.keys() - jetzt.keys() != zusatz:
+        return False
+    if (zuvor["PRODUKT"] != jetzt["STAND"] or zuvor["WERKZEUG"] != zuvor["WERKZEUGE"]
+            or not re.fullmatch("[a-f0-9]{40}", str(zuvor["WERKZEUG"]))
+            or any(alt["env"].get(k) != zuvor[k] for k in zusatz)):
+        return False
+    # Nur die bekannte Ergänzung ausblenden. Ein direkter Zugriff auf
+    # diese Variablen oder zusätzliche Varianten ändern die Prüfung.
+    if re.search(r"\b(?:PRODUKT|WERKZEUGE?)\b", str(pruefschritte(neu))):
+        return False
+    return {k: v for k, v in zuvor.items() if k not in zusatz} == jetzt
+
+
 def ohne_wiederholung(aktuell, vorher):
     # Bereits gestartete Vorlagen werden nur gelesen. Kein Schritt wird
     # ausgeführt. Namen und Auslöser können sich bei einer Kopie ändern.
@@ -182,7 +201,9 @@ def ohne_wiederholung(aktuell, vorher):
                     if zuvor.get("STAND") != jetzt["STAND"]:
                         continue
                     gruppe = gemeinsam | neu.get("env", {})
-                    if zuvor == jetzt or zuvor == gruppe:
+                    if (zuvor == jetzt or zuvor == gruppe
+                            or (vorlage["jobs"].keys() == {"inventar"}
+                                and inventar_aus_gruppe(alt, zuvor, jetzt, neu))):
                         raise ValueError("Prüfschritte für dieselbe Quelle bereits vorhanden")
 
 

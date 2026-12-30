@@ -29,13 +29,17 @@ public struct Reisezeit: Codable, Equatable, Sendable {
         grenze == .unbegrenzt ? nil : max(0, Double(grenze.rawValue * 60) - sekunden)
     }
 
+    private static func tagesbeginn(_ datum: Date) -> Date {
+        var kalender = Calendar(identifier: .gregorian)
+        kalender.timeZone = TimeZone(identifier: "Europe/Zurich") ?? .gmt
+        return kalender.startOfDay(for: datum)
+    }
+
     /// Die Wanduhr bestimmt ausschliesslich den Tageswechsel. Eine
     /// zurückgestellte Uhr eröffnet kein neues Guthaben.
     public mutating func reservieren(am datum: Date) -> Abschnitt? {
         guard grenze != .unbegrenzt else { return nil }
-        var kalender = Calendar(identifier: .gregorian)
-        kalender.timeZone = TimeZone(identifier: "Europe/Zurich") ?? .gmt
-        let heute = kalender.startOfDay(for: datum)
+        let heute = Self.tagesbeginn(datum)
         if tag.map({ heute > $0 }) ?? true {
             tag = heute
             sekunden = 0
@@ -46,13 +50,19 @@ public struct Reisezeit: Codable, Equatable, Sendable {
         let dauer = min(5, rest)
         let vorher = sekunden
         sekunden += dauer
-        return Abschnitt(dauer: dauer, vorher: vorher, tag: buchungstag)
+        return Abschnitt(dauer: dauer, vorher: vorher, tag: buchungstag, grenze: grenze)
     }
 
     public struct Abschnitt: Sendable {
         public let dauer: TimeInterval
         fileprivate let vorher: TimeInterval
         fileprivate let tag: Date
+        fileprivate let grenze: Grenze
+    }
+
+    private func aktuell(_ abschnitt: Abschnitt) -> Bool {
+        grenze == abschnitt.grenze && tag == abschnitt.tag &&
+            sekunden == abschnitt.vorher + abschnitt.dauer
     }
 
     /// Für eine neue Eingabe zählt die verbleibende Lernzeit auch dann,
@@ -60,17 +70,27 @@ public struct Reisezeit: Codable, Equatable, Sendable {
     /// Abschnitt ist bereits verbucht und kommt deshalb zum Rest hinzu.
     public func eingabeErlaubt(im abschnitt: Abschnitt?, seit beginn: ContinuousClock.Instant?,
                                jetzt: ContinuousClock.Instant = .now) -> Bool {
-        guard let rest else { return true }
-        guard let abschnitt, let beginn, jetzt >= beginn,
-              tag == abschnitt.tag, sekunden == abschnitt.vorher + abschnitt.dauer else { return false }
-        return jetzt < beginn.advanced(by: .seconds(abschnitt.dauer + rest))
+        eingabeErlaubt(im: abschnitt, aktiv: beginn?.duration(to: jetzt))
     }
 
-    /// Nur der laufende Abschnitt kann zurückgebucht werden. Die Dauer
-    /// stammt aus der monotonen Prozessuhr, nie aus einer Texteingabe.
-    public mutating func pausieren(_ abschnitt: Abschnitt, aktiv: TimeInterval) {
-        guard aktiv.isFinite, aktiv >= 0, aktiv < abschnitt.dauer,
-              abschnitt.tag == tag, sekunden == abschnitt.vorher + abschnitt.dauer else { return }
-        sekunden = abschnitt.vorher + aktiv
+    public func eingabeErlaubt(im abschnitt: Abschnitt?, aktiv: Duration?) -> Bool {
+        guard let rest else { return true }
+        guard let abschnitt, aktuell(abschnitt), let aktiv, aktiv >= .zero else { return false }
+        return aktiv < .seconds(abschnitt.dauer + rest)
+    }
+
+    /// Eine frühe Pause gibt Zeit zurück. Ein verspäteter Wechsel verbucht
+    /// die aktive Dauer seit dem Start höchstens bis zum Tageslimit.
+    public mutating func pausieren(_ abschnitt: Abschnitt, aktiv: TimeInterval, am datum: Date? = nil) {
+        guard aktiv.isFinite, aktiv >= 0, aktuell(abschnitt) else { return }
+        let limit = Double(grenze.rawValue * 60)
+        if let heute = datum.map(Self.tagesbeginn), let datum, heute > abschnitt.tag {
+            // Nach Schweizer Mitternacht zählt höchstens der Anteil des
+            // laufenden Abschnitts, der in den neuen Tag fallen kann.
+            tag = heute
+            sekunden = min(limit, aktiv, max(0, datum.timeIntervalSince(heute)))
+        } else {
+            sekunden = min(limit, abschnitt.vorher + aktiv)
+        }
     }
 }

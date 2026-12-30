@@ -106,6 +106,28 @@ public struct Wiederblick: Equatable, Sendable {
     }
     public let kartenpause: Bool
 
+    /// Ein Termin kann die einzige sichtbare Zeile eines Fachs sein. Auch bei
+    /// einer inzwischen leeren Auswahl bleibt der Wechsel zu allen Fächern möglich.
+    public func fachwahl(_ angebot: [Reisefach], gewählt: Reisefach?)
+        -> (fächer: [Reisefach], aktiv: Reisefach?, filterZeigen: Bool) {
+        let fächer = angebot.filter { fach in
+            ausblicke[fach] != nil || punkte.contains { $0.fach == fach }
+                || anwendungen.contains { $0.fach == fach }
+        }
+        let aktiv = gewählt.flatMap { fächer.contains($0) ? $0 : nil }
+        return (fächer, aktiv, fächer.count > 1 || gewählt != nil)
+    }
+
+    public func leerhinweis(_ fach: Reisefach?) -> String {
+        if fach != nil {
+            return zeitUnklar ? "Für dieses Fach gibt es gerade keine weiteren Vorschläge."
+                : "In diesem Fach ist gerade nichts fällig."
+        }
+        return kartenpause || werkstattWeg != nil || zeitUnklar
+            ? "Für diese Klasse gibt es gerade keine weiteren Vorschläge."
+            : "Hier ist gerade nichts fällig. Entdecke ein Thema oder stelle eine Frage."
+    }
+
     /// Gleiche Auswahl wie die sichtbare Liste. Ein Filter gilt auch
     /// für die Anwendungen, nicht für die separate Werkstatt- und Kartenpause.
     public func ansage(_ fach: Reisefach? = nil) -> String {
@@ -122,9 +144,7 @@ public struct Wiederblick: Equatable, Sendable {
         if kartenpause { text.append("Eine Kartenrunde ist pausiert. Du kannst sie fortsetzen.") }
         if werkstätten > 0 { text.append("Werkstätten zum Wiederholen: \(werkstätten).") }
         if wahl.isEmpty && andere == 0 {
-            text.append(kartenpause || werkstattWeg != nil || zeitUnklar
-                        ? "Hier gibt es gerade keine weiteren Vorschläge."
-                        : "Hier ist gerade nichts fällig. Du kannst eine Frage stellen.")
+            text.append(leerhinweis(fach))
         } else {
             if weiter > 0 { text.append("Aufgaben zum Weitermachen: \(weiter).") }
             if wahl.count > weiter { text.append("Zum Wiederholen: \(wahl.count - weiter).") }

@@ -341,6 +341,67 @@ class BuendelTests(unittest.TestCase):
                         self.assertEqual(jobs["inventar"], a["jobs"]["inventar"])
                         self.assertEqual(jobs["teilprobe_werkstatt"], p["jobs"]["teilprobe"])
 
+    def einzel(self):
+        daten = b.lesen(self.a)
+        daten["jobs"] = {"inventar": daten["jobs"]["inventar"]}
+        return daten
+
+    def test_bereits_gebuendeltes_inventar_auch_einzeln_sperren(self):
+        import einzelprobe
+        alt = b.buendeln(eingabe(self.a), eingabe(self.b)).encode()
+        daten = eingabe(yaml.safe_dump(self.einzel(), sort_keys=False).encode())
+        for vorher in [alt, alt.replace(b"inventar:", b"frueher:").replace(
+                b"Beide XML-Berichte", b"Gepruefte Pakete")]:
+            with self.subTest(), self.assertRaisesRegex(ValueError, "bereits"):
+                einzelprobe.pruefen(*daten, [], [vorher])
+
+    def test_einzelprobe_nach_gruppe_ohne_ausgabe(self):
+        import einzelprobe
+        with TemporaryDirectory() as ordner:
+            neu, alt, liste = [Path(ordner) / n for n in ("neu.yml", "alt.yml", "liste")]
+            neu.write_bytes(yaml.safe_dump(self.einzel(), sort_keys=False).encode())
+            alt.write_text(b.buendeln(eingabe(self.a), eingabe(self.b)))
+            liste.write_text(b.lesen(alt.read_bytes())["on"]["push"]["branches"][0] + "\n")
+            cmd = [sys.executable, "-B", einzelprobe.__file__, neu, "--geprueft",
+                   eingabe(neu.read_bytes())[1], "--zweige", liste, "--vorher", alt]
+            ergebnis = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(ergebnis.returncode, 0)
+            self.assertEqual(ergebnis.stdout, b"")
+            self.assertIn(b"bereits", ergebnis.stderr)
+
+    def test_einzelprobe_respektiert_abweichungen_im_gesamtplan(self):
+        import einzelprobe
+        alt = b.buendeln(eingabe(self.a), eingabe(self.b)).encode()
+        daten = eingabe(yaml.safe_dump(self.einzel(), sort_keys=False).encode())
+        for vorher in [alt.replace(P.encode(), b"c" * 40), alt.replace(b"echo ", b"echo anders "),
+                       alt.replace(b"  STAND:", b"  VARIANTE: zwei\n  STAND:"),
+                       alt.replace(b"  WERKZEUGE: " + W.encode(), b"  WERKZEUGE: " + b"d" * 40),
+                       alt.replace(b"ubuntu-24.04", b"ubuntu-22.04")]:
+            with self.subTest():
+                self.assertNotEqual(vorher, alt)
+                self.assertEqual(einzelprobe.pruefen(*daten, [], [vorher]), P)
+        for name in ("WERKZEUG", "PRODUKT", "WERKZEUGE"):
+            with self.subTest(name=name):
+                # Die im Gesamtplan zusätzlichen Variablen sind hier echte Eingaben.
+                befehl = b"echo $" + name.encode()
+                self.assertEqual(einzelprobe.pruefen(
+                    *eingabe(daten[0].replace(b"echo inventar", befehl)), [],
+                    [alt.replace(b"echo inventar", befehl)]), P)
+
+    def test_keine_matrix_bei_einzelprobe_oder_gesamtplan(self):
+        import einzelprobe
+        for daten, name in ((self.einzel(), "inventar"), (b.lesen(self.a), "inventar"),
+                            (b.lesen(self.b), "bereiche")):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Matrix"):
+                daten["jobs"][name]["strategy"] = {"matrix": {"durchgang": ["1", "2", "3"]}}
+                wert = eingabe(yaml.safe_dump(daten, sort_keys=False).encode())
+                if len(daten["jobs"]) == 1:
+                    einzelprobe.pruefen(*wert, [], [self.b])
+                elif name == "bereiche":
+                    b.buendeln(eingabe(self.a), wert)
+                else:
+                    b.buendeln(wert, eingabe(self.b))
+
     def test_einzelprobe_liefert_nur_bei_geaendertem_inhalt_eine_kennung(self):
         import einzelprobe
         neu = b.lesen(self.a)

@@ -136,7 +136,9 @@ struct ReiseheftView: View {
     @State private var abgewiesen = false
     @State private var entwurf = Reisezeit()
     @State private var abschnitt: Reisezeit.Abschnitt?
-    @State private var beginn: ContinuousClock.Instant?
+    // Beim Ruhezustand des Geräts steht die Lernuhr still. Schon beim
+    // Verlassen der aktiven Ansicht schliessen wir den Abschnitt ab.
+    @State private var beginn: SuspendingClock.Instant?
     @State private var pause = Zeitpause()
     @State private var pausenkennung = UUID()
     private var wartet: Bool {
@@ -159,7 +161,8 @@ struct ReiseheftView: View {
     private var erschöpft: Bool { abschnitt == nil && bookmark.zeit.rest == 0 }
     private var bereit: Bool { loaded && !erschöpft && anfrage == nil && !eltern && !zugang.pausiert && !unterbrochen && !entfernen }
     private var lernzeitOffen: Bool {
-        bereit && phase == .active && bookmark.zeit.eingabeErlaubt(im: abschnitt, seit: beginn)
+        bereit && phase == .active && bookmark.zeit.eingabeErlaubt(
+            im: abschnitt, aktiv: beginn?.duration(to: SuspendingClock().now))
     }
     @State private var warning: String?
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -282,12 +285,10 @@ struct ReiseheftView: View {
         .task(id: beginn) {
             guard let start = beginn, let abschnitt else { return }
             let ziel = start.advanced(by: .seconds(abschnitt.dauer))
-            do { try await Task.sleep(until: ziel, clock: .continuous) }
+            do { try await Task.sleep(until: ziel, clock: SuspendingClock()) }
             catch { return }
-            guard !Task.isCancelled, beginn == start else { return }
-            beginn = nil
-            self.abschnitt = nil
-            starten()
+            guard !Task.isCancelled, beginn == start, phase == .active else { return }
+            pausieren(weiter: true)
         }
         .onChange(of: phase) { _, neu in
             if neu != .active && !loaded { ladeID = UUID() }
@@ -672,9 +673,13 @@ struct ReiseheftView: View {
         warning = grund
     }
 
+    private var darfStarten: Bool {
+        loaded && phase == .active && !eltern && !zugang.pausiert && !unterbrochen && !entfernen &&
+            anfrage == nil && abschnitt == nil
+    }
+
     private func starten() {
-        guard loaded, phase == .active, !eltern, !zugang.pausiert, !unterbrochen, !entfernen,
-              anfrage == nil, abschnitt == nil else { return }
+        guard darfStarten else { return }
         guard bookmark.zeit.grenze != .unbegrenzt else {
             pause.freigeben(profil: profile, mitLimit: false)
             return
@@ -688,16 +693,22 @@ struct ReiseheftView: View {
         guard loaded else { return }
         pause.freigeben(profil: profile)
         abschnitt = neu
-        beginn = .now
+        beginn = SuspendingClock().now
     }
 
-    private func pausieren() {
+    private func pausieren(weiter: Bool = false) {
         guard let start = beginn, let lauf = abschnitt else { return }
-        let dauer = start.duration(to: .now).components
+        let dauer = start.duration(to: SuspendingClock().now).components
         let aktiv = Double(dauer.seconds) + Double(dauer.attoseconds) / 1e18
-        bookmark.zeit.pausieren(lauf, aktiv: aktiv)
+        bookmark.zeit.pausieren(lauf, aktiv: aktiv, am: Date())
         abschnitt = nil
         beginn = nil
+        // Abrechnung und nächste Vorausbuchung gemeinsam sichern. Auch
+        // ohne Folgebuchung muss das verbrauchte Guthaben gespeichert sein.
+        if weiter && darfStarten && !erschöpft {
+            starten()
+            return
+        }
         persist()
         if loaded && erschöpft { lernzeitBeenden() }
     }

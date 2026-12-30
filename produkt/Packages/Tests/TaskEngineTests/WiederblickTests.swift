@@ -36,6 +36,38 @@ struct WiederblickTests {
         }
     }
 
+    @Test func fachfilterZeigtKommendeTermineUndBleibtOhneTrefferLoeschbar() throws {
+        var h = Lernreise()
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 0, "deutsch-1-reim-v1", .schritt, 0))
+        try schritt(&h, .lektionscheckV1(.luzern, 1, 1, "musik-1-klang-v1", .erklären, 0), 101)
+        let vorher = plan(h, 102)
+        #expect(vorher.punkte.isEmpty && vorher.anwendungen.isEmpty)
+        let alle = vorher.fachwahl(h.fächer, gewählt: nil)
+        #expect(alle.filterZeigen && alle.aktiv == nil)
+        let erwartet = h.fächer.filter { $0 == .deutsch || $0 == .musik }
+        #expect(alle.fächer == erwartet)
+        #expect(vorher.ausblick(alle.aktiv)?.fach == .deutsch)
+        for zeit: Int64 in [102, 100 + tag] {
+            let p = plan(h, zeit)
+            let wahl = p.fachwahl(h.fächer, gewählt: .musik)
+            #expect(wahl.aktiv == .musik && wahl.filterZeigen)
+            #expect(p.bereich(wahl.aktiv).isEmpty)
+            #expect(p.ausblick(wahl.aktiv)?.ab == 101 + 3 * tag)
+            let ansage = p.ansage(wahl.aktiv)
+            #expect(ansage.contains("Musik") && !ansage.contains("Deutsch"))
+            #expect(ansage.contains(p.leerhinweis(wahl.aktiv)) && ansage.contains("nichts fällig"))
+        }
+        let gemischt = plan(h, 100 + tag)
+        #expect(gemischt.bereich(.deutsch).count == 1)
+        #expect(gemischt.fachwahl(h.fächer, gewählt: nil).fächer == alle.fächer)
+        let leer = plan(h, 99)
+        let alt = leer.fachwahl(h.fächer, gewählt: .musik)
+        #expect(alt.fächer.isEmpty && alt.aktiv == nil && alt.filterZeigen)
+        #expect(leer.ausblick(alt.aktiv) == nil && !leer.ansage(alt.aktiv).contains("Musik"))
+        let zurück = leer.fachwahl(h.fächer, gewählt: nil)
+        #expect(!zurück.filterZeigen && zurück.aktiv == nil)
+    }
+
     @Test func anstehendeKartenVerbergenDieAntwortUndWechselnDieRichtung() throws {
         let code = "FS1E.1.A.1.a"
         var h = Lernreise()

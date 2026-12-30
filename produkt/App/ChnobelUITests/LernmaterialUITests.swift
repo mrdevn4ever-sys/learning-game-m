@@ -7427,6 +7427,32 @@ final class LernmaterialUITests: XCTestCase {
         warteAufText("aussage-tipp", "Ende", app)
         XCTAssertFalse(element("aussage-ergebnis", app).exists)
         XCTAssertFalse(element("lernen-hilfe-1", app).exists)
+
+        // Beide Angaben liegen in der Zukunft. Der frühere Deutsch-Termin
+        // soll beim Wechsel zu Musik verschwinden und bei «Alle» zurückkehren.
+        tippe("lernen-schliessen", app)
+        tippe("lernreise-material", app)
+        tippe("lernen-fach-musik", app)
+        tippe("lernen-thema-musik-1-klang-v1", app)
+        tippe("lernen-teil-2", app)
+        tippe("lernen-vergleichen", app)
+        tippe("lektionscheck-erklären", app)
+        tippe("lektionscheck-speichern", app)
+        warteAufText("lektionscheck-gespeichert", "erklären", app)
+        tippe("lernen-schliessen", app)
+        aufklappen("rueckblick-oeffnen", app)
+        warteAufText("rueckblick-ausblick", "Deutsch", app)
+        tippe("rueckblick-filter", app)
+        XCTAssertTrue(app.buttons["Musik"].waitForExistence(timeout: 8))
+        app.buttons["Musik"].tap()
+        warteAufText("rueckblick-ausblick", "Musik", app)
+        warteAufText("rueckblick-leer", "In diesem Fach", app)
+        höreOderLies("rueckblick-plan", app)
+        tippe("rueckblick-filter", app)
+        XCTAssertTrue(app.buttons["Alle Fächer"].waitForExistence(timeout: 8))
+        app.buttons["Alle Fächer"].tap()
+        warteAufText("rueckblick-ausblick", "Deutsch", app)
+        XCTAssertFalse(element("lernen-versuch", app).exists)
     }
 
     @MainActor func testAussageWahlHinweisUndVerdeckterVergleich() {

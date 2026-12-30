@@ -120,4 +120,106 @@ struct ReisezeitTests {
         _ = zeit.reservieren(am: jetzt.addingTimeInterval(86_400))
         #expect(!zeit.eingabeErlaubt(im: erster, seit: start, jetzt: start))
     }
+
+    @Test func spaeterWechselGibtDieLetztenSekundenAuchNachNeustartNichtZurueck() throws {
+        for vergangen: Double in [8, 9, 3600] {
+            var zeit = Reisezeit()
+            zeit.grenze = .fünf
+            for _ in 0..<58 { _ = zeit.reservieren(am: jetzt) }
+            let teil = zeit.reservieren(am: jetzt)
+            let erster = try #require(teil)
+            zeit.pausieren(erster, aktiv: 2, am: jetzt)
+            #expect(zeit.rest == 8)
+            let buchung = zeit.reservieren(am: jetzt)
+            let lauf = try #require(buchung)
+            #expect(zeit.rest == 3)
+            #expect(zeit.eingabeErlaubt(im: lauf, aktiv: .milliseconds(7999)))
+            #expect(!zeit.eingabeErlaubt(im: lauf, aktiv: .seconds(vergangen)))
+            zeit.pausieren(lauf, aktiv: vergangen, am: jetzt.addingTimeInterval(vergangen))
+            #expect(zeit.rest == 0)
+            zeit = try JSONDecoder().decode(Reisezeit.self, from: JSONEncoder().encode(zeit))
+            #expect(zeit.reservieren(am: jetzt.addingTimeInterval(vergangen)) == nil)
+            zeit.grenze = .zehn
+            #expect(zeit.rest == 300)
+        }
+    }
+
+    @Test func verspaeteteWechselUndHintergrundBelastenNurDieAktiveZeit() throws {
+        var zeit = Reisezeit()
+        zeit.grenze = .fünf
+        let buchung = zeit.reservieren(am: jetzt)
+        let erster = try #require(buchung)
+        zeit.pausieren(erster, aktiv: 7.25, am: jetzt.addingTimeInterval(7.25))
+        #expect(zeit.rest == 292.75)
+        let danach = zeit.reservieren(am: jetzt.addingTimeInterval(7.25))
+        let zweiter = try #require(danach)
+        #expect(zeit.rest == 287.75 && zweiter.dauer == 5)
+        zeit.pausieren(erster, aktiv: 121, am: jetzt)
+        #expect(zeit.rest == 287.75)
+        zeit.pausieren(zweiter, aktiv: 1.5, am: jetzt.addingTimeInterval(8.75))
+        #expect(zeit.rest == 291.25)
+        let rückkehr = zeit.reservieren(am: jetzt.addingTimeInterval(3600))
+        let dritter = try #require(rückkehr)
+        #expect(zeit.rest == 286.25)
+        #expect(!zeit.eingabeErlaubt(im: zweiter, aktiv: .zero))
+        #expect(zeit.eingabeErlaubt(im: dritter, aktiv: .zero))
+        zeit.pausieren(dritter, aktiv: 6.25, am: jetzt.addingTimeInterval(3606.25))
+        #expect(zeit.rest == 285)
+    }
+
+    @Test func laufenderWechselZaehltAbSchweizerMitternachtNeu() throws {
+        // Jeweils 00.00 Uhr in Zürich nach einem 23- bzw. 25-Stunden-Tag.
+        for sekunden: Double in [1_774_821_600, 1_792_969_200] {
+            let mitternacht = Date(timeIntervalSince1970: sekunden)
+            let abend = mitternacht.addingTimeInterval(-4)
+            let morgen = mitternacht.addingTimeInterval(2.5)
+            var zeit = Reisezeit()
+            zeit.grenze = .fünf
+            for _ in 0..<10 { _ = zeit.reservieren(am: abend) }
+            let buchung = zeit.reservieren(am: abend)
+            let alt = try #require(buchung)
+            zeit.pausieren(alt, aktiv: 6.5, am: morgen)
+            #expect(zeit.rest == 297.5)
+            zeit = try JSONDecoder().decode(Reisezeit.self, from: JSONEncoder().encode(zeit))
+            let start = zeit.reservieren(am: morgen)
+            let neu = try #require(start)
+            zeit.pausieren(alt, aktiv: 99, am: morgen)
+            #expect(zeit.rest == 292.5)
+            zeit.pausieren(neu, aktiv: 6.5, am: abend)
+            #expect(zeit.rest == 291)
+        }
+    }
+
+    @Test func ungueltigeDauerUndAlteGrenzeErzeugenKeineNachbuchung() throws {
+        var zeit = Reisezeit()
+        zeit.grenze = .fünf
+        let buchung = zeit.reservieren(am: jetzt)
+        let alt = try #require(buchung)
+        let morgen = jetzt.addingTimeInterval(86_400)
+        for dauer: Double in [.nan, .infinity, -Double.infinity, -1] {
+            zeit.pausieren(alt, aktiv: dauer, am: morgen)
+            #expect(zeit.rest == 295)
+        }
+        zeit.grenze = .zehn
+        #expect(!zeit.eingabeErlaubt(im: alt, aktiv: .zero))
+        zeit.pausieren(alt, aktiv: 301, am: morgen)
+        #expect(zeit.rest == 595)
+    }
+
+    @Test func beimProfilwechselBleibtDieVerspaetungBeimBisherigenKind() throws {
+        var zeichen = Reisezeichen()
+        zeichen.zeit.grenze = .fünf
+        let a = zeichen.zeit.reservieren(am: jetzt)
+        let fuchs = try #require(a)
+        zeichen.zeit.pausieren(fuchs, aktiv: 9, am: jetzt.addingTimeInterval(9))
+        zeichen.profil = .hase
+        zeichen.zeit.grenze = .fünf
+        let b = zeichen.zeit.reservieren(am: jetzt.addingTimeInterval(20))
+        let hase = try #require(b)
+        zeichen.zeit.pausieren(hase, aktiv: 0.5, am: jetzt.addingTimeInterval(20.5))
+        zeichen = try JSONDecoder().decode(Reisezeichen.self, from: JSONEncoder().encode(zeichen))
+        #expect(zeichen.zeit.rest == 299.5)
+        zeichen.profil = .fuchs
+        #expect(zeichen.zeit.rest == 291)
+    }
 }
