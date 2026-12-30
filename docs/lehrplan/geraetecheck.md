@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
+
+[Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](jahresrueckmeldung-63270ea.md)
+
+Auf dem iPad offen. Beide Ausrichtungen, grosse Schrift und VoiceOver einbeziehen.
+
+1. Unter «Lernchecks und Jahresbilanz» in Mathematik Klasse 1 eine Wahl treffen, den Tipp öffnen und diese Frage überspringen. Die andere Frage bestätigen. Auf der Schlussseite muss genau eine Antwort stehen. Das Beispiel zur übersprungenen Frage öffnen und zurückkehren. Prüfen, ob Titel und Seite zur Ausgangsfrage passen.
+2. «Andere Frage ausprobieren» öffnen. Auf der neuen Karte muss der Fokus beim Titel liegen. Es dürfen weder ein Tipp noch eine Auswahl übernommen werden. Die Prüfung muss vor der Wahl gesperrt sein. Eine Antwort wählen, pausieren, die App neu starten und die eigene Auswahl wiederfinden.
+3. Bei falscher Wahl mit und ohne Tipp, bei passender Wahl mit Tipp und bei passender Wahl ohne Tipp die Angebote mit der Tabelle im Prüfbericht vergleichen. Nach drei unterschiedlichen Fragen den Hinweis auf Wiederholung prüfen.
+4. Bei einer Sprachaufgabe die Frage, beide verschiedenen Antworten und die Erklärung anhören. Den Ton beim Wechsel beenden. Ohne installierte Stimme mitlesen. Das erneute Vorlesen darf die Zahl der bestätigten Antworten und die Tonangabe der früheren Abgabe nicht ändern.
+5. Bei der Aufgabe mit dem Schlüssel «hinter der Uhr» einsetzen. Den Hinweis zum bereits gedruckten Satzteil kontrollieren. «hinter» allein darf diesen Zusatzhinweis nicht auslösen.
+
 ## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
 
 [Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](jahresrueckmeldung-958524c.md)

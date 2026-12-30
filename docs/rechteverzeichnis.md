@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
+
+[Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-63270ea.md)
+
+Die vier Hinweise zum Weiterüben und die fünf Erläuterungen zu Lückentexten sind für Chnobel formuliert. Die Auswahl greift auf bereits enthaltene Modulfragen, Lernseiten und Erklärungstexte zurück. Es wurden keine fremden Medien oder Sprachaufnahmen ergänzt. Die unabhängige Prüfung ist offen.
+
 ## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
 
 [Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-958524c.md)

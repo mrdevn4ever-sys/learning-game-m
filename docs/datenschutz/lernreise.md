@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
+
+[Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-63270ea.md)
+
+Der Wechsel speichert im lokalen Heft einen Schritt modulwechselV1 mit der Nummer der abgeschlossenen Runde und den beiden Kartenkennungen. Der vorhandene Schritt enthält weiterhin die Gerätezeit. Nur bestätigte Wahlen zählen als Antworten. Der Wechsel übernimmt keine frühere Auswahl und keinen Tipp. Frühere Schritte im Heft bleiben erhalten. Das erneute Vorlesen auf der Schlussseite erzeugt keinen neuen Eintrag über die Tonwahl der ursprünglichen Karte. Die erläuternden Schreibhinweise ergänzen den angezeigten Text und führen kein zusätzliches Eingabefeld im Heft ein.
+
 ## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
 
 [Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-958524c.md)

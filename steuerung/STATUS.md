@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Nach einer Modulfrage beim selben Thema weiterüben · 30. Dezember 2026
+
+[Produkt 63270ea](https://github.com/mrdevn4ever-sys/learning-game-m/commit/63270eae79bf05c5ea47e69e6b8e82dd882e063b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-63270ea.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52724734669) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52725027926) bestanden im ersten Versuch. Darin enthalten sind [2’371 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52724734669/job/163179078687) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52725027926/job/163180067889).
+
+Ein Kind überspringt die Aufgabe mit zwei Kronen und je vier Sternen. Unter dem Thema kann es ein Beispiel zum Verdoppeln öffnen. Bei der Aufgabe mit dem Spielstein gehört die Seite zum Zurückzählen dazu. Die Schlussseite nennt jeweils den Titel der passenden Seite. Wer direkt weiterüben möchte, öffnet eine andere Frage aus demselben Abschnitt.
+
+Der Wechsel steht auch nach einer unpassenden Wahl oder einer mit geöffnetem Tipp bestätigten Antwort bereit. Eine passende Wahl ohne Tipp schliesst den Abschnitt in dieser Runde ab. Das Kind kann jederzeit zu den Fächern zurückkehren. Bei bestätigten Antworten kann es die Frage, die eigene Wahl, bei Bedarf die passende Antwort und die Erklärung erneut anhören.
+
+Im Lückensatz «Der Schlüssel liegt … der Uhr.» erkennt Chnobel «hinter der Uhr» als inhaltlich passend. Jetzt erklärt die Rückmeldung, dass «der Uhr» bereits dasteht. Nur «hinter» gehört in die Lücke. Vier weitere Hinweise behandeln «Ich» am Satzanfang sowie «Schwester», «rechts» und «schneit».
+
+Ein Kind öffnet eine Karte kurz vor dem nächsten Termin und hat bei der zweiten Antwort erneut Schwierigkeiten. Läuft die Frist währenddessen ab, schlägt der Lernkompass zunächst ein anderes Thema vor. Sobald ein anderes Thema bestätigt wurde oder ein Tag seit der zweiten Antwort vergangen ist, kann die bisherige Frist wieder den Ausschlag geben. Die Karte bleibt über die Wiederholung erreichbar.
+
+Am 30. Dezember um 09:53:13 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für 63270ea wurde kein weiterer Mac-Lauf gestartet. Alle 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand sind offen. Entwicklung und unabhängiger Prüfbereich teilen weiterhin einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Alle vier Pflichtprüfungen des Hauptzweigs bleiben bestehen.
+
 ## Fragen zum Text klären und eigene Erklärungen üben · 30. Dezember 2026
 
 [Produkt 958524c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/958524c65a301ca3d6368dc76a0aa25eae0d0587) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-958524c.md)
