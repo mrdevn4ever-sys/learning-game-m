@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
+
+[Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-e0dc341.md)
+
+Die neuen Hinweise zu Einheiten, Schreibweise und mehreren Zahlen sowie die Texte zur Wiederaufnahme wurden für die App formuliert. Die Titel stammen aus den vorhandenen Übungsteilen. Die Funktion benötigt keine neuen Bilder, Stimmen oder Fremdtexte. Die unabhängige Prüfung steht aus.
+
 ## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
 
 [Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](lehrplan/jahresrueckmeldung-51538bc.md)

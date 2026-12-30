@@ -5,6 +5,22 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
+
+[Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-e0dc341.md)
+
+Die [fünf Prüfungen des Lernkerns](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52733049769) und die [drei Prüfungen von Material und Werkzeugen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52733381674) bestanden für diesen Stand. Darin enthalten sind [2’385 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52733049769/job/163207160100) und [132 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52733381674/job/163208273208).
+
+Ein Kind übt zuerst, löst anschliessend eine Anwendung und kehrt zur ersten Aufgabe zurück. Wenn es dort «noch unsicher» angibt oder eine Zusatzfrage abweichend beantwortet, empfiehlt die App wieder einen leichteren Einstieg. Ein geöffneter Tipp allein verdrängt den bisherigen Tagesvorschlag in diesem Ablauf nicht.
+
+Bei «6 Fenster» in einem Feld für ganze Zahlen hilft die App, die Einheit wegzulassen. Bei mehreren Zahlen fordert sie dazu auf, ein Ergebnis einzutragen. Eine freie Formulierung, die der Vergleich nicht erkennt, bleibt offen. Sichtbare Hinweise und Hinweise für VoiceOver verwenden die gleiche Eingaberegel. Die Vorlesefassung enthält die Regel, solange die eigene Eingabe aktiv ist.
+
+Bei «Weiterlernen» unterscheidet die Titelansage bis zu vier gleichzeitig offene Teile desselben Ziels. Die Suche findet auch «Schritt für Schritt». Der Arbeitsstand nennt eine Vorleseanfrage und den Wechsel zwischen Auswahl und eigener Eingabe getrennt. Bei einer Vorübung lässt er erkennen, ob eine Wahl schon bestätigt wurde.
+
+Beim erneuten Abgleich des Reisehefts unterscheidet die App zwischen Problemen mit dem Speicherort, einem unlesbaren Lesezeichen und einem abweichenden Speicherstand. Die [Prüfung der drei Profile](https://github.com/mrdevn4ever-sys/learning-game-m/blob/e0dc341dde5a4b6aecb4639babb84c641d55d6c3/produkt/Packages/Tests/TaskEngineTests/ProfilverwaltungTests.swift) umfasst je drei Fälle für die drei Fehlerarten und sechs passende Stände. Eine alte Freigabe des Reisebuchs wurde nach einer neuen Dateiversion abgelehnt. Beim Fortsetzen einer Löschung blieben alte Schreibsitzungen gesperrt.
+
+Am 30. Dezember um 10:44:37 UTC war [der frühere iPad-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983) noch offen. Die [2’069 Mac-Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52614751983/job/163154798419) gehören zum älteren Stand 378f42d. Für e0dc341 wurde kein weiterer Mac-Lauf gestartet. Die Ausführung aller 54 nativen Speicherfälle und 264 Bedienfälle für diesen Stand ist offen. Entwicklung und unabhängiger Prüfbereich teilen einen Schreibzugang. Signierung und Zugriff auf App Store Connect sind unbestätigt. Die unabhängigen Abnahmen und ein von Apple verarbeiteter signierter interner TestFlight-Build fehlen. Die vier Pflichtprüfungen des Hauptzweigs gelten weiterhin.
+
 ## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
 
 [Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-51538bc.md)

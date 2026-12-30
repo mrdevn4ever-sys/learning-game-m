@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
+
+[Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-e0dc341.md)
+
+Die Eingabehilfe unterscheidet lokal Formmerkmale wie Buchstaben oder mehrere Zahlengruppen. Der Hinweis und die Titelansage bestehen aus festen Texten. Der eigene Wortlaut wird weder in die Ansage aufgenommen noch durch die Hilfe im Journal gespeichert. Die Suche in «Weiterlernen» verwendet zusätzlich die Namen der Übungsteile. Der Tagesvorschlag wertet vorhandene bestätigte Schritte des jeweiligen Teils im gewählten Kanton aus. Die Kontrolle der Freigabe des Reisebuchs bezieht die Version des Lesezeichens ein.
+
 ## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
 
 [Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](../lehrplan/jahresrueckmeldung-51538bc.md)

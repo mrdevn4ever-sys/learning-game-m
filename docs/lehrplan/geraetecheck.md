@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Spätere Rückmeldungen, offene Aufgabenteile und Eingabehilfen · 30. Dezember 2026
+
+[Produkt e0dc341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/e0dc341dde5a4b6aecb4639babb84c641d55d6c3) · [Prüfergebnisse](jahresrueckmeldung-e0dc341.md)
+
+Auf dem iPad in beiden Ausrichtungen mit grosser Schrift und VoiceOver prüfen.
+
+1. Beim gleichen Ziel alle vier Teile anfangen. In «Weiterlernen» die vier Titel anhören und nach «Schritt für Schritt» suchen. Kontrollieren, dass VoiceOver den Teil nur einmal im Knopf nennt.
+2. Eine Vorübung öffnen, eine Antwort antippen, erst danach bestätigen. Vor und nach der Bestätigung neu starten und die Kennzeichnung der Wahl vergleichen.
+3. Auf der Hauptseite und in einer Zusatzfrage jeweils von der Tastatur zur Auswahl und zurück wechseln. Bei «6 Fenster» muss die Zahleneingabe offen bleiben. Mit «6» erneut prüfen. Das Vorlesen darf den eigenen Text nicht wiedergeben.
+4. Nach der Anwendung zur früheren Übung zurückkehren. Erst einen Tipp öffnen, dann eine Zusatzantwort abgeben. Den Tagesvorschlag und den Wiederholungstermin nach einem Neustart vergleichen.
+5. In getrennten Testordnern alte und defekte Lesezeichen prüfen. Eine alte Freigabe darf bei einer neuen Dateiversion keine Daten zugänglich machen.
+
 ## Antworten im Tagesvorschlag und der Start ins Reiseheft · 30. Dezember 2026
 
 [Produkt 51538bc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/51538bc9b1337143e885f8f3379b1afb3d393b9d) · [Prüfergebnisse](jahresrueckmeldung-51538bc.md)
