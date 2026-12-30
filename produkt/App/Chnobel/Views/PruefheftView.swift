@@ -2327,9 +2327,12 @@ private struct Freiarbeit: View {
                         .multilineTextAlignment(.leading).frame(minHeight: 44)
                 }.accessibilityIdentifier("frei-form-tipp")
             }
+        }
+        if formhinweis != nil || blatt.darfFormübungNachAngabe(entwurf: text) {
             Button {
                 guard !beschäftigt, phase == .active, !blatt.fertig, blatt.klärung.offen == nil,
-                      f.eingabehinweis(text) != nil else { return }
+                      blatt.darfFormübungNachAngabe(entwurf: text) ||
+                        (formhinweis != nil && f.eingabehinweis(text) != nil) else { return }
                 schreibt = false
                 tonAnhalten()
                 if blatt.formhilfe {
@@ -2343,7 +2346,9 @@ private struct Freiarbeit: View {
                     .multilineTextAlignment(.leading).frame(minHeight: 44)
             }
             .accessibilityIdentifier("frei-form-start")
-            Text("Hinweis und Übung zählen jeweils als Hilfe. Deine Antwort bleibt im Feld. Was du im Beispiel wählst oder schreibst, wird nicht gespeichert.")
+            Text(formhinweis == nil
+                 ? "Du kannst an einer anderen Aufgabe üben. Die Anfrage zählt als Hilfe. Deine Antwort bleibt im Feld. Was du im Beispiel wählst oder schreibst, wird nicht gespeichert."
+                 : "Hinweis und Übung zählen jeweils als Hilfe. Deine Antwort bleibt im Feld. Was du im Beispiel wählst oder schreibst, wird nicht gespeichert.")
                 .font(.footnote)
         }
     }
@@ -2372,11 +2377,13 @@ private struct Freiarbeit: View {
                     tonAnhalten()
                 }
             }
-            if !meldung.isEmpty {
-                Text(meldung).accessibilityIdentifier("frei-offen")
-                    .accessibilityFocused($fokus, equals: .auskunft)
+            if !meldung.isEmpty || blatt.klärung.angabe == .eingabe {
+                if !meldung.isEmpty {
+                    Text(meldung).accessibilityIdentifier("frei-offen")
+                        .accessibilityFocused($fokus, equals: .auskunft)
+                }
                 formhilfe
-                if !text.isEmpty {
+                if !meldung.isEmpty && !text.isEmpty {
                     Button("Eingabe leeren") {
                         text = ""
                         meldung = ""

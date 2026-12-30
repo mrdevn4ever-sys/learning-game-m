@@ -50,7 +50,10 @@ public struct Zielprobe: Equatable, Sendable {
         public let frage, tipp, grund: String
         private let richtig, anders: String
 
-        fileprivate init(_ daten: [String]) {
+        private let fach: Reisefach
+
+        fileprivate init(_ daten: [String], fach: Reisefach) {
+            self.fach = fach
             frage = daten[0]
             richtig = daten[1]
             anders = daten[2]
@@ -60,7 +63,7 @@ public struct Zielprobe: Equatable, Sendable {
 
         public var ganzeZahlen: Bool { Zielweg.Fall.zahlenpaar(richtig, anders) }
         public func vergleichen(_ text: String) -> Zielweg.Fall.Vergleich? {
-            Zielweg.Fall.vergleichen(text, lösung: richtig, abweichung: anders)
+            Zielweg.Fall.vergleichen(text, lösung: richtig, abweichung: anders, fach: fach)
         }
         fileprivate var auflösung: String { "Passend ist «" + richtig + "». " + grund }
         fileprivate func optionen(rechts: Bool) -> [String] {
@@ -80,11 +83,12 @@ public struct Zielprobe: Equatable, Sendable {
             guard let zeilen = try? JSONDecoder().decode([Eintrag].self, from: Data(text.utf8)),
                   zeilen.count == n else { return [:] }
             for z in zeilen {
-                guard register[z.id] == nil, Zielweg.finden(z.id) != nil,
+                guard register[z.id] == nil, let ziel = Zielweg.finden(z.id),
                       z.fragen.count == Art.allCases.count,
                       z.fragen.allSatisfy({ $0.count == 5 && !$0.contains("") && $0[1] != $0[2] })
                 else { return [:] }
-                register[z.id] = Dictionary(uniqueKeysWithValues: zip(Art.allCases, z.fragen.map(Aufgabe.init)))
+                let fragen = z.fragen.map { Aufgabe($0, fach: ziel.fach) }
+                register[z.id] = Dictionary(uniqueKeysWithValues: zip(Art.allCases, fragen))
             }
         }
         return register

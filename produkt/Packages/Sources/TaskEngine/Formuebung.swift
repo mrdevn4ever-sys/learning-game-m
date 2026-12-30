@@ -130,14 +130,27 @@ public struct Formübung: Equatable, Sendable, Identifiable {
     }
 }
 
+public extension Freiheft.Blatt {
+    /// Das Kind kann vor der Korrektur um ein anderes Beispiel bitten.
+    /// Der Entwurf wird hier nur auf die bestehenden Schutzgrenzen geprüft.
+    func darfFormübungNachAngabe(entwurf: String) -> Bool {
+        darfNachfragen && klärung.angabe == .eingabe && klärung.offen == nil &&
+            frage.formübungZulässig(entwurf)
+    }
+}
+
 public extension Freifrage {
     var hatFormübung: Bool { Formübung.beispiele[id] != nil }
+
+    fileprivate func formübungZulässig(_ text: String) -> Bool {
+        text.utf8.count <= 320 && text.count <= 80 &&
+            Lernsuche.schreibschutz([text]) == nil && hatFormübung
+    }
 
     /// Auf Wunsch die Eingabeform oder eine passende Stelle zum Nachlesen zeigen. Kein Herauslösen von
     /// Zahlen, keine automatische Korrektur und keine Bewertung des Inhalts.
     func eingabehinweis(_ text: String) -> String? {
-        guard text.utf8.count <= 320, text.count <= 80,
-              Lernsuche.schreibschutz([text]) == nil, hatFormübung else { return nil }
+        guard formübungZulässig(text) else { return nil }
         let wert = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !wert.isEmpty else { return nil }
         switch prüfen(wert) {

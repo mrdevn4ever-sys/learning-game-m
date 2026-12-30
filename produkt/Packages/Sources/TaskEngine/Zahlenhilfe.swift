@@ -61,6 +61,12 @@ public struct Zahlenhilfe: Equatable, Sendable {
               let b = Self.zahl(String(s[s.index(after: i)...]), vorzeichen: false),
               (0...999_999).contains(a), (0...999_999).contains(b),
               art != .teilen || b > 0 else { return nil }
+        // «3 200/400» kann auch drei Ganze und 200 Vierhundertstel
+        // bedeuten. Nur der Abstand direkt am Schrägstrich ist eindeutig.
+        if s[i] == "/" {
+            let links = s[..<i].trimmingCharacters(in: .whitespaces)
+            guard !links.contains(where: \.isWhitespace) else { return nil }
+        }
         self.init(a, art, b)
     }
 

@@ -35,7 +35,10 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         public let frage, tipp, schritt, grund: String
         fileprivate let lösung, abweichung: String
 
-        fileprivate init(_ f: [String]) {
+        private let fach: Reisefach
+
+        fileprivate init(_ f: [String], fach: Reisefach) {
+            self.fach = fach
             frage = f[0]
             lösung = f[1]
             abweichung = f[2]
@@ -100,10 +103,29 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
         /// Bei unbekanntem Wortlaut ist eine eigene Formulierung möglich.
         /// Eine solche Eingabe wird weder gespeichert noch als Fehler gezählt.
         public func vergleichen(_ roh: String) -> Vergleich? {
-            Self.vergleichen(roh, lösung: lösung, abweichung: abweichung)
+            Self.vergleichen(roh, lösung: lösung, abweichung: abweichung, fach: fach)
         }
 
-        static func vergleichen(_ roh: String, lösung: String, abweichung: String) -> Vergleich? {
+        /// Varianten nur aus den redaktionellen Vorgaben bilden. Im Wort
+        /// kann die Tastatur den Apostroph gerade setzen. Vor dem letzten
+        /// französischen ? oder ! darf der Abstand fehlen.
+        private static func tastenformen(_ vorgabe: String, fach: Reisefach) -> Set<String> {
+            var formen: Set<String> = [vorgabe]
+            if vorgabe.contains("’") {
+                let teile = vorgabe.components(separatedBy: "’")
+                if teile.count == 2, teile[0].last?.isLetter == true, teile[1].first?.isLetter == true {
+                    formen.insert(teile.joined(separator: "'"))
+                }
+            }
+            if fach == .franzoesisch, vorgabe.hasSuffix(" ?") || vorgabe.hasSuffix(" !") {
+                let kompakt = formen.map { String($0.dropLast(2)) + String($0.suffix(1)) }
+                formen.formUnion(kompakt)
+            }
+            return formen
+        }
+
+        static func vergleichen(_ roh: String, lösung: String, abweichung: String,
+                                fach: Reisefach? = nil) -> Vergleich? {
             guard roh.utf8.count <= 960,
                   let start = roh.firstIndex(where: { !$0.isWhitespace }),
                   let ende = roh.lastIndex(where: { !$0.isWhitespace }) else { return nil }
@@ -115,6 +137,14 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
                 return .andererWert
             }
             let text = sauber.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            if let fach, fach == .englisch || fach == .franzoesisch {
+                let passend = tastenformen(lösung, fach: fach)
+                let anders = tastenformen(abweichung, fach: fach)
+                guard passend.isDisjoint(with: anders) else { return nil }
+                if passend.contains(text) { return .ziel }
+                if anders.contains(text) { return .alternative }
+                return nil
+            }
             if text == lösung { return .ziel }
             if text == abweichung { return .alternative }
             return nil
@@ -169,7 +199,7 @@ public struct Zielweg: Identifiable, Equatable, Sendable {
                   z.fragen.allSatisfy({ $0.count == 6 && !$0.contains("") && $0[1] != $0[2] })
             else { return [:] }
             liste[z.id] = Self(id: z.id, titel: modul.titel, fach: modul.karte.fach, klasse: modul.karte.stufe,
-                vorwissen: z.vorwissen, darstellung: z.darstellung, fragen: z.fragen.map(Fall.init))
+                vorwissen: z.vorwissen, darstellung: z.darstellung, fragen: z.fragen.map { Fall($0, fach: modul.karte.fach) })
         }
         return liste
     }()

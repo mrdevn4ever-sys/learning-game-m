@@ -353,3 +353,86 @@ struct ZielwegTests {
         #expect(try ort.laden() == neu)
     }
 }
+
+extension ZielwegTests {
+    @Test func tastaturformenImGesamtenZielkatalog() throws {
+        struct Reihe: Decodable {
+            let id: String
+            let fragen: [[String]]
+        }
+        var original = 0, geaendert = 0, erweitert = 0
+        let texte = [Zielweg.inhalt, Zielprobe.inhalt1, Zielprobe.inhalt2, Zielprobe.inhalt3]
+        for (band, text) in texte.enumerated() {
+            let reihen = try JSONDecoder().decode([Reihe].self, from: Data(text.utf8))
+            for reihe in reihen {
+                let weg = try #require(Zielweg.finden(reihe.id))
+                for (index, paar) in reihe.fragen.enumerated() {
+                    for seite in 1...2 {
+                        let wortlaut = paar[seite]
+                        let erwartet: Eingabe = .tastatur(seite == 1 ? .ziel : .alternative)
+                        let gerade = wortlaut.replacingOccurrences(of: "’", with: "'")
+                        let kompakt = wortlaut.replacingOccurrences(of: " ?", with: "?")
+                            .replacingOccurrences(of: " !", with: "!")
+                        let beide = kompakt.replacingOccurrences(of: "’", with: "'")
+                        for form in Set([wortlaut, gerade, kompakt, beide]) {
+                            var entwurf = Zielentwurf()
+                            entwurf.text = form
+                            if band == 0 {
+                                let fall = weg.fall(Teil.allCases[index])
+                                #expect(entwurf.vergleichen(fall) == erwartet)
+                            } else {
+                                let art = Zielprobe.Art.allCases[index]
+                                let frage = try #require(Zielprobe.aufgabe(weg.id, art))
+                                #expect(entwurf.vergleichen(frage) == erwartet)
+                            }
+                            if form == wortlaut { original += 1 }
+                            else if band == 0 { geaendert += 1 }
+                            else { erweitert += 1 }
+                        }
+                    }
+                }
+            }
+        }
+        #expect(original == 2058 && geaendert == 14 && erweitert == 6)
+        print("ZIELTASTEN-V1", original, geaendert, erweitert)
+    }
+
+    @Test func tastaturformenOhneRatenOderUebernahmeVonText() throws {
+        let en = try #require(Zielweg.finden("englisch-3-gruss-v1")).fall(.üben)
+        let fr = try #require(Zielweg.finden("franzoesisch-3-gruss-v1")).fall(.anwenden)
+        let essen = try #require(Zielweg.finden("franzoesisch-4-gout-zusatz")).fall(.anwenden)
+        #expect(en.vergleichen("Hello, I'm Bo.") == .ziel)
+        #expect(en.vergleichen("Hello, you're Bo.") == .alternative)
+        #expect(fr.vergleichen("Comment tu t'appelles?") == .ziel)
+        #expect(fr.vergleichen("Comment ça va\u{202f}?") == .alternative)
+        for text in ["Hello, Im Bo.", "Hello, i'm Bo.", "Hello, I'm not Bo.", "Hello, I‘m Bo."] {
+            #expect(en.vergleichen(text) == nil)
+        }
+        for text in ["Comment ca va?", "Comment tu t'appelles", "Comment tu t'appelles!"] {
+            #expect(fr.vergleichen(text) == nil)
+        }
+        #expect(essen.vergleichen("Je voudrais deux bananes, s'il vous plait.") == nil)
+        #expect(essen.vergleichen("Je n'aime pas les bananes.") == nil)
+        #expect(Zielweg.Fall.vergleichen("l'eau", lösung: "l’eau", abweichung: "l'eau", fach: .franzoesisch) == nil)
+        #expect(Zielweg.Fall.vergleichen("Ja!", lösung: "Ja !", abweichung: "Nein !", fach: .deutsch) == nil)
+        #expect(Zielweg.Fall.vergleichen("Hi!", lösung: "Hi !", abweichung: "No !", fach: .englisch) == nil)
+        #expect(Zielweg.Fall.vergleichen("2'3", lösung: "2’3", abweichung: "3’2", fach: .englisch) == nil)
+        var entwurf = Zielentwurf()
+        entwurf.blatt = "Hello, I'm Bo."
+        #expect(entwurf.vergleichen(en) == nil)
+        entwurf.text = "Hello, I’m Bo."
+        entwurf.text = "Hello, I'm Bo."
+        let eingabe = try #require(entwurf.vergleichen(en))
+        var heft = Lernreise()
+        heft.anwenden(.profil(.luzern, 3), zeit: 1)
+        let nr = heft.zieljournal.nächste("englisch-3-gruss-v1", .üben)
+        let start = anwenden(&heft, nr, .beginnen, 2)
+        try #require(start)
+        let bestätigt = anwenden(&heft, nr, .abgeben(eingabe), 3)
+        try #require(bestätigt)
+        #expect(heft.zieljournal.beobachtung(nr)?.passt == true)
+        let bytes = try JSONEncoder().encode(eingabe)
+        #expect(!String(decoding: bytes, as: UTF8.self).contains("Hello"))
+        #expect(try JSONDecoder().decode(Eingabe.self, from: bytes) == .tastatur(.ziel))
+    }
+}

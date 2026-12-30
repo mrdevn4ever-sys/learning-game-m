@@ -155,8 +155,16 @@ struct ZahlenhilfeView: View {
         Text("Gib zwei Zahlen von 0 bis 999'999 ein. Dazwischen gehört ein Zeichen wie +, −, × oder ÷. Für Mal geht auch * und für Teilen auch : oder /. Teile nur durch Zahlen grösser als 0.")
         hören("Schreibe deine Rechnung mit zwei ganzen Zahlen auf. Wähle danach Rechenwege anschauen. Oder tippe unten auf eine Beispielrechnung.")
         feld("Deine Rechnung", id: "eingabe", weiter: beginnen)
+        let unklar = Lernsuche.Rechenweg.unklarerZähler(eingabe)
         if ungültig {
-            if Rechenschritte(eingabe) != nil {
+            if unklar {
+                Text(Lernsuche.Rechenweg.zählerhinweis)
+                    .accessibilityIdentifier("zahlhilfe-zaehler")
+                let grenze = "Kürze den Bruch, wenn nötig und möglich. In der Bruchwerkstatt darf oben höchstens 99 und unten höchstens 24 stehen."
+                Text(grenze).font(.callout)
+                hören("Für Tausender brauchst du hier ein Hochkomma. Meinst du eine ganze Zahl und einen Bruch? Setze ein Plus dazwischen. " + grenze)
+                NavigationLink("Zur Bruchwerkstatt") { BruchwerkstattView() }
+            } else if Rechenschritte(eingabe) != nil {
                 Text("Diese Rechnung kannst du unten bei den Rechenschritten öffnen.")
             } else {
                 Text("Das kann ich noch nicht lesen. Schreibe zum Beispiel 9151-2966. Lass Wörter und das Gleichheitszeichen weg.")
@@ -166,7 +174,7 @@ struct ZahlenhilfeView: View {
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("zahlhilfe-beginnen")
         NavigationLink {
-            RechenschritteView(start: Rechenschritte(eingabe) == nil ? "" : eingabe)
+            RechenschritteView(start: unklar || Rechenschritte(eingabe) == nil ? "" : eingabe)
         } label: {
             Label("Klammern, Kommazahlen und mehrere Schritte", systemImage: "list.number")
         }.accessibilityIdentifier("zahlhilfe-terme")

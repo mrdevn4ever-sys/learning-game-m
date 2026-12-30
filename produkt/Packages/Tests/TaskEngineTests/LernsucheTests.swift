@@ -393,3 +393,59 @@ struct LernsucheTests {
         #expect(weg.prüfen(gruppen: "3", rest: "1") == .passt)
     }
 }
+
+extension LernsucheTests {
+    @Test func keineStilleDivisionBeiMoeglicherGemischterZahl() throws {
+        let fälle = [("1", "123", "250", 1123, "4 Rest 123"),
+                     ("1", "125", "500", 1125, "2 Rest 125"),
+                     ("2", "100", "200", 2100, "10 Rest 100"),
+                     ("3", "200", "400", 3200, "8 Rest 0")]
+        var offen = 0, division = 0, hochkomma = 0
+        for (ganz, oben, unten, zahl, ergebnis) in fälle {
+            for abstand in [" ", "\u{00a0}", "\u{202f}", "\u{2009}"] {
+                let links = ganz + abstand + oben
+                for zeichen in ["/", " / "] {
+                    let text = links + zeichen + unten
+                    try #require(Zahlenhilfe(text) == nil)
+                    try #require(Lernsuche.Rechenweg.unklarerZähler(text))
+                    try #require(Lernsuche.Rechenweg.direkt(text) == nil)
+                    try #require(!Lernsuche.Rechenweg.brauchtAuswahl(text))
+                    offen += 1
+                }
+                for zeichen in [" ÷ ", " : "] {
+                    let h = try #require(Zahlenhilfe(links + zeichen + unten))
+                    try #require(h.art == .teilen && h.a == zahl && h.ergebnis == ergebnis)
+                    division += 1
+                }
+            }
+            for zeichen in ["'", "’"] {
+                let text = ganz + zeichen + oben + "/" + unten
+                let h = try #require(Zahlenhilfe(text))
+                try #require(h.a == zahl && h.ergebnis == ergebnis)
+                try #require(!Lernsuche.Rechenweg.unklarerZähler(text))
+                try #require(Lernsuche.Rechenweg.mehrdeutig(text)?.lesart == .bruch)
+                hochkomma += 1
+            }
+        }
+        try #require(offen == 32 && division == 32 && hochkomma == 8)
+        print("ZAEHLERWAHL-V1", offen, division, hochkomma)
+    }
+
+    @Test func abstandAmBruchstrichUndGruppenImNennerBleibenErlaubt() throws {
+        for abstand in [" ", "\u{00a0}", "\u{202f}", "\u{2009}"] {
+            let strich = abstand + "/" + abstand
+            let einfach = try #require(Zahlenhilfe("125" + strich + "500"))
+            #expect(einfach.ergebnis == "0 Rest 125")
+            let nenner = try #require(Zahlenhilfe("2200" + strich + "1" + abstand + "100"))
+            #expect(nenner.b == 1100 && nenner.ergebnis == "2 Rest 0")
+            #expect(Zahlenhilfe("3" + abstand + "200 + 400")?.ergebnis == "3'600")
+        }
+        for fehler in ["1 1/2", "1 000/2", "12 345/678", "1 000/0", "1’000/0",
+                       "3 200/400 kg", "3 200/400 + 1", "3 200/400 @"] {
+            #expect(Zahlenhilfe(fehler) == nil)
+        }
+        #expect(!Lernsuche.Rechenweg.unklarerZähler("3 200/400 @"))
+        #expect(!Lernsuche.Rechenweg.unklarerZähler("12 345/678"))
+        #expect(Self.suche.auskunft("12 345/678").antwort == .persönlich)
+    }
+}

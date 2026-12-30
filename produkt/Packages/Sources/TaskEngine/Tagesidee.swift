@@ -138,6 +138,7 @@ public extension Lernreise {
                 case .abgeben, .vergleichen, .einschätzen, .rückfrageV1(.angeben), .rückfrageV1(.bestätigen):
                     if b.üben {
                         let grund: String
+                        let aktuell = b.fertig ? "" : "Die Korrektur ist noch offen. "
                         if b.selbstVerglichen { grund = "Die Lösung der Kurzaufgabe war offen. Ob du selbst verglichen hast, bleibt offen." }
                         else if b.eindruck == .unsicher { grund = "Du möchtest die Kurzaufgabe noch einmal üben." }
                         else if b.klärung.blätter.contains(where: { $0.art == .auftrag && $0.passt == false }) {
@@ -145,7 +146,8 @@ public extension Lernreise {
                         } else if b.klärung.blätter.contains(where: { $0.art == .grundlage && $0.passt == false }) {
                             grund = "Beim kleinen Schritt der Kurzaufgabe wich deine Wahl ab. Zeige diesen Schritt noch einmal."
                         } else if b.klärung.angabe == .eingabe {
-                            grund = "Du wolltest bei der Kurzaufgabe etwas anderes eingeben. Prüfe die Schreibweise."
+                            infos[id.ziel] = (.kurz, .einstieg, aktuell + Tagesidee.eingaberat, nr)
+                            continue
                         } else if b.klärung.angabe == .auftrag {
                             grund = "Du hast angegeben, dass du die Frage anders verstanden hast. Sag zuerst, was gesucht ist."
                         } else if b.klärung.angabe == .schritt {
@@ -157,7 +159,6 @@ public extension Lernreise {
                         else if b.formhinweis { grund = "Die Antwort passte. Du hattest einen Hinweis zur Antwortform angefragt." }
                         else if b.hilfen == 0 && b.vorlesen { grund = "Die Antwort passte. Du hattest Vorlesen angefragt." }
                         else { grund = "Bei der Kurzaufgabe war ein Tipp oder Beispiel offen." }
-                        let aktuell = b.fertig ? "" : "Die Korrektur ist noch offen. "
                         infos[id.ziel] = (.kurz, .einstieg, aktuell + grund + " Probiere die Idee in kleinen Schritten.", nr)
                     } else {
                         infos[id.ziel] = (.kurz, .knacknuss, "Deine erste gewertete Antwort in der Kurzaufgabe passte. Versuche eine andere Anwendung.", nr)
@@ -261,6 +262,8 @@ public extension Lernreise {
             grund = "Du möchtest noch einmal üben. Probiere es an einer anderen Aufgabe."
         } else if b.selbstVerglichen {
             grund = "Du hast die Lösung zum Vergleich geöffnet. Probiere die andere Aufgabe zuerst selbst."
+        } else if b.klärung.angabe == .eingabe {
+            grund = Tagesidee.eingaberat
         } else if b.abgaben.first?.befund.passt == false {
             grund = "Deine erste Kurzantwort wich ab. Lies die andere Aufgabe und sage, was gesucht ist."
         } else if b.formhilfe {
@@ -280,6 +283,8 @@ public extension Lernreise {
 }
 
 private extension Tagesidee {
+    static let eingaberat = "Du hast angegeben, dass du bei der Kurzaufgabe etwas anderes eingeben wolltest. Lies deine nächste Antwort vor dem Abschicken noch einmal. Steht dort, was du meinst?"
+
     /// Der Beleg enthält auch spätere Hilfen. Für die Kontrollfrage zählt
     /// nur ihr eigenes Blatt. Erst eine bestätigte Angabe zum zweiten Auftrag
     /// erhält ihren eigenen Platz in der Folge der Rückmeldungen.

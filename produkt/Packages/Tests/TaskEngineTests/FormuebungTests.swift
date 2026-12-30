@@ -23,6 +23,105 @@ struct FormuebungTests {
     }
     private enum Fehler: Error { case fehlt }
 
+    @Test func formuebungNachEigenerAngabeBisZurWiederholung() throws {
+        let daten = try JSONDecoder().decode([Freifrage.Inhalt].self, from: Data(Freifrage.inhalt.utf8))
+        let entwurf = "EntwurfZumWeiterarbeiten"
+        var profile = 0, angaben = 0, anfragen = 0, korrekturen = 0, neustarts = 0
+        for d in daten {
+            let f = try #require(Freifrage.finden(d.abschnitt))
+            let falsch = try befund(f, d.abweichend[0])
+            let richtig = try befund(f, d.passend[0])
+            try #require(!falsch.passt && richtig.passt)
+            for ort in Reisekanton.allCases where ort.fächer(stufe: f.klasse).contains(f.fach) {
+                let weg = try #require(Tagesweg.finden(f.id, ort: ort))
+                var basis = Lernreise()
+                if basis.kanton != ort || basis.stufe != f.klasse {
+                    try #require(basis.anwenden(.profil(ort, f.klasse), zeit: 10) == true)
+                }
+                let id = basis.freiheft.nächste(f.id, ort: ort)
+                func tun(_ h: inout Lernreise, _ s: Freiheft.Schritt) throws -> Freiheft.Blatt {
+                    try #require(h.anwenden(.freiversuchV1(id, s), zeit: 100) == true)
+                    return try #require(h.freiheft.letztes(f.id, ort: ort))
+                }
+                let start = try tun(&basis, .beginnen)
+                let erste = try tun(&basis, .abgeben(falsch))
+                #expect(!start.darfFormübungNachAngabe(entwurf: ""))
+                #expect(!erste.darfFormübungNachAngabe(entwurf: "") && !erste.formhilfe)
+                #expect(f.eingabehinweis(d.abweichend[0]) == nil)
+                profile += 1
+                for angabe in Klärung.EigeneAngabe.allCases {
+                    var h = basis
+                    let b = try tun(&h, .rückfrageV1(.angeben(angabe)))
+                    #expect(b.darfFormübungNachAngabe(entwurf: "") == (angabe == .eingabe))
+                    #expect(b.abgaben == erste.abgaben && !b.formhilfe && !b.formhinweis)
+                    #expect(Formübung(auf: b) == nil)
+                    angaben += 1
+                    guard angabe == .eingabe else { continue }
+                    #expect(b.darfFormübungNachAngabe(entwurf: entwurf))
+                    for text in ["meine Adresse", "ich habe Angst", "a@b.ch", String(repeating: "x", count: 81)] {
+                        #expect(!b.darfFormübungNachAngabe(entwurf: text))
+                    }
+                    var frage = h
+                    let blockiert = try tun(&frage, .rückfrageV1(.öffnen(.auftrag)))
+                    #expect(!blockiert.darfFormübungNachAngabe(entwurf: entwurf))
+                    let weiter = try tun(&frage, .rückfrageV1(.auslassen(.auftrag)))
+                    #expect(weiter.darfFormübungNachAngabe(entwurf: entwurf))
+                    let offen = try #require(h.tagesideen([weg], jetzt: 100).first)
+                    #expect(offen.grund.contains("Korrektur ist noch offen") && offen.wiederaufnahme == nil)
+                    for mitHilfe in [false, true] {
+                        var versuch = h
+                        if mitHilfe {
+                            let neu = try tun(&versuch, .formhilfeV1)
+                            #expect(neu.formhilfe && !neu.formhinweis && neu.abgaben == erste.abgaben)
+                            #expect(neu.darfFormübungNachAngabe(entwurf: entwurf))
+                            let vorher = versuch
+                            var runde = try #require(Formübung(auf: neu, tauschen: false))
+                            runde.wählen(1)
+                            runde.prüfen()
+                            #expect(runde.bestätigt && runde.frage != f.frage && versuch == vorher)
+                            #expect(versuch.tagesideen([weg], jetzt: 100).first == offen)
+                            anfragen += 1
+                        }
+                        let ende = try tun(&versuch, .abgeben(richtig))
+                        #expect(!ende.darfFormübungNachAngabe(entwurf: entwurf))
+                        #expect(ende.abgaben.first == erste.abgaben.first && ende.abgaben.count == 2)
+                        #expect(ende.abgaben.last?.formhilfe == mitHilfe && ende.abgaben.last?.befund == richtig)
+                        #expect(ende.bericht.contains("Die Anfrage zur Antwortform") == mitHilfe)
+                        #expect(ende.bericht.contains("Die Ursache der ersten Abweichung bleibt offen."))
+                        let idee = try #require(versuch.tagesideen([weg], jetzt: 86_500).first)
+                        let plan = try #require(idee.wiederaufnahme)
+                        #expect(idee.grund.contains("etwas anderes eingeben") && idee.grund == plan.grund)
+                        #expect(plan.fällig && plan.ab == 86_500)
+                        #expect(versuch.tagesideen([weg], jetzt: 86_499).first?.fällig == false)
+                        korrekturen += 1
+                    }
+                    if f.id == ziel {
+                        let ordner = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+                        defer { try? FileManager.default.removeItem(at: ordner) }
+                        let datei = try Reisespeicher(basis: ordner, profileID: "hase") { $0.base64EncodedString() }
+                        _ = try tun(&h, .formhilfeV1)
+                        var stand = Lernreise()
+                        for s in h.schritte {
+                            let alt = stand
+                            try #require(stand.anwenden(s.aktion, zeit: s.zeit) == true)
+                            try datei.speichern(stand, nach: alt)
+                        }
+                        let neu = try datei.laden()
+                        let wieder = try #require(neu.freiheft.letztes(f.id, ort: ort))
+                        let erneut = try #require(Formübung(auf: wieder))
+                        #expect(neu == h && wieder.darfFormübungNachAngabe(entwurf: ""))
+                        #expect(erneut.wahl == nil && !erneut.bestätigt && wieder.abgaben == erste.abgaben)
+                        let journal = try JSONEncoder().encode(neu.schritte)
+                        #expect(!String(decoding: journal, as: UTF8.self).contains(entwurf))
+                        neustarts += 1
+                    }
+                }
+            }
+        }
+        #expect(profile == 285 && angaben == 1140 && anfragen == 285 && korrekturen == 570 && neustarts == 2)
+        print("FORMANGABE-V1", profile, angaben, anfragen, korrekturen, neustarts)
+    }
+
     @Test func eigeneBeispieleFuerAlleAuftraegeUndBeideKantone() throws {
         #expect(Formübung.beispiele.count == 147)
         var profile = 0, entscheidungen = 0
