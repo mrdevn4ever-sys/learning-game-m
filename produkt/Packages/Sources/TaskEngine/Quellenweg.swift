@@ -398,7 +398,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
 
     /// Eine einzelne Bitte am Rand ist für die genaue Suche und den
     /// Korrekturvorschlag gleich. Eine zweite Frage bleibt Teil der Eingabe.
-    private static func anfrage(_ text: String) -> String {
+    static func anfrage(_ text: String) -> String {
         let satz = wortlaut(text)
         for anfang in ["bitte, ", "bitte "] where satz.hasPrefix(anfang) {
             return String(satz.dropFirst(anfang.count))

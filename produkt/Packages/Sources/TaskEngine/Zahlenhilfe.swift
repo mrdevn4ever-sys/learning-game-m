@@ -176,6 +176,35 @@ public struct Zahlenhilfe: Equatable, Sendable {
         public let rückwärts: Bool
     }
 
+    /// Eine Zahl kann zu einem Zwischenhalt oder einem Sprung in die
+    /// Gegenrichtung passen. Der tatsächlich benutzte Weg bleibt offen.
+    fileprivate struct Ausgleich: Equatable, Sendable {
+        let ersterAbzug, abzug, halt: Int
+
+        func probe(_ n: Int) -> Probe? {
+            let differenz = ersterAbzug - abzug
+            guard n == halt || n == halt - differenz else { return nil }
+            let länger = differenz > 0
+            let zu = länger ? "zu lang" : "zu kurz"
+            let richtung = länger ? "rechts" : "links"
+            let vergleich = "Vergleiche den ersten Sprung um \(Zahlenhilfe.schreiben(ersterAbzug)) nach links mit dem Abzug von \(Zahlenhilfe.schreiben(abzug))."
+            if n == halt {
+                let sprung = länger ? 30 : 20
+                let abstand = länger ? 2 : 8
+                return Probe(art: .rechnen,
+                    frage: "Ein Sprung um \(Zahlenhilfe.schreiben(ersterAbzug)) nach links führt zu dieser Zahl. Bei 73 − 28 springst du zuerst \(sprung) zurück. Um wie viel ist der Sprung \(zu)?",
+                    erklärung: "Der Abstand zwischen \(sprung) und 28 ist \(abstand). Zum Ausgleich gehst du \(abstand) nach \(richtung). \(vergleich)",
+                    soll: abstand)
+            }
+            let sprung = länger ? "30 nach links bis 43" : "20 nach links bis 53"
+            let rechnung = länger ? "43 + 2 = 45" : "53 − 8 = 45"
+            return Probe(art: .auftrag,
+                frage: "Prüfe die Richtung beim Ausgleichen. Bei 73 − 28 springst du zuerst \(sprung). Wo landest du nach dem Ausgleich?",
+                erklärung: "Der erste Sprung war \(zu). Gehe nach \(richtung). \(rechnung). \(vergleich)",
+                soll: 45)
+        }
+    }
+
     public struct Schritt: Equatable, Sendable {
         public let bild: Bild
         public let frage, rechnung, strategie: String
@@ -183,6 +212,27 @@ public struct Zahlenhilfe: Equatable, Sendable {
         fileprivate let soll: Int
         fileprivate let art: Art
         fileprivate let gegenwert: Int?
+        fileprivate let ausgleich: Ausgleich?
+        fileprivate let tauschstellen: [Int]
+
+        private func tauschprobe(_ abstand: Int) -> Probe? {
+            guard tauschstellen.contains(abstand) else { return nil }
+            let gross: String, klein: String
+            switch abstand {
+            case 10: (gross, klein) = ("Zehner", "Einer")
+            case 100: (gross, klein) = ("Hunderter", "Zehner")
+            case 1_000: (gross, klein) = ("Tausender", "Hunderter")
+            case 10_000: (gross, klein) = ("Zehntausender", "Tausender")
+            case 100_000: (gross, klein) = ("Hunderttausender", "Zehntausender")
+            default: return nil
+            }
+            let vor = soll == 4 ? "sechs" : "fünf"
+            let nach = soll == 4 ? "Fünf" : "Vier"
+            return Probe(art: .stellenwert,
+                frage: "In einem Beispiel liegen \(vor) \(gross) und zwei \(klein). Nimm sechs \(klein) weg. Tausche dafür einen \(gross) in zehn \(klein). Wie viele ganze \(gross) bleiben?",
+                erklärung: "\(nach) \(gross) bleiben. Nach dem Tausch gibt es zwölf \(klein). Sechs davon gehen weg. Prüfe auch oben, wie viele \(gross) nach dem Tauschen bleiben.",
+                soll: soll == 4 ? 5 : 4)
+        }
 
         /// Eine ähnliche Zahl kann viele Ursachen haben. Die Rückfrage prüft
         /// ausschliesslich eine neue Eingabe an einem kleinen Vergleichsfall.
@@ -208,7 +258,10 @@ public struct Zahlenhilfe: Equatable, Sendable {
             if n == soll { return .passt(gleichung) }
             let s = String(soll.magnitude), e = String(n.magnitude)
             let probe: Probe
-            if n == gegenwert || n == -soll {
+            let gleicheZiffern = e.sorted() == s.sorted() || (e != s && e.filter({ $0 != "0" }) == s.filter({ $0 != "0" }))
+            if n > 0, !gleicheZiffern, let ausgleichsprobe = ausgleich?.probe(n) {
+                probe = ausgleichsprobe
+            } else if n == gegenwert || n == -soll {
                 switch art {
                 case .plus:
                     probe = Probe(art: .auftrag, frage: "Du hast 9 Steine. 3 kommen dazu. Wie viele sind es jetzt?",
@@ -223,7 +276,7 @@ public struct Zahlenhilfe: Equatable, Sendable {
                     probe = Probe(art: .auftrag, frage: "Wie viele ganze Zweiergruppen gibt es bei 7 Steinen?",
                                   erklärung: "Drei Paare verbrauchen 6 Steine. Einer bleibt übrig.", soll: 3)
                 }
-            } else if e.sorted() == s.sorted() || e != s && e.filter({ $0 != "0" }) == s.filter({ $0 != "0" }) {
+            } else if gleicheZiffern {
                 if soll.magnitude < 100 {
                     if soll.magnitude == 13 {
                         probe = Probe(art: .stellenwert, frage: "Ein Zehner und vier Einer. Welche Zahl ist das?",
@@ -239,6 +292,8 @@ public struct Zahlenhilfe: Equatable, Sendable {
                     probe = Probe(art: .stellenwert, frage: "Welchen Wert haben 4 Hunderter, kein Zehner und 6 Einer zusammen?",
                                   erklärung: "400 + 0 + 6 = 406. Auch ohne Zehner braucht es die Null in der Mitte.", soll: 406)
                 }
+            } else if let tausch = tauschprobe(n - soll) {
+                probe = tausch
             } else {
                 switch art {
                 case .plus:
@@ -288,7 +343,7 @@ public struct Zahlenhilfe: Equatable, Sendable {
     }
 
     private func schritt(_ frage: String, _ x: Int, _ op: Art, _ y: Int, _ ziel: Int,
-                         _ tipp: String, _ teil: String, ergänzen: Bool = false) -> Schritt {
+                         _ tipp: String, _ teil: String, ergänzen: Bool = false, ersterAbzug: Int? = nil) -> Schritt {
         let wert = Self.schreiben(ziel)
         let rechnung = ausdruck(x, op, y)
         let gegenwert: Int
@@ -324,8 +379,19 @@ public struct Zahlenhilfe: Equatable, Sendable {
         }
         let hinweis = op == .teilen ? "Es passen \(wert) ganze Gruppen hinein. \(wert) × \(Self.schreiben(y)) = \(Self.schreiben(ziel * y))."
                                     : rechnung + " = " + wert
+        let ausgleich: Ausgleich?
+        if art == .minus, ziel >= 1_000, let ersterAbzug, ersterAbzug > 0, ersterAbzug < a, ersterAbzug != b {
+            ausgleich = Ausgleich(ersterAbzug: ersterAbzug, abzug: b, halt: a - ersterAbzug)
+        } else { ausgleich = nil }
+        // Eine Stelle muss nur dann etwas an die kleineren Stellen abgeben,
+        // wenn der gesamte Rest darunter zum Abziehen nicht reicht.
+        let tauschstellen: [Int]
+        if art == .minus, op == .minus, !ergänzen, x >= 1_000, ziel > 0 {
+            tauschstellen = [10, 100, 1_000, 10_000, 100_000].filter { x % $0 < y % $0 }
+        } else { tauschstellen = [] }
         return Schritt(bild: bild, frage: frage, rechnung: op == .teilen ? "Ganze Gruppen bei \(rechnung)" : rechnung,
-                       strategie: strategie, hilfen: [tipp, teil, hinweis], soll: ziel, art: op, gegenwert: gegenwert)
+                       strategie: strategie, hilfen: [tipp, teil, hinweis], soll: ziel, art: op, gegenwert: gegenwert,
+                       ausgleich: ausgleich, tauschstellen: tauschstellen)
     }
 
     private func direkt() -> Schritt {
@@ -334,7 +400,8 @@ public struct Zahlenhilfe: Equatable, Sendable {
         case .plus: return schritt("Wie gross ist die Summe?", a, art, b, wert,
                                    "Zähle den zweiten Wert zum ersten.", "Beginne bei \(x) und springe um \(y) nach rechts.")
         case .minus: return schritt("Wie gross ist die Differenz?", a, art, b, wert,
-                                     "Achte auf die Reihenfolge.", "Von \(x) geht es um \(y) nach links. Unterhalb von null brauchst du ein Minus.")
+                                     "Achte auf die Reihenfolge.", "Von \(x) geht es um \(y) nach links. Unterhalb von null brauchst du ein Minus.",
+                                     ersterAbzug: rund)
         case .mal: return schritt("Wie viele Punkte sind es zusammen?", a, art, b, wert,
                                    "Gleich grosse Reihen kannst du zusammenzählen.", "Nimm \(x) Reihen mit je \(y) Punkten.")
         case .teilen: return schritt("Wie viele ganze Gruppen passen in \(x)?", a, art, b, wert,
@@ -428,7 +495,8 @@ public struct Zahlenhilfe: Equatable, Sendable {
             "Der erste Sprung ist um \(delta) " + (zuViel ? "zu lang." : "zu kurz.")
         plan.append(schritt("Wie lautet das Ergebnis nach dem Ausgleich?", erstwert, korrektur, zusatz, wert,
             begründung + " " + grund,
-            (korrektur == .minus ? "Ziehe \(Self.schreiben(zusatz)) ab." : "Gib \(Self.schreiben(zusatz)) dazu.") + " So stimmt es wieder mit \(aufgabe) überein."))
+            (korrektur == .minus ? "Ziehe \(Self.schreiben(zusatz)) ab." : "Gib \(Self.schreiben(zusatz)) dazu.") + " So stimmt es wieder mit \(aufgabe) überein.",
+            ersterAbzug: teil))
         return plan
     }
 

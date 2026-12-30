@@ -175,4 +175,81 @@ struct ZahlenhilfeTests {
             }
         }
     }
+
+    private func gegenprobe(_ schritt: Zahlenhilfe.Schritt, _ text: String) throws -> Zahlenhilfe.Probe {
+        var probe: Zahlenhilfe.Probe?
+        if case .abweichung(_, let p) = schritt.prüfen(text) { probe = p }
+        return try #require(probe)
+    }
+
+    @Test func ausgleichFragtNachAbstandOderRichtungDesSprungs() throws {
+        let h = try #require(Zahlenhilfe("9'151 − 2'966"))
+        let fälle: [(Zahlenhilfe.Weg, String, String, String, String, Int, String)] = [
+            (.direkt, "", "3'000", "6’151", "6'117", 2, "rechts"),
+            (.runden, "", "3'000", "006151", "6117", 2, "rechts"),
+            (.selbst, "2'900", "2'900", "6251", "6 317", 8, "links"),
+            (.zerlegen, "", "2'000", "7151", "8117", 8, "links")
+        ]
+        for (weg, teil, sprung, halt, anders, abstand, richtung) in fälle {
+            let s = try #require(h.schritte(weg, eigenerTeil: teil)?.last)
+            let a = try gegenprobe(s, halt)
+            let b = try gegenprobe(s, anders)
+            #expect(a.art == .rechnen && a.frage.contains(sprung))
+            #expect(a.prüfen(String(abstand)) == true && a.prüfen(String(abstand + 1)) == false)
+            #expect(b.art == .auftrag && b.frage.contains("Richtung"))
+            #expect(b.prüfen("45") == true && b.prüfen("44") == false)
+            for probe in [a, b] {
+                #expect(probe.frage.contains("73 − 28") && probe.erklärung.contains(richtung))
+                #expect(probe.erklärung.contains(sprung) && probe.erklärung.contains("2'966"))
+                #expect(!probe.frage.contains("6'185") && !probe.erklärung.contains("6'185"))
+                #expect(probe.prüfen("6185") == false && probe.prüfen("4,5") == nil)
+                #expect(!Lernansage.rechnung(probe.frage).isEmpty)
+            }
+            #expect(s.prüfen("6'185") == .passt(s.rechnung + " = 6'185"))
+        }
+        let direkt = try #require(h.schritte(.direkt)?.first)
+        for n in ["6150", "6152", "6116", "6118", "−6151"] {
+            let p = try gegenprobe(direkt, n)
+            #expect(p.art == .rechnen && p.prüfen("8") == true)
+        }
+        let zeichen = try gegenprobe(direkt, "12'117")
+        let vorzeichen = try gegenprobe(direkt, "−6'185")
+        let vertauscht = try gegenprobe(direkt, "6'581")
+        #expect(zeichen.art == .auftrag && zeichen.prüfen("6") == true && vorzeichen == zeichen)
+        #expect(vertauscht.art == .stellenwert && vertauscht.prüfen("406") == true)
+    }
+
+    @Test func entbuendelnNurAnDerBetroffenenStelleAuchUeberNullen() throws {
+        let h = try #require(Zahlenhilfe("9151-2966"))
+        let direkt = try #require(h.schritte(.direkt)?.first)
+        let runden = try #require(h.schritte(.runden))
+        try #require(runden.count == 3)
+        let gross = try #require(Zahlenhilfe("500000-1")?.schritte(.direkt)?.first)
+        let stellen = [(10, "Zehner", "Einer"), (100, "Hunderter", "Zehner"),
+                       (1_000, "Tausender", "Hunderter"), (10_000, "Zehntausender", "Tausender"),
+                       (100_000, "Hunderttausender", "Zehntausender")]
+        for (s, ziel, anzahl) in [(direkt, 6_185, 3), (runden[1], 34, 3), (gross, 499_999, 5)] {
+            for (stelle, oben, unten) in stellen.prefix(anzahl) {
+                let p = try gegenprobe(s, Zahlenhilfe.schreiben(ziel + stelle))
+                #expect(p.art == .stellenwert && p.frage.contains("einen \(oben) in zehn \(unten)"))
+                #expect(p.prüfen("4") == true && p.prüfen("5") == false)
+                #expect(p.prüfen(String(ziel)) == false && p.prüfen("vier") == nil)
+                #expect(p.erklärung.contains("Vier \(oben)") && p.erklärung.contains("zwölf \(unten)"))
+                for delta in [-1, 1] {
+                    let nachbar = try gegenprobe(s, String(ziel + stelle + delta))
+                    #expect(!nachbar.frage.contains("Tausche"))
+                }
+            }
+            #expect(s.prüfen(String(ziel)) == .passt(s.rechnung + " = " + Zahlenhilfe.schreiben(ziel)))
+        }
+        let klein = try #require(Zahlenhilfe("1000-996")?.schritte(.direkt)?.first)
+        let andere = try gegenprobe(klein, "1'004")
+        #expect(andere.art == .stellenwert && andere.frage.contains("sechs Tausender"))
+        #expect(andere.prüfen("4") == false && andere.prüfen("5") == true)
+        let ohne = try gegenprobe(runden[0], "7151")
+        #expect(ohne.art == .rechnen && ohne.prüfen("8") == true)
+        let plus = try #require(Zahlenhilfe("9151+2966")?.schritte(.direkt)?.first)
+        let unabhängig = try gegenprobe(plus, "13'117")
+        #expect(unabhängig.art == .rechnen && unabhängig.prüfen("13") == true)
+    }
 }

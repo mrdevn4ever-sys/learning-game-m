@@ -118,6 +118,105 @@ struct IndirekteFragenTests {
     private static let anfang = Lernsuche(kanton: .luzern, stufe: 1)
     private static let ende = Lernsuche(kanton: .bern, stufe: 6)
 
+    @Test func medienfragenErstZurWahlDannMitBelegUndGegenbeispiel() throws {
+        let fälle: [(String, Fragefaden.Sicht, String, [String])] = [
+            ("kultur-fakt", .warum, "wahr oder falsch", [
+                "Ist eine Meinung ein Beweis?", "Ist eine Meinung kein Beweis?",
+                "Ist eine Meinung nicht auch ein Beweis?", "Warum ist eine Meinung ein Beweis?",
+                "Stimmt es, dass eine Meinung ein Beweis ist?", "Stimmt es, dass eine Meinung kein Beweis ist?"
+            ]),
+            ("kultur-fakt", .irrtum, "Auch eine Zahl kann falsch sein", [
+                "Ist alles wahr, was man nachzählen kann?", "Stimmt jede Zahl, die man nachzählen kann?",
+                "Ist alles, was ich nachzählen kann, nicht automatisch wahr?",
+                "Stimmt es, dass alles wahr ist, was man nachzählen kann?"
+            ]),
+            ("kultur-bildausschnitt", .warum, "wichtiger Teil der Szene", [
+                "Kann ein echter Bildausschnitt täuschen?", "Kann ein echter Bildausschnitt nicht täuschen?",
+                "Kann ein echtes Foto durch den Ausschnitt täuschen?",
+                "Stimmt es, dass ein echter Bildausschnitt nie täuschen kann?"
+            ]),
+            ("kultur-bildausschnitt", .irrtum, "Neben der Bank könnten Kinder spielen", [
+                "Ist der Spielplatz leer, wenn die Bank auf dem Foto leer ist?",
+                "Beweist eine leere Bank auf dem Foto, dass der Spielplatz leer ist?",
+                "Ist auf dem Spielplatz niemand, wenn das Foto nur eine leere Bank zeigt?"
+            ]),
+            ("kultur-klickkoeder", .warum, "von wem die Nachricht kommt", [
+                "Warum machen Klickköder neugierig?", "Wie machen Klickköder neugierig?",
+                "Warum macht Clickbait neugierig?", "Warum machen manche Schlagzeilen neugierig?"
+            ]),
+            ("kultur-klickkoeder", .irrtum, "mehr versprechen, als der Text hält", [
+                "Hält ein aufregender Titel immer, was er verspricht?",
+                "Hält ein aufregender Titel nicht immer, was er verspricht?",
+                "Muss im Text etwas Unglaubliches stehen, wenn der Titel aufregend klingt?"
+            ])
+        ]
+        var gesehen = Set<String>()
+        for (id, sicht, merkmal, fragen) in fälle {
+            let karte = try #require(Wissensbibliothek.nachID[id])
+            let ziel = Fragefaden(karte, sicht: sicht)
+            let vorlage = sicht == .warum ? karte.frage : karte.irrtum
+            #expect(ziel.vorschlag.contains(vorlage) && ziel.text.contains(merkmal))
+            #expect(ziel.quelle == karte.herkunft && ziel.quellenfenster?.text == karte.beleg)
+            for suche in [Self.anfang, Self.ende] {
+                let alt = try #require(suche.auskunft("Hat die Schweiz 26 Kantone?").faden)
+                #expect(suche.auskunft(vorlage).faden == ziel)
+                for frage in fragen {
+                    gesehen.insert(frage)
+                    let fund = suche.auskunft(frage, nach: alt)
+                    #expect(fund.faden == nil && !fund.fortsetzung && fund.antwort == .unbekannt, "\(frage)")
+                    #expect(fund.lesefragen.isEmpty && fund.vergleich == nil && fund.bild == nil)
+                    #expect(fund.sprache.isEmpty && fund.sachwissen.isEmpty && fund.stellen.isEmpty)
+                    #expect(fund.vorschläge == [ziel], "\(frage)")
+                    #expect(suche.auskunft("Bitte, " + frage).vorschläge == [ziel])
+                }
+                let stelle = try #require(suche.auskunft("Wo steht das?", nach: ziel).faden)
+                #expect(stelle.karte == karte && stelle.text.contains(karte.beleg))
+                let beispiel = try #require(suche.auskunft("Sag es anders", nach: ziel).faden)
+                #expect(beispiel.karte == karte && beispiel.text == karte.anders)
+            }
+        }
+        #expect(gesehen.count == 24)
+    }
+
+    @Test func medienfrageVomHausblattBleibtEineWahlImPassendenProfil() throws {
+        for ort in Reisekanton.allCases {
+            for klasse in 1...6 {
+                let suche = Lernsuche(kanton: ort, stufe: klasse)
+                var blatt = Hausblatt(kanton: ort, klasse: klasse)
+                blatt.auftrag = "Ist eine Meinung nicht auch ein Beweis, bitte?"
+                let fund = try #require(Lernsuche.Hausfund(blatt, in: suche))
+                let wahl = try #require(fund.öffnen(ort, klasse))
+                #expect(wahl.faden == nil && wahl.vorschläge.count == 1)
+                #expect(wahl.vorschläge.first?.vorschlag == "Warum ist eine Meinung kein Beweis?")
+                #expect(fund.öffnen(ort, klasse == 1 ? 2 : 1) == nil)
+                #expect(fund.öffnen(ort == .bern ? .luzern : .bern, klasse) == nil)
+            }
+        }
+    }
+
+    @Test func keinUrteilBeiAndererBehauptungOderWarnsignal() throws {
+        let suche = Self.ende
+        let alt = try #require(suche.auskunft("Warum ist eine Meinung kein Beweis?").faden)
+        for text in ["Ist eine Meinung ein Beweis für einen Unfall?",
+                     "Ist eine Meinung kein Beweis? Was ist ein Foto?",
+                     "Ist eine Meinung nicht kein Beweis?", "Sind alle Meinungen falsch?",
+                     "Kann ein echter Bildausschnitt nie lügen?", "Sind Fotos immer gefälscht?",
+                     "Ist der Spielplatz leer, wenn die Bank auf dem Foto besetzt ist?",
+                     "Ist jeder Klickköder eine Lüge?", "Hält mein Titel immer, was er verspricht?",
+                     "Ist eine Meinung ein Beweis, bitte, bitte?"] {
+            let fund = suche.auskunft(text, nach: alt)
+            #expect(fund.faden?.karte == nil && !fund.fortsetzung, "\(text)")
+            #expect(fund.vorschläge.isEmpty && fund.lesefragen.isEmpty, "\(text)")
+        }
+        let basis = "Kann ein echter Bildausschnitt nicht täuschen?"
+        for (zusatz, erwartet) in [(" Ich habe Angst.", Lernsuche.Ergebnis.hilfe), (" a@b.ch", .persönlich),
+                                   (" Heute?", .zeitabhängig), (String(repeating: " ", count: 161), .zuLang)] {
+            let fund = suche.auskunft(basis + zusatz, nach: alt)
+            #expect(fund.antwort == erwartet && fund.faden == nil && !fund.fortsetzung)
+            #expect(fund.vorschläge.isEmpty && fund.lesefragen.isEmpty)
+        }
+    }
+
     @Test func nebenformenBleibenBeiDerselbenKarteSichtUndQuelle() throws {
         let karten = Wissensbibliothek.karten
         #expect(Set(Wissenskarte.indirekt.keys) == Set(karten.map(\.id)))

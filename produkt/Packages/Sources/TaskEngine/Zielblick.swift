@@ -29,6 +29,7 @@ public struct Zielblick: Identifiable, Sendable, Equatable {
     public var daheim: Familienübung? { Familienübung.finden(id) }
     public let letzte: Zielweg.Beobachtung?
     public let eingetippt: Zielweg.Beobachtung?
+    public let vomSchreibblatt: Zielweg.Beobachtung?
     public let anwendung: Zielweg.Beobachtung?
     public let zusatz: Zielprobe?
     public let eigeneAngabe: Zielweg.Beobachtung?
@@ -56,6 +57,46 @@ public struct Zielblick: Identifiable, Sendable, Equatable {
         case 3: "Du hast drei verschiedene Aufgaben ausprobiert."
         default: "Du hast alle vier Aufgaben ausprobiert."
         }
+    }
+
+    /// Eine eigene Angabe bezieht sich nur auf den genannten Auftrag.
+    /// Für den zweiten Auftrag muss auch die Ausgangsfrage sichtbar sein.
+    public struct Gespräch: Identifiable, Sendable, Equatable {
+        public let id, titel, angabe, aufgabe, rat: String
+        public var vorlesen: String {
+            [titel, "Eigene Angabe. " + angabe, aufgabe, rat].joined(separator: " ")
+        }
+    }
+
+    public var gespräche: [Gespräch] {
+        var liste = [Gespräch]()
+        if let b = kurz, let eindruck = b.eindruck {
+            let rat: String
+            switch eindruck {
+            case .unsicher:
+                rat = "Fragt, was an der zweiten Aufgabe schon klar ist. Probiert dann gemeinsam einen Schritt."
+            case .versucht:
+                rat = "Lasst euch den ersten Versuch zeigen. Was hat sich von der ersten zur zweiten Aufgabe geändert?"
+            case .erklärt:
+                rat = "Erzählt den Weg mit eigenen Worten nach. Lasst das Kind ergänzen, was ihr ausgelassen habt."
+            }
+            liste.append(Gespräch(id: "kurz", titel: "Kurzaufgabe · Zweiter Auftrag", angabe: eindruck.text,
+                aufgabe: b.frage.frage + "\n" + b.frage.zeigen, rat: rat))
+        }
+        if let b = tagesangabe, let angabe = b.angabe {
+            let rat: String
+            switch angabe {
+            case .unsicher:
+                rat = "Lest den Auftrag zusammen. Lasst das Kind zeigen, wo es unsicher war. Klärt nur diese Stelle."
+            case .üben:
+                rat = "Probiert den Auftrag noch einmal. Lasst das Kind wählen, bei welchem Schritt es Hilfe möchte."
+            case .erklärt:
+                rat = "Tauscht die Rollen. Das Kind erklärt den Weg und ihr probiert ihn aus. Wo müsst ihr nachfragen?"
+            }
+            liste.append(Gespräch(id: "tag", titel: "Tagesziel · " + b.id.art.titel, angabe: angabe.text,
+                aufgabe: b.aufgabe, rat: rat))
+        }
+        return liste
     }
 
     /// Jeweils nur das jüngste Blatt berücksichtigen. Eine alte
@@ -154,8 +195,13 @@ public extension Lernreise {
                 if case .tastatur = b.eingabe { return !b.versuch.hilfe }
                 return false
             }
+            let blatt = reihe.last { b in
+                if case .schreibblattV1 = b.eingabe { return !b.versuch.hilfe }
+                return false
+            }
             let angabe = letzteAngaben[ziel.id].flatMap { id in reihe.last { $0.id == id } }
             return Zielblick(ziel: ziel, kanton: kanton, letzte: reihe.last, eingetippt: eigen,
+                vomSchreibblatt: blatt,
                 anwendung: reihe.last { $0.id.teil == .anwenden },
                 zusatz: reihe.last.flatMap { zieljournal.probe($0.id) },
                 eigeneAngabe: angabe,

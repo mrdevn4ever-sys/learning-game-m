@@ -1095,8 +1095,17 @@ private struct Familienkarte: View {
                 } else {
                     Text("Bisher keine bestätigte Tastatureingabe ohne geöffnete Hilfe.")
                 }
+                if let blatt = blick.vomSchreibblatt {
+                    if blatt.id == b.id {
+                        Text("Diese Zahl wurde ohne vermerkte Hilfe vom Schreibblatt übernommen.").font(.subheadline.bold())
+                    } else {
+                        beobachtung("Zuletzt ohne vermerkte Hilfe vom Schreibblatt übernommen", blatt)
+                    }
+                    Text("Ob das Kind mit dem Finger, dem Stift oder den Zifferntasten gearbeitet hat, bleibt offen.")
+                        .font(.callout).accessibilityIdentifier("familie-schreibblatt")
+                }
                 if let transfer = blick.anwendung {
-                    if transfer.id != b.id && transfer.id != blick.eingetippt?.id {
+                    if transfer.id != b.id && transfer.id != blick.eingetippt?.id && transfer.id != blick.vomSchreibblatt?.id {
                         beobachtung("Letzte Aufgabe in neuer Situation", transfer)
                     }
                 } else {
@@ -1116,6 +1125,7 @@ private struct Familienkarte: View {
             }
             Text("Andere Hilfen sind unbekannt. Eine passende Antwort zeigt noch nicht, ob das Kind den Weg selbst erklären oder vormachen kann.")
                 .font(.callout).foregroundStyle(.secondary)
+            gespräche
             daheim
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1129,7 +1139,7 @@ private struct Familienkarte: View {
             Text("Zur Abgabe · " + b.id.teil.titel + " · Versuch \(b.id.nummer)").font(.callout)
             datum(b.zeit)
         } else {
-            Text("Das Kind hat keine eigene Einschätzung angegeben.")
+            Text("Zum Übungsweg liegt keine eigene Einschätzung vor.")
         }
     }
 
@@ -1159,6 +1169,25 @@ private struct Familienkarte: View {
                     Text(blatt.ergebnis ?? (blatt.ausgelassen ? "Ausgelassen" : "Noch offen"))
                     Text(blatt.hilfetext).font(.callout)
                 }.padding(.vertical, 8)
+            }
+        }
+    }
+
+    @ViewBuilder private var gespräche: some View {
+        let liste = blick.gespräche
+        if !liste.isEmpty {
+            Text("Eigene Angaben des Kindes").font(.headline)
+            Text("Die App hat diese Angaben nicht überprüft.").font(.callout)
+            ForEach(liste) { g in
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(g.titel).font(.subheadline.bold())
+                    Text("«" + g.angabe + "»")
+                    Text(g.aufgabe)
+                    Text(g.rat).font(.callout.bold()).accessibilityIdentifier("familie-rat-" + g.id)
+                    Zielton(text: g.vorlesen, fach: blick.ziel.fach, freigegeben: true,
+                            kennung: "familie-ton-" + g.id, bezeichnung: g.titel) {}
+                }
+                .padding(.vertical, 6)
             }
         }
     }

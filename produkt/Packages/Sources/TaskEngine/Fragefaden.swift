@@ -312,6 +312,48 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         return nil
     }
 
+    // «Ist eine Meinung kein Beweis?» kann eine Bitte um Bestätigung
+    // oder ein Einwand sein. Nur die passende Frage der Karte anbieten.
+    // Nie ein Ja oder Nein auf die umformulierte Behauptung übertragen.
+    private static func medienvorschlag(_ text: String) -> Fragefaden? {
+        let id: String
+        let sicht: Fragefaden.Sicht
+        switch Quellenweg.anfrage(text) {
+        case "ist eine meinung ein beweis", "ist eine meinung kein beweis",
+             "ist eine meinung nicht auch ein beweis", "warum ist eine meinung ein beweis",
+             "stimmt es, dass eine meinung ein beweis ist", "stimmt es, dass eine meinung kein beweis ist":
+            id = "kultur-fakt"
+            sicht = .warum
+        case "ist alles wahr, was man nachzählen kann", "stimmt jede zahl, die man nachzählen kann",
+             "ist alles, was ich nachzählen kann, nicht automatisch wahr",
+             "stimmt es, dass alles wahr ist, was man nachzählen kann":
+            id = "kultur-fakt"
+            sicht = .irrtum
+        case "kann ein echter bildausschnitt täuschen", "kann ein echter bildausschnitt nicht täuschen",
+             "kann ein echtes foto durch den ausschnitt täuschen",
+             "stimmt es, dass ein echter bildausschnitt nie täuschen kann":
+            id = "kultur-bildausschnitt"
+            sicht = .warum
+        case "ist der spielplatz leer, wenn die bank auf dem foto leer ist",
+             "beweist eine leere bank auf dem foto, dass der spielplatz leer ist",
+             "ist auf dem spielplatz niemand, wenn das foto nur eine leere bank zeigt":
+            id = "kultur-bildausschnitt"
+            sicht = .irrtum
+        case "warum machen klickköder neugierig", "wie machen klickköder neugierig",
+             "warum macht clickbait neugierig", "warum machen manche schlagzeilen neugierig":
+            id = "kultur-klickkoeder"
+            sicht = .warum
+        case "hält ein aufregender titel immer, was er verspricht",
+             "hält ein aufregender titel nicht immer, was er verspricht",
+             "muss im text etwas unglaubliches stehen, wenn der titel aufregend klingt":
+            id = "kultur-klickkoeder"
+            sicht = .irrtum
+        default: return nil
+        }
+        guard let karte = Wissensbibliothek.nachID[id] else { return nil }
+        return Fragefaden(karte, sicht: sicht)
+    }
+
     static func suche(_ text: String, ähnlich: Bool) -> (funde: [Fragefaden], fragen: [Fragefaden]) {
         guard text.utf8.count <= 600, text.count <= 160,
               text.allSatisfy({ $0.isLetter || $0.isWhitespace || $0.isNumber || "?!.,-«»’'/„“”\"".contains($0) })
@@ -333,7 +375,10 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
             }
             return (wert, [])
         }
-        if teile.count > 1 { return ([], vertippt(teile)) }
+        if teile.count > 1 {
+            if let vorschlag = medienvorschlag(text) { return ([], [vorschlag]) }
+            return ([], vertippt(teile))
+        }
         guard ähnlich, (4...32).contains(satz.count) else { return ([], []) }
         return ([], Wissensbibliothek.karten.filter { k in
             k.begriffe.contains { wort in
