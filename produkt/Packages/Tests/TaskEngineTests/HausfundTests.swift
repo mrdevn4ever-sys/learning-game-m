@@ -64,19 +64,40 @@ struct HausfundTests {
     }
 
     @Test func nurKatalogdatenImPassendenProfil() throws {
+        var b = try kataloginhaltUndZugriff()
+        #expect(keinFund(b, in: Lernsuche(kanton: .bern, stufe: 3)))
+        #expect(keinFund(b, in: Lernsuche(kanton: .luzern, stufe: 4)))
+        b.weg = "Meine Adresse"
+        #expect(keinFund(b, in: Self.lu))
+        unzulässigeAufträge()
+    }
+
+    // Die grossen Auskunftswerte sollen nicht für alle Prüfschritte
+    // gleichzeitig im Stackframe des Swift-Tests liegen.
+    private func kataloginhaltUndZugriff() throws -> Hausblatt {
         var b = blatt("Mond")
         let fund = try #require(Lernsuche.Hausfund(b, in: Self.lu))
         b.auftrag = "Bitte erkläre mir Mond"
         b.weg = "Meine Idee zum ersten Bild"
         b.fassung = "Ein anderer Weg"
         b.skizze = Data([1, 2, 3])
-        #expect(fund == Lernsuche.Hausfund(b, in: Self.lu))
+        let unverändert = fund == Lernsuche.Hausfund(b, in: Self.lu)
+        #expect(unverändert)
+        zugriff(fund)
+        return b
+    }
+
+    private func zugriff(_ fund: Lernsuche.Hausfund) {
         #expect(fund.öffnen(.luzern, 3)?.antwort == .unbekannt)
-        #expect(fund.öffnen(.bern, 3) == nil && fund.öffnen(.luzern, 4) == nil)
-        #expect(Lernsuche.Hausfund(b, in: Lernsuche(kanton: .bern, stufe: 3)) == nil)
-        #expect(Lernsuche.Hausfund(b, in: Lernsuche(kanton: .luzern, stufe: 4)) == nil)
-        b.weg = "Meine Adresse"
-        #expect(Lernsuche.Hausfund(b, in: Self.lu) == nil)
+        #expect(fund.öffnen(.bern, 3) == nil)
+        #expect(fund.öffnen(.luzern, 4) == nil)
+    }
+
+    private func keinFund(_ b: Hausblatt, in suche: Lernsuche) -> Bool {
+        Lernsuche.Hausfund(b, in: suche) == nil
+    }
+
+    private func unzulässigeAufträge() {
         for text in ["", "Mein Name ist Mond", "Mond heute", "ich habe Angst", "8 + 3",
                      "zzzzzzzzzzzzzz", String(repeating: "Mond ", count: 34)] {
             #expect(Lernsuche.Hausfund(blatt(text), in: Self.lu) == nil, "\(text)")
