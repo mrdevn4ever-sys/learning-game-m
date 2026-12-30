@@ -648,8 +648,10 @@ struct LernlektionView: View {
                 Sprachkarten(wörter: Wortschatz.für(lektion.id), fach: lektion.fach,
                              ton: lernstimmen, sprung: $wortSprung)
                     .id(lektion.id + "-wortschatz")
+                Hörauftrag(satz: satz, ton: lernstimmen)
+                    .id(lektion.id + "-hoerauftrag")
                 if let stimme {
-                    Text("Was verstehst du? Hör den Satz noch einmal oder lies mit.")
+                    Text("Höre so oft du möchtest oder lies mit. Vergleiche danach mit der Übersetzung.")
                     Button("Auf " + lektion.fach.titel + " hören") {
                         guard phase == .active else { return }
                         wiedergabeFehlt = false
@@ -1534,6 +1536,46 @@ struct Lernstimmen {
         } else if geprüft {
             Text(fach.titel + " · Keine Stimme verfügbar. Du kannst mitlesen.").font(.callout)
         }
+    }
+}
+
+@MainActor
+private struct Hörauftrag: View {
+    let satz: Sprachbeispiel
+    let ton: Lernstimmen
+    @Environment(\.scenePhase) private var phase
+    @State private var offen = false
+    @AccessibilityFocusState private var fokus: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(satz.auftrag).font(.title3).lineSpacing(5)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("hoerauftrag-frage")
+            ton.deutsch("Frage hören", satz.auftrag, id: "hoerauftrag-frage")
+            Button(offen ? "Hörtipp zudecken" : "Hörtipp öffnen") {
+                guard phase == .active else { return }
+                ton.stoppen()
+                offen.toggle()
+            }
+            .buttonStyle(.bordered).frame(minHeight: 44)
+            .accessibilityFocused($fokus, equals: "taste")
+            .accessibilityIdentifier("hoerauftrag-taste")
+            if offen {
+                Text(satz.hinweis).font(.body).lineSpacing(5)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityFocused($fokus, equals: "tipp")
+                    .accessibilityIdentifier("hoerauftrag-tipp")
+                ton.deutsch("Hörtipp hören", satz.hinweis, id: "hoerauftrag-tipp")
+            }
+        }
+        .onChange(of: offen) {
+            if phase == .active { fokus = offen ? "tipp" : "taste" }
+        }
+        .onChange(of: phase) {
+            if phase != .active { offen = false; fokus = nil }
+        }
+        .onDisappear { offen = false; fokus = nil }
     }
 }
 

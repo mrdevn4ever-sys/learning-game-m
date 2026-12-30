@@ -285,19 +285,41 @@ struct LernmaterialTests {
     }
 
     @Test func hoerbeispieleInBeidenFremdsprachenSindVollstaendig() throws {
-        var sätze = Set<String>()
+        var sätze = Set<String>(), aufträge = Set<String>(), hinweise = Set<String>()
         for fach in [Reisefach.englisch, .franzoesisch] {
             let ort = fach == .englisch ? Reisekanton.luzern : Reisekanton.bern
             for stufe in 3...6 {
                 for l in Lernmaterial.themen(fach: fach, stufe: stufe, kanton: ort) {
                     let satz = try #require(Sprachbeispiel.beispiel(id: l.id))
                     #expect(sätze.insert(satz.original).inserted)
+                    #expect(aufträge.insert(satz.auftrag).inserted)
+                    #expect(hinweise.insert(satz.hinweis).inserted)
+                    #expect(satz.auftrag.hasSuffix("?") && satz.hinweis.hasSuffix("."))
+                    for text in [satz.auftrag, satz.hinweis] {
+                        #expect(!text.contains(satz.original) && !text.contains(satz.deutsch))
+                        #expect((18...140).contains(text.count))
+                    }
+                    if l.id == "englisch-3-farbe-v1" {
+                        #expect(l.beispiel.contains("A red ball") && l.beispiel.contains("A blue bag"))
+                        #expect(satz.original.contains("a red ball") && satz.deutsch.contains("roter Ball"))
+                        #expect(!satz.auftrag.contains("rot") && !satz.hinweis.contains("rot"))
+                    }
+                    if l.id == "franzoesisch-5-menge-v1" {
+                        for wort in ["«Six» heisst sechs", "«seize» sechzehn", "«dix-sept» siebzehn"] {
+                            #expect(l.wissen.contains(wort))
+                        }
+                        #expect(satz.original.contains("seize livres, six sacs et dix-sept crayons"))
+                        #expect(satz.deutsch.contains("sechzehn Bücher, sechs Taschen und siebzehn Stifte"))
+                        for zahl in ["sechs", "siebzehn", "seize", "dix-sept"] {
+                            #expect(!satz.auftrag.contains(zahl) && !satz.hinweis.contains(zahl))
+                        }
+                    }
                     #expect(!satz.deutsch.isEmpty && satz.original != satz.deutsch)
                     #expect(satz.original != l.versuchen && satz.original != l.anwenden)
                 }
             }
         }
-        #expect(sätze.count == 48)
+        #expect(sätze.count == 48 && aufträge.count == 48 && hinweise.count == 48)
         #expect(Sprachbeispiel.beispiel(id: "deutsch-1-reim-v1") == nil)
     }
 
