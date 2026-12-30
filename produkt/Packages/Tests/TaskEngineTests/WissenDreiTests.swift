@@ -275,4 +275,90 @@ struct WissenDreiTests {
         #expect(!fremd && b.offen.isEmpty)
         #expect(a.start == "luzern-nadelwehr" && a.offen == ["luzern"])
     }
+
+    @Test func ganzeWortfragenOeffnenNurDieBelegteKurzfassung() {
+        let karten = Wissenskarte.begriffskarten
+        #expect(karten.count == 203 && Set(karten.values.map(\.id)).count == 91)
+        let suche = Lernsuche(kanton: .luzern, stufe: 1)
+        for (wort, karte) in karten {
+            let a = suche.auskunft("Was bedeutet das Wort «\(wort)»?")
+            #expect(a.faden == Fragefaden(karte), "\(wort)")
+            #expect(a.faden?.text == karte.kurz && a.faden?.quelle == karte.herkunft)
+            #expect(a.vorschläge.isEmpty && a.stellen.isEmpty && a.bild == nil && !a.fortsetzung)
+        }
+    }
+
+    @Test func erklaerbittenUndHausfragenBehaltenDasRichtigeThema() throws {
+        for suche in [Lernsuche(kanton: .luzern, stufe: 1), Lernsuche(kanton: .bern, stufe: 6)] {
+            for (satz, id, beleg) in [
+                ("Kannst du mir bitte den Begriff „Radius“ erklären?", "rund-radius", "Mittelpunkt"),
+                ("Was ist mit Verdunstung gemeint?", "natur-verdunstung", "Dampf"),
+                ("Ich verstehe das Wort «Magma» nicht.", "erde-vulkan", "Erdinneren"),
+                ("Was versteht man unter dem Begriff relative Häufigkeit?", "daten-anteil", "Anteil"),
+                ("Erklär mir das Wort Ja-Nein-Frage bitte!", "satz-frage", "Verb"),
+                ("Was meint man mit Teiler?", "zahlreihe-teiler", "ohne Rest")
+            ] {
+                let f = try #require(suche.auskunft(satz).faden)
+                #expect(f.karte?.id == id && f.text.contains(beleg))
+                #expect(suche.auskunft("Warum?", nach: f).faden == f.wechseln(.warum))
+            }
+        }
+        var blatt = Hausblatt(kanton: .bern, klasse: 6)
+        let suche = Lernsuche(kanton: .bern, stufe: 6)
+        blatt.auftrag = "Was ist mit Verdunstung gemeint?"
+        let haus = try #require(Lernsuche.Hausfund(blatt, in: suche))
+        #expect(haus.öffnen(.bern, 6)?.faden?.karte?.id == "natur-verdunstung")
+        #expect(haus.öffnen(.bern, 5) == nil && haus.öffnen(.luzern, 6) == nil)
+    }
+
+    @Test func wortfragenZeigenDieVerschiedenenBedeutungen() {
+        for stufe in [1, 6] {
+            let suche = Lernsuche(kanton: .bern, stufe: stufe)
+            let echo = Lernstation.sachwissen.filter { $0.begriff == "Echo" }
+                .sorted { (abs(stufe - $0.klasse), $0.code) < (abs(stufe - $1.klasse), $1.code) }
+            let codes = Set(echo.map(\.code))
+            #expect(codes.contains("MU.1.A.1.a") && codes.contains("NMG.4.2.d"))
+            let satz = "Was ist mit «Echo» gemeint?"
+            let antwort = suche.auskunft(satz)
+            #expect(antwort.faden == nil && antwort.sachwissen == echo)
+            #expect(suche.sachbegriffe(satz) == echo)
+            let tropfen = suche.auskunft("Was heisst der Begriff Kondensation?")
+            #expect(tropfen.faden?.karte?.id == "natur-kondensation")
+            #expect(tropfen.sachwissen.contains { $0.code == "NMG.2.2.f" })
+            let teilen = suche.auskunft("Was heisst das Wort «teilen»?")
+            #expect(teilen.faden == nil)
+            if case .nachfragen(let wahl) = teilen.antwort {
+                #expect(wahl.map(\.lektion.fach) == [.mathematik, .bne, .informatik])
+            } else { Issue.record("Die Lesarten von teilen fehlen.") }
+            for (wort, beleg) in [("Znüni", "Vormittag"), ("Billett", "Fahrkarte"), ("Guetzli", "Keks"),
+                                  ("Velo", "Fahrrad"), ("Retourgeld", "zurück"), ("Rückgeld", "zurück"),
+                                  ("Wechselgeld", "zurück")] {
+                let alltag = suche.auskunft("Ich verstehe das Wort «\(wort)» nicht.")
+                #expect(alltag.faden?.text.contains(beleg) == true)
+                #expect(alltag.faden == suche.auskunft("Was bedeutet \(wort)?").faden)
+            }
+        }
+    }
+
+    @Test func begriffsfragenLassenKeineZusaetzeUnterDenTischFallen() throws {
+        let suche = Lernsuche(kanton: .luzern, stufe: 3)
+        let vorher = try #require(suche.auskunft("Radius").faden)
+        for (satz, ziel) in [
+            ("Was bedeutet das Wort «Raduis»?", Lernsuche.Ergebnis.unbekannt),
+            ("Was bedeutet das Wort «Radius» oder «Durchmesser»?", .unbekannt),
+            ("Ich verstehe den Begriff kein Radius nicht.", .unbekannt),
+            ("Was ist mit -1 Primzahl gemeint?", .unbekannt),
+            ("Was ist mit Marsstaub gemeint?", .unbekannt),
+            ("Was bedeutet das Wort Radius heute?", .zeitabhängig),
+            ("Was bedeutet das Wort Radius? Ich habe Angst.", .hilfe),
+            ("Was bedeutet das Wort Echo? a@example.org", .persönlich),
+            ("Was bedeutet das Wort Echo? Ich wohne", .persönlich)
+        ] {
+            let a = suche.auskunft(satz, nach: vorher)
+            #expect(a.antwort == ziel && a.faden == nil && !a.fortsetzung, "\(satz)")
+            #expect(a.sachwissen.isEmpty && a.stellen.isEmpty && a.sprache.isEmpty)
+            #expect(a.vorschläge.isEmpty && a.bild == nil && a.vergleich == nil && a.lesefragen.isEmpty)
+            #expect(suche.sachbegriffe(satz).isEmpty)
+        }
+    }
 }

@@ -238,3 +238,86 @@ public struct Werkstattpraxis: Equatable, Sendable {
             bewegung: true)
     ]
 }
+
+extension Werkstattpraxis {
+    /// Die Karten werden vor jeder Runde gemischt. Nur der bestätigte
+    /// Wortlaut der aktuellen Karte bestimmt die Gegenfrage. Ein Werkstück
+    /// oder die Ursache einer abweichenden Wahl wird damit nicht beurteilt.
+    static func technikImpuls(_ thema: Lernkompass.Thema) -> String? {
+        let a = thema.letzte
+        let k = a.karte
+        guard k.fach == .technik, karten[k.id] != nil,
+              let paar = Fachaufgaben.nachID[k.id], paar.lektion == thema.lektion,
+              k.stufe == paar.karte.stufe, k.frage == paar.karte.frage,
+              k.tipp == paar.karte.tipp, k.grund == paar.karte.grund,
+              k.antworten.indices.contains(a.wahl), k.antworten.indices.contains(k.richtig),
+              k.antworten.count == paar.karte.antworten.count,
+              Set(k.antworten) == Set(paar.karte.antworten),
+              k.antworten[k.richtig] == paar.karte.antworten[paar.karte.richtig] else { return nil }
+
+        if a.passt {
+            // Der Abstand endet bei der ersten Anzeige, auch wenn das Kind
+            // die Karte erst Tage danach bestätigt. Keine neue Merkfrist.
+            guard !a.mitTipp, thema.begegnung == .gleicheFrage,
+                  let abstand = thema.abstand, abstand >= 86_400 else { return nil }
+            switch k.id {
+            case "technik-3-messen-v2":
+                return "Ein Haarband soll sich dehnen und danach wieder gleich lang sein. Wann misst du seine Länge?"
+            case "technik-3-modell-v2":
+                return "Vergleiche zwei Papierbrücken mit verschieden hohen Rändern. Wie misst du bei jeder, wie weit die Mitte sinkt?"
+            case "technik-5-muster-v2":
+                return "Lege vier Quadrate mit dem Pfeil nach oben auf ein Raster mit drei mal drei Feldern. Wie bleibt die rechte Spalte frei?"
+            case "technik-5-massstab-v2":
+                return "Eine Modellbank wackelt. Wie vergleichst du eine und zwei Stecklaschen bei gleicher Sitzfläche?"
+            case "technik-6-verbrauch-v2":
+                return "Drei Papierstreifen sind je 12 cm lang. Die Reihe soll 30 cm lang werden. Wie breit ist jede der zwei gleichen Überlappungen?"
+            default: return nil
+            }
+        }
+
+        let wieder = thema.gleicheAbweichung
+        switch (k.id, k.antworten[a.wahl]) {
+        case ("technik-3-messen-v2", "Band B"):
+            return wieder
+                ? "Fahre mit dem Finger eine Schlaufe nach. Wo müsste sich das steife Band B biegen?"
+                : "Band B ist steif. Wie bringst du die beiden Enden zu einer Schlaufe zusammen?"
+        case ("technik-3-messen-v2", "Band C"):
+            return wieder
+                ? "Zeichne einen Strich beim Ende von Band C. Wo liegt das Ende, während du leicht ziehst?"
+                : "Band C wird beim Ziehen länger. Was passiert dabei mit der Grösse der Schlaufe?"
+        case ("technik-3-modell-v2", "Die flache bekommt zwei Knöpfe, die gefaltete einen."):
+            return wieder
+                ? "Zeichne dieselbe flache Brücke einmal mit einem und einmal mit zwei Knöpfen. Was ändert sich schon ohne Falte?"
+                : "Auf einer Brücke liegen zwei Knöpfe, auf der anderen einer. Was ändert sich ausser der Faltung?"
+        case ("technik-3-modell-v2", "Unter die gefaltete stelle ich eine zusätzliche Stütze."):
+            return wieder
+                ? "Zeichne die gefaltete Brücke mit und ohne die zusätzliche Stütze. Wo hängt das Papier jeweils frei?"
+                : "Welche Stelle der gefalteten Brücke trägt die zusätzliche Stütze mit?"
+        case ("technik-5-muster-v2", "Ein Quadrat in jede Ecke, ein Pfeil nach unten"):
+            return wieder
+                ? "Zeichne die vier Pfeile so wie gewählt in die Ecken. Drehe den Pfeil nach oben, der nach unten zeigt. Welche Reihe bleibt frei?"
+                : "Die mittlere Reihe bleibt frei. Zeigen auch alle vier Pfeile in die verlangte Richtung?"
+        case ("technik-5-muster-v2", "Je ein Quadrat in der Mitte jeder Seite, alle Pfeile nach oben"):
+            return wieder
+                ? "Markiere die vier Seitenmitten im Raster. Zähle die freien Felder in jeder Zeile einzeln. Wo findest du drei nebeneinander?"
+                : "Die Pfeile zeigen nach oben. Kannst du eine ganze Zeile nachfahren, ohne ein belegtes Feld zu berühren?"
+        case ("technik-5-massstab-v2", "Wie viele Erwachsene die echte Bank trägt"):
+            return wieder
+                ? "Zeichne eine Stecklasche vor und nach dem Herausziehen. Was siehst du am Modell? Was bleibt über das Gewicht auf der echten Bank offen?"
+                : "Woran erkennst du, ob die Lasche heil bleibt? Was weisst du damit über die Tragkraft der echten Bank?"
+        case ("technik-5-massstab-v2", "Wie lange die echte Bank im Regen hält"):
+            return wieder
+                ? "Stell dir eine Stecklasche aus Papier und eine gleich grosse aus Metall vor. Was könnte im Regen unterschiedlich sein?"
+                : "Welche Angaben zum Material der echten Bank fehlen dir, um die Wirkung von Regen zu beurteilen?"
+        case ("technik-6-verbrauch-v2", "Zweimal 20 cm, weil die Überlappung die Länge nicht ändert"):
+            return wieder
+                ? "Markiere 40 cm auf Papier. Lege zwei Streifen von je 20 cm aneinander. Welches Stück fehlt, sobald sich die Enden um 4 cm überlappen?"
+                : "Zwei Stücke von je 20 cm reichen genau bis 40 cm, wenn sie aneinanderstossen. Was ändert sich beim Überlappen?"
+        case ("technik-6-verbrauch-v2", "Zweimal 24 cm, weil jedes Ende 4 cm zusätzlich braucht"):
+            return wieder
+                ? "Zeichne zwei Streifen von je 24 cm mit 4 cm Überlappung. Fahre die Reihe nur einmal ab. Wo berührst du beide Streifen zugleich?"
+                : "Wie viele doppelte Abschnitte entstehen, wenn du die zwei Enden an einer Stelle übereinanderlegst?"
+        default: return nil
+        }
+    }
+}

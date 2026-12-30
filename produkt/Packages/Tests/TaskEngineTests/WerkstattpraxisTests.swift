@@ -195,4 +195,153 @@ struct WerkstattpraxisTests {
         }
         #expect(grund.contains("Last in der Mitte") && !grund.contains("cm"))
     }
+
+    // Wirkliche Runden verwenden. Die gleiche Antwort kann bei der nächsten
+    // Anzeige an einer anderen Stelle stehen.
+    private func technikRunde(_ h: inout Lernreise, karte: Reisekarte, beginn: Int64,
+                              ende: Int64? = nil, wahl: String? = nil, tipp: Bool = false) throws {
+        let aktion: Lernreise.Aktion = h.verlauf.isEmpty ? .fachrunde(.technik) : .kompass(karte.id)
+        try #require(h.anwenden(aktion, zeit: beginn) == true)
+        let zeit = ende ?? beginn
+        var gefunden = false
+        while let k = h.runde?.karte {
+            var i = k.richtig
+            if k.id == karte.id {
+                gefunden = true
+                if let wahl { i = try #require(k.antworten.firstIndex(of: wahl)) }
+                if tipp { try #require(h.anwenden(.tipp, zeit: zeit) == true) }
+            }
+            for schritt in [Lernreise.Aktion.wählen(i), .prüfen, .weiter] {
+                try #require(h.anwenden(schritt, zeit: zeit) == true)
+            }
+        }
+        try #require(gefunden)
+        try #require(h.anwenden(.beenden, zeit: zeit) == true)
+    }
+
+    private func technikWeg(_ h: Lernreise, _ id: String, unsicher: Bool = false) throws -> Lektionsweg {
+        let plan = Lernkompass(heft: h, jetzt: 2_000_000, uhrUnsicher: unsicher)
+        let thema = try #require(plan.themen.first { $0.id == id })
+        return try #require(Lektionsweg(thema: thema, heft: h.lektionen))
+    }
+
+    @Test func technikFragtNachDerBestaetigtenWahlUndWechseltDieDarstellung() throws {
+        let fälle: [(String, String, String, String)] = [
+            ("technik-3-messen-v2", "Band B", "steif", "Finger"),
+            ("technik-3-messen-v2", "Band C", "Grösse", "Strich"),
+            ("technik-3-modell-v2", "Die flache", "Knöpfe", "ohne Falte"),
+            ("technik-3-modell-v2", "Unter die", "Stütze", "frei"),
+            ("technik-5-muster-v2", "Ein Quadrat", "Richtung", "Drehe"),
+            ("technik-5-muster-v2", "Je ein", "Zeile", "Seitenmitten"),
+            ("technik-5-massstab-v2", "Wie viele", "Tragkraft", "Herausziehen"),
+            ("technik-5-massstab-v2", "Wie lange", "Regen", "Metall"),
+            ("technik-6-verbrauch-v2", "Zweimal 20", "aneinanderstossen", "Markiere"),
+            ("technik-6-verbrauch-v2", "Zweimal 24", "doppelte", "Zeichne")
+        ]
+        for ort in Reisekanton.allCases {
+            var texte = Set<String>()
+            for (id, anfang, merkmal, schritt) in fälle {
+                let k = try #require(Fachaufgaben.nachID[id]?.karte)
+                let wahl = try #require(k.antworten.first { $0.hasPrefix(anfang) })
+                var h = Lernreise()
+                try #require(h.anwenden(.profil(ort, k.stufe), zeit: 1) == true)
+                try technikRunde(&h, karte: k, beginn: 2, wahl: wahl)
+                let eins = try technikWeg(h, id)
+                #expect(eins.einstieg == .mitmachen && eins.grund.contains(merkmal))
+                #expect(h.verfügbar(eins))
+                try technikRunde(&h, karte: k, beginn: 3, wahl: wahl)
+                let zwei = try technikWeg(h, id)
+                #expect(zwei.einstieg == .verstehen && zwei.grund.contains("zweimal"))
+                #expect(zwei.grund.contains(schritt) && !h.verfügbar(eins) && h.verfügbar(zwei))
+                for weg in [eins, zwei] {
+                    #expect(weg.ansage.contains(weg.grund) && weg.grund.hasSuffix("?"))
+                    #expect(!weg.grund.contains(k.antworten[k.richtig]) && weg.grund.count <= 240)
+                    texte.insert(weg.grund)
+                }
+                let andere = try #require(k.antworten.first { $0 != wahl && $0 != k.antworten[k.richtig] })
+                try technikRunde(&h, karte: k, beginn: 4, wahl: andere)
+                let drei = try technikWeg(h, id)
+                #expect(drei.einstieg == .verstehen && !drei.grund.contains("zweimal"))
+                #expect(!h.verfügbar(zwei) && drei.grund != eins.grund)
+            }
+            #expect(texte.count == 20)
+        }
+    }
+
+    @Test func technikTransferErstBeiErneuterAnzeigeNachEinemTagOhneKartentipp() throws {
+        let fälle = ["technik-3-messen-v2": "Haarband", "technik-3-modell-v2": "Rändern",
+                     "technik-5-muster-v2": "Spalte", "technik-5-massstab-v2": "Stecklaschen",
+                     "technik-6-verbrauch-v2": "30 cm"]
+        for ort in Reisekanton.allCases {
+            for (id, merkmal) in fälle {
+                let k = try #require(Fachaufgaben.nachID[id]?.karte)
+                var h = Lernreise()
+                try #require(h.anwenden(.profil(ort, k.stufe), zeit: 1) == true)
+                try technikRunde(&h, karte: k, beginn: 100)
+                let normal = try technikWeg(h, id)
+                #expect(!normal.grund.contains(merkmal))
+                var früh = h
+                try technikRunde(&früh, karte: k, beginn: 86_499, ende: 90_000)
+                #expect(try technikWeg(früh, id).grund == normal.grund)
+                var mitTipp = h
+                try technikRunde(&mitTipp, karte: k, beginn: 86_500, tipp: true)
+                let hilfe = try technikWeg(mitTipp, id)
+                #expect(hilfe.grund.contains("Tipp") && !hilfe.grund.contains(merkmal))
+                try technikRunde(&h, karte: k, beginn: 86_500)
+                let weg = try technikWeg(h, id)
+                #expect(weg.einstieg == .selbst && weg.grund.contains(merkmal) && weg.grund.hasSuffix("?"))
+                #expect(weg.ansage.contains(weg.grund) && h.verfügbar(weg))
+                #expect(try technikWeg(h, id, unsicher: true).grund == normal.grund)
+                let stand = Lernkompass(heft: h, jetzt: 86_500).themen.first { $0.id == id }
+                #expect(stand?.abstand == 86_400 && stand?.intervallInTagen == 1)
+                #expect(h.alleVormerkungen.isEmpty)
+                try #require(h.anwenden(.lektionscheckV1(ort, k.stufe, 0, id, .schritt, 0), zeit: 86_501) == true)
+                let neu = try technikWeg(h, id)
+                #expect(neu.einstieg == .mitmachen && !neu.grund.contains(merkmal) && !h.verfügbar(weg))
+                try #require(h.anwenden(.profil(ort == .bern ? .luzern : .bern, k.stufe), zeit: 86_502) == true)
+                #expect(!h.verfügbar(neu) && Lernkompass(heft: h).themen.isEmpty)
+            }
+        }
+    }
+
+    @Test func technikKeinImpulsAusEntwurfArchivOderRuecksprungDerUhr() throws {
+        let id = "technik-6-verbrauch-v2"
+        let k = try #require(Fachaufgaben.nachID[id]?.karte)
+        var h = Lernreise()
+        try #require(h.anwenden(.profil(.bern, 6), zeit: 10) == true)
+        var alt = h
+        try #require(alt.anwenden(.starten(.technik), zeit: 10) == true)
+        let archiv = try #require(alt.runde?.karte)
+        try #require(archiv.id == "technik-6-verbrauch-v1")
+        for aktion in [Lernreise.Aktion.wählen((archiv.richtig + 1) % 3), .prüfen, .beenden] {
+            try #require(alt.anwenden(aktion, zeit: 10) == true)
+        }
+        #expect(Lernkompass(heft: alt).themen.isEmpty)
+        try #require(h.anwenden(.fachrunde(.technik), zeit: 100) == true)
+        let frage = try #require(h.runde?.karte)
+        try #require(frage.id == id)
+        let i = try #require(frage.antworten.firstIndex(of: k.antworten[0]))
+        try #require(h.anwenden(.wählen(i), zeit: 100) == true)
+        #expect(Lernkompass(heft: h).themen.isEmpty)
+        try #require(h.anwenden(.wählen(frage.richtig), zeit: 100) == true)
+        try #require(h.anwenden(.prüfen, zeit: 100) == true)
+        let weg = try technikWeg(h, id)
+        #expect(weg.einstieg == .selbst && !weg.grund.contains("aneinanderstossen"))
+        while let nächste = h.runde?.karte {
+            if nächste.id != id {
+                try #require(h.anwenden(.wählen(nächste.richtig), zeit: 100) == true)
+                try #require(h.anwenden(.prüfen, zeit: 100) == true)
+            }
+            try #require(h.anwenden(.weiter, zeit: 100) == true)
+        }
+        try #require(h.anwenden(.beenden, zeit: 100) == true)
+        try #require(h.anwenden(.profil(.luzern, 6), zeit: 200_000) == true)
+        try #require(h.anwenden(.profil(.bern, 6), zeit: 150_000) == true)
+        try technikRunde(&h, karte: k, beginn: 150_001)
+        let nachher = try technikWeg(h, id)
+        #expect(nachher.grund == weg.grund && !h.verfügbar(weg))
+        var kopie = Lernreise()
+        for s in h.schritte { try #require(kopie.anwenden(s.aktion, zeit: s.zeit) == true) }
+        #expect(try technikWeg(kopie, id) == nachher)
+    }
 }

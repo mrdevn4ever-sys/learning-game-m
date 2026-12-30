@@ -367,20 +367,24 @@ public struct Lektionsweg: Equatable, Sendable {
             einstieg = e.angabe.einstieg
             grund = "Deine letzte Angabe zu dieser Seite war «" + e.angabe.text + "»"
         } else if let thema {
+            let impuls = Werkstattpraxis.technikImpuls(thema)
             if thema.gleicheAbweichung {
                 einstieg = .verstehen
-                grund = "Du hast bei derselben Frage zweimal dieselbe Antwort gewählt. Sie passte noch nicht. Schau dir ein Beispiel an."
+                grund = "Du hast bei derselben Frage zweimal dieselbe Antwort gewählt. Sie passte noch nicht. "
+                    + (impuls ?? "Schau dir ein Beispiel an.")
             } else if thema.abweichungenInFolge >= 2 {
                 einstieg = .verstehen
-                grund = "Die letzten beiden Antworten zum Thema passten noch nicht. Schau dir zuerst ein Beispiel an."
+                grund = "Die letzten beiden Antworten zum Thema passten noch nicht. "
+                    + (impuls ?? "Schau dir zuerst ein Beispiel an.")
             } else if !thema.letzte.passt {
                 einstieg = .mitmachen
-                grund = "Deine Wahl passte noch nicht. Probiere die Aufgabe mit einzelnen Schritten."
+                grund = "Deine Wahl passte noch nicht. "
+                    + (impuls ?? "Probiere die Aufgabe mit einzelnen Schritten.")
             } else {
                 einstieg = .selbst
                 grund = thema.letzte.mitTipp
                     ? "Deine Wahl passte mit einem Tipp. Probiere eine Aufgabe mit verdeckter Lösung."
-                    : "Deine Wahl passte. Zeig nun deinen eigenen Weg."
+                    : "Deine Wahl passte. " + (impuls ?? "Zeig nun deinen eigenen Weg.")
             }
         } else if let modul {
             einstieg = modul.passt ? .selbst : .mitmachen

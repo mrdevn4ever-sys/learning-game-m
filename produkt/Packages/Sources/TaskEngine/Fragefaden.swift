@@ -95,6 +95,59 @@ public struct Wissenskarte: Decodable, Sendable, Identifiable, Equatable {
         "kultur-kuhglocke": ["Kuhglocken"]
     ]
 
+    // Nur redaktionelle Stichwörter, deren Kurztext den Begriff erklärt.
+    // «Marsstaub» führt etwa zur Farbe, aber nicht zu einer Definition.
+    static let begriffskarten: [String: Wissenskarte] = {
+        let namen: Set<String> = [
+            "Verdunstung", "Verdunsten", "Kondensation", "Kondensieren", "Regen", "Kleiner Fuchs", "Raupe",
+            "Raupen", "Schmetterlingsraupe", "Schmetterlingsraupen", "Verpuppung", "Lichtquelle",
+            "Lichtquellen", "Schatten", "Schattenwurf", "Spiegel", "Hypokaust", "römische Bodenheizung",
+            "römische Fussbodenheizung", "Römerbad", "Schweizer Landessprachen", "Schweizerdeutsch",
+            "Schwiizerdütsch", "Naturjodel", "Kuhglocke", "Kuhglocken", "Bildausschnitt", "Bildausschnitte",
+            "Fotoausschnitt", "Fotoausschnitte", "Klickköder", "Clickbait", "Clickbaiting", "Klickbait",
+            "Fakt", "Fakten", "Meinung", "Meinungen", "Fakt und Meinung", "Feste Rolle", "Lose Rolle",
+            "Rampe", "Rampen", "Schiefe Ebene", "Wind", "Wetter", "Klima", "Faltengebirge", "Erdbeben",
+            "Magma", "Lava", "Föderalismus", "Nationalrat", "Ständerat", "Volksabstimmung", "Abstimmung",
+            "Wahlen und Abstimmungen", "Historische Quelle", "Geschichtsquelle", "Frauenstimmrecht",
+            "Massstab", "Kartenmassstab", "Höhenlinie", "Höhenlinien", "Kartenlegende", "Legende einer Karte",
+            "Collage", "Komplementärfarben", "Komplementärfarbe", "Gegenfarben", "Hochdruck in der Kunst",
+            "Keimung", "Samenkeimung", "Bestäubung", "Totholz", "Mykorrhiza", "Laubzersetzung",
+            "Winterschlaf", "Altpapier", "Papierrecycling", "Mehrweg", "Mehrwegflasche", "Mehrwegflaschen",
+            "Zahlenstrahl", "Nachbarzahl", "Nachbarzahlen", "Vorgänger einer Zahl", "Nachfolger einer Zahl",
+            "Zahlennachbarn", "Stellenwerttafel", "Stellentafel", "Zehnerbündel", "Zehner und Einer",
+            "Stellenwert", "Teiler", "Teiler einer Zahl", "Vielfache", "kleinstes gemeinsames Vielfaches",
+            "kgV", "Primzahl", "Primzahlen", "Umfang eines Rechtecks", "Rechteckumfang", "Umfang",
+            "Rechtecksfläche", "Fläche eines Rechtecks", "Flächeninhalt eines Rechtecks",
+            "Diagonale im Rechteck", "Kreislinie", "Kreislinien", "Kreismittelpunkt", "Kreisrand",
+            "Mittelpunkt eines Kreises", "Radius", "Kreisradius", "Radien", "Halbmesser",
+            "Radius eines Kreises", "Durchmesser", "Kreisdurchmesser", "Durchmesser eines Kreises",
+            "absolute Häufigkeit", "Strichliste", "relative Häufigkeit", "Trefferanteil", "Trefferquote",
+            "Durchschnitt", "Mittelwert", "arithmetisches Mittel", "Nomen", "Substantiv", "Substantive",
+            "Namenwort", "Namenwörter", "Verb", "Verben", "Tunwort", "Tunwörter", "Adjektiv", "Adjektive",
+            "Eigenschaftswort", "Eigenschaftswörter", "Wiewort", "Wiewörter", "Satzschlusszeichen",
+            "Fragezeichen", "Ausrufezeichen", "Anführungszeichen", "direkte Rede", "wörtliche Rede",
+            "Begleitsatz", "Wortfamilie", "Wortfamilien", "Wortstamm", "Wortstämme", "Grundwort",
+            "Grundwörter", "Verkleinerungsform", "Nachsilbe -chen", "Endung -chen", "Verbzweitsatz",
+            "Ja-Nein-Frage", "Entscheidungsfrage", "Satzklammer", "trennbare Verben", "Synonym", "Synonyme",
+            "sinnverwandte Wörter", "Gegenteil", "Gegenteile", "Gegenwort", "Gegenwörter", "Antonym",
+            "Antonyme", "Gegensätze", "Homonym", "Homonyme", "Doppelbedeutung", "Nadelwehr", "Berner Lauben",
+            "Säumer", "Zahnstange", "Zahnradbahn", "Eisschrank", "Eiskasten", "grosse Wäsche",
+            "Schiefertafel", "Kolophonium", "Bogenharz", "Klarinettenblatt", "Posaunenzug", "Schnarrteppich",
+            "Xylophonwirbel", "Spiegeltanz", "Tanzkanon", "Bewegungskanon", "Tanzhöhe", "Wolle spinnen",
+            "Leinwandbindung", "Kettfäden", "Schussfaden", "Stricken", "Strickmaschen"
+        ]
+        var karten = [String: Wissenskarte]()
+        for karte in Wissensbibliothek.karten {
+            let formen = karte.begriffe + (wortformen[karte.id] ?? [])
+            for wort in formen where namen.contains(wort) {
+                let schlüssel = wort.lowercased()
+                if let alt = karten[schlüssel], alt.id != karte.id { return [:] }
+                karten[schlüssel] = karte
+            }
+        }
+        return karten
+    }()
+
     private static let fragen: [String: [Fragefaden]] = {
         var werte = [String: [Fragefaden]]()
         func eintragen(_ text: String, _ karte: Self, _ sicht: Fragefaden.Sicht) {
@@ -808,6 +861,7 @@ public extension Lernsuche {
     func auskunft(_ eingabe: String, nach vorher: Fragefaden? = nil) -> Auskunft {
         let text = Self.massstabsfrage(eingabe)
         let basis = grundauskunft(text, nach: vorher)
+        if Self.begriffsfrage(text) != nil { return basis }
         // Vollständig erkannte Lückenrechnungen erhalten eine eigene Karte.
         // Schutzmeldungen und normale Rechnungen haben weiterhin Vorrang.
         if (1...6).contains(klasse), text.contains("="), let waage = Rechenwaage(text) {
@@ -872,6 +926,13 @@ public extension Lernsuche {
         guard (1...6).contains(klasse) else { return Auskunft(.unbekannt) }
         if case .nachfragen(let liste) = fund.antwort, liste.contains(where: { $0.art == .bildTeilen }) {
             return Auskunft(fund.antwort)
+        }
+        if let wort = Self.begriffsfrage(text) {
+            if case .gefunden(let seite) = fund.antwort {
+                return Auskunft(fund.antwort, sachwissen: fund.sachwissen, faden: Fragefaden(seite))
+            }
+            let karte = Wissenskarte.begriffskarten[wort]
+            return Auskunft(.unbekannt, sachwissen: fund.sachwissen, faden: karte.map { Fragefaden($0) })
         }
         // Die Eingabe hat bereits alle Schutzprüfungen durchlaufen.
         // Nur die im aktiven Profil gefundene Unterrichtsseite öffnen.

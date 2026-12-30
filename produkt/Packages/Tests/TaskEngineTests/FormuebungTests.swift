@@ -733,4 +733,93 @@ struct FormuebungTests {
         #expect(p.stand == .passt && p.lesewunsch?.ziel == .antwort)
         #expect(!p.erlaubt(alt, aktiv: true))
     }
+
+    @Test func schreibprobeZahlenformErklaertDenEintragOhneLoesungsabgleich() throws {
+        var anzahl = 0
+        for (id, daten) in Formschreibprobe.aufgaben where daten.art == .zahl {
+            var p = try #require(Formschreibprobe(für: id))
+            anzahl += 1
+            for (eintrag, wort) in [("3 cm", "Einheit"), ("17Fr.", "Einheit"), ("3 + 4", "Rechenweg"),
+                                     ("8:4", "Rechenweg"), ("2,5", "ganze Zahl"), ("12.0", "ganze Zahl"),
+                                     ("3xyz", "eine bis vier"), ("m", "eine bis vier"), ("-3", "eine bis vier")] {
+                var text = eintrag
+                p.kontrollieren(&text, von: p.fassung, aktiv: true)
+                guard case .form(let hinweis) = p.stand else { Issue.record("Antwortform fehlt"); continue }
+                #expect(text == eintrag && hinweis.contains(wort))
+                if eintrag.count > 1 { #expect(!hinweis.contains(eintrag)) }
+                #expect(p.nächsteHilfe == nil && !p.kannVergleichen && p.kannErneut)
+                #expect(p.hörteile.first?.text == hinweis)
+            }
+            let lösung = try #require(daten.loesungen.first)
+            p.prüfen(lösung)
+            #expect(p.stand == .passt)
+        }
+        #expect(anzahl == 74)
+    }
+
+    @Test func schreibprobeNurBeobachteteZeichenBenennen() throws {
+        let fälle = [
+            ("informatik-4-pixel-v2", "11", "vier Lichter", "1010"),
+            ("informatik-4-pixel-v2", "0102", "Null oder eine Eins", "1010"),
+            ("informatik-4-pixel-v2", "0 1 1 0", "nebeneinander", "1010"),
+            ("informatik-6-schleifen-v1", "lax", "Grossbuchstaben", "XAX"),
+            ("informatik-6-schleifen-v1", "LA Z", "Abstand", "XAX"),
+            ("deutsch-2-nomen-zusatz", "bälle", "Grossbuchstaben", "Kugeln"),
+            ("deutsch-2-nomen-zusatz", "Ball.", "Punkt", "Kugeln"),
+            ("deutsch-5-bezug-v1", "Ein Satz.", "Komma", "Etwas, das fehlt."),
+            ("deutsch-5-bezug-v1", "Ein Satz, der endet", "Schlusspunkt", "Etwas, das fehlt.")
+        ]
+        for (id, eingabe, hinweis, andere) in fälle {
+            var p = try #require(Formschreibprobe(für: id))
+            let lösung = try #require(Formschreibprobe.aufgaben[id]?.loesungen.first)
+            p.prüfen(eingabe)
+            let text = try #require(p.rückmeldung)
+            #expect(p.stand == .offen && text.contains(hinweis) && p.tipps.isEmpty && p.nächsteHilfe == 1)
+            #expect(!text.contains(eingabe) && !text.contains(lösung))
+            #expect(p.hörteile.first?.text == text)
+            p.prüfen(andere)
+            #expect(p.stand == .offen && p.rückmeldung?.contains(hinweis) == false)
+            p.prüfen(lösung)
+            #expect(p.stand == .passt && p.rückmeldung?.contains(hinweis) == false)
+        }
+    }
+
+    @Test func einfuegenUeberDerGrenzeLeertSofortOhneTeilantwort() throws {
+        let bis = String(repeating: "a", count: 80)
+        let unicode = "a" + String(repeating: "\u{0300}", count: 160)
+        #expect(unicode.count == 1 && unicode.utf8.count == 321)
+        for wert in [bis + "x", unicode, "2" + String(repeating: " ", count: 3000)] {
+            var p = try #require(Formschreibprobe(für: ziel))
+            p.prüfen("4")
+            let alt = p.fassung
+            p.helfen(1, von: alt, aktiv: true)
+            var text = "4"
+            p.ändern(&text, auf: wert, von: alt, aktiv: false)
+            #expect(p.fassung == alt && text == "4" && p.tipps.count == 1)
+            p.ändern(&text, auf: wert, von: alt, aktiv: true)
+            guard case .geschützt = p.stand else { Issue.record("Lange Eingabe übernommen"); continue }
+            #expect(p.fassung != alt && text.isEmpty && p.tipps.isEmpty && p.lesewunsch?.ziel == .antwort)
+            #expect(!p.kannVergleichen && p.hörteile.allSatisfy { !$0.text.contains(wert) })
+            p.ändern(&text, auf: "2", von: alt, aktiv: true)
+            #expect(text.isEmpty)
+            p.ändern(&text, auf: bis, von: p.fassung, aktiv: true)
+            #expect(text == bis && p.stand == .bereit && p.lesewunsch == nil)
+        }
+    }
+
+    @Test func beimEinfuegenGehtSchutzVorFormUndLaenge() throws {
+        for (wert, grund) in [("ich habe Angst ", Hausblatt.Hinweis.hilfe), ("aaa@b.ch ", .privat)] {
+            var p = try #require(Formschreibprobe(für: ziel))
+            var text = ""
+            p.ändern(&text, auf: wert + String(repeating: "a", count: 80), von: p.fassung, aktiv: true)
+            #expect(p.stand == .geschützt(grund.text) && text.isEmpty)
+            #expect(p.hörteile.allSatisfy { !$0.text.contains(wert) })
+            if grund == .hilfe {
+                p.ändern(&text, auf: wert + String(repeating: "ä", count: 1600), von: p.fassung, aktiv: true)
+                #expect(p.stand == .geschützt(grund.text) && text.isEmpty)
+            }
+            p.prüfen("123456 cm")
+            #expect(p.stand == .geschützt(Hausblatt.Hinweis.privat.text))
+        }
+    }
 }

@@ -204,6 +204,25 @@ public struct Lernsuche: Sendable {
         // der Französischkarte «aide-moi» immer an die Hilfe.
         if Self.hilfMir(roh) { return (.hilfe, [], [], []) }
         let e = frage(roh)
+        if let wort = Self.begriffsfrage(roh) {
+            switch e {
+            case .unbekannt, .ähnlich, .nachfragen, .gefunden: break
+            default: return (e, [], [], [])
+            }
+            // Vor dem Herauslösen eines Begriffs immer die ganze Eingabe prüfen.
+            if let schutz = Self.schreibschutz([roh]) {
+                return (schutz == .hilfe ? .hilfe : .persönlich, [], [], [])
+            }
+            guard (1...6).contains(klasse) else { return (.unbekannt, [], [], []) }
+            if wort == "teilen", let wahl = besonderheit(["teilen"], text: wort) {
+                return (wahl, [], [], [])
+            }
+            if ["znüni", "guetzli", "billett", "velo", "retourgeld", "rückgeld", "wechselgeld"].contains(wort),
+               let alltag = alltagswort(["was", "bedeutet"] + Self.teile(wort)) {
+                return (alltag, [], wortstellen(wort), [])
+            }
+            return (.unbekannt, [], wortstellen(wort), [])
+        }
         // Im Heft führen wir direkt zur Aufgabe. Nebentreffer könnten die Lösung nennen.
         if Heftfrage.kennung(roh) != nil || Quellenweg.finden(roh) != nil { return (e, [], [], []) }
         // Ohne vorangehende Auswahl ist ein Anschluss kein neuer Suchbegriff.
@@ -254,10 +273,53 @@ public struct Lernsuche: Sendable {
         }
     }
 
+    // Nur ganze Bitten um eine Worterklärung. Der Inhalt bleibt inklusive
+    // Umlauten, Bindestrichen, Zahlen und Verneinungen erhalten. Auch eine
+    // unbekannte Form darf nicht als lose Stichwortsuche beantwortet werden.
+    static func begriffsfrage(_ roh: String) -> String? {
+        guard roh.utf8.count <= 600, roh.count <= 160 else { return nil }
+        guard let start = roh.first(where: { !$0.isWhitespace }), "wWkKeEiIbB".contains(start) else { return nil }
+        var text = Lernstation.schreibform(roh).lowercased().replacingOccurrences(of: "\u{00df}", with: "ss")
+        guard ["was ", "kannst ", "erklär", "ich verstehe ", "bitte "].contains(where: { text.hasPrefix($0) })
+        else { return nil }
+        if let ende = text.last, "?.!".contains(ende) { text.removeLast() }
+        if text.hasPrefix("bitte ") { text.removeFirst(6) }
+        if text.hasSuffix(" bitte") { text.removeLast(6) }
+        let formen = [
+            ("was bedeutet das wort ", ""), ("was heisst das wort ", ""),
+            ("was bedeutet der begriff ", ""), ("was heisst der begriff ", ""),
+            ("was ist mit dem begriff ", " gemeint"), ("was ist mit dem wort ", " gemeint"),
+            ("was ist mit ", " gemeint"), ("was meint man mit dem begriff ", ""), ("was meint man mit ", ""),
+            ("was versteht man unter dem begriff ", ""), ("was versteht man unter ", ""),
+            ("ich verstehe das wort ", " nicht"), ("ich verstehe den begriff ", " nicht"),
+            ("kannst du mir bitte das wort ", " erklären"), ("kannst du mir das wort ", " erklären"),
+            ("kannst du mir bitte den begriff ", " erklären"), ("kannst du mir den begriff ", " erklären"),
+            ("erklär mir das wort ", ""), ("erkläre mir das wort ", ""),
+            ("erklär mir den begriff ", ""), ("erkläre mir den begriff ", "")
+        ]
+        for (anfang, ende) in formen where text.hasPrefix(anfang) && (ende.isEmpty || text.hasSuffix(ende)) {
+            var wort = String(text.dropFirst(anfang.count).dropLast(ende.count))
+            for (links, rechts) in [("«", "»"), ("„", "“"), ("“", "”"), ("\"", "\"")]
+            where wort.count >= 2 && wort.hasPrefix(links) && wort.hasSuffix(rechts) {
+                wort = String(wort.dropFirst().dropLast())
+                break
+            }
+            return wort
+        }
+        return nil
+    }
+
+    private func wortstellen(_ wort: String) -> [Lernstation] {
+        guard (1...6).contains(klasse), !wort.isEmpty else { return [] }
+        return Lernstation.sachwissen.filter { $0.begriff?.lowercased() == wort }
+            .sorted { (abs(klasse - $0.klasse), $0.code) < (abs(klasse - $1.klasse), $1.code) }
+    }
+
     /// Direkter Verweis auf die Erklärung in einer konkreten Station.
     /// Keine Vermutung, Beobachtung oder Lösung aus dem Forscherheft.
     public func sachbegriffe(_ roh: String) -> [Lernstation] {
-        sachbegriffe(roh, nach: frage(roh))
+        if Self.begriffsfrage(roh) != nil { return nachschlagen(roh).sachwissen }
+        return sachbegriffe(roh, nach: frage(roh))
     }
 
     private func sachbegriffe(_ roh: String, nach antwort: Ergebnis) -> [Lernstation] {

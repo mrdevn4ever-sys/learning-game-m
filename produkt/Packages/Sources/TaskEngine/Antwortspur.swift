@@ -147,8 +147,66 @@ public struct Antwortspur: Sendable {
             "Links ist schon zugenäht. Streiche die drei geschlossenen Seiten auf einer Skizze durch. Wo kannst du die Karte noch einschieben?"),
     ]
 
+    // Ein abgeschriebenes Wort belegt noch keine Übersetzung. Nur bekannte
+    // ganze Formen im passenden Auftrag führen zur freiwilligen Rückfrage.
+    // Bei zwei möglichen Textstellen auch den Zusammenhang prüfen lassen.
+    private static func sprachwechsel(_ norm: String, bei v: Vorgabe) -> String? {
+        guard v.art == .wort, let ziel = v.passend.first else { return nil }
+        switch (v.abschnitt, ziel) {
+        case ("englisch-3-farbe-v1", "grün") where ["green", "green box", "the green box"].contains(norm):
+            return "Denk an die Farbe von frischem Gras. Sag auf Deutsch «die … Kiste». Schreibe nur das Farbwort."
+        case ("englisch-3-gruss-v1", "Good evening") where ["guten abend", "abend"].contains(norm):
+            return "Beginne mit dem englischen Wort aus dem Auftrag. Wie heisst die Zeit zwischen Nachmittag und Nacht auf Englisch?"
+        case ("englisch-4-lage-v1", "hinter") where ["behind", "behind the clock"].contains(norm):
+            return "Stell ein Buch so auf, dass es deinen Stift verdeckt. Sag auf Deutsch «Der Stift liegt … dem Buch». Welches Wort fehlt?"
+        case ("englisch-5-help-zusatz", "links") where ["left", "turn left"].contains(norm):
+            return "Zeige auf den Rand, an dem du eine deutsche Zeile zu lesen beginnst. Wie heisst diese Richtung auf Deutsch?"
+        case ("englisch-5-help-zusatz", "links") where ["straight", "go straight"].contains(norm):
+            return "Dieser Teil führt bis zum Baum. Suche «then» im Auftrag. In welche Richtung geht es danach? Schreibe sie auf Deutsch."
+        case ("englisch-5-days-zusatz", "Mittwoch") where ["wednesday", "on wednesday"].contains(norm):
+            return "Sprich die Wochentage ab Montag auf Englisch und dann auf Deutsch. Wie heisst der Tag an derselben Stelle?"
+        case ("englisch-6-ausnahme-v1", "Freitag") where ["friday", "on friday"].contains(norm):
+            return "Suche den Tag nach «except». Zähle die Woche ab Montag auf Englisch und Deutsch auf. Welcher deutsche Tag steht an derselben Stelle?"
+        case ("englisch-6-zeitfolge-v1", "washed") where
+            ["waschen", "wuschen", "gewaschen", "hände waschen", "hände gewaschen", "wir wuschen unsere hände"].contains(norm):
+            return "Gesucht ist ein englisches Verb. Finde «our hands» in der Geschichte. Welches Wort steht direkt davor? Übernimm auch die Endung."
+        case ("franzoesisch-3-gruss-v1", "Schwester") where ["sœur", "soeur", "ma sœur", "ma soeur"].contains(norm):
+            return "Lou und das Mädchen sind Geschwister. Wie nennt Lou das Mädchen auf Deutsch? Ergänze «Das ist Lous …»."
+        case ("franzoesisch-3-animaux-zusatz", "Katze") where ["chat", "un chat", "chat blanc", "un chat blanc"].contains(norm):
+            return "Das Tier miaut. Wie heisst es auf Deutsch? Schreibe nur den Namen für ein Tier und lass die Farbe weg."
+        case ("franzoesisch-3-animaux-zusatz", "Katze") where norm == "blanc":
+            return "Dieses Wort sagt etwas über die Farbe. Suche das Tier gleich nach «un». Schreibe seinen Namen auf Deutsch."
+        case ("franzoesisch-4-gout-zusatz", "Äpfel") where ["pommes", "les pommes"].contains(norm):
+            return "Lies bis «mais». Das Obst wächst an Bäumen und hat ein Kerngehäuse. Wie nennst du diese Früchte auf Deutsch?"
+        case ("franzoesisch-4-gout-zusatz", "Äpfel") where ["bananes", "les bananes"].contains(norm):
+            return "Mit «je n’aime pas» sagt Noé, was er nicht mag. Welche Frucht steht vor «mais»? Schreibe sie auf Deutsch."
+        case ("franzoesisch-4-ecole-zusatz", "crayon") where
+            ["bleistift", "der bleistift", "den bleistift", "ein bleistift", "einen bleistift", "dein bleistift"].contains(norm):
+            return "Schau, was du vor «puis» nehmen sollst. Übernimm nur das französische Wort nach dem ersten «ton»."
+        case ("franzoesisch-4-ecole-zusatz", "crayon") where ["heft", "das heft", "dein heft"].contains(norm):
+            return "Das gehört zum zweiten Auftrag. Was nimmst du zuerst? Suche vor «puis» und schreibe nur das französische Nomen ab."
+        case ("franzoesisch-4-semaine-zusatz", "Februar") where ["février", "fevrier"].contains(norm):
+            return "Zähle die Monate ab Januar auf Französisch und Deutsch auf. Wie heisst der frühere der beiden Monate auf Deutsch?"
+        case ("franzoesisch-4-semaine-zusatz", "Februar") where norm == "novembre":
+            return "Suche beide Monate im Kalender desselben Jahres. Welcher hat die kleinere Monatszahl? Schreibe seinen Namen auf Deutsch."
+        case ("franzoesisch-5-ville-zusatz", "rechts") where
+            ["droite", "à droite", "a droite", "tourne à droite", "tourne a droite"].contains(norm):
+            return "Achte auf das e am Ende. Denk an die Seite, an der eine deutsche Zeile endet. Wie heisst diese Richtung auf Deutsch?"
+        case ("franzoesisch-5-ville-zusatz", "rechts") where ["droit", "tout droit", "va tout droit"].contains(norm):
+            return "Das beschreibt den Weg bis zur Post. Suche nach «tourne» das Wort mit dem zusätzlichen e. Wohin biegst du ab? Antworte auf Deutsch."
+        case ("franzoesisch-6-verneinung-v1", "Sonntag") where ["dimanche", "dimanche matin"].contains(norm):
+            return "Lies den zweiten Satz. Zähle die Tage ab Montag auf Französisch und auf Deutsch auf. Wie heisst der Spieltag auf Deutsch?"
+        case ("franzoesisch-6-verneinung-v1", "Sonntag") where norm == "samedi":
+            return "«Ne» und «pas» umschliessen das erste Verb. An diesem Tag wird nicht gespielt. Suche den Tag im zweiten Satz und schreibe ihn auf Deutsch."
+        case ("franzoesisch-6-meteo-zusatz", "schneit") where ["neige", "il neige", "qu'il neige"].contains(norm):
+            return "Stell dir vor, weisse Flocken fallen. Beschreibe das Wetter auf Deutsch. Ergänze «weil es …» mit der passenden Verbform."
+        default: return nil
+        }
+    }
+
     static func frageZumVergleich(_ text: String, für id: String) -> String? {
         guard let v = vorgaben[id], v.art != .zahl, let norm = Freifrage.norm(text, v.art) else { return nil }
+        if let frage = sprachwechsel(norm, bei: v) { return frage }
         if id == "sport-5-taktik-v1", v.passend.first == "Birne",
            v.frage.contains("Die Linie zu Kiwi ist gesperrt."),
            ["kiwi", "feld kiwi", "bei kiwi", "das feld kiwi"].contains(norm) {

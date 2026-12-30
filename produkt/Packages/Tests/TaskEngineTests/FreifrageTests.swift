@@ -592,6 +592,125 @@ struct FreifrageTests {
         }
     }
 
+    // Ganze Wortgruppen, auch aus dem falschen Teil des Auftrags.
+    private let sprachwechsel: [(String, [String], String)] = [
+        ("englisch-3-farbe-v1", ["green", "green box", "the green box"], "Gras"),
+        ("englisch-3-gruss-v1", ["Guten Abend", "Abend"], "Nachmittag"),
+        ("englisch-4-lage-v1", ["behind", "behind the clock"], "verdeckt"),
+        ("englisch-5-help-zusatz", ["left", "turn left"], "Rand"),
+        ("englisch-5-help-zusatz", ["straight", "go straight"], "then"),
+        ("englisch-5-days-zusatz", ["Wednesday", "on Wednesday"], "Wochentage"),
+        ("englisch-6-ausnahme-v1", ["Friday", "on Friday"], "except"),
+        ("englisch-6-zeitfolge-v1", ["waschen", "wuschen", "gewaschen", "Hände waschen",
+                                    "Hände gewaschen", "wir wuschen unsere Hände"], "our hands"),
+        ("franzoesisch-3-gruss-v1", ["sœur", "soeur", "ma sœur", "ma soeur"], "Geschwister"),
+        ("franzoesisch-3-animaux-zusatz", ["chat", "un chat", "chat blanc", "un chat blanc"], "miaut"),
+        ("franzoesisch-3-animaux-zusatz", ["blanc"], "Farbe"),
+        ("franzoesisch-4-gout-zusatz", ["pommes", "les pommes"], "Kerngehäuse"),
+        ("franzoesisch-4-gout-zusatz", ["bananes", "les bananes"], "nicht mag"),
+        ("franzoesisch-4-ecole-zusatz", ["Bleistift", "der Bleistift", "den Bleistift",
+                                        "ein Bleistift", "einen Bleistift", "dein Bleistift"], "ersten «ton»"),
+        ("franzoesisch-4-ecole-zusatz", ["Heft", "das Heft", "dein Heft"], "zweiten Auftrag"),
+        ("franzoesisch-4-semaine-zusatz", ["février", "fevrier"], "ab Januar"),
+        ("franzoesisch-4-semaine-zusatz", ["novembre"], "kleinere Monatszahl"),
+        ("franzoesisch-5-ville-zusatz", ["droite", "à droite", "a droite", "tourne à droite", "tourne a droite"], "Zeile endet"),
+        ("franzoesisch-5-ville-zusatz", ["droit", "tout droit", "va tout droit"], "bis zur Post"),
+        ("franzoesisch-6-verneinung-v1", ["dimanche", "dimanche matin"], "Spieltag"),
+        ("franzoesisch-6-verneinung-v1", ["samedi"], "nicht gespielt"),
+        ("franzoesisch-6-meteo-zusatz", ["neige", "il neige", "qu’il neige"], "Flocken")
+    ]
+
+    @Test func fremdsprachigeWortauftraegeHelfenBeimSprachwechselOhneWertung() throws {
+        let aufträge = Freifrage.alle.values.filter { $0.art == .wort && ($0.fach == .englisch || $0.fach == .franzoesisch) }
+        #expect(aufträge.count == 15 && Set(aufträge.map(\.id)) == Set(sprachwechsel.map { $0.0 }))
+        var anzahl = 0
+        var texte = Set<String>()
+        for (id, formen, merkmal) in sprachwechsel {
+            let f = try #require(Freifrage.finden(id))
+            let ziel = try #require(Antwortspur.vorgaben[id]?.passend.first)
+            for wort in formen {
+                let tipp = try #require(f.eingabehinweis(wort))
+                #expect(f.prüfen(wort) == .offen && f.schreibvergleich(wort) == nil)
+                #expect(tipp.contains(merkmal) && (35...160).contains(tipp.count))
+                #expect(!tipp.lowercased().contains(ziel.lowercased()) && !tipp.lowercased().contains(wort.lowercased()))
+                let anders = wort.uppercased().replacingOccurrences(of: " ", with: "  ").replacingOccurrences(of: "’", with: "'")
+                #expect(f.eingabehinweis(" " + anders + "!\n") == tipp)
+                texte.insert(tipp)
+                anzahl += 1
+            }
+        }
+        #expect(anzahl == 60 && texte.count == 22)
+    }
+
+    @Test func sprachwechselBrauchtDenGanzenAusdruckUndDenPassendenAuftrag() throws {
+        let andere = try #require(Freifrage.finden("deutsch-4-zeit-v1"))
+        let ohneBezug = try #require(andere.eingabehinweis("unklar"))
+        for (id, formen, _) in sprachwechsel {
+            let f = try #require(Freifrage.finden(id))
+            let allgemein = try #require(f.eingabehinweis("unklar"))
+            for wort in formen {
+                #expect(andere.eingabehinweis(wort) == ohneBezug)
+                for länger in ["nicht " + wort, wort + " oder anders", wort + "x"] {
+                    #expect(f.prüfen(länger) == .offen && f.eingabehinweis(länger) == allgemein)
+                }
+                #expect(f.eingabehinweis("Ich habe Angst. " + wort) == nil)
+                #expect(f.eingabehinweis("Mein Name ist " + wort) == nil)
+                #expect(f.eingabehinweis(wort + " 12345") == nil)
+            }
+        }
+    }
+
+    @Test func sprachwechselUnterscheidetBeideTextstellenOhneRaten() throws {
+        for (id, kombination, erster, zweiter) in [
+            ("englisch-5-help-zusatz", "go straight then turn left", "go straight", "turn left"),
+            ("franzoesisch-4-gout-zusatz", "pommes et bananes", "pommes", "bananes"),
+            ("franzoesisch-4-ecole-zusatz", "Bleistift und Heft", "Bleistift", "Heft"),
+            ("franzoesisch-4-semaine-zusatz", "février ou novembre", "février", "novembre"),
+            ("franzoesisch-5-ville-zusatz", "tout droit à droite", "tout droit", "à droite"),
+            ("franzoesisch-6-verneinung-v1", "samedi dimanche", "samedi", "dimanche")
+        ] {
+            let f = try #require(Freifrage.finden(id))
+            let a = try #require(f.eingabehinweis(erster))
+            let b = try #require(f.eingabehinweis(zweiter))
+            let c = try #require(f.eingabehinweis(kombination))
+            #expect(a != b && a != c && b != c && c == f.eingabehinweis("unklar"))
+            #expect(f.prüfen(kombination) == .offen)
+        }
+    }
+
+    @Test func sprachwechselImHeftBelegtNurDieAngeforderteHilfe() throws {
+        var profile = 0
+        for id in Set(sprachwechsel.map { $0.0 }).sorted() {
+            let f = try #require(Freifrage.finden(id))
+            let v = try #require(Antwortspur.vorgaben[id])
+            let wort = try #require(sprachwechsel.first { $0.0 == id }?.1.first)
+            guard case .erkannt(let gut) = f.prüfen(v.passend[0]), gut.passt,
+                  case .erkannt(let falsch) = f.prüfen(v.abweichend[0]), !falsch.passt else {
+                Issue.record("Bestehender Befund fehlt")
+                continue
+            }
+            #expect(f.eingabehinweis(v.passend[0]) == nil && f.eingabehinweis(v.abweichend[0]) == nil)
+            for ort in Reisekanton.allCases where ort.fächer(stufe: f.klasse).contains(f.fach) {
+                var h = Freiheft()
+                let nr = h.nächste(id, ort: ort)
+                try #require(h.anwenden(nr, .beginnen, ort: ort, klasse: f.klasse, zeit: 10) == true)
+                let start = try #require(h.letztes(id, ort: ort))
+                let tipp = try #require(f.eingabehinweis(wort))
+                #expect(Antwortspur(blatt: start, eingabe: wort) == nil && h.letztes(id, ort: ort) == start)
+                try #require(h.anwenden(nr, .formhinweisV1, ort: ort, klasse: f.klasse, zeit: 11) == true)
+                let offen = try #require(h.letztes(id, ort: ort))
+                #expect(offen.abgaben.isEmpty && !offen.fertig && offen.formhinweis)
+                try #require(h.anwenden(nr, .abgeben(gut), ort: ort, klasse: f.klasse, zeit: 12) == true)
+                let fertig = try #require(h.letztes(id, ort: ort))
+                let a = try #require(fertig.abgaben.first)
+                #expect(fertig.fertig && fertig.abgaben.count == 1 && a.befund == gut)
+                #expect(a.formhinweis && !a.ohneHilfe && !fertig.bericht.contains(tipp))
+                profile += 1
+            }
+        }
+        #expect(profile == 22)
+    }
+
     @Test func einPassendesWortDarfEineAndereAbschriftHaben() throws {
         for (id, form, ziel) in [
             ("deutsch-2-ablauf-v1", "Schält", "schält"), ("deutsch-3-verb-v1", "BAUT", "baut"),

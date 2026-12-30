@@ -88,12 +88,55 @@ public struct Formschreibprobe: Sendable {
         case .bereit: nil
         case .geschützt(let text), .form(let text): text
         case .offen:
-            "Diese Antwort kann ich hier nicht bestätigen. Probiere es erneut oder vergleiche deinen Weg. Hier wird nichts gewertet."
+            "Diese Antwort kann ich hier nicht bestätigen. Probiere es erneut oder vergleiche deinen Weg. Hier wird nichts gewertet." + (formspur.map { " " + $0 } ?? "")
         case .passt:
             "Dein Eintrag passt zu diesem Beispiel. " + weiterdenken
         case .verglichen:
             "Eine passende Antwort ist «" + daten.loesungen[0] + "». " + daten.grund
         }
+    }
+
+    // Nur die Form der Eingabe beschreiben. Der Text des Kindes und
+    // die Lösung fliessen weder in die Meldung noch in die Sprachausgabe.
+    private var formspur: String?
+
+    private func zeichenhinweis(_ s: String) -> String? {
+        guard art == .genau else { return nil }
+        switch daten.abschnitt {
+        case "informatik-4-pixel-v2":
+            if s.contains(where: \.isWhitespace) { return "Schreibe die vier Ziffern direkt nebeneinander." }
+            if !s.allSatisfy({ $0 == "0" || $0 == "1" }) { return "Für jedes Licht brauchst du eine Null oder eine Eins." }
+            if s.count != 4 { return "Zähle die vier Lichter ab. Für jedes brauchst du eine Stelle, auch für ein ausgeschaltetes Licht." }
+        case "informatik-6-schleifen-v1":
+            if s.contains(where: \.isWhitespace) { return "Lass zwischen den Buchstaben keinen Abstand." }
+            if s.contains(where: \.isLowercase) { return "Im Programm stehen Grossbuchstaben. Prüfe jede Stelle." }
+        case "deutsch-2-nomen-zusatz":
+            if s.first?.isLowercase == true { return "Schau den ersten Buchstaben an. Ein Nomen beginnt mit einem Grossbuchstaben." }
+            if s.hasSuffix(".") { return "Hier fehlt ein Wort. Lass den Punkt am Ende weg." }
+        case "deutsch-5-bezug-v1":
+            if !s.contains(",") { return "In deinem Satz fehlt ein Komma. Wo beginnt die Begründung?" }
+            if !s.hasSuffix(".") { return "Prüfe am Ende des Satzes, ob der Schlusspunkt da ist." }
+        default: break
+        }
+        return nil
+    }
+
+    private func zahlenform(_ roh: String) -> String {
+        let s = roh.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ziffern = s.prefix(while: { $0.isASCII && $0.isNumber })
+        let rest = s.dropFirst(ziffern.count).trimmingCharacters(in: .whitespacesAndNewlines)
+        if !ziffern.isEmpty && ["cm", "m", "mm", "km", "kg", "g", "l", "ml", "Fr.", "Fr", "Rp.", "Rp"].contains(rest) {
+            return "Hinter der Zahl steht eine Einheit. Lass sie weg und schreibe nur die Ziffern."
+        }
+        if !ziffern.isEmpty, let op = rest.first, "+−-×·÷:*/=".contains(op),
+           rest.dropFirst().contains(where: \.isNumber) {
+            return "Du hast einen Rechenweg eingetragen. Rechne zu Ende und schreibe nur das Ergebnis ins Feld."
+        }
+        if !ziffern.isEmpty, let trennung = rest.first, ",.".contains(trennung),
+           rest.count > 1, rest.dropFirst().allSatisfy(\.isNumber) {
+            return "Hier brauchst du eine ganze Zahl. Prüfe deine Rechnung, bevor du die Zahl ohne Komma oder Punkt schreibst."
+        }
+        return "Nutze eine bis vier Ziffern. Lass die Einheit weg."
     }
 
     private var weiterdenken: String {
@@ -134,7 +177,15 @@ public struct Formschreibprobe: Sendable {
     }
 
     public mutating func ändern(_ text: inout String, auf neu: String, von id: UUID, aktiv: Bool) {
-        guard aktiv, id == fassung, stand != .verglichen, text != neu else { return }
+        guard aktiv, id == fassung, stand != .verglichen else { return }
+        // Einen langen eingefügten Text nie kürzen und als Antwort einsetzen.
+        // Auch hier haben die bisherigen Schutzmeldungen Vorrang.
+        if neu.utf8.count > 320 || neu.count > 80 {
+            prüfen(neu)
+            text = ""
+            return
+        }
+        guard text != neu else { return }
         text = neu
         lesewunsch = nil
         stand = .bereit
@@ -171,13 +222,19 @@ public struct Formschreibprobe: Sendable {
 
     public mutating func prüfen(_ text: String) {
         guard stand != .verglichen else { return }
+        formspur = nil
         fassung = UUID()
         defer {
             if case .geschützt = stand { stufe = 0 }
             zeige(.antwort)
         }
         guard text.utf8.count <= 2048 else {
-            stand = .geschützt("Der lange Text wurde entfernt. Schreibe höchstens 80 Zeichen und lass persönliche Angaben weg.")
+            let anfang = String(decoding: text.utf8.prefix(2048), as: UTF8.self)
+            if Lernsuche.schreibschutz([anfang]) == .hilfe {
+                stand = .geschützt(Hausblatt.Hinweis.hilfe.text)
+            } else {
+                stand = .geschützt("Der lange Text wurde entfernt. Schreibe höchstens 80 Zeichen und lass persönliche Angaben weg.")
+            }
             return
         }
         if let schutz = Lernsuche.schreibschutz([text]) {
@@ -189,10 +246,11 @@ public struct Formschreibprobe: Sendable {
             return
         }
         guard let wert = Freifrage.norm(text, art) else {
-            stand = .form(art == .zahl ? "Nutze eine bis vier Ziffern. Lass die Einheit weg." : "Schreibe zuerst deine Antwort.")
+            stand = .form(art == .zahl ? zahlenform(text) : "Schreibe zuerst deine Antwort.")
             return
         }
         stand = daten.loesungen.contains { Freifrage.norm($0, art) == wert } ? .passt : .offen
+        if stand == .offen { formspur = zeichenhinweis(wert) }
     }
 
     public mutating func vergleichen() {
