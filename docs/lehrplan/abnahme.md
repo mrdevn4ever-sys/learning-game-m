@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
+
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](zaehlbilder-350fcba.md)
+
+Der [Abgleich](auftragsabgleich-350fcba.json) enthält 64 verschiedene Jahresaufträge in elf Lernbereichen. Für beide Kantone sind je 60 Fach-Klassen-Kombinationen, 62 passende Aufträge und 25 Nachfolgekarten zugeordnet. Fachliche Tiefe und Eignung brauchen eine unabhängige Beurteilung. Der Mengentest prüft die Übereinstimmung zwischen Wahl und Hilfe. Er kann nicht bestimmen, wie das Kind gezählt hat. Die [Geräteplanung](ipadfolgen-350fcba.json) enthält 54 native und 254 Bedienfälle. Die 13 Kriterien bleiben unverändert.
+
 ## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
 
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](schreibstart-93e45ca.md)

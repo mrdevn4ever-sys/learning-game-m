@@ -1,0 +1,96 @@
+{
+  "produkt": "350fcbae1007ca2203aa36702b1cfc3559a42e21",
+  "baum": "89b95d07651d5e884c2580e631b9f46167173a4b",
+  "inventar": "eb18fb63910bd805e65d7dcd1bea0c164b17b23574d414d388aceb2c57ae4938",
+  "werkzeuge": "2e090be4ccac61f95bfd1439636332cf93dff48a",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641491831/job/162904155815",
+      "tests": 2140,
+      "suiten": 198
+    },
+    "bilder": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641491831/job/162904155815",
+      "vergleiche": 8640,
+      "davonVerschieden": 5760,
+      "sollIstKombinationen": 18,
+      "häufigkeit": 480
+    },
+    "fahrt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641491831/job/162904155815",
+      "teilmengen": 5968,
+      "wegnehmen": 6,
+      "weitereBilder": 18,
+      "uhren": 48
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641491831/job/162904155462",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641491831/job/162904155815",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641849367/job/162905328046",
+      "werkzeugtests": 85,
+      "nativ": 54,
+      "ui": 254,
+      "appleGesamtlaufAusgeführt": false
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641849367/job/162905327557",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641849367/job/162905328046",
+      "bezug": "auftragsabgleich-350fcba.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162804055498",
+      "fehler": [
+        "Bildhinweis",
+        "Rückmeldung nach Wahl prüfen"
+      ],
+      "erfolgreichLautKonsole": 17,
+      "abnahme": false
+    },
+    {
+      "produkt": "3fe424a53d7d58b7dfd8d2f439cdc749107f36ed",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162854931168",
+      "fehler": [
+        "Erneuter Aufruf der freien Deutschaufgabe",
+        "Leerer Tagesfilter nach Wahl der Wiederholungen"
+      ],
+      "quellzeilen": [
+        1754,
+        1787
+      ],
+      "erfolgreichLautKonsole": 18,
+      "abnahme": false
+    }
+  ]
+}

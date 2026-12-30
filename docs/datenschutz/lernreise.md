@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
+
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](../lehrplan/zaehlbilder-350fcba.md)
+
+Die Paaranzeige entsteht aus der bereits bestätigten Wahl und der gezeigten Aufgabe. Aus der Menge wird keine Lernschwäche abgeleitet. Die Markierungen des erneut geöffneten Fahrtmaterials bleiben im aktuellen Blatt. Die Zahlen für besetzte und freie Plätze entstehen aus diesen Markierungen. Das Öffnen und Verändern des Materials schreibt keine zweite Antwort in den Bericht. Die Diagnose verwendet feste Testnamen, Zeilen und Fehlerarten. Die Kurzfassung enthält weder Kindereingaben noch Gerätepfade. Die Prüfung auf Apple-Hardware bleibt offen.
+
 ## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
 
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Umfang](../lehrplan/schreibstart-93e45ca.md)

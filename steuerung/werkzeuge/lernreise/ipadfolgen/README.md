@@ -1,5 +1,9 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Plan](../../../../docs/lehrplan/ipadfolgen-350fcba.json) · [Betrieb und 15 Bedienfälle](vorlagen/mess-350fcba.yml) · [Elf Gruppen](vorlagen/ipad-350fcba.yml)
+
+Die ersten neun Gruppen enthalten je 24 Bedienfälle. Die Gruppen 10 und 11 enthalten je 19. Alle bisherigen Zuordnungen bleiben bestehen. Die Einzelprobe ergänzt die neun bestehenden Fälle um zwei zum Schreibstart, einen zum Sprachwechsel, einen zur Wiederaufnahme beider Fahrten und zwei zu den neuen Zählbildern. 29 nachgebildete Läufe prüfen die Auswertung. Die [gezielte iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52642970362) ist angemeldet. Das Ergebnis steht aus. Der Gesamtlauf für diesen Stand ist noch offen.
+
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Plan](../../../../docs/lehrplan/ipadfolgen-93e45ca.json) · [Betrieb und neun Bedienfälle](vorlagen/mess-93e45ca.yml) · [Elf Gruppen](vorlagen/ipad-93e45ca.yml)
 
 Die Gruppen 10 und 11 enthalten je 18 Bedienfälle. Der Schreibstart ergänzt als letzter Fall je Gruppe den vollständigen Lauf. Der kleine Lauf prüft weiterhin die bisherigen neun Bedienfälle und vier Betriebsproben. Beide Vorlagen sind ungestartet. Die neuen Startprüfungen haben je eine eigene Fehlerstelle für Vordergrund, Profil, Ladefehler und Lernreise.

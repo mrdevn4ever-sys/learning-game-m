@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
+
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](../docs/lehrplan/zaehlbilder-350fcba.md)
+
+Wählt ein Kind zu vier Punkten drei Bilder, sieht es den einzelnen Punkt ohne Bild. Auf der Zugfahrt zeigt jede selbst gesetzte Markierung, wie viele Plätze besetzt und wie viele frei sind. Nach der Abgabe kann das Kind dieselbe Aufgabe erneut legen. Die ursprüngliche Wahl bleibt erhalten.
+
+[2’140 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641491831/job/162904155815) und [85 Prüfungen der iPad-Werkzeuge](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52641849367/job/162905328046) bestanden. Die [gezielte iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52642970362) ist angemeldet. Das Ergebnis steht aus. Für diesen Stand fehlen noch die vollständigen 308 Apple-Fälle, die unabhängigen Prüfungen und der verarbeitete interne TestFlight-Build.
+
 ## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
 
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](../docs/lehrplan/schreibstart-93e45ca.md)

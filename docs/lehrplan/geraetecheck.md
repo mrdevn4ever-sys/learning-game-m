@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
+
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](zaehlbilder-350fcba.md)
+
+1. Erste Bildgruppe mit frischem Profil öffnen. Zu vier Punkten drei Bilder wählen. Vor der Abgabe darf kein Paarvergleich erscheinen. Danach müssen drei vollständige Paare und ein einzelner Punkt erkennbar und in der richtigen Reihenfolge hörbar sein. Die fünf anderen Karten auslassen und im zweiten Durchgang vier Bilder des anderen Motivs wählen. Mit fünf Bildern statt drei in einer frischen Runde wiederholen. Auf der Tastatur die Tasten 1 bis 3 verwenden.
+2. Klasse 3, Luzern, englische Bildwörter. Den Tipp zu «the cat» öffnen und ohne Wischen auf die sichtbare erste Zeile achten. Zu Bern wechseln und den französischen Auftrag zuerst absichtlich falsch lösen. Gesuchtes und gewähltes Wort separat anhören. Die richtige Wahl in einem frischen Profil vergleichen. Nach der Rückkehr zu Luzern muss der ursprüngliche Tipp erhalten sein. Mit VoiceOver, schmalem Fenster und grösster Schrift wiederholen.
+3. Klasse 2, Zug. Von acht Plätzen fünf markieren und einen wieder freigeben. Die Anzeige muss von drei auf vier freie Plätze wechseln. Material verlassen, fünf Plätze als eigene Antwort wählen und prüfen. Die Erklärung zum Unterschied zwischen besetzt und frei hören. Dasselbe Material erneut öffnen, auf null Markierungen prüfen und das Blatt verändern. Die erste Antwort muss nach der Rückkehr unverändert sein. Die neue Aufgabe beginnt mit zehn Plätzen.
+4. Klasse 1, Zug. Tipp öffnen, zwei Kinder wählen und vor der Abgabe neu starten. Tipp, eigene Wahl und fehlende Auswertung getrennt prüfen. Beide Fahrten zu Ende spielen. Im Reisebuch die Zugaufgabe noch einmal legen. Die alte Wahl und der erste Bericht müssen erhalten bleiben. Keine neue Abgabe aus dem Bilderblatt. Mit einer Uhr in einer höheren Klasse wiederholen.
+
 ## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
 
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](schreibstart-93e45ca.md)

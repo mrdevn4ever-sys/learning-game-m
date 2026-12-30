@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
+
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Umfang](lehrplan/zaehlbilder-350fcba.md)
+
+Eigene Zählanweisungen, Beschreibungen und Rückmeldungen. Die Paaranzeige verwendet vorhandene Bildmotive und SwiftUI-Formen. Die Systemzeichen arrow.left.and.right, questionmark und minus.circle.fill werden über ihre Namen angesprochen. Keine neuen Bild-, Schrift- oder Tondateien.
+
 ## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
 
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Umfang](lehrplan/schreibstart-93e45ca.md)

@@ -1,5 +1,13 @@
 # Blocker
 
+## Punkte vergleichen und freie Plätze zählen · 30. Dezember 2026
+
+[Produkt 350fcba](https://github.com/mrdevn4ever-sys/learning-game-m/commit/350fcbae1007ca2203aa36702b1cfc3559a42e21) · [Prüfergebnisse](../docs/lehrplan/zaehlbilder-350fcba.md)
+
+[Zwei Fehler von 3fe424a](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52279134112/job/162804055498) betrafen den Bildhinweis und die Rückmeldung nach «Wahl prüfen». Der damalige Test nennt beim zweiten Fehler weder Fahrtrichtung noch Halt. Der aktuelle Test trennt die sechs Stellen. Beim Bildhinweis prüft er das Speichern, das Verschwinden der Hilfetaste, den neuen Text und dessen Sichtbarkeit. Die [gezielte iPad-Diagnose](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52642970362) ist angemeldet. Das Ergebnis steht aus. Die [frühere Fehlermail](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) zu Deutsch und Skizzieren sowie die Startfehler in [22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835/job/162833343543) sind weiterhin separat zu prüfen.
+
+Die vier Pflichtprüfungen auf main einschliesslich der Sperre wegen der drei archivierten Fehlbefunde sind aktiv. Schutzdetails ergaben HTTP 403. Die Schnittstelle beantwortete die Abfragen zur Umgebung release-internal und zur Liste der Schlüsselnamen mit HTTP 400. Daraus lässt sich kein Signierzugang ableiten. Kein Upload und keine Freigabe.
+
 ## Die eigene Zahl bei 8 + 7 prüfen · 30. Dezember 2026
 
 [Produkt 93e45ca](https://github.com/mrdevn4ever-sys/learning-game-m/commit/93e45caf1898090563ce6a43c07a2fe17a315161) · [Prüfergebnisse](../docs/lehrplan/schreibstart-93e45ca.md)
