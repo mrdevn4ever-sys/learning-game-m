@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](lernzugang-ba9ea06.md)
+
+1. NMG 1 öffnen, erste Hilfe wählen und den Fokus ohne manuelles Scrollen prüfen. Den roten und den blauen Fisch wählen. Die Antwort erst nach der Bestätigung beurteilen lassen. App beenden und zum Vergleich zurückkehren. Falter, Schnecke und Amsel müssen sichtbar sein. Der braune Käfer darf erst beim zweiten Auftrag erscheinen. Bei NMG 2 die beiden ersten Bilder und das noch verdeckte dritte Bild prüfen.
+2. In Englisch 4 und Französisch 5 die bestätigte Zahlenantwort auf Deutsch anhören. Bei Fremdsprachenantworten die Stimme und danach das deutsche Urteil prüfen. Den zweiten Auftrag im Rückblick anhören und die Gruppe währenddessen zuklappen. Die Stimme muss stoppen.
+3. In der Nachrichtenübung schnell von der Nachricht zum Auftrag und zur markierten Stelle wechseln. Während der Vorbereitung prüfen und weiterblättern. Ein verspäteter Stopp der ersten Taste darf die jüngste Ansage nicht beenden. Eine Audio-Unterbrechung bei aktiver Szene auslösen. Vor einem erneuten Tippen darf die Ansage nicht starten.
+4. Beim Üben der Eingabeform einen hörbaren Teil ausspielen lassen. Ein Tastendruck muss zum Wiederholen reichen. Das mit fehlender Stimme, Fehlstart und zwei unmittelbar aufeinanderfolgenden Versuchen wiederholen. Status und Stopp müssen zum aktuellen Versuch gehören.
+5. In Klasse 3 nach «touch» in Luzern und «un balai» in Bern fragen. Eine bekannte Seite vorher geöffnet lassen. Originalausdruck, andere Klasse, anderer Kanton, angehängten Fremdtext und synthetische Schutzfälle vergleichen. Kein Kind für die Schutzproben einbeziehen.
+6. Hoch- und Querformat, grosse Schrift, VoiceOver, Tastatur und Schaltersteuerung prüfen. Auf kleinem Bildschirm beim Wiederöffnen zuerst auf die Erreichbarkeit von Hilfe, Stopp und Schliessen achten.
+
 ## Angaben nach einer Lernpause · 30. Dezember 2026
 
 [Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](jahresangaben-1144266.md)

@@ -1,0 +1,286 @@
+{
+  "produkt": "ba9ea062078e2a2f747af4a418a09e449751ac84",
+  "werkzeuge": "a1f6c581d4b1619c41cbd10af622b0c527d630b7",
+  "vorlagen": "d4c33f1bad555ee2ae431ca1017f20a9f58e40eb",
+  "zeit": "2026-12-30T14:47:52.276Z",
+  "vorgänger": "f67313e81635ae6d6f20f1d6166b18d3bb42381d",
+  "teilbäume": {
+    ".github": "e63efe640d3334e04035722328da02b19ba07c8d",
+    "produkt": "010bc4a5f16216cd9d1c39617739e80830539b5a",
+    "produkt/App": "a8f936be3a3b2e39e5ba0de996458e1475406217",
+    "produkt/Packages": "ef9ea58c93de901664c4b0396d64670370a3336d"
+  },
+  "gitVergleich": {
+    "auszugProdukt": 311,
+    "auszugWerkzeuge": 362,
+    "auszugVorlagen": 66,
+    "produktÜberAlleDreiStändeIdentisch": true
+  },
+  "inventarVorprüfung": {
+    "art": "Lokale Auswertung der Swift-Testdefinitionen. Vorprüfung ohne Swift-Compiler und ohne die offizielle Grammatikprüfung.",
+    "vergleich": "1144266b232c82be20ff52e4065ec93f27e847c6",
+    "unverändert": 2736,
+    "neu": {
+      "packages": [
+        {
+          "definitionSha256": "4b701692cffd24e8220010835a293edc46026681f964ac362566f70cfd0337ce",
+          "file": "produkt/Packages/Tests/TaskEngineTests/JahresmappeTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.JahresmappeTests.antwortUndUrteilErstNachBestaetigungMitPassenderSprache",
+          "module": "TaskEngineTests",
+          "name": "antwortUndUrteilErstNachBestaetigungMitPassenderSprache",
+          "suite": "JahresmappeTests",
+          "testId": "JahresmappeTests.antwortUndUrteilErstNachBestaetigungMitPassenderSprache"
+        },
+        {
+          "definitionSha256": "bfabfcd469c5723b25bf58c6772e0ba1eb711f2e8001d855ea1ab41a3b4e181c",
+          "file": "produkt/Packages/Tests/TaskEngineTests/SchutzfrageTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.SchutzfrageTests.uebergriffAufAndereAuchOhneDasWortHilfe",
+          "module": "TaskEngineTests",
+          "name": "uebergriffAufAndereAuchOhneDasWortHilfe",
+          "suite": "SchutzfrageTests",
+          "testId": "SchutzfrageTests.uebergriffAufAndereAuchOhneDasWortHilfe"
+        },
+        {
+          "definitionSha256": "48e3210b682ab451de3dd3749420f5f1ef93d8a5670300be7b526105a36231e4",
+          "file": "produkt/Packages/Tests/TaskEngineTests/SchutzfrageTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.SchutzfrageTests.zeitwortUnterbrichtKeineNotlage",
+          "module": "TaskEngineTests",
+          "name": "zeitwortUnterbrichtKeineNotlage",
+          "suite": "SchutzfrageTests",
+          "testId": "SchutzfrageTests.zeitwortUnterbrichtKeineNotlage"
+        },
+        {
+          "definitionSha256": "0906d9936e3ee6ccbea9f5e5c7d5fd96ec42c1bbe27c2488b4c5c32e03daf47a",
+          "file": "produkt/Packages/Tests/TaskEngineTests/SprachzielTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.SprachzielTests.ganzeWortfrageBehaeltDenStationsbelegImProfil",
+          "module": "TaskEngineTests",
+          "name": "ganzeWortfrageBehaeltDenStationsbelegImProfil",
+          "suite": "SprachzielTests",
+          "testId": "SprachzielTests.ganzeWortfrageBehaeltDenStationsbelegImProfil"
+        },
+        {
+          "definitionSha256": "9528c9be332024f7a2ab5421b6a60ef29ed5b96c566c7c591cd4bf9711c945f2",
+          "file": "produkt/Packages/Tests/TaskEngineTests/SprachzielTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.SprachzielTests.keineFremdwortantwortBeiAnhangOderWarnsignal",
+          "module": "TaskEngineTests",
+          "name": "keineFremdwortantwortBeiAnhangOderWarnsignal",
+          "suite": "SprachzielTests",
+          "testId": "SprachzielTests.keineFremdwortantwortBeiAnhangOderWarnsignal"
+        },
+        {
+          "definitionSha256": "223b638abb4f5a5e35c651ae2079a68b151da9c560583e28294722ff8ef7c4c4",
+          "file": "produkt/Packages/Tests/TaskEngineTests/SprachzielTests.swift",
+          "framework": "swift-testing",
+          "id": "TaskEngineTests.SprachzielTests.wortpaarNurInDerOriginalspracheUndAlsGanzes",
+          "module": "TaskEngineTests",
+          "name": "wortpaarNurInDerOriginalspracheUndAlsGanzes",
+          "suite": "SprachzielTests",
+          "testId": "SprachzielTests.wortpaarNurInDerOriginalspracheUndAlsGanzes"
+        }
+      ],
+      "swiftdata": [
+        {
+          "definitionSha256": "91547692eade169563082d2e0d1324a91748b3b4e9d8020c9337584e59244583",
+          "file": "produkt/App/ChnobelTests/TonpfadTests.swift",
+          "framework": "swift-testing",
+          "id": "ChnobelTests.TonpfadTests.formtonEndeUndWiederholung",
+          "module": "ChnobelTests",
+          "name": "formtonEndeUndWiederholung",
+          "suite": "TonpfadTests",
+          "testId": "TonpfadTests.formtonEndeUndWiederholung"
+        },
+        {
+          "definitionSha256": "db13c976555147cf6927c3b4258a25dfd492a39d7856216cbccac70bc910d280",
+          "file": "produkt/App/ChnobelTests/TonpfadTests.swift",
+          "framework": "swift-testing",
+          "id": "ChnobelTests.TonpfadTests.uebergabeZwischenVorlesetasten",
+          "module": "ChnobelTests",
+          "name": "uebergabeZwischenVorlesetasten",
+          "suite": "TonpfadTests",
+          "testId": "TonpfadTests.uebergabeZwischenVorlesetasten"
+        },
+        {
+          "definitionSha256": "5f802ac83e5e4770591eb009733e74e1a63a0da70c0670a31f0db7eb4d020ca3",
+          "file": "produkt/App/ChnobelTests/TonpfadTests.swift",
+          "framework": "swift-testing",
+          "id": "ChnobelTests.TonpfadTests.unterbruchOhneAutomatischenNeustart",
+          "module": "ChnobelTests",
+          "name": "unterbruchOhneAutomatischenNeustart",
+          "suite": "TonpfadTests",
+          "testId": "TonpfadTests.unterbruchOhneAutomatischenNeustart"
+        }
+      ],
+      "ui": [
+        {
+          "definitionSha256": "6b6f5b91d480bbf502d72e0240446513ec38082fb49ba457000e8b80a03c1458",
+          "file": "produkt/App/ChnobelUITests/LernmaterialUITests.swift",
+          "framework": "xctest",
+          "id": "ChnobelUITests.LernmaterialUITests.testJahresvergleichMitAusgangsbildernNachNeustart",
+          "module": "ChnobelUITests",
+          "name": "testJahresvergleichMitAusgangsbildernNachNeustart",
+          "suite": "LernmaterialUITests",
+          "testId": "LernmaterialUITests.testJahresvergleichMitAusgangsbildernNachNeustart"
+        }
+      ]
+    },
+    "definitionen": {
+      "packages": 2424,
+      "ui": 265,
+      "swiftdata": 57
+    },
+    "uiMitPräfix": 255,
+    "uiRegistriert": 10,
+    "sha256": "cd723628d1af75bae88c4b03dc611812ef848a408a4944a97a2f29b7f1b1d94e"
+  },
+  "testsLokal": {
+    "aufteilungMitVorzählung": 137,
+    "vorlagen": 96,
+    "lernzugang": 4,
+    "jahresangaben": 7,
+    "fortsetzung": 2,
+    "jahresaufgaben": 6,
+    "registrierung": 5,
+    "gesamt": 257,
+    "übersprungen": 0,
+    "fehler": 0
+  },
+  "zusätzlicheGegenproben": {
+    "zuordnungJahresblatt": 228,
+    "hilfen": 320,
+    "ideen": 384,
+    "anbindungVorlesen": 20
+  },
+  "gruppen": [
+    {
+      "folge": 1,
+      "ui": 24,
+      "nativ": 13,
+      "inventar": "7d34855f1b4b06dbdab3285e113d120dac99237d09d177d212e4b4e6e3e94238"
+    },
+    {
+      "folge": 2,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "2a67fb0fc83876ca6ab05a2b3766fb29de524aeb5d715d4341cd419fe92c585d"
+    },
+    {
+      "folge": 3,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "b91f6df4adaba8368f98d6bdc37726e6a50799639b6d253b3605268dbdf6c058"
+    },
+    {
+      "folge": 4,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "bb79c5faa6baef0354d7109942868f1e3edffdf5944b9741af01c600fbd69fe7"
+    },
+    {
+      "folge": 5,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "bd39e6ac38cd699267dda4d38a532d72f4d2b287c66b38f7fb616dd9ac975d3f"
+    },
+    {
+      "folge": 6,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "0c03c9d14e7b1a942db19d751c42f1fe5f4da73abb82b8ef0edade882a98b97b"
+    },
+    {
+      "folge": 7,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "734e012e216daa10d26dedfc59c8538e8b2903aef5b3bc6b8226e6eaac16c12c"
+    },
+    {
+      "folge": 8,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "38e6d28725576814e6f4cf8b0950417f5b52b312a0014571ef85ff6d4655ab70"
+    },
+    {
+      "folge": 9,
+      "ui": 24,
+      "nativ": 4,
+      "inventar": "ece96fa302f80a3ed7d26b3e92760a08ee838e4122748e7d1df1e43be9c4c01a"
+    },
+    {
+      "folge": 10,
+      "ui": 18,
+      "nativ": 4,
+      "inventar": "ccd9618f382257bb12fc886d05b2a1ad5ca004accef5fbae8c5bc74c62c330c0"
+    },
+    {
+      "folge": 11,
+      "ui": 17,
+      "nativ": 4,
+      "inventar": "4807752f98b13dcbcb818b130a900f97c3ad849587728b056bd1b4090128cc52"
+    },
+    {
+      "folge": 12,
+      "ui": 14,
+      "nativ": 4,
+      "inventar": "bd6162668117297ca08e54139d9cdd230496d7825d75682fd1b8b9fedb632d94"
+    }
+  ],
+  "vorlagenprüfung": {
+    "kandidaten": "start-ba9ea06.yml und ipad-ba9ea06.yml",
+    "zusammengeführt": "d397a33523ed9040a5f513d48779fdd38b1a6260244fa49a1904bf3a969226b4",
+    "jobs": 15,
+    "shellprogramme": 63,
+    "ausgabeBeiOffenemAuftragVerweigert": true,
+    "aktiviert": false
+  },
+  "frühererLauf": {
+    "zeit": "2026-12-30T14:46:24.163Z",
+    "lauf": 52764742965,
+    "produkt": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "status": "in_progress",
+    "job": 163314184757,
+    "schritte": [
+      {
+        "name": "iPad-Simulator starten und Testprojekt bauen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-30T13:58:38Z",
+        "completed_at": "2026-12-30T14:28:35Z"
+      },
+      {
+        "name": "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 10,
+        "started_at": "2026-12-30T14:28:35Z",
+        "completed_at": null
+      },
+      {
+        "name": "Release-Einstellungen und Gegenproben für den Gerätebuild",
+        "status": "pending",
+        "conclusion": null,
+        "number": 11,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Gerätebuild ohne Signatur für iPadOS prüfen",
+        "status": "pending",
+        "conclusion": null,
+        "number": 12,
+        "started_at": null,
+        "completed_at": null
+      }
+    ]
+  },
+  "swiftAusgeführt": false,
+  "gerätGeprüft": false,
+  "unabhängigeAbnahme": false,
+  "testFlightVerarbeitet": false,
+  "freigabe": false
+}

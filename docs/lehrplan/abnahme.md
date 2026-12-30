@@ -1,5 +1,27 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](lernzugang-ba9ea06.md)
+
+Die Ergebnisse unten sind Entwicklungsprüfungen. Die Abnahme bleibt für alle 13 Punkte offen.
+
+| Nr. | Befund für ba9ea06 | Offene Prüfung |
+| --- | --- | --- |
+| 1 | Bei NMG 1 und 2 zeigt der Vergleich die Ausgangsbilder. Die Sprachsuche berücksichtigt vollständige Wortfragen. | Tiefe, Angemessenheit und kantonale Lehrplanbezüge unabhängig prüfen. |
+| 2 | Die bestätigte Antwort liefert Wortlaut, Antwortsprache und Urteil aus derselben Wahl. | Alle Leistungsrückmeldungen mit der beobachteten Handlung abgleichen. |
+| 3 | Die erste Hilfe hat ein eigenes Fokusziel. Eine verspätete Tonmeldung gehört zur früheren Anfrage. | Unterbrechungen und Fortsetzung über alle Zugangswege am Gerät prüfen. |
+| 4 | [257 lokale Tests](lernzugang-ba9ea06.json). Das vorläufige Inventar zählt 2’424 Paket-, 57 native und 265 UI-Fälle. | Offizielles Inventar und alle Pflichtläufe für genau diesen Kandidaten. |
+| 5 | Die neuen Schutz- und Wortfragen enthalten positive und negative Beispiele. | Beide Fehlerrichtungen verdeckt messen, einschliesslich fehlender Evidenz. |
+| 6 | 20 gezielte Veränderungen in der Anbindung wurden im Quellvergleich erkannt. | Unabhängiger Abgleich mit der tatsächlichen Darstellung und veränderten Kandidaten. |
+| 7 | Die Erkennung von Handschrift blieb unverändert. | Messung aller verdeckten Gruppen und Prüfung mit PencilKit. |
+| 8 | Der neue Bedienfall prüft den Bildvergleich nach Neustart. Drei Tonfälle sind registriert. | Laufzeit, Sprachwechsel, Stopp und [Bedienungshilfen](geraetecheck.md) auf dem Gerät. |
+| 9 | Der Bildvergleich benötigt keine dauerhaft gespeicherte Zeichnung. | Offlinebetrieb, Profilwechsel, Migration, Wiederherstellung und Löschen. |
+| 10 | [Datenfluss](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) ergänzt. | Unabhängige Prüfung der Schutzregeln und der Kinderkategorie. |
+| 11 | Prüfzugang und Entwicklungszugang haben weiterhin gemeinsame Schreibrechte. | Getrennte Berechtigungen und unabhängige Nachprüfung der offenen Befunde. |
+| 12 | Die Fehlermeldung der Vorlesetaste gehört zum betroffenen Abschnitt. | Text, Audio und Bericht mit ihrem jeweiligen Beleg vergleichen. |
+| 13 | Kein Upload. | Signierung, interner Upload, bestätigte Verarbeitung und Zuordnung zum geprüften Stand. |
+
 ## Angaben nach einer Lernpause · 30. Dezember 2026
 
 [Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](jahresangaben-1144266.md)

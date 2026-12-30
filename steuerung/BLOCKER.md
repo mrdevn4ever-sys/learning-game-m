@@ -1,5 +1,13 @@
 # Blocker
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../docs/lehrplan/lernzugang-ba9ea06.md)
+
+Zum App-Stand ba9ea06 fehlen das offizielle Inventar, die tatsächliche Swift-Ausführung und die Geräteprüfung. Die [iPad-Prüfung für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) bezieht sich auf eine frühere Version. Die [Startprüfung](werkzeuge/lernreise/sammelprobe/iPad.md) verweigerte bei einem offenen Auftrag die Ausgabe. Der historische Abgleich und alle vier Pflichtprüfungen bleiben bestehen.
+
+Der verfügbare Zugang hat weiterhin in beiden Projekten Schreibrechte. Die unabhängige Abnahme erfordert getrennte Prüfberechtigungen. Es fehlen der Nachweis der passenden Signierberechtigung, der bestätigte Zugriff auf App Store Connect und die bestätigte Verarbeitung des signierten internen Kandidaten.
+
 ## Angaben nach einer Lernpause · 30. Dezember 2026
 
 [Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](../docs/lehrplan/jahresangaben-1144266.md)

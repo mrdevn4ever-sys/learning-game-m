@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](lehrplan/lernzugang-ba9ea06.md)
+
+Die geänderten Ansagen und Bedienelemente, die künstlichen Sprachfragen und die Entwicklungstests wurden für Chnobel erstellt. Es werden vorhandene Katalogbilder und Systemstimmen verwendet. Es kamen keine fremden Sprachaufnahmen, Bilder oder Kindertexte hinzu.
+
 ## Angaben nach einer Lernpause · 30. Dezember 2026
 
 [Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](lehrplan/jahresangaben-1144266.md)

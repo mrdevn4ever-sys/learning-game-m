@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../docs/lehrplan/lernzugang-ba9ea06.md)
+
+Der Vergleich zeigt die Ausgangsbilder, die Vorlesetasten einer Gruppe teilen sich einen Player und die Wortfrage findet passende Sprachbelege. Alle 257 lokalen Python-Tests bestanden. Die Vorzählung enthält zehn neue Swift-Fälle und alle 2’736 bisherigen Definitionen. [Zwölf Gruppen](werkzeuge/lernreise/sammelprobe/iPad.md) enthalten die 322 geplanten Gerätefälle genau einmal.
+
+Die [iPad-Prüfung für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) lief um 14:46:24 UTC. Für ba9ea06 wurde kein weiterer GitHub-Auftrag ausgelöst. Zuerst das laufende Ergebnis auf neue Befunde untersuchen. Vor einer gebündelten Prüfung die vorhandenen Aufträge und die Zuteilung der benötigten Mac-Runner prüfen. [Abnahme](../docs/lehrplan/abnahme.md) offen.
+
 ## Angaben nach einer Lernpause · 30. Dezember 2026
 
 [Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](../docs/lehrplan/jahresangaben-1144266.md)

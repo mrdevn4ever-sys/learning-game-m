@@ -1,5 +1,11 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../../../../docs/lehrplan/lernzugang-ba9ea06.md)
+
+Der [Plan](plan.py) erfasst 57 native und 265 Bedienfälle. Die zwölfte Gruppe erhält drei neue Tonfälle, die Stimmenwahl aus Gruppe zwei, den Neustart im Jahresvergleich und 13 bisherige Bedienfälle aus den Gruppen zehn und elf. Alle bisherigen Testkennungen bleiben erhalten. Die [Nachprüfung](nachpruefen.py) kontrolliert die Verlegung und den historischen Vergleich getrennt. Die [Vorlagen](../sammelprobe/iPad.md) bleiben ausserhalb der aktiven Workflows.
+
 ## Sprachfristen und Fortsetzung nach einer Pause · 30. Dezember 2026
 
 [App 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Prüfplan de3ff47](https://github.com/mrdevn4ever-sys/learning-game-m/commit/de3ff47057ba20a40df0300e2f5216a49d2d6e74) · [Simulatorprüfung 6f55b17](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f55b171c9f84064076873bd0ccea0be0baaef5d) · [Prüfumfang](../../../../docs/lehrplan/ipadpruefung-3a9e342.md) · [Aufteilung](../../../../docs/lehrplan/ipadpruefung-3a9e342.json)

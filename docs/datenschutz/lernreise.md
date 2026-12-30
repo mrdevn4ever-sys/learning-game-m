@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../lehrplan/lernzugang-ba9ea06.md)
+
+Der Vorleseauftrag, die gerade zuständige Taste und die Kennung des Versuchs sind flüchtig. Die Ansichten koordinieren den Player lokal. Die Änderung ergänzt keine gespeicherten Tonspuren, Profilfelder oder Suchprotokolle. Die Bilder für den Vergleich stammen aus dem Katalog. Die eigene Skizze wird beim App-Neustart nicht rekonstruiert.
+
+Für einige Meldungen einer Notlage und Übergriffe auf eine andere Person wird die vorhandene Hilfe auch bei weiteren Formulierungen vor der normalen Suche gewählt. Das ist ein begrenzter Wortlistenabgleich. Es gibt dadurch keine automatische Kontaktaufnahme. Unabhängige Prüfung, Geräteverhalten und Fehlerraten bleiben offen.
+
 ## Angaben nach einer Lernpause · 30. Dezember 2026
 
 [Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](../lehrplan/jahresangaben-1144266.md)

@@ -1,6 +1,14 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 3a9e342 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-3a9e342.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-3a9e342.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand ba9ea06 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-ba9ea06.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-ba9ea06.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Vergleichen, Vorlesen und Nachschlagen · 30. Dezember 2026
+
+[App ba9ea06](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ba9ea062078e2a2f747af4a418a09e449751ac84) · [Änderungen und Prüfungen](../../../../docs/lehrplan/lernzugang-ba9ea06.md)
+
+Die [Startprobe](../ipadfolgen/vorlagen/start-ba9ea06.yml) und die [zwölf Gruppen](../ipadfolgen/vorlagen/ipad-ba9ea06.yml) gehören ausschliesslich zu ba9ea06 und dem Prüfplan a1f6c58. Die Reihenfolge ist Paketprüfung, neun Einstiege, zwölf Gruppen und Schlussvergleich. Bei einem fehlgeschlagenen Einstieg bleibt jede Gruppe geschlossen. Der Schlussvergleich berücksichtigt alle zwölf Gruppen, sobald eine davon angelaufen ist.
+
+Alle älteren Vorlagen behalten elf Gruppen. Die neue Fassung hat 15 Jobs und 63 Shellprogramme. Die 96 lokalen Prüfungen umfassen auch abgewiesene Doppelstarts. Weder die Ausgabe einer Vorlage noch diese lokale Überprüfung startet einen Auftrag.
 
 ## Getrennte Paketberichte für 3a9e342
 
