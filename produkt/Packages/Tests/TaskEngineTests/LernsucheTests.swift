@@ -170,7 +170,7 @@ struct LernsucheTests {
         }
     }
 
-    @Test func bitteAlsEinleitungUndBeiGeschütztenEingaben() {
+    @Test func bitteAlsEinleitungUndBeiGeschuetztenEingaben() {
         let suche = Self.suche
         #expect(suche.frage("Bitte, wie heisst gelb auf Englisch?") == suche.frage("Wie heisst gelb auf Englisch?"))
         #expect(suche.frage("Bitte übersetze «der Morgen» auf Englisch.") == suche.frage("Wie heisst der Morgen auf Englisch?"))
