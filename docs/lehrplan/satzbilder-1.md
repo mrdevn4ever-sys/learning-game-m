@@ -1,6 +1,6 @@
 # Tiere · Sätze und Bilder
 
-[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 86b5623](https://github.com/mrdevn4ever-sys/learning-game-m/commit/86b5623719fc90bea742e92e7c691f5b940d368f)
+[Alle Gruppen](satzbilder.md) · [Bildtafel](bildwoerter.svg) · [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618)
 
 Welche dieser sechs Möglichkeiten passt? Nenne sie oder zeige auf ihr Bild.
 
