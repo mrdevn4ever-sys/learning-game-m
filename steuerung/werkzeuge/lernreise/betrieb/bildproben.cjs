@@ -63,6 +63,33 @@ function prüfen(nr, code, status, baum) {
     }
 }
 
+// Diese Einzelproben sind eine zusätzliche Spur am gebundenen Build.
+// Weder die 25 Bildproben noch die vollständigen Gruppen werden verkürzt.
+const einstieg = Object.freeze([
+    'ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart',
+    'LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt',
+    'LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben',
+    'LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung',
+    'LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen',
+    'LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme',
+    'LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort',
+    'LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt',
+    'LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil'
+].map(t => 'ChnobelUITests/' + t));
+
+function spur(antwort) {
+    // Ausschliesslich die festen Markierungen lesen. Kein Auszug, kein freier Text.
+    const werte = [];
+    for (const strom of [antwort.stdout, antwort.stderr]) {
+        if (typeof strom !== 'string') continue;
+        for (const zeile of strom.split(/\r?\n/)) {
+            const m = /^ChnobelEinstieg1\|(start|vordergrund|profil|station|treffer|bereit|tap|klasse|offen)$/.exec(zeile.trim());
+            if (m && werte.length < 36) werte.push(m[1]);
+        }
+    }
+    return werte;
+}
+
 // Ein Fehler im gemeinsamen Starthelfer nennt die Datei des Helfers,
 // aber die Suite und Methode des Aufrufers. Nur die eigenen Prüfstellen
 // aus der gebundenen Quelle zulassen, unabhängig von Zeilenverschiebungen.
@@ -113,8 +140,16 @@ function befehl(programm, args, timeout) {
 }
 
 function ausführen(sha, temp, ziel, aufruf, melden = () => {}) {
-    // 25 Einzelproben mit je zwei Auswertungen und vier Git-Aufrufe
-    // ergeben zusammen 286 Minuten Prozessbudget.
+    return durchlauf(proben, 25, 'bildprobe', sha, temp, ziel, aufruf, melden);
+}
+
+function einstiegsprobe(sha, temp, ziel, aufruf, melden = () => {}) {
+    return durchlauf(einstieg, 9, 'einstieg', sha, temp, ziel, aufruf, melden);
+}
+
+function durchlauf(liste, soll, präfix, sha, temp, ziel, aufruf, melden) {
+    if (liste.length !== soll || new Set(liste).size !== soll) throw new Error('Unvollständige Auswahl');
+    // Je Einzelprobe zweimal auswerten. Vier Git-Aufrufe vor und nach allen Fällen.
     function start(programm, args) {
         return aufruf(programm, args, programm === 'xcodebuild' ? 600000 : 40000);
     }
@@ -131,7 +166,7 @@ function ausführen(sha, temp, ziel, aufruf, melden = () => {}) {
     quelle();
     // Erst bei vollständiger Zuordnung aller Methoden den Simulator starten.
     const dateien = new Map();
-    for (const fall of proben) {
+    for (const fall of liste) {
         const [, suite, name] = fall.split('/');
         if (!dateien.has(suite)) {
             const quelleTest = 'produkt/App/ChnobelUITests/' + suite + '.swift';
@@ -144,9 +179,9 @@ function ausführen(sha, temp, ziel, aufruf, melden = () => {}) {
     }
     const helfer = startstellen(dateien.get('LernreiseUITests'));
     const resultate = [];
-    for (const [nr, fall] of proben.entries()) {
+    for (const [nr, fall] of liste.entries()) {
         const inhalt = dateien.get(fall.split('/')[1]);
-        const pfad = join(temp, 'bildprobe-' + nr + '.xcresult');
+        const pfad = join(temp, präfix + '-' + nr + '.xcresult');
         if (existsSync(pfad)) throw new Error('Bündel schon vorhanden');
         const eintrag = { fall, bestanden: false, schritt: 'xcodebuild', zeilen: [] };
         resultate.push(eintrag);
@@ -158,6 +193,7 @@ function ausführen(sha, temp, ziel, aufruf, melden = () => {}) {
                 '-destination', 'platform=iOS Simulator,id=' + ziel, '-derivedDataPath', join(temp, 'DerivedData'),
                 '-resultBundlePath', pfad, 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-',
                 '-parallel-testing-enabled', 'NO', '-only-testing:' + fall, 'test-without-building']);
+            if (liste === einstieg) eintrag.spur = spur(antwort);
             Object.assign(eintrag, fehlerorte(fall, antwort, inhalt, helfer));
             if (antwort.error || antwort.signal || antwort.status == null) continue;
             function lesen(art) {
@@ -171,25 +207,33 @@ function ausführen(sha, temp, ziel, aufruf, melden = () => {}) {
             const grund = baumhinweis(baum);
             if (grund) eintrag.baumhinweis = grund;
             eintrag.bestanden = !eintrag.zuordnungUnklar && !eintrag.startzeilen &&
-                eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
+                eintrag.zeilen.length === 0 && (liste === proben
+                    ? prüfen(nr, antwort.status, status, baum)
+                    : !grund && einzeltest(fall, antwort.status, status, baum));
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle 25
+            // Nur der feste Schrittname gelangt in den Bericht. Alle
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
         } finally {
             melden({ position: nr + 1, schritt: eintrag.schritt });
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 25 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === soll && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 
-module.exports = { proben, prüfen, zeilen, ausführen };
+module.exports = { proben, prüfen, zeilen, ausführen, einstieg, einstiegsprobe, spur };
 if (require.main === module) {
     try {
-        const r = ausführen(process.argv[2], process.env.RUNNER_TEMP, process.env.IPAD_ID, befehl,
-            m => writeSync(1, 'BILDWEG-STAND-V1 ' + JSON.stringify(m) + '\n'));
-        console.log('BILDPROBEN-V1', JSON.stringify(r));
+        if (process.argv.length > 3 && (process.argv.length !== 4 || process.argv[3] !== '--einstieg')) {
+            throw new Error('Unbekannte Auswahl');
+        }
+        const kurz = process.argv[3] === '--einstieg';
+        const start = kurz ? einstiegsprobe : ausführen;
+        const marke = kurz ? 'EINSTIEG-STAND-V1 ' : 'BILDWEG-STAND-V1 ';
+        const r = start(process.argv[2], process.env.RUNNER_TEMP, process.env.IPAD_ID, befehl,
+            m => writeSync(1, marke + JSON.stringify(m) + '\n'));
+        console.log(kurz ? 'EINSTIEG-V1' : 'BILDPROBEN-V1', JSON.stringify(r));
         if (!r.bestanden) process.exitCode = 1;
     } catch {
         console.error('Bildprobe ohne vollständige Quellenbindung.');

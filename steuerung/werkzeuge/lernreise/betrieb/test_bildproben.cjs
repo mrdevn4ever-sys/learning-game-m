@@ -275,3 +275,83 @@ assert.equal(läufe, 78);
 assert.throws(() => lauf('Unterbrechung'), /Kein Schlussbericht/);
 assert.equal(läufe, 79);
 console.log('BILDPROBEN-TEST-V10', proben.length, läufe);
+
+// Eigene Bindung für den Einstieg. Ein Fehler in einem Fall darf keinen
+// anderen Fall grün machen und darf keine Rohmeldungen ausgeben.
+const { einstieg, einstiegsprobe, spur } = require('./bildproben.cjs');
+assert.deepEqual(einstieg, [
+    'ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart',
+    'LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt',
+    'LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben',
+    'LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung',
+    'LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen',
+    'LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme',
+    'LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort',
+    'LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt',
+    'LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil'
+].map(t => 'ChnobelUITests/' + t));
+assert.equal(Object.isFrozen(einstieg), true);
+const phasen = ['start','vordergrund','profil','station','treffer','bereit','tap','klasse','offen'];
+const zeichen = phasen.map(t => 'ChnobelEinstieg1|' + t).join('\r\n');
+assert.deepEqual(spur({ stdout: zeichen }), phasen);
+assert.deepEqual(spur({ stdout: 'XYZChnobelEinstieg1|bereit\nChnobelEinstieg1|PRIVATE',
+    stderr: 'ChnobelEinstieg1|profil|Name\nprivat' }), []);
+assert.equal(spur({ stdout: (zeichen + '\n').repeat(500) }).length, 36);
+let versuche = 0;
+function einstiegSimulieren(fehler = '', nr = -1) {
+    let index = -1, stand = 0;
+    const signale = [], filter = [];
+    versuche++;
+    const ausgabe = einstiegsprobe(sha, '/tmp/einstieg-probe', ziel, (cmd, args, zeit) => {
+        if (cmd === 'git') {
+            if (args[0] === 'rev-parse') {
+                stand++;
+                return { status: 0, stdout: fehler === 'Quelle' && stand === 2 ? '9'.repeat(40) : sha };
+            }
+            return { status: 0, stdout: '' };
+        }
+        if (cmd === 'xcodebuild') {
+            index++;
+            filter.push(args.filter(a => a.startsWith('-only-testing:')));
+            assert.equal(zeit, 600000);
+            assert.equal(args[args.indexOf('-resultBundlePath') + 1], '/tmp/einstieg-probe/einstieg-' + index + '.xcresult');
+            assert.equal(args.at(-1), 'test-without-building');
+            if (nr === index && fehler === 'Zeit') return zeitfehler;
+            const [, suite, name] = einstieg[index].split('/');
+            const ort = '/PRIVAT/produkt/App/ChnobelUITests/LernreiseUITests.swift:' + profil +
+                ': error: -[ChnobelUITests.' + suite + ' ' + name + '] : PRIVAT';
+            return { status: nr === index && fehler === 'Code' ? 65 : 0,
+                stdout: 'PRIVAT\n' + zeichen + '\n' + ziel, stderr: nr === index && fehler === 'Helfer' ? ort : '' };
+        }
+        assert.equal(cmd, 'xcrun');
+        const art = args[3];
+        const störung = index === nr ? fehler : '';
+        const aus = art === 'summary' ? { ...status, skippedTests: störung === 'Übersprungen' ? 1 : 0 } :
+            baum(einstieg[störung === 'Vertauscht' ? (index + 1) % 9 : index],
+                störung === 'Unterknoten' ? [{ nodeType: 'Issue', result: 'Passed' }] : []);
+        return { status: 0, stdout: störung === 'Daten' ? 'PRIVAT' : JSON.stringify(aus) };
+    }, m => signale.push(m));
+    assert.equal(stand, 2);
+    assert.deepEqual(filter, einstieg.map(t => ['-only-testing:' + t]));
+    assert.equal(signale.length, 18);
+    assert.equal(ausgabe.freigabe, false);
+    assert.equal(ausgabe.bestanden, nr === -1);
+    assert.equal(ausgabe.produkt, sha);
+    assert.deepEqual(ausgabe.resultate.map(t => t.fall), einstieg);
+    assert.doesNotMatch(JSON.stringify([ausgabe, signale]), /PRIVAT|33333333|\/tmp\/|\.swift|\.xcresult/);
+    for (const [i, ergebnis] of ausgabe.resultate.entries()) {
+        assert.equal(ergebnis.bestanden, i !== nr);
+        assert.deepEqual(ergebnis.spur, i === nr && fehler === 'Zeit' ? [] : phasen);
+        if (i === nr && fehler === 'Helfer') assert.deepEqual(ergebnis.startzeilen, [profil]);
+    }
+}
+einstiegSimulieren();
+for (const nr of einstieg.keys()) {
+    for (const fehler of ['Zeit','Code','Daten','Vertauscht','Übersprungen','Unterknoten']) {
+        einstiegSimulieren(fehler, nr);
+    }
+}
+for (let nr = 1; nr <= 6; nr++) einstiegSimulieren('Helfer', nr);
+assert.throws(() => einstiegSimulieren('Quelle'), /Quelle/);
+assert.equal(versuche, 62);
+console.log('EINSTIEG-TEST-V1', einstieg.length, versuche);

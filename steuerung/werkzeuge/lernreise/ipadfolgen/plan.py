@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "e2d14ffe22499c248a57c7986d6585fb9379d039"
-INVENTAR = "ef4a117393952a980a16fb6adaad538da11b774d5be40afb3f112c0c4ace29ad"
-ANZAHL = {"packages": 2176, "swiftdata": 54, "ui": 262}
+STAND = "8a791699b46d569ca3337799e510c0652b34c73c"
+INVENTAR = "99fe74a8a927649bf102f41d05262943315f79597fabca223b3389fd905ab556"
+ANZAHL = {"packages": 2184, "swiftdata": 54, "ui": 264}
 BISHER = 9
 FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
@@ -104,6 +104,10 @@ RUECKWEGE = (
 SCHREIBPROBEN = (
     "ChnobelUITests.LernmaterialUITests.testSchreibprobeNachFehlversuchBerichtigen",
     "ChnobelUITests.LernmaterialUITests.testSchreibprobeSchutzUndWechselOhneUebernahme",
+)
+TESTPROFILE = (
+    "ChnobelUITests.LernreiseUITests.testStartMitFehlenderStoreIDBleibtGesperrt",
+    "ChnobelUITests.LernreiseUITests.testDoppelteTestkennungOeffnetKeinProfil",
 )
 HEFTSTART = (
     "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
@@ -269,8 +273,12 @@ def verteilen(daten):
     verlange(len(SCHREIBPROBEN) == len(set(SCHREIBPROBEN)) == 2
              and Counter(r["id"] for r in schreibproben) == Counter(SCHREIBPROBEN),
              "Schreibproben unvollständig oder doppelt")
+    testprofile = [r for r in soll["ui"] if r["id"] in TESTPROFILE]
+    verlange(len(TESTPROFILE) == len(set(TESTPROFILE)) == 2
+             and Counter(r["id"] for r in testprofile) == Counter(TESTPROFILE),
+             "Testprofile unvollständig oder doppelt")
     gebundene_ui = (sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
-                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder + fachwahl + skizzen + rueckwege + schreibproben)
+                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder + fachwahl + skizzen + rueckwege + schreibproben + testprofile)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
@@ -298,7 +306,7 @@ def verteilen(daten):
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
     grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
               - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE)
-              - len(SCHREIBSTART) - len(ZAEHLBILDER) - len(FACHWAHL) - len(HAUSSKIZZEN) - len(RUECKWEGE) - len(SCHREIBPROBEN) + BISHER - 1) // BISHER
+              - len(SCHREIBSTART) - len(ZAEHLBILDER) - len(FACHWAHL) - len(HAUSSKIZZEN) - len(RUECKWEGE) - len(SCHREIBPROBEN) - len(TESTPROFILE) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -373,6 +381,10 @@ def verteilen(daten):
     for i, name in enumerate(SCHREIBPROBEN, BISHER):
         verlange(len(folgen[i]["ui"]) == 22, "Bisherige Belegung vor den Schreibproben")
         folgen[i]["ui"].append(next(r for r in schreibproben if r["id"] == name))
+    # Die bisherigen 316 Fälle bleiben in derselben Folge.
+    for i, name in enumerate(TESTPROFILE, BISHER):
+        verlange(len(folgen[i]["ui"]) == 23, "Bisherige Belegung vor den Testprofilen")
+        folgen[i]["ui"].append(next(r for r in testprofile if r["id"] == name))
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
@@ -390,8 +402,8 @@ def filterliste(folge):
         zeilen = expected_rows(folge[g])
         if g == "ui":
             # Die Definitionen bleiben nach Kennung sortiert. Nur der Filter hängt
-            # die Schreibproben an die unveränderte Reihenfolge der bisherigen Fälle.
-            paare = (RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, FACHWAHL, HAUSSKIZZEN, RUECKWEGE, SCHREIBPROBEN)
+            # die Testprofile an die unveränderte Reihenfolge der bisherigen Fälle.
+            paare = (RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, FACHWAHL, HAUSSKIZZEN, RUECKWEGE, SCHREIBPROBEN, TESTPROFILE)
             nachrang = {name: rang for rang, paar in enumerate(paare, 1) for name in paar}
             zeilen = sorted(zeilen, key=lambda r: nachrang.get(r["id"], 0))
         if g == "swiftdata" and all(not r["suite"] for r in zeilen):
