@@ -1,0 +1,228 @@
+{
+  "produkt": "1144266b232c82be20ff52e4065ec93f27e847c6",
+  "baum": "c1b52b16cdbd179f9b3576d13ab3a113914dad6c",
+  "teilbäume": {
+    "produkt": "3ac3e71659bf10f837283c0c0eab10a4a7aaacc6",
+    "produkt/App": "e883b018e1472627b7e4e5da425616f0802dd03f",
+    "produkt/Packages": "33c411c59429531c3ebe025871272edbb36cd897",
+    ".github": "e63efe640d3334e04035722328da02b19ba07c8d"
+  },
+  "zwischenstand": "aa39600de5d107beca00a8cf742cb3023fba12f4",
+  "vorgänger": "81b85c78de356e50e0ed8cce7fc01db6bd9cc73b",
+  "geändert": {
+    "docs/lehrplan/aussageproben.tsv": {
+      "ursprung": "1a8f8e2617d65ff1b06c324b675ae6df3de40f9b",
+      "zwischenstand": "080d39bc96e0a548ee7f30620441b177884e10fc",
+      "aktuell": "080d39bc96e0a548ee7f30620441b177884e10fc"
+    },
+    "produkt/App/Chnobel/Views/PruefheftView.swift": {
+      "ursprung": "fcc1cab9be124bd2608f615de6c024ceee76b814",
+      "zwischenstand": "f4ebb25005b1622592d29b1d2a6e260021cac996",
+      "aktuell": "f4ebb25005b1622592d29b1d2a6e260021cac996"
+    },
+    "produkt/Packages/Sources/TaskEngine/Jahresfrage.swift": {
+      "ursprung": "a6424095ca0d36e57c384fbfa6d1489321dd06f2",
+      "zwischenstand": "e5676d72e973af400460a97b4ee16ec10f17daa2",
+      "aktuell": "2c54dc96112797248694cf7d9562049051c404c0"
+    },
+    "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift": {
+      "ursprung": "6297c0a77af31478b3a7dac3b43075219e9b162a",
+      "zwischenstand": "91c50415cd8a3d34e98d7266b83a852d09a69125",
+      "aktuell": "91c50415cd8a3d34e98d7266b83a852d09a69125"
+    },
+    "produkt/Packages/Sources/TaskEngine/Lektionsheft.swift": {
+      "ursprung": "8261997a5c398ac21e9434ae120ce8d2b7f1e0ae",
+      "zwischenstand": "96f0615baca1c38ce00741d8efefc05b7bf7cde7",
+      "aktuell": "96f0615baca1c38ce00741d8efefc05b7bf7cde7"
+    },
+    "produkt/Packages/Sources/TaskEngine/Lernsuche.swift": {
+      "ursprung": "393e1846bb8e6084058154f6fc413d6125e46c12",
+      "zwischenstand": "2704512b3d0d59306719f59b440a00344bc67380",
+      "aktuell": "2704512b3d0d59306719f59b440a00344bc67380"
+    },
+    "produkt/Packages/Tests/TaskEngineTests/JahresmappeTests.swift": {
+      "ursprung": "cacd9c2257056aee639e0615d28538503734a4ea",
+      "zwischenstand": "3e19b7a27aec892587e696d20e3d1db636f5148f",
+      "aktuell": "7fa063a399f6df8c91a2abea3bac7f8cae302e0f"
+    },
+    "produkt/Packages/Tests/TaskEngineTests/LektionsheftTests.swift": {
+      "ursprung": "4e90af84c319342d957c2f94b1e2444f83c979cb",
+      "zwischenstand": "87295b2f5f9f38a57389565bf7ada5c7e11a7b4a",
+      "aktuell": "87295b2f5f9f38a57389565bf7ada5c7e11a7b4a"
+    },
+    "steuerung/werkzeuge/lernreise/jahreslesung-v1.json": {
+      "ursprung": null,
+      "zwischenstand": "344060b0f5ba24b9dfc1cb4daf84379e54da0edf",
+      "aktuell": "7996221ed81452ec9fac50e4b4b6a24cc62cc15f"
+    },
+    "steuerung/werkzeuge/lernreise/test_jahresangaben.py": {
+      "ursprung": null,
+      "zwischenstand": "a46f4ab8994a54c1077c5b2e2167829b10cb7da5",
+      "aktuell": "796a774cbff929eb53eaeb88c0bd48a629ddf163"
+    }
+  },
+  "zeit": "2026-12-30T14:26:52.084Z",
+  "dokumente": {
+    "aufgaben": "steuerung/werkzeuge/lernreise/jahreslesung-v1.json",
+    "prüfung": "steuerung/werkzeuge/lernreise/test_jahresangaben.py",
+    "karten": "docs/lehrplan/aussageproben.tsv"
+  },
+  "umfang": {
+    "jahresaufträge": 64,
+    "bereiche": [
+      "mathematik",
+      "deutsch",
+      "nmg",
+      "informatik",
+      "musik",
+      "gestalten",
+      "technik",
+      "sport",
+      "bne",
+      "englisch",
+      "franzoesisch"
+    ],
+    "klassen": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "aussageproben": 50,
+    "ersatzkarten": 25
+  },
+  "lesung": {
+    "art": "Öffentliche maschinelle Textproben mit getrennten Aufgabenserien. Kein Einsatz mit Kindern und kein unabhängiger Abnahmebefund.",
+    "ausgang": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "ohneAuswahlMitEinwand": 10,
+    "mitAuswahlMitEinwand": 3,
+    "vertauschteOptionen": 37,
+    "auswahlPassend": 64,
+    "erstesUrteilAbweichend": [
+      "sport-1-richtung-v2"
+    ],
+    "neueUrteile": {
+      "sport-4-beobachtung-v2": "nein",
+      "sport-2-wechsel-v2": "ja",
+      "sport-1-richtung-v2": "ja",
+      "informatik-1-muster-v2": "ja",
+      "nmg-4-vergleich-v2": "nein"
+    },
+    "wechselOhneAngabeOffen": 33,
+    "wechselMitErstemAuftragOffen": 5,
+    "zwischenstand": "aa39600de5d107beca00a8cf742cb3023fba12f4",
+    "ersterAuftragBenötigt": [
+      "mathematik-2-praxis-v1",
+      "deutsch-2-praxis-v1",
+      "bne-2-praxis-v1",
+      "technik-3-praxis-v1",
+      "sport-3-praxis-v1",
+      "mathematik-5-garten-v1"
+    ],
+    "frühereEinzelheiten": [
+      "nmg-4-praxis-v1",
+      "musik-4-praxis-v1",
+      "informatik-5-praxis-v1"
+    ],
+    "erneuteGesamtlesungAmEndstand": false
+  },
+  "produktangaben": {
+    "kontrolle": 6,
+    "wechsel": 51,
+    "neuBeimWechsel": 44,
+    "bestehendeGeändert": 5,
+    "suchformen": 160
+  },
+  "lokal": {
+    "dateienGegenGit": 303,
+    "testsAngaben": 7,
+    "testsAufgaben": 6,
+    "erkannt": {
+      "angaben": 228,
+      "hilfen": 320,
+      "ideen": 384
+    },
+    "ausgabe": [
+      "test_anzeige_vorlesen_und_bericht (__main__.Angaben.test_anzeige_vorlesen_und_bericht) ... ok",
+      "test_aussagen_und_karten (__main__.Angaben.test_aussagen_und_karten) ... ok",
+      "test_erste_wahl_ohne_schluessel (__main__.Angaben.test_erste_wahl_ohne_schluessel) ... ok",
+      "test_kontrollfrage_und_transfer (__main__.Angaben.test_kontrollfrage_und_transfer) ... ok",
+      "test_nachlesung_nach_der_pause (__main__.Angaben.test_nachlesung_nach_der_pause) ... ok",
+      "test_suche_mit_beiden_fassungen (__main__.Angaben.test_suche_mit_beiden_fassungen) ... ok",
+      "test_unterrichtsbeispiele (__main__.Angaben.test_unterrichtsbeispiele) ... ok",
+      "64 Jahresaufträge, eigene Kontrollfragen mit Zweitantwort und 64 veränderte Aufträge abgeglichen.",
+      "JAHRESHILFE-V1 64 192 320 3 5 3",
+      "JAHRESIDEEN-V1 64 128 8 384"
+    ]
+  },
+  "inventarVorprüfung": {
+    "verfahren": "Lokale Vorzählung von Swift-Definitionen im Text. Offizieller Inventarlauf und Ausführung ausstehend.",
+    "ausgang": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "altePrüfsumme": "f917d975aa7ea24336372aba056bde70dbc1c3f5c409e2cb8998d565f1007bc8",
+    "unverändert": 2734,
+    "ergänzt": [
+      "TaskEngineTests.JahresmappeTests.angabenBeiKontrollfrageUndBeimWechsel",
+      "TaskEngineTests.LektionsheftTests.fruehereUndPraezisierteAussagenOeffnenDieGleicheKarte"
+    ],
+    "pakete": 2418,
+    "swiftData": 54,
+    "ui": 264,
+    "sha256": "c70292d995ab359a5ebfc504760fdd41de268f1309942f425eb324a6c48eb2c3",
+    "swiftAusgeführt": false
+  },
+  "zusätzlicheGitHubLäufe": 0,
+  "unabhängigeAbnahme": false,
+  "signierterInternerBuildNachgewiesen": false,
+  "freigabe": false,
+  "frühererAuftrag": {
+    "zeit": "2026-12-30T14:29:17.241Z",
+    "produkt": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+    "lauf": 52764742965,
+    "job": 163314184757,
+    "status": "in_progress",
+    "schritte": [
+      {
+        "name": "Inventar, Xcode und iPad-Projekt prüfen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-30T13:58:31Z",
+        "completed_at": "2026-12-30T13:58:38Z"
+      },
+      {
+        "name": "iPad-Simulator starten und Testprojekt bauen",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-30T13:58:38Z",
+        "completed_at": "2026-12-30T14:28:35Z"
+      },
+      {
+        "name": "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 10,
+        "started_at": "2026-12-30T14:28:35Z",
+        "completed_at": null
+      },
+      {
+        "name": "Release-Einstellungen und Gegenproben für den Gerätebuild",
+        "status": "pending",
+        "conclusion": null,
+        "number": 11,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Gerätebuild ohne Signatur für iPadOS prüfen",
+        "status": "pending",
+        "conclusion": null,
+        "number": 12,
+        "started_at": null,
+        "completed_at": null
+      }
+    ]
+  }
+}

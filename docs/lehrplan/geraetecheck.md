@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Angaben nach einer Lernpause · 30. Dezember 2026
+
+[Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](jahresangaben-1144266.md)
+
+1. In beiden Kantonen je ein verfügbares Profil öffnen. Bei Tütchen, Pixelbild, Passrichtung, Steinen, Passlinie und Uhrzeit die Frage und danach die Zusatzangabe einzeln vorlesen lassen. Vor und nach dem Drehen prüfen, dass erst danach die beiden Antworten folgen. Bei der englischen Ansage die Sprache in den Anführungszeichen und die deutsche Angabe zum Morgen getrennt hören.
+2. Mit beiden Antworten beginnen und vor der Bestätigung einmal wechseln. Der Bericht darf die Angabe erst nach Bestätigung als «Angabe im aktuellen Heft» nennen. Frühere Einträge auf demselben Gerät vergleichen. Die neue Erklärung darf nicht als früher benutzte Hilfe erscheinen.
+3. App nach der Selbsteinschätzung schliessen. Nach der Pause mit ungeöffnetem ersten Auftrag fortsetzen. Für 43 Knöpfe die Tütchen zählen, für die Schirme einen Fundzettel schreiben und den Wechsel zwischen Murmelbahn und Plakat mit Aufräumzeit planen. Bei Webmuster, Scheibe und Figurenvergleich prüfen, ob alle Ausgangsdaten direkt am zweiten Auftrag stehen.
+4. Die ersten Arbeiten zu Schneemann, Rollen, Papiermond, Schulradio und Aushang weglassen. Den vorgesehenen Ersatz nutzen. Danach den ersten Auftrag öffnen und zurückgehen. Bei Kresse, Druckerei und Lesesaal die Unterlage, die unveränderten Schläge und das Ausbleiben der Meldung prüfen. Die Angabe darf keinen Tipp verbrauchen.
+5. Bei allen fünf [geänderten Aussagen](aussageproben.tsv) den früheren und aktuellen Text mit und ohne «Stimmt das?» suchen. Kontrollieren, dass dieselbe Karte ohne Vorentscheidung öffnet. Eine verneinte Suchanfrage darf keine wortgleiche Zuordnung auslösen. Antwort, Rückmeldung und Beispiel nacheinander aufrufen.
+6. VoiceOver, Schaltersteuerung, Tastatur und grösste Schrift in Hoch- und Querformat prüfen. Fokus, Abbruch der Wiedergabe, gespeicherten Bericht und erneuten Aufruf offline protokollieren. Bei der englischen Folgeaufgabe muss wieder die Abendvorstellung gelten.
+
 ## Text, Zeitpunkt und Sprachausgabe getrennt prüfen · 30. Dezember 2026
 
 [Zuordnung der Berichtstexte](berichtstexte-3a9e342.json) · [Prüfweg und Grenzen](ipadpruefung-3a9e342.md)

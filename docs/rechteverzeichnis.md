@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Angaben nach einer Lernpause · 30. Dezember 2026
+
+[Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](lehrplan/jahresangaben-1144266.md)
+
+Die Angaben für Kontrollfragen und zweite Aufträge sowie die präzisierten Aussagen wurden für Chnobel verfasst. Fünf frühere Chnobel-Texte verbleiben in der Suche. Die Antworten und Hinweise aus der öffentlichen maschinellen Prüfung sind synthetisch. Es wurden keine fremden Arbeitsblätter, Aufnahmen oder Texte von Kindern verwendet.
+
 ## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
 
 [Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](lehrplan/sprachpause-3a9e342.md)

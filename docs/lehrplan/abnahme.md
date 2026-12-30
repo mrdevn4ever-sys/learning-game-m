@@ -1,5 +1,27 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Angaben nach einer Lernpause · 30. Dezember 2026
+
+[Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](jahresangaben-1144266.md)
+
+Für 1144266 liegen lokale Textprüfungen vor. Ergebnisse früherer App-Versionen sind darunter mit ihrer eigenen Kennung aufgeführt. Alle Kriterien bleiben bis zum jeweiligen Nachweis offen.
+
+| Nr. | Befund zu 1144266 | Was noch fehlt |
+| --- | --- | --- |
+| 1 | 64 Jahresaufträge aus elf Bereichen und sechs Klassen sowie 50 Aussagen einschliesslich der 25 Ersatzkarten abgeglichen. Das [frühere Register](auftragsabgleich-3a9e342.json) nennt je 62 Zuordnungen für beide Kantone. | Erneuter Abgleich für diesen Stand, unabhängige Beurteilung von Schuljahr und Tiefe, thematischer Bezug der Papiereule. |
+| 2 | Angaben, Hilfe und Beispiellösung sind getrennt. Die Kontrollfrage zeigt die Regel vor der Wahl. | Lernstand und Fehlerdeutung an den tatsächlichen Handlungen prüfen. |
+| 3 | 51 zweite Aufträge haben nach einer Pause eine eigene Zusatzangabe. | Den [Neustart](geraetecheck.md) mit Abbruch, Hilfe und beiden Antwortwegen in der App prüfen. |
+| 4 | 13 lokale Python-Tests bestanden. Vorzählung von 2’418 Paket-, 54 SwiftData- und 264 UI-Fällen. | Offizielles Inventar und vorgeschriebene Prüfungen aller Ebenen für denselben Stand. |
+| 5 | Die lokalen Prüfungen fanden alle 228 gezielten Veränderungen an den Angaben. | Verdeckte Messung von falschen und unterlassenen Aussagen in der App und den Berichten. |
+| 6 | Die Quellprüfung vergleicht die Reihenfolge der Frage, der Angabe und der Auswahl in zwei Ansichten. | Unabhängiger Sichtvergleich am Gerät mit gezielten Fehlern. |
+| 7 | Keine Änderung an Erkennung und Schreibdaten. | Fehlergrenzen der Handschriftgruppen und Prüfung mit PencilKit. |
+| 8 | Ein eigener Vorleseschritt ist an die Zusatzangabe gebunden. | Sprachwechsel, Fokus, grosse Schrift und Bedienungshilfen am Gerät. |
+| 9 | Fünf ältere Formulierungen sind als Suchtexte hinterlegt. Die App verwendet im Rückblick die aktuelle Zusatzangabe. | Alte Profile offline migrieren und auf Speichern, Wiederherstellung, Wechsel und Löschung prüfen. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) ergänzt. | Unabhängige Prüfung einschliesslich Kinderbereich. |
+| 11 | Der verfügbare Zugang hat Schreibrechte in beiden Projekten. Die Lesungen sind Entwicklungskontrollen. | Getrennte Prüfidentität, unabhängige Prüfung und Nachkontrolle hoher und kritischer Befunde. |
+| 12 | 160 Suchformen sind im Textvergleich eindeutig. Der Bericht ordnet die aktuelle Angabe zeitlich ein. | Ausgabe, Audio und Datei jeder relevanten Aussage überprüfen. |
+| 13 | Kein Upload dieses Standes. | Signierter interner Build, Übermittlung und bestätigte Apple-Verarbeitung. |
+
 ## Sprachaufgaben und Hilfen nach einer Pause · 30. Dezember 2026
 
 [Produkt 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3a9e3426ba2f4af3a03652ac4696834cf18fb9dc) · [Ergebnisse](sprachpause-3a9e342.md)

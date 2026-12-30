@@ -2,6 +2,12 @@
 
 Die [36 Stellen aus 16 Nachrichten](hoerproben.md) vertiefen Sprachmittlung in den jeweils aktiven Klassen. Sie sind keine weiteren Jahresaufträge. Im [Gestalten und in der Musik](geraetecheck.md) betreffen die neuen Prüfungen leere und überarbeitete Blätter, den Umschlag und die Unterscheidung gehaltener Noten von Pausen. Die Modellprobe am Bildschirm ersetzt die Beobachtung des praktischen Auftrags nicht.
 
+## Angaben nach einer Lernpause · 30. Dezember 2026
+
+[Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](jahresangaben-1144266.md)
+
+Bei den [50 Aussagen](aussageproben.tsv) bleiben die 25 Kennungen der Ersatzkarten und die Antwortschlüssel erhalten. Die alte und die neue Formulierung öffnen bei fünf überarbeiteten Aussagen dieselbe Karte. Sechs der 64 Jahresaufträge erklären eine Voraussetzung zur Wahl. 51 enthalten eine Zusatzangabe zum zweiten Auftrag. Diese Angaben sind Teil der bestehenden Aufgaben. Die [Lesung](../../steuerung/werkzeuge/lernreise/jahreslesung-v1.json) dokumentiert getrennt, wann für die Bearbeitung ein Blick in den ersten Auftrag nötig war.
+
 ## Anschluss an die Aussageproben · 3a5cb7c
 
 [Register der 25 Ersatzkarten und 64 Jahresaufträge](auftragsabgleich-3a5cb7c.json) · [Prüfung am Produktstand](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588678943/job/162724157510) · [Arbeitsblatt](aussageproben.tsv)

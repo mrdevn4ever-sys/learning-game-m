@@ -1,5 +1,13 @@
 # Blocker
 
+## Angaben nach einer Lernpause · 30. Dezember 2026
+
+[Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](../docs/lehrplan/jahresangaben-1144266.md)
+
+Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) prüfte um 14:29:17 UTC die neun Einstiege auf einem älteren Stand. Die neuen Swift-Prüfungen, der vollständige Speicher- und Gerätelauf und die unabhängige Beurteilung für 1144266 stehen aus. Vor einem weiteren Start die [bestehenden Aufträge](werkzeuge/lernreise/sammelprobe/README.md) vergleichen. Der historische Abgleich und alle vier Pflichtprüfungen bleiben bestehen.
+
+Der verfügbare Zugang kann in beiden Projekten schreiben. Die Trennung für die Abnahme ist unbestätigt. Für die interne Verteilung fehlen der Nachweis der Signierberechtigung mit passendem Profil, der Zugang zu App Store Connect und die bestätigte Verarbeitung des signierten Builds.
+
 ## iPad und Berichtstexte für 3a9e342 · 30. Dezember 2026
 
 [Prüfergebnisse](../docs/lehrplan/ipadpruefung-3a9e342.md) · [Intel-Auftrag 52764742965](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · [Textstellen](../docs/lehrplan/berichtstexte-3a9e342.json)

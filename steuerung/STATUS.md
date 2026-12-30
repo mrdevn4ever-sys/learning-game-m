@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Angaben nach einer Lernpause · 30. Dezember 2026
+
+[Produkt 1144266](https://github.com/mrdevn4ever-sys/learning-game-m/commit/1144266b232c82be20ff52e4065ec93f27e847c6) · [Aufgaben und Prüfungen](../docs/lehrplan/jahresangaben-1144266.md)
+
+Die [Lesung](../docs/lehrplan/jahresangaben-1144266.json) umfasst 50 Aussagen und 64 Jahresaufträge. Fünf Karten lassen sich mit ihrer früheren Formulierung finden. Sechs Kontrollfragen und 51 zweite Aufträge haben eigene Zusatzangaben. Sieben neue und sechs bestehende lokale Tests bestanden. In der Vorzählung blieben alle 2’734 Swift-Testdefinitionen von 3a9e342 erhalten. Zwei zusätzliche Pakettests stehen zur Ausführung an.
+
+Beide Produktänderungen lösten keinen neuen GitHub-Lauf aus. Der [iPad-Auftrag für 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) bestand den Schritt für Simulatorstart und Bau des Testprojekts. Um 14:29:17 UTC liefen die neun gezielten iPad-Proben. Ergebnisse gelten nur für den jeweils belegten Stand. Die [13 Kriterien](../docs/lehrplan/abnahme.md) bleiben offen.
+
 ## iPad und Berichtstexte für 3a9e342 · 30. Dezember 2026
 
 [Prüfergebnisse](../docs/lehrplan/ipadpruefung-3a9e342.md) · [Intel-Auftrag 52764742965](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) · [Textstellen](../docs/lehrplan/berichtstexte-3a9e342.json)
