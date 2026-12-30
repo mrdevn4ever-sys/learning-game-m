@@ -1,0 +1,78 @@
+{
+  "aufträge": 64,
+  "ausschlüsse": [
+    "Anzeige auf dem iPad",
+    "Vorlesen",
+    "Darstellung im PDF",
+    "fachliche Richtigkeit der Vorlage",
+    "praktische Ausführung",
+    "Lernwirkung",
+    "unabhängige Freigabe"
+  ],
+  "belegstatus": {
+    "open": 838,
+    "passed": 1832
+  },
+  "belegstellen": 278,
+  "berichtSHA256": "befbca5d26253dcad808676314a9b8d1b00e78c2bbfd024ff92a0b793d88e3eb",
+  "freigabe": false,
+  "hilfewortlautOffen": [
+    "Keine der drei Hilfen vor der Kontrollfrage geöffnet.",
+    "Hinweis geöffnet.",
+    "Hinweis und Teilschritt geöffnet.",
+    "Hinweis, Teilschritt und Beispiel vor der Kontrollfrage geöffnet."
+  ],
+  "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52750033577/job/163264426470",
+  "produkt": "49b8e9ad7fdf8870b08dda94dd4e370c667cd296",
+  "protokollErneutGeprüft": true,
+  "quellstand": "f904de94b2488b6ed1491b5a96943fcb30971677",
+  "regeltestsJePrüfsatz": {
+    "JahresmappeTests.einschaetzungUndVergleichNachNeustart": 372,
+    "JahresmappeTests.jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel": 868,
+    "JahresmappeTests.jahrestonBleibtImElternberichtBeimRichtigenVersuch": 96,
+    "JahresmappeTests.terminUndZweiterSchrittJeAufgabeUndKanton": 496
+  },
+  "schemaSHA256": "243616e7407d4a4328b043cf3dc8e60284580ad359f5a40685ad41c5b962aed7",
+  "swiftInventar": "efa9223f6132000e9b081a27a25054e9d54d3c8521da8c0b89efde3ee60814ea",
+  "unabhängig": false,
+  "verfahren": {
+    "rückblick": {
+      "einheit": "Ein Verlauf mit zweimaligem Laden",
+      "methode": "einschaetzungUndVergleichNachNeustart",
+      "verläufeJeZuordnung": 2
+    },
+    "termin": {
+      "einheit": "Ein Ausgangsverlauf mit sechs verschiedenen Öffnungszeiten",
+      "methode": "terminUndZweiterSchrittJeAufgabeUndKanton",
+      "verläufeJeZuordnung": 2
+    },
+    "ton": {
+      "einheit": "Ein Verlauf mit zwei Versuchen, vier Zeitpunkten und zwei Berichtsumfängen",
+      "methode": "jahrestonBleibtImElternberichtBeimRichtigenVersuch",
+      "verläufeJeZuordnung": 18
+    },
+    "wahl": {
+      "einheit": "Ein Verlauf mit Umwahl und sechs Berichtsständen",
+      "methode": "jahresberichtTrenntPflichtVerbotUndOffeneWahlJeZiel",
+      "verläufeJeZuordnung": 8
+    }
+  },
+  "verwendungenOffen": [
+    "Anzeige auf dem iPad",
+    "Sprachausgabe",
+    "Darstellung im PDF"
+  ],
+  "wahlurteile": {
+    "ausgelassen": 0,
+    "entscheidungen": 11904,
+    "gesamt": 5952,
+    "ja": 1488,
+    "nein": 1488,
+    "offen": 2976,
+    "pflicht": 2976,
+    "unzulässig": 0,
+    "verbot": 8928
+  },
+  "zeilenSHA256": "a8708fa6785fac6234361dc4c93febcea5db53a1a2774a6200ff3ca45e83787a",
+  "zuordnungen": 124
+}

@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+from testquellen import kopie
+
 import wahl as w
 
 
@@ -18,12 +20,13 @@ class WahltexteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.stand = w.bindung(w.STAND.read_bytes())
-        cls.d = w.laden(WURZEL, cls.stand)
+        cls.wurzel = kopie(cls, WURZEL, cls.stand)
+        cls.d = w.laden(cls.wurzel, cls.stand)
         cls.bericht = w.lesen(cls.d["jahresbelege-a874b24.json"])
         cls.aufträge = w.lesen(cls.d[cls.bericht["verzeichnis"]])
         cls.inhalt = cls.d["Jahresinhalt.swift"].decode()
         cls.testcode = cls.d["JahresmappeTests.swift"].decode()
-        cls.index, cls.zeilen = w.prüfen(WURZEL)
+        cls.index, cls.zeilen = w.prüfen(cls.wurzel)
         cls.werte = [w.lesen(t) for t in cls.zeilen.splitlines()]
 
     def abgleich(self, bericht=None, aufträge=None, inhalt=None, testcode=None):
@@ -137,14 +140,14 @@ class WahltexteTests(unittest.TestCase):
             w.protokoll(self.stand, fälle, dict(self.stand["job"], steps=[]), b"")
         for job, log in ((None, b"leer"), ({}, None)):
             with self.assertRaises(ValueError):
-                w.prüfen(WURZEL, job, log)
+                w.prüfen(self.wurzel, job, log)
 
     def test_geaenderter_letzter_eintrag_keine_teilausgabe(self):
         with tempfile.TemporaryDirectory() as d:
             for pfad in self.stand["quellen"]:
                 z = Path(d, pfad)
                 z.parent.mkdir(parents=True, exist_ok=True)
-                z.write_bytes((WURZEL / pfad).read_bytes())
+                z.write_bytes((self.wurzel / pfad).read_bytes())
             z.write_bytes(z.read_bytes() + b" ")
             p = subprocess.run([sys.executable, "-IB", w.__file__, "--wurzel", d, "--zeilen"],
                                capture_output=True)

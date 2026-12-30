@@ -1,0 +1,37 @@
+{
+  "produkt": "49b8e9ad7fdf8870b08dda94dd4e370c667cd296",
+  "baum": "4b61d5353ea69f73d52027f453b720eab66e3adc",
+  "quellstand": "f904de94b2488b6ed1491b5a96943fcb30971677",
+  "job": {
+    "name": "inventar",
+    "id": 163264426470,
+    "run_id": 52750033577,
+    "run_attempt": 1,
+    "head_branch": "ci/lernheft-buchfrist-222a",
+    "head_sha": "29c9595281a205d655e37c3602f03d4787a9c7d7",
+    "status": "completed",
+    "conclusion": "success",
+    "completed_at": "2026-12-30T12:39:09Z",
+    "html_url": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52750033577/job/163264426470"
+  },
+  "inventar": "6c16af80b0a1b42ead8499961cfcc44c5c7cbe04cca4ae08e89b25a63052c248",
+  "pakete": 2402,
+  "suiten": 198,
+  "swift": "6.2.1",
+  "quellen": {
+    "docs/lehrplan/auftragsabgleich-49b8e9a.json": "e66a8a6d94a9c205c23939275771da1d1d627397",
+    "docs/lehrplan/jahresbelege-49b8e9a.json": "4e72a7463c207a9db24cff41ff93333c27ac7692",
+    "docs/lehrplan/swifttexte-49b8e9a.json": "7b35d1cb2fd540381c6c7fe985c9dfda56550f40",
+    "produkt/App/Chnobel/Views/LernreiseView.swift": "fbe1a89b2371540c0bbcd04f02c4745cc162c49f",
+    "produkt/App/Chnobel/Views/PruefheftView.swift": "ba05cf713cae7eb2024b10b5662f2458cd27456f",
+    "produkt/Packages/Sources/TaskEngine/Jahresinhalt.swift": "33623d191866dcef6746f10afdfc90d1e0471481",
+    "produkt/Packages/Sources/TaskEngine/Jahresmappe.swift": "6297c0a77af31478b3a7dac3b43075219e9b162a",
+    "produkt/Packages/Tests/TaskEngineTests/JahresmappeTests.swift": "480bb5fd220ee28368dfdfa98f3a1399bdb91264",
+    "produkt/vertraege/v1/belegstatus.schema.json": "c5671dc3525e50f305a5c04341f27a17bcdcbae4",
+    "produkt/Packages/Sources/TaskEngine/Kapitelton.swift": "1a77dd4ef9ec3ef5daee39dc8dce7ed4c75c8666",
+    "produkt/Packages/Sources/TaskEngine/Reisebericht.swift": "0d2a18b8de3fa1aa23c7cb69ff96363dc3537afa",
+    "docs/lehrplan/erhaltung-49b8e9a.json": "f0830af4f04e735dac249cc766d731dc7c65f7d2",
+    "steuerung/werkzeuge/lernreise/berichtstexte/wahl.py": "e6bb97683719106508962231d595023897bc0c02"
+  },
+  "logSHA256": "3fc0f3d67be59611e1030d2baff64d4fdeb6afc3399721061a437a11372eb9a7"
+}
