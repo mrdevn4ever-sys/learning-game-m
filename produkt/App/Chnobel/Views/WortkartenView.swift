@@ -114,7 +114,7 @@ struct WortkartenView: View {
                             Text(stand.titel).font(.callout.bold())
                             if case .warten(let zeit) = stand {
                                 Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
-                                    .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
+                                    .formatted(date: .abbreviated, time: .standard)).font(.footnote)
                             }
                         }.frame(minHeight: 44).padding(.vertical, 4)
                     }.accessibilityIdentifier("wort-" + s.code)
@@ -275,7 +275,7 @@ struct Wortblatt: View {
         if let termin = journal.worttermin(s, richtung, jetzt: jetzt) {
             Text(termin.hinweis).accessibilityIdentifier("wort-termin")
             Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(termin.ab))
-                .formatted(date: .abbreviated, time: .shortened)).font(.callout)
+                .formatted(date: .abbreviated, time: .standard)).font(.callout)
         } else {
             Text("Der Zeitpunkt für die Wiederholung ist offen.").accessibilityIdentifier("wort-termin")
         }
@@ -884,7 +884,7 @@ struct Satzliste: View {
                             Text(stand == .offen ? "Satz 2 fortsetzen" : stand.titel).font(.callout.bold())
                             if case .warten(let zeit) = stand {
                                 Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
-                                    .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
+                                    .formatted(date: .abbreviated, time: .standard)).font(.footnote)
                             }
                         }.frame(minHeight: 44, alignment: .leading).padding(.vertical, 4)
                     }.accessibilityIdentifier("satz-" + s.code)
@@ -1130,7 +1130,7 @@ struct Satzblatt: View {
                     .accessibilityIdentifier("satz-wiederholen")
                 if let termin, termin.ab > jetzt {
                     Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(termin.ab))
-                        .formatted(date: .abbreviated, time: .shortened)).font(.callout)
+                        .formatted(date: .abbreviated, time: .standard)).font(.callout)
                 }
             }
             Button(ausStation ? "Zur Station" : "Weitere Sätze wählen") { wählen(nil) }.buttonStyle(.borderedProminent)

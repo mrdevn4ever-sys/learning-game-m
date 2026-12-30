@@ -277,4 +277,50 @@ struct TagesfristTests {
         #expect(folgen == 4 && wechsel == 192 && ohneZeit == 128 && uhrAusfall == 8)
         print("TAGESWECHSEL-V1", folgen, wechsel, ohneZeit, uhrAusfall)
     }
+
+    @Test func rueckblickUndThemenwahlUnterscheidenFehlendenUndUnsicherenTermin() throws {
+        var ohne = 0, gültig = 0, unklar = 0
+        for ort in Reisekanton.allCases {
+            let weg = try #require(Tagesweg.finden(ziel, ort: ort))
+            var h = Lernreise()
+            if ort != h.kanton { try #require(h.anwenden(.profil(ort, 1), zeit: 1) == true) }
+
+            func ablegen(_ stand: inout Lernreise, um zeit: Int64) throws {
+                let id = stand.tagesheft.nächstes(weg, art: .einstieg)
+                try #require(stand.anwenden(.tageszielV1(id, .beginnen), zeit: zeit - 1) == true)
+                try #require(stand.anwenden(.tageszielV1(id, .ablegen), zeit: zeit) == true)
+                #expect(stand.tagesheft.blätter.last?.angabe == nil)
+            }
+            func prüfen(_ stand: Lernreise, um zeit: Int64, ab: Int64?, offen: Bool) throws {
+                let b = try #require(stand.tagesheft.blätter.last)
+                let frist = Tagesfrist(stand.tagesheft, ort: b.id.ort, ziel: b.id.ziel, jetzt: zeit)
+                let idee = try #require(stand.tagesideen([weg], jetzt: zeit).first)
+                let fällig = ab.map { $0 <= zeit } ?? false
+                let wechsel = fällig ? nil : ab
+                #expect(frist == idee.frist)
+                #expect(frist.ab == ab && frist.zeitOffen == offen)
+                #expect(frist.fällig == fällig && frist.nächsterWechsel == wechsel)
+                if offen { unklar += 1 } else if ab == nil { ohne += 1 } else { gültig += 1 }
+            }
+
+            // Ohne Einschätzung gibt es auch bei unklarer Uhr keinen Termin.
+            try ablegen(&h, um: 11)
+            for t: Int64 in [0, 11] { try prüfen(h, um: t, ab: nil, offen: false) }
+            let wert: Tagesheft.Angabe = ort == .luzern ? .üben : .erklärt
+            let ab = 137 + (wert == .erklärt ? 3 * tag : tag)
+            _ = try abschliessen(&h, wert, beginn: 100, ende: 137)
+            for t in [137, ab - 1, ab, ab + 1] { try prüfen(h, um: t, ab: ab, offen: false) }
+            try ablegen(&h, um: 176)
+            for t in [176, ab - 1, ab, ab + 1] { try prüfen(h, um: t, ab: ab, offen: false) }
+            for t: Int64 in [0, 175, 253_402_300_800] { try prüfen(h, um: t, ab: nil, offen: true) }
+
+            // Ein gespeicherter Rücksprung bleibt auch bei späterer Gerätezeit erkennbar.
+            let anderer: Reisekanton = ort == .bern ? .luzern : .bern
+            try #require(h.anwenden(.profil(anderer, 1), zeit: 90) == true)
+            try #require(h.anwenden(.profil(ort, 1), zeit: 200) == true)
+            try prüfen(h, um: ab, ab: nil, offen: true)
+        }
+        #expect(ohne == 4 && gültig == 16 && unklar == 8)
+        print("TAGESRUECKBLICK-V1", ohne, gültig, unklar)
+    }
 }

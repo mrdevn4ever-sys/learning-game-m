@@ -292,7 +292,7 @@ struct StationenView: View {
                                 }.buttonStyle(.borderedProminent).accessibilityIdentifier("station-wechsel-zweite")
                             } else {
                                 Text("Zweite Aufgabe ohne Lösung wieder ab " +
-                                     Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened))
+                                     Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .standard))
                                     .accessibilityIdentifier("station-wechsel-spaeter")
                             }
                         } else {
@@ -672,7 +672,7 @@ struct StationenView: View {
                                     Text(stand.titel).font(.callout.bold())
                                     if let zeit = journal.termin(kanton, s.code, jetzt: jetzt), zeit > jetzt {
                                         Text("Erneut ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
-                                            .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
+                                            .formatted(date: .abbreviated, time: .standard)).font(.footnote)
                                     }
                                 }.frame(minHeight: 44).padding(.vertical, 4)
                             }.accessibilityIdentifier("station-" + s.code)
@@ -1261,7 +1261,7 @@ private struct Stationsblatt: View {
 
     @ViewBuilder private func termin(_ id: Stationsjournal.Kennung, jetzt: Int64) -> some View {
         if let ab = journal.termin(id.kanton, id.code, jetzt: jetzt) {
-            let datum = Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened)
+            let datum = Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .standard)
             let hinweis = ab <= jetzt ? "Du kannst die Frage jetzt wiederholen." : "Erneut ab " + datum
             Text(hinweis).font(.callout).accessibilityIdentifier("station-termin")
         } else {
@@ -1425,7 +1425,7 @@ private struct Stationsblatt: View {
                             }.disabled(schreibtHeft).accessibilityIdentifier("station-eigen-erneut")
                         } else {
                             Text("Zweite Aufgabe wieder ab " + Date(timeIntervalSince1970: TimeInterval(ab))
-                                .formatted(date: .abbreviated, time: .shortened)).font(.callout)
+                                .formatted(date: .abbreviated, time: .standard)).font(.callout)
                                 .accessibilityIdentifier("station-zweittermin")
                         }
                     }
@@ -1986,7 +1986,7 @@ private struct Paarauswahl: View {
                                 if let alt = journal.blatt(k, s.code) { Text(alt.hinweis) }
                                 else if let termin = journal.termin(k, s.code, jetzt: jetzt) {
                                     Text(termin <= jetzt ? "Noch einmal lösen" : "Noch einmal ab " +
-                                        Date(timeIntervalSince1970: TimeInterval(termin)).formatted(date: .abbreviated, time: .shortened))
+                                        Date(timeIntervalSince1970: TimeInterval(termin)).formatted(date: .abbreviated, time: .standard))
                                 }
                             }.frame(minHeight: 44).padding(.vertical, 6)
                         }.accessibilityIdentifier((s.fach == .deutsch ? "deutschpaar-" : "mathepaar-") + s.code)
@@ -2073,7 +2073,7 @@ private struct AufgabenpaarView: View {
             Text(alt.rückblick)
             if let t = journal.termin(k, s.code, jetzt: Int64(Date().timeIntervalSince1970)) {
                 Text("Vorschlag für die nächste Übung ab " +
-                     Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .shortened))
+                     Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard))
             } else { Text("Der Zeitpunkt ist unklar. Wähle selbst, wann du wieder üben willst.") }
             Text("Es sind dieselben Aufgaben. Probiere es noch einmal, ohne den Weg nachzuschauen.")
         }
@@ -2566,7 +2566,7 @@ struct Fallseite: View {
             switch heft.fallheft.terminstand(k, s.code, jetzt: jetzt) {
             case .warten(let ab):
                 Text("Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab))
-                    .formatted(date: .abbreviated, time: .shortened))
+                    .formatted(date: .abbreviated, time: .standard))
             case .fällig:
                 Text("Du kannst den Fall jetzt wiederholen.")
             case .zeitUnklar:
@@ -2765,7 +2765,7 @@ extension StationenView {
                                         Text("Fortsetzen")
                                     } else if let ab = heft.zahlenheft.termin(b.id, jetzt: jetzt) {
                                         Text(ab <= jetzt ? "Wiederholen" : "Wieder ab " +
-                                            Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened))
+                                            Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .standard))
                                     } else { Text("Zeitpunkt offen") }
                                 }
                             }.multilineTextAlignment(.leading).frame(minHeight: 44)
@@ -3010,7 +3010,7 @@ struct Zahlenblatt: View {
             let jetzt = Int64(takt.date.timeIntervalSince1970)
             if let ab = heft.termin(b.id, jetzt: jetzt) {
                 Text(ab <= jetzt ? "Bereit zum Wiederholen." : "Versuche dieselbe Aufgabe wieder ab " +
-                    Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .shortened) + ". Du kannst auch jetzt üben.")
+                    Date(timeIntervalSince1970: TimeInterval(ab)).formatted(date: .abbreviated, time: .standard) + ". Du kannst auch jetzt üben.")
             } else { Text("Der Zeitpunkt ist offen. Du kannst die Aufgabe wiederholen.") }
         }
     }

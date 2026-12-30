@@ -396,7 +396,7 @@ private struct Kartentermin: View {
             let jetzt = Int64(zeit.date.timeIntervalSince1970)
             if let t = mappe.termin(id, jetzt: jetzt) {
                 Text(t <= jetzt ? "Bereit zum Wiederholen" :
-                    "Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .shortened))
+                    "Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard))
             } else {
                 Text("Termin offen. Du kannst üben.")
             }

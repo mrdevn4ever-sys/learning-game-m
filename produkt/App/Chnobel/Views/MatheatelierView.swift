@@ -239,7 +239,7 @@ private struct Ateliertermin: View {
                     }.buttonStyle(.borderless).disabled(zugang.beschäftigt)
                         .accessibilityIdentifier("atelier-wiederholen-\(b.ziel.reihe)")
                 } else {
-                    Text("Wieder ab " + Date(timeIntervalSince1970: Double(b.ab)).formatted() + " laut Geräteuhr.")
+                    Text("Wieder ab " + Date(timeIntervalSince1970: Double(b.ab)).formatted(date: .abbreviated, time: .standard) + " laut Geräteuhr.")
                         .accessibilityIdentifier("atelier-termin-\(b.ziel.reihe)")
                 }
             }

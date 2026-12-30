@@ -119,7 +119,7 @@ struct Werkstattliste: View {
             if let termin {
                 let tag = Date(timeIntervalSince1970: TimeInterval(termin.fälligAb))
                 Text(!zeitGültig ? "Zuerst die Uhr prüfen" : termin.uhrUnsicher ? "Termin neu wählen" : termin.fällig ? "Zum Wiederholen bereit" :
-                    "Wiederholen ab " + tag.formatted(date: .abbreviated, time: .shortened))
+                    "Wiederholen ab " + tag.formatted(date: .abbreviated, time: .standard))
                     .font(.body.bold()).accessibilityIdentifier("termine-datum-" + a.id)
             }
             Menu {

@@ -245,7 +245,7 @@ private struct Ratstermin: View {
             let jetzt = Int64(takt.date.timeIntervalSince1970)
             if let t = buch.termin(blatt.id, jetzt: jetzt) {
                 Text(t <= jetzt ? "Bereit zum Wiederholen" :
-                    "Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .shortened))
+                    "Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard))
             } else { Text("Termin offen. Du kannst üben.") }
         }
     }

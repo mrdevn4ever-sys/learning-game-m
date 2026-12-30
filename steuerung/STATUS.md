@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Wiederholungszeiten im Rückblick und in den Lernbereichen · 30. Dezember 2026
+
+Der Rückblick zeigt die Frist aus derselben Einschätzung wie die Themenwahl. Beim Ablegen ohne neue Einschätzung bleibt ein früherer Termin als solcher erkennbar. Fehlt jede Einschätzung, erscheint keine Frist. Bei unklarer Uhr zeigt die App keinen verlässlichen Zeitpunkt an. Beide Ansichten berücksichtigen die Rückkehr in die App und Änderungen der Gerätezeit. 21 weitere Stellen zeigen jetzt auch die Sekunden. Die vorhandenen Aktualisierungsintervalle der anderen Lernbereiche bleiben bestehen.
+
+Die [lokale Prüfung](werkzeuge/lernreise/fristen/test_terminanzeige.py) erfasst 28 Formatierungen in elf Dateien. Sie erkannte 56 einzeln veränderte Formate und fünf entfernte Verbindungen zwischen den Ansichten und der Uhr. Die neun bearbeiteten Ansichten behielten alle 595 Bedienkennungen. 55 lokale Prüfungen der iPad-Hilfsprogramme, fünf zur Registrierung und drei zur Anzeige bestanden. Der Vergleich fand weiterhin 264 UI-Definitionen. Für die Gruppenprüfung und die Nachprüfung fehlte lokal das Python-Modul für den Swift-Parser. Die Kontrolle der Aufgabendarstellung las 70 Dateien und 946 Funktionen.
+
+Der [letzte bestätigte Paketlauf](../docs/lehrplan/jahresrueckmeldung-115e2a7.md) gehört zum Vorgänger 115e2a7. Für die Änderungen in diesem Abschnitt sind die Ausführung des neuen Swift-Tests, der vollständige Prüflauf und die Apple-Prüfungen offen. Der lokale Vorabvergleich der Testdefinitionen fand alle 2’719 bisherigen Einträge unverändert und einen zusätzlichen Test. Eine Geräteausführung oder eine Freigabe ist damit nicht belegt.
+
 ## Wiederholung nach der Eingabeübung und beim Fachwechsel · 30. Dezember 2026
 
 [Produkt 115e2a7](https://github.com/mrdevn4ever-sys/learning-game-m/commit/115e2a784cbeb16f86d7b022676115c851432b4b) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-115e2a7.md)

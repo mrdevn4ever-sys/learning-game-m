@@ -350,7 +350,7 @@ struct ZielwegeView: View {
             Label("Gerätezeit unklar. Der Übungsabstand bleibt offen.", systemImage: "clock.badge.questionmark")
         } else if let ab = plan.ab {
             let datum = Date(timeIntervalSince1970: TimeInterval(ab))
-            Label("Wiederholen ab " + datum.formatted(date: .abbreviated, time: .shortened),
+            Label("Wiederholen ab " + datum.formatted(date: .abbreviated, time: .standard),
                   systemImage: "calendar").accessibilityIdentifier("ziel-termin")
             Text("Nach einer passenden Antwort auf eine andere Aufgabe ohne geöffnete Hilfe kann die Pause länger werden. Für die Uhrzeit zählt dein Gerät.")
                 .font(.callout).foregroundStyle(.secondary)

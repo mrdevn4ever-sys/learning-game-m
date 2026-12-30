@@ -287,7 +287,7 @@ struct ForscherView: View {
                         .font(.headline).accessibilityIdentifier("forschen-abstand")
                     if let t = plan, t.ab > jetzt {
                         Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(t.ab))
-                            .formatted(date: .abbreviated, time: .shortened))
+                            .formatted(date: .abbreviated, time: .standard))
                             .font(.callout).accessibilityIdentifier("forschen-termin")
                     }
                 }
@@ -502,7 +502,7 @@ struct Forscherliste: View {
                                 if let t = journal.termin(ort, f.id, jetzt: jetzt), t.ab > jetzt {
                                     let zeit = t.ab
                                     Text("Wieder ab " + Date(timeIntervalSince1970: TimeInterval(zeit))
-                                        .formatted(date: .abbreviated, time: .shortened)).font(.footnote)
+                                        .formatted(date: .abbreviated, time: .standard)).font(.footnote)
                                 }
                             }.frame(minHeight: 44, alignment: .leading).padding(.vertical, 4)
                         }.accessibilityIdentifier("fall-" + f.id)

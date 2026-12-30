@@ -304,25 +304,18 @@ struct TageszieleView: View {
                         guard aktiv?.id == b.id, !beschäftigt, phase == .active else { return }
                         senden(.tageszielV1(b.id, schritt))
                     }.id(b.id)
-                } else if let beendet, let b = heft.tagesheft.blätter.last(where: { $0.id == beendet }) {
-                    rückblick(b)
-                } else if let wege {
+                } else {
                     TimelineView(.periodic(from: zeitanker, by: 60)) { _ in
                         let jetzt = Int64(Date().timeIntervalSince1970)
-                        let alle = heft.tagesideen(wege, jetzt: jetzt)
-                        let plan = Tagesauswahl(alle, fach: fach, wiederholen: wiederholen,
-                                                auswahl: auswahl, jetzt: jetzt)
-                        let termin = phase == .active ? plan.nächsterWechsel : nil
-                        liste(plan, geladen: !alle.isEmpty)
-                            .task(id: Terminwechsel(ab: termin, anker: zeitanker)) {
-                                guard let termin else { return }
-                                let rest = Date(timeIntervalSince1970: TimeInterval(termin)).timeIntervalSinceNow
-                                if rest > 0 {
-                                    do { try await Task.sleep(for: .seconds(rest)) } catch { return }
-                                }
-                                guard !Task.isCancelled, phase == .active else { return }
-                                zeitanker = Date()
-                            }
+                        if let beendet, let b = heft.tagesheft.blätter.last(where: { $0.id == beendet }) {
+                            let frist = Tagesfrist(heft.tagesheft, ort: b.id.ort, ziel: b.id.ziel, jetzt: jetzt)
+                            aktualisieren(rückblick(b, frist: frist), ab: frist.nächsterWechsel)
+                        } else if let wege {
+                            let alle = heft.tagesideen(wege, jetzt: jetzt)
+                            let plan = Tagesauswahl(alle, fach: fach, wiederholen: wiederholen,
+                                                    auswahl: auswahl, jetzt: jetzt)
+                            aktualisieren(liste(plan, geladen: !alle.isEmpty), ab: plan.nächsterWechsel)
+                        } else { ProgressView("Aufgaben holen …") }
                     }
                     .onChange(of: phase) { _, neu in
                         if neu == .active { zeitanker = Date() }
@@ -330,7 +323,7 @@ struct TageszieleView: View {
                     .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
                         zeitanker = Date()
                     }
-                } else { ProgressView("Aufgaben holen …") }
+                }
             }
             .navigationTitle("Mein Tagesziel")
             .navigationBarTitleDisplayMode(.inline)
@@ -372,6 +365,19 @@ struct TageszieleView: View {
         .writingToolsBehavior(.disabled)
         .accessibilityHidden(phase != .active)
         .overlay { if phase != .active { Color(uiColor: .systemBackground).ignoresSafeArea() } }
+    }
+
+    private func aktualisieren<Inhalt: View>(_ ansicht: Inhalt, ab: Int64?) -> some View {
+        let termin = phase == .active ? ab : nil
+        return ansicht.task(id: Terminwechsel(ab: termin, anker: zeitanker)) {
+            guard let termin else { return }
+            let rest = Date(timeIntervalSince1970: TimeInterval(termin)).timeIntervalSinceNow
+            if rest > 0 {
+                do { try await Task.sleep(for: .seconds(rest)) } catch { return }
+            }
+            guard !Task.isCancelled, phase == .active else { return }
+            zeitanker = Date()
+        }
     }
 
     @ViewBuilder private func ziel(_ wahl: Besuch) -> some View {
@@ -536,13 +542,7 @@ struct TageszieleView: View {
             if let kurz = idee.wiederaufnahme {
                 weiterüben(w, kurz)
             }
-            if idee.tageszielFällig {
-                Text("Das Tagesziel ist laut Geräteuhr wieder fällig.")
-            } else if let t = idee.tagesfrist {
-                Text("Tagesziel wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard))
-            } else if idee.tagesfristOffen {
-                Text("Die Zeit beim Tagesziel ist unklar. Du kannst frei üben.")
-            }
+            tagesfrist(idee.frist)
             Text("Empfohlen · " + idee.art.titel).font(.headline)
             ForEach([idee.art, idee.art == .einstieg ? .knacknuss : .einstieg], id: \.rawValue) { art in
                 Button {
@@ -673,14 +673,25 @@ struct TageszieleView: View {
         }
     }
 
-    private func rückblick(_ b: Tagesheft.Blatt) -> some View {
+    @ViewBuilder private func tagesfrist(_ frist: Tagesfrist) -> some View {
+        if frist.fällig {
+            Text("Das Tagesziel ist laut Geräteuhr wieder fällig.")
+        } else if let t = frist.ab {
+            Text("Tagesziel wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(t)).formatted(date: .abbreviated, time: .standard))
+        } else if frist.zeitOffen {
+            Text("Die Zeit beim Tagesziel ist unklar. Du kannst frei üben.")
+        }
+    }
+
+    private func rückblick(_ b: Tagesheft.Blatt, frist: Tagesfrist) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text(b.weg.frage.titel).font(.title2.bold())
                 Text(b.status).accessibilityIdentifier("tag-stand")
-                if let ab = heft.tagesheft.termin(b, jetzt: Int64(Date().timeIntervalSince1970)) {
-                    Text("Mein Vorschlag · Wiederholen ab " + Date(timeIntervalSince1970: TimeInterval(ab)).formatted())
+                if b.angabe == nil && (frist.ab != nil || frist.zeitOffen) {
+                    Text("Für die Wiederholung zählt deine frühere Einschätzung.")
                 }
+                tagesfrist(frist)
                 Button("Zur Themenwahl") { beendet = nil }.frame(minHeight: 44)
                     .accessibilityIdentifier("tag-liste")
                 kurzaufgabe(b.weg)
@@ -1344,7 +1355,7 @@ private struct Denkseite: View {
                     if jetzt >= termin {
                         taste("Nach der Pause wiederholen") { bestätigen(.nochmals) }.buttonStyle(.bordered)
                     } else {
-                        Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted())
+                        Text("Wieder ab " + Date(timeIntervalSince1970: Double(termin)).formatted(date: .abbreviated, time: .standard))
                     }
                 } else {
                     Text("Die Zeit ist unklar. Du kannst die drei Aufgaben im Rückblick ansehen.")

@@ -1,5 +1,22 @@
 import Foundation
 
+/// Der Rückblick und die Themenwahl beziehen sich auf dieselbe Einschätzung.
+/// Ein ohne Angabe abgelegtes Blatt lässt eine frühere Einschätzung bestehen.
+public struct Tagesfrist: Sendable, Equatable {
+    public let ab: Int64?
+    public let zeitOffen: Bool
+    public let fällig: Bool
+    public var nächsterWechsel: Int64? { fällig ? nil : ab }
+
+    public init(_ heft: Tagesheft, ort: Reisekanton, ziel: String, jetzt: Int64) {
+        let blatt = heft.letzterEintrag(ort, ziel: ziel)
+        let termin = blatt.flatMap { heft.termin($0, jetzt: jetzt) }
+        ab = termin
+        zeitOffen = blatt != nil && termin == nil
+        fällig = termin.map { $0 <= jetzt } ?? false
+    }
+}
+
 public struct Tagesidee: Sendable, Identifiable, Equatable {
     public enum Anlass: Sendable, Equatable {
         case start, kurz, modul, station, übung, eigeneAngabe, abgelegt
@@ -23,9 +40,10 @@ public struct Tagesidee: Sendable, Identifiable, Equatable {
         public let grund: String
     }
     public let wiederaufnahme: Wiederaufnahme?
-    public let tagesfrist: Int64?
-    public let tagesfristOffen: Bool
-    public let tageszielFällig: Bool
+    public let frist: Tagesfrist
+    public var tagesfrist: Int64? { frist.ab }
+    public var tagesfristOffen: Bool { frist.zeitOffen }
+    public var tageszielFällig: Bool { frist.fällig }
     public var fällig: Bool { tageszielFällig || wiederaufnahme?.fällig == true }
     public var ab: Int64? { [tagesfrist, wiederaufnahme?.ab].compactMap { $0 }.min() }
     public var zeitOffen: Bool {
@@ -220,14 +238,12 @@ public extension Lernreise {
         }
         let ergebnis = hier.map { w -> Tagesidee in
             let info = infos[w.id] ?? (.start, .einstieg, "Hier kannst du mit einer kurzen Aufgabe anfangen.", 0)
-            let b = tagesheft.letzterEintrag(kanton, ziel: w.id)
-            let t = b.flatMap { tagesheft.termin($0, jetzt: jetzt) }
+            let frist = Tagesfrist(tagesheft, ort: kanton, ziel: w.id, jetzt: jetzt)
             let kurz = abschlüsse[w.id].flatMap {
                 nachKurzaufgabe($0, beginn: beginn[w.id] ?? [:], jetzt: jetzt)
             }
             return Tagesidee(weg: w, art: info.1, anlass: info.0, grund: info.2,
-                             wiederaufnahme: kurz, tagesfrist: t, tagesfristOffen: b != nil && t == nil,
-                             tageszielFällig: t.map { $0 <= jetzt } ?? false, folge: info.3)
+                             wiederaufnahme: kurz, frist: frist, folge: info.3)
         }
         return ergebnis.sorted { a, b in
             if a.rang != b.rang { return a.rang < b.rang }
