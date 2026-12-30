@@ -1,0 +1,1341 @@
+{
+  "stand": "3a9e3426ba2f4af3a03652ac4696834cf18fb9dc",
+  "art": "Öffentliche Entwicklungsprobe mit verdecktem Lösungsschlüssel bei der ersten Lesung. Die zusätzlichen Angaben wurden danach redigiert.",
+  "behauptungen": [
+    {
+      "id": "nmg-4-vergleich-v2",
+      "ursprung": "Lina vergleicht zwei Papiersorten. Für jede Sorte nimmt sie eine andere Menge Wasser. So kann sie sicher sagen, welche Sorte mehr Wasser aufnimmt.",
+      "ersteAntwort": "nein",
+      "einwand": "Verschiedene Wassermengen allein sichern keinen fairen Vergleich. Sie schliessen ihn aber auch nicht aus. Ist für beide Papiere Wasser im Überschuss vorhanden, kann Lina die Gewichtszunahme gleich grosser Stücke nach gleicher Zeit vergleichen."
+    },
+    {
+      "id": "informatik-1-muster-v2",
+      "ursprung": "Mein Stempel druckt Stern, Kreis, Kreis. Nach zwei Abdrücken kommt beim nächsten Abdruck zuerst ein Stern.",
+      "ersteAntwort": "ja",
+      "einwand": "Druckt der Stempel bei jedem Drücken alle drei Zeichen, beginnt auch der dritte Abdruck mit einem Stern. Gilt jedes einzelne Zeichen als Abdruck, folgt nach Stern und Kreis noch ein Kreis. «Bei jedem Drücken druckt der Stempel alle drei Zeichen nebeneinander» würde die erste Lesart sichern."
+    },
+    {
+      "id": "informatik-3-quelle-v2",
+      "ursprung": "Eine Werbung für einen Stift sagt «Unser Stift schreibt am längsten». Das allein beweist, dass er länger schreibt als alle anderen.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "informatik-4-pixel-v2",
+      "ursprung": "Bei 1 male ich aus, bei 0 lasse ich frei. In der Reihe 0 1 0 1 1 sind der zweite, vierte und fünfte Platz farbig.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "musik-1-paar-v2",
+      "ursprung": "Ich klatsche, bin still, klatsche und klatsche. Das sind nur drei Plätze, weil die Pause nicht zählt.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "musik-5-begriffe-v2",
+      "ursprung": "Punktmitte bedeutet Tonanfang, Grösse bedeutet Lautstärke. Grössere Punkte mit gleicher Mitte lassen die Töne früher beginnen.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "musik-6-tempozahl-v2",
+      "ursprung": "Ich erhöhe das Tempo von 60 auf 120 Schläge pro Minute. Vier volle Schläge dauern jetzt halb so lange.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "musik-6-aufnahme-v2",
+      "ursprung": "Meine Melodie hat Pausen zwischen den Tönen. Ich beginne jeden Ton zur gleichen Zeit wie zuvor und höre früher auf. Die Pausen bleiben gleich lang.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "gestalten-2-bildteil-v2",
+      "ursprung": "Ich verschiebe einen hellen Stern von links nach rechts. Seine Farbe kann gleich bleiben. Trotzdem hat sich mein Bild verändert.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "gestalten-6-perspektive-v2",
+      "ursprung": "Auf einem Bild verdeckt der rote Koffer einen Teil des blauen. Die sichtbare Kante des roten Koffers ist ein Hinweis, dass er vorne steht.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "gestalten-6-beleg-v2",
+      "ursprung": "«Mein Plakat gefällt mir besser» zeigt schon genau, welche Stelle ich wie verändert habe.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "technik-3-messen-v2",
+      "ursprung": "Mein Papierstreifen ist 21 Zentimeter lang. Ich klebe die Enden 3 Zentimeter übereinander. Einmal um die Schlaufe sind es noch 21 Zentimeter.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "technik-3-modell-v2",
+      "ursprung": "Zwei gleiche Papierbrücken, gleicher Abstand, gleiche Last in der Mitte. Falte ich bei einer die Ränder hoch, kann ich den Durchhang vergleichen.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "technik-5-muster-v2",
+      "ursprung": "Der Pfeil der Schablone muss nach oben zeigen. Ich darf sie um eine halbe Drehung drehen, weil der Umriss gleich bleibt.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "technik-5-massstab-v2",
+      "ursprung": "Am Kartonmodell sehe ich, ob die Klappe aufgeht. Wie schwer die fertige Holzkiste beladen werden darf, bleibt offen.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "technik-6-verbrauch-v2",
+      "ursprung": "Drei Streifen von je 20 cm überlappen an jeder Verbindung um 2 cm. Das fertige Band ist 58 cm lang.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "sport-1-richtung-v2",
+      "ursprung": "Zeichne Ball, Stein und Tor in einer Reihe. Der Stein liegt genau zwischen Ball und Tor. Der gerade Weg zum Tor ist versperrt.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "sport-1-punkte-v2",
+      "ursprung": "Ein Punkt zählt nur, wenn der ganze Ball im Kreis liegt. Mein Ball liegt halb im Kreis. Ich bekomme einen Punkt.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "sport-2-wechsel-v2",
+      "ursprung": "Mia zeigt vor. Sam macht nach. Nur beim Klatschen tauschen die beiden. Nach zweimal Klatschen zeigt wieder Mia vor.",
+      "ersteAntwort": "ja",
+      "einwand": "Ich zähle jedes Klatschen als eigenen Rollenwechsel. Zweimal klatschen kann beim Spielen auch ein einziges Signal sein. «Bei jedem einzelnen Klatschen tauschen die beiden die Rollen» würde das klären."
+    },
+    {
+      "id": "sport-3-staffel-v2",
+      "ursprung": "Den Staffelstab dürfen wir nur im blauen Feld übergeben. Wir geben ihn schon vor dem Feld weiter. Das passt zur Regel.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "sport-3-bogen-v2",
+      "ursprung": "Vor mir steht ein Baum, rechts ein Brunnen. Auf dem Plan ist der Baum vor meinem Standort und der Brunnen rechts. Beides passt.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "sport-4-beobachtung-v2",
+      "ursprung": "Ich tanze zwei gleiche Schritte vorwärts. Ersetze ich den zweiten durch einen gleich grossen Schritt zurück, bleibt mein Endpunkt gleich.",
+      "ersteAntwort": "nein",
+      "einwand": "Die Frage lenkt den Blick auf den Startpunkt, die Aussage vergleicht zwei Endpunkte. Nach vor und zurück bin ich wieder am Start, aber an einem anderen Ort als nach zwei Schritten vorwärts. «Ich lande am gleichen Ort wie nach zwei Schritten vorwärts» wäre eindeutig."
+    },
+    {
+      "id": "sport-5-rhythmus-v2",
+      "ursprung": "Ich kann bei vier gleich langen Schlägen den dritten lauter spielen und trotzdem im selben Tempo bleiben.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "sport-6-teilung-v2",
+      "ursprung": "Die Zonen 1 bis 5 liegen in einer Reihe. Ein Pass darf keine gedeckte Zone kreuzen. Nur Zone 3 ist gedeckt. Ich darf von 1 direkt nach 5 passen.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "sport-6-plan-v2",
+      "ursprung": "Ein Pass ist nur erlaubt, wenn Weg und Ziel frei sind. Vorne ist der Weg gedeckt. Nach der Drehung ist rechts beides frei. Ich darf rechts passen.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "deutsch-1-reim-v1",
+      "ursprung": "«Haus» und «Hand» reimen sich, weil sie beide mit H anfangen.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "deutsch-3-wortbau-v1",
+      "ursprung": "Eine «Gartentür» ist eine Art Tür. Das letzte Wort sagt, was für ein Ding es ist.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "englisch-4-lage-v1",
+      "ursprung": "«The bag is under the desk.» Die Tasche liegt auf dem Tisch.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "englisch-5-uhr-v1",
+      "ursprung": "«Half past six» am Morgen bedeutet halb sieben.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "franzoesisch-4-ort-v1",
+      "ursprung": "«Le sac est sous la table.» Die Tasche ist unter dem Tisch.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "franzoesisch-6-verneinung-v1",
+      "ursprung": "«Le train ne part pas ce soir.» Der Zug fährt heute Abend ab.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "nmg-3-schatten-v1",
+      "ursprung": "Eine Lampe leuchtet von links auf einen undurchsichtigen Würfel. Auf einem Schirm rechts dahinter ist ein Schatten möglich.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "gestalten-2-mischung-v1",
+      "ursprung": "Ich mische in dieselbe blaue Deckfarbe immer mehr weisse Deckfarbe. Dadurch wird das Blau dunkler.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "bne-2-wunsch-v1",
+      "ursprung": "Jo sagt «Ich wünsche mir Schatten». Kim sagt «Ich möchte klettern». Beide haben ausdrücklich nach einem Klettergerüst gefragt.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "bne-4-reparatur-v1",
+      "ursprung": "Bei einer Tasche ist nur eine Naht offen. Wenn ich sie wieder schliesse und die Tasche weiter nutze, bleibt der übrige Stoff in Gebrauch.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "ma-1-summe",
+      "ursprung": "Ich habe acht rote und sieben blaue Knöpfe. Sieben und sieben sind vierzehn. Also sind es insgesamt vierzehn Knöpfe.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "ma-1-doppelt",
+      "ursprung": "Vier Punkte oben und vier Punkte unten sind doppelt so viele wie vier Punkte.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "ma-2-ergänzen",
+      "ursprung": "In meinem Album kleben 43 Bilder. Mit sieben weiteren Bildern erreiche ich genau den nächsten vollen Zehner.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "ma-3-summe",
+      "ursprung": "Vier Hunderter, keine Zehner und sechs Einer ergeben 406.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "ma-5-ausgleich",
+      "ursprung": "Beide Seiten einer Waage sind gleich schwer. Ich lege nur links zwei gleich schwere Würfel dazu. Die Waage bleibt im Gleichgewicht.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "mathematik-5-komma-zusatz",
+      "ursprung": "Ein blaues Band ist 0,8 m lang, ein rotes 0,76 m. Das blaue Band ist 4 cm länger.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "bne-1-gefuehle-zusatz",
+      "ursprung": "Lea gähnt. Jetzt weiss ich sicher, dass sie sich langweilt.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "bne-1-spuren-zusatz",
+      "ursprung": "Eine Spinne krabbelt unter einen Stein. Ich kann zeigen, wo ich sie zuletzt sah, und den Stein liegen lassen.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "bne-2-ichsatz-zusatz",
+      "ursprung": "«Du bist so gemein!» In diesem Satz sage ich, was ich mir wünsche.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "bne-2-namen-zusatz",
+      "ursprung": "Elena sagt «Bitte nennt mich Ela.» Mit «Hoi Ela!» begrüsse ich sie so, wie sie es möchte.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "bne-2-licht-zusatz",
+      "ursprung": "Im Lesezelt ist es dunkel. Nuri braucht die einzige Lampe zum Lesen. Ich kann sie ausschalten und Nuri sieht die Wörter gleich gut.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "bne-4-nachfragen-zusatz",
+      "ursprung": "Mira sagt «Ich komme beim Abschreiben kaum mit.» Mit «Geht dir das Schreiben zu schnell?» prüfe ich, ob ich Mira richtig verstanden habe.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "bne-4-blueten-zusatz",
+      "ursprung": "Im Modellgarten blühen nur zwei Pflanzen. Eine blüht im März und April, die andere im Juni und Juli. Von März bis Juli blüht jeden Monat etwas.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    },
+    {
+      "id": "bne-5-wege-zusatz",
+      "ursprung": "Ein Lieferwagen fährt zweimal je 3 km hin und 3 km zurück. Ein anderer fährt einmal 5 km hin und 5 km zurück. Der zweite fährt 2 km weniger.",
+      "ersteAntwort": "ja",
+      "einwand": ""
+    },
+    {
+      "id": "bne-6-quellen-zusatz",
+      "ursprung": "Die Saftfirma fragt nur ihren Fanclub. 18 von 20 mögen den Saft. Das beweist, dass 90 Prozent aller Kinder der Schweiz den Saft mögen.",
+      "ersteAntwort": "nein",
+      "einwand": ""
+    }
+  ],
+  "jahresaufgaben": [
+    {
+      "id": "mathematik-1-praxis-v1",
+      "frage": "Im Fach liegen 7 Karten. 6 weitere kommen dazu. Wie viele liegen nach dem Auffüllen neben dem Zehner?",
+      "wahl": [
+        "3 Karten",
+        "4 Karten"
+      ],
+      "wahlNr": 0,
+      "begründung": "Von den sechs neuen Karten füllen drei den Zehner auf und drei bleiben übrig.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "deutsch-1-praxis-v1",
+      "frage": "Welches Paar hat den gleichen Anfangslaut, aber keinen Reim?",
+      "wahl": [
+        "Ball und Fall",
+        "Ball und Bett"
+      ],
+      "wahlNr": 1,
+      "begründung": "Ball und Bett beginnen beide mit dem Laut B und klingen am Ende verschieden.",
+      "einwandWahl": "",
+      "einwandFrei": "Es sind keine Wortpaare vorgegeben. Als offene Aufgabe lässt die Frage viele Lösungen zu.",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "nmg-1-praxis-v1",
+      "frage": "Auf einem Bild sind ein roter Fisch, ein roter Käfer und ein blauer Fisch. Welches Paar hat dieselbe Farbe?",
+      "wahl": [
+        "Der rote Fisch und der rote Käfer.",
+        "Der rote Fisch und der blaue Fisch."
+      ],
+      "wahlNr": 0,
+      "begründung": "Der Fisch und der Käfer sind beide rot.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Gelber Falter, gelbe Schnecke und braune Amsel. Falter und Amsel haben Flügel. Ein Tier darf aus zwei Gründen zum Käfer passen.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "informatik-1-praxis-v1",
+      "frage": "Drei Kästchen liegen nebeneinander. Ein Wagen steht ganz links. Er soll ganz rechts ankommen. Jeder Schritt geht ein Kästchen weit. Welcher Plan passt?",
+      "wahl": [
+        "Rechts, rechts.",
+        "Rechts, links."
+      ],
+      "wahlNr": 0,
+      "begründung": "Der erste Schritt nach rechts führt in die Mitte und der zweite ganz nach rechts.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Dein Feld hat zwei Reihen mit je vier Kästchen. Ein Pfeil führt genau ein Feld weit.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "musik-1-praxis-v1",
+      "frage": "Ein Punkt steht für kurz, ein Strich für lang. Ein Vogel pfeift kurz, lang, lang, kurz. Welche Spur passt?",
+      "wahl": [
+        "Strich, Punkt, Punkt, Strich",
+        "Punkt, Strich, Strich, Punkt"
+      ],
+      "wahlNr": 1,
+      "begründung": "Die kurzen Pfiffe aussen sind Punkte und die beiden langen in der Mitte sind Striche.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Ein Punkt ist ein kurzer Ton. Ein Strich ist ein langer Ton.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "gestalten-1-praxis-v1",
+      "frage": "Zwei schwarze Spuren sind gleich dick. Eine ist gerade, die andere hat viele Knicke. Was wurde verändert?",
+      "wahl": [
+        "Die Form der Linie",
+        "Die Farbe der Linie"
+      ],
+      "wahlNr": 0,
+      "begründung": "Die Knicke ändern die Form und beide Spuren bleiben schwarz.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "technik-1-praxis-v1",
+      "frage": "Ein flaches Schild kippt nach hinten. Was gibt ihm hinten einen weiteren Platz zum Abstützen?",
+      "wahl": [
+        "Eine nach hinten gefaltete Seitenkante",
+        "Ein gemalter Punkt oben auf dem Schild"
+      ],
+      "wahlNr": 0,
+      "begründung": "Die nach hinten gefaltete Kante gibt dem Schild hinten eine zusätzliche Stütze.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Dein Schild steht auf der unteren Kante. Am Anfang sind beide Seiten ein wenig nach hinten gefaltet.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "sport-1-praxis-v1",
+      "frage": "Auf einem Spielplan ist der obere Weg gesperrt. Der untere Weg zum Tor ist frei. Welchen Weg kannst du nehmen?",
+      "wahl": [
+        "Den unteren Weg",
+        "Den oberen Weg"
+      ],
+      "wahlNr": 0,
+      "begründung": "Der untere Weg zum Tor ist frei.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Fehlt dein Plan, zeichne den Start links und das Tor rechts. Male den Schneemann in die Mitte. Lass rund um ihn Platz.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": true
+    },
+    {
+      "id": "bne-1-praxis-v1",
+      "frage": "Rot, Blau und Gelb teilen sich einen Ball. Jede Farbe soll ihn einmal bekommen. Welche Reihe passt?",
+      "wahl": [
+        "Blau, Rot, Gelb.",
+        "Rot, Blau, Rot."
+      ],
+      "wahlNr": 0,
+      "begründung": "Blau, Rot und Gelb kommen in dieser Reihe je einmal vor.",
+      "einwandWahl": "",
+      "einwandFrei": "Jede der sechs Reihenfolgen mit jeder Farbe genau einmal passt.",
+      "wechselErgänzung": "Fuchs, Bär und Igel spielen. Einer öffnet den Vorhang, einer spielt, einer schaut zu. Fehlt dein Plan, male zuerst zwei neue Runden.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": true
+    },
+    {
+      "id": "mathematik-2-praxis-v1",
+      "frage": "Du hast fünf volle Zehnertütchen und eine einzelne Marke. Du öffnest ein Tütchen. Wie viele Zehner und Einer hast du jetzt?",
+      "wahl": [
+        "4 Zehner und 11 Einer",
+        "5 Zehner und 11 Einer"
+      ],
+      "wahlNr": 0,
+      "begründung": "Zehn lose Marken aus einem Tütchen ergeben mit der einzelnen Marke 11 Einer, vier Tütchen bleiben zu.",
+      "einwandWahl": "Das blosse Öffnen sagt nicht, ob die zehn Marken herausgenommen und einzeln hingelegt werden.",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": "Leere das geöffnete Tütchen ganz aus. Zähle die vollen Tütchen und die losen Marken.",
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "deutsch-2-praxis-v1",
+      "frage": "Zwei rote Bälle liegen im Sekretariat. Nur einer hat Punkte. Welcher Zettel sagt eindeutig, dass man den Ball mit Punkten dort abholen kann?",
+      "wahl": [
+        "Roten Ball im Sekretariat abholen.",
+        "Roten Ball mit Punkten im Sekretariat abholen."
+      ],
+      "wahlNr": 1,
+      "begründung": "Nur die Punkte unterscheiden den gesuchten Ball vom anderen roten Ball.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "nmg-2-praxis-v1",
+      "frage": "Ein Foto zeigt ein Stück Butter und daneben eine gelbe Pfütze. Welcher Satz sagt nur, was man sieht?",
+      "wahl": [
+        "Die Sonne hat die Butter geschmolzen.",
+        "Neben der Butter liegt eine gelbe Pfütze."
+      ],
+      "wahlNr": 1,
+      "begründung": "Das Foto zeigt die gelbe Pfütze neben der Butter, ihre Ursache bleibt offen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Im ersten Bild liegt Schnee im Schälchen. Im zweiten siehst du weniger Schnee und etwas Wasser.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "informatik-2-praxis-v1",
+      "frage": "Ein Heft wird mit zwei Sätzen angepriesen. Welche Angabe kannst du durch Zählen überprüfen?",
+      "wahl": [
+        "Mit diesem Heft wirst du zum Star.",
+        "Dieses Heft hat 32 Seiten."
+      ],
+      "wahlNr": 1,
+      "begründung": "Die Seiten lassen sich einzeln zählen und mit der Angabe 32 vergleichen.",
+      "einwandWahl": "",
+      "einwandFrei": "Die beiden Werbesätze fehlen. Auch andere Angaben wie die Anzahl der Blätter wären zählbar.",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "musik-2-praxis-v1",
+      "frage": "Ein grösserer Punkt bedeutet lauter. Der Abstand zwischen den Punktmitten zeigt die Zeit zwischen zwei Tönen. Das Tippen wird lauter und bleibt gleich schnell. Wie sieht die Punktreihe aus?",
+      "wahl": [
+        "Die Punkte bleiben klein und rücken zusammen.",
+        "Die Punkte wachsen und ihre Mitten bleiben gleich weit auseinander."
+      ],
+      "wahlNr": 1,
+      "begründung": "Grössere Punkte zeigen mehr Lautstärke und gleiche Abstände der Mitten zeigen gleiches Tempo.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Grosse Punkte bedeuten laut, kleine leise. Bleibe beim gleichen Puls.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "gestalten-2-praxis-v1",
+      "frage": "Auf einem Bild siehst du nur ein Rad. Auf dem zweiten siehst du dasselbe Rad an einem Kinderwagen. Was klärt der grössere Ausschnitt?",
+      "wahl": [
+        "Zu welchem Gegenstand das Rad gehört.",
+        "Wie schnell das Rad sich dreht."
+      ],
+      "wahlNr": 0,
+      "begründung": "Im grösseren Ausschnitt sieht man den Kinderwagen, zu dem das Rad gehört.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "technik-2-praxis-v1",
+      "frage": "Eine Hülle ist an drei Seiten zu. Die vierte Seite hat eine grosse Öffnung. Was prüft, ob der Inhalt dort herausrutscht?",
+      "wahl": [
+        "Ich halte die Öffnung mit eingelegtem Papierstück nach unten.",
+        "Ich drehe die leere Hülle um."
+      ],
+      "wahlNr": 0,
+      "begründung": "Mit der Öffnung nach unten lässt sich beobachten, ob das eingelegte Papier herausrutscht.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Falte bei Bedarf eine neue Hülle für einen runden Papiermond. Der Streifen soll länger sein als der Mond breit ist. Probiere es selbst aus.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": true
+    },
+    {
+      "id": "sport-2-praxis-v1",
+      "frage": "Ein Kreis bedeutet Rollen tauschen. Der Fuchs zeigt gerade eine Pose und der Hase macht sie nach. Die nächste Karte hat einen Kreis. Wer zeigt nun vor?",
+      "wahl": [
+        "Der Hase",
+        "Der Fuchs"
+      ],
+      "wahlNr": 0,
+      "begründung": "Beim Rollentausch übernimmt der Hase das Vorzeigen vom Fuchs.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Der Fuchs zeigt vor, der Hase macht nach. Ein Kreis tauscht die Rollen. Ein Kreuz heisst Stopp für beide.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "bne-2-praxis-v1",
+      "frage": "Ein Team braucht den Tisch 8 Minuten, das andere 9 Minuten. Das Aufräumen dazwischen dauert 2 Minuten. Wie lange braucht der ganze Plan?",
+      "wahl": [
+        "19 Minuten.",
+        "17 Minuten."
+      ],
+      "wahlNr": 0,
+      "begründung": "Die beiden Teams brauchen zusammen 17 Minuten, dazu kommen 2 Minuten fürs Aufräumen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Die Gruppen für Murmelbahn und Plakat haben zusammen 30 Minuten am Tisch. Dein Plan ist ein Vorschlag für beide Gruppen.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "mathematik-3-praxis-v1",
+      "frage": "28 Karten kommen in Päckchen zu je 4 Karten. Was bedeutet die 7 in der Rechnung 28 geteilt durch 4?",
+      "wahl": [
+        "7 Päckchen",
+        "7 Karten pro Päckchen"
+      ],
+      "wahlNr": 0,
+      "begründung": "Aus 28 Karten entstehen sieben Gruppen mit je vier Karten.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Verteile die Punkte im ersten Bild gleichmässig auf die acht Reihen.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "deutsch-3-praxis-v1",
+      "frage": "Im Zoo geht es vom Bären links zum Luchs, dann rechts zum Otter. Was fehlt vor «Beim Luchs gehst du rechts zum Otter»?",
+      "wahl": [
+        "Beim Bären gehst du rechts zum Luchs.",
+        "Beim Bären gehst du links zum Luchs."
+      ],
+      "wahlNr": 1,
+      "begründung": "Der erste Weg führt beim Bären nach links zum Luchs.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Vom Eingang ging es gerade zum Dino, dort rechts zur Muschel und dort links zum Wal. Vergleiche die Richtung an jedem Ort.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "englisch-3-praxis-v1",
+      "frage": "Ein gelber Stern ist jetzt grün. Welche englische Wortgruppe nennt denselben Gegenstand in der neuen Farbe?",
+      "wahl": [
+        "A green moon.",
+        "A green star."
+      ],
+      "wahlNr": 1,
+      "begründung": "«Star» bezeichnet weiterhin den Stern und «green» nennt seine neue Farbe.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "franzoesisch-3-praxis-v1",
+      "frage": "Du spielst Sami und stehst neben Lina. Was sagst du als Sami auf die Frage «Comment tu t’appelles ?»",
+      "wahl": [
+        "Bonjour ! Je m’appelle Sami. C’est Lina.",
+        "Bonjour ! Je m’appelle Lina. C’est Sami."
+      ],
+      "wahlNr": 0,
+      "begründung": "Mit «Je m’appelle Sami» nennt Sami den eigenen Namen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Spiele die drei Sätze auf Französisch. Nino spricht zuletzt die dritte Figur an.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "nmg-3-praxis-v1",
+      "frage": "Auf einem Plan ist der Schatten eines Buschs drei Felder lang. Später zeigt er in eine andere Richtung. Was fehlt für einen Vergleich der Längen?",
+      "wahl": [
+        "Wie hoch der Busch ist.",
+        "Wie viele gleich grosse Felder der zweite Schatten lang ist."
+      ],
+      "wahlNr": 1,
+      "begründung": "Für den Vergleich braucht man die zweite Länge in derselben Einheit wie die erste.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Vergleiche am selben Korb die Länge und die Richtung des Schattens am Morgen mit dem Schatten am Nachmittag.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "informatik-3-praxis-v1",
+      "frage": "Ein Bote soll links, links, hinauf, links, links, hinauf laufen. Welche Schleife beschreibt jeden Schritt in der richtigen Reihenfolge?",
+      "wahl": [
+        "Zweimal «links, links, hinauf».",
+        "Dreimal «links, hinauf»."
+      ],
+      "wahlNr": 0,
+      "begründung": "Die drei Schritte «links, links, hinauf» kommen zweimal hintereinander vor.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Fünf Spalten, drei Reihen. Die Folge lautet hinauf, rechts, hinunter, rechts. Fahre die Folge zweimal. Jeder Schritt führt ein Feld weit.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "musik-3-praxis-v1",
+      "frage": "Der erste Ruf klingt tief, hoch, tief. Welcher Ruf wiederholt ihn genau?",
+      "wahl": [
+        "Tief, hoch, hoch",
+        "Tief, hoch, tief"
+      ],
+      "wahlNr": 1,
+      "begründung": "Auch der dritte Ton muss wieder tief sein.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Deine Rufe waren hoch, tief, hoch. Dann tief, tief, hoch. Zum Schluss wieder hoch, tief, hoch.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "gestalten-3-praxis-v1",
+      "frage": "Ein undurchsichtiger Stern liegt auf einer Karte und verdeckt einen Teil ihres Randes. Welche Linie unterbrichst du im Bild?",
+      "wahl": [
+        "Den Rand der Karte hinter dem Stern",
+        "Den Rand des Sterns vor der Karte"
+      ],
+      "wahlNr": 0,
+      "begründung": "Der undurchsichtige Stern verdeckt einen Teil des Kartenrandes.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Ein Seerosenblatt ist rund, das andere Blatt ist lang und spitz. Die beiden Blätter überlappen sich.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "technik-3-praxis-v1",
+      "frage": "Der erste Faden liegt oben, unten, unten, oben. Welche Reihe liegt an jeder Stelle genau umgekehrt?",
+      "wahl": [
+        "Unten, oben, oben, unten",
+        "Unten, oben, unten, oben"
+      ],
+      "wahlNr": 0,
+      "begründung": "Aus den beiden äusseren «oben» werden «unten» und aus den beiden mittleren «unten» werden «oben».",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "sport-3-praxis-v1",
+      "frage": "Die Scheibe darf nur im Stern wechseln. Blau zeigt schon vor dem Stern «bereit». Was passt zur Regel?",
+      "wahl": [
+        "Rot wartet, bis beide im Stern sind und Blau bereit ist.",
+        "Rot übergibt gleich vor dem Stern."
+      ],
+      "wahlNr": 0,
+      "begründung": "Wenn beide im Stern sind, kann Rot die Scheibe dort übergeben.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Rot gibt die Scheibe an Blau weiter. Der Wechsel darf nur in der markierten Fläche stattfinden.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "bne-3-praxis-v1",
+      "frage": "Ein Bild wird in einem geliehenen Rahmen gezeigt. Danach geht der Rahmen zurück an die Klasse. Was wissen wir über seine Verwendung?",
+      "wahl": [
+        "Der Rahmen verursacht bei seiner Herstellung keinen Abfall.",
+        "Die Klasse kann denselben Rahmen wiederverwenden."
+      ],
+      "wahlNr": 1,
+      "begründung": "Nach der Rückgabe steht der Rahmen der Klasse wieder zur Verfügung.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Die Papiereule ist auf die Karte geklebt. Es gibt eine feste Leihmappe und eine dünne Hülle zum Wegwerfen. Begründe deine Wahl.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "mathematik-4-praxis-v1",
+      "frage": "Für 1 004 minus 998 zieht Noa zuerst 1 000 ab. Wie muss Noa den Umweg ausgleichen?",
+      "wahl": [
+        "Wieder 2 dazuzählen",
+        "Noch 2 abziehen"
+      ],
+      "wahlNr": 0,
+      "begründung": "Noa hat 2 zu viel abgezogen und muss sie wieder dazuzählen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "deutsch-4-praxis-v1",
+      "frage": "«Noah faltete das Plakat und steckte es in den Rucksack.» Was ist eine Vermutung?",
+      "wahl": [
+        "Noah will das Plakat in der Klasse zeigen.",
+        "Noah hat das Plakat gefaltet."
+      ],
+      "wahlNr": 0,
+      "begründung": "Der Text verrät nicht, was Noah mit dem Plakat vorhat.",
+      "einwandWahl": "",
+      "einwandFrei": "Noahs Absicht wird nicht genannt. Auch andere Vermutungen sind möglich, etwa dass er das Plakat vor Regen schützen wollte.",
+      "wechselErgänzung": "Nela hat zwei Tassen aufs Tablett gestellt und den zweiten Stuhl vorgezogen. Dann ist sie zur Tür gerannt.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "englisch-4-praxis-v1",
+      "frage": "«Fifty badges. Sorry, I mean fifteen badges.» Welche Menge gilt nach der Korrektur?",
+      "wahl": [
+        "50 Abzeichen.",
+        "15 Abzeichen."
+      ],
+      "wahlNr": 1,
+      "begründung": "Die Korrektur «fifteen» bedeutet fünfzehn.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "franzoesisch-4-praxis-v1",
+      "frage": "Im Laden hörst du vor dem Kauf «Il reste quatre cahiers verts et trois cahiers jaunes.» Du möchtest sechs Hefte, darunter alle grünen. Welche Bitte passt?",
+      "wahl": [
+        "Quatre cahiers verts et trois cahiers jaunes, s’il vous plaît.",
+        "Quatre cahiers verts et deux cahiers jaunes, s’il vous plaît."
+      ],
+      "wahlNr": 1,
+      "begründung": "Zu den vier grünen Heften fehlen noch zwei gelbe, damit es sechs sind.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "nmg-4-praxis-v1",
+      "frage": "Zwei Gruppen gleich alter Pflanzen bekommen verschieden viel Licht. In einer Gruppe ist es zusätzlich wärmer. Welche Änderung trennt den Einfluss des Lichts besser ab?",
+      "wahl": [
+        "Nur die wärmere Gruppe länger wachsen lassen.",
+        "Beide Gruppen bei gleicher Temperatur vergleichen."
+      ],
+      "wahlNr": 1,
+      "begründung": "Bei gleicher Temperatur fällt die unterschiedliche Wärme als Erklärung für das Wachstum weg.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "In zwei Schalen wächst Kresse. Du misst die Höhe der Triebe. Als Unterlagen hast du Erde und Watte.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "informatik-4-praxis-v1",
+      "frage": "Eine Reihe hat fünf Felder. Nur das zweite und das letzte sind gefärbt. Welche Folge passt, wenn 1 für Farbe steht und du links beginnst?",
+      "wahl": [
+        "01001",
+        "01010"
+      ],
+      "wahlNr": 0,
+      "begründung": "In 01001 stehen die beiden Einsen an der zweiten und fünften Stelle.",
+      "einwandWahl": "",
+      "einwandFrei": "Für die ungefärbten Felder ist kein Zeichen festgelegt. Man könnte sie auch leer lassen.",
+      "wechselErgänzung": "Lies jede Reihe von links. In den oberen zwei Reihen sind alle drei Felder voll, in den unteren zwei nur das linke Feld. 1 heisst voll, 0 heisst leer.",
+      "kontrollrahmen": "Eine 0 steht für ein leeres Feld. Schreibe für jedes Feld genau eine Ziffer.",
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "musik-4-praxis-v1",
+      "frage": "Ein Feld dauert einen Schlag. Was füllt es genau aus, wenn zwei gleich lange Silben hineinpassen sollen?",
+      "wahl": [
+        "Zwei halbe Schläge",
+        "Zwei ganze Schläge"
+      ],
+      "wahlNr": 0,
+      "begründung": "Zwei halbe Schläge ergeben zusammen einen ganzen Schlag.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Du hast vier Felder mit je einem Schlag. Ersetze auf Schlag eins das Wort «Druck» durch zwei Silben deiner Wahl.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "gestalten-4-praxis-v1",
+      "frage": "Ein gestreiftes Boot verschwindet hinter einem Felsen. Was hilft zu zeigen, dass rechts dasselbe Boot wieder auftaucht?",
+      "wahl": [
+        "Auf beiden Seiten sieht man dasselbe Streifenmuster am Boot.",
+        "Rechts erscheint ein ganz anderes Boot ohne Streifen."
+      ],
+      "wahlNr": 0,
+      "begründung": "Am gleichen Streifenmuster erkennt man das Boot wieder.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Zeichne insgesamt vier Bilder. Der Zug fährt von links in den Tunnel und rechts heraus. Gib ihm ein Merkmal, das auch ohne Farbe sichtbar ist.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "technik-4-praxis-v1",
+      "frage": "Ein Zahnrad dreht im Uhrzeigersinn. Ein zweites greift von aussen direkt hinein. In welche Richtung dreht das zweite Rad?",
+      "wahl": [
+        "Auch im Uhrzeigersinn",
+        "Gegen den Uhrzeigersinn"
+      ],
+      "wahlNr": 1,
+      "begründung": "Zwei aussen ineinandergreifende Zahnräder drehen sich in entgegengesetzte Richtungen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Das oberste Rad dreht gegen den Uhrzeigersinn. Jedes Rad greift von aussen in das nächste.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "sport-4-praxis-v1",
+      "frage": "Auf einem anderen Plan ist der Weg zu Gelb frei. Auf der geraden Linie zu Grün steht eine gegnerische Figur. Welcher direkte Pass ist ungedeckt?",
+      "wahl": [
+        "Der zu Gelb",
+        "Der zu Grün"
+      ],
+      "wahlNr": 0,
+      "begründung": "Der Weg zu Gelb ist frei und auf der Linie zu Grün steht eine gegnerische Figur.",
+      "einwandWahl": "Ein freier Weg zu Gelb könnte auch um eine Figur herumführen, während für den direkten Pass die gerade Linie frei sein muss.",
+      "einwandFrei": "",
+      "wechselErgänzung": "Entscheide, wohin der Puck von P links in der Mitte geradeaus passt. Q ist rechts oben, R rechts unten. Bisher sperrte die Figur nur den Weg zu R.",
+      "kontrollrahmen": "Der Weg zu Gelb verläuft gerade. Beide Pässe sollen geradeaus gehen.",
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "bne-4-praxis-v1",
+      "frage": "Eine Führung kostet 35 Franken, für den benötigten Text in grosser Schrift kommen 8 Franken dazu. Die Gruppe hat 45 Franken. Reicht das Geld für beides?",
+      "wahl": [
+        "Ja, es bleiben 2 Franken übrig.",
+        "Nein, es fehlen 2 Franken."
+      ],
+      "wahlNr": 0,
+      "begründung": "Die Führung und der Text kosten zusammen 43 Franken, also bleiben 2 Franken übrig.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Ihr habt 56 Franken. Die grossen Karten kosten 32 Franken, der Raum kostet 20 Franken. Ihr dürft einen anderen Posten ändern oder weglassen.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "mathematik-5-praxis-v1",
+      "frage": "Ein Drittel eines Mosaiks umfasst 9 Steine. Wie viele Steine hat das ganze Mosaik?",
+      "wahl": [
+        "27 Steine",
+        "18 Steine"
+      ],
+      "wahlNr": 0,
+      "begründung": "Drei gleich grosse Gruppen zu je 9 Steinen ergeben 27 Steine.",
+      "einwandWahl": "Ein Drittel kann sich auch auf die Fläche beziehen, die bei verschieden grossen Steinen keine feste Anzahl vorgibt.",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": "Ein Drittel meint hier ein Drittel der Anzahl aller Steine.",
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "deutsch-5-praxis-v1",
+      "frage": "Ein Bericht nennt 18 Vorstellungen und 15 Theatergruppen. Welche Frage hilft zu prüfen, wie das zusammenpasst?",
+      "wahl": [
+        "Welche Gruppe hat die schönsten Kostüme?",
+        "Wie oft ist jede Gruppe aufgetreten?"
+      ],
+      "wahlNr": 1,
+      "begründung": "Die Zahl der Auftritte je Gruppe zeigt, welche Gruppen mehrmals aufgetreten sind.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Der Blog meldet 42 ausgeliehene Bücher für denselben Tisch in derselben Lesenacht. Im Protokoll wurden dort 35 Kinder gezählt.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "englisch-5-praxis-v1",
+      "frage": "«Two paths lead to the lake. The path past the farm is closed. The path past the mill is open.» Which way can we go?",
+      "wahl": [
+        "Go past the farm to the lake.",
+        "Go past the mill to the lake."
+      ],
+      "wahlNr": 1,
+      "begründung": "Der Weg an der Mühle vorbei ist laut Text offen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "«There are two paths between the gate and the penguins.»",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "franzoesisch-5-praxis-v1",
+      "frage": "«Samedi, douze enfants viennent à neuf heures.» Welcher Eintrag passt?",
+      "wahl": [
+        "Samstag, 12 Uhr, neun Kinder.",
+        "Samstag, 9 Uhr, zwölf Kinder."
+      ],
+      "wahlNr": 1,
+      "begründung": "«Douze enfants» sind zwölf Kinder und «à neuf heures» heisst um neun Uhr.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "nmg-5-praxis-v1",
+      "frage": "Auf zwei Dorfplänen aus verschiedenen Jahren bedeckt das Bild der Bibliothek je acht Kästchen. Die Massstäbe fehlen. Welche Aussage ist sicher?",
+      "wahl": [
+        "Auf den beiden Plänen sind gleich viele Kästchen bedeckt.",
+        "Die Bibliothek hat in beiden Jahren die gleiche Grundfläche."
+      ],
+      "wahlNr": 0,
+      "begründung": "Beide Bilder bedecken acht Kästchen, doch ohne Massstäbe bleibt deren tatsächliche Fläche offen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Entwirf eine leere Tabelle für neue Fahrgastzählungen am gleichen Bahnhof. Trage nur ein, was du weisst.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "informatik-5-praxis-v1",
+      "frage": "Eine Spielfigur darf höchstens 6 Felder weit ziehen. Welche Testzahl unterscheidet die Bedingungen «weniger als 6» und «höchstens 6»?",
+      "wahl": [
+        "6 Felder.",
+        "5 Felder."
+      ],
+      "wahlNr": 0,
+      "begründung": "Genau 6 Felder sind bei «höchstens 6» erlaubt und bei «weniger als 6» ausgeschlossen.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Im Lesesaal gibt es insgesamt 24 Plätze.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "musik-5-praxis-v1",
+      "frage": "In der Folge K M K N K wird nur N durch M ersetzt. Was ändert sich an der Form?",
+      "wahl": [
+        "Beide Zwischenteile sind nun gleich.",
+        "K kommt nur noch zweimal vor."
+      ],
+      "wahlNr": 0,
+      "begründung": "Nach dem Ersetzen steht zwischen den K jeweils ein M.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Zähle pro Abschnitt zwei Schläge, auch wenn derselbe Klang zweimal hintereinander kommt.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "gestalten-5-praxis-v1",
+      "frage": "Eine weisse Muschel soll bei gleicher Grösse allein durch den Hell-Dunkel-Unterschied auffallen. Vor welchem Hintergrund gelingt das deutlicher?",
+      "wahl": [
+        "Vor einer weissen Fläche",
+        "Vor einer schwarzen Fläche"
+      ],
+      "wahlNr": 1,
+      "begründung": "Schwarz bildet den stärksten Hell-Dunkel-Kontrast zu Weiss.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Dein Aquarium enthält einen Fisch, eine Muschel, Sand und Steine.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "technik-5-praxis-v1",
+      "frage": "Zwei aufrechte Fähnchen sind je 4 cm breit und 7 cm hoch. Welche Breite und Höhe brauchen sie eng nebeneinander, ohne Rand und ohne Drehen?",
+      "wahl": [
+        "8 cm breit und 7 cm hoch",
+        "4 cm breit und 14 cm hoch"
+      ],
+      "wahlNr": 0,
+      "begründung": "Nebeneinander ergeben zweimal 4 cm Breite zusammen 8 cm, die Höhe bleibt 7 cm.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Die Sterne sind aufgedruckt. Jede Fahne ist 6 cm breit und 9 cm hoch. A legt beide aufrecht nebeneinander. B dreht sie um 90 Grad und legt sie untereinander.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "sport-5-praxis-v1",
+      "frage": "Die Passlinie geht durch Spalte 4 von Reihe 1 bis 6. Eine Figur deckt nur ihr eigenes Feld. Von welchem Platz aus deckt sie die Linie?",
+      "wahl": [
+        "Spalte 3, Reihe 5",
+        "Spalte 4, Reihe 5"
+      ],
+      "wahlNr": 1,
+      "begründung": "Das Feld in Spalte 4 und Reihe 5 liegt auf der Passlinie.",
+      "einwandWahl": "",
+      "einwandFrei": "Jedes Feld in Spalte 4 von Reihe 1 bis 6 liegt auf der Linie. Soll die Figur alle sechs Felder zugleich decken, ist das unmöglich.",
+      "wechselErgänzung": "Fünf Spalten, sechs Reihen. Die Figur startet in Spalte 2, Reihe 4. Du darfst mehrere Schritte gehen. Am Ende soll die Passlinie durch Spalte 2 frei sein.",
+      "kontrollrahmen": "Eine Figur stoppt den Pass, sobald ihr Feld auf der Passlinie liegt.",
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "bne-5-praxis-v1",
+      "frage": "Zehn Ordner kosten pro Stück 3 Franken und zählen je 2 Modellpunkte. Welcher Eintrag gehört in die Vergleichstabelle für die ganze Bestellung?",
+      "wahl": [
+        "30 Franken und 20 Punkte.",
+        "20 Franken und 30 Punkte."
+      ],
+      "wahlNr": 0,
+      "begründung": "Zehnmal 3 Franken sind 30 Franken und zehnmal 2 Punkte sind 20 Punkte.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Ihr habt 70 Franken für 16 Hefte einer Sorte. A kostet pro Heft 5 Franken bei 1 Punkt, B 4 Franken bei 3 Punkten. Weniger Punkte sind im Modell besser.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "mathematik-6-praxis-v1",
+      "frage": "Bei vier Zeiten steigt nur die längste Zeit um 8 Minuten. Wie stark steigt der Mittelwert?",
+      "wahl": [
+        "Um 2 Minuten",
+        "Um 8 Minuten"
+      ],
+      "wahlNr": 0,
+      "begründung": "Die Zunahme der Summe um 8 Minuten verteilt sich beim Mitteln auf vier Zeiten.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "deutsch-6-praxis-v1",
+      "frage": "Zum Vorschlag «Jede Gruppe liest ihren Text vor» kommt der Einwand «Dafür reicht die Zeit kaum.» Welche Überarbeitung prüft diesen Einwand?",
+      "wahl": [
+        "Wir lassen jede Gruppe ein schöneres Titelblatt gestalten und stimmen danach ab.",
+        "Wir messen bei einer Probe die Lesezeit aller Gruppen und vergleichen sie mit der verfügbaren Zeit."
+      ],
+      "wahlNr": 1,
+      "begründung": "Die Probe zeigt, ob die gesamte Lesezeit in die verfügbare Zeit passt.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Auf der Wiese sollen Gespräche möglich bleiben. Fehlt dein erster Vorschlag, nimm an, das Schulradio läuft nur in einer Ecke des Platzes.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": true
+    },
+    {
+      "id": "englisch-6-praxis-v1",
+      "frage": "«The show starts at seven thirty instead of seven thirteen. Use door four.» Welche Nachricht gibt die Änderung richtig weiter?",
+      "wahl": [
+        "The show starts at seven thirty. Use door four.",
+        "The show starts at seven thirteen. Use door four."
+      ],
+      "wahlNr": 0,
+      "begründung": "«Instead of» kennzeichnet sieben Uhr dreizehn als die ersetzte Zeit, neu gilt halb acht.",
+      "einwandWahl": "",
+      "einwandFrei": "Ob morgens oder abends gemeint ist, bleibt offen.",
+      "wechselErgänzung": "Es ist weiterhin die Abendvorstellung.",
+      "kontrollrahmen": "Die Vorstellung findet am Morgen statt.",
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "franzoesisch-6-praxis-v1",
+      "frage": "«Samedi, je suis libre à partir de dix heures. Au stade ou au parc ?» Welche Antwort nennt eine mögliche Zeit, einen der Orte und bittet um Bestätigung?",
+      "wahl": [
+        "Samedi à onze heures au stade, ça te va ?",
+        "Samedi à neuf heures au parc, ça te va ?"
+      ],
+      "wahlNr": 0,
+      "begründung": "Elf Uhr liegt nach zehn Uhr, das Stadion ist vorgeschlagen und «ça te va ?» bittet um Bestätigung.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Das Treffen ist am Freitag. Du bist ab 16 Uhr frei.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "nmg-6-praxis-v1",
+      "frage": "Eine Station meldet an zwei Abenden im April 8 und 12 Grad. Der langjährige Aprilwert für dieselbe Uhrzeit liegt bei 9 Grad. Was folgt daraus?",
+      "wahl": [
+        "Der gesamte April war im Mittel 1 Grad wärmer als sonst.",
+        "Diese zwei Abende lagen im Mittel 1 Grad über dem Vergleichswert."
+      ],
+      "wahlNr": 1,
+      "begründung": "Die beiden Abende ergeben im Mittel 10 Grad, also 1 Grad mehr als der Vergleichswert.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Um sieben Uhr waren es 1, 3, 4 und 0 Grad. Vergleiche den Mittelwert aller fünf Morgen mit dem langjährigen Wert von 5 Grad um sieben Uhr.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "informatik-6-praxis-v1",
+      "frage": "Auf einem Bücherfest wünschen sich 27 von 30 befragten Gästen einen Tauschstand. Welche Überschrift bleibt bei den erhobenen Daten?",
+      "wahl": [
+        "90 Prozent der befragten Gäste wünschen einen Tauschstand.",
+        "90 Prozent der Stadt wollen Bücher tauschen."
+      ],
+      "wahlNr": 0,
+      "begründung": "27 von 30 sind 90 Prozent und die Befragung erfasst nur die befragten Gäste.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "musik-6-praxis-v1",
+      "frage": "Die Stimme singt dieselben vier Tonhöhen mit derselben Silbe, immer einen Ton pro Schlag. Die Zeit zwischen den Schlägen ist nun doppelt so lang. Was hat sich geändert?",
+      "wahl": [
+        "Der höchste Ton liegt tiefer.",
+        "Das Tempo ist langsamer."
+      ],
+      "wahlNr": 1,
+      "begründung": "Bei doppelt so viel Zeit zwischen den Schlägen erklingen pro Minute halb so viele Töne.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Die vier Töne waren tief, hoch, hoch, tief.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "gestalten-6-praxis-v1",
+      "frage": "Die Uhrzeit verschwindet zwischen dunklen Zweigen. Welche Änderung beseitigt die Überschneidung sicher?",
+      "wahl": [
+        "Ich zeichne auf derselben Stelle noch mehr Zweige.",
+        "Ich setze die Uhrzeit in ein eigenes Feld ohne Zweige."
+      ],
+      "wahlNr": 1,
+      "begründung": "Im eigenen Feld können keine Zweige die Uhrzeit verdecken.",
+      "einwandWahl": "",
+      "einwandFrei": "Auch wer die Zweige aus dem Bereich der Uhrzeit entfernt, beseitigt die Überschneidung.",
+      "wechselErgänzung": "Fehlt dein Aushang, schreibe «Saatgutbörse, Freitag, 16 Uhr, Schulgarten» daumengross. Falls nötig, markiere den Ort zuerst farbig.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": true
+    },
+    {
+      "id": "technik-6-praxis-v1",
+      "frage": "Ein Verschluss soll mindestens 20 Öffnungen schaffen. Alle Materialstücke sind gleich gross und gleich dick. X hält 20 und braucht 3 Stücke. Y hält 25 und braucht 5. Was spart Material und erreicht das Ziel?",
+      "wahl": [
+        "Verschluss Y mit fünf Stücken",
+        "Verschluss X mit drei Stücken"
+      ],
+      "wahlNr": 1,
+      "begründung": "X schafft die geforderten 20 Öffnungen und braucht zwei Stücke weniger als Y.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Papierband, Stoffband und Ersatzdeckel hielten 12, 24 und 30 Öffnungen. Sie brauchen 1, 2 und 6 gleich grosse Stücke. Kein Austausch zwischendurch.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "sport-6-praxis-v1",
+      "frage": "A, B und C stehen an drei Ecken. Nur die Strecke zwischen A und C ist gesperrt. Welche Folge nutzt ausschliesslich freie Wege und beteiligt alle drei?",
+      "wahl": [
+        "A zu C, C zu B, B zu A",
+        "A zu B, B zu C, C zu B"
+      ],
+      "wahlNr": 1,
+      "begründung": "Die Folge erreicht alle drei Ecken über die freien Strecken zwischen A und B sowie B und C.",
+      "einwandWahl": "",
+      "einwandFrei": "Auch C → B → A ist möglich. Ein Startpunkt ist nicht vorgegeben.",
+      "wechselErgänzung": "A steht unten links, B oben links und C oben rechts. Alle bleiben stehen. B soll nach dem vierten Pass den Ball haben.",
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "bne-6-praxis-v1",
+      "frage": "Bei der Wahl des Schulmottos gewinnt Vorschlag A mit 11 gegen 9 Stimmen. Was belegt die Abstimmung?",
+      "wahl": [
+        "Alle 20 Beteiligten finden A gut.",
+        "Mehr als die Hälfte der 20 Stimmen entfiel auf A."
+      ],
+      "wahlNr": 1,
+      "begründung": "Die Hälfte von 20 Stimmen sind 10 Stimmen und A hat 11 erhalten.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "13 Kinder wünschen Comics, 7 wünschen Rätsel. Beide Gruppen möchten die zwei Seiten schon in der nächsten Ausgabe. Was ändert sich für sie?",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "mathematik-1-zug-v1",
+      "frage": "Ein Heft hat Platz für 10 Punkte. 6 sind schon drin. Welche Zerlegung der 9 neuen Punkte füllt das Heft genau und zeigt den Rest?",
+      "wahl": [
+        "4 ins Heft und 5 daneben",
+        "3 ins Heft und 6 daneben"
+      ],
+      "wahlNr": 0,
+      "begründung": "Zu 6 fehlen noch 4 bis 10 und von den 9 neuen Punkten bleiben 5 übrig.",
+      "einwandWahl": "",
+      "einwandFrei": "",
+      "wechselErgänzung": "Lass die ersten 7 Punkte liegen, wenn du die 9 neuen dazulegst.",
+      "kontrollrahmen": null,
+      "alleinOffen": true,
+      "mitAuftragOffen": false
+    },
+    {
+      "id": "mathematik-5-garten-v1",
+      "frage": "Ein Rechteck ist 4 cm lang und 3 cm breit. Welche Masse ergeben denselben Umfang und eine andere Fläche?",
+      "wahl": [
+        "5 cm und 2 cm",
+        "6 cm und 2 cm"
+      ],
+      "wahlNr": 0,
+      "begründung": "Bei 5 cm und 2 cm bleibt der Umfang 14 cm und die Fläche sinkt von 12 auf 10 Quadratzentimeter.",
+      "einwandWahl": "",
+      "einwandFrei": "Auch 6 cm und 1 cm passen. Es gibt mehrere mögliche Masse.",
+      "wechselErgänzung": null,
+      "kontrollrahmen": null,
+      "alleinOffen": false,
+      "mitAuftragOffen": false
+    }
+  ],
+  "unabhängigeAbnahme": false,
+  "freigabe": false,
+  "zweiteLesung": {
+    "sport-4-beobachtung-v2": "nein",
+    "sport-2-wechsel-v2": "ja",
+    "sport-1-richtung-v2": "ja",
+    "informatik-1-muster-v2": "ja",
+    "nmg-4-vergleich-v2": "nein"
+  }
+}

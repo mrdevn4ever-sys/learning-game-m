@@ -1250,3 +1250,75 @@ extension JahresmappeTests {
         print("JAHRESHILFEPAUSE-V1", aufgaben.count, profile.count, geladen, gewählt, passend, abweichend, getrennt)
     }
 }
+
+extension JahresmappeTests {
+    @Test func angabenBeiKontrollfrageUndBeimWechsel() throws {
+        let regeln = [
+            "mathematik-2-praxis-v1": "ganz aus",
+            "informatik-4-praxis-v1": "0 steht für ein leeres Feld",
+            "sport-4-praxis-v1": "geradeaus",
+            "mathematik-5-praxis-v1": "Anzahl aller Steine",
+            "sport-5-praxis-v1": "ihr Feld auf der Passlinie",
+            "englisch-6-praxis-v1": "am Morgen"
+        ]
+        var kontrollen = 0, rückwege = 0, profile = 0, bestätigt = 0
+        for a in Jahresauftrag.alle {
+            #expect((a.kontrollrahmen != nil) == (regeln[a.bezug] != nil))
+            if let merkmal = regeln[a.bezug] {
+                let text = try #require(a.kontrollrahmen)
+                #expect(text.contains(merkmal))
+                for antwort in a.antworten { #expect(!text.contains(antwort)) }
+                kontrollen += 1
+            }
+            if a.zweiterRahmen != nil { rückwege += 1 }
+            for text in [a.kontrollrahmen, a.zweiterRahmen].compactMap({ $0 }) {
+                let teile = try #require(a.sprechstücke(text))
+                #expect(teile.map(\.text).joined() == text)
+                #expect(!text.isEmpty && text != a.probe && text != a.grund)
+                if a.sprache && text.contains("«") {
+                    #expect(teile.contains { $0.sprache == a.fach })
+                }
+            }
+            for ort in Reisekanton.allCases where ort.fächer(stufe: a.stufe).contains(a.fach) {
+                profile += 1
+                for nummer in a.antworten.indices {
+                    let id = K(ort, a.id, 1)
+                    var h = Lernreise()
+                    if ort != h.kanton || a.stufe != h.stufe {
+                        let gewählt = h.anwenden(.profil(ort, a.stufe), zeit: 1)
+                        try #require(gewählt)
+                    }
+                    tun(&h, id, .öffnen)
+                    tun(&h, id, .vorgehen(.offen, nil))
+                    tun(&h, id, .wählen(1 - nummer))
+                    tun(&h, id, .wählen(nummer))
+                    let offen = try #require(h.jahresmappe.blätter.last)
+                    let vorsatz = "Angabe im aktuellen Heft · "
+                    #expect(offen.passt == nil && !offen.bericht.contains(vorsatz))
+                    tun(&h, id, .bestätigen)
+                    let abgabe = try #require(h.jahresmappe.blätter.last)
+                    let zeilen = abgabe.bericht.components(separatedBy: "\n")
+                    let angaben = zeilen.filter { $0.hasPrefix(vorsatz) }
+                    let soll = a.kontrollrahmen.map { [vorsatz + $0] } ?? []
+                    #expect(angaben == soll)
+                    #expect(abgabe.passt == (nummer == a.richtig))
+                    #expect(abgabe.hilfe == 0 && abgabe.wechselhilfe == 0)
+                    tun(&h, id, .einschätzen(.offen))
+                    let pause = try #require(h.jahresmappe.blätter.last)
+                    tun(&h, id, .übertragen, 100 + tag)
+                    let weiter = try #require(h.jahresmappe.blätter.last)
+                    if let text = a.zweiterRahmen {
+                        #expect(!pause.bericht.contains(text))
+                        let treffer = weiter.bericht.components(separatedBy: "\n").filter { $0 == text }
+                        #expect(treffer.count == 1)
+                    }
+                    #expect(weiter.wechselhilfe == 0 && weiter.wahl == nummer)
+                    #expect(weiter.passt == abgabe.passt && weiter.vergleichImRückblick == nil)
+                    bestätigt += 1
+                }
+            }
+        }
+        #expect(kontrollen == 6 && rückwege == 47 && profile == 124 && bestätigt == 248)
+        print("JAHRESANGABEN-V1", kontrollen, rückwege, profile, bestätigt)
+    }
+}

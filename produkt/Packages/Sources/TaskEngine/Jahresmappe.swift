@@ -233,7 +233,12 @@ public struct Jahresmappe: Equatable, Sendable {
                 if let rahmen = aufgabe.ersterRahmen { s.append(rahmen) }
             }
             if let weg { s.append("Eigene Angabe zum Vorgehen · " + weg.text) }
-            if abgabe != nil { s.append(aufgabe.frage) }
+            if abgabe != nil {
+                s.append(aufgabe.frage)
+                if let zusatz = aufgabe.kontrollrahmen {
+                    s.append("Angabe im aktuellen Heft · " + zusatz)
+                }
+            }
             s.append(ergebnis)
             if let offeneErsteEinschätzung { s.append(offeneErsteEinschätzung) }
             if let angabe { s.append("Eigener Vergleich · " + angabe.text) }

@@ -802,6 +802,7 @@ struct JahresblattView: View {
         Text("2 · Eine andere Frage").font(.title2.bold()).accessibilityAddTraits(.isHeader)
         Text(aufgabe.frage).font(.title3).accessibilityIdentifier("jahr-frage")
         hören(aufgabe.frage, "Prüffrage")
+        rahmen(aufgabe.kontrollrahmen, "Prüffrage")
         jahresbilder(.wählen)
         ForEach(aufgabe.antworten.indices, id: \.self) { i in
             Button {
@@ -892,6 +893,7 @@ struct JahresblattView: View {
                 hören(aufgabe.kriterium, "Prüfpunkt")
                 Text(aufgabe.frage).font(.headline)
                 hören(aufgabe.frage, "Prüffrage")
+                rahmen(aufgabe.kontrollrahmen, "Prüffrage")
                 jahresbilder(.wählen)
                 ForEach(aufgabe.antworten.indices, id: \.self) { i in
                     let gewählt = b.wahl == i

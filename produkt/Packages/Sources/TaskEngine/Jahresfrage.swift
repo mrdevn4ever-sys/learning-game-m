@@ -1501,15 +1501,70 @@ public extension Jahresauftrag {
         }
     }
 
+    /// Angaben zu Material, Spielregel oder Tageszeit. Die Wahl bleibt offen.
+    var kontrollrahmen: String? {
+        switch bezug {
+        case "mathematik-2-praxis-v1": "Leere das geöffnete Tütchen ganz aus. Zähle die vollen Tütchen und die losen Marken."
+        case "informatik-4-praxis-v1": "Eine 0 steht für ein leeres Feld. Schreibe für jedes Feld genau eine Ziffer."
+        case "sport-4-praxis-v1": "Der Weg zu Gelb verläuft gerade. Beide Pässe sollen geradeaus gehen."
+        case "mathematik-5-praxis-v1": "Ein Drittel meint hier ein Drittel der Anzahl aller Steine."
+        case "sport-5-praxis-v1": "Eine Figur stoppt den Pass, sobald ihr Feld auf der Passlinie liegt."
+        case "englisch-6-praxis-v1": "Die Vorstellung findet am Morgen statt."
+        default: nil
+        }
+    }
+
+    /// Nach der Pause sollen die nötigen Ausgangsdaten ohne die frühere
+    /// Lösung sichtbar sein. Der erste Auftrag ist weiterhin aufklappbar.
     var zweiterRahmen: String? {
         switch bezug {
+        case "nmg-1-praxis-v1": "Gelber Falter, gelbe Schnecke und braune Amsel. Falter und Amsel haben Flügel. Ein Tier darf aus zwei Gründen zum Käfer passen."
+        case "informatik-1-praxis-v1": "Dein Feld hat zwei Reihen mit je vier Kästchen. Ein Pfeil führt genau ein Feld weit."
+        case "musik-1-praxis-v1": "Ein Punkt ist ein kurzer Ton. Ein Strich ist ein langer Ton."
+        case "technik-1-praxis-v1": "Dein Schild steht auf der unteren Kante. Am Anfang sind beide Seiten ein wenig nach hinten gefaltet."
+        case "sport-1-praxis-v1": "Fehlt dein Plan, zeichne den Start links und das Tor rechts. Male den Schneemann in die Mitte. Lass rund um ihn Platz."
+        case "bne-1-praxis-v1": "Fuchs, Bär und Igel spielen. Einer öffnet den Vorhang, einer spielt, einer schaut zu. Fehlt dein Plan, male zuerst zwei neue Runden."
+        case "nmg-2-praxis-v1": "Im ersten Bild liegt Schnee im Schälchen. Im zweiten siehst du weniger Schnee und etwas Wasser."
+        case "musik-2-praxis-v1": "Grosse Punkte bedeuten laut, kleine leise. Bleibe beim gleichen Puls."
+        case "technik-2-praxis-v1": "Falte bei Bedarf eine neue Hülle für einen runden Papiermond. Der Streifen soll länger sein als der Mond breit ist. Probiere es selbst aus."
+        case "sport-2-praxis-v1": "Der Fuchs zeigt vor, der Hase macht nach. Ein Kreis tauscht die Rollen. Ein Kreuz heisst Stopp für beide."
+        case "bne-2-praxis-v1": "Die Gruppen für Murmelbahn und Plakat haben zusammen 30 Minuten am Tisch. Dein Plan ist ein Vorschlag für beide Gruppen."
         case "mathematik-3-praxis-v1": "Verteile die Punkte im ersten Bild gleichmässig auf die acht Reihen."
-        case "nmg-1-praxis-v1": "Ein Tier darf zweimal zum Käfer passen, wenn du zwei Gründe zeigen kannst."
+        case "deutsch-3-praxis-v1": "Vom Eingang ging es gerade zum Dino, dort rechts zur Muschel und dort links zum Wal. Vergleiche die Richtung an jedem Ort."
+        case "franzoesisch-3-praxis-v1": "Spiele die drei Sätze auf Französisch. Nino spricht zuletzt die dritte Figur an."
+        case "nmg-3-praxis-v1": "Vergleiche am selben Korb die Länge und die Richtung des Schattens am Morgen mit dem Schatten am Nachmittag."
+        case "informatik-3-praxis-v1": "Fünf Spalten, drei Reihen. Die Folge lautet hinauf, rechts, hinunter, rechts. Fahre die Folge zweimal. Jeder Schritt führt ein Feld weit."
+        case "musik-3-praxis-v1": "Deine Rufe waren hoch, tief, hoch. Dann tief, tief, hoch. Zum Schluss wieder hoch, tief, hoch."
+        case "gestalten-3-praxis-v1": "Ein Seerosenblatt ist rund, das andere Blatt ist lang und spitz. Die beiden Blätter überlappen sich."
+        case "sport-3-praxis-v1": "Rot gibt die Scheibe an Blau weiter. Der Wechsel darf nur in der markierten Fläche stattfinden."
+        case "bne-3-praxis-v1": "Die Papiereule ist auf die Karte geklebt. Es gibt eine feste Leihmappe und eine dünne Hülle zum Wegwerfen. Begründe deine Wahl."
+        case "deutsch-4-praxis-v1": "Nela hat zwei Tassen aufs Tablett gestellt und den zweiten Stuhl vorgezogen. Dann ist sie zur Tür gerannt."
+        case "nmg-4-praxis-v1": "In zwei Schalen wächst Kresse. Du misst die Höhe der Triebe. Als Unterlagen hast du Erde und Watte."
+        case "informatik-4-praxis-v1": "Lies jede Reihe von links. In den oberen zwei Reihen sind alle drei Felder voll, in den unteren zwei nur das linke Feld. 1 heisst voll, 0 heisst leer."
+        case "musik-4-praxis-v1": "Du hast vier Felder mit je einem Schlag. Ersetze auf Schlag eins das Wort «Druck» durch zwei Silben deiner Wahl."
+        case "gestalten-4-praxis-v1": "Zeichne insgesamt vier Bilder. Der Zug fährt von links in den Tunnel und rechts heraus. Gib ihm ein Merkmal, das auch ohne Farbe sichtbar ist."
+        case "technik-4-praxis-v1": "Das oberste Rad dreht gegen den Uhrzeigersinn. Jedes Rad greift von aussen in das nächste."
+        case "sport-4-praxis-v1": "Entscheide, wohin der Puck von P links in der Mitte geradeaus passt. Q ist rechts oben, R rechts unten. Bisher sperrte die Figur nur den Weg zu R."
+        case "bne-4-praxis-v1": "Ihr habt 56 Franken. Die grossen Karten kosten 32 Franken, der Raum kostet 20 Franken. Ihr dürft einen anderen Posten ändern oder weglassen."
+        case "deutsch-5-praxis-v1": "Der Blog meldet 42 ausgeliehene Bücher für denselben Tisch in derselben Lesenacht. Im Protokoll wurden dort 35 Kinder gezählt."
+        case "englisch-5-praxis-v1": "«There are two paths between the gate and the penguins.»"
+        case "nmg-5-praxis-v1": "Entwirf eine leere Tabelle für neue Fahrgastzählungen am gleichen Bahnhof. Trage nur ein, was du weisst."
+        case "informatik-5-praxis-v1": "Im Lesesaal gibt es insgesamt 24 Plätze."
         case "musik-5-praxis-v1": "Zähle pro Abschnitt zwei Schläge, auch wenn derselbe Klang zweimal hintereinander kommt."
-        case "technik-5-praxis-v1": "Vergleiche wieder die Pläne A und B. Die Sterne auf dem neuen Stoff zeigen nach oben."
-        case "technik-6-praxis-v1": "Verwende wie zuvor eine einzige Lösung ohne Austausch zwischendurch."
-        case "sport-5-praxis-v1": "Für die freie Lösung darfst du auch mehrere Schritte einzeichnen."
-        case "sport-6-praxis-v1": "B soll nach dem vierten Pass den Ball haben."
+        case "gestalten-5-praxis-v1": "Dein Aquarium enthält einen Fisch, eine Muschel, Sand und Steine."
+        case "technik-5-praxis-v1": "Die Sterne sind aufgedruckt. Jede Fahne ist 6 cm breit und 9 cm hoch. A legt beide aufrecht nebeneinander. B dreht sie um 90 Grad und legt sie untereinander."
+        case "sport-5-praxis-v1": "Fünf Spalten, sechs Reihen. Die Figur startet in Spalte 2, Reihe 4. Du darfst mehrere Schritte gehen. Am Ende soll die Passlinie durch Spalte 2 frei sein."
+        case "bne-5-praxis-v1": "Ihr habt 70 Franken für 16 Hefte einer Sorte. A kostet pro Heft 5 Franken bei 1 Punkt, B 4 Franken bei 3 Punkten. Weniger Punkte sind im Modell besser."
+        case "deutsch-6-praxis-v1": "Auf der Wiese sollen Gespräche möglich bleiben. Fehlt dein erster Vorschlag, nimm an, das Schulradio läuft nur in einer Ecke des Platzes."
+        case "englisch-6-praxis-v1": "Es ist weiterhin die Abendvorstellung."
+        case "franzoesisch-6-praxis-v1": "Das Treffen ist am Freitag. Du bist ab 16 Uhr frei."
+        case "nmg-6-praxis-v1": "Um sieben Uhr waren es 1, 3, 4 und 0 Grad. Vergleiche den Mittelwert aller fünf Morgen mit dem langjährigen Wert von 5 Grad um sieben Uhr."
+        case "musik-6-praxis-v1": "Die vier Töne waren tief, hoch, hoch, tief."
+        case "gestalten-6-praxis-v1": "Fehlt dein Aushang, schreibe «Saatgutbörse, Freitag, 16 Uhr, Schulgarten» daumengross. Falls nötig, markiere den Ort zuerst farbig."
+        case "technik-6-praxis-v1": "Papierband, Stoffband und Ersatzdeckel hielten 12, 24 und 30 Öffnungen. Sie brauchen 1, 2 und 6 gleich grosse Stücke. Kein Austausch zwischendurch."
+        case "sport-6-praxis-v1": "A steht unten links, B oben links und C oben rechts. Alle bleiben stehen. B soll nach dem vierten Pass den Ball haben."
+        case "bne-6-praxis-v1": "13 Kinder wünschen Comics, 7 wünschen Rätsel. Beide Gruppen möchten die zwei Seiten schon in der nächsten Ausgabe. Was ändert sich für sie?"
+        case "mathematik-1-zug-v1": "Lass die ersten 7 Punkte liegen, wenn du die 9 neuen dazulegst."
         default: nil
         }
     }

@@ -598,10 +598,25 @@ public struct Lernsuche: Sendable {
         return wert
     }
 
+    // Vor der Präzisierung kopierte Fragen öffnen dieselbe aktuelle Karte.
+    // Der Vergleich bleibt auf den vollständigen alten Wortlaut beschränkt.
+    static let frühereAussagen: [String: String] = [
+        "nmg-4-vergleich-v2": "Lina vergleicht zwei Papiersorten. Für jede Sorte nimmt sie eine andere Menge Wasser. So kann sie sicher sagen, welche Sorte mehr Wasser aufnimmt.",
+        "informatik-1-muster-v2": "Mein Stempel druckt Stern, Kreis, Kreis. Nach zwei Abdrücken kommt beim nächsten Abdruck zuerst ein Stern.",
+        "sport-1-richtung-v2": "Zeichne Ball, Stein und Tor in einer Reihe. Der Stein liegt genau zwischen Ball und Tor. Der gerade Weg zum Tor ist versperrt.",
+        "sport-2-wechsel-v2": "Mia zeigt vor. Sam macht nach. Nur beim Klatschen tauschen die beiden. Nach zweimal Klatschen zeigt wieder Mia vor.",
+        "sport-4-beobachtung-v2": "Ich tanze zwei gleiche Schritte vorwärts. Ersetze ich den zweiten durch einen gleich grossen Schritt zurück, bleibt mein Endpunkt gleich.",
+    ]
+
     private static let aussagen: [String: String] = {
         var index = [String: String]()
         for fall in Aussageprobe.katalog.values {
-            for text in [fall.kurzfrage, fall.aussage, "Stimmt das? " + fall.aussage] {
+            var formen = [fall.kurzfrage, fall.aussage, "Stimmt das? " + fall.aussage]
+            if let alt = frühereAussagen[fall.id] {
+                formen.append(alt)
+                formen.append("Stimmt das? " + alt)
+            }
+            for text in formen {
                 let form = aussageform(text)
                 guard index[form] == nil else { return [:] }
                 index[form] = fall.id

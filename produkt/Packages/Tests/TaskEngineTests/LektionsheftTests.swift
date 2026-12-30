@@ -1656,3 +1656,35 @@ struct LektionsheftTests {
         }
     }
 }
+
+extension LektionsheftTests {
+    @Test func fruehereUndPraezisierteAussagenOeffnenDieGleicheKarte() throws {
+        let erwartung = [
+            "nmg-4-vergleich-v2": false,
+            "informatik-1-muster-v2": true,
+            "sport-1-richtung-v2": true,
+            "sport-2-wechsel-v2": true,
+            "sport-4-beobachtung-v2": false
+        ]
+        #expect(Set(erwartung.keys) == Set(Lernsuche.frühereAussagen.keys))
+        for (id, stimmt) in erwartung {
+            let alt = try #require(Lernsuche.frühereAussagen[id])
+            let karte = try #require(Aussageprobe.katalog[id])
+            #expect(alt != karte.aussage)
+            for wortlaut in [alt, karte.aussage] {
+                for eingabe in [wortlaut, "Stimmt das? " + wortlaut] {
+                    #expect(Lernsuche.aussageID(eingabe) == id)
+                    #expect(Lernsuche.aussageID("Nicht so. " + eingabe) == nil)
+                }
+            }
+            for wert in [false, true] {
+                var p = karte
+                p.wählen(wert)
+                #expect(p.passend == nil && p.rückmeldung == nil)
+                p.prüfen()
+                #expect(p.passend == (wert == stimmt))
+                #expect(p.rückmeldung != nil && p.beispiel == nil)
+            }
+        }
+    }
+}
