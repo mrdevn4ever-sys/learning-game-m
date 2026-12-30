@@ -125,7 +125,7 @@ struct LernkompassView: View {
         case .nochEinmal:
             return jung ? "Schau dir das Beispiel an. Versuch es noch einmal." : "Deine letzte Wahl zu diesem Thema hat nicht gepasst. Schau dir den Weg im Beispiel an oder versuche es gleich nochmals."
         case .mitTipp:
-            return jung ? "Deine Wahl hat mit Tipp gepasst. Magst du es nochmals versuchen?" : "Bei der letzten passenden Wahl war der Kartentipp offen. Probiere es noch einmal. Der Tipp bleibt erreichbar."
+            return jung ? "Deine Wahl passte. Beim Prüfen war der Tipp offen. Magst du es nochmals versuchen?" : "Bei der letzten passenden Wahl war der Kartentipp offen. Probiere es noch einmal. Der Tipp bleibt erreichbar."
         case .nachAbstand:
             return jung ? "Zeit für eine kleine Wiederholung." : "Nach der Geräteuhr ist es Zeit für eine Wiederholung. Erinnerst du dich noch an den Weg?"
         }

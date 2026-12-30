@@ -424,8 +424,12 @@ struct LernreiseView: View {
 
     private var lektionszugang: Lektionszugang? {
         guard heft.runde == nil, heft.legeweg == nil, sitzung == nil else { return nil }
+        let aktuell: Lektionsweg?
+        if case .lernweg(let weg)? = lernstart, phase == .active, status == .bereit, heft.verfügbar(weg) {
+            aktuell = weg
+        } else { aktuell = nil }
         return Lektionszugang(heft: heft.lektionen, atelier: heft.atelier, ratsbuch: heft.ratsbuch, kanton: heft.kanton, klasse: heft.stufe,
-                              beschäftigt: beschäftigt, bereit: status == .bereit) { aktion in
+                              beschäftigt: beschäftigt, bereit: status == .bereit, aktuellerWeg: aktuell) { aktion in
             guard phase == .active, !beschäftigt, lernstart != nil else { return }
             ändern(aktion)
         }

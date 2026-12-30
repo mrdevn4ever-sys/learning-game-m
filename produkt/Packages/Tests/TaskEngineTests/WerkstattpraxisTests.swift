@@ -528,4 +528,85 @@ struct WerkstattpraxisTests {
             #expect(zu && w == start)
         }
     }
+
+    @Test func bestaetigteWahlVorOffenemTippSagtNichtsUeberSeineNutzung() throws {
+        let id = "informatik-1-muster-v2"
+        let k = try #require(Fachaufgaben.nachID[id]?.karte)
+        for ort in Reisekanton.allCases {
+            let grund = "Deine Wahl passte. Beim Prüfen war der Tipp zur Karte offen."
+            var anfang = try startheft(k, ort)
+            try werkRunde(&anfang, karte: k, beginn: 100)
+            for tippZuerst in [false, true] {
+                var h = anfang
+                try #require(h.anwenden(.kompass(id), zeit: 86_500) == true)
+                let frage = try #require(h.runde?.karte)
+                let wahl = Lernreise.Aktion.wählen(frage.richtig)
+                let folge: [Lernreise.Aktion] = tippZuerst ? [.tipp, wahl] : [wahl, .tipp]
+                for aktion in folge {
+                    try #require(h.anwenden(aktion, zeit: 86_501) == true)
+                }
+                #expect(h.verlauf == anfang.verlauf)
+                for aktion in [Lernreise.Aktion.prüfen, .weiter, .beenden] {
+                    try #require(h.anwenden(aktion, zeit: 86_502) == true)
+                }
+                let weg = try technikWeg(h, id)
+                #expect(weg.grund.hasPrefix(grund) && weg.ansage.contains(grund))
+                #expect(!weg.hatWerkfrage && weg.werkRückfrage == nil && weg.einstieg == .selbst)
+                #expect(h.verfügbar(weg, jetzt: 86_502, uhrUnsicher: true))
+            }
+        }
+    }
+
+    @Test func werkRueckfrageVerliertNachEinemEintragAuchImOffenenBlattIhreGueltigkeit() throws {
+        let id = "informatik-1-muster-v2"
+        let k = try #require(Fachaufgaben.nachID[id]?.karte)
+        for ort in Reisekanton.allCases {
+            var h = try startheft(k, ort)
+            let wahl = "Die zweite Form wird ein Kreis."
+            try werkRunde(&h, karte: k, beginn: 100, wahl: wahl)
+            let a = try technikWeg(h, id)
+            let text = try #require(a.werkRückfrage)
+            #expect(text.contains("vorne zwei Kreise") && a.grund.hasSuffix(text))
+            #expect(Lesestreifen(text).teile.first?.contains("das zweite Bild") == true)
+            #expect(a.einblendbar(auf: .mitmachen, zeitwechsel: false))
+            #expect(!a.einblendbar(auf: .verstehen, zeitwechsel: false))
+            #expect(!a.einblendbar(auf: .selbst, zeitwechsel: false))
+            try werkRunde(&h, karte: k, beginn: 101, wahl: wahl)
+            let b = try technikWeg(h, id)
+            #expect(!h.verfügbar(a, jetzt: 101) && h.verfügbar(b, jetzt: 101))
+            #expect(b.grund.contains("zweimal") && b.einblendbar(auf: .verstehen, zeitwechsel: false))
+            #expect(!b.einblendbar(auf: .mitmachen, zeitwechsel: false))
+            let aktion = Lernreise.Aktion.lektionscheckV1(ort, k.stufe, 0, id, .schritt, 0)
+            try #require(h.anwenden(aktion, zeit: 102) == true)
+            #expect(!h.verfügbar(b, jetzt: 102))
+            let neu = try technikWeg(h, id)
+            #expect(h.verfügbar(neu, jetzt: 102) && neu.werkRückfrage == nil)
+            #expect(!neu.grund.contains("zweimal") && !neu.hatWerkfrage)
+        }
+    }
+
+    @Test func werkfrageNachUhrwechselNurBeiErneutGueltigerQuelle() throws {
+        let id = "sport-3-staffel-v2"
+        let k = try #require(Fachaufgaben.nachID[id]?.karte)
+        for ort in Reisekanton.allCases {
+            var h = try startheft(k, ort)
+            try werkRunde(&h, karte: k, beginn: 100)
+            let angabe = Lernreise.Aktion.lektionscheckV1(ort, k.stufe, 0, id, .schritt, 0)
+            try #require(h.anwenden(angabe, zeit: 86_499) == true)
+            try werkRunde(&h, karte: k, beginn: 86_500)
+            let weg = try technikWeg(h, id)
+            #expect(weg.hatWerkfrage && !weg.grund.contains("Pause"))
+            #expect(h.verfügbar(weg, jetzt: 86_500))
+            #expect(!h.verfügbar(weg, jetzt: 86_499))
+            #expect(!h.verfügbar(weg, jetzt: 86_501, uhrUnsicher: true))
+            #expect(!h.verfügbar(weg, jetzt: 0))
+            #expect(weg.einblendbar(auf: .selbst, zeitwechsel: false))
+            #expect(!weg.einblendbar(auf: .selbst, zeitwechsel: true))
+            #expect(!weg.einblendbar(auf: .mitmachen, zeitwechsel: false))
+            let eingrenzung = try technikWeg(h, id, unsicher: true)
+            #expect(!eingrenzung.hatWerkfrage && eingrenzung.einstieg == .selbst)
+            #expect(h.verfügbar(eingrenzung, jetzt: 86_500, uhrUnsicher: true))
+            #expect(eingrenzung.grund.contains("Deine Wahl passte."))
+        }
+    }
 }

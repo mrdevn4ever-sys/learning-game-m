@@ -348,6 +348,13 @@ public struct Lektionsweg: Equatable, Sendable {
     public let grund: String
     private let wechsel: Werkstattwechsel?
     public var hatWerkfrage: Bool { wechsel != nil }
+
+    /// Die Rückfrage gehört zum empfohlenen Einstieg. Die Anzeige einer
+    /// anderen Seite darf auch im Lesefenster keine alte Hilfe mitführen.
+    public func einblendbar(auf teil: Lernseite.Teil, zeitwechsel: Bool) -> Bool {
+        if hatWerkfrage { return teil == .selbst && !zeitwechsel }
+        return werkRückfrage == nil || teil == einstieg
+    }
     public let werkRückfrage: String?
 
     /// Eine neue Angabe oder das Öffnen in einem anderen Profil beendet
@@ -387,7 +394,7 @@ public struct Lektionsweg: Equatable, Sendable {
             let impuls = angebot?.frage
             if thema.gleicheAbweichung {
                 einstieg = .verstehen
-                grund = "Du hast bei derselben Frage zweimal dieselbe Antwort gewählt. Sie passte noch nicht. "
+                grund = "Zuletzt hast du bei derselben Frage zweimal dieselbe Antwort bestätigt. Sie passte noch nicht. "
                     + (impuls ?? "Schau dir ein Beispiel an.")
             } else if thema.abweichungenInFolge >= 2 {
                 einstieg = .verstehen
@@ -400,7 +407,7 @@ public struct Lektionsweg: Equatable, Sendable {
             } else {
                 einstieg = .selbst
                 grund = thema.letzte.mitTipp
-                    ? "Deine Wahl passte mit einem Tipp. Probiere eine Aufgabe mit verdeckter Lösung."
+                    ? "Deine Wahl passte. Beim Prüfen war der Tipp zur Karte offen. Probiere eine Aufgabe mit verdeckter Lösung."
                     : "Deine Wahl passte. " + (impuls ?? "Zeig nun deinen eigenen Weg.")
             }
         } else if let modul {
@@ -458,12 +465,19 @@ extension Lernreise {
 
     /// Nur beim Öffnen prüfen. Beim Blättern wird noch kein Versuch begonnen.
     public func verfügbar(_ weg: Lektionsweg) -> Bool {
+        verfügbar(weg, jetzt: Int64(Date().timeIntervalSince1970))
+    }
+
+    /// Auch beim erneuten Anzeigen im offenen Blatt die gebundene Karte,
+    /// den letzten Eintrag und die zeitabhängige Zusatzfrage neu prüfen.
+    public func verfügbar(_ weg: Lektionsweg, jetzt: Int64, uhrUnsicher: Bool = false) -> Bool {
         guard runde == nil, legeweg == nil, weg.kanton == kanton, weg.lektion.stufe == stufe,
               lektionen.letzter(kanton, weg.lektion.id)?.id == weg.angabe,
               Zielweg.angebot(kanton, stufe).contains(weg.abschnitt) else { return false }
         if let quelle = weg.quelle {
             if Modulfrage.finden(quelle.karte.id) != nil { return modulLernwege.contains(weg) }
-            guard let thema = Lernkompass(heft: self).themen.first(where: { $0.id == weg.lektion.id }),
+            let aktuell = Lernkompass(heft: self, jetzt: jetzt, uhrUnsicher: uhrUnsicher)
+            guard let thema = aktuell.themen.first(where: { $0.id == weg.lektion.id }),
                   thema.letzte == quelle else { return false }
             return Lektionsweg(thema: thema, heft: lektionen) == weg
         }

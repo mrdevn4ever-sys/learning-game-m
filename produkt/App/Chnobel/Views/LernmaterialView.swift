@@ -1,3 +1,4 @@
+import Combine
 import InputKit
 import PencilKit
 import SwiftUI
@@ -292,6 +293,7 @@ struct LernlektionView: View {
 
     private let lernweg: Lektionsweg?
     @State private var werkstand: Werkstattwechsel?
+    @State private var zeitwechsel = false
     @State private var aussageOffen: Bool
     @State private var probeOffen: Bool
     init(lektion: Lernlektion, einstieg: Lernseite.Teil = .verstehen, lernweg: Lektionsweg? = nil,
@@ -327,9 +329,15 @@ struct LernlektionView: View {
 
     /// In einem anderen Profil und nach einer neuen Angabe zur Lernseite
     /// darf der frühere Vorschlag nicht wieder auftauchen.
+    private var sichtbarerWeg: Lektionsweg? {
+        guard phase == .active, !aussageOffen, let z = zugang, z.bereit,
+              let lernweg, lernweg.lektion == lektion, z.aktuellerWeg == lernweg,
+              lernweg.einblendbar(auf: seite.teil, zeitwechsel: zeitwechsel) else { return nil }
+        return lernweg
+    }
+
     private var werkvorlage: Werkstattwechsel? {
-        guard seite.teil == .selbst, let z = zugang, z.bereit, let lernweg,
-              lernweg.lektion == lektion, !aussageOffen else { return nil }
+        guard let lernweg = sichtbarerWeg, let z = zugang else { return nil }
         return lernweg.werkfrage(im: z.heft, kanton: z.kanton, klasse: z.klasse)
     }
 
@@ -343,8 +351,7 @@ struct LernlektionView: View {
     private var lesetext: [String] {
         let stoff = seite.lesestoff(lektion)
         if let frage = werkfrage { return frage.lesestoff + ["Jetzt zur Aufgabe der Lernseite."] + stoff }
-        if let lernweg, lernweg.lektion == lektion, lernweg.einstieg == seite.teil,
-           let frage = lernweg.werkRückfrage { return [frage] + stoff }
+        if let frage = sichtbarerWeg?.werkRückfrage { return [frage] + stoff }
         return stoff
     }
 
@@ -358,7 +365,7 @@ struct LernlektionView: View {
 
     @ViewBuilder private func werkangebot(_ frage: Werkstattwechsel, grund: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Nach der Pause · Eine neue Frage", systemImage: "lightbulb")
+            Label("Eine weitere Frage zur Karte", systemImage: "lightbulb")
                 .font(.headline).accessibilityAddTraits(.isHeader)
             Text(grund).font(.title3).tracking(locker ? 1.1 : 0)
                 .lineSpacing(locker ? 11 : 4).fixedSize(horizontal: false, vertical: true)
@@ -489,7 +496,13 @@ struct LernlektionView: View {
         .navigationTitle(lektion.fach.titel)
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { gelesen.stoppe(); werkstand = nil }
-        .onChange(of: werkvorlage) {
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            guard lernweg?.hatWerkfrage == true else { return }
+            zeitwechsel = true
+            gelesen.stoppe()
+            werkstand = nil
+        }
+        .onChange(of: sichtbarerWeg) {
             gelesen.stoppe()
             werkstand = nil
         }
@@ -538,7 +551,7 @@ struct LernlektionView: View {
             }
             ProgressView(value: Double(seite.teil.rawValue + 1), total: 3)
                 .tint(.teal).accessibilityHidden(true)
-            if let lernweg {
+            if let lernweg = sichtbarerWeg {
                 if let frage = werkfrage {
                     werkangebot(frage, grund: lernweg.grund)
                 } else if !lernweg.hatWerkfrage {
@@ -1477,6 +1490,7 @@ struct Lektionszugang {
     let kanton: Reisekanton
     let klasse: Int
     let beschäftigt, bereit: Bool
+    let aktuellerWeg: Lektionsweg?
     let speichern: (Lernreise.Aktion) -> Void
 }
 
