@@ -2,6 +2,15 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](gegenbeispiele-254c649.md)
+
+1. In Klasse 5 nach dem ersten Garten mit zwölf Metern Zaun die Gegenprobe öffnen. 4 mal 2 und 2 mal 4 als Drehung erkennen, dann 4 mal 2 und 3 mal 3 vergleichen. Eine Seite ändern und prüfen, ob die alte Begründung verschwindet. Den Plattenvergleich getrennt durchführen.
+2. Bei Pip Hunger und Neugier auf das Geräusch vergleichen. Für beide dieselbe Stelle wählen, dann zwei verschiedene Belege suchen. Zwischen Pfote, Sonnenstrahl und drittem Satz wechseln. Die letzte Wahl und ihr Hinweis dürfen nicht erhalten bleiben.
+3. Die Einladung am Donnerstag vor dem Museum einmal lesen und einmal nur hören. In einem weiteren Durchgang beides öffnen. Vor dem Aufdecken keine Antwortmuster anzeigen. Die Zusage bearbeiten und das Verwerfen abbrechen, dann bewusst verwerfen. Den Zugang der zweiten Nachricht getrennt prüfen.
+4. Im Forscherheft zuerst die Vermutung eingeben. Nach dem Aufdecken die Geschichte zu Kim öffnen, die Vermutung wählen und die Rückfrage prüfen. Nach erneuter Wahl eine Prüfung der Vermutung aussuchen. Den ursprünglichen Befund und den unveränderten Entwurf prüfen. Den Vorgang mit VoiceOver, grosser Schrift und Tonunterbruch wiederholen.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](verbessern-062e3bd.md)

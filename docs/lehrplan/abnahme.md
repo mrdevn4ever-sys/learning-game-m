@@ -1,5 +1,11 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](gegenbeispiele-254c649.md)
+
+Die Beispiele auf Seite 3 der Gesamtanalyse sind um eigene Konstruktionen, die Prüfung zweier Lesarten, eine freiwillige Antwort in der Fremdsprache und die Unterscheidung von Beobachtung und Vermutung erweitert. Drei bestehende UI-Proben und zwölf neue Pakettests betreffen die Änderungen. Die lokale Gegenprobe der Inhalte ist keine Abnahme der Unterrichtswirkung oder der Apple-Ausführung. Kein Kriterium wird geschlossen.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](verbessern-062e3bd.md)

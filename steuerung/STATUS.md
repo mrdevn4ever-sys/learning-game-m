@@ -11,6 +11,12 @@ Ab dem Produktstand 254c649 gilt der geänderte Auftrag. Nur Fehler beheben, auf
 
 Der [letzte Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52814393362) hatte einen Fehler beim Vergleich leerer Leseabschnitte. Die Korrektur ist im Quellstand vorhanden. Ihr Ausführungsergebnis sowie die iPad-Prüfung stehen noch aus.
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../docs/lehrplan/gegenbeispiele-254c649.md)
+
+Sechs Zaunaufgaben haben je zwei interaktive Vergleiche. Drei Geschichten erlauben je zwei Lesarten einer gemeinsamen Stelle. 16 Mitteilungen haben einen eigenen Antwortweg in der Fremdsprache. An 392 Stationen führt ein Beispiel von der Beobachtung zur prüfbaren Vermutung. 641 lokale Python-Tests bestanden. Die Ausführung der 2’545 Swift-Pakettests und 323 Apple-Fälle bleibt offen. Die geprüften, inaktiven iPad-Vorlagen sind für die Stabilisierung verfügbar. Vor einer gebündelten Ausführung die Übergabe und bereits vorhandene Laufbefunde prüfen. Der Apple-Durchstich und die getrennten Abnahmen fehlen.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../docs/lehrplan/verbessern-062e3bd.md)

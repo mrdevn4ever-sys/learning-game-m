@@ -1,6 +1,12 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 062e3bd die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-062e3bd.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-062e3bd.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 254c649 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-254c649.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-254c649.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
+
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../../../../docs/lehrplan/gegenbeispiele-254c649.md)
+
+Mit [Prüfwerkzeuge 6f94472](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16) ergibt sich lokal die Kennung `ci/ipad-gemeinsam-1b99f478a2adc48eca72`. Die 15 Jobs und 63 Shell-Blöcke wurden ohne Start geprüft. Nach Rücktausch der Standangaben stimmen die Prüfschritte mit dem Vorgänger überein. Die [Prüfung der Mac-Zuteilung](macstand.py) bleibt aktiv.
 
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 

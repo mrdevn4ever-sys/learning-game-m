@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../../../../docs/lehrplan/gegenbeispiele-254c649.md)
+
+[Prüfwerkzeuge 6f94472](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16) · [Einstieg](vorlagen/start-254c649.yml) · [Gesamtprüfung](vorlagen/ipad-254c649.yml) · [Zusammenführung](../sammelprobe/iPad.md)
+
+Die zwölf Gruppen enthalten jede der 323 Kennungen einmal. 141 Werkzeugtests bestanden auf dem sauberen Git-Stand. Die aktualisierten Bedienproben betreffen das Forscherheft, die französische Einladung und die Lesespur. Echtes iPad-Ergebnis offen.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../../../../docs/lehrplan/verbessern-062e3bd.md)

@@ -2,6 +2,14 @@
 
 Bei Chnobel lösten am 29. Dezember 2026 zahlreiche Zwischenstände getrennte Diagnosen aus. Ein häufiger gemeinsamer Befund waren zwei Abweichungen am historischen App-Baum und eine abgewiesene Beschreibung der Änderungen. In [einem dieser Läufe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52588262178/job/162722717417) stehen alle drei Fehler zusammen. Eine neu gestartete Kopie derselben Prüfung löst dieses Problem nicht. Der historische Abgleich und die Anforderungen für eine Freigabe bleiben bestehen.
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../../../../docs/lehrplan/gegenbeispiele-254c649.md)
+
+[Prüfwerkzeuge 6f94472](https://github.com/mrdevn4ever-sys/learning-game-m/commit/6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16) · [iPad-Plan](iPad.md)
+
+Die beiden neuen Vorlagen sind an 254c649 gebunden. Die 143 Tests der Sammelvorlagen bestanden lokal. Frühere Paare behalten ihre jeweiligen Prüfsummen. Es wurde kein Diagnosezweig angelegt.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../../../../docs/lehrplan/verbessern-062e3bd.md)

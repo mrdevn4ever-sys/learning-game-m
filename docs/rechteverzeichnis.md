@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](lehrplan/gegenbeispiele-254c649.md)
+
+Die [41 Forscherbeispiele](../produkt/inhalte/lernreise/spurvergleich-v1.json), die zusätzlichen Fortsetzungen zu den drei Lesetexten, Rollenaufträge, 32 Antwortvarianten und Erklärungen zum Rechteckvergleich sind neu für Chnobel verfasste Übungsinhalte. Die Ansichten verwenden das bestehende Raster, Systemsymbole und die vorhandene Vorlesefunktion. Es wurden keine externen Medien oder Stimmen hinzugefügt.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](lehrplan/verbessern-062e3bd.md)

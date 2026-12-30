@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../lehrplan/gegenbeispiele-254c649.md)
+
+Die neue Beispielübung erhält den freigegebenen Stationsbefund und eine eventuell gewählte Einschätzung. Ihr Lesetext verwendet nur redaktionelle Texte. Die Beispielantworten werden weder als Notiz noch als Lernstand gespeichert. Notizen selbst bleiben dem bisherigen ausdrücklichen Sicherungsvorgang vorbehalten. Im Rechteckvergleich gibt es keinen Schreibheftübertrag. Bei der Antwort in der Fremdsprache bleibt der Entwurf in der Ansicht. Vor dem Verwerfen eines nicht leeren Entwurfs wird nachgefragt. Der Tonstart gilt nur für die aktuelle Nachricht und beschreibt die Wiedergabe vor dem Öffnen des Vergleichs. Die Prüfung am Familiengerät steht aus.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../lehrplan/verbessern-062e3bd.md)

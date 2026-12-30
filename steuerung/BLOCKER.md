@@ -1,5 +1,11 @@
 # Blocker
 
+## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
+
+[App 254c649](https://github.com/mrdevn4ever-sys/learning-game-m/commit/254c649a70d28f296963037d9c9ab3a5fdc1f282) · [Prüfbericht](../docs/lehrplan/gegenbeispiele-254c649.md)
+
+Die lokalen Programme akzeptieren die unveränderten Testkennungen und zwölf zusätzliche Pakettests. Die Ausführung mit Swift, die Bedienung auf dem iPad, die Prüfung des Tonstarts und die Nachprüfung des Fehlversuchs im Schreibheft fehlen. Ohne neue bestätigte Mac-Zuteilung bleibt die iPad-Vorlage inaktiv. Es fehlen die unabhängigen Prüfungen, der getrennte Betriebsnachweis sowie der Nachweis von Apple-Konto, aktuellen Verträgen, Signierung und Verarbeitung des internen Builds.
+
 ## Eintrag verbessern und weiterfragen · 30. Dezember 2026
 
 [App 062e3bd](https://github.com/mrdevn4ever-sys/learning-game-m/commit/062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0) · [Prüfbericht](../docs/lehrplan/verbessern-062e3bd.md)

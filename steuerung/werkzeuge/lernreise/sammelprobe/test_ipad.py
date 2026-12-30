@@ -215,6 +215,7 @@ class IPad(unittest.TestCase):
         self.assertIn("14f3fe01fd894e8797cc76efba1abe430dce0cf3", paare)
         self.assertIn("a24b1c2d179085819a1e17ee888f0ed2bd4f1aea", paare)
         self.assertIn("062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0", paare)
+        self.assertIn("254c649a70d28f296963037d9c9ab3a5fdc1f282", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
@@ -391,14 +392,14 @@ class IPad(unittest.TestCase):
     def test_beide_swift_berichte_aus_demselben_bau(self):
         schritte = self.jobs["pakete"]["steps"]
         block, = [s["run"] for s in schritte if "paketlauf.sh" in s.get("run", "")]
-        self.assertIn('{"packages": 2533, "swiftdata": 57, "ui": 266}', self.text)
-        self.assertEqual(self.text.count("3c56b397353ce139b3bbb341aa7ba7e80e34b503f6e1cf537c7f58ab8d169ba1"), 4)
+        self.assertIn('{"packages": 2545, "swiftdata": 57, "ui": 266}', self.text)
+        self.assertEqual(self.text.count("45e70cdabfd9fded4262262a7762c0cde1f788b810ab87f60b5c1273ff7a661f"), 4)
         self.assertIn('test "$(swift --version)" = "$(xcrun swift --version)"', block)
         self.assertEqual(block.count('bash "$skript" "$RUNNER_TEMP/Swiftberichte"'), 1)
         self.assertEqual(block.count('result = pakete(ordner / "gesamt.xml", '
                                      'ordner / "gesamt-swift-testing.xml", json.loads(raw)["packages"])'), 1)
         self.assertIn('ordner = temp / "Swiftberichte"', block)
-        self.assertIn('hashlib.sha256(raw).hexdigest() != "3c56b397353ce139b3bbb341aa7ba7e80e34b503f6e1cf537c7f58ab8d169ba1"', block)
+        self.assertIn('hashlib.sha256(raw).hexdigest() != "45e70cdabfd9fded4262262a7762c0cde1f788b810ab87f60b5c1273ff7a661f"', block)
         self.assertNotIn("xcrun swift test", block)
         self.assertNotIn("--filter", block)
 
@@ -486,9 +487,9 @@ class IPad(unittest.TestCase):
         self.assertEqual(ipad.lesen(text)["env"]["WERKZEUG"], "729152813ee5a7414a6551e355c9b387d5bdec7d")
 
     def test_zwoelfte_folge_mit_eigener_kennung(self):
-        self.assertEqual(ipad.PRODUKT, "062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0")
+        self.assertEqual(ipad.PRODUKT, "254c649a70d28f296963037d9c9ab3a5fdc1f282")
         self.assertEqual(self.jobs["folge12"]["needs"], ["pakete", "einstieg", "folge9"])
-        self.assertEqual(self.daten["env"]["WERKZEUG"], "11daf8ac6bb42b924cfb751e39e12778e14ac165")
+        self.assertEqual(self.daten["env"]["WERKZEUG"], "6f9447277bf5303fd0f0b3e4775b8bf1eeef3f16")
         self.assertIn("Jede der 323 Identitäten", self.text)
         self.assertIn("test_registered_ui.py 266", self.text)
         self.assertIn("test_jahresangaben.py -v", self.text)
