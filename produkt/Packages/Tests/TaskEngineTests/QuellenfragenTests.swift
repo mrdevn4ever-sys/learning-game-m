@@ -584,6 +584,10 @@ struct QuellenfragenTests {
             let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .widerspricht })
             let ja = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .belegt })
             #expect(k.beleg.contains(stelle) && n.belegt.contains(kern) && n.belegt != ja.belegt, "\(id)")
+            if id == "wortart-adjektiv" {
+                #expect(n.belegt.contains("Im Beispiel «Der Drache ist müde»"))
+                #expect(!k.beleg.contains("Der Drache") && k.beleg.contains("«sein»"))
+            }
             #expect(n.belegt.count < k.beleg.count && n.belegt.filter { $0 == "." }.count == 1)
             for suche in [Self.be, Self.lu] {
                 let f = try #require(suche.auskunft(n.frage).faden)
@@ -617,6 +621,21 @@ struct QuellenfragenTests {
         for (id, fehlt, schritt) in stellen {
             let k = try #require(Wissensbibliothek.nachID[id])
             let n = try #require(Quellenweg.nachfragen(k).first { $0.urteil == .offen })
+            switch id {
+            case "flaeche-dreieck":
+                #expect(n.nachsehen.contains("senkrechte Höhe mit dem Massstab in Meter"))
+                #expect(n.nachsehen.contains("Halbiere") && n.nachsehen.contains("4 Quadratmeter"))
+            case "kultur-klickkoeder":
+                #expect(n.frage.contains("an einem Tag") && n.lücke.contains("jeden einzelnen Tag"))
+                #expect(n.nachsehen.contains("Tag für Tag") && n.nachsehen.contains("genau 100"))
+                let r = try #require(Quellenweg(k, reihenfolge: 4))
+                #expect(r.aussage.contains("an einem Tag hundertmal") && !r.aussage.contains("heute"))
+                #expect(Quellenweg.finden("Stimmt das: " + r.aussage) == n)
+            case "geschichte-frauenstimmrecht":
+                #expect(n.nachsehen.contains("welches Dorf und welche Abstimmung"))
+                #expect(n.nachsehen.contains("Zahl der Teilnehmenden"))
+            default: break
+            }
             #expect(n.lücke.contains(fehlt) && n.nachsehen.contains(schritt), "\(id)")
             let f = try #require(Self.lu.auskunft(n.frage).faden)
             #expect(f.nachfrage == n && f.text.contains(fehlt) && f.text.contains(schritt))

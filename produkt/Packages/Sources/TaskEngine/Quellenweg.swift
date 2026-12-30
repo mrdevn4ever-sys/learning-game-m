@@ -86,7 +86,7 @@ public struct Quellenweg: Equatable, Sendable, Identifiable {
             case "wortart-verb":
                 gegenbeleg = "Die Form des Verbs richtet sich danach, ob das Subjekt in der Einzahl oder Mehrzahl steht."
             case "wortart-adjektiv":
-                gegenbeleg = "In «Der Drache ist müde» steht das Adjektiv «müde» nach «ist» ganz am Ende."
+                gegenbeleg = "Im Beispiel «Der Drache ist müde» steht das Adjektiv «müde» nach «ist» ganz am Ende."
             case "wortbau-grundwort":
                 gegenbeleg = "Der rechte Teil gibt die Grundbedeutung vor, der linke Teil grenzt sie näher ein."
             case "sinn-synonym":
