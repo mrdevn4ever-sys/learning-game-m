@@ -1,5 +1,17 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../../../../docs/lehrplan/jahresimpulse-039231c.md)
+
+[Prüfwerkzeuge c76ab89](https://github.com/mrdevn4ever-sys/learning-game-m/commit/c76ab89238725cf29ffafc8261b344994a0ec021) · [Aufteilung](../../../../docs/lehrplan/ipadfolgen-039231c.json)
+
+Die vier Vorlagen [iPad](vorlagen/ipad-039231c.yml), [Messung](vorlagen/mess-039231c.yml), [Einstieg](vorlagen/start-039231c.yml) und [Gerät](vorlagen/geraet-039231c.yml) gehören zu 039231c. [iPad-Prüfung für 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690418829) · 06:01:08 UTC · pending.
+
+Die [Probe zum Sprachjournal](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690414533/job/163065587165) entnimmt der aktuellen Lernreise und dem Stand 9e4e2c9 die Funktionsdeklaration. Sie baut ein minimales Swift-Modell, prüft die frühere Compilerdiagnose und liest die Syntax der App-Quellen. Die iPad-Ansicht mit ihrer Tastatur erfordert den echten Apple-Lauf.
+
+[Tippweg](tippweg.py) übernimmt die beiden Tippfunktionen sowie Suche und Freilegen aus der gebundenen Produktquelle. Die Probe ersetzt die Elementzustände und Gesten durch ein kontrolliertes Modell. Für die Wiederholung im Werkzeugordner `python3 -I -B tippweg.py "$APP" > "$TEMP/Tippen.swift"` ausführen. APP bezeichnet die Produktkopie, TEMP ein leeres Arbeitsverzeichnis. Mit `swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library "$TEMP/Tippen.swift" -o "$TEMP/Tippen"` bauen. Die Ausführung von `"$TEMP/Tippen"` muss `TIPPWEG-V1 22 8 3` melden.
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](../../../../docs/lehrplan/schreibfokus-31a313e.md)

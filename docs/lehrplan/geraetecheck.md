@@ -2,6 +2,19 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](jahresimpulse-039231c.md)
+
+Mit synthetischen Profilen in beiden Kantonen prüfen. [iPad-Prüfung für 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690418829) · 06:01:08 UTC · pending.
+
+1. Das Startfenster drehen und mit grosser Schrift teilen. Jede Karte muss einmal vorhanden und vollständig erreichbar sein. Hausaufgabe, freie Skizze und Berichtigung nach zwei Tipps in beiden Ausrichtungen wiederholen.
+2. Bei der Eierfrage die passende Idee wählen. Die Perlenfrage muss ohne Tipp starten. Beide Hilfen getrennt öffnen, die zweite auch durch Doppeltippen auf die erste zu erreichen versuchen. Das Beispiel muss verdeckt bleiben. Erneut ohne Wahl vergleichen und den ersten eingeblendeten Tipp prüfen. Termin und Bericht vergleichen.
+3. Beim Jahresauftrag mit der Papiereule die freiwillige Zusatzübung öffnen. Beide Gruppen zuerst die Mappe ausleihen lassen. Dann nur beim kurzen Weg zur losen Variante wechseln und die verbleibenden 3 Franken prüfen. Zwei gekaufte Hüllen müssen die Budgetlücke von 1 Franken zeigen. Mit VoiceOver den Fokus nach jedem Wechsel prüfen. Nach Hintergrundwechsel muss die Auswahl verschwinden.
+4. In der Elternansicht PDF und Kompetenzlink getrennt lesen. Der Eintrag der Kontrollfrage darf keine Teilnahme an der Zusatzübung behaupten.
+5. Den offenen Satz auf der Mondkarte erst einschätzen, dann öffnen. Die Kalenderhilfe darf vorher nicht erscheinen. Die offene Aussage zum Gewässer bei Genf mit der konkreteren Folgefrage abgleichen.
+6. Bei einer englischen oder französischen Satzkarte die Verneinung verändern. Die Stelle mit dem nächsten Übungssatz vergleichen. Bei zusätzlicher Änderung des gemeinten Gegenstands muss die gezielte Einordnung ausbleiben.
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](schreibfokus-31a313e.md)

@@ -1,5 +1,33 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](jahresimpulse-039231c.md)
+
+[Zuordnung](auftragsabgleich-039231c.json) · [Quellbestand](erhaltung-039231c.json) · [Gerätefälle](geraetecheck.md)
+
+[iPad-Prüfung für 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690418829) · 06:01:08 UTC · pending. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 039231c fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf 039231c. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Auf 120 Sachkarten unterscheiden drei Fragen je Karte zwischen Beleg, Widerspruch und fehlender Information. Bei allen 120 offenen Aussagen folgt erst nach Auflösung ein Vorschlag zum Nachprüfen. Für die Zusatzübung zur Leihmappe sind neun Kombinationen pro Kanton geprüft. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Für 64 Transferfragen stehen 128 konkrete Hilfen zur Verfügung. Die vorherige bestätigte Wahl oder ein Vergleich ohne Wahl bestimmt den Einstieg. Der spätere Selbstvergleich bleibt unbewertet. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’319 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690153722/job/163064735732) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690352467/job/163065383699) bestanden. [Inventar](erhaltung-039231c.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690352467/job/163065383910) prüfen die Abgrenzung geänderter Dateien. | Drei fachliche Pflichtfälle pro zentraler Aussage und Messwerte für beide Fehlerarten. |
+| 6 | [Elf Gruppen](ipadfolgen-039231c.json) mit je 24 Bedienfällen und ergänzenden Speicherfällen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690153722/job/163064735748) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die Startkarten sind im Swift-Modell mit 841 Breiten und zwei Schriftmodi geprüft. Die Ansicht führt zur gewählten Hilfe oder zum Vergleich beider Transportwege. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Der Elternbericht trennt die Termine pro Nachricht und Kanton und lässt sie bei unzuverlässigen Zeiten offen. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die zusätzlichen Texte und die Auswahl beschrieben. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-039231c.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresimpulse-039231c.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](schreibfokus-31a313e.md)

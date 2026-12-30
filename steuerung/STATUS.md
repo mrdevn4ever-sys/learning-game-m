@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../docs/lehrplan/jahresimpulse-039231c.md)
+
+Für die 64 Jahresfragen stehen 128 Hinweise zur Verfügung. Der Transportplan prüft neun Kombinationen. Die Sachkarten geben nach dem Öffnen einen Prüfweg an. Bei englischen und französischen Verneinungen wird die Wiederholung gezielter. [2’319 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690153722/job/163064735732) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690352467/job/163065383699) bestanden.
+
+Xcode stoppte beim [Stand ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396/job/163053477096) und beim [Stand 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52688120859/job/163058968474) in Profilverwaltung.swift an der Konstruktion eines Rechtecks aus vier einzelnen Werten. Beide Läufe endeten vor den neun Bedienfällen. Die Startkarten übergeben nun Ursprung und Grösse. Die [Gegenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690414533/job/163065587165) durchsucht alle 267 Quelldateien des Lernkerns und verwendet ein Swift-Modell mit genau dieser Schnittstelle. Die frühere Variante wird darin abgelehnt. Das Modell prüft die Positionen der vier Karten bei 841 Breiten in beiden Schriftmodi. Es ersetzt keinen iPad-Build.
+
+[iPad-Prüfung für 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690418829) · 06:01:08 UTC · pending. Die nächste Geräteprüfung gilt dem Öffnen der Lernreise, der Schreibkorrektur sowie dem [Transportplan und den Hilfestufen](../docs/lehrplan/geraetecheck.md). Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 039231c fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](../docs/lehrplan/schreibfokus-31a313e.md)

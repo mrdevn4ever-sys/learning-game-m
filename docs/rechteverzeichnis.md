@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](lehrplan/jahresimpulse-039231c.md)
+
+Die 128 Impulse, die Texte zum Transport und die konkreteren Prüfwege sind Projekttexte. Die [Zuordnung zur Zusatzübung](lehrplan/jahresimpulse-039231c.md) verweist auf die vorhandenen kantonalen Lehrplanquellen. Es kamen keine fremden Medien hinzu.
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](lehrplan/schreibfokus-31a313e.md)

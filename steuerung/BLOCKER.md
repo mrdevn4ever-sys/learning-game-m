@@ -1,5 +1,15 @@
 # Blocker
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../docs/lehrplan/jahresimpulse-039231c.md)
+
+Xcode stoppte beim [Stand ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396/job/163053477096) und beim [Stand 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52688120859/job/163058968474) in Profilverwaltung.swift an der Konstruktion eines Rechtecks aus vier einzelnen Werten. Beide Läufe endeten vor den neun Bedienfällen. Die Startkarten übergeben nun Ursprung und Grösse. Die [Gegenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690414533/job/163065587165) durchsucht alle 267 Quelldateien des Lernkerns und verwendet ein Swift-Modell mit genau dieser Schnittstelle. Die frühere Variante wird darin abgelehnt. Das Modell prüft die Positionen der vier Karten bei 841 Breiten in beiden Schriftmodi. Es ersetzt keinen iPad-Build.
+
+Auf [8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660/job/163022243137) bestanden acht der neun gezielten iPad-Fälle. Die Hausaufgabe und die freie Skizze aus der [Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) bestanden. Beim Berichtigen einer Eingabe endete der Xcode-Aufruf nach rund 601 Sekunden. Es gibt keinen Beleg für eine einzelne fehlerhafte Taste. Kein älteres Resultat dient als Abnahme für 039231c.
+
+[iPad-Prüfung für 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52690418829) · 06:01:08 UTC · pending. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 039231c fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen. Die erneute Metadatenprüfung zeigt weiterhin denselben administrativen Zugang für Produkt und Prüfbereich. Die geschützte Umgebung und die Namen der Apple-Schlüssel konnten nicht bestätigt werden. Der Hauptzweig verlangt vier Prüfungen.
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](../docs/lehrplan/schreibfokus-31a313e.md)

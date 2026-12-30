@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Hilfen für Jahresfragen, Leihmappe und Startkarten · 30. Dezember 2026
+
+[Produkt 039231c](https://github.com/mrdevn4ever-sys/learning-game-m/commit/039231cca049330378292fc16952640b9da91968) · [Prüfergebnisse](../lehrplan/jahresimpulse-039231c.md)
+
+Die Impulse der Zusatzfrage, die gewählten Transportwege und der Vergleich der Kosten bleiben in der aktuellen Übung. Beim Wechsel in den Hintergrund verwirft die Ansicht diese Auswahl. Es entsteht kein zusätzlicher Eintrag im Jahresheft. Die Nachschlagehilfe öffnet keine Website. Die Satzhilfe vergleicht den Wortlaut lokal. Der bestehende Befund zur Verneinung enthält keinen Entwurf.
+
 ## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
 
 [Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](../lehrplan/schreibfokus-31a313e.md)

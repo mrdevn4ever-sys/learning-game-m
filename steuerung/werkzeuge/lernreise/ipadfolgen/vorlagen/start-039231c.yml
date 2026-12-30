@@ -1,0 +1,204 @@
+name: Chnobel · Startkarten und Schreibfeld · neun Einzelproben ohne Freigabe
+on:
+  push:
+    branches: [ci/ipad-lerntermin-start-201b]
+concurrency:
+  group: chnobel-lernreise-ipad-heftzugang-v1
+  cancel-in-progress: false
+  queue: max
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  WERKZEUG: 'c76ab89238725cf29ffafc8261b344994a0ec021'
+  DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+jobs:
+  einstieg:
+    runs-on: macos-26
+    timeout-minutes: 205
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '039231cca049330378292fc16952640b9da91968'
+          path: app
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'c76ab89238725cf29ffafc8261b344994a0ec021'
+          path: quelle
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          path: vorher
+          persist-credentials: false
+          sparse-checkout: produkt/App/ChnobelUITests
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide unveränderten Quellstände prüfen
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '039231cca049330378292fc16952640b9da91968'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+          python -m pip install -r app/produkt/werkzeuge/ci/phase0-requirements.txt
+      - name: Grenzen, Marker, Unterbrüche und Quellbindung prüfen
+        run: |
+          set -euo pipefail
+          test "$(git -C app rev-parse HEAD:produkt)" = "$(git -C quelle rev-parse HEAD:produkt)"
+          cd app
+          test "$(git -C ../vorher rev-parse HEAD)" = 'cb7fd963ae46824a182ebfef080c58561e84c9b0'
+          node --version
+          werk=../quelle/steuerung/werkzeuge/lernreise/betrieb
+          datei=produkt/App/ChnobelUITests/ReiseheftUITests.swift
+          node "$werk/test_bildstellen.cjs" "../vorher/$datei" "$datei" --tonanzeige | grep -Fx "BILDSTELLEN-V1 20 84"
+          node "$werk/test_bildproben.cjs" > "$RUNNER_TEMP/startproben.log"
+          grep -Fx "BILDPROBEN-TEST-V10 25 79" "$RUNNER_TEMP/startproben.log"
+          grep -Fx "EINSTIEG-TEST-V1 9 62" "$RUNNER_TEMP/startproben.log"
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_auswerten.cjs
+          node ../quelle/steuerung/werkzeuge/lernreise/betrieb/test_simulator.cjs | tee "$RUNNER_TEMP/marken"
+          grep -Fx 'BETRIEBSWEGE-V1 5 14 7 20 1' "$RUNNER_TEMP/marken"
+          echo 'Stand 039231cca049330378292fc16952640b9da91968 mit Inventar 8e97fb3d40c3675f16a48fb7c1c11c58cf2a0c69a1eede82968c6c671cb68a28'
+      - name: Vollständiges Inventar binden und iPad vorbereiten
+        id: bau
+        timeout-minutes: 35
+        run: |
+          set -euo pipefail
+          cd app
+          export PYTHONPATH="$PWD"
+          python ../quelle/steuerung/werkzeuge/lernreise/ipadfolgen/plan.py
+          test "$(xcodebuild -version | sed -n '1p')" = 'Xcode 26.3'
+          xcodebuild -version
+          python produkt/App/Tools/generate_project.py --check
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/devices.json"
+          wahl=../quelle/steuerung/werkzeuge/lernreise/ipadfolgen
+          python -I -B -m unittest discover -s "$wahl" -p 'test_geraetewahl.py' -v
+          udid=$(python -I -B "$wahl/geraetewahl.py" < "$RUNNER_TEMP/devices.json")
+          echo "IPAD_ID=$udid" >> "$GITHUB_ENV"
+          echo "iPad-Simulator wird vorbereitet"
+          xcrun simctl bootstatus "$udid" -b
+          echo "Projekt wird gebaut"
+          test ! -e "$RUNNER_TEMP/DerivedData"
+          xcodebuild -quiet -project produkt/App/Chnobel.xcodeproj -scheme Chnobel -destination "platform=iOS Simulator,id=$udid" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing
+      - name: Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe
+        timeout-minutes: 155
+        run: |
+          set -euo pipefail
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C quelle status --porcelain)"
+          cd app
+          werk="$PWD/../quelle/steuerung/werkzeuge/lernreise/betrieb"
+          cat > "$RUNNER_TEMP/zeitspur.cjs" <<'JS'
+          'use strict';
+          const { spawnSync } = require('node:child_process');
+          const { writeSync } = require('node:fs');
+          const { performance } = require('node:perf_hooks');
+          const { einstiegsprobe, einstieg } = require(process.argv[2]);
+          const anwender = new Set([
+              'station-lernreise', 'station-schreiben', 'blatt-feld', 'blatt-leeren',
+              'blatt-ziffer-7', 'blatt-bestaetigen', 'blatt-bestaetigt', 'lernreise-hausaufgaben',
+              'haus-zeichnen', 'haus-skizze', 'haus-frei', 'haus-frei-deutsch-1-laute-zusatz',
+              'frei-start', 'frei-antwort', 'frei-pruefen', 'frei-form-start', 'frei-form-tipp',
+              'form-frage', 'form-wahl-0', 'form-pruefen', 'form-selbst', 'schreib-frage',
+              'schreib-eingabe', 'schreib-hilfe-1', 'schreib-hilfe-2', 'schreib-pruefen',
+              'schreib-antwort', 'frei-form-hinweis', 'schreib-vergleich'
+          ]);
+          function marken(stdout) {
+              const auswahl = [];
+              if (typeof stdout !== 'string') return auswahl;
+              for (const s of stdout.split(/\r?\n/)) {
+                  const m = /^\s*t\s*=\s*(\d{1,4}(?:\.\d{1,4})?)s\s+(Tap|Find the|Checking existence of|Waiting for|Touch and hold)\s+"([a-z0-9-]+)"(?:\s|$)/.exec(s);
+                  if (!m || !anwender.has(m[3]) || Number(m[1]) > 900) continue;
+                  const vor = auswahl.at(-1);
+                  if (vor && vor[2] === m[3] && vor[1] === m[2]) continue;
+                  auswahl.push([Math.floor(Number(m[1])),m[2],m[3]]);
+              }
+              return auswahl.slice(-16);
+          }
+          function messen(position, antwort, ms, limit) {
+              return { position, ms, limit, zuLang: ms > limit || antwort.error?.code === 'ETIMEDOUT',
+                  ausgang: antwort.error?.code === 'ETIMEDOUT' ? 'Zeitgrenze' :
+                      (antwort.error || antwort.signal || antwort.status == null ? 'Abbruch' :
+                      (antwort.status === 0 ? 'beendet' : 'Fehler')), marken: marken(antwort.stdout) };
+          }
+          function abgrenzen(r, daten) {
+              if (r.freigabe !== false || r.resultate.length !== 9 || daten.length !== 9) throw Error('Auswahl');
+              for (const [i, f] of r.resultate.entries()) {
+                  const t = daten[i];
+                  if (t.position !== i+1 || t.limit !== 600000 || f.fall !== einstieg[i]) throw Error('Zuordnung');
+                  if (t.zuLang || t.ausgang !== 'beendet') {
+                      f.nachmessung = { vollständigNachFrist: t.zuLang && f.bestanden === true };
+                      f.bestanden = false;
+                      r.bestanden = false;
+                  }
+              }
+              if (!r.resultate.every(f => f.bestanden)) r.bestanden = false;
+              return r;
+          }
+          if (process.argv[3] === '--probe') {
+              const a = require('node:assert/strict');
+              const text = ' t = 17.45s Tap "frei-antwort" TextField\n';
+              const f = {status:0,stdout:text};
+              a.deepEqual(marken(text+text),[[17,'Tap','frei-antwort']]);
+              for (const s of [null,'', 'Tap "frei-start"', ' t = 200s Type text "frei-start"',
+                  ' t = 1s Tap "frei-start-privat"', ' t = 5s Tap "privat"', ' t = 999s Tap "frei-start"']) a.deepEqual(marken(s),[]);
+              a.equal(marken(' t = 2s Tap "frei-start" privat')[0].length,3);
+              a.equal(JSON.stringify(marken(' t = 2s Tap "frei-start" privat')).includes('privat'),false);
+              a.equal(marken((text+' t = 19s Tap "frei-start"\n').repeat(14)).length,16);
+              a.equal(messen(1,{error:{code:'ETIMEDOUT'}},100,600000).zuLang,true);
+              const r = () => ({bestanden:true,freigabe:false,resultate:einstieg.map(fall=>({fall,bestanden:true}))});
+              const d = () => einstieg.map((x,i)=>messen(i+1,f,600000,600000));
+              a.equal(abgrenzen(r(),d()).bestanden,true);
+              a.throws(()=>abgrenzen(r(),d().reverse()));
+              a.throws(()=>abgrenzen(r(),d().slice(1)));
+              const l = d(); l[0].limit++; a.throws(()=>abgrenzen(r(),l));
+              let alt=r(); alt.resultate[2].bestanden=false; a.equal(abgrenzen(alt,d()).bestanden,false);
+              for (const i of einstieg.keys()) {
+                  let t=d();t[i]=messen(i+1,f,600001,600000);
+                  let b=abgrenzen(r(),t);
+                  a.equal(b.bestanden,false);a.equal(b.resultate[i].bestanden,false);
+                  a.equal(b.resultate[i].nachmessung.vollständigNachFrist,true);
+                  t[i]=messen(i+1,{signal:'SIGTERM'},100,600000);
+                  a.equal(abgrenzen(r(),t).bestanden,false);
+              }
+              console.log('ZEITSPUR-PROBE-V1 9 600000 900000');
+          } else {
+              const daten=[];
+              const protokoll=(k,v)=>writeSync(1,k+' '+JSON.stringify(v)+'\n');
+              function starten(programm,args,timeout) {
+                  const test=programm==='xcodebuild';
+                  const start=performance.now();
+                  const r=spawnSync(programm,args,{encoding:'utf8',timeout:test?900000:timeout,maxBuffer:64*1024*1024});
+                  if (test) {
+                      const z=messen(daten.length+1,r,Math.ceil(performance.now()-start),timeout);
+                      daten.push(z);protokoll('ZEITSPUR-V1',z);
+                  }
+                  return r;
+              }
+              try {
+                  const r=einstiegsprobe(process.argv[3],process.env.RUNNER_TEMP,process.env.IPAD_ID,starten,
+                      x=>protokoll('EINSTIEG-STAND-V1',x));
+                  abgrenzen(r,daten);
+                  protokoll('EINSTIEG-V1',r);
+                  if (!r.bestanden) process.exitCode=1;
+              } catch {
+                  console.error('Unvollständige Messung oder abweichende Quellen');
+                  process.exitCode=2;
+              }
+          }
+          JS
+          node "$RUNNER_TEMP/zeitspur.cjs" "$werk/bildproben.cjs" --probe
+          node "$RUNNER_TEMP/zeitspur.cjs" "$werk/bildproben.cjs" '039231cca049330378292fc16952640b9da91968'
+      - name: Beide Quellen nach der Prüfung abgleichen
+        if: ${{ !cancelled() }}
+        run: |
+          test "$(git -C app rev-parse HEAD)" = '039231cca049330378292fc16952640b9da91968'
+          test "$(git -C quelle rev-parse HEAD)" = "$WERKZEUG"
+          test -z "$(git -C app status --porcelain)"
+          test -z "$(git -C quelle status --porcelain)"
+
