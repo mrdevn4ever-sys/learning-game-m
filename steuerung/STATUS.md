@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
+
+[Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-7ad8d38.md)
+
+[2’346 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52702881670/job/163106281292) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52703224889/job/163107426280) bestanden. Die [erste Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52702881670) mit fünf Jobs erzeugte das Testinventar. Die [zweite Gruppe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52703224889) mit drei Jobs verwendete genau diesen Stand.
+
+Die [64 Jahresaufträge](../docs/lehrplan/jahresbelege-7ad8d38.json) sind in 124 Kombinationen aus Aufgabe und Kanton geprüft. In 5’952 Berichtszuständen ergaben die beiden geprüften Aussagen 2’976 erforderliche und 8’928 verbotene Ausgaben. Keine der erforderlichen Aussagen fehlte. Keine verbotene Aussage erschien. Das gilt für diese offenen Prüffälle im Lernkern.
+
+Für 7ad8d38 fehlen die 54 nativen Speicherprüfungen und die 264 Bedienfälle auf der Apple-Plattform. Beim Abruf um 07:29:56 UTC waren vier ältere iPad-Aufträge offen. Kein neuer Apple-Lauf wurde eingereiht. Die unabhängige Prüfung braucht getrennte Zugänge und einen erreichbaren Freigabedienst. Bestätigter Signierzugang, interner Upload und die Verarbeitung desselben signierten Builds durch Apple sind offen. Die Integrationssperre bleibt bestehen.
+
 ## Start der iPad-Prüfungen für d8ce758 · 30. Dezember 2026
 
 [Auswertung der 145 Läufe](../docs/lehrplan/startbefund-d8ce758.md) · [Gemeinsame iPad-Prüfung](werkzeuge/lernreise/sammelprobe/iPad.md)

@@ -11,23 +11,27 @@ import yaml
 from buendeln import fordere, lesen
 
 ORDNER = Path(__file__).resolve().parent.parent / "ipadfolgen" / "vorlagen"
-QUELLEN = {
-    "start": "73b921f958fd07ada89770565e4ed95ea453c452eaed0534257263211e240a20",
-    "ipad": "e0f2735c53c3b0b6bcdd3ee76ebca529088fb8e59d0833f3626e3a3603081143",
+PRODUKT = "7ad8d38ae41125924b357dac50f223d1d7aa9a64"
+STÄNDE = {
+    PRODUKT: ("5a1f81037dbe3fa45a48d167d090e59b5bd9ec33",
+              {"start": "58dfdbfa631fad18a0a08d8c1e6b2f550814a8b15764457e5153b6aed4399ca5",
+               "ipad": "b9dbab8b9d6d7c74d31d3cb3e2872930dcd7496013dd6733a3c38e4880afba99"}),
+    "d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881": ("f5a5f73d8f9411f1157f7f6552ab3e22b04d7e66",
+              {"start": "73b921f958fd07ada89770565e4ed95ea453c452eaed0534257263211e240a20",
+               "ipad": "e0f2735c53c3b0b6bcdd3ee76ebca529088fb8e59d0833f3626e3a3603081143"}),
 }
-PRODUKT = "d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881"
-WERKZEUG = "f5a5f73d8f9411f1157f7f6552ab3e22b04d7e66"
 TEILE = [f"folge{nr}" for nr in range(1, 12)]
 GRUPPE = "chnobel-lernreise-ipad-zusatzdiagnose-v1"
 ZWEIG = "ci/ipad-gemeinsam-"
 
 
-def eingabe(art, roh):
-    fordere(sha256(roh).hexdigest() == QUELLEN[art], "Geprüfte Vorlage weicht ab")
+def eingabe(art, roh, produkt):
+    werkzeug, quellen = STÄNDE[produkt]
+    fordere(sha256(roh).hexdigest() == quellen[art], "Geprüfte Vorlage weicht ab")
     text = roh.decode()
     daten = lesen(text)
     fordere(daten["permissions"] == {"contents": "read"} and
-            daten["env"]["WERKZEUG"] == WERKZEUG, "Rechte oder Werkzeug abweichend")
+            daten["env"]["WERKZEUG"] == werkzeug, "Rechte oder Werkzeug abweichend")
     for job in daten["jobs"].values():
         refs = {}
         for schritt in job["steps"]:
@@ -36,14 +40,14 @@ def eingabe(art, roh):
             ziel = schritt["with"]
             fordere(ziel["persist-credentials"] == "false", "Persistente Zugangsdaten")
             refs[ziel.get("path", "app")] = ziel["ref"]
-        fordere(refs["app"] == PRODUKT and refs.get("quelle", WERKZEUG) == WERKZEUG,
+        fordere(refs["app"] == produkt and refs.get("quelle", werkzeug) == werkzeug,
                 "Fremder Quellstand")
     return daten, text.split("\njobs:\n", 1)[1]
 
 
-def verbinden(start, ipad):
-    vor, probe = eingabe("start", start)
-    voll, teile = eingabe("ipad", ipad)
+def verbinden(start, ipad, produkt=PRODUKT):
+    vor, probe = eingabe("start", start, produkt)
+    voll, teile = eingabe("ipad", ipad, produkt)
     fordere(vor["env"] == voll["env"] and list(vor["jobs"]) == ["einstieg"]
             and list(voll["jobs"]) == ["pakete", *TEILE, "vereinigung"],
             "Unpassende Diagnosen")
@@ -85,12 +89,13 @@ def verbinden(start, ipad):
     return zweig, fertig
 
 
-def ausgabe(zweige, offen):
+def ausgabe(zweige, offen, produkt=PRODUKT):
     # Keine laufenden Aufträge verdrängen. Auch eine der getrennten Diagnosen
     # desselben Stands hat Vorrang vor der neuen Kombination.
     fordere(not offen, "Ältere iPad-Aufträge sind noch offen")
-    roh = [(ORDNER / f"{art}-{PRODUKT[:7]}.yml").read_bytes() for art in QUELLEN]
-    name, text = verbinden(*roh)
+    fordere(produkt in STÄNDE, "Ungeprüfter Produktstand")
+    roh = [(ORDNER / f"{art}-{produkt[:7]}.yml").read_bytes() for art in ("start", "ipad")]
+    name, text = verbinden(*roh, produkt=produkt)
     bekannt = {z.strip().removeprefix("refs/heads/") for z in zweige if z.strip()}
     fordere(bekannt and all(re.fullmatch(r"ci/ipad-[a-z0-9-]+", z) for z in bekannt),
             "Liste der Diagnosezweige fehlt oder ist ungültig")
@@ -103,10 +108,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--zweige", type=Path, required=True)
     parser.add_argument("--offen", type=Path, required=True)
+    parser.add_argument("--produkt", choices=STÄNDE, default=PRODUKT)
     args = parser.parse_args()
     try:
         daten = ausgabe(args.zweige.read_text(encoding="utf-8").splitlines(),
-                        args.offen.read_text(encoding="utf-8").strip())
+                        args.offen.read_text(encoding="utf-8").strip(), args.produkt)
         sys.stdout.buffer.write(daten.encode())
     except (KeyError, OSError, ValueError, TypeError, yaml.YAMLError) as fehler:
         sys.exit(str(fehler))

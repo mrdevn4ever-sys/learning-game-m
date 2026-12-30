@@ -2,6 +2,20 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
+
+[Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](jahresrueckmeldung-7ad8d38.md)
+
+Die folgenden Beobachtungen sind auf dem iPad noch offen. Nur künstliche Profile verwenden.
+
+1. In der Modulfrage zum Verdoppeln die passende Antwort auswählen, den Tipp öffnen und vor dem Prüfen unterbrechen. Im Lernkompass darf aus dem Entwurf kein neuer Lernweg entstehen. Nach dem Fortsetzen und Prüfen muss der Hinweis zum geöffneten Tipp erscheinen. Auch in umgekehrter Reihenfolge prüfen.
+2. Beim Tagesauftrag unmittelbar nach dem Öffnen abbrechen. In der anderen Region denselben Aufgabentext aufrufen. Die frühere Öffnung darf keinen Leseerfolg ausweisen. Beim Denkweg die Gerätezeit nach dem Erreichen der Frist zurückstellen. Bei gesperrter Wiederholung die Überschrift und den Warnhinweis gemeinsam prüfen.
+3. In Technik der sechsten Klasse den Wechsel mit vier Papierstreifen öffnen. Ohne Tipp und Vergleich darf die Stimme keine Lösungszahl vorlesen. Nach Aufdecken des Vergleichs auf drei Überlappungen von je 2 cm achten. Auch mit grosser Schrift und im Querformat prüfen.
+4. Die beiden Bewegungsfolgen der vierten Klasse mit VoiceOver anhören. Die Richtungen müssen ohne Blick auf die Seite bestimmbar sein.
+5. Bei einer Jahresaufgabe zwischen beiden Antworten wechseln und den Bericht vor und nach der Bestätigung prüfen. Eine gegenteilige Selbsteinschätzung darf das Auswahlergebnis nicht umkehren.
+
+Für 7ad8d38 fehlen die 54 nativen Speicherprüfungen und die 264 Bedienfälle auf der Apple-Plattform. Beim Abruf um 07:29:56 UTC waren vier ältere iPad-Aufträge offen. Kein neuer Apple-Lauf wurde eingereiht. Die unabhängige Prüfung braucht getrennte Zugänge und einen erreichbaren Freigabedienst. Bestätigter Signierzugang, interner Upload und die Verarbeitung desselben signierten Builds durch Apple sind offen. Die Integrationssperre bleibt bestehen.
+
 ## Start der iPad-Prüfungen für d8ce758 · 30. Dezember 2026
 
 [Auswertung](startbefund-d8ce758.md) · [48 frühere UI-Fälle](startbefund-d8ce758.json)

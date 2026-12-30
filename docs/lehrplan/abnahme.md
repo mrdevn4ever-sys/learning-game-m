@@ -1,5 +1,31 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
+
+[Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](jahresrueckmeldung-7ad8d38.md)
+
+Für 7ad8d38 fehlen die 54 nativen Speicherprüfungen und die 264 Bedienfälle auf der Apple-Plattform. Beim Abruf um 07:29:56 UTC waren vier ältere iPad-Aufträge offen. Kein neuer Apple-Lauf wurde eingereiht. Die unabhängige Prüfung braucht getrennte Zugänge und einen erreichbaren Freigabedienst. Bestätigter Signierzugang, interner Upload und die Verarbeitung desselben signierten Builds durch Apple sind offen. Die Integrationssperre bleibt bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf 7ad8d38. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Die Modulhilfe bezeichnet den beim Prüfen offenen Tipp. Die Lernübersicht bezieht sich auf bestätigte Antworten und das Tagesheft auf frühere Öffnungen. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Die [Jahresberichte](jahresbelege-7ad8d38.json) trennen offene Wahlen von bestätigten Antworten. Bei unklarer Zeit bleibt die frühere Entscheidung erhalten. Die [Suche](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52703224889/job/163107425860) gab bei 609 Gegenproben keine gesicherte Antwort. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’346 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52702881670/job/163106281292) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52703224889/job/163107426280) bestanden. [Inventar](erhaltung-7ad8d38.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [64 Jahresaufträge und 124 Zielprofile](jahresbelege-7ad8d38.json) mit bestätigter passender Wahl, bestätigter abweichender Wahl und offener Entscheidung. Zwei Aussagen ohne falsche Meldung oder Auslassung in den geprüften Fällen. [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52703224889/job/163107428051) zur Abgrenzung der Dateien. | Weitere zentrale Aussagen, verdeckte Gegenproben, unabhängige Messung beider Fehlerarten und Sichtprüfung. |
+| 6 | [Elf Gruppen](ipadfolgen-7ad8d38.json) mit je 24 Bedienfällen und ergänzenden Speicherfällen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52702881670/job/163106281491) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die Sportfrage beschreibt beide Bewegungen im Text. Lesefenster und Stimme erhalten bei geschlossenem Vergleich nur die freigegebenen Teile. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Die Modulprobe prüft das Unterbrechen vor dem Bestätigen in beiden Kantonen. Das Jahresheft trennt frühe Übung und bestätigte Auswahl. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die neuen Aufgaben, Rückmeldungen und synthetischen Testwerte erfasst. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-7ad8d38.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](jahresrueckmeldung-7ad8d38.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Eine Rückfrage nur auf der passenden Lernseite zeigen · 30. Dezember 2026
 
 [Produkt d8ce758](https://github.com/mrdevn4ever-sys/learning-game-m/commit/d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881) · [Prüfergebnisse](lernwegwechsel-d8ce758.md)

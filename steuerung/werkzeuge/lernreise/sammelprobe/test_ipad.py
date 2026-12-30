@@ -14,7 +14,7 @@ from buendeln import lesen
 class IPad(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.roh = [(ipad.ORDNER / f"{a}-d8ce758.yml").read_bytes() for a in ipad.QUELLEN]
+        cls.roh = [(ipad.ORDNER / f"{a}-{ipad.PRODUKT[:7]}.yml").read_bytes() for a in ("start", "ipad")]
         cls.einzeln = [lesen(t.decode()) for t in cls.roh]
         cls.name, cls.text = ipad.verbinden(*cls.roh)
         cls.daten = lesen(cls.text)
@@ -62,6 +62,24 @@ class IPad(unittest.TestCase):
             f"needs.folge{i}.result != 'skipped'" for i in range(1, 12)) + ") }}")
         self.assertEqual(job["steps"][-1]["env"]["FOLGENBELEGE"], "$" + "{{ toJSON(needs) }}")
         self.assertIn("/lauf.py 0\n", job["steps"][-1]["run"])
+
+    def test_beide_produkte_getrennt_pruefen(self):
+        alt = "d8ce7580691f3d5f31d9c05a2ab85ca6ffeb0881"
+        ausgabe = ipad.ausgabe(["ci/ipad-alt"], "", alt)
+        self.assertEqual(lesen(ausgabe)["on"]["push"]["branches"], ["ci/ipad-gemeinsam-d05ca98975d6227439e2"])
+        self.assertIn(alt, ausgabe)
+        self.assertNotIn(ipad.PRODUKT, ausgabe)
+        self.assertNotIn(alt, self.text)
+        self.assertNotEqual(ausgabe, self.text)
+        with self.assertRaisesRegex(ValueError, "Produktstand"):
+            ipad.ausgabe(["ci/ipad-alt"], "", alt[:7])
+
+    def test_keine_mischung_von_einstieg_und_gesamtlauf(self):
+        vorher = [(ipad.ORDNER / f"{a}-d8ce758.yml").read_bytes() for a in ("start", "ipad")]
+        for paar in ((vorher[0], self.roh[1]), (self.roh[0], vorher[1])):
+            for stand in ipad.STÄNDE:
+                with self.assertRaisesRegex(ValueError, "Vorlage"):
+                    ipad.verbinden(*paar, produkt=stand)
 
     def test_offene_auftraege(self):
         with self.assertRaisesRegex(ValueError, "offen"):

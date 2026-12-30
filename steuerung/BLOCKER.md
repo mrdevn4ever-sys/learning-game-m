@@ -1,5 +1,13 @@
 # Blocker
 
+## Jahresaufträge und Rückmeldungen zur bestätigten Wahl · 30. Dezember 2026
+
+[Produkt 7ad8d38](https://github.com/mrdevn4ever-sys/learning-game-m/commit/7ad8d38ae41125924b357dac50f223d1d7aa9a64) · [Prüfergebnisse](../docs/lehrplan/jahresrueckmeldung-7ad8d38.md)
+
+Der [Mac-Lauf für 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683928229/job/163070066227) meldet beim Simulator- und Gerätebau denselben Typfehler an der Übergabe zum Sprachjournal. Eine Funktion ohne ausgewiesene Bindung sollte in eine an den Hauptakteur gebundene Funktion umgewandelt werden. Für 7ad8d38 hat die [Swift-Gegenprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52702881670/job/163106281508) die frühere Signatur zurückgewiesen und die neue mit sechs Aufrufen geprüft. Das geschah unter Linux. Für den aktuellen Stand fehlt der Nachweis in Xcode.
+
+Für 7ad8d38 fehlen die 54 nativen Speicherprüfungen und die 264 Bedienfälle auf der Apple-Plattform. Beim Abruf um 07:29:56 UTC waren vier ältere iPad-Aufträge offen. Kein neuer Apple-Lauf wurde eingereiht. Die unabhängige Prüfung braucht getrennte Zugänge und einen erreichbaren Freigabedienst. Bestätigter Signierzugang, interner Upload und die Verarbeitung desselben signierten Builds durch Apple sind offen. Die Integrationssperre bleibt bestehen.
+
 ## Start der iPad-Prüfungen für d8ce758 · 30. Dezember 2026
 
 [Belege für die Unterscheidung von Startfehlern und fehlenden Ausführungen](../docs/lehrplan/startbefund-d8ce758.md)
