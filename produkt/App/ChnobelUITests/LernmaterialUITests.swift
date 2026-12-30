@@ -4838,9 +4838,25 @@ final class LernmaterialUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        print("ChnobelEinstieg1|start")
         app.launch()
         app.prüfeReiseheftStart()
+        print("ChnobelEinstieg1|tap")
         tippe("station-lernreise", app)
+        print("ChnobelEinstieg1|klasse")
+        let klasse = app.buttons["lernreise-klasse"]
+        let offen = klasse.waitForExistence(timeout: 15)
+        if !offen {
+            XCTAssertTrue(app.state == .runningForeground, "Nach dem Tippen ist die App nicht mehr im Vordergrund")
+            XCTAssertFalse(app.buttons["reise-erneut-laden"].exists, "Das Reiseheft meldet beim Öffnen einen Ladefehler")
+            XCTAssertFalse(app.buttons["lernreise-schaden-reisebuch"].exists, "Die Lernreise meldet einen beschädigten Stand")
+            let einstieg = app.buttons["station-lernreise"]
+            XCTAssertFalse(einstieg.exists && einstieg.isHittable, "Nach dem Tippen bleibt die Startseite bedienbar")
+        }
+        XCTAssertTrue(offen, "Die Klassenauswahl fehlt nach dem Öffnen der Lernreise")
+        XCTAssertTrue(klasse.wait(for: \.isEnabled, toEqual: true, timeout: 5), "Die Klassenauswahl bleibt gesperrt")
+        XCTAssertTrue(klasse.wait(for: \.isHittable, toEqual: true, timeout: 5), "Die Klassenauswahl ist nicht direkt erreichbar")
+        print("ChnobelEinstieg1|offen")
         return app
     }
 

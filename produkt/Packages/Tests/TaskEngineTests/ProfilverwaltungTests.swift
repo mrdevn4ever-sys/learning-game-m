@@ -11,6 +11,125 @@ struct ProfilverwaltungTests {
         return url
     }
 
+    @Test func heftstartStopptBeiUngueltigerTestoptionVorDemErstenDateizugriff() async throws {
+        let option = "--uitest-store"
+        let id = UUID().uuidString
+        for argumente in [
+            [option], [option, ""], [option, "--reiseheft"], [option, "../development"],
+            [option, id + "/.."], [option + "=" + id], [option, id, option],
+            [option, id, option, id], [option, id, "--reiseheft", option, UUID().uuidString]
+        ] {
+            do {
+                _ = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: true, anwendungsdaten: {
+                    throw Reisezeichen.Fehler.konflikt
+                }, vorbereiten: { _ in throw Reisezeichen.Fehler.auftrag })
+                Issue.record("Ungültiger Testaufruf wurde angenommen")
+            } catch Heftleser.Startfehler.testkennung {}
+        }
+    }
+
+    @Test func heftstartOhneTestoptionUndOhneDebugBewahrtDasNormaleProfil() async throws {
+        let wurzel = try ordner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let normal = wurzel.appendingPathComponent("Chnobel").appendingPathComponent("development", isDirectory: true)
+        try FileManager.default.createDirectory(at: normal, withIntermediateDirectories: true)
+        var gespeichert = Reisezeichen()
+        gespeichert.profil = .vogel
+        gespeichert.zeit.grenze = .zehn
+        try gespeichert.speichern(in: normal)
+        let fälle: [(Bool, [String])] = [
+            (true, ["--reiseheft"]), (false, ["--uitest-store", UUID().uuidString]),
+            (false, ["--uitest-store", "ungültig"]), (false, [])
+        ]
+        for (debug, argumente) in fälle {
+            let start = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: debug,
+                anwendungsdaten: { wurzel }, vorbereiten: { url in
+                    guard url == normal else { throw Reisezeichen.Fehler.profil }
+                })
+            #expect(start.basis == normal)
+            #expect(start.stand == gespeichert && start.stand.wechselGeschützt)
+        }
+    }
+
+    @Test func heftstartVerwendetDieselbeTestbasisWieDasNotizheft() async throws {
+        let wurzel = try ordner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let id = UUID()
+        let argumente = ["Chnobel", "--uitest-store", id.uuidString.lowercased(), "--reiseheft", "--uitest-entwuerfe"]
+        #expect(try Heftleser.testkennung(in: argumente, debug: true) == id)
+        let erwartet = wurzel.appendingPathComponent("Chnobel", isDirectory: true)
+            .appendingPathComponent("ui-test-" + id.uuidString, isDirectory: true)
+            .appendingPathComponent("notebook.store").deletingLastPathComponent()
+        let neu = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: true,
+            anwendungsdaten: { wurzel }, vorbereiten: { basis in
+                guard basis == erwartet else { throw Reisezeichen.Fehler.profil }
+                try FileManager.default.createDirectory(at: basis, withIntermediateDirectories: true)
+            })
+        #expect(neu.basis == erwartet && neu.stand == Reisezeichen())
+        var stand = neu.stand
+        stand.profil = .hase
+        stand.weg = .zug
+        stand.seiten[.hase] = .lesen
+        try stand.speichern(in: neu.basis)
+        let erneut = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: true,
+            anwendungsdaten: { wurzel }, vorbereiten: { _ in })
+        #expect(erneut.basis == erwartet && erneut.stand == stand)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: erwartet.path) == ["lesezeichen-v1.json"])
+    }
+
+    @Test func heftstartBrichtAuchVorUndBeiDerPfadermittlungAb() async throws {
+        let wurzel = try ordner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        for vorher in [true, false] {
+            let start = Task {
+                if vorher { withUnsafeCurrentTask { $0?.cancel() } }
+                return try await Heftleser.gemeinsam.öffnen(argumente: [], debug: false, anwendungsdaten: {
+                    if vorher { throw Reisezeichen.Fehler.konflikt }
+                    withUnsafeCurrentTask { $0?.cancel() }
+                    return wurzel
+                }, vorbereiten: { _ in throw Reisezeichen.Fehler.auftrag })
+            }
+            do {
+                _ = try await start.value
+                Issue.record("Abgebrochener Start lieferte einen Stand")
+            } catch is CancellationError {}
+        }
+        #expect(try FileManager.default.contentsOfDirectory(atPath: wurzel.path).isEmpty)
+    }
+
+    @Test func gleichzeitigeHeftstartsTrennenProfileUndAbbrueche() async throws {
+        let wurzel = try ordner()
+        defer { try? FileManager.default.removeItem(at: wurzel) }
+        let id = UUID().uuidString
+        let argumente = ["--uitest-store", id, "--reiseheft"]
+        let heft = wurzel.appendingPathComponent("Chnobel", isDirectory: true)
+        let test = heft.appendingPathComponent("ui-test-" + id, isDirectory: true)
+        let normal = heft.appendingPathComponent("development", isDirectory: true)
+        try FileManager.default.createDirectory(at: test, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: normal, withIntermediateDirectories: true)
+        var links = Reisezeichen()
+        links.weg = .schiff
+        try links.speichern(in: test)
+        var rechts = Reisezeichen()
+        rechts.profil = .vogel
+        rechts.familienschutz = true
+        try rechts.speichern(in: normal)
+        let leser = Heftleser.gemeinsam
+        async let a = leser.öffnen(argumente: argumente, debug: true, anwendungsdaten: { wurzel }, vorbereiten: { _ in })
+        async let abbruch = leser.öffnen(argumente: argumente, debug: true, anwendungsdaten: { wurzel },
+            vorbereiten: { _ in withUnsafeCurrentTask { $0?.cancel() } })
+        async let b = leser.öffnen(argumente: argumente, debug: false, anwendungsdaten: { wurzel }, vorbereiten: { _ in })
+        do {
+            _ = try await abbruch
+            Issue.record("Verworfener Start lieferte ein Profil")
+        } catch is CancellationError {}
+        let (erster, zweiter) = try await (a, b)
+        #expect(erster.basis == test && erster.stand == links)
+        #expect(zweiter.basis == normal && zweiter.stand == rechts)
+        #expect(try Reisezeichen.laden(in: test) == links)
+        #expect(try Reisezeichen.laden(in: normal) == rechts)
+    }
+
     @Test func heftleserBereitetZuerstVorUndBleibtOhneSchreibzugriff() async throws {
         let basis = try ordner()
         defer { try? FileManager.default.removeItem(at: basis) }

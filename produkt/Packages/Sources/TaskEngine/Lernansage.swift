@@ -3,6 +3,21 @@ import Foundation
 /// Lesefassungen für feste Lerntexte. Die sichtbare Schreibweise, die
 /// Antwortprüfung und das gespeicherte Heft bleiben unverändert.
 public enum Lernansage {
+    /// Auch während der Stimmensuche sind die Bilder und Pfeile bedienbar.
+    public static func lernreise(stufe: Int, geprüft: Bool, mitStimme: Bool) -> String {
+        if geprüft && mitStimme {
+            if stufe <= 2 {
+                return "Hast du eine Frage? Tippe auf die Lupe. Mit dem Kopfhörer hörst du die Fächer. Du kannst auch Bilder entdecken oder mit drei Karten spielen. Beim runden Pfeil findest du «Heute wiederholen». Mit dem Lautsprecher hörst du die Vorschläge."
+            }
+            return "Stelle eine Frage, übe für die Schule oder entdecke ein Fach. Du kannst bei den Spielkarten jederzeit pausieren. Beim runden Pfeil kannst du deine Wiederholungen anhören und auswählen."
+        }
+        let hinweis = geprüft ? "Keine deutsche Stimme verfügbar. " : ""
+        if stufe <= 2 {
+            return hinweis + "Eine Frage? Tippe auf die Lupe. Beim Kopfhörer blätterst du mit den Pfeilen durch die Fächer. Entdecke Bilder oder spiele mit drei Karten. Beim runden Pfeil findest du «Heute wiederholen»."
+        }
+        return hinweis + "Stelle eine Frage oder übe für die Schule. Beim Kopfhörer blätterst du mit den Pfeilen durch Fächer und Themen. Du kannst die Karten pausieren. Beim runden Pfeil wählst du, was du wiederholst."
+    }
+
     private static func ersetze(_ s: String, _ muster: String, _ ziel: String) -> String {
         s.replacingOccurrences(of: muster, with: ziel, options: .regularExpression)
     }
@@ -126,6 +141,9 @@ public enum Heftanleitung: Equatable, Sendable {
     case start(weiter: Bool, geschützt: Bool)
     case rechnen
 
+    public static let bildhilfe = "Die Bilder erklären die Tasten. Schliesse die Hilfe mit dem Kreuz. Dann kannst du im Heft loslegen."
+    public static let wegZurFahrt = "Im Heft wählst du Zug oder Schiff. In der Lernreise findest du Luzern unter «Etwas entdecken»."
+
     public struct Bild: Equatable, Sendable, Identifiable {
         public let id: String
         public let symbole: [String]
@@ -143,10 +161,10 @@ public enum Heftanleitung: Equatable, Sendable {
         case .start(let weiter, let geschützt):
             return [
                 Bild("anfang", ["arrow.right.circle.fill"], weiter
-                    ? "Der Pfeil im Kreis bringt dich zu deiner letzten Seite."
-                    : "Mit dem Pfeil im Kreis kommst du zum Rechnen."),
-                Bild("reise", ["tram.fill", "ferry.fill"], "Möchtest du mit dem Zug oder mit dem Schiff fahren? Tippe auf dein Bild."),
-                Bild("faecher", ["map.fill"], "Tippe auf die Landkarte. Dort findest du deine Fächer."),
+                    ? "Schliesse die Hilfe mit dem Kreuz. Der Pfeil im Kreis bringt dich zu deiner letzten Seite."
+                    : "Schliesse die Hilfe mit dem Kreuz. Mit dem Pfeil im Kreis kommst du zum Rechnen."),
+                Bild("reise", ["tram.fill", "ferry.fill"], Self.wegZurFahrt),
+                Bild("faecher", ["map.fill"], "Tippe im Heft auf die Landkarte. Wähle in der Lernreise «Zu den Fächern»."),
                 Bild("rechnen", ["circle.grid.3x3.fill"], "Mit den Punkten kannst du rechnen."),
                 Bild("lesen", ["book.fill"], "Mit dem offenen Buch kannst du Laute und Wörter entdecken."),
                 Bild("gruss", ["hand.wave.fill"], "Mit der Hand kannst du einen Gruss erfinden."),

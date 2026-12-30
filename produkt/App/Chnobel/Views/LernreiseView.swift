@@ -807,10 +807,7 @@ struct LernreiseView: View {
     }
 
     private var einleitung: String {
-        if heft.stufe <= 2 {
-            return "Hast du eine Frage? Tippe auf die Lupe. Mit dem Kopfhörer hörst du die Fächer. Du kannst auch Bilder entdecken oder mit drei Karten spielen. Beim runden Pfeil findest du «Heute wiederholen». Mit dem Lautsprecher hörst du die Vorschläge."
-        }
-        return "Stelle eine Frage, übe für die Schule oder entdecke ein Fach. Du kannst bei den Spielkarten jederzeit pausieren. Beim runden Pfeil kannst du deine Wiederholungen anhören und auswählen."
+        Lernansage.lernreise(stufe: heft.stufe, geprüft: geprüft, mitStimme: stimmenID != nil)
     }
 
     private func abschnitt(_ titel: String, _ symbol: String) -> some View {
@@ -936,7 +933,8 @@ struct LernreiseView: View {
                 stoppen()
                 lernstart = .hörwahl
             } label: {
-                Label("Fächer hören", systemImage: "headphones").font(.headline)
+                Label(geprüft && stimmenID != nil ? "Fächer hören" : "Fächer durchblättern", systemImage: "headphones")
+                    .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.bordered).disabled(beschäftigt || phase != .active)

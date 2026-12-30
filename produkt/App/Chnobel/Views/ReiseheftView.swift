@@ -173,6 +173,7 @@ struct ReiseheftView: View {
                     if !loaded {
                         if warning == nil {
                             ProgressView("Reiseheft öffnen …")
+                                .accessibilityIdentifier("reise-laedt")
                         } else {
                             Button("Erneut laden") {
                                 ladeID = UUID()
@@ -470,6 +471,10 @@ struct ReiseheftView: View {
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("reiseweg-impuls")
+                if bookmark.weg != nil {
+                    Text(Heftanleitung.wegZurFahrt)
+                        .font(.callout).fixedSize(horizontal: false, vertical: true)
+                }
                 let last = bookmark.seiten[profile]
                 Button { open(last ?? .rechnen) } label: {
                     Label(last.map { "Weiterlernen · " + $0.title } ?? "Mit Rechnen starten",
@@ -572,15 +577,21 @@ struct ReiseheftView: View {
     private func laden(_ auftrag: UUID) async {
         guard !Task.isCancelled, ladeauftrag == auftrag else { return }
         do {
-            let basis = try NotebookStore.applicationURL().deletingLastPathComponent()
-            let stand = try await Heftleser.gemeinsam.öffnen(in: basis) { url in
+            #if DEBUG
+            let argumente = ProcessInfo.processInfo.arguments
+            let debug = true
+            #else
+            let argumente: [String] = []
+            let debug = false
+            #endif
+            let ergebnis = try await Heftleser.gemeinsam.öffnen(argumente: argumente, debug: debug) { url in
                 try Profilverwaltung.vorbereiten(url)
             }
             guard !Task.isCancelled, ladeauftrag == auftrag, phase == .active else { return }
             #if DEBUG
-            try pausenprobe(basis)
+            try pausenprobe(ergebnis.basis)
             #endif
-            bookmark = stand
+            bookmark = ergebnis.stand
             loaded = true
             warning = nil
             starten()
@@ -992,6 +1003,8 @@ private struct Heftbilder: View {
                         ProgressView("Ton wird vorbereitet …").accessibilityIdentifier("bildhilfe-sucht")
                     case .spielt, .ruhe: EmptyView()
                     }
+                    Text(Heftanleitung.bildhilfe)
+                        .font(.body).fixedSize(horizontal: false, vertical: true)
                     ForEach(weg.bilder) { bild in taste(bild) }
                 }
                 .padding(.horizontal, 16).padding(.bottom, 22)

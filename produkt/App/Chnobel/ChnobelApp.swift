@@ -6,13 +6,22 @@ import TaskEngine
 @main
 struct ChnobelApp: App {
     #if DEBUG
-    // Nur ein neuer, isolierter UI-Testordner erhält diese Profilvorgabe.
+    // Fehlerhafte Testaufrufe dürfen weder das normale Heft öffnen noch
+    // eine Profilvorgabe schreiben. Die Prüfung geht jeder Pfadermittlung vor.
+    private let testprofilGesperrt: Bool
     init() {
         let argumente = ProcessInfo.processInfo.arguments
+        let testID: UUID?
+        do {
+            testID = try Heftleser.testkennung(in: argumente, debug: true)
+        } catch {
+            testprofilGesperrt = true
+            return
+        }
+        testprofilGesperrt = false
         let pause = argumente.contains("--uitest-zeitpause")
-        guard argumente.contains("--reiseheft"), pause || argumente.contains("--uitest-ohne-erkennung"),
-              let index = argumente.firstIndex(of: "--uitest-store"),
-              argumente.indices.contains(index + 1), let id = UUID(uuidString: argumente[index + 1]) else { return }
+        guard let id = testID, argumente.contains("--reiseheft"),
+              pause || argumente.contains("--uitest-ohne-erkennung") else { return }
         do {
             let basis = try Profilverwaltung.basis()
             guard basis.lastPathComponent == "ui-test-" + id.uuidString,
@@ -34,7 +43,10 @@ struct ChnobelApp: App {
         WindowGroup {
             #if DEBUG
             let arguments = ProcessInfo.processInfo.arguments
-            if arguments.contains("--uitest-store") && !arguments.contains("--reiseheft") {
+            if testprofilGesperrt {
+                Text("Testprofil nicht verfügbar")
+                    .accessibilityIdentifier("testprofil-gesperrt")
+            } else if arguments.contains("--uitest-store") && !arguments.contains("--reiseheft") {
                 if arguments.contains("--phase0") {
                     Phase0RootView()
                 } else {

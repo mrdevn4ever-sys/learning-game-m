@@ -89,6 +89,44 @@ fileprivate struct Löschanker: Codable, Equatable, Sendable {
 public actor Heftleser {
     public static let gemeinsam = Heftleser()
 
+    public enum Startfehler: Error { case testkennung }
+
+    /// Eine fehlerhafte Testoption darf nie das normale Heft auswählen.
+    /// Als Pfadbestandteil wird ausschliesslich die kanonische UUID verwendet.
+    public static func testkennung(in argumente: [String], debug: Bool) throws -> UUID? {
+        guard debug else { return nil }
+        let option = "--uitest-store"
+        var kennung: UUID?
+        for i in argumente.indices where argumente[i].hasPrefix(option) {
+            guard argumente[i] == option, kennung == nil, argumente.indices.contains(i + 1),
+                  let id = UUID(uuidString: argumente[i + 1]),
+                  id.uuidString == argumente[i + 1].uppercased() else { throw Startfehler.testkennung }
+            kennung = id
+        }
+        return kennung
+    }
+
+    /// Der App-Build entscheidet über Testargumente wie beim Notizheft.
+    /// Bereits der Zugriff auf Application Support kann einen Ordner anlegen.
+    public func öffnen(argumente: [String], debug: Bool,
+                       vorbereiten: @Sendable (URL) throws -> Void) throws -> (basis: URL, stand: Reisezeichen) {
+        try öffnen(argumente: argumente, debug: debug, anwendungsdaten: {
+            try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
+                                        appropriateFor: nil, create: true)
+        }, vorbereiten: vorbereiten)
+    }
+
+    func öffnen(argumente: [String], debug: Bool, anwendungsdaten: @Sendable () throws -> URL,
+                vorbereiten: @Sendable (URL) throws -> Void) throws -> (basis: URL, stand: Reisezeichen) {
+        try Task.checkCancellation()
+        let id = try Self.testkennung(in: argumente, debug: debug)
+        let name = id.map { "ui-test-" + $0.uuidString } ?? "development"
+        let basis = try anwendungsdaten().appendingPathComponent("Chnobel", isDirectory: true)
+            .appendingPathComponent(name, isDirectory: true)
+        let stand = try öffnen(in: basis, vorbereiten: vorbereiten)
+        return (basis, stand)
+    }
+
     public func öffnen(in ordner: URL, vorbereiten: @Sendable (URL) throws -> Void) throws -> Reisezeichen {
         try Task.checkCancellation()
         try vorbereiten(ordner)

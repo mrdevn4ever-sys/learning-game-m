@@ -6,9 +6,25 @@ final class LernreiseUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["--uitest-store", UUID().uuidString, "--reiseheft"]
+        print("ChnobelEinstieg1|start")
         app.launch()
         app.prüfeReiseheftStart()
+        print("ChnobelEinstieg1|tap")
         tap("station-lernreise", app)
+        print("ChnobelEinstieg1|klasse")
+        let klasse = app.buttons["lernreise-klasse"]
+        let offen = klasse.waitForExistence(timeout: 15)
+        if !offen {
+            XCTAssertTrue(app.state == .runningForeground, "Nach dem Tippen ist die App nicht mehr im Vordergrund")
+            XCTAssertFalse(app.buttons["reise-erneut-laden"].exists, "Das Reiseheft meldet beim Öffnen einen Ladefehler")
+            XCTAssertFalse(app.buttons["lernreise-schaden-reisebuch"].exists, "Die Lernreise meldet einen beschädigten Stand")
+            let einstieg = app.buttons["station-lernreise"]
+            XCTAssertFalse(einstieg.exists && einstieg.isHittable, "Nach dem Tippen bleibt die Startseite bedienbar")
+        }
+        XCTAssertTrue(offen, "Die Klassenauswahl fehlt nach dem Öffnen der Lernreise")
+        XCTAssertTrue(klasse.wait(for: \.isEnabled, toEqual: true, timeout: 5), "Die Klassenauswahl bleibt gesperrt")
+        XCTAssertTrue(klasse.wait(for: \.isHittable, toEqual: true, timeout: 5), "Die Klassenauswahl ist nicht direkt erreichbar")
+        print("ChnobelEinstieg1|offen")
         return app
     }
 
@@ -45,6 +61,49 @@ final class LernreiseUITests: XCTestCase {
         XCTAssertTrue(button.isEnabled || button.wait(for: \.isEnabled, toEqual: true, timeout: 5), id)
         XCTAssertTrue(button.wait(for: \.isHittable, toEqual: true, timeout: 5), id)
         button.tap()
+    }
+
+    @MainActor private func prüfeTestprofilsperre(_ app: XCUIApplication,
+                                                  file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 8), "App nicht im Vordergrund", file: file, line: line)
+        let meldung = app.staticTexts["testprofil-gesperrt"]
+        XCTAssertTrue(meldung.waitForExistence(timeout: 8), "Sperrmeldung fehlt", file: file, line: line)
+        XCTAssertTrue(meldung.label == "Testprofil nicht verfügbar", "Unerwartete Sperrmeldung", file: file, line: line)
+        XCTAssertTrue(meldung.wait(for: \.isHittable, toEqual: true, timeout: 5), "Sperrmeldung verdeckt", file: file, line: line)
+        // Der gesperrte Start darf keinen der drei normalen Einstiege freigeben.
+        let ansicht = app.descendants(matching: .any)
+        for id in ["profil-wechseln", "weiterlernen", "station-lernreise", "lernreise-klasse", "reise-bericht",
+                   "phase0-help", "phase0-demo", "phase0-draft", "phase0-load-error",
+                   "new-notebook", "synthetic-profile", "task-title", "show-help"] {
+            XCTAssertFalse(ansicht.matching(identifier: id).firstMatch.exists, id, file: file, line: line)
+        }
+    }
+
+    @MainActor func testStartMitFehlenderStoreIDBleibtGesperrt() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["--reiseheft", "--uitest-store"]
+        app.launch()
+        prüfeTestprofilsperre(app)
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 8))
+        app.launchArguments = ["--uitest-store", "ungueltig", "--phase0"]
+        app.launch()
+        prüfeTestprofilsperre(app)
+    }
+
+    @MainActor func testDoppelteTestkennungOeffnetKeinProfil() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        let id = UUID().uuidString
+        app.launchArguments = ["--uitest-store", id, "--uitest-store", id, "--reiseheft", "--uitest-ohne-erkennung"]
+        app.launch()
+        prüfeTestprofilsperre(app)
+        app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 8))
+        app.launchArguments = ["--uitest-store", UUID().uuidString, "--uitest-store", UUID().uuidString]
+        app.launch()
+        prüfeTestprofilsperre(app)
     }
 
     @MainActor func testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch() {
@@ -330,11 +389,16 @@ final class LernreiseUITests: XCTestCase {
 // haben deshalb eigene Prüfstellen und lesen keine Profiltexte aus.
 extension XCUIApplication {
     @MainActor func prüfeReiseheftStart() {
+        print("ChnobelEinstieg1|vordergrund")
         guard wait(for: .runningForeground, timeout: 8) else {
             return XCTFail("Reiseheft ist nicht im Vordergrund")
         }
+        print("ChnobelEinstieg1|profil")
         let profil = buttons["profil-wechseln"]
         guard profil.waitForExistence(timeout: 20) else {
+            if staticTexts["testprofil-gesperrt"].exists {
+                return XCTFail("Testprofil ist beim regulären Start gesperrt")
+            }
             return XCTFail("Startansicht ohne Profilknopf")
         }
         let geladen = profil.wait(for: \.isEnabled, toEqual: true, timeout: 8)
@@ -342,12 +406,44 @@ extension XCUIApplication {
             return XCTFail("Lokales Reiseheft meldet einen Ladefehler")
         }
         guard geladen else {
+            if buttons["profil-loeschung-fortsetzen"].exists {
+                return XCTFail("Der Start wartet auf den Abschluss einer Löschung")
+            }
             return XCTFail("Profilknopf bleibt gesperrt")
         }
+        print("ChnobelEinstieg1|station")
         let einstieg = buttons["station-lernreise"]
         guard einstieg.waitForExistence(timeout: 8) else {
+            if descendants(matching: .any)["reisezeit-pause"].exists {
+                return XCTFail("Die Zeitpause sperrt die Lernreise beim Start")
+            }
             return XCTFail("Lernreise fehlt im geöffneten Reiseheft")
         }
+        guard buttons.matching(identifier: "station-lernreise").count == 1 else {
+            return XCTFail("Die Starttaste der Lernreise ist nicht eindeutig")
+        }
         XCTAssertTrue(einstieg.isEnabled, "Einstieg in die Lernreise ist gesperrt")
+        // Vor einem Suchlauf oder einer Wischgeste muss die Taste direkt erreichbar sein.
+        print("ChnobelEinstieg1|treffer")
+        guard einstieg.wait(for: \.isHittable, toEqual: true, timeout: 5) else {
+            guard state == .runningForeground else {
+                return XCTFail("Vor dem Tippen ist die App nicht mehr im Vordergrund")
+            }
+            guard einstieg.exists else {
+                return XCTFail("Die Starttaste der Lernreise ist verschwunden")
+            }
+            guard einstieg.isEnabled else {
+                return XCTFail("Die Starttaste der Lernreise wurde wieder gesperrt")
+            }
+            let bereich = einstieg.frame
+            guard !bereich.isEmpty else {
+                return XCTFail("Die Starttaste der Lernreise hat keine Fläche")
+            }
+            guard frame.intersects(bereich) else {
+                return XCTFail("Die Starttaste der Lernreise liegt ausserhalb des Fensters")
+            }
+            return XCTFail("Die Starttaste der Lernreise ist nicht direkt antippbar")
+        }
+        print("ChnobelEinstieg1|bereit")
     }
 }

@@ -127,6 +127,59 @@ struct LernansageTests {
         }
     }
 
+    @Test func bildhilfeErklaertDenWechselInsHeft() throws {
+        #expect(Heftanleitung.bildhilfe.contains("Bilder erklären die Tasten"))
+        #expect(Heftanleitung.bildhilfe.contains("Schliesse die Hilfe mit dem Kreuz"))
+        #expect(Heftanleitung.bildhilfe.count <= 115)
+        for weiter in [false, true] {
+            let bilder = Heftanleitung.start(weiter: weiter, geschützt: false).bilder
+            let anfang = try #require(bilder.first)
+            #expect(anfang.satz.hasPrefix("Schliesse die Hilfe mit dem Kreuz."))
+            #expect(anfang.satz.count <= 115)
+            let karte = try #require(bilder.first { $0.id == "faecher" })
+            #expect(karte.symbole == ["map.fill"])
+            #expect(karte.satz.contains("im Heft auf die Landkarte"))
+            #expect(karte.satz.contains("in der Lernreise «Zu den Fächern»"))
+        }
+    }
+
+    @Test func wahlImHeftUndFahrtInDerLernreiseBleibenGetrennt() throws {
+        for weiter in [false, true] {
+            let bilder = Heftanleitung.start(weiter: weiter, geschützt: true).bilder
+            let wahl = try #require(bilder.first { $0.id == "reise" })
+            #expect(wahl.symbole == ["tram.fill", "ferry.fill"])
+            #expect(wahl.satz == Heftanleitung.wegZurFahrt)
+            #expect(wahl.satz.contains("Im Heft wählst du Zug oder Schiff"))
+            #expect(wahl.satz.contains("In der Lernreise findest du Luzern unter «Etwas entdecken»"))
+            let pfeil = try #require(bilder.first { $0.id == "anfang" })
+            #expect(pfeil.symbole == ["arrow.right.circle.fill"])
+            #expect(pfeil.satz.contains("zum Rechnen") == !weiter)
+            #expect(pfeil.satz.contains("letzten Seite") == weiter)
+            #expect(!pfeil.satz.contains("Luzern"))
+        }
+    }
+
+    @Test func lernreiseZeigtBeimSuchenUndOhneStimmeEinenWegMitPfeilen() {
+        for stufe in 1...6 {
+            let sucht = Lernansage.lernreise(stufe: stufe, geprüft: false, mitStimme: false)
+            let stumm = Lernansage.lernreise(stufe: stufe, geprüft: true, mitStimme: false)
+            let hörbar = Lernansage.lernreise(stufe: stufe, geprüft: true, mitStimme: true)
+            #expect(!sucht.contains("Keine deutsche Stimme"))
+            #expect(stumm == "Keine deutsche Stimme verfügbar. " + sucht)
+            for text in [sucht, stumm] {
+                #expect(text.contains("Kopfhörer"))
+                #expect(text.contains("Pfeilen"))
+                #expect(text.contains("runden Pfeil"))
+                #expect(text.contains("Lupe") == (stufe <= 2))
+                #expect(!text.contains("Lautsprecher"))
+                #expect(!text.contains("hörst"))
+                #expect(!text.contains("anhören"))
+            }
+            #expect(!hörbar.contains("Keine deutsche Stimme"))
+            #expect(hörbar.contains(stufe <= 2 ? "hörst du die Fächer" : "Wiederholungen anhören"))
+        }
+    }
+
     @Test func bildanleitungOhneLoesungOderRichtung() {
         let b = Heftanleitung.rechnen.bilder
         #expect(b.map(\.id) == ["frage", "waehlen", "legen", "zurueck", "eingabe", "uebernehmen", "abgabe", "tipp", "vormachen"])
