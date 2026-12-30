@@ -86,7 +86,7 @@ class Angaben(unittest.TestCase):
         self.assertEqual(anders, 37)
 
     def test_kontrollfrage_und_transfer(self):
-        fälle = [("kontrollrahmen", "kontrollrahmen", 6), ("zweiterRahmen", "wechselErgänzung", 47)]
+        fälle = [("kontrollrahmen", "kontrollrahmen", 6), ("zweiterRahmen", "wechselErgänzung", 51)]
         for art, feld, zahl in fälle:
             soll = {k: z[feld] for k, z in self.j.items() if z[feld] is not None}
             self.assertEqual(len(soll), zahl)
@@ -126,6 +126,30 @@ class Angaben(unittest.TestCase):
         self.assertIn("zwei neue Runden", w["bne-1-praxis-v1"])
         self.assertIn("eine neue Hülle", w["technik-2-praxis-v1"])
         self.assertIn("Fehlt dein erster Vorschlag", w["deutsch-6-praxis-v1"])
+
+    def test_nachlesung_nach_der_pause(self):
+        lesen = self.d["nachlesung"]
+        alt = eindeutig((t["id"], t["angabe"]) for t in lesen["vorÄnderung"])
+        self.assertEqual(len(lesen["rückgriff"]), 6)
+        self.assertEqual(len(lesen["einzelheiten"]), 3)
+        self.assertEqual(len(alt), 9)
+        self.assertEqual(set(alt), set(lesen["rückgriff"] + lesen["einzelheiten"]))
+        w = angaben(self.q, "zweiterRahmen")
+        self.assertEqual(sum(t is None for t in alt.values()), 4)
+        for k, text in alt.items():
+            self.assertTrue(w[k] and w[k] != text)
+        self.assertIn("zehn Knöpfen", w["mathematik-2-praxis-v1"])
+        self.assertIn("Fundzettel", w["deutsch-2-praxis-v1"])
+        self.assertIn("räumt vor dem Wechsel auf", w["bne-2-praxis-v1"])
+        self.assertIn("Querfaden", w["technik-3-praxis-v1"])
+        self.assertIn("zwei Wege", w["sport-3-praxis-v1"])
+        self.assertIn("das Licht", w["nmg-4-praxis-v1"])
+        self.assertIn("zwei und vier", w["musik-4-praxis-v1"])
+        self.assertIn("erscheint oder ausbleibt", w["informatik-5-praxis-v1"])
+        self.assertIn("Umfang und die Fläche", w["mathematik-5-garten-v1"])
+        self.assertEqual(4 * 10 + 3 - 7, 36)
+        self.assertEqual(4 * 4, 2 * 8)
+        self.assertNotEqual(4 * 4, 2 * (2 + 8))
 
     def test_anzeige_vorlesen_und_bericht(self):
         v = BLATT.read_text()

@@ -1318,7 +1318,7 @@ extension JahresmappeTests {
                 }
             }
         }
-        #expect(kontrollen == 6 && rückwege == 47 && profile == 124 && bestätigt == 248)
+        #expect(kontrollen == 6 && rückwege == 51 && profile == 124 && bestätigt == 248)
         print("JAHRESANGABEN-V1", kontrollen, rückwege, profile, bestätigt)
     }
 }

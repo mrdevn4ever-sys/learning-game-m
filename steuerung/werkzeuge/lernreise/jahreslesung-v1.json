@@ -459,7 +459,7 @@
       "begründung": "Zehn lose Marken aus einem Tütchen ergeben mit der einzelnen Marke 11 Einer, vier Tütchen bleiben zu.",
       "einwandWahl": "Das blosse Öffnen sagt nicht, ob die zehn Marken herausgenommen und einzeln hingelegt werden.",
       "einwandFrei": "",
-      "wechselErgänzung": null,
+      "wechselErgänzung": "Du hast vier Tütchen mit je zehn Knöpfen und drei lose Knöpfe. Zeichne, was du aus einem Tütchen herausholst.",
       "kontrollrahmen": "Leere das geöffnete Tütchen ganz aus. Zähle die vollen Tütchen und die losen Marken.",
       "alleinOffen": false,
       "mitAuftragOffen": false
@@ -475,7 +475,7 @@
       "begründung": "Nur die Punkte unterscheiden den gesuchten Ball vom anderen roten Ball.",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": null,
+      "wechselErgänzung": "Schreibe einen Fundzettel für das Kind, das seinen Schirm sucht.",
       "kontrollrahmen": null,
       "alleinOffen": false,
       "mitAuftragOffen": false
@@ -587,7 +587,7 @@
       "begründung": "Die beiden Teams brauchen zusammen 17 Minuten, dazu kommen 2 Minuten fürs Aufräumen.",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": "Die Gruppen für Murmelbahn und Plakat haben zusammen 30 Minuten am Tisch. Dein Plan ist ein Vorschlag für beide Gruppen.",
+      "wechselErgänzung": "Beide Gruppen brauchen den ganzen Tisch. Die Murmelbahngruppe beginnt und räumt vor dem Wechsel auf. Für beide Gruppen zusammen hast du 30 Minuten.",
       "kontrollrahmen": null,
       "alleinOffen": true,
       "mitAuftragOffen": false
@@ -731,7 +731,7 @@
       "begründung": "Aus den beiden äusseren «oben» werden «unten» und aus den beiden mittleren «unten» werden «oben».",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": null,
+      "wechselErgänzung": "Beim Weben kreuzt ein Querfaden sechs senkrechte Fäden. Der zweite Querfaden macht an jeder Kreuzung das Gegenteil des ersten.",
       "kontrollrahmen": null,
       "alleinOffen": false,
       "mitAuftragOffen": false
@@ -747,7 +747,7 @@
       "begründung": "Wenn beide im Stern sind, kann Rot die Scheibe dort übergeben.",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": "Rot gibt die Scheibe an Blau weiter. Der Wechsel darf nur in der markierten Fläche stattfinden.",
+      "wechselErgänzung": "Im Stern treffen sich zwei Wege. Nur dort darf Rot die Scheibe an Blau geben. Diese Regel gilt auch für den Kreis.",
       "kontrollrahmen": null,
       "alleinOffen": true,
       "mitAuftragOffen": false
@@ -843,7 +843,7 @@
       "begründung": "Bei gleicher Temperatur fällt die unterschiedliche Wärme als Erklärung für das Wachstum weg.",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": "In zwei Schalen wächst Kresse. Du misst die Höhe der Triebe. Als Unterlagen hast du Erde und Watte.",
+      "wechselErgänzung": "Vorher hast du das Licht untersucht. Jetzt misst du in zwei Schalen die Höhe der Kressetriebe. In einer Schale ist Erde, in der anderen Watte.",
       "kontrollrahmen": null,
       "alleinOffen": true,
       "mitAuftragOffen": false
@@ -875,7 +875,7 @@
       "begründung": "Zwei halbe Schläge ergeben zusammen einen ganzen Schlag.",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": "Du hast vier Felder mit je einem Schlag. Ersetze auf Schlag eins das Wort «Druck» durch zwei Silben deiner Wahl.",
+      "wechselErgänzung": "Jedes der vier Felder dauert einen Schlag. Ersetze auf Schlag eins «Druck» durch zwei Silben deiner Wahl. Auf Schlag zwei und vier bleibt «Druck».",
       "kontrollrahmen": null,
       "alleinOffen": true,
       "mitAuftragOffen": false
@@ -1035,7 +1035,7 @@
       "begründung": "Genau 6 Felder sind bei «höchstens 6» erlaubt und bei «weniger als 6» ausgeschlossen.",
       "einwandWahl": "",
       "einwandFrei": "",
-      "wechselErgänzung": "Im Lesesaal gibt es insgesamt 24 Plätze.",
+      "wechselErgänzung": "Der Lesesaal hat 24 Plätze. Prüfe bei jeder Zahl, ob die neue Meldung erscheint oder ausbleibt.",
       "kontrollrahmen": null,
       "alleinOffen": true,
       "mitAuftragOffen": false
@@ -1323,7 +1323,7 @@
       "begründung": "Bei 5 cm und 2 cm bleibt der Umfang 14 cm und die Fläche sinkt von 12 auf 10 Quadratzentimeter.",
       "einwandWahl": "",
       "einwandFrei": "Auch 6 cm und 1 cm passen. Es gibt mehrere mögliche Masse.",
-      "wechselErgänzung": null,
+      "wechselErgänzung": "Vergleiche den Umfang und die Fläche der beiden Figuren. Beschrifte die Seiten deiner Zeichnung.",
       "kontrollrahmen": null,
       "alleinOffen": false,
       "mitAuftragOffen": false
@@ -1337,5 +1337,69 @@
     "sport-1-richtung-v2": "ja",
     "informatik-1-muster-v2": "ja",
     "nmg-4-vergleich-v2": "nein"
+  },
+  "nachlesung": {
+    "stand": "aa39600de5d107beca00a8cf742cb3023fba12f4",
+    "verfahren": "Zwei getrennte Textprüfungen mit je 32 Wechselaufträgen, zuerst ohne den ersten Auftrag, danach mit diesem Auftrag. Reihenfolge aus Jahresinhalt.swift. Ohne Lösungsschlüssel und ohne Geräteansicht.",
+    "rückgriff": [
+      "mathematik-2-praxis-v1",
+      "deutsch-2-praxis-v1",
+      "bne-2-praxis-v1",
+      "technik-3-praxis-v1",
+      "sport-3-praxis-v1",
+      "mathematik-5-garten-v1"
+    ],
+    "einzelheiten": [
+      "nmg-4-praxis-v1",
+      "musik-4-praxis-v1",
+      "informatik-5-praxis-v1"
+    ],
+    "vorÄnderung": [
+      {
+        "nr": 10,
+        "id": "mathematik-2-praxis-v1",
+        "angabe": null
+      },
+      {
+        "nr": 11,
+        "id": "deutsch-2-praxis-v1",
+        "angabe": null
+      },
+      {
+        "nr": 18,
+        "id": "bne-2-praxis-v1",
+        "angabe": "Die Gruppen für Murmelbahn und Plakat haben zusammen 30 Minuten am Tisch. Dein Plan ist ein Vorschlag für beide Gruppen."
+      },
+      {
+        "nr": 27,
+        "id": "technik-3-praxis-v1",
+        "angabe": null
+      },
+      {
+        "nr": 28,
+        "id": "sport-3-praxis-v1",
+        "angabe": "Rot gibt die Scheibe an Blau weiter. Der Wechsel darf nur in der markierten Fläche stattfinden."
+      },
+      {
+        "nr": 34,
+        "id": "nmg-4-praxis-v1",
+        "angabe": "In zwei Schalen wächst Kresse. Du misst die Höhe der Triebe. Als Unterlagen hast du Erde und Watte."
+      },
+      {
+        "nr": 36,
+        "id": "musik-4-praxis-v1",
+        "angabe": "Du hast vier Felder mit je einem Schlag. Ersetze auf Schlag eins das Wort «Druck» durch zwei Silben deiner Wahl."
+      },
+      {
+        "nr": 46,
+        "id": "informatik-5-praxis-v1",
+        "angabe": "Im Lesesaal gibt es insgesamt 24 Plätze."
+      },
+      {
+        "nr": 64,
+        "id": "mathematik-5-garten-v1",
+        "angabe": null
+      }
+    ]
   }
 }
