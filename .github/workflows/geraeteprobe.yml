@@ -1,0 +1,285 @@
+name: Chnobel · Eingabedauer und Vorgänger im Gerätevergleich ohne Freigabe
+on:
+  push:
+    branches: [ci/lernplan-zeitspur-202a]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: 'bff4d4dc8f1f93c064e8f05b4db382eebe7e1723'
+  STAND: 'bff4d4dc8f1f93c064e8f05b4db382eebe7e1723'
+jobs:
+  verlauf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'bff4d4dc8f1f93c064e8f05b4db382eebe7e1723'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Drei frühere Stände am vollständigen und am gekürzten Verlauf prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          export APP_SOURCE_SHA="$STAND"
+          kurz="$RUNNER_TEMP/nur-ein-stand"
+          git init -q "$kurz"
+          git -C "$kurz" -c protocol.allow=never -c protocol.file.allow=always fetch -q --no-tags --depth=1 "file://$PWD" "$STAND"
+          test "$(git -C "$kurz" rev-parse FETCH_HEAD)" = "$STAND"
+          test "$(git -C "$kurz" rev-parse --is-shallow-repository)" = true
+          for alt in b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 4f8bc662dc79ff93f21bb9c3eac1fffd7599734c 2f419ac99bf06232ad1492ab36e2a8d35fc1845a; do
+            if git -C "$kurz" --no-replace-objects -c protocol.allow=never cat-file -e "$alt^{tree}" 2>/dev/null; then exit 1; fi
+            if git -C "$kurz" --no-replace-objects -c protocol.allow=never merge-base --is-ancestor "$alt" "$STAND" 2>/dev/null; then exit 1; fi
+          done
+          echo "KURZ-QUELLEN-V1 3 $STAND"
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          test "$(git rev-parse --is-shallow-repository)" = false
+          for alt in b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 4f8bc662dc79ff93f21bb9c3eac1fffd7599734c 2f419ac99bf06232ad1492ab36e2a8d35fc1845a; do
+            git --no-replace-objects -c protocol.allow=never cat-file -e "$alt^{tree}"
+            git --no-replace-objects -c protocol.allow=never merge-base --is-ancestor "$alt" "$APP_SOURCE_SHA"
+          done
+          echo 'VERLAUF-QUELLEN-V1 3'
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD)" = "$STAND"
+          werk="$PWD/steuerung/werkzeuge/lernreise/betrieb"
+          cat > "$RUNNER_TEMP/zeitspur.cjs" <<'JS'
+          'use strict';
+          const { spawnSync } = require('node:child_process');
+          const { writeSync } = require('node:fs');
+          const { performance } = require('node:perf_hooks');
+          const { einstiegsprobe, einstieg } = require(process.argv[2]);
+          const anwender = new Set([
+              'station-lernreise', 'station-schreiben', 'blatt-feld', 'blatt-leeren',
+              'blatt-ziffer-7', 'blatt-bestaetigen', 'blatt-bestaetigt', 'lernreise-hausaufgaben',
+              'haus-zeichnen', 'haus-skizze', 'haus-frei', 'haus-frei-deutsch-1-laute-zusatz',
+              'frei-start', 'frei-antwort', 'frei-pruefen', 'frei-form-start', 'frei-form-tipp',
+              'form-frage', 'form-wahl-0', 'form-pruefen', 'form-selbst', 'schreib-frage',
+              'schreib-eingabe', 'schreib-hilfe-1', 'schreib-hilfe-2', 'schreib-pruefen',
+              'schreib-antwort', 'frei-form-hinweis', 'schreib-vergleich'
+          ]);
+          function marken(stdout) {
+              const auswahl = [];
+              if (typeof stdout !== 'string') return auswahl;
+              for (const s of stdout.split(/\r?\n/)) {
+                  const m = /^\s*t\s*=\s*(\d{1,4}(?:\.\d{1,4})?)s\s+(Tap|Find the|Checking existence of|Waiting for|Touch and hold)\s+"([a-z0-9-]+)"(?:\s|$)/.exec(s);
+                  if (!m || !anwender.has(m[3]) || Number(m[1]) > 900) continue;
+                  const vor = auswahl.at(-1);
+                  if (vor && vor[2] === m[3] && vor[1] === m[2]) continue;
+                  auswahl.push([Math.floor(Number(m[1])),m[2],m[3]]);
+              }
+              return auswahl.slice(-16);
+          }
+          function messen(position, antwort, ms, limit) {
+              return { position, ms, limit, zuLang: ms > limit || antwort.error?.code === 'ETIMEDOUT',
+                  ausgang: antwort.error?.code === 'ETIMEDOUT' ? 'Zeitgrenze' :
+                      (antwort.error || antwort.signal || antwort.status == null ? 'Abbruch' :
+                      (antwort.status === 0 ? 'beendet' : 'Fehler')), marken: marken(antwort.stdout) };
+          }
+          function abgrenzen(r, daten) {
+              if (r.freigabe !== false || r.resultate.length !== 9 || daten.length !== 9) throw Error('Auswahl');
+              for (const [i, f] of r.resultate.entries()) {
+                  const t = daten[i];
+                  if (t.position !== i+1 || t.limit !== 600000 || f.fall !== einstieg[i]) throw Error('Zuordnung');
+                  if (t.zuLang || t.ausgang !== 'beendet') {
+                      f.nachmessung = { vollständigNachFrist: t.zuLang && f.bestanden === true };
+                      f.bestanden = false;
+                      r.bestanden = false;
+                  }
+              }
+              if (!r.resultate.every(f => f.bestanden)) r.bestanden = false;
+              return r;
+          }
+          if (process.argv[3] === '--probe') {
+              const a = require('node:assert/strict');
+              const text = ' t = 17.45s Tap "frei-antwort" TextField\n';
+              const f = {status:0,stdout:text};
+              a.deepEqual(marken(text+text),[[17,'Tap','frei-antwort']]);
+              for (const s of [null,'', 'Tap "frei-start"', ' t = 200s Type text "frei-start"',
+                  ' t = 1s Tap "frei-start-privat"', ' t = 5s Tap "privat"', ' t = 999s Tap "frei-start"']) a.deepEqual(marken(s),[]);
+              a.equal(marken(' t = 2s Tap "frei-start" privat')[0].length,3);
+              a.equal(JSON.stringify(marken(' t = 2s Tap "frei-start" privat')).includes('privat'),false);
+              a.equal(marken((text+' t = 19s Tap "frei-start"\n').repeat(14)).length,16);
+              a.equal(messen(1,{error:{code:'ETIMEDOUT'}},100,600000).zuLang,true);
+              const r = () => ({bestanden:true,freigabe:false,resultate:einstieg.map(fall=>({fall,bestanden:true}))});
+              const d = () => einstieg.map((x,i)=>messen(i+1,f,600000,600000));
+              a.equal(abgrenzen(r(),d()).bestanden,true);
+              a.throws(()=>abgrenzen(r(),d().reverse()));
+              a.throws(()=>abgrenzen(r(),d().slice(1)));
+              const l = d(); l[0].limit++; a.throws(()=>abgrenzen(r(),l));
+              let alt=r(); alt.resultate[2].bestanden=false; a.equal(abgrenzen(alt,d()).bestanden,false);
+              for (const i of einstieg.keys()) {
+                  let t=d();t[i]=messen(i+1,f,600001,600000);
+                  let b=abgrenzen(r(),t);
+                  a.equal(b.bestanden,false);a.equal(b.resultate[i].bestanden,false);
+                  a.equal(b.resultate[i].nachmessung.vollständigNachFrist,true);
+                  t[i]=messen(i+1,{signal:'SIGTERM'},100,600000);
+                  a.equal(abgrenzen(r(),t).bestanden,false);
+              }
+              console.log('ZEITSPUR-PROBE-V1 9 600000 900000');
+          } else {
+              const daten=[];
+              const protokoll=(k,v)=>writeSync(1,k+' '+JSON.stringify(v)+'\n');
+              function starten(programm,args,timeout) {
+                  const test=programm==='xcodebuild';
+                  const start=performance.now();
+                  const r=spawnSync(programm,args,{encoding:'utf8',timeout:test?900000:timeout,maxBuffer:64*1024*1024});
+                  if (test) {
+                      const z=messen(daten.length+1,r,Math.ceil(performance.now()-start),timeout);
+                      daten.push(z);protokoll('ZEITSPUR-V1',z);
+                  }
+                  return r;
+              }
+              try {
+                  const r=einstiegsprobe(process.argv[3],process.env.RUNNER_TEMP,process.env.IPAD_ID,starten,
+                      x=>protokoll('EINSTIEG-STAND-V1',x));
+                  abgrenzen(r,daten);
+                  protokoll('EINSTIEG-V1',r);
+                  if (!r.bestanden) process.exitCode=1;
+              } catch {
+                  console.error('Unvollständige Messung oder abweichende Quellen');
+                  process.exitCode=2;
+              }
+          }
+          JS
+          node "$RUNNER_TEMP/zeitspur.cjs" "$werk/bildproben.cjs" --probe
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          alt=9e4e2c9e6958590b2e40f9ac9f19e5139db83521
+          git merge-base --is-ancestor "$alt" "$STAND"
+          dir="$RUNNER_TEMP/journal"
+          mkdir "$dir"
+          python -I -B - "$alt" "$dir" <<'PY'
+          from pathlib import Path
+          import subprocess, sys, re
+          ordner=Path(sys.argv[2])
+          ansicht=Path("produkt/App/Chnobel/Views")
+          def quelle(name, alt=False):
+              pfad=ansicht/(name+".swift")
+              if alt:
+                  return subprocess.check_output(["git","show",sys.argv[1]+":"+str(pfad)],text=True)
+              return pfad.read_text()
+          def kopf(alt):
+              s=quelle("LernreiseView",alt).split("private func sprachwiederholung(",1)[1].split("\n    }",1)[0]
+              vor=[z.strip().split(" = {",1)[0] for z in s.splitlines() if "let eintragen:" in z]
+              assert len(vor)==1 and s.count("eintragen: eintragen")==3
+              return vor[0]
+          def signaturen(name,alt=False):
+              return re.findall(r"let eintragen: [^\n]*\(Sprachjournal\.Inhalt\) -> Void",quelle(name,alt))
+          heft,=signaturen("SprachmittlungView")
+          assert [heft]==signaturen("SprachmittlungView",True) and "@MainActor " in heft
+          wort=signaturen("WortkartenView")
+          assert len(wort)==5 and all(z==heft for z in wort)
+          assert quelle("WortkartenView").count("eintragen: @escaping @MainActor (Sprachjournal.Inhalt) -> Void")==1
+          assert kopf(False)==heft and kopf(True)==heft.replace("@MainActor ","")
+          for alt in [False,True]:
+              grenze="struct Heft { "+heft+" }\n"
+              init="let heft = Heft(eintragen: eintragen)\nheft.eintragen(.probe)\n"
+              if not alt:
+                  for n,zeile in enumerate(wort):
+                      grenze+=f"struct Wort{n} {{ {zeile} }}\n"
+                      init+=f"Wort{n}(eintragen: eintragen).eintragen(.probe)\n"
+              swift="""enum Sprachjournal { enum Inhalt: Sendable { case probe } }
+          """+grenze+"""@MainActor final class Eintrag {
+              var zahl = 0
+              func melden() {
+                  """+kopf(alt)+""" = { _ in self.zahl += 1 }
+                  """+init+"""
+              }
+          }
+          @main struct Start {
+              @MainActor static func main() {
+                  let journal = Eintrag()
+                  journal.melden()
+                  precondition(journal.zahl == 6)
+              }
+          }
+          """
+              (ordner/("Alt.swift" if alt else "Neu.swift")).write_text(swift)
+          PY
+          kartenalt=ce2fbf6b8c062562d868cfa2231cf83ae62bb625
+          git merge-base --is-ancestor "$kartenalt" "$STAND"
+          python -I -B - "$kartenalt" "$dir" <<'PY'
+          from pathlib import Path
+          import subprocess, sys, re
+          ordner=Path(sys.argv[2])
+          kern=Path("produkt/Packages/Sources/TaskEngine")
+          dateien=sorted(kern.rglob("*.swift"))
+          assert len(dateien)==267
+          treffer={p.name:len(re.findall(r"\bCGRect\s*\(",p.read_text())) for p in dateien}
+          print("RECHTECKDATEIEN-V1",len(dateien),{p:n for p,n in treffer.items() if n})
+          pfad=kern/"Profilverwaltung.swift"
+          text=pfad.read_text()
+          assert set(re.findall(r"^import (\w+)",text,re.MULTILINE))=={"Foundation"}
+          assert "CGRect(origin: ursprung, size: grösse)" in text
+          assert not re.search(r"\bCGRect\s*\(\s*x\s*:",text)
+          alt=subprocess.check_output(["git","show",sys.argv[1]+":"+str(pfad)],text=True)
+          assert "CGRect(x: x, y: y, width: platz, height: zeile)" in alt
+          for name,quelltext in [("Raster",text),("AltRaster",alt)]:
+              raster=quelltext[quelltext.index("public enum Heftseite"):quelltext.index("public enum Heftroute")]
+              programm="""import Foundation
+          public struct CGRect {
+              public let origin: CGPoint
+              public let size: CGSize
+          }
+          """+raster+"""
+          @main struct Probe {
+              static func main() {
+                  for w in 280...1120 {
+                      for gross in [false, true] {
+                          let erg = Reisefelder.messen(.heft, breite: CGFloat(w), gross: gross, anzahl: 4) { i, _ in
+                              i == 3 ? 292 : 215
+                          }
+                          let n = gross || w < 488 ? 1 : w < 994 ? 2 : 4
+                          let breite = (CGFloat(w) - 18 * CGFloat(n - 1)) / CGFloat(n)
+                          precondition(erg.rahmen.count == 4)
+                          for (i, r) in erg.rahmen.enumerated() {
+                              precondition(r.origin.x == CGFloat(i % n) * (breite + 18))
+                              precondition(r.origin.y == CGFloat(i / n) * 233)
+                              precondition(r.size.width == breite)
+                              precondition(r.size.height == (i / n == 3 / n ? 292 : 215))
+                          }
+                      }
+                  }
+              }
+          }
+          """
+              (ordner/(name+".swift")).write_text(programm)
+          PY
+          bild=swift:6.2.1-noble@sha256:0e4716bd34384d22963a63afbdbc93be3129dfd0753185aa1ded27755abdcae8
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$dir:/probe:ro" -v "$PWD/produkt/App:/app:ro" -e HOME=/tmp --workdir /tmp "$bild" bash -eu -c '
+            set -o pipefail
+            flags=(-swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library)
+            swiftc "${flags[@]}" /probe/Neu.swift -o journal
+            ./journal
+            if swiftc "${flags[@]}" -typecheck /probe/Alt.swift >ablehnung 2>&1; then exit 1; fi
+            grep -E "error: converting non-Sendable function value to .*MainActor.*Sendable" ablehnung
+            swiftc "${flags[@]}" /probe/Raster.swift -o raster
+            ./raster
+            if swiftc "${flags[@]}" -typecheck /probe/AltRaster.swift >ablehnung 2>&1; then exit 1; fi
+            grep -F "CGRect(x: x, y: y, width: platz, height: zeile)" ablehnung
+            find /app -type f -name "*.swift" -print0 | xargs -0 -n 40 swiftc -frontend -parse -swift-version 6
+          '
+          test -z "$(git status --porcelain)"
+          echo "SPRACHJOURNAL-V1 1 5 6 1 $STAND"
+          echo "REISEFELDER-V1 267 841 2 4 1 $STAND"
+          echo "GERAETEQUELLEN-V1 112 $STAND"
