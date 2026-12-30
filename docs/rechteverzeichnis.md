@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
+
+[Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](lehrplan/belegfragen-4fe2e74.md)
+
+Die neuen Hilfetexte für Rechenaufträge, die Beschriftungen zum Lesen, die Suchvarianten und der Hinweis im Elternbericht stammen aus der Projektarbeit. Die Wiederholungsfragen verwenden die vorhandenen 120 Sachkarten mit ihren bisherigen Quellenangaben. Beim Vorlesen werden die vorhandenen Gerätefunktionen verwendet. Es kamen keine fremden Unterrichtsmaterialien oder Tondateien hinzu.
+
 ## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
 
 [Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](lehrplan/sprachtermine-9e4e2c9.md)

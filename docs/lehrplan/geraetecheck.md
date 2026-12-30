@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
+
+[Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](belegfragen-4fe2e74.md)
+
+Offene Prüfungen mit synthetischen Profilen in beiden Ausrichtungen, mit grosser Schrift, VoiceOver, Tastatur und ohne Netz.
+
+1. Beim Mond erst falsch wählen und die Rückmeldung lesen. Eine neue Wahl markieren, die Leserunde öffnen und schliessen. Die neue Wahl und die frühere Rückmeldung müssen erhalten bleiben. Vor Abschluss muss die Lesehilfe sichtbar sein.
+2. Beim Mars während des Vorlesens die Leserunde starten. Den Tonwechsel prüfen. Alle drei Aussagen aufdecken. Die drei Fragen in der angezeigten Reihenfolge bearbeiten. Jede Frage braucht einen eigenen Text und einen leeren Anfang. Die Ansage wechselt von «Text und Aussage» zu «Text und Frage». Nach der dritten Frage darf keine weitere Runde angeboten werden.
+3. Bei einer anderen Karte nur zur letzten Aussage einen Hinweis öffnen. Es folgt auf Wunsch genau eine Frage. Erneut öffnen und alle drei Aussagen ohne Hilfe lösen. Eine weitere Runde darf jetzt nicht angeboten werden.
+4. «Ist die Eins eine Primzahl?» und «Warum ist die 1 keine Primzahl?» mit den Eingaben −1 und 1,1 vergleichen. Beim Hausblatt «Zähle auf 10» und «Zähle auf, welche …» unterscheiden.
+5. Zwei Nachrichten in Luzern und eine in Bern vergleichen. Dieselbe Nachricht in Luzern nochmals bearbeiten. Den Sprachabschnitt des Elternberichts ein- und ausschalten. Nur der letzte Vergleich je Nachricht und Kanton darf einen Termin zeigen. Bei einem Rücksprung der Gerätezeit muss die Unsicherheit sichtbar sein.
+
 ## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
 
 [Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](sprachtermine-9e4e2c9.md)

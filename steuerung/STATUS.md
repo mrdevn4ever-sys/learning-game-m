@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
+
+[Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../docs/lehrplan/belegfragen-4fe2e74.md)
+
+Nach einer schwierigen Textstelle kann ein Kind gezielt mit einer Frage weiterüben. Der Elternbericht zeigt die Termine pro Nachricht. [2’279 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681538682/job/163036540277) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681743983/job/163037225796) bestanden. [Prüfung aller drei Vorgänger mit 112 bestandenen statischen Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683806738/job/163044007448). [Geräteprüfung für 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683928229) · Stand 05:06:47 UTC · pending.
+
+Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 4fe2e74 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
 
 [Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](../docs/lehrplan/sprachtermine-9e4e2c9.md)

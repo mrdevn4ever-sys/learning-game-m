@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
+
+[Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../lehrplan/belegfragen-4fe2e74.md)
+
+Die Leserunde hält die Auswahl der zu übenden Stellen, die Reihenfolge, Hilfen und Korrekturen nur während der geöffneten Übung im Arbeitsspeicher. Sie legt keine neuen Lernstandseinträge an. Ein Blick in den Text vor Abschluss bleibt als Hilfe der bestehenden Wissensaufgabe sichtbar.
+
+Die Wiederholungstermine im optionalen Sprachabschnitt entstehen beim Erstellen des Berichts aus dem vorhandenen Journal. Die letzte akzeptierte Schrittzeit dient der Prüfung auf Rücksprünge. Bei einem unklaren Verlauf bleibt der Termin offen. Das Datum kann beim bereits vorhandenen Weitergeben des Berichts mitgelesen werden. Es gibt keinen neuen Übertragungsweg.
+
 ## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
 
 [Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](../lehrplan/sprachtermine-9e4e2c9.md)

@@ -1,0 +1,1048 @@
+{
+  "produkt": "4fe2e7495cb2513c1172bddd25753c5f31f1d424",
+  "baum": "f0c37319ee60751774dbea4cd59210f9aed439e2",
+  "inventar": "591256c8b99d9f9afb976d41827c26f08bf84bd4b0432f0623eb69fc49bc3d5d",
+  "werkzeuge": "8116fe4bf60efc9f914da59b397d093acb632b2b",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681538682/job/163036540277",
+      "tests": 2279,
+      "suiten": 198,
+      "neueTests": {
+        "produkt/Packages/Tests/TaskEngineTests/ElternberichtTests.swift": [
+          "posttermineGehoerenZurLetztenNachrichtJeKantonUndPosition",
+          "uhrwechselMachtPostterminOffenBisZumNeuenVergleich",
+          "keinPostterminBeiFehlenderOderNichtDarstellbarerZeit",
+          "postberichtNachNeustartOhneRohtextUndNurImSprachteil"
+        ],
+        "produkt/Packages/Tests/TaskEngineTests/HausblattTests.swift": [
+          "trennbareVerbenVorNebensatzUndInAufzaehlungen",
+          "zahlenUndAndereVerbenHabenEigeneZusaetze",
+          "rechenauftraegeBietenEineHilfeOhneAutomatischeWahl"
+        ],
+        "produkt/Packages/Tests/TaskEngineTests/IndirekteFragenTests.swift": [
+          "einsAlsZifferImNebensatzUndAufDemHausblatt",
+          "vermutungZurEinsBleibtAmGegenbeleg",
+          "keineVerwechslungMitVorzeichenZahlenteilOderZweiterFrage",
+          "gemischtePrimzahlfrageBehaeltSchutzVorBeleg"
+        ],
+        "produkt/Packages/Tests/TaskEngineTests/QuellenwegTests.swift": [
+          "achtMusterAusHinweisKorrekturUndAufdeckenJeLesekarte",
+          "rueckfrageNachVergleichssatzMitGegenbelegUndOffenerFrage",
+          "leserundeBleibtBeiDerKarteUndWertetDenVersuchNichtUm"
+        ]
+      }
+    },
+    "testflight": {
+      "stand": "4fe2e7495cb2513c1172bddd25753c5f31f1d424",
+      "anzahl": 38,
+      "davonAntworten": 12,
+      "künstlich": true,
+      "plattform": "Linux",
+      "befehl": "python3 -I -B -m unittest discover -v -s steuerung/werkzeuge/lernreise/testflight",
+      "signiert": false,
+      "hochgeladen": false,
+      "freigabe": false,
+      "datum": "2026-12-30T04:48:32.753Z"
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681538682/job/163036540248",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681538682/job/163036540277",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681743983/job/163037225796",
+      "werkzeugtests": 118,
+      "nativ": 54,
+      "ui": 264,
+      "appleGesamtlaufAusgeführt": false,
+      "einstieg": {
+        "einzelproben": 9,
+        "simulationsläufe": 62
+      },
+      "modell": {
+        "proben": 15,
+        "vorlagenstellen": 14,
+        "bashPrüfungen": 73,
+        "shellversuche": 4,
+        "inventar": "synthetisch",
+        "appleAusgeführt": false
+      }
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681743983/job/163037226120",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681743983/job/163037225796",
+      "bezug": "auftragsabgleich-4fe2e74.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false,
+      "stufen": {
+        "teilbezug": 63,
+        "themen": [
+          {
+            "bezug": "bne-3-praxis-v1",
+            "titel": "Die Karte mit der Papiereule",
+            "bezugsart": "thematisch",
+            "LU": [
+              "LU-BNE"
+            ],
+            "BE": [
+              "BE-BNE"
+            ]
+          }
+        ]
+      }
+    },
+    "bedienung": {
+      "nurQuellprüfung": true,
+      "ausgeführt": false,
+      "kennungen": [
+        "testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+        "testNeuesWissenMitBelegLesefensterUndThemenwechsel"
+      ]
+    },
+    "leserunde": {
+      "karten": 120,
+      "musterJeKarte": 8,
+      "überprüfteFolgen": 960,
+      "lesefragen": 360,
+      "eigenerSpeicher": false
+    },
+    "hausblatt": {
+      "auftragswörter": 14,
+      "beispiele": 28
+    },
+    "primzahl": {
+      "karte": "zahlreihe-primzahl",
+      "erklärung": "warum",
+      "beleg": "widerspricht",
+      "keineFreieAntwort": true
+    },
+    "bericht": {
+      "sprache": "Wiedervorlage je Kanton, Serie und Position",
+      "zeitbezug": "letzter akzeptierter Schritt",
+      "gerätesichtGeprüft": false
+    },
+    "gerätequellen": {
+      "produkt": "4fe2e7495cb2513c1172bddd25753c5f31f1d424",
+      "anzahl": 112,
+      "vorlagen": 2,
+      "kurzerVerlauf": false,
+      "vollständigerVerlauf": true,
+      "lokal": {
+        "gitProben": 8,
+        "gegenproben": 4
+      },
+      "werkzeuge": 16,
+      "gerätedaten": 11,
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683806738/job/163044007448",
+      "plattform": "Linux",
+      "signiert": false,
+      "freigabe": false,
+      "erstlauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52681802263/job/163037421955",
+      "quellen": [
+        "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+        "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+        "2f419ac99bf06232ad1492ab36e2a8d35fc1845a"
+      ],
+      "zeitspur": {
+        "fälle": 9,
+        "grenze": 600000,
+        "nachmessungBis": 900000,
+        "gerätefensterMinuten": 55,
+        "nachfristBestanden": false
+      }
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+      "werkzeuge": "c3e0ba87d38e32d7e778a261291a167fbfb70889",
+      "architektur": "Apple Silicon",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606",
+      "stand": {
+        "id": 52668224606,
+        "zeit": "2026-12-30T05:05:35.986Z",
+        "sha": "0f282b89b95ba11375913f7ac8f6f6289154b0a4",
+        "status": "completed",
+        "ergebnis": "failure",
+        "job": 162992838338,
+        "jobStatus": "completed",
+        "jobErgebnis": "cancelled",
+        "zugeteilt": false,
+        "schritt": null,
+        "schritte": [],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+      "werkzeuge": "c3e0ba87d38e32d7e778a261291a167fbfb70889",
+      "architektur": "Intel",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744",
+      "stand": {
+        "id": 52668499744,
+        "zeit": "2026-12-30T05:05:36.846Z",
+        "sha": "6a43ea382f173b4e2f25e7e0aa5b19f7c7006d48",
+        "status": "completed",
+        "ergebnis": "failure",
+        "job": 162993748716,
+        "jobStatus": "completed",
+        "jobErgebnis": "failure",
+        "zugeteilt": true,
+        "schritt": null,
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Vollständiges Inventar binden und iPad vorbereiten",
+            "completed",
+            "success"
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "completed",
+            "failure"
+          ],
+          [
+            "Release-Einstellungen und Gegenproben für den Gerätebuild",
+            "completed",
+            "failure"
+          ],
+          [
+            "Gerätebuild ohne Signatur für iPadOS prüfen",
+            "completed",
+            "failure"
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "skipped"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Complete job",
+            "completed",
+            "success"
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false,
+      "einstieg": {
+        "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+        "resultate": [
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          }
+        ],
+        "bestanden": false,
+        "freigabe": false
+      }
+    },
+    {
+      "produkt": "8a865651a524e8ba8eb185ade011ebae116255c7",
+      "werkzeuge": "d4f23d0d6deddc35ab92375f5c9e5e294fe18765",
+      "architektur": "Intel",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253",
+      "stand": {
+        "id": 52672164253,
+        "zeit": "2026-12-30T05:05:37.955Z",
+        "sha": "1b5599655380240fd5bc7a219600395ba96aa3f7",
+        "status": "in_progress",
+        "ergebnis": null,
+        "job": 163043113791,
+        "jobStatus": "in_progress",
+        "jobErgebnis": null,
+        "zugeteilt": true,
+        "schritt": "iPad-Simulator starten und Testprojekt bauen",
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Inventar, Xcode und iPad-Projekt prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "iPad-Simulator starten und Testprojekt bauen",
+            "in_progress",
+            null
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "pending",
+            null
+          ],
+          [
+            "Release-Einstellungen und Gegenproben für den Gerätebuild",
+            "pending",
+            null
+          ],
+          [
+            "Gerätebuild ohne Signatur für iPadOS prüfen",
+            "pending",
+            null
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "8454ea7da93c004d6a6812c7a712dc3f2cb1be8d",
+      "werkzeuge": "58b4e07102890ac56d0967fd8abc70c662221ee1",
+      "architektur": "Apple Silicon",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660",
+      "stand": {
+        "id": 52677180660,
+        "zeit": "2026-12-30T05:05:38.826Z",
+        "sha": "79e8fcf569f22534c40d28c95697920683b807a3",
+        "status": "in_progress",
+        "ergebnis": null,
+        "job": 163022243137,
+        "jobStatus": "in_progress",
+        "jobErgebnis": null,
+        "zugeteilt": true,
+        "schritt": "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Vollständiges Inventar binden und iPad vorbereiten",
+            "completed",
+            "success"
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "in_progress",
+            null
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "9e4e2c9e6958590b2e40f9ac9f19e5139db83521",
+      "werkzeuge": "347aab0efd2bdc3367e20d2ffbcc2efd70eaaa89",
+      "architektur": "Apple Silicon",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52680196858",
+      "stand": {
+        "id": 52680196858,
+        "zeit": "2026-12-30T05:05:39.586Z",
+        "sha": "5c73719d2a1e07036529f60bf3fa15a9fadf1b02",
+        "status": "pending",
+        "ergebnis": null,
+        "job": null,
+        "jobStatus": null,
+        "jobErgebnis": null,
+        "zugeteilt": false,
+        "schritt": null,
+        "schritte": [],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    }
+  ],
+  "hauptzweig": {
+    "zeit": "2026-12-30T05:05:25.146Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T01:32:42.097Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ]
+    }
+  },
+  "gerätetest": {
+    "status": "Vorlage geprüft, kein Lauf gestartet",
+    "alsBestandenGezählt": false
+  },
+  "gerätevergleich": {
+    "id": 52683928229,
+    "zeit": "2026-12-30T05:06:47.637Z",
+    "sha": "1daa38db28eb35fae79864162dec657bd8e511ab",
+    "status": "pending",
+    "ergebnis": null,
+    "job": null,
+    "jobStatus": null,
+    "jobErgebnis": null,
+    "zugeteilt": false,
+    "schritt": null,
+    "schritte": [],
+    "alsBestandenGezählt": false,
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683928229",
+    "freigabe": false
+  },
+  "frühereGeräteprobe": {
+    "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+    "job": 162993748716,
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744/job/162993748716",
+    "zeit": "2026-12-30T05:02:51.537Z",
+    "vorläufig": false,
+    "schritte": [
+      "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+      "Release-Einstellungen und Gegenproben für den Gerätebuild",
+      "Gerätebuild ohne Signatur für iPadOS prüfen"
+    ],
+    "befund": "Vier von neun Eingabeproben bestanden. Die Fälle 2 bis 6 endeten nach 600 bis 602 Sekunden beim Xcode-Aufruf ohne ausgewertetes Resultat. Vier erreichten die Marke «offen», die freie Skizze erreichte «bereit». Die Messung belegt keine konkrete fehlerhafte Taste. Der Git-Vergleich scheiterte vor dem ersten Test am fehlenden Stand `2f419ac`. Der unsignierte Gerätebuild wurde nach 24 Minuten abgebrochen.",
+    "zeiten": [
+      {
+        "position": 1,
+        "ms": 110350,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": null
+      },
+      {
+        "position": 2,
+        "ms": 601951,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 3,
+        "ms": 600502,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 4,
+        "ms": 600872,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "bereit"
+      },
+      {
+        "position": 5,
+        "ms": 601029,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 6,
+        "ms": 600555,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 7,
+        "ms": 557174,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 8,
+        "ms": 57786,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": null
+      },
+      {
+        "position": 9,
+        "ms": 60789,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": null
+      }
+    ],
+    "fehlendesObjekt": "2f419ac99bf06232ad1492ab36e2a8d35fc1845a",
+    "gerätelimitMinuten": 24,
+    "vorlaufBetrieb": {
+      "produkt": "5ce61a66245d4680a2e964c5b211b7d4fd41dc84",
+      "bericht": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52646110274/job/163017074447",
+      "betrieb": {
+        "fehlgeschlagen": [
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeStartBisLernreise",
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel"
+        ],
+        "messung": null,
+        "arbeitsspeicher": null,
+        "fehler": [
+          {
+            "fall": 2,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen",
+            "stelle": {
+              "zeile": 682,
+              "prüfschritt": "Lernreise beim Start bedienen"
+            }
+          },
+          {
+            "fall": 3,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen",
+            "stelle": {
+              "zeile": 705,
+              "prüfschritt": "Lernreise vor dem Wegwechsel bedienen"
+            }
+          }
+        ],
+        "startzeiten": null,
+        "wechselBegonnen": false,
+        "wechselBeendet": false,
+        "wechsel": false,
+        "diagnoseOK": false,
+        "freigabe": false
+      },
+      "bedienung": {
+        "produkt": "5ce61a66245d4680a2e964c5b211b7d4fd41dc84",
+        "resultate": [
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testBildhilfeStartOhneTonUndWiederkehr",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              540
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              540
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              2035
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              6111
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testRechenwaageImHausblattMitGegenprobe",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibstartWaehltZahlUndWechseltZuTasten",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibstartVerwirftProbeUndSchuetztEntwurf",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testZaehlbilderVergleichenUndErneutProbieren",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreiePlaetzeBleibenNachDerWahlPruefbar",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testHausKurzaufgabeMitFachwechselUndFrischemBlatt",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          }
+        ],
+        "bestanden": false,
+        "freigabe": false
+      },
+      "stellen": [
+        [
+          "ChnobelUITests/ReiseheftUITests/testBildhilfeStartOhneTonUndWiederkehr",
+          540,
+          "XCTAssertTrue(bereit.waitForExistence(timeout: 20))"
+        ],
+        [
+          "ChnobelUITests/ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe",
+          540,
+          "XCTAssertTrue(bereit.waitForExistence(timeout: 20))"
+        ],
+        [
+          "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          2035,
+          "tippe(\"station-schreiben\", app)"
+        ],
+        [
+          "ChnobelUITests/LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil",
+          6111,
+          "tippe(\"weiterlernen\", app)"
+        ],
+        [
+          "ChnobelUITests/LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch",
+          338,
+          "return XCTFail(\"Startansicht ohne Profilknopf\")"
+        ]
+      ],
+      "keinBelegFürAktuellenStand": true,
+      "freigabe": false
+    }
+  }
+}

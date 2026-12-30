@@ -1,5 +1,13 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
+
+[Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../../../../docs/lehrplan/belegfragen-4fe2e74.md)
+
+[Prüfwerkzeuge 8116fe4](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8116fe4bf60efc9f914da59b397d093acb632b2b) · [Aufteilung](../../../../docs/lehrplan/ipadfolgen-4fe2e74.json)
+
+Die Vorlagen [iPad](vorlagen/ipad-4fe2e74.yml), [Messung](vorlagen/mess-4fe2e74.yml), [Einstieg](vorlagen/start-4fe2e74.yml) und [Gerät](vorlagen/geraet-4fe2e74.yml) prüfen dasselbe Produkt. Die Geräteauswahl wurde mit 15 Prüfungen und 73 Shell-Prüfungen an synthetischen Inventaren kontrolliert. Für die Prüfung des Verlaufs in diesem Ordner `python3 -I -B verlauf.py vorlagen/geraet-4fe2e74.yml vorlagen/ipad-4fe2e74.yml` ausführen. [Prüfung aller drei Vorgänger mit 112 bestandenen statischen Tests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683806738/job/163044007448). [Geräteprüfung für 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683928229) · Stand 05:06:47 UTC · pending.
+
 ## Sprachnachrichten wiederholen und Satzbau fortsetzen · 30. Dezember 2026
 
 [Produkt 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/commit/9e4e2c9e6958590b2e40f9ac9f19e5139db83521) · [Prüfergebnisse](../../../../docs/lehrplan/sprachtermine-9e4e2c9.md)
