@@ -7,9 +7,9 @@ from pathlib import Path
 from produkt.werkzeuge.ci.phase0_evidence import expected_rows
 from produkt.werkzeuge.ci.phase0_snapshot import inventory
 
-STAND = "93e45caf1898090563ce6a43c07a2fe17a315161"
-INVENTAR = "e5c36e365f54d8c2df673d6c3db32979091eb0ec05cbc750bfd9d635f9f896e5"
-ANZAHL = {"packages": 2132, "swiftdata": 54, "ui": 252}
+STAND = "350fcbae1007ca2203aa36702b1cfc3559a42e21"
+INVENTAR = "eb18fb63910bd805e65d7dcd1bea0c164b17b23574d414d388aceb2c57ae4938"
+ANZAHL = {"packages": 2140, "swiftdata": 54, "ui": 254}
 BISHER = 9
 FOLGEN = BISHER + 2
 GRUPPEN = ("swiftdata", "ui")
@@ -84,6 +84,10 @@ RECHENWAAGE = (
 SCHREIBSTART = (
     "ChnobelUITests.LernmaterialUITests.testSchreibstartWaehltZahlUndWechseltZuTasten",
     "ChnobelUITests.LernmaterialUITests.testSchreibstartVerwirftProbeUndSchuetztEntwurf",
+)
+ZAEHLBILDER = (
+    "ChnobelUITests.LernmaterialUITests.testZaehlbilderVergleichenUndErneutProbieren",
+    "ChnobelUITests.LernmaterialUITests.testFreiePlaetzeBleibenNachDerWahlPruefbar",
 )
 HEFTSTART = (
     "ChnobelTests.Phase0StoreTests.reservierungVorErsterZeile",
@@ -229,8 +233,12 @@ def verteilen(daten):
     verlange(len(SCHREIBSTART) == len(set(SCHREIBSTART)) == 2
              and Counter(r["id"] for r in schreibstart) == Counter(SCHREIBSTART),
              "Schreibstart unvollständig oder doppelt")
+    bilder = [r for r in soll["ui"] if r["id"] in ZAEHLBILDER]
+    verlange(len(ZAEHLBILDER) == len(set(ZAEHLBILDER)) == 2
+             and Counter(r["id"] for r in bilder) == Counter(ZAEHLBILDER),
+             "Zählbilder unvollständig oder doppelt")
     gebundene_ui = (sonder + zusatz + leseproben + rechenproben + lektionen + beispiele
-                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart)
+                    + praxis + schreibweisen + bildhilfen + rechenstart + waage + schreibstart + bilder)
     bloecke = [sonder] + [[r] for r in soll["ui"] if r not in gebundene_ui]
     def rang(block):
         return (-sum(gewicht(r["id"]) for r in block), block[0]["id"])
@@ -258,7 +266,7 @@ def verteilen(daten):
     # früherer Fehler bleiben auch bei gleichen Methodennamen disjunkt.
     grenze = (ANZAHL["ui"] - len(RECHENWEGE) - len(LEKTIONSWEGE) - len(VERGLEICHE) - len(NACHRICHTEN)
               - len(SCHREIBWEISEN) - len(BILDHILFEN) - len(RECHENSTART) - len(RECHENWAAGE)
-              - len(SCHREIBSTART) + BISHER - 1) // BISHER
+              - len(SCHREIBSTART) - len(ZAEHLBILDER) + BISHER - 1) // BISHER
     for block in sorted(bloecke, key=lambda b: (kategorie(b), rang(b))):
         heikel = kategorie(block) < 4
         platz = [i for i in range(BISHER) if len(folgen[i]["ui"]) + len(block) <= grenze]
@@ -313,6 +321,10 @@ def verteilen(daten):
     for i, name in enumerate(SCHREIBSTART, BISHER):
         verlange(len(folgen[i]["ui"]) == 17, "Bisherige Belegung vor dem Schreibstart")
         folgen[i]["ui"].append(next(r for r in schreibstart if r["id"] == name))
+    # Die bisherigen 306 Fälle bleiben in derselben Folge.
+    for i, name in enumerate(ZAEHLBILDER, BISHER):
+        verlange(len(folgen[i]["ui"]) == 18, "Bisherige Belegung vor den Zählbildern")
+        folgen[i]["ui"].append(next(r for r in bilder if r["id"] == name))
     verlange(all(14 <= len(f["ui"]) <= 24 and 4 <= len(f["swiftdata"]) <= 13 for f in folgen),
              "Grösse der Diagnosegruppen")
     verlange(len(folgen) == FOLGEN, "Falsche Gruppenzahl")
@@ -330,8 +342,8 @@ def filterliste(folge):
         zeilen = expected_rows(folge[g])
         if g == "ui":
             # Die Definitionen bleiben nach Kennung sortiert. Nur der Filter hängt
-            # den Schreibstart an die unveränderte Reihenfolge der bisherigen Fälle.
-            nachrang = {name: rang for rang, paar in enumerate((RECHENSTART, RECHENWAAGE, SCHREIBSTART), 1)
+            # die Zählbilder an die unveränderte Reihenfolge der bisherigen Fälle.
+            nachrang = {name: rang for rang, paar in enumerate((RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER), 1)
                         for name in paar}
             zeilen = sorted(zeilen, key=lambda r: nachrang.get(r["id"], 0))
         if g == "swiftdata" and all(not r["suite"] for r in zeilen):

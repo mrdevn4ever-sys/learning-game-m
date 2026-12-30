@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
 const { ausführen, proben, prüfen } = require('./bildproben.cjs');
 const { untersuchen } = require('./simulator.cjs');
 const sha = '6'.repeat(40), ziel = '33333333-4444-5555-6666-111111111111';
@@ -9,12 +10,32 @@ const status = { result: 'Passed', totalTestCount: 1, passedTests: 1, failedTest
 const baum = (id, children = []) => ({ testNodes: [
     { nodeType: 'Test Case', nodeIdentifier: id, result: 'Passed', children }
 ] });
-assert.equal(new Set(proben).size, 9);
+assert.deepEqual(proben, [
+    'ReiseheftUITests/testBildhilfeStartOhneTonUndWiederkehr',
+    'ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe',
+    'LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben',
+    'LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung',
+    'LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe',
+    'LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil',
+    'LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf',
+    'LernmaterialUITests/testRechenwaageImHausblattMitGegenprobe',
+    'LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch',
+    'LernmaterialUITests/testSchreibstartWaehltZahlUndWechseltZuTasten',
+    'LernmaterialUITests/testSchreibstartVerwirftProbeUndSchuetztEntwurf',
+    'LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern',
+    'LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch',
+    'LernmaterialUITests/testZaehlbilderVergleichenUndErneutProbieren',
+    'LernmaterialUITests/testFreiePlaetzeBleibenNachDerWahlPruefbar'
+].map(id => 'ChnobelUITests/' + id));
+assert.equal(new Set(proben).size, 15);
+for (const i of [-1, 1.5, 15, '9', null]) assert.equal(prüfen(i, 0, status, baum(proben[0])), false);
 for (const [i, id] of proben.entries()) {
     const t = baum(id);
     assert.equal(prüfen(i, 0, status, t), true);
     assert.equal(untersuchen(id, 0, status, t), false);
-    assert.equal(prüfen((i + 1) % 9, 0, status, t), false);
+    for (const j of proben.keys()) {
+        if (j !== i) assert.equal(prüfen(j, 0, status, t), false);
+    }
     assert.equal(prüfen(i, 65, status, t), false);
     assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Runtime Warning' }])), false);
     assert.equal(prüfen(i, 0, status, baum(id, [{ nodeType: 'Issue', result: 'Passed' }])), false);
@@ -26,7 +47,22 @@ for (const [i, id] of proben.entries()) {
         assert.equal(prüfen(i, 0, { ...status, ...z }, t), false);
     }
 }
+const reise = readFileSync('produkt/App/ChnobelUITests/LernreiseUITests.swift', 'utf8').split(/\r?\n/);
+const start = reise.findIndex(s => s.includes('func prüfeReiseheftStart()')) + 1;
+const profil = reise.findIndex(s => s.includes('XCTFail("Startansicht ohne Profilknopf")')) + 1;
+const laden = reise.findIndex(s => s.includes('XCTFail("Lokales Reiseheft meldet einen Ladefehler")')) + 1;
+assert.ok(start > 0 && start < profil && profil < laden);
+
+function fehlermeldung(nr, ort, datei, suite, name) {
+    const [, klasse, test] = proben[nr].split('/');
+    return '/Privat/produkt/App/ChnobelUITests/' + (datei ?? klasse) + '.swift:' + ort +
+        ':17: error: -[ChnobelUITests.' + (suite ?? klasse) + ' ' + (name ?? test) +
+        '] : PRIVAT ' + ziel + ' synthetischer Profiltext';
+}
+
+let läufe = 0;
 function lauf(störung) {
+    läufe++;
     const aufrufe = [];
     let nummer = -1, stand = 0;
     const ergebnis = ausführen(sha, '/tmp/bildprobe-synthetisch', ziel, (cmd, args) => {
@@ -39,6 +75,30 @@ function lauf(störung) {
             nummer++;
             aufrufe.push(args.filter(a => a.startsWith('-only-testing:')));
             assert.equal(args.at(-1), 'test-without-building');
+            if (nummer >= 9 && störung === 'Einzelfall' + nummer) {
+                const fehler = fehlermeldung(nummer, 67);
+                return { status: 65, stdout: fehler, stderr: fehler + '\r\n' + fehlermeldung(nummer, 22) };
+            }
+            if (nummer === 9) {
+                const reisedatei = 'LernreiseUITests';
+                const ort = fehlermeldung(9, profil, reisedatei);
+                if (störung === 'Start') return { status: 0, stderr: ort };
+                if (störung === 'Beide') return {
+                    status: 65, stdout: fehlermeldung(9, 111) + '\n' + fehlermeldung(9, laden, reisedatei),
+                    stderr: ort + '\n' + ort
+                };
+                const unklar = {
+                    AndereSuite: fehlermeldung(9, profil, reisedatei, reisedatei),
+                    AndereMethode: fehlermeldung(9, profil, reisedatei, undefined, 'testPRIVAT'),
+                    AndereDatei: fehlermeldung(9, profil, 'Privat'),
+                    FalscheStelle: fehlermeldung(9, start, reisedatei),
+                    Ausserhalb: fehlermeldung(9, reise.length + 1, reisedatei),
+                    ZeileNull: fehlermeldung(9, 0),
+                    Gemischt: ort + '\n' + fehlermeldung(9, 999999),
+                    OhnePfad: ort.substring(ort.indexOf('error:'))
+                };
+                if (Object.hasOwn(unklar, störung)) return { status: 0, stdout: unklar[störung] };
+            }
             if ([5, 6, 7, 8].includes(nummer) && störung === 'Rechnung' + nummer) {
                 return { status: 65, stdout: '/Privat/produkt/App/ChnobelUITests/LernmaterialUITests.swift:5816: error: -[ChnobelUITests.LernmaterialUITests ' +
                     proben[nummer].split('/')[2] + '] : PRIVAT ' + ziel };
@@ -66,7 +126,9 @@ function lauf(störung) {
     });
     assert.deepEqual(aufrufe, proben.map(id => ['-only-testing:' + id]));
     assert.equal(stand, 2);
-    assert.doesNotMatch(JSON.stringify(ergebnis), /PRIVAT|Privat|33333333-/);
+    assert.equal(ergebnis.resultate.length, 15);
+    assert.deepEqual(ergebnis.resultate.map(e => e.fall), proben);
+    assert.doesNotMatch(JSON.stringify(ergebnis), /PRIVAT|Privat|33333333-|Profiltext|\.swift|\/tmp\/|\.xcresult/);
     assert.equal(ergebnis.freigabe, false);
     return ergebnis;
 }
@@ -74,13 +136,13 @@ assert.equal(lauf('').bestanden, true);
 for (const grund of ['Abbruch', 'Fehler', 'Widerspruch', 'Daten']) {
     const r = lauf(grund);
     assert.equal(r.bestanden, false);
-    assert.deepEqual(r.resultate.map(e => e.bestanden), [true, false, true, true, true, true, true, true, true]);
+    assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== 1));
     if (grund === 'Fehler') assert.deepEqual(r.resultate[1].zeilen, [601]);
 }
 assert.throws(() => lauf('Quelle'), /Quelle/);
 const mond = lauf('Mond');
 assert.equal(mond.bestanden, false);
-assert.deepEqual(mond.resultate.map(e => e.bestanden), [true, true, true, true, false, true, true, true, true]);
+assert.deepEqual(mond.resultate.map(e => e.bestanden), proben.map((_, i) => i !== 4));
 assert.deepEqual(mond.resultate[4].zeilen, [1665]);
 for (const nr of [5, 6, 7, 8]) {
     const rechnung = lauf('Rechnung' + nr);
@@ -94,4 +156,26 @@ for (const grund of ['Laufzeitwarnung', 'Unterknoten im Testfall']) {
     assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== 7));
     assert.equal(r.resultate[7].baumhinweis, grund);
 }
-console.log('BILDPROBEN-TEST-V5 9 13');
+for (const nr of [9, 10, 11, 12, 13, 14]) {
+    const r = lauf('Einzelfall' + nr);
+    assert.equal(r.bestanden, false);
+    assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== nr));
+    assert.deepEqual(r.resultate[nr].zeilen, [22, 67]);
+}
+for (const grund of ['Start', 'Beide', 'AndereSuite', 'AndereMethode', 'AndereDatei', 'FalscheStelle',
+    'Ausserhalb', 'ZeileNull', 'Gemischt', 'OhnePfad']) {
+    const r = lauf(grund);
+    assert.equal(r.bestanden, false);
+    assert.deepEqual(r.resultate.map(e => e.bestanden), proben.map((_, i) => i !== 9));
+    const e = r.resultate[9];
+    assert.deepEqual(e.zeilen, grund === 'Beide' ? [111] : []);
+    if (grund === 'Start' || grund === 'Beide') {
+        assert.deepEqual(e.startzeilen, grund === 'Beide' ? [profil, laden] : [profil]);
+        assert.equal(e.zuordnungUnklar, undefined);
+    } else {
+        assert.equal(e.zuordnungUnklar, true);
+        assert.equal(e.startzeilen, undefined);
+    }
+}
+assert.equal(läufe, 29);
+console.log('BILDPROBEN-TEST-V6', proben.length, läufe);

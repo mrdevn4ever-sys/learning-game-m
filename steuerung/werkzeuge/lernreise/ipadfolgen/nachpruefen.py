@@ -3,7 +3,7 @@ from collections import Counter
 import hashlib
 import json
 
-from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, RECHENSTART, RECHENWAAGE, SCHREIBSTART, NACHRICHTEN, TONPROBEN, HEFTSTART, kennzahlen, verteilen, inventory, verlange
+from plan import BERICHTE, FALLFRAGE, GRUPPEN, NACHLESEN, RECHENWEGE, LEKTIONSWEGE, VERGLEICHE, SCHREIBWEISEN, BILDHILFEN, RECHENSTART, RECHENWAAGE, SCHREIBSTART, ZAEHLBILDER, NACHRICHTEN, TONPROBEN, HEFTSTART, kennzahlen, verteilen, inventory, verlange
 
 
 def lesen():
@@ -19,7 +19,7 @@ def zuordnen(folgen, daten):
                 for art in GRUPPEN for z in g[art]["definitions"]]
     zusatz = (3, "ui", FALLFRAGE)
     aktuell = {(i, "ui", n) for i, n in enumerate(NACHLESEN, 1)}
-    verlange(len(einträge) == len({z[2] for z in einträge}) == 306 and zusatz in einträge,
+    verlange(len(einträge) == len({z[2] for z in einträge}) == 308 and zusatz in einträge,
              "Andere Zuordnung der Fallfrage")
     verlange(len(aktuell) == 3 and aktuell <= set(einträge), "Andere Gruppe der Leseübungen")
     neu = {(i, "ui", n) for i, n in enumerate(RECHENWEGE, 4)}
@@ -41,8 +41,10 @@ def zuordnen(folgen, daten):
     verlange(len(waage) == 2 and waage <= set(einträge), "Andere Gruppe der Rechenwaage")
     schreibstart = {(i, "ui", n) for i, n in enumerate(SCHREIBSTART, 10)}
     verlange(len(schreibstart) == 2 and schreibstart <= set(einträge), "Andere Gruppe beim Schreibstart")
-    # Diese 57 Methoden haben keine Einträge in den historischen Messungen.
-    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis - schrift - bildhilfen - rechenstart - waage - schreibstart
+    bilder = {(i, "ui", n) for i, n in enumerate(ZAEHLBILDER, 10)}
+    verlange(len(bilder) == 2 and bilder <= set(einträge), "Andere Gruppe der Zählbilder")
+    # Diese 59 Methoden haben keine Einträge in den historischen Messungen.
+    alle = set(einträge) - {zusatz} - aktuell - neu - lektionen - beispiele - praxis - schrift - bildhilfen - rechenstart - waage - schreibstart - bilder
     vorher = [(z["folge"], z["art"], z["id"]) for z in daten["zuordnung"]["alle"]]
     verlange(len(alle) == len(vorher) == 249 and alle == set(vorher)
              and len({zeile[2] for zeile in alle}) == 249, "Anderer Geräteplan")

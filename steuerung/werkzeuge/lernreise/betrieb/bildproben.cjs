@@ -1,6 +1,6 @@
 'use strict';
 
-// Neun einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
+// Fünfzehn einzeln ausgeführte Testfälle am selben Build wie die Betriebsprobe.
 // Ausgabe ohne Gerätemerkmale, Textinhalte, Pfade oder Xcode-Rohprotokoll.
 const { einzeltest } = require('./simulator.cjs');
 const { existsSync, readFileSync } = require('node:fs');
@@ -16,7 +16,13 @@ const proben = [
     'LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil',
     'LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf',
     'LernmaterialUITests/testRechenwaageImHausblattMitGegenprobe',
-    'LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch'
+    'LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch',
+    'LernmaterialUITests/testSchreibstartWaehltZahlUndWechseltZuTasten',
+    'LernmaterialUITests/testSchreibstartVerwirftProbeUndSchuetztEntwurf',
+    'LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern',
+    'LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch',
+    'LernmaterialUITests/testZaehlbilderVergleichenUndErneutProbieren',
+    'LernmaterialUITests/testFreiePlaetzeBleibenNachDerWahlPruefbar'
 ].map(t => 'ChnobelUITests/' + t);
 
 // Gleiche Grenze wie im vollständigen iPad-Abgleich. Kinder eines
@@ -47,20 +53,49 @@ function prüfen(nr, code, status, baum) {
     }
 }
 
-function zeilen(fall, lauf, datei) {
+// Ein Fehler im gemeinsamen Starthelfer nennt die Datei des Helfers,
+// aber die Suite und Methode des Aufrufers. Nur die eigenen Prüfstellen
+// aus der gebundenen Quelle zulassen, unabhängig von Zeilenverschiebungen.
+function startstellen(datei) {
+    const beginn = datei.findIndex(s => s.trim() === '@MainActor func prüfeReiseheftStart() {');
+    if (beginn < 0) return new Set();
+    const stellen = new Set();
+    for (let i = beginn + 1; i < datei.length; i++) {
+        if (datei[i] === '    }') return stellen;
+        if (/^\s*(?:return )?XCT(?:Fail|AssertTrue)\(/.test(datei[i])) stellen.add(i + 1);
+    }
+    return new Set();
+}
+
+function fehlerorte(fall, lauf, datei, start) {
     const [, suite, name] = fall.split('/');
     const stellen = new Set();
+    const helfer = new Set();
+    let unklar = false;
     for (const strom of [lauf.stdout, lauf.stderr]) {
         if (typeof strom !== 'string') continue;
         for (const s of strom.split(/\r?\n/)) {
+            if (!s.includes('error: -[ChnobelUITests.')) continue;
             const m = /(?:^|\/)produkt\/App\/ChnobelUITests\/(\w+)\.swift:(\d{1,5})(?::\d+)?: error: -\[ChnobelUITests\.(\w+) (\w+)\] :/.exec(s);
-            if (!m) continue;
+            if (!m || m[3] !== suite || m[4] !== name) {
+                unklar = true;
+                continue;
+            }
             const nr = Number(m[2]);
-            if (m[1] !== suite || m[3] !== suite || m[4] !== name || nr < 1 || nr > datei.length) return [];
-            stellen.add(nr);
+            if (m[1] === suite && nr > 0 && nr <= datei.length) stellen.add(nr);
+            else if (suite === 'LernmaterialUITests' && m[1] === 'LernreiseUITests' && start.has(nr)) helfer.add(nr);
+            else unklar = true;
         }
     }
-    return [...stellen].sort((a, b) => a - b);
+    // Unklare Zuordnung sperrt auch bei widersprüchlichem Exitcode null.
+    if (unklar) return { zeilen: [], zuordnungUnklar: true };
+    const ort = { zeilen: [...stellen].sort((a, b) => a - b) };
+    if (helfer.size) ort.startzeilen = [...helfer].sort((a, b) => a - b);
+    return ort;
+}
+
+function zeilen(fall, lauf, datei) {
+    return fehlerorte(fall, lauf, datei, new Set()).zeilen;
 }
 
 function befehl(programm, args) {
@@ -80,6 +115,7 @@ function ausführen(sha, temp, ziel, start) {
     if (!/^[0-9a-f]{40}$/.test(sha) || !temp?.startsWith('/') ||
         !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(ziel)) throw new Error('Konfiguration');
     quelle();
+    const helfer = startstellen(readFileSync('produkt/App/ChnobelUITests/LernreiseUITests.swift', 'utf8').split(/\r?\n/));
     const resultate = [];
     for (const [nr, fall] of proben.entries()) {
         const quelleTest = 'produkt/App/ChnobelUITests/' + fall.split('/')[1] + '.swift';
@@ -96,7 +132,7 @@ function ausführen(sha, temp, ziel, start) {
                 '-destination', 'platform=iOS Simulator,id=' + ziel, '-derivedDataPath', join(temp, 'DerivedData'),
                 '-resultBundlePath', pfad, 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-',
                 '-parallel-testing-enabled', 'NO', '-only-testing:' + fall, 'test-without-building']);
-            eintrag.zeilen = zeilen(fall, antwort, inhalt);
+            Object.assign(eintrag, fehlerorte(fall, antwort, inhalt, helfer));
             if (antwort.error || antwort.signal || antwort.status == null) continue;
             function lesen(art) {
                 eintrag.schritt = art;
@@ -108,14 +144,15 @@ function ausführen(sha, temp, ziel, start) {
             eintrag.schritt = 'abgleich';
             const grund = baumhinweis(baum);
             if (grund) eintrag.baumhinweis = grund;
-            eintrag.bestanden = eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
+            eintrag.bestanden = !eintrag.zuordnungUnklar && !eintrag.startzeilen &&
+                eintrag.zeilen.length === 0 && prüfen(nr, antwort.status, status, baum);
         } catch {
-            // Nur der feste Schrittname gelangt in den Bericht. Alle neun
+            // Nur der feste Schrittname gelangt in den Bericht. Alle fünfzehn
             // Fälle laufen getrennt, auch wenn ein früherer Fall rot ist.
         }
     }
     quelle();
-    return { produkt: sha, resultate, bestanden: resultate.length === 9 && resultate.every(e => e.bestanden),
+    return { produkt: sha, resultate, bestanden: resultate.length === 15 && resultate.every(e => e.bestanden),
         freigabe: false };
 }
 
