@@ -1,4 +1,4 @@
-name: Chnobel · iPad in elf Teilen · Jahresfragen und Aussagen ohne Freigabe
+name: Chnobel · iPad in elf Teilen · Wörter und Werkstatt ohne Freigabe
 on:
   push:
     branches: [ci/ipad-lerntermin-ipad-202a]
@@ -47,7 +47,7 @@ jobs:
               expected_rows(lane)
           raw = json.dumps(tests, sort_keys=True).encode()
           counts = {k: v["expected"] for k, v in tests.items()}
-          if counts != {"packages": 2319, "swiftdata": 54, "ui": 264} or hashlib.sha256(raw).hexdigest() != "eae30adac62fa4a66a601576e8d11ea42c3b98b23a1908cc3b511ff8a232771d":
+          if counts != {"packages": 2334, "swiftdata": 54, "ui": 264} or hashlib.sha256(raw).hexdigest() != "eae30adac62fa4a66a601576e8d11ea42c3b98b23a1908cc3b511ff8a232771d":
               raise SystemExit("Falsche Testidentitäten, Definitionen oder Anzahl")
           print("Quellstand bff4d4dc8f1f93c064e8f05b4db382eebe7e1723", counts, "eae30adac62fa4a66a601576e8d11ea42c3b98b23a1908cc3b511ff8a232771d")
           (pathlib.Path(os.environ["RUNNER_TEMP"]) / "inventar.json").write_bytes(raw)

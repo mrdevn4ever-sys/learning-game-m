@@ -47,6 +47,10 @@ Im [gemeldeten Lauf e82529b](https://github.com/mrdevn4ever-sys/learning-game-m/
 
 Der gleiche technische Zugang hat weiterhin Administrationsrechte im Produkt und im privaten Prüfbereich. Die Prüfung erfasste nur Berechtigungen. Eine getrennte Prüfidentität, ein unabhängiges Freigabeurteil, die Apple-Verträge für die App und der Signierweg sind nicht bestätigt. 38 lokale Prüfungen verwendeten künstliche Apple-Antworten und Testdateien. Es fand kein Upload statt.
 
+## Abgleich der Vorlagen
+
+Der erste Vergleich der gespeicherten und lokal geprüften Fassungen fand bei zwei Vorlagen eine Abweichung. Für den Einstieg war die Überschrift veraltet. In der vollständigen iPad-Prüfung standen zudem noch 2’319 statt 2’334 Pakettests. Die berichtigten Vorlagen verwenden die aktuelle Bezeichnung und das vorgesehene Inventar. Die [ausgelöste Messung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52693335447) war von beiden Abweichungen unberührt.
+
 ## Wiederholen
 
 Der [Swift-Prüfer](../../steuerung/werkzeuge/lernreise/wortfragen/Wortfragen.swift) enthält die erwarteten Kennungen und Frageformen getrennt von der App. Der [ausgeführte Ablauf](https://github.com/mrdevn4ever-sys/learning-game-m/blob/630e900238eb08534953e99b149e1cccf4e3dfe8/.github/workflows/geraeteprobe.yml) baut das Paket für bff4d4d, bindet seine öffentlichen Schnittstellen ein und vergleicht die Antworten ohne Netzverbindung im Testcontainer. Bei einer falschen Zuordnung oder einer fehlenden Probe bricht die Prüfung ab.

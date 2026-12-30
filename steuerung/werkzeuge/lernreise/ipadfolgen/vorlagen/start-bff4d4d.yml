@@ -1,4 +1,4 @@
-name: Chnobel · Startkarten und Schreibfeld · neun Einzelproben ohne Freigabe
+name: Chnobel · Wortfragen und Schreibversuche · neun Einzelproben ohne Freigabe
 on:
   push:
     branches: [ci/ipad-lerntermin-start-202a]
