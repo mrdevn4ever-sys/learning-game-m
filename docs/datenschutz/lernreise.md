@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
+
+[Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](../lehrplan/startkarten-8a86565.md)
+
+Die Anordnung der vier Karten verwendet Fensterbreite und Schrifteinstellung im laufenden Fenster. Sie schreibt keine dieser Angaben ins Bildprofil. Der Sichtschutz bleibt bei inaktiver App erhalten. Die Prüfungen zum Start verwenden Testprofile und feste Markierungen. Sie geben weder Hausaufgaben noch Profiltexte als Diagnose aus. Der Geräteversuch verwendet keine Apple-Verteilungsidentität und lädt kein App-Paket hoch.
+
 ## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
 
 [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](../lehrplan/fragenwahl-3d8f617.md)

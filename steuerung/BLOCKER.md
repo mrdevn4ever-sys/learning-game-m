@@ -1,5 +1,15 @@
 # Blocker
 
+## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
+
+[Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](../docs/lehrplan/startkarten-8a86565.md)
+
+Die iPad-Prüfungen gelten für den [vorherigen Stand 90e565d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/90e565d09d9455c428196183e837accbb98e46ee). [Der Intel-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744) lief im Schritt «Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe» (Abfrage um 03:35 UTC). Xcode baute das Testprojekt für den Simulator. [Der Lauf auf Apple Silicon](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606) endete ohne zugeteilten Mac und ohne ausgeführte Prüfschritte (Abfrage um 03:35 UTC). Für die Lernhilfen auf 8a86565 ist eine eigene Prüfung mit derselben Auswahl eingereiht. [Der Intel-Lauf für 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253) wartete hinter dem laufenden Auftrag derselben Gruppe (Abfrage um 03:35 UTC). Kein Ergebnis des Vorgängers wird auf diesen Stand übertragen.
+
+Beim [gemeldeten Fehler](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466) waren das Lautthema nach der Rückkehr und das Zeichenfeld betroffen. Auf [22a404f](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52575580835) bestanden in acht ausgewerteten Gruppen 20 von 192 Bedienfällen. 150 der 172 Fehler traten beim Einstieg in die Lernreise auf. Auf [8a79169](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52655175540) bestanden nur die zwei Fälle mit ungültigen Testkennungen. Sechs Tests scheiterten am Profilknopf und einer beim Öffnen des Schreibblatts. GitHub teilte dem [Lauf für 03094be](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52663310449) keinen Mac zu. Er endete ohne Testschritt. Keiner dieser Läufe prüfte 8a86565.
+
+Der vollständige Nachweis für die 318 Apple-Fälle, die Betriebswerte und die Gerätebedienung fehlt. Für die unabhängige Prüfung fehlen getrennte Berechtigungen und der Freigabedienst. Der Signierzugang und ein von Apple verarbeiteter interner TestFlight-Build dieses Stands sind nicht nachgewiesen. Die Integrationssperre bleibt bestehen.
+
 ## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
 
 [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](../docs/lehrplan/fragenwahl-3d8f617.md)

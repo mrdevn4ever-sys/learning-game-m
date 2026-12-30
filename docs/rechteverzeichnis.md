@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
+
+[Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](lehrplan/startkarten-8a86565.md)
+
+Die neuen Begründungen, Arbeitsaufträge und Hinweise wurden im Projekt für die [bestehenden Karten](lehrplan/quellenfragen.tsv) formuliert. Foto, Zeichnung und Beschreibung sind Beispiele für Belege, die das Kind prüfen kann. Es werden dafür keine fremden Abbildungen mitgeliefert. Die Änderungen am Raster und die Diagnosen verwenden die vorhandenen Systemkomponenten.
+
 ## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
 
 [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](lehrplan/fragenwahl-3d8f617.md)

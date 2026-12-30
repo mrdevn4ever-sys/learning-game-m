@@ -1,5 +1,31 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
+
+[Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](startkarten-8a86565.md)
+
+Die [Zuordnung](auftragsabgleich-8a86565.json), der [Quellbestand](erhaltung-8a86565.json), die [Swift-Texte](swifttexte-8a86565.json) und der [Bereichsvergleich](spannen-8a86565.json) beziehen sich auf dasselbe Produkt. Die [Gerätefälle](geraetecheck.md) ergänzen die Prüfungen für die vier Wege. Für die unabhängige Prüfung fehlen getrennte Berechtigungen und der Freigabedienst. Der Signierzugang und ein von Apple verarbeiteter interner TestFlight-Build dieses Stands sind nicht nachgewiesen. Die Integrationssperre bleibt bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf 8a86565. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Auf 120 Sachkarten unterscheiden drei Fragen je Karte zwischen Beleg, Widerspruch und fehlender Information. Für 28 Karten gibt es individuelle Gegenbelege. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Die Auswahl einer korrigierten Lesefrage ist keine bewertete Antwort. Ein unvollständiger Satz wird in der Mondprobe zurückgewiesen. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’227 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670644310/job/163000849693) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670872951/job/163001604359) bestanden. [Inventar](erhaltung-8a86565.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670872951/job/163001604634) prüfen die Abgrenzung geänderter Dateien. | Drei fachliche Pflichtfälle pro zentraler Aussage und Messwerte für beide Fehlerarten. |
+| 6 | [Elf Gruppen](ipadfolgen-8a86565.json) mit je 24 Bedienfällen und ergänzenden Speicherfällen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670644310/job/163000849058) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die vier Startkarten werden zusammen angelegt. Der Skizzentest prüft jede Taste vor dem ersten Scrollen auf Eindeutigkeit und Bedienfreigabe. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Hausaufgabe und Lösung bleiben getrennt. Die Frageauswahl prüft Profilregion und Klasse. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die zusätzlichen Texte und die Auswahl beschrieben. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-8a86565.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](startkarten-8a86565.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
 
 [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](fragenwahl-3d8f617.md)

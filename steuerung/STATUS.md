@@ -5,6 +5,16 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
+
+[Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](../docs/lehrplan/startkarten-8a86565.md)
+
+Das Heft baut alle vier Übungskarten zusammen auf. Die Skizzenprobe kontrolliert sie vor dem Scrollen. 16 weitere Lesekarten begründen einen Widerspruch mit einer eigenen Erklärung. Die Zusatzprüfung erfasst Planmassstab, Tagesbezug, Dorfabstimmung und ein Adjektivbeispiel. [2’227 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670644310/job/163000849693) sowie [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670872951/job/163001604359) bestanden.
+
+Die iPad-Prüfungen gelten für den [vorherigen Stand 90e565d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/90e565d09d9455c428196183e837accbb98e46ee). [Der Intel-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744) lief im Schritt «Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe» (Abfrage um 03:35 UTC). Xcode baute das Testprojekt für den Simulator. [Der Lauf auf Apple Silicon](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606) endete ohne zugeteilten Mac und ohne ausgeführte Prüfschritte (Abfrage um 03:35 UTC). Für die Lernhilfen auf 8a86565 ist eine eigene Prüfung mit derselben Auswahl eingereiht. [Der Intel-Lauf für 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253) wartete hinter dem laufenden Auftrag derselben Gruppe (Abfrage um 03:35 UTC). Kein Ergebnis des Vorgängers wird auf diesen Stand übertragen.
+
+Für die unabhängige Prüfung fehlen getrennte Berechtigungen und der Freigabedienst. Der Signierzugang und ein von Apple verarbeiteter interner TestFlight-Build dieses Stands sind nicht nachgewiesen. Die Integrationssperre bleibt bestehen.
+
 ## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
 
 [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](../docs/lehrplan/fragenwahl-3d8f617.md)

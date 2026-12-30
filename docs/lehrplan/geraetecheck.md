@@ -2,6 +2,17 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Die vier Startkarten öffnen und Textstellen prüfen · 30. Dezember 2026
+
+[Produkt 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/commit/8a865651a524e8ba8eb185ade011ebae116255c7) · [Prüfergebnisse](startkarten-8a86565.md)
+
+1. Mit einem frischen Testprofil starten. Die Profiltaste muss bedienbar werden. Die Lernreise öffnen und zurückkehren. Im Bereich «Etwas entdecken» mit VoiceOver alle vier Karten nacheinander erreichen. Den letzten Eintrag öffnen und mit dem Finger zeichnen.
+2. Zwischen Hochformat und Querformat wechseln, das Fenster verengen und die Schrift stark vergrössern. Die vier Titel sollen vollständig lesbar bleiben. Jede Taste darf nur einmal erscheinen. Auch mit Tastatur und Schaltersteuerung das Schreibblatt öffnen.
+3. Mit einer unfertigen Skizze in den App-Umschalter wechseln. Während der Abdeckung dürfen keine Profilinhalte sichtbar oder vorlesbar sein. Zurückkehren und die Skizze fortsetzen. Den Wechsel mit einer geöffneten Lernaufgabe wiederholen.
+4. Offline zur Teilerfrage, zur Schattenzeichnung und zum Klavier wechseln. Die Textstelle, den Widerspruch und die offene Information getrennt prüfen. Für die Klickfrage je 50 Klicks an zwei Tagen mit 100 Klicks an einem einzigen Tag vergleichen. Einen Hinweis lesen und ohne Antwort schliessen. Die Anzeige darf keine richtige Lösung buchen.
+
+Die iPad-Prüfungen gelten für den [vorherigen Stand 90e565d](https://github.com/mrdevn4ever-sys/learning-game-m/commit/90e565d09d9455c428196183e837accbb98e46ee). [Der Intel-Lauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744) lief im Schritt «Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe» (Abfrage um 03:35 UTC). Xcode baute das Testprojekt für den Simulator. [Der Lauf auf Apple Silicon](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606) endete ohne zugeteilten Mac und ohne ausgeführte Prüfschritte (Abfrage um 03:35 UTC). Für die Lernhilfen auf 8a86565 ist eine eigene Prüfung mit derselben Auswahl eingereiht. [Der Intel-Lauf für 8a86565](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253) wartete hinter dem laufenden Auftrag derselben Gruppe (Abfrage um 03:35 UTC). Kein Ergebnis des Vorgängers wird auf diesen Stand übertragen. Diese manuellen Fälle bleiben gesondert nachzuweisen.
+
 ## Eine Lesefrage bestätigen und zum Vergleich zurückkehren · 30. Dezember 2026
 
 [Produkt 3d8f617](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3d8f617e0fce2ccef47c297446e9af68c6479618) · [Prüfergebnisse](fragenwahl-3d8f617.md)

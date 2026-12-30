@@ -1,0 +1,457 @@
+{
+  "produkt": "8a865651a524e8ba8eb185ade011ebae116255c7",
+  "inventar": "8fde45d2df1afb0dcbf7f3726c61d44dcc8537740471876930b97c6c5d4c20bd",
+  "werkzeuge": "d4f23d0d6deddc35ab92375f5c9e5e294fe18765",
+  "kontrolle": {
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52670872951/job/163001604359",
+    "bestandenePrüfungen": 118,
+    "nachgebildeteXcodeAntworten": true,
+    "einzelproben": 25,
+    "simulationsläufe": 79,
+    "heftzugang": {
+      "einzelproben": 9,
+      "simulationsläufe": 62
+    },
+    "intel": {
+      "vergleich": "INTEL-CHECK 11 12 104 107",
+      "schritteVorher": 11,
+      "schritteJetzt": 12,
+      "alle104ShellzeilenBeibehalten": true,
+      "alleShellschritteMitBashGeprüft": true,
+      "freigabe": false
+    }
+  },
+  "teilinventare": [
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 16,
+      "folge": 1,
+      "inventar": "4bbbf564ddfde2b081a40f12480c2757076a92d8007d33ede6b479e6a731158a",
+      "lesetipp": false,
+      "mitAbbruch": 1,
+      "mitFehler": 1,
+      "mitZeit": 9,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen",
+        "ChnobelUITests.LernreiseUITests.testThreeCardsFinishWithHelpAndCanBeRevisited"
+      ],
+      "nativ": 13,
+      "neueFehler": 0,
+      "ui": 24,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testTextaufgabeNachUebernahmeMitRollenUndHilfeFortsetzen"
+      ],
+      "vereinigtFehler": 3,
+      "vereinigtZeiten": 17
+    },
+    {
+      "alleFehler": 2,
+      "alleZeitwerte": 17,
+      "folge": 2,
+      "inventar": "c90b6d82aace84dba1fac4b485dd2daa7d8a09f2ea1a1ca71500dcedfb120fc2",
+      "lesetipp": false,
+      "mitAbbruch": 1,
+      "mitFehler": 0,
+      "mitZeit": 8,
+      "mitZusatzfehler": 2,
+      "nachlauf": [
+        "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite"
+      ],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testBildspracheWechseltZwischenLuzernUndBern",
+        "ChnobelUITests.LernmaterialUITests.testFruehereWortkarteInSechsterKlasseUndVerdeckteRueckseite",
+        "ChnobelUITests.LernreiseUITests.testPauseKeepsLuzernAndBernSeparate"
+      ],
+      "nativ": 5,
+      "neueFehler": 0,
+      "ui": 24,
+      "unterbrochen": [
+        "ChnobelUITests.LernmaterialUITests.testSkippingModuleQuestionDoesNotSubmitOrLeakTheTip",
+        "ChnobelUITests.LernmaterialUITests.testZweiBilderZurEnglischenGeschichteMitBeschreibungen"
+      ],
+      "vereinigtFehler": 2,
+      "vereinigtZeiten": 17
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 14,
+      "folge": 3,
+      "inventar": "a0627bf56f22d27a500d9209d80cfc7ba29b84c2a2dd1242ca1cf685a27d7706",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 7,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testKlangrasterOhneTonMitNeustartUndEigenerVariante",
+        "ChnobelUITests.LernmaterialUITests.testZweiteAufgabeMitUebungswunschUndNeustart",
+        "ChnobelUITests.LernreiseUITests.testNotebookSelectsOnlyAfterConfirmationAndNeverGradesOnItsOwn"
+      ],
+      "nativ": 4,
+      "neueFehler": 0,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 3,
+      "vereinigtZeiten": 15
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 17,
+      "folge": 4,
+      "inventar": "d4cc81e7b20feb6b7c3ba415c897ab7ba6c703b9b7c56f66a83b8339222d28b5",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 3,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testSprachwechselDerDrittenKlasseUndLesefassungNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testVermutungVorBefundUndErklaerungImForscherheft",
+        "ChnobelUITests.LernmaterialUITests.testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+        "ChnobelUITests.LernreiseUITests.testLernreiseRetainsUnconfirmedAnswerAcrossRestart"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 14,
+      "folge": 5,
+      "inventar": "b328d0c3ca43fc605977fc5ced7b641a6155e545130e407fcc45539c230aa499",
+      "lesetipp": true,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 10,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testAssignmentVerbRetriesThenTransfersWithoutFirstAnswer",
+        "ChnobelUITests.LernmaterialUITests.testSameEnvelopeWithAChangedPlan",
+        "ChnobelUITests.LernmaterialUITests.testWeiterBildwahlNurImPassendenKantonNachNeustart",
+        "ChnobelUITests.LernmaterialUITests.testZweiLesartenUndErneuteWahlEntferntVorigenHinweis"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 17
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 16,
+      "folge": 6,
+      "inventar": "0eca75bb1994d83dc5cc96b12281b24d037ae9a1b006e1b06ecbc55314c78c67",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 1,
+      "mitZeit": 7,
+      "mitZusatzfehler": 2,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testBruchwegNennerVerwechseltTippUndStreifenGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testFragefadenZeigtBelegUndWechseltDieDarstellung",
+        "ChnobelUITests.LernmaterialUITests.testRightAmountAloneDoesNotSettleChangeDirection",
+        "ChnobelUITests.LernmaterialUITests.testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 16,
+      "folge": 7,
+      "inventar": "0abbf7cc83c656f60d847dd91c21dbc4253e14dd20495c405c1b79cede3356b1",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 8,
+      "mitZusatzfehler": 1,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testBruchstreifenErstNachBewussterHilfeUnterteilen",
+        "ChnobelUITests.LernmaterialUITests.testBruchwegSchreibblattTrenntBruchstrichUndDivision",
+        "ChnobelUITests.LernmaterialUITests.testFreilaufenWechselSperrtDasErsteZielAuchInDerListe",
+        "ChnobelUITests.LernmaterialUITests.testPapierbrueckePlanUndBeobachtungBleibenGetrennt"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 17,
+      "folge": 8,
+      "inventar": "0842f541e309bf3e6cb27839eceede41123040fdf6d9083803b151a136c1bd3f",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 9,
+      "mitZusatzfehler": 1,
+      "nachlauf": [],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testDeutschHoertextBleibtBisZumMitlesenVerdeckt",
+        "ChnobelUITests.LernmaterialUITests.testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+        "ChnobelUITests.LernmaterialUITests.testMessblattUhrAbbrechenUndMinutenKorrigieren",
+        "ChnobelUITests.LernmaterialUITests.testStationsstelleNachCodeMitQuellennachweisUndLeeren"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 3,
+      "alleZeitwerte": 15,
+      "folge": 9,
+      "inventar": "f5fe6863b74c9f8a2a133d1033f46ab824ce194db9618beed25ad3a1962b996e",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 2,
+      "mitZeit": 8,
+      "mitZusatzfehler": 1,
+      "nachlauf": [
+        "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt"
+      ],
+      "nachprüfen": [
+        "ChnobelUITests.LernmaterialUITests.testKontrastUrteilErstZumGeaendertenBild",
+        "ChnobelUITests.LernmaterialUITests.testKurzantwortBleibtNachNeustartImRueckblickGetrennt",
+        "ChnobelUITests.LernmaterialUITests.testNeuesWissenMitBelegLesefensterUndThemenwechsel",
+        "ChnobelUITests.LernmaterialUITests.testStoryNeedsTwoDifferentIdeasBeforeItsNewCase",
+        "ChnobelUITests.LernmaterialUITests.testTageszielEigeneAntwortUndFreiwilligeWiederholung"
+      ],
+      "nativ": 4,
+      "neueFehler": 1,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 4,
+      "vereinigtZeiten": 18
+    },
+    {
+      "alleFehler": 0,
+      "alleZeitwerte": 0,
+      "folge": 10,
+      "inventar": "9892307dd03c5f39bb9786f3f94519d3b376091bb11cbb18eba5b56e48a61a06",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 0,
+      "mitZeit": 0,
+      "mitZusatzfehler": 0,
+      "nachlauf": [],
+      "nachprüfen": [],
+      "nativ": 4,
+      "neueFehler": 0,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 0,
+      "vereinigtZeiten": 0
+    },
+    {
+      "alleFehler": 0,
+      "alleZeitwerte": 0,
+      "folge": 11,
+      "inventar": "08929fbc34cf23c135bb10c75db419e2312c7810594b87e5ffe326d8f0966644",
+      "lesetipp": false,
+      "mitAbbruch": 0,
+      "mitFehler": 0,
+      "mitZeit": 0,
+      "mitZusatzfehler": 0,
+      "nachlauf": [],
+      "nachprüfen": [],
+      "nativ": 4,
+      "neueFehler": 0,
+      "ui": 24,
+      "unterbrochen": [],
+      "vereinigtFehler": 0,
+      "vereinigtZeiten": 0
+    }
+  ],
+  "freigabe": false,
+  "appleDiagnose": {
+    "status": "Vorlage geprüft, kein Lauf gestartet",
+    "alsBestandenGezählt": false
+  },
+  "betriebsprobe": {
+    "status": "Vorlage geprüft, kein Lauf gestartet",
+    "alsBestandenGezählt": false
+  },
+  "warteschlangeBeiPlanung": {
+    "zeit": "2026-12-30T03:05:08.821Z",
+    "anzahl": {
+      "ohneJobs": 7,
+      "queued": 1,
+      "in_progress": 2
+    },
+    "aktiveMacJobs": [
+      162991514198,
+      162992054743
+    ],
+    "läufe": [
+      52636698151,
+      52609398623,
+      52614751983,
+      52602037803,
+      52581473425,
+      52589627008,
+      52642970362,
+      52646110274,
+      52285024349,
+      52650220535
+    ]
+  },
+  "einstieg": {
+    "status": "Vorlage geprüft, kein Lauf gestartet",
+    "alsBestandenGezählt": false
+  },
+  "gerätevergleich": {
+    "id": 52672164253,
+    "zeit": "2026-12-30T03:35:39.387Z",
+    "sha": "1b5599655380240fd5bc7a219600395ba96aa3f7",
+    "status": "pending",
+    "ergebnis": null,
+    "job": null,
+    "jobStatus": null,
+    "jobErgebnis": null,
+    "zugeteilt": false,
+    "schritt": null,
+    "schritte": [],
+    "alsBestandenGezählt": false,
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253",
+    "freigabe": false
+  },
+  "vorher": {
+    "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+    "gerätetest": {
+      "id": 52668224606,
+      "zeit": "2026-12-30T03:35:38.538Z",
+      "sha": "0f282b89b95ba11375913f7ac8f6f6289154b0a4",
+      "status": "completed",
+      "ergebnis": "failure",
+      "job": 162992838338,
+      "jobStatus": "completed",
+      "jobErgebnis": "cancelled",
+      "zugeteilt": false,
+      "schritt": null,
+      "schritte": [],
+      "alsBestandenGezählt": false,
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606",
+      "freigabe": false
+    },
+    "gerätevergleich": {
+      "id": 52668499744,
+      "zeit": "2026-12-30T03:35:37.533Z",
+      "sha": "6a43ea382f173b4e2f25e7e0aa5b19f7c7006d48",
+      "status": "in_progress",
+      "ergebnis": null,
+      "job": 162993748716,
+      "jobStatus": "in_progress",
+      "jobErgebnis": null,
+      "zugeteilt": true,
+      "schritt": "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+      "schritte": [
+        [
+          "Set up job",
+          "completed",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "completed",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "completed",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "completed",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "completed",
+          "success"
+        ],
+        [
+          "Beide unveränderten Quellstände prüfen",
+          "completed",
+          "success"
+        ],
+        [
+          "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+          "completed",
+          "success"
+        ],
+        [
+          "Vollständiges Inventar binden und iPad vorbereiten",
+          "completed",
+          "success"
+        ],
+        [
+          "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+          "in_progress",
+          null
+        ],
+        [
+          "Release-Einstellungen und Gegenproben für den Gerätebuild",
+          "pending",
+          null
+        ],
+        [
+          "Gerätebuild ohne Signatur für iPadOS prüfen",
+          "pending",
+          null
+        ],
+        [
+          "Beide Quellen nach der Prüfung abgleichen",
+          "pending",
+          null
+        ],
+        [
+          "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "pending",
+          null
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "pending",
+          null
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "pending",
+          null
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "pending",
+          null
+        ]
+      ],
+      "alsBestandenGezählt": false,
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744",
+      "freigabe": false
+    },
+    "freigabe": false
+  }
+}
