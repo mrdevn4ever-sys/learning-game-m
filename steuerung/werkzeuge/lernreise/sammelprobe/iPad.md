@@ -2,6 +2,27 @@
 
 Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand ec94a0d die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-ec94a0d.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-ec94a0d.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
 
+## Zeit und Prüfergebnis getrennt auswerten
+
+Für den [Intel-Auftrag zu 3a9e342](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) enthält die [Gerätevorlage](../ipadfolgen/vorlagen/geraet-3a9e342.yml) eine Zeitmessung für genau neun Einstiege. Nur das vollständige, separat bezogene Protokoll dieses Jobs verwenden. `PROTOKOLL` bezeichnet die lokale Textdatei. Die Messung bezieht sich auf den gesamten Aufruf von xcodebuild.
+
+```bash
+python3 -IB steuerung/werkzeuge/lernreise/sammelprobe/zeitspur.py "$PROTOKOLL" 3a9e3426ba2f4af3a03652ac4696834cf18fb9dc
+```
+
+[zeitspur.py](zeitspur.py) prüft für jede Position die Reihenfolge von Start, Dauer, Zwischenmeldung und Abschluss. Im Schlussbericht müssen alle neun vorgegebenen Namen, der Produktstand und die Einzelergebnisse zusammenpassen. Fehlt der Bericht, ist er doppelt vorhanden oder stimmen Zuordnungen nicht überein, endet das Programm ohne Ergebnis. Die Herkunft des Protokolls und seine Zuordnung zu Job, Versuch und Workflow sind vor dem Aufruf getrennt zu bestätigen. Die Ausgabe enthält keine aufgezeichneten Texte, Gerätekennungen oder Namen von Bedienelementen.
+
+| Meldung | Bedeutung |
+| --- | --- |
+| `fristgerecht` | Der vollständige Vergleich war erfolgreich und dauerte höchstens 600 Sekunden. |
+| `erst_nach_frist` | Der vollständige Vergleich gelang erst nach über 600 Sekunden. Der Fall bleibt fehlgeschlagen. |
+| `zeitabbruch` | Die Ausführung wurde wegen Zeitüberschreitung gestoppt. |
+| `pruefstelle` | Der Bericht nennt eine oder mehrere Zeilen im UI-Test oder im gemeinsamen Starthelfer. |
+| `unklar` | Eine Fehlermeldung liess sich der Testmethode nicht eindeutig zuordnen. |
+| `ohne_erfolgsnachweis` | Für andere Fälle fehlen bestätigte Erfolgsdaten. Aus dem Status allein folgt keine Fehlerursache. |
+
+Die zusätzliche Laufzeit bis 900 Sekunden dient der Fehlersuche. Die Grenze von 600 Sekunden bleibt bestehen. Weder die neun Fälle noch die lokalen [Gegenproben](test_zeitspur.py) liefern eine Freigabe.
+
 ## Fragen als Hilfe und Fehler bei den Prüfungen · 30. Dezember 2026
 
 [App ff83c02](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ff83c02e9643466557d54f520b2db58af57e8142) · [Befund und Prüfgrenzen](../../../../docs/lehrplan/fragetipp-ff83c02.md)

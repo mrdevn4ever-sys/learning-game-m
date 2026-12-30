@@ -8,6 +8,10 @@
 
 Der Simulatorbuild gelang. Beim Schritt mit neun Bedienproben meldete GitHub einen Fehler. Die Release-Einstellungen bestanden. Am 30. Dezember um 17.00 Uhr UTC war der unsignierte Gerätebuild weiterhin als laufend verzeichnet. Die Einzelbefunde waren noch nicht abrufbar. [Zuordnung der neun Bedienproben](fragetipp-ff83c02.md#ipad-und-abnahme) · [GitHub-Auftrag](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757)
 
+## Was die Zeitmessung belegt
+
+Die [lokale Auswertung](../../steuerung/werkzeuge/lernreise/sammelprobe/iPad.md#zeit-und-prüfergebnis-getrennt-auswerten) trennt einen Zeitabbruch von einem erst nach Ablauf der Frist erfolgreichen Vergleich. Sie arbeitet ausschliesslich mit dem Protokoll. Am 30. Dezember 2026 wurden die Zeitmessung aus dem Workflow und die zugehörigen Prüfwerkzeuge mit nachgebildeten Antworten der externen Programme lokal verbunden. Für jede der neun Positionen wurden vier Fälle durchgespielt. Ein vollständiges Ergebnis bei genau 600 Sekunden zählt, bei 600,001 Sekunden bleibt der Fall rot. Abbruch und ein unbestätigtes Ergebnis wurden getrennt erfasst. Alle 36 Zuordnungen stimmten. Das ist eine Kontrolle der Auswertung. Sie ersetzt keinen Test auf dem iPad.
+
 ## Was wurde auf dem Mac geprüft?
 
 Stand am 30. Dezember 2026 um 14:05:22 UTC. Der [Intel-Mac](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52764742965/job/163314184757) hat den Auftrag übernommen. Die Prüfungen der Quellen, der Werkzeuge und des Inventars einschliesslich Xcode waren erfolgreich. Der Simulator und das Testprojekt werden vorbereitet. Die neun Einstiege sind noch nicht gestartet. Für den unsignierten Gerätebuild liegt noch kein abschliessender Befund vor.
