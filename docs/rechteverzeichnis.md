@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](lehrplan/startkarten-ce2fbf6.md)
+
+Die 92 zusätzlichen Korrektursätze verweisen auf die bisherigen Zusammenfassungen der Sachkarten. Ihre Zuordnung steht bei den [Prüfdaten](lehrplan/startkarten-ce2fbf6.json). Die neuen Schreibhinweise und Tests sind Projekttexte. Es wurden keine externen Bilder, Tonaufnahmen oder Unterrichtswerke hinzugefügt.
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](lehrplan/belegfragen-4fe2e74.md)

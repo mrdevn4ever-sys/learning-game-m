@@ -5,6 +5,14 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](../docs/lehrplan/startkarten-ce2fbf6.md)
+
+Die vier Starttasten behalten beim Drehen ihre Identität. Alle 120 Sachkarten haben eigene Korrekturen. Drei Freitextaufgaben haben gezieltere Eingabehilfen. [2’289 Pakettests in 198 Testsammlungen](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685089060/job/163048191527) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685764862/job/163050376324) bestanden.
+
+Beim [früheren Lauf auf Apple Silicon](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660/job/163022243137) bestanden acht von neun Fällen. Hausaufgabe und freie Skizze bestanden beide. Das Berichtigen einer falschen Eingabe endete nach rund 601 Sekunden beim Xcode-Aufruf. [Lauf der neun iPad-Fälle für ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396) · 05:22:10 UTC · pending. Als Nächstes die Dauer der Korrektur nach dem Fehlversuch sowie die [Bedienproben](../docs/lehrplan/geraetecheck.md) für ce2fbf6 auswerten. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für ce2fbf6 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../docs/lehrplan/belegfragen-4fe2e74.md)

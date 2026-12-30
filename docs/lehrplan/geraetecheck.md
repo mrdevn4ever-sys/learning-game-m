@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](startkarten-ce2fbf6.md)
+
+Mit synthetischen Profilen in Luzern und Bern prüfen. [Lauf der neun iPad-Fälle für ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396) · 05:22:10 UTC · pending.
+
+1. Beim Start Profil und Lernreise ohne Wischen erreichen. «Schreibblatt» mit VoiceOver fokussieren, drehen, die Fensterbreite ändern und grosse Schrift einschalten. Prüfen, dass jede der vier Tasten nur einmal vorkommt, die vollständige Beschriftung lesbar ist und die richtige Seite aufgeht.
+2. In der Hausaufgabe eine Antwortform am anderen Beispiel üben. Zurückgehen und den Entwurf prüfen. Anschliessend auf dem freien Blatt zeichnen, die Erkennung ausgeschaltet lassen und denselben Weg wieder öffnen.
+3. Bei der Schreibprobe die «4» prüfen, beide Tipps einzeln öffnen, nochmals versuchen und «2» prüfen. Anschliessend das Beispiel öffnen und neu beginnen. Beim Rückweg muss «3 cm» weiterhin als eigener Entwurf vorhanden sein. Die Vergleichsfrage darf keine Abgabe auslösen.
+4. Im Satz zum Bus einen Abstand nach dem Komma auslassen und im Lampencode Leerzeichen ergänzen. Die jeweilige Hilfe öffnen, mit Tastatur berichtigen und die Auswertung mit der Eingabe vor der Hilfe vergleichen.
+5. Die Aussage zur Leitung von Augusta Raurica und eine offene Frage derselben Karte prüfen. Die Korrektur darf bei einem Hinweis noch nicht erscheinen. Den Übergang von der Aussage zur Frage mit und ohne Vorlesen prüfen.
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](belegfragen-4fe2e74.md)

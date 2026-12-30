@@ -1,5 +1,33 @@
 # Chnobel auf dem iPad · Abgleich der 13 Kriterien
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](startkarten-ce2fbf6.md)
+
+[Zuordnung](auftragsabgleich-ce2fbf6.json) · [Quellbestand](erhaltung-ce2fbf6.json) · [Gerätefälle](geraetecheck.md)
+
+[Lauf der neun iPad-Fälle für ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396) · 05:22:10 UTC · pending. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für ce2fbf6 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen.
+
+## Stand der 13 Kriterien
+
+Dieser Abgleich bezieht sich nur auf ce2fbf6. Die nachfolgenden älteren Abschnitte dokumentieren den Verlauf. Die Zahl bestandener technischer Tests belegt keine Lernwirkung.
+
+| Nr. | Belegt | Noch zu prüfen |
+| --- | --- | --- |
+| 1 | [Elf Gebiete und 390 unterschiedliche Lektionen](fachuebersicht.md). Von 64 Jahresaufträgen haben 63 einen Teilbezug. «Die Karte mit der Papiereule» gehört in beiden Kantonen zum Thema Nachhaltigkeit. Nur die zusätzliche Übung zur Leihmappe hat den Teilbezug TTG.3.B.1.a. | Unabhängige Beurteilung von Tiefe, Schuljahr und Inhalt. Der thematische Bezug hat keinen eigenen Stufencode. |
+| 2 | Auf 120 Sachkarten unterscheiden drei Fragen je Karte zwischen Beleg, Widerspruch und fehlender Information. Alle 120 Karten haben einen eigenen Satz, der den jeweiligen Widerspruch erklärt. | Bei jeder Leistungsrückmeldung den Zusammenhang zwischen beobachteter Handlung und Aussage nachweisen. |
+| 3 | Die freiwillige Eingabehilfe unterscheidet bei drei Aufgaben konkrete Formabweichungen. Sie ändert weder den Wortlaut der Eingabe noch das Urteil. | Alle Fälle prüfen, in denen ein Kind nur einen Hinweis gesehen oder eine Aufgabe abgebrochen hat. |
+| 4 | [2’289 Pakettests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685089060/job/163048191527) und [118 Werkzeugtests](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685764862/job/163050376324) bestanden. [Inventar](erhaltung-ce2fbf6.json) mit 54 Speicher- und 264 Bedienfällen. | Alle vorgeschriebenen Läufe für dasselbe Produkt und denselben signierten Kandidaten. |
+| 5 | [63 Gegenproben](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685764862/job/163050375906) prüfen die Abgrenzung geänderter Dateien. | Drei fachliche Pflichtfälle pro zentraler Aussage und Messwerte für beide Fehlerarten. |
+| 6 | [Elf Gruppen](ipadfolgen-ce2fbf6.json) mit je 24 Bedienfällen und ergänzenden Speicherfällen. | Unabhängiger Bildschirmabgleich einschliesslich absichtlich veränderter Kandidaten. |
+| 7 | [Schreibprobe](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685089060/job/163048191477) mit 110 Zahlen, Rücknahme und Korrektur einer falschen Erkennung. | Fehlergrenzen aller verdeckten Handschriftgruppen, PencilKit und Gerätebedienung. |
+| 8 | Die Anordnung der vier Startkarten ist für 841 Breiten geprüft. In einer Simulation führt der Tipphelfer 22 zulässige Aktionen aus und weist acht ab. | Alle [Zugangswege](geraetecheck.md) in beiden Ausrichtungen und mit Bedienungshilfen durchlaufen. |
+| 9 | Der Elternbericht trennt die Termine pro Nachricht und Kanton und lässt sie bei unzuverlässigen Zeiten offen. | Offlinebetrieb, Profilwechsel, Wiederherstellung, Migration und Löschen auf den Geräten. |
+| 10 | [Datenwege](../datenschutz/lernreise.md) und [Rechte](../rechteverzeichnis.md) für die zusätzlichen Texte und die Auswahl beschrieben. | Unabhängige Abschlussprüfung einschliesslich der Kinderkategorie. |
+| 11 | Im [Register](../red-team-register.md) sind die fehlende Trennung und die ausstehende Freigabe dokumentiert. | Hohe und kritische Befunde unabhängig nachprüfen und schliessen. |
+| 12 | Das [Textinventar](swifttexte-ce2fbf6.json) bindet 361 Swift-Dateien an den Quellstand. | Jede Aussage im Kontext der Anzeige prüfen und mit ihrem Belegstatus verbinden. |
+| 13 | [38 Prüfungen mit künstlichen Apple-Antworten und Testdaten](startkarten-ce2fbf6.json). | Signatur, interner Upload, Verarbeitung und bestätigter Apple-Endzustand zu genau diesem Kandidaten. |
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](belegfragen-4fe2e74.md)

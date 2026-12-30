@@ -1,0 +1,2411 @@
+{
+  "produkt": "ce2fbf6b8c062562d868cfa2231cf83ae62bb625",
+  "baum": "a7e20d061a2ebdd3f0003cb1b2633babb50545a2",
+  "inventar": "30bd18bd6a6faf29e6b2eb54a929d0fa22bfa79f4d2d357b1477a14d121e7921",
+  "werkzeuge": "74ee341cf9acf5b2c54add9f6d555df56aa6cedd",
+  "freigabe": false,
+  "ausgeführt": {
+    "pakete": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685089060/job/163048191527",
+      "tests": 2289,
+      "suiten": 198,
+      "neueTests": {
+        "produkt/Packages/Tests/TaskEngineTests/ProfilverwaltungTests.swift": [
+          "dieselbenVierKartenBeimDrehenTeilenUndVergroessern",
+          "zeilenNehmenDenHoechstenTextOhneUeberlappung",
+          "lernreiseHatWeiterhinBisZuDreiSpaltenUndEigeneAbstaende",
+          "keineKartenOderOffenerBreitenvorschlagBleibenMessbar"
+        ],
+        "produkt/Packages/Tests/TaskEngineTests/QuellenfragenTests.swift": [],
+        "produkt/Packages/Tests/TaskEngineTests/QuellenwegTests.swift": [
+          "jedeKarteHatEineEigeneKurzeKorrektur",
+          "korrekturenBeziehenSichAufDieStreitigeStelle",
+          "korrekturErstNachEntscheidInBeidenRunden"
+        ],
+        "produkt/Packages/Tests/TaskEngineTests/FormuebungTests.swift": [
+          "satzendeAbstandUndGrossschreibungBleibenOffen",
+          "lampenReihePrueftDieFormOhneVerratDerSchaltfolge",
+          "schleifenHinweisZaehltAlsHilfeUndNieAlsAbgabe"
+        ]
+      }
+    },
+    "testflight": {
+      "stand": "ce2fbf6b8c062562d868cfa2231cf83ae62bb625",
+      "anzahl": 38,
+      "davonAntworten": 12,
+      "künstlich": true,
+      "plattform": "Linux",
+      "befehl": "python3 -I -B -m unittest discover -v -s steuerung/werkzeuge/lernreise/testflight",
+      "signiert": false,
+      "hochgeladen": false,
+      "freigabe": false,
+      "datum": "2026-12-30T05:16:23.981Z"
+    },
+    "sitzung": {
+      "einzelneModule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685089060/job/163048191477",
+      "paketmodule": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685089060/job/163048191527",
+      "speicher": "im Arbeitsspeicher",
+      "swiftData": false,
+      "pencilKit": false
+    },
+    "zuordnung": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685764862/job/163050376324",
+      "werkzeugtests": 118,
+      "nativ": 54,
+      "ui": 264,
+      "appleGesamtlaufAusgeführt": false,
+      "einstieg": {
+        "einzelproben": 9,
+        "simulationsläufe": 62
+      },
+      "modell": {
+        "proben": 15,
+        "vorlagenstellen": 14,
+        "bashPrüfungen": 73,
+        "shellversuche": 4,
+        "inventar": "synthetisch",
+        "appleAusgeführt": false
+      }
+    },
+    "bereiche": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685764862/job/163050375906",
+      "gegenproben": 63
+    },
+    "inhalt": {
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685764862/job/163050376324",
+      "bezug": "auftragsabgleich-ce2fbf6.json",
+      "lerngebiete": [
+        "mathematik",
+        "nmg",
+        "informatik",
+        "bne",
+        "deutsch",
+        "englisch",
+        "franzoesisch",
+        "musik",
+        "gestalten",
+        "technik",
+        "sport"
+      ],
+      "aufträge": 64,
+      "proKanton": {
+        "nachfolger": 25,
+        "fachKlasse": 60,
+        "aufträge": 62
+      },
+      "unabhängigAbgenommen": false,
+      "stufen": {
+        "teilbezug": 63,
+        "themen": [
+          {
+            "bezug": "bne-3-praxis-v1",
+            "titel": "Die Karte mit der Papiereule",
+            "bezugsart": "thematisch",
+            "LU": [
+              "LU-BNE"
+            ],
+            "BE": [
+              "BE-BNE"
+            ]
+          }
+        ]
+      }
+    },
+    "gegenbelege": {
+      "geprüft": 120,
+      "neu": 92,
+      "früher": 28,
+      "karten": [
+        {
+          "id": "natur-tag",
+          "neu": false,
+          "stelle": "tägliche Drehung",
+          "widerspruch": "Die Erde dreht sich nur einmal im Jahr um ihre Achse.",
+          "frage": "Dreht sich die Erde nur einmal im Jahr um ihre eigene Achse?",
+          "erklärung": "Die Erde dreht sich jeden Tag um ihre Achse und braucht ein Jahr für den Weg um die Sonne."
+        },
+        {
+          "id": "natur-jahreszeiten",
+          "neu": true,
+          "stelle": "gegensätzliche Jahreszeiten",
+          "widerspruch": "Auf der ganzen Erde herrscht gleichzeitig dieselbe Jahreszeit.",
+          "frage": "Zeigen die Grafiken überall dieselbe Jahreszeit?",
+          "erklärung": "Die Grafiken zeigen, dass zur selben Zeit an verschiedenen Orten gegensätzliche Jahreszeiten herrschen."
+        },
+        {
+          "id": "natur-mond",
+          "neu": true,
+          "stelle": "das zurückgeworfene Sonnenlicht",
+          "widerspruch": "Der Mond wirft kein Sonnenlicht zurück.",
+          "frage": "Wirft der Mond gar kein Sonnenlicht zurück?",
+          "erklärung": "Der Mond wirft Sonnenlicht zurück, und je nach Blickrichtung sehen wir unterschiedlich viel von der hellen Fläche."
+        },
+        {
+          "id": "natur-verdunstung",
+          "neu": true,
+          "stelle": "unterhalb des Siedepunkts",
+          "widerspruch": "Erst kochendes Wasser kann verdunsten.",
+          "frage": "Kann Wasser erst verdunsten, wenn es kocht?",
+          "erklärung": "Auch unter dem Siedepunkt kann flüssiges Wasser zu Wasserdampf werden."
+        },
+        {
+          "id": "natur-kondensation",
+          "neu": true,
+          "stelle": "Abkühlen feuchter Luft",
+          "widerspruch": "Der Text beschreibt die Wolkentröpfchen beim Erwärmen trockener Luft.",
+          "frage": "Entstehen Wolkentröpfchen laut Text, wenn sich trockene Luft erwärmt?",
+          "erklärung": "Der Text erklärt, wie Wolkentröpfchen entstehen, wenn sich feuchte Luft abkühlt."
+        },
+        {
+          "id": "natur-regen",
+          "neu": true,
+          "stelle": "geschmolzenen Eiskristallen",
+          "widerspruch": "Geschmolzene Eiskristalle kommen als Ursprung von Regen nie infrage.",
+          "frage": "Kann aus schmelzenden Eiskristallen niemals Regen entstehen?",
+          "erklärung": "Wenn Eiskristalle schmelzen, kann daraus Regen werden."
+        },
+        {
+          "id": "natur-fuchs",
+          "neu": false,
+          "stelle": "Brennnesseln als einzige Raupennahrung",
+          "widerspruch": "Zur Nahrung dieser Raupen gehört neben Brennnesseln auch Gras.",
+          "frage": "Fressen die Raupen des Kleinen Fuchses neben Brennnesseln auch Gras?",
+          "erklärung": "Die Raupen des Kleinen Fuchses fressen nur Brennnesseln."
+        },
+        {
+          "id": "natur-raupe",
+          "neu": true,
+          "stelle": "nur begrenzt dehnt",
+          "widerspruch": "Die Aussenhaut wächst ohne Grenze mit.",
+          "frage": "Wächst die Haut einer Raupe ohne Grenze mit?",
+          "erklärung": "Die alte Haut der Raupe dehnt sich nur begrenzt und reisst auf, sodass die neue Haut zum Vorschein kommt."
+        },
+        {
+          "id": "natur-falter",
+          "neu": true,
+          "stelle": "vier Entwicklungsstadien",
+          "widerspruch": "Das Museum zählt genau drei Entwicklungsabschnitte.",
+          "frage": "Zählt das Museum genau drei Schritte in der Entwicklung des Schmetterlings?",
+          "erklärung": "Das Museum zählt vier Schritte und erklärt, wie sich der Körper in der Puppe verändert."
+        },
+        {
+          "id": "natur-licht",
+          "neu": false,
+          "stelle": "direkte und indirekte Lichtquellen",
+          "widerspruch": "Die Seite führt alle Lichtquellen als eine einzige Gruppe.",
+          "frage": "Fasst die Seite alle Lichtquellen in einer einzigen Gruppe zusammen?",
+          "erklärung": "Die Seite unterscheidet direkte und indirekte Lichtquellen."
+        },
+        {
+          "id": "natur-schatten",
+          "neu": true,
+          "stelle": "hinter einem Hindernis",
+          "widerspruch": "Auf der Zeichnung liegt der Schatten ausschliesslich vor dem Hindernis beim Licht.",
+          "frage": "Liegt der gezeichnete Schatten nur vor dem Hindernis beim Licht?",
+          "erklärung": "Die Bilder zeigen den Schatten hinter dem Hindernis, also auf der Seite, die vom Licht wegzeigt."
+        },
+        {
+          "id": "natur-spiegel",
+          "neu": true,
+          "stelle": "gleichen Winkel zum Lot",
+          "widerspruch": "Die beiden Winkel zum Lot sind verschieden gross.",
+          "frage": "Sind die beiden Winkel zum Lot am Spiegel verschieden gross?",
+          "erklärung": "Die Winkel zum Lot sind gleich gross und bei senkrechtem Lichteinfall sogar beide null Grad."
+        },
+        {
+          "id": "kultur-wasserleitung",
+          "neu": true,
+          "stelle": "unterirdische Leitung",
+          "widerspruch": "Der ganze Weg zum Wasserturm verlief über der Erde.",
+          "frage": "Verlief die ganze Leitung zum Wasserturm von Augusta Raurica über der Erde?",
+          "erklärung": "Auf dem Weg von der Ergolz zum Wasserturm floss das Wasser ein Stück in einer unterirdischen Leitung."
+        },
+        {
+          "id": "kultur-hypokaust",
+          "neu": true,
+          "stelle": "Hohlraum für die warme Luft",
+          "widerspruch": "Der Raum zwischen den Pfeilern war ganz mit Stein ausgefüllt.",
+          "frage": "War der Raum zwischen den Pfeilern der römischen Bodenheizung ganz mit Stein gefüllt?",
+          "erklärung": "Zwischen den Pfeilern blieb Platz für warme Luft."
+        },
+        {
+          "id": "kultur-roemerbad",
+          "neu": true,
+          "stelle": "Ausnahme bei der Bodenheizung",
+          "widerspruch": "Bei der Bodenheizung waren alle Räume gleich ausgestattet.",
+          "frage": "Hatten alle Räume im Römerbad von Augusta Raurica die gleiche Bodenheizung?",
+          "erklärung": "Die Beschreibung der Baderäume nennt bei der Bodenheizung ausdrücklich eine Ausnahme."
+        },
+        {
+          "id": "kultur-landessprachen",
+          "neu": true,
+          "stelle": "vier Landessprachen",
+          "widerspruch": "Das EDA nennt genau fünf Landessprachen.",
+          "frage": "Hat die Schweiz genau fünf Landessprachen?",
+          "erklärung": "Das EDA nennt vier Landessprachen und erwähnt daneben weitere Sprachen in der Schweiz."
+        },
+        {
+          "id": "kultur-mundart",
+          "neu": true,
+          "stelle": "regionale Unterschiede",
+          "widerspruch": "Das Kapitel beschreibt überall genau dieselbe Mundart.",
+          "frage": "Klingt die Schweizer Mundart laut Text überall genau gleich?",
+          "erklärung": "Die Beschreibung erklärt, wie sich die Mundart je nach Region unterscheidet."
+        },
+        {
+          "id": "kultur-biel",
+          "neu": true,
+          "stelle": "Ortstafeln und in Fahrplänen",
+          "widerspruch": "Laut Stadtkanzlei kommt die gemeinsame Schreibweise nur auf Ortstafeln vor.",
+          "frage": "Steht der Doppelname Biel/Bienne laut Stadtkanzlei nur auf Ortstafeln?",
+          "erklärung": "Die gemeinsame Schreibweise steht auf Ortstafeln und auch in Fahrplänen."
+        },
+        {
+          "id": "kultur-alphorn",
+          "neu": true,
+          "stelle": "Wuchs einer Tanne am Hang",
+          "widerspruch": "Die Erklärung schliesst den Wuchs des Baums als Grund für die Biegung aus.",
+          "frage": "Hat die Biegung des Alphorns laut Text nichts mit dem Wuchs der Tanne zu tun?",
+          "erklärung": "Die Erklärung verbindet die Biegung des Alphorns damit, wie die Tanne am Hang gewachsen ist."
+        },
+        {
+          "id": "kultur-jodel",
+          "neu": true,
+          "stelle": "zweiteiligen Jodellied",
+          "widerspruch": "Die beiden Namen stehen im Text für genau dieselbe Form.",
+          "frage": "Meinen Naturjodel und zweiteiliges Jodellied im Text genau dasselbe?",
+          "erklärung": "Der Text nennt zwei verschiedene Formen, den Naturjodel und das zweiteilige Jodellied."
+        },
+        {
+          "id": "kultur-kuhglocke",
+          "neu": true,
+          "stelle": "Nebel und bei Nacht",
+          "widerspruch": "Für die Suche wurden Glocken ausschliesslich bei guter Sicht benutzt.",
+          "frage": "Nutzte man Glocken nur bei guter Sicht, um Weidetiere zu finden?",
+          "erklärung": "Glocken halfen bei Nacht und im Nebel, die Weidetiere zu finden."
+        },
+        {
+          "id": "kultur-bildausschnitt",
+          "neu": true,
+          "stelle": "Wahl des Ausschnitts",
+          "widerspruch": "Ein anderer Ausschnitt lässt den Eindruck immer gleich.",
+          "frage": "Wirkt ein Foto immer gleich, egal welchen Ausschnitt man zeigt?",
+          "erklärung": "Schon die Wahl des Ausschnitts kann verändern, wie ein echtes Foto auf dich wirkt."
+        },
+        {
+          "id": "kultur-klickkoeder",
+          "neu": true,
+          "stelle": "versprochene Inhalt fehlen kann",
+          "widerspruch": "Jeder auffällige Titel hält sein ganzes Versprechen.",
+          "frage": "Hält jede auffällige Überschrift alles, was sie verspricht?",
+          "erklärung": "Was im Titel zum Klicken verlockt, kann im Beitrag fehlen."
+        },
+        {
+          "id": "kultur-fakt",
+          "neu": true,
+          "stelle": "persönlichen Einschätzungen",
+          "widerspruch": "Im Quiz zählen persönliche Einschätzungen immer als belegte Tatsachen.",
+          "frage": "Zählen persönliche Meinungen im Medienquiz immer als belegte Tatsachen?",
+          "erklärung": "Im Quiz trennst du persönliche Meinungen von belegbaren Tatsachen."
+        },
+        {
+          "id": "technik-hebel",
+          "neu": false,
+          "stelle": "Produkt aus Kraft und Hebelarm auf jeder Seite",
+          "widerspruch": "Für das Gleichgewicht entscheidet allein die Kraft.",
+          "frage": "Entscheidet allein die Kraft, ob ein Hebel im Gleichgewicht ist?",
+          "erklärung": "Für das Gleichgewicht vergleichst du auf beiden Seiten Kraft mal Länge des Hebelarms."
+        },
+        {
+          "id": "technik-seilrolle",
+          "neu": true,
+          "stelle": "Einfluss der Reibung",
+          "widerspruch": "Reibung wird beim Vergleich ausdrücklich ausgeschlossen.",
+          "frage": "Schliesst der Vergleich der Seilrollen die Reibung ausdrücklich aus?",
+          "erklärung": "Beim Vergleich fester und loser Rollen erklärt der Text, welchen Einfluss die Reibung hat."
+        },
+        {
+          "id": "technik-rampe",
+          "neu": false,
+          "stelle": "Produkt aus Kraft längs der Bahn und Weg",
+          "widerspruch": "Unter denselben Bedingungen wird Kraft mal Weg immer kleiner.",
+          "frage": "Wird Kraft mal Weg beim gleichmässigen Ziehen auf einer idealen Rampe immer kleiner?",
+          "erklärung": "Ziehst du gleichmässig längs der idealen Rampe, bleibt Zugkraft mal Weg gleich."
+        },
+        {
+          "id": "weltall-sonne",
+          "neu": true,
+          "stelle": "Wasserstoff zu Helium",
+          "widerspruch": "Im Text steht die umgekehrte Richtung von Helium zu Wasserstoff.",
+          "frage": "Entsteht laut Text im Kern der Sonne aus Helium Wasserstoff?",
+          "erklärung": "Im Sonnenkern verschmilzt Wasserstoff zu Helium und dabei wird Energie frei."
+        },
+        {
+          "id": "weltall-mars",
+          "neu": false,
+          "stelle": "Oxidation eisenhaltiger Minerale im Boden",
+          "widerspruch": "Laut Erklärung hat die Farbe nichts mit dem Boden zu tun.",
+          "frage": "Hat die rote Farbe des Mars laut Text gar nichts mit seinem Boden zu tun?",
+          "erklärung": "Der Mars erscheint rötlich, weil sich Eisen in Mineralen im Boden mit Sauerstoff verbindet."
+        },
+        {
+          "id": "weltall-saturn",
+          "neu": true,
+          "stelle": "unterschiedlichen Umlaufgeschwindigkeiten",
+          "widerspruch": "Alle Saturnringe laufen gleich schnell um den Planeten.",
+          "frage": "Kreisen alle Ringe des Saturn gleich schnell um den Planeten?",
+          "erklärung": "Einige Ringe des Saturn kreisen schneller als andere um den Planeten."
+        },
+        {
+          "id": "wetter-wind",
+          "neu": true,
+          "stelle": "Einfluss der Erdrotation",
+          "widerspruch": "Die Windrichtung ist unabhängig von der Erddrehung.",
+          "frage": "Ist die Windrichtung unabhängig von der Drehung der Erde?",
+          "erklärung": "Unterschiede im Luftdruck treiben die Luft an und die Erddrehung beeinflusst die Richtung des Windes."
+        },
+        {
+          "id": "wetter-prognose",
+          "neu": true,
+          "stelle": "leicht veränderte Ausgangswerte",
+          "widerspruch": "Die Modelle rechnen in jedem Durchgang mit genau denselben Startwerten.",
+          "frage": "Rechnen die Wettermodelle jedes Mal mit genau denselben Startwerten?",
+          "erklärung": "Um die Unsicherheit der Vorhersage zu zeigen, werden die Startwerte leicht verändert."
+        },
+        {
+          "id": "wetter-klima",
+          "neu": true,
+          "stelle": "langjährigen Mittelwerten",
+          "widerspruch": "Die genannten Klimamittel stammen aus einem einzigen Nachmittag.",
+          "frage": "Stammen die genannten Klimamittelwerte von einem einzigen Nachmittag?",
+          "erklärung": "Für die genannten Klimamittel sammelt man Werte über viele Jahre."
+        },
+        {
+          "id": "erde-gebirge",
+          "neu": true,
+          "stelle": "stauchen und verdicken",
+          "widerspruch": "Die beschriebene Stauchung macht die Erdkruste dünner.",
+          "frage": "Wird die Erdkruste dünner, wenn die Kontinente sie zusammenstauchen?",
+          "erklärung": "Wo die Kontinente zusammenstossen, wird die Erdkruste im gezeigten Beispiel dicker."
+        },
+        {
+          "id": "erde-erdbeben",
+          "neu": true,
+          "stelle": "plötzlich gegeneinander gleiten",
+          "widerspruch": "Die Gesteinsblöcke bleiben beim beschriebenen Vorgang ständig unbeweglich.",
+          "frage": "Bleiben die Gesteinsblöcke beim Erdbeben die ganze Zeit still?",
+          "erklärung": "Die Blöcke verhaken sich und gleiten dann plötzlich aneinander vorbei."
+        },
+        {
+          "id": "erde-vulkan",
+          "neu": false,
+          "stelle": "Aufstieg, Austritt und Erstarren",
+          "widerspruch": "Die Beschreibung endet schon vor dem Austritt an die Oberfläche.",
+          "frage": "Endet der Text zum Vulkan, bevor die Schmelze an die Oberfläche tritt?",
+          "erklärung": "Der Text beschreibt auch, wie die Schmelze austritt und danach erstarrt."
+        },
+        {
+          "id": "schweiz-foederalismus",
+          "neu": true,
+          "stelle": "26 Kantone",
+          "widerspruch": "Die Übersicht zählt 24 Kantone.",
+          "frage": "Hat die Schweiz 24 Kantone?",
+          "erklärung": "Die Übersicht nennt 26 Kantone mit eigenen politischen Einrichtungen."
+        },
+        {
+          "id": "schweiz-parlament",
+          "neu": true,
+          "stelle": "Gleichstellung beider Kammern",
+          "widerspruch": "Eine der beiden Kammern steht über der anderen.",
+          "frage": "Steht im Schweizer Parlament eine Kammer über der anderen?",
+          "erklärung": "Nationalrat und Ständerat sind als Kammern gleichgestellt."
+        },
+        {
+          "id": "schweiz-abstimmung",
+          "neu": true,
+          "stelle": "unterscheidet Wahlen und Abstimmungen",
+          "widerspruch": "Das Portal verwendet Wahl und Sachabstimmung für genau dasselbe.",
+          "frage": "Bedeuten Wahl und Sachabstimmung auf dem Schweizer Portal genau dasselbe?",
+          "erklärung": "Das Portal unterscheidet Wahlen von Abstimmungen über Sachfragen."
+        },
+        {
+          "id": "geschichte-quelle",
+          "neu": true,
+          "stelle": "Fragestellung den Erkenntniswert eines überlieferten Zeugnisses bestimmt",
+          "widerspruch": "Welche Frage wir stellen, ist für den Erkenntniswert völlig egal.",
+          "frage": "Lernen wir aus einer alten Quelle dasselbe, egal welche Frage wir stellen?",
+          "erklärung": "Was du aus der Quelle erfahren kannst, hängt auch von deiner Frage ab."
+        },
+        {
+          "id": "geschichte-verfassung",
+          "neu": true,
+          "stelle": "Gewaltenteilung von 1848",
+          "widerspruch": "Als Jahr dieser Gewaltenteilung nennt der Text 1948 statt 1848.",
+          "frage": "Nennt das Schweizer Bundesarchiv 1948 als Jahr der Gewaltenteilung?",
+          "erklärung": "Das Bundesarchiv nennt für die Gewaltenteilung das Jahr 1848."
+        },
+        {
+          "id": "geschichte-frauenstimmrecht",
+          "neu": false,
+          "stelle": "Petition von 1929 und die beiden eidgenössischen Abstimmungen von 1959 und 1971",
+          "widerspruch": "Die erste der beiden Abstimmungen war 1929.",
+          "frage": "Fand die erste eidgenössische Abstimmung zum Frauenstimmrecht 1929 statt?",
+          "erklärung": "Nach der Petition von 1929 kam 1959 die erste Abstimmung auf Bundesebene."
+        },
+        {
+          "id": "karte-massstab",
+          "neu": true,
+          "stelle": "250 Meter",
+          "widerspruch": "Bei diesem Massstab steht ein Zentimeter für 25 Meter.",
+          "frage": "Entspricht ein Zentimeter im Massstab eins zu fünfundzwanzigtausend nur 25 Metern?",
+          "erklärung": "Im Massstab eins zu fünfundzwanzigtausend bedeutet ein Zentimeter auf der Karte 250 Meter in der Landschaft."
+        },
+        {
+          "id": "karte-hoehe",
+          "neu": true,
+          "stelle": "Abstand der Höhenlinien und Steilheit",
+          "widerspruch": "Die Steilheit hat mit dem Abstand der Linien nichts zu tun.",
+          "frage": "Hat der Abstand der Höhenlinien auf einer Karte nichts mit der Steilheit zu tun?",
+          "erklärung": "Der Abstand der Höhenlinien gibt dir einen Hinweis darauf, wie steil das Gelände ist."
+        },
+        {
+          "id": "karte-legende",
+          "neu": false,
+          "stelle": "Signaturen, Farben und Abkürzungen",
+          "widerspruch": "Die Legende ist ausschliesslich für Farben da.",
+          "frage": "Erklärt eine Kartenlegende nur die Farben?",
+          "erklärung": "Die Legende erklärt neben den Farben auch Kartenzeichen und Abkürzungen."
+        },
+        {
+          "id": "kunst-collage",
+          "neu": true,
+          "stelle": "verschiedene Papiere",
+          "widerspruch": "Bei dieser Arbeit kam nur eine einzige Sorte Papier zum Einsatz.",
+          "frage": "Nahm Romare Bearden für seine Collage nur eine Sorte Papier?",
+          "erklärung": "Bearden stellte aus verschiedenen Papieren Formen her und legte sie in Schichten übereinander."
+        },
+        {
+          "id": "kunst-farbkreis",
+          "neu": true,
+          "stelle": "drei komplementäre Farbpaare",
+          "widerspruch": "Das Blatt führt für diesen Malfarbkreis vier Paare an.",
+          "frage": "Führt das Arbeitsblatt zum Malfarbkreis vier Paare von Komplementärfarben auf?",
+          "erklärung": "Das Blatt nennt für den traditionellen Malfarbkreis drei Paare von Komplementärfarben."
+        },
+        {
+          "id": "kunst-hochdruck",
+          "neu": false,
+          "stelle": "erhabenen Flächen tragen die Druckfarbe, die ausgehobenen Stellen bleiben frei",
+          "widerspruch": "Beim beschriebenen Druck liegt die Farbe in den Vertiefungen.",
+          "frage": "Liegt beim Holzschnitt die Druckfarbe in den Vertiefungen?",
+          "erklärung": "Die erhöhten Stellen tragen die Farbe und die Vertiefungen bleiben frei."
+        },
+        {
+          "id": "pflanzen-keimung",
+          "neu": true,
+          "stelle": "Wasserbedarf",
+          "widerspruch": "Wasser wird in der Erklärung gar nicht behandelt.",
+          "frage": "Bleibt Wasser im Text über die Keimung unerwähnt?",
+          "erklärung": "Der Text zur Keimung erklärt, dass Samen Wasser brauchen."
+        },
+        {
+          "id": "pflanzen-bestaeubung",
+          "neu": true,
+          "stelle": "Tiere und Wind",
+          "widerspruch": "Als einzige Möglichkeit nennt der Text den Wind.",
+          "frage": "Kann laut dem Text zur Bestäubung nur der Wind Pollen übertragen?",
+          "erklärung": "Neben dem Wind können auch Tiere Pollen vom Staubbeutel zur Narbe tragen."
+        },
+        {
+          "id": "pflanzen-verbreitung",
+          "neu": true,
+          "stelle": "gebremste Fallbewegung",
+          "widerspruch": "In der Zeichnung ist ein völlig ungebremster Fall beschrieben.",
+          "frage": "Zeigt die Zeichnung, wie ein Löwenzahnsamen völlig ungebremst fällt?",
+          "erklärung": "Beim Löwenzahn ist der Fall gebremst und Luftströmungen können den Samen mittragen."
+        },
+        {
+          "id": "wald-totholz",
+          "neu": true,
+          "stelle": "Käfer und Pilze",
+          "widerspruch": "Der Beitrag nennt unter den Lebewesen nur Käfer.",
+          "frage": "Kommen im Text über Totholz nur Käfer als Lebewesen vor?",
+          "erklärung": "Zum Totholz nennt der Text ausser Käfern auch Pilze."
+        },
+        {
+          "id": "wald-pilz",
+          "neu": true,
+          "stelle": "Versorgung des Pilzes mit Zucker",
+          "widerspruch": "Der Pilz bekommt bei diesem Austausch keinen Zucker.",
+          "frage": "Bleibt der Wurzelpilz laut Text ohne Zucker?",
+          "erklärung": "Beim Austausch wird der Wurzelpilz mit Zucker versorgt."
+        },
+        {
+          "id": "wald-laub",
+          "neu": true,
+          "stelle": "Wärme und Feuchtigkeit",
+          "widerspruch": "Laut Abschnitt hat die Feuchtigkeit keinen Einfluss.",
+          "frage": "Spielt die Feuchtigkeit beim Abbau von Laub keine Rolle?",
+          "erklärung": "Neben Wärme und Laubart beeinflusst die Feuchtigkeit den Abbau des Laubs."
+        },
+        {
+          "id": "tierwelt-igel",
+          "neu": true,
+          "stelle": "Absinken der Körpertemperatur",
+          "widerspruch": "Im Winterschlaf steigt seine Körpertemperatur an.",
+          "frage": "Steigt die Körpertemperatur eines Igels im Winterschlaf?",
+          "erklärung": "Beim Igel im Winterschlaf verlangsamt sich der Stoffwechsel und die Körpertemperatur sinkt."
+        },
+        {
+          "id": "tierwelt-schneehase",
+          "neu": true,
+          "stelle": "Tageslänge als Signal",
+          "widerspruch": "Die Tageslänge spielt beim Fellwechsel keine Rolle.",
+          "frage": "Ist es für den Fellwechsel des Schneehasen egal, wie lang der Tag ist?",
+          "erklärung": "Die Tageslänge gibt dem Schneehasen ein Signal für den Wechsel zwischen Sommer- und Winterfell."
+        },
+        {
+          "id": "tierwelt-storch",
+          "neu": true,
+          "stelle": "Überwintern einzelner Weissstörche",
+          "widerspruch": "Im Winter verlässt jeder Weissstorch die Schweiz.",
+          "frage": "Verlassen im Winter alle Weissstörche die Schweiz?",
+          "erklärung": "Einige Weissstörche überwintern in der Schweiz, wo sie auch im Winter Futter finden."
+        },
+        {
+          "id": "stoffe-papier",
+          "neu": true,
+          "stelle": "wichtige Quelle für Faserstoffe",
+          "widerspruch": "In Schweizer Papierfabriken dient Altpapier nie als Faserquelle.",
+          "frage": "Verwenden Schweizer Papierfabriken nie Altpapier, um Fasern zu gewinnen?",
+          "erklärung": "Laut BAFU ist Altpapier für Schweizer Papierfabriken eine wichtige Quelle für Fasern."
+        },
+        {
+          "id": "stoffe-glas",
+          "neu": true,
+          "stelle": "Zuordnung weiterer Farben zu Grün",
+          "widerspruch": "Die genannten weiteren Farben gehören laut Text alle zur weissen Gruppe.",
+          "frage": "Ordnet VetroSwiss alle weiteren Farben von Glasverpackungen dem Weissglas zu?",
+          "erklärung": "Die weiteren Glasfarben gehören nach der Anleitung von VetroSwiss zum Grünglas."
+        },
+        {
+          "id": "stoffe-mehrweg",
+          "neu": true,
+          "stelle": "Reinigung, erneute Befüllung",
+          "widerspruch": "Nach einer Füllung endet für diese Flaschen jede weitere Nutzung.",
+          "frage": "Endet die Nutzung einer Mehrwegflasche nach der ersten Füllung?",
+          "erklärung": "Nach der Reinigung werden die Mehrwegflaschen erneut gefüllt und kommen wieder in Umlauf."
+        },
+        {
+          "id": "zahlen-strahl",
+          "neu": true,
+          "stelle": "festen Längeneinheit",
+          "widerspruch": "Die Längeneinheit wechselt bei jedem Schritt.",
+          "frage": "Wechselt auf einem Zahlenstrahl bei jedem Schritt die Längeneinheit?",
+          "erklärung": "Auf dem Zahlenstrahl bleibt die Längeneinheit von Schritt zu Schritt gleich gross."
+        },
+        {
+          "id": "zahlen-nachbarn",
+          "neu": true,
+          "stelle": "unmittelbar folgende Zahl",
+          "widerspruch": "Die Zahl direkt danach gehört nicht zu den Nachbarn.",
+          "frage": "Ist die nächste Zahl beim Vorwärtszählen keine Nachbarzahl?",
+          "erklärung": "Im Hunderterraum suchst du zu einer Zahl die Nachbarn direkt davor und direkt danach."
+        },
+        {
+          "id": "zahlen-buendel",
+          "neu": true,
+          "stelle": "mit Nullen berücksichtigt",
+          "widerspruch": "Leere Stellen zwischen Ziffern werden beim Ablesen einfach übersprungen.",
+          "frage": "Überspringt man beim Ablesen der Stellentafel leere Stellen zwischen den Ziffern?",
+          "erklärung": "Eine freie Stelle zwischen Ziffern erhält beim Ablesen der Tafel eine Null als Platzhalter."
+        },
+        {
+          "id": "zahlreihe-teiler",
+          "neu": true,
+          "stelle": "kein Rest",
+          "widerspruch": "Beim Teilen durch einen Teiler muss ein Rest von eins bleiben.",
+          "frage": "Bleibt beim Teilen einer Zahl durch einen ihrer Teiler immer der Rest eins?",
+          "erklärung": "Teilst du durch einen Teiler der Zahl, geht die Rechnung ohne Rest auf."
+        },
+        {
+          "id": "zahlreihe-vielfache",
+          "neu": true,
+          "stelle": "kleinste gemeinsame positive Ergebnis",
+          "widerspruch": "Laut Text ist das grösste gemeinsame Ergebnis gesucht.",
+          "frage": "Geht es im Text über Vielfache um das grösste gemeinsame Vielfache?",
+          "erklärung": "Du suchst die kleinste positive Zahl, die in beiden Vielfachenreihen vorkommt."
+        },
+        {
+          "id": "zahlreihe-primzahl",
+          "neu": false,
+          "stelle": "natürliche Zahlen über eins, deren einzige positiven Teiler eins und die Zahl selbst sind",
+          "widerspruch": "Die Eins zählt laut Text zu den Primzahlen.",
+          "frage": "Ist die Eins eine Primzahl?",
+          "erklärung": "Die Eins hat nur einen positiven Teiler, doch eine Primzahl hat zwei verschiedene."
+        },
+        {
+          "id": "flaeche-rand",
+          "neu": true,
+          "stelle": "gleich langer gegenüberliegender Seiten",
+          "widerspruch": "Im Rechteck sind gegenüberliegende Seiten immer verschieden lang.",
+          "frage": "Sind die gegenüberliegenden Seiten eines Rechtecks immer verschieden lang?",
+          "erklärung": "Das Rechteck hat zwei Paare von Seiten, die einander gegenüberliegen und jeweils gleich lang sind."
+        },
+        {
+          "id": "flaeche-rechteck",
+          "neu": false,
+          "stelle": "Produkt aus Länge und Breite in derselben Einheit",
+          "widerspruch": "Die Summe von Länge und Breite zählt laut Regel die Quadrate.",
+          "frage": "Zählt man für die Fläche eines Rechtecks die Länge und die Breite zusammen?",
+          "erklärung": "Für die Fläche multiplizierst du Länge und Breite in derselben Einheit miteinander."
+        },
+        {
+          "id": "flaeche-dreieck",
+          "neu": false,
+          "stelle": "durch die Diagonale gewonnenes Dreieck besitzt die Hälfte der Fläche",
+          "widerspruch": "Das Dreieck nimmt ein Viertel des Rechtecks ein.",
+          "frage": "Schneidet die Diagonale eines Rechtecks ein Dreieck mit einem Viertel der Fläche ab?",
+          "erklärung": "Die Diagonale teilt das Rechteck in zwei Dreiecke mit je der Hälfte der Fläche."
+        },
+        {
+          "id": "rund-kreis",
+          "neu": true,
+          "stelle": "demselben festen Abstand",
+          "widerspruch": "Manche Punkte der Kreislinie liegen näher an der Mitte als andere.",
+          "frage": "Sind manche Punkte einer Kreislinie näher am Mittelpunkt als andere?",
+          "erklärung": "Jeder Punkt der Kreislinie hat denselben Abstand zum Mittelpunkt."
+        },
+        {
+          "id": "rund-radius",
+          "neu": false,
+          "stelle": "Verbindung vom Mittelpunkt zur Kreislinie",
+          "widerspruch": "Die beschriebene Strecke hat beide Enden am Kreisrand.",
+          "frage": "Liegen beide Enden eines Radius auf dem Kreisrand?",
+          "erklärung": "Ein Ende des Radius liegt im Mittelpunkt, nur das andere liegt auf der Kreislinie."
+        },
+        {
+          "id": "rund-durchmesser",
+          "neu": true,
+          "stelle": "doppelten Radiuslänge",
+          "widerspruch": "Der Durchmesser ist halb so lang wie der Radius.",
+          "frage": "Ist der Durchmesser eines Kreises halb so lang wie sein Radius?",
+          "erklärung": "Der Durchmesser führt durch den Mittelpunkt und ist so lang wie zwei Radien zusammen."
+        },
+        {
+          "id": "daten-anzahl",
+          "neu": false,
+          "stelle": "Anzahl der Beobachtungen, auf die ein bestimmtes Ergebnis zutrifft",
+          "widerspruch": "Für die absolute Häufigkeit zählen wir nur die Fälle, die nicht passen.",
+          "frage": "Zählen wir für die absolute Häufigkeit eines Treffers nur die Fehlversuche?",
+          "erklärung": "Für die absolute Häufigkeit der Treffer zählst du jeden Treffer genau einmal."
+        },
+        {
+          "id": "daten-anteil",
+          "neu": false,
+          "stelle": "Trefferzahl durch die positive Gesamtzahl",
+          "widerspruch": "Die Anzahl aller Versuche wird durch die Trefferzahl geteilt.",
+          "frage": "Teilen wir für die relative Häufigkeit die Zahl aller Versuche durch die Trefferzahl?",
+          "erklärung": "Bei mindestens einem Versuch teilst du die Trefferzahl durch die Zahl aller Versuche."
+        },
+        {
+          "id": "daten-mittel",
+          "neu": false,
+          "stelle": "Summe aller Werte wird durch deren Anzahl geteilt",
+          "widerspruch": "Für diesen Durchschnitt wird nur der grösste Wert verwendet.",
+          "frage": "Nehmen wir für den Durchschnitt nur den grössten Wert?",
+          "erklärung": "Zähle alle Werte zusammen und teile die Summe durch die Anzahl der Werte."
+        },
+        {
+          "id": "wortart-nomen",
+          "neu": true,
+          "stelle": "Grossschreibung von Nomen",
+          "widerspruch": "Nomen für Gefühle werden als Ausnahme immer klein geschrieben.",
+          "frage": "Schreibt man Nomen für Gefühle ausnahmsweise immer klein?",
+          "erklärung": "Die Grossschreibung gilt auch für Nomen, die Gefühle bezeichnen."
+        },
+        {
+          "id": "wortart-verb",
+          "neu": false,
+          "stelle": "Einzahl oder Mehrzahl",
+          "widerspruch": "Einzahl und Mehrzahl sind für die Verbform immer bedeutungslos.",
+          "frage": "Sind Einzahl und Mehrzahl für die Verbform immer egal?",
+          "erklärung": "Die Form des Verbs richtet sich danach, ob das Subjekt in der Einzahl oder Mehrzahl steht."
+        },
+        {
+          "id": "wortart-adjektiv",
+          "neu": false,
+          "stelle": "mit einem Verb wie «sein» stehen",
+          "widerspruch": "Ein Adjektiv steht immer direkt vor einem Nomen.",
+          "frage": "Steht ein Adjektiv immer direkt vor einem Nomen?",
+          "erklärung": "Im Beispiel «Der Drache ist müde» steht das Adjektiv «müde» nach «ist» ganz am Ende."
+        },
+        {
+          "id": "zeichen-ende",
+          "neu": true,
+          "stelle": "neutrale Aussage",
+          "widerspruch": "Eine neutrale Aussage braucht laut Text stets ein Ausrufezeichen.",
+          "frage": "Braucht eine neutrale Aussage im laufenden Text immer ein Ausrufezeichen?",
+          "erklärung": "Im laufenden Text steht ein Punkt am Ende einer neutralen Aussage."
+        },
+        {
+          "id": "zeichen-komma",
+          "neu": true,
+          "stelle": "entfällt dort das Komma",
+          "widerspruch": "Vor diesem «und» muss bei den zwei gleichrangigen Wörtern ein Komma stehen.",
+          "frage": "Brauchen zwei gleichrangige Wörter in einer Aufzählung ein Komma vor «und»?",
+          "erklärung": "In einer Aufzählung verbindet «und» zwei gleichrangige Wörter ohne Komma dazwischen."
+        },
+        {
+          "id": "zeichen-rede",
+          "neu": true,
+          "stelle": "ausserhalb des Paars",
+          "widerspruch": "Der ganze Begleitsatz steht zwischen den beiden Anführungszeichen.",
+          "frage": "Steht der ganze Begleitsatz bei direkter Rede zwischen den Anführungszeichen?",
+          "erklärung": "Die Anführungszeichen umschliessen den gesprochenen Wortlaut, der Begleitsatz steht ausserhalb."
+        },
+        {
+          "id": "wortbau-stamm",
+          "neu": true,
+          "stelle": "dasselbe Grundwort",
+          "widerspruch": "Ein gemeinsames Grundwort schliesst dieselbe Wortfamilie aus.",
+          "frage": "Schliesst ein gemeinsames Grundwort aus, dass Wörter zur selben Wortfamilie gehören?",
+          "erklärung": "Gehen Wörter auf dasselbe Grundwort zurück, gehören sie laut Text zu derselben Wortfamilie."
+        },
+        {
+          "id": "wortbau-grundwort",
+          "neu": false,
+          "stelle": "rechte Bestandteil die grammatischen Merkmale und die Grundbedeutung vor. Der linke schränkt sie ein",
+          "widerspruch": "Der linke Teil bestimmt hier allein die Grundbedeutung.",
+          "frage": "Bestimmt bei der beschriebenen Wortzusammensetzung allein der linke Teil die Grundbedeutung?",
+          "erklärung": "Der rechte Teil gibt die Grundbedeutung vor, der linke Teil grenzt sie näher ein."
+        },
+        {
+          "id": "wortbau-chen",
+          "neu": true,
+          "stelle": "gefühlsbetonte Sicht",
+          "widerspruch": "Die Endung zeigt immer nur die wirkliche Grösse an.",
+          "frage": "Zeigt die Endung «-chen» immer nur die wirkliche Grösse an?",
+          "erklärung": "Mit «-chen» kann man etwas als klein beschreiben oder ein Gefühl ausdrücken."
+        },
+        {
+          "id": "satz-zweit",
+          "neu": true,
+          "stelle": "mehrere Wörter umfassen",
+          "widerspruch": "Vor der gebeugten Verbform steht in einem solchen Satz immer genau ein Wort.",
+          "frage": "Steht in einem Verbzweitsatz immer genau ein Wort vor dem gebeugten Verb?",
+          "erklärung": "Im Verbzweitsatz steht vor dem gebeugten Verb eine ganze Einheit, die mehrere Wörter umfassen kann."
+        },
+        {
+          "id": "satz-frage",
+          "neu": true,
+          "stelle": "beginnt direkt mit der gebeugten Verbform",
+          "widerspruch": "Vor der Verbform steht bei dieser Frage immer ein anderes Satzglied.",
+          "frage": "Steht bei typischen Ja-Nein-Fragen immer ein Satzglied vor dem gebeugten Verb?",
+          "erklärung": "Bei einer typischen Ja-Nein-Frage steht das gebeugte Verb direkt am Anfang."
+        },
+        {
+          "id": "satz-klammer",
+          "neu": true,
+          "stelle": "Klammer um andere Wörter",
+          "widerspruch": "Zwischen die getrennten Verbteile passt kein weiteres Wort.",
+          "frage": "Passt zwischen die beiden getrennten Teile eines Verbs kein weiteres Wort?",
+          "erklärung": "Die getrennten Teile des Verbs können wie eine Klammer andere Wörter einschliessen."
+        },
+        {
+          "id": "sinn-synonym",
+          "neu": false,
+          "stelle": "in einer bestimmten Situation füreinander stehen, wenn ihre Bedeutungen gleich oder ähnlich genug sind",
+          "widerspruch": "Wörter mit ähnlicher Bedeutung sind in keiner Situation austauschbar.",
+          "frage": "Kann man Wörter mit ähnlicher Bedeutung nie füreinander einsetzen?",
+          "erklärung": "Zwei Wörter können im Satz füreinander stehen, wenn ihre Bedeutungen dort ähnlich genug sind."
+        },
+        {
+          "id": "sinn-gegenteil",
+          "neu": true,
+          "stelle": "Bedeutung ihm entgegengesetzt",
+          "widerspruch": "Bei einem Gegensatzpaar bedeuten beide Wörter genau dasselbe.",
+          "frage": "Bedeuten die beiden Wörter eines Gegensatzpaars genau dasselbe?",
+          "erklärung": "Die beiden Wörter eines Gegensatzpaars haben entgegengesetzte Bedeutungen."
+        },
+        {
+          "id": "sinn-doppelt",
+          "neu": false,
+          "stelle": "sprachlichen Form überein, bezeichnen jedoch unterschiedliche Dinge",
+          "widerspruch": "Homonyme müssen sich in ihrer sprachlichen Form unterscheiden.",
+          "frage": "Müssen sich Homonyme in ihrer sprachlichen Form unterscheiden?",
+          "erklärung": "Homonyme haben die gleiche Form und verschiedene Bedeutungen."
+        },
+        {
+          "id": "luzern-kapellbruecke",
+          "neu": true,
+          "stelle": "beim Feuer von 1993 viele Bilder verloren gingen",
+          "widerspruch": "Beim Feuer 1993 blieben alle Bilder erhalten.",
+          "frage": "Blieben beim Brand der Luzerner Kapellbrücke 1993 alle Bilder erhalten?",
+          "erklärung": "Beim Feuer auf der Kapellbrücke gingen 1993 viele Gemälde verloren."
+        },
+        {
+          "id": "luzern-spreuerbruecke",
+          "neu": false,
+          "stelle": "Name mit der Spreu aus den Mühlen erklärt",
+          "widerspruch": "Das Portal schliesst einen Zusammenhang des Namens mit Mühlen aus.",
+          "frage": "Hat der Name der Spreuerbrücke laut Luzerner Brückenportal nichts mit Mühlen zu tun?",
+          "erklärung": "Die Brücke hat ihren Namen von der Spreu aus den Mühlen."
+        },
+        {
+          "id": "luzern-nadelwehr",
+          "neu": true,
+          "stelle": "von Hand bewegt",
+          "widerspruch": "Die beschriebenen Hölzer werden ausschliesslich von Maschinen bewegt.",
+          "frage": "Bewegen nur Maschinen die langen Hölzer am Luzerner Nadelwehr?",
+          "erklärung": "Am Nadelwehr bewegen Menschen die Hölzer von Hand und steuern so den Abfluss aus dem See."
+        },
+        {
+          "id": "bern-aareschlaufe",
+          "neu": true,
+          "stelle": "Bogen der Aare",
+          "widerspruch": "Die Beschreibung verortet den alten Kern weit weg von der Aare.",
+          "frage": "Liegt der alte Stadtkern von Bern weit weg von der Aare?",
+          "erklärung": "Der alte Kern von Bern liegt auf einer Halbinsel, um die die Aare einen Bogen macht."
+        },
+        {
+          "id": "bern-zytglogge",
+          "neu": true,
+          "stelle": "westlichen Stadteingang",
+          "widerspruch": "Der Turm sicherte laut Text den Eingang im Osten statt im Westen.",
+          "frage": "Schützte der Zytglogge den Eingang von Bern im Osten statt im Westen?",
+          "erklärung": "Bevor er zum Uhrturm wurde, schützte der Turm den Stadteingang im Westen."
+        },
+        {
+          "id": "bern-lauben",
+          "neu": true,
+          "stelle": "Sonne und Regen",
+          "widerspruch": "Bei Regen bieten die beschriebenen Lauben keinen Schutz.",
+          "frage": "Bieten die Berner Lauben bei Regen keinen Schutz?",
+          "erklärung": "Unter den Vorbauten bieten die Berner Lauben Schutz vor Regen und Sonne."
+        },
+        {
+          "id": "alpen-grimsel",
+          "neu": false,
+          "stelle": "Pferde und Maultiere",
+          "widerspruch": "Für die Transporte über den Pass wurden ausschliesslich Pferde genutzt.",
+          "frage": "Trugen nur Pferde Waren über den Grimselpass?",
+          "erklärung": "Pferde und Maultiere trugen Waren über den Grimselpass."
+        },
+        {
+          "id": "alpen-wassen",
+          "neu": true,
+          "stelle": "dreifachen Blick",
+          "widerspruch": "Auf der beschriebenen Bergfahrt sieht man sie nur ein einziges Mal.",
+          "frage": "Sieht man bei der Bergfahrt mit dem Zug die Kirche von Wassen nur einmal?",
+          "erklärung": "Die Schleifen der Bahnstrecke machen auf der Bergfahrt dreimal den Blick auf die Kirche von Wassen frei."
+        },
+        {
+          "id": "alpen-rigi",
+          "neu": false,
+          "stelle": "feste Stange zwischen den Gleisen",
+          "widerspruch": "Die Stange fährt zusammen mit dem Zug die Strecke hinauf.",
+          "frage": "Fährt die Stange zwischen den Schienen mit dem Zug auf die Rigi hinauf?",
+          "erklärung": "Die Stange bleibt fest zwischen den Schienen, während die Zahnräder des Zuges in sie greifen."
+        },
+        {
+          "id": "seen-brienzersee",
+          "neu": true,
+          "stelle": "feine Schwebstoffe",
+          "widerspruch": "Die Teilchen haben laut Untersuchung keinerlei Einfluss auf die Farbe.",
+          "frage": "Haben die Teilchen im Wasser gar keinen Einfluss auf die Farbe des Brienzersees?",
+          "erklärung": "Feine Teilchen aus den Zuflüssen beeinflussen Farbe und Trübung des Brienzersees."
+        },
+        {
+          "id": "seen-genfersee",
+          "neu": false,
+          "stelle": "beginnt am Rhonegletscher",
+          "widerspruch": "Die Rhone beginnt in Genf.",
+          "frage": "Beginnt die Rhone in Genf?",
+          "erklärung": "Die Rhone beginnt am Rhonegletscher und fliesst bei Genf weiter in Richtung Mittelmeer."
+        },
+        {
+          "id": "seen-bodensee",
+          "neu": false,
+          "stelle": "beiden deutschen Bundesländer Bayern und Baden-Württemberg",
+          "widerspruch": "Nur Bayern wird für das deutsche Ufer genannt.",
+          "frage": "Nennt der Text für das deutsche Ufer des Bodensees nur Bayern?",
+          "erklärung": "Am deutschen Ufer liegen Bayern und Baden-Württemberg."
+        },
+        {
+          "id": "alltag-eisschrank",
+          "neu": true,
+          "stelle": "im Sommer in gut isolierten Eiskästen",
+          "widerspruch": "Das gewonnene Eis wurde nur im Winter zum Kühlen verwendet.",
+          "frage": "Wurde das Eis aus den Juraseen nur im Winter zum Kühlen genutzt?",
+          "erklärung": "Das Eis wurde im Winter gewonnen und nach der Lagerung im Sommer zum Kühlen genutzt."
+        },
+        {
+          "id": "alltag-waschtag",
+          "neu": true,
+          "stelle": "seltenen, aufwendigen grossen Wäsche",
+          "widerspruch": "Die grosse Wäsche auf dem Land fand jeden Tag statt.",
+          "frage": "Fand die grosse Wäsche auf dem Land früher jeden Tag statt?",
+          "erklärung": "Einzelne Kleider wurden regelmässig gewaschen, die grosse Wäsche auf dem Land gab es nur selten."
+        },
+        {
+          "id": "alltag-schiefertafel",
+          "neu": true,
+          "stelle": "Abwischen und Trocknen",
+          "widerspruch": "Nach dem ersten Beschreiben musste jede Tafel weggeworfen werden.",
+          "frage": "Mussten die Kinder jede Schiefertafel nach dem ersten Beschreiben wegwerfen?",
+          "erklärung": "Nach dem Abwischen und Trocknen konnten die Kinder ihre Tafel wieder beschreiben."
+        },
+        {
+          "id": "saiten-geige",
+          "neu": true,
+          "stelle": "erhöht die Reibung",
+          "widerspruch": "Durch das Harz wird die Reibung kleiner.",
+          "frage": "Verringert das Harz die Reibung zwischen Geigenbogen und Saite?",
+          "erklärung": "Das Harz sorgt zwischen dem Haar des Geigenbogens und der Saite für mehr Reibung."
+        },
+        {
+          "id": "saiten-gitarre",
+          "neu": true,
+          "stelle": "steigt der Ton, sobald sich bei unveränderter Spannung der schwingende Abschnitt verkürzt",
+          "widerspruch": "Bei gleicher Spannung sinkt der Ton, wenn der schwingende Teil kürzer wird.",
+          "frage": "Sinkt der Ton bei gleicher Spannung, wenn der schwingende Teil der Gitarrensaite kürzer wird?",
+          "erklärung": "Verkürzt sich bei gleicher Spannung der schwingende Abschnitt der Saite, wird der Ton höher."
+        },
+        {
+          "id": "saiten-klavier",
+          "neu": true,
+          "stelle": "Hammerschlag auf die Saiten",
+          "widerspruch": "Im beschriebenen Klavier zupft die Taste die Saiten ohne Hammer.",
+          "frage": "Zupft die Klaviertaste die Saiten ohne Hammer?",
+          "erklärung": "Drückst du eine Klaviertaste, schlägt ein Hammer die Saiten an."
+        },
+        {
+          "id": "blasen-klarinette",
+          "neu": true,
+          "stelle": "Blatt zum Schwingen",
+          "widerspruch": "Beim Hineinblasen bleibt das Blatt völlig ruhig.",
+          "frage": "Bleibt das Blatt der Klarinette beim Hineinblasen völlig ruhig?",
+          "erklärung": "Beim Hineinblasen bringt die Luft das dünne Blatt am Mundstück zum Schwingen."
+        },
+        {
+          "id": "blasen-querfloete",
+          "neu": true,
+          "stelle": "fernen Rand",
+          "widerspruch": "Der beschriebene Luftstrahl endet schon vor dem fernen Rand.",
+          "frage": "Endet der Luftstrahl bei der Querflöte schon vor dem gegenüberliegenden Rand der Öffnung?",
+          "erklärung": "Der Luftstrahl streicht über die Öffnung der Querflöte und erreicht den gegenüberliegenden Rand."
+        },
+        {
+          "id": "blasen-posaune",
+          "neu": true,
+          "stelle": "Rohrlänge der Posaune",
+          "widerspruch": "Beim Bewegen des Zugs bleibt die Rohrlänge gleich.",
+          "frage": "Bleibt das Rohr der Posaune gleich lang, wenn man den Zug bewegt?",
+          "erklärung": "Bewegst du den Zug der Posaune, änderst du die Länge des Rohrs."
+        },
+        {
+          "id": "schlag-pauke",
+          "neu": true,
+          "stelle": "Mehr Spannung erhöht den Ton",
+          "widerspruch": "Mehr Spannung am Fell macht den Ton tiefer.",
+          "frage": "Wird der Ton der Pauke tiefer, wenn das Fell stärker gespannt ist?",
+          "erklärung": "Spannst du das Fell der Pauke stärker, klingt der Ton höher."
+        },
+        {
+          "id": "schlag-trommel",
+          "neu": true,
+          "stelle": "Fell auf der Unterseite",
+          "widerspruch": "Die Drähte liegen bei dieser Erklärung nur auf dem oberen Fell.",
+          "frage": "Liegen die Drähte der kleinen Trommel nur auf dem oberen Fell?",
+          "erklärung": "Schlägst du oben auf das Fell, rasseln die Drähte unten am anderen Fell."
+        },
+        {
+          "id": "schlag-xylophon",
+          "neu": false,
+          "stelle": "schneller Wechsel beider Schlägel auf einem Stab",
+          "widerspruch": "Zum beschriebenen Wirbel wird ausschliesslich ein Schlägel verwendet.",
+          "frage": "Spielt man den Wirbel auf dem Xylophon mit nur einem Schlägel?",
+          "erklärung": "Beim Wirbel schlägst du mit beiden Schlägeln schnell abwechselnd auf denselben Stab."
+        },
+        {
+          "id": "tanz-spiegel",
+          "neu": true,
+          "stelle": "möglichst gleichzeitig",
+          "widerspruch": "Das zweite Kind soll erst nach dem ganzen Tanz beginnen.",
+          "frage": "Soll das zweite Kind beim Spiegeltanz erst anfangen, wenn der ganze Tanz vorbei ist?",
+          "erklärung": "Das zweite Kind versucht, die Bewegung gleichzeitig als Spiegelbild zu zeigen."
+        },
+        {
+          "id": "tanz-kanon",
+          "neu": true,
+          "stelle": "zeitlich versetzt",
+          "widerspruch": "Im beschriebenen Kanon beginnen alle gleichzeitig mit derselben Bewegung.",
+          "frage": "Beginnen beim Tanzkanon alle gleichzeitig mit derselben Bewegung?",
+          "erklärung": "Im Tanzkanon beginnen die Kinder nacheinander, wie bei einer Welle durch eine Reihe."
+        },
+        {
+          "id": "tanz-hoehe",
+          "neu": true,
+          "stelle": "andere Höhe",
+          "widerspruch": "Bei dieser Veränderung muss die Höhe genau gleich bleiben.",
+          "frage": "Muss man beim Abwandeln einer Tanzbewegung immer auf derselben Höhe bleiben?",
+          "erklärung": "Du kannst die Höhe verändern und dieselbe Tanzbewegung weiter oben oder unten zeigen."
+        },
+        {
+          "id": "textil-spinnen",
+          "neu": true,
+          "stelle": "Vor dem Spinnen",
+          "widerspruch": "Das Kämmen findet bei diesem Ablauf erst nach dem Spinnen statt.",
+          "frage": "Werden die Wollfasern erst nach dem Spinnen gekämmt?",
+          "erklärung": "Die Fasern werden vor dem Spinnen gekämmt und geordnet, danach entsteht durch Verdrehen der Faden."
+        },
+        {
+          "id": "textil-weben",
+          "neu": true,
+          "stelle": "Wechsel von oben und unten",
+          "widerspruch": "Bei diesem Gewebe läuft der Querfaden immer oben über alle Kettfäden.",
+          "frage": "Läuft der Querfaden beim einfachen Weben immer über alle Kettfäden?",
+          "erklärung": "Der Querfaden verläuft abwechselnd über dem einen Kettfaden und unter dem nächsten."
+        },
+        {
+          "id": "textil-stricken",
+          "neu": true,
+          "stelle": "auch mit den Fingern",
+          "widerspruch": "Stricken geht ausschliesslich mit Nadeln.",
+          "frage": "Kann man nur mit Nadeln stricken?",
+          "erklärung": "Beim Stricken kannst du die Schlaufen auch mit den Fingern ineinanderschlingen."
+        }
+      ],
+      "unabhängigGeprüft": false
+    },
+    "startkarten": {
+      "breiten": 841,
+      "von": 280,
+      "bis": 1120,
+      "spalten": [
+        1,
+        2,
+        4
+      ],
+      "anzahl": 4,
+      "fachmenü": [
+        1,
+        2,
+        3
+      ],
+      "ausrichtungAmIPad": false
+    },
+    "schreibhilfen": {
+      "fälle": 3,
+      "varianten": 18,
+      "kantone": [
+        "LU",
+        "BE"
+      ],
+      "übernimmtAntwort": false
+    },
+    "bedienung": {
+      "synthetisch": true,
+      "angenommen": 22,
+      "abgewiesen": 8,
+      "direkteAbfragen": 3,
+      "swiftUI": false,
+      "apple": false
+    },
+    "gerätequellen": {
+      "produkt": "ce2fbf6b8c062562d868cfa2231cf83ae62bb625",
+      "anzahl": 112,
+      "quellen": [
+        "b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2",
+        "4f8bc662dc79ff93f21bb9c3eac1fffd7599734c",
+        "2f419ac99bf06232ad1492ab36e2a8d35fc1845a"
+      ],
+      "zeitspur": {
+        "fälle": 9,
+        "grenze": 600000,
+        "nachmessungBis": 900000,
+        "gerätefensterMinuten": 55,
+        "nachfristBestanden": false
+      },
+      "vorlagen": 2,
+      "kurzerVerlauf": false,
+      "vollständigerVerlauf": true,
+      "lokal": {
+        "gitProben": 8,
+        "gegenproben": 4
+      },
+      "werkzeuge": 16,
+      "gerätedaten": 11,
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685407845/job/163049198951",
+      "plattform": "Linux",
+      "signiert": false,
+      "freigabe": false
+    }
+  },
+  "frühereLäufe": [
+    {
+      "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+      "werkzeuge": "c3e0ba87d38e32d7e778a261291a167fbfb70889",
+      "architektur": "Apple Silicon",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668224606",
+      "stand": {
+        "id": 52668224606,
+        "zeit": "2026-12-30T05:19:35.491Z",
+        "sha": "0f282b89b95ba11375913f7ac8f6f6289154b0a4",
+        "status": "completed",
+        "ergebnis": "failure",
+        "job": 162992838338,
+        "jobStatus": "completed",
+        "jobErgebnis": "cancelled",
+        "zugeteilt": false,
+        "schritt": null,
+        "schritte": [],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+      "werkzeuge": "c3e0ba87d38e32d7e778a261291a167fbfb70889",
+      "architektur": "Intel",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744",
+      "stand": {
+        "id": 52668499744,
+        "zeit": "2026-12-30T05:19:36.393Z",
+        "sha": "6a43ea382f173b4e2f25e7e0aa5b19f7c7006d48",
+        "status": "completed",
+        "ergebnis": "failure",
+        "job": 162993748716,
+        "jobStatus": "completed",
+        "jobErgebnis": "failure",
+        "zugeteilt": true,
+        "schritt": null,
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Vollständiges Inventar binden und iPad vorbereiten",
+            "completed",
+            "success"
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "completed",
+            "failure"
+          ],
+          [
+            "Release-Einstellungen und Gegenproben für den Gerätebuild",
+            "completed",
+            "failure"
+          ],
+          [
+            "Gerätebuild ohne Signatur für iPadOS prüfen",
+            "completed",
+            "failure"
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "skipped"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Complete job",
+            "completed",
+            "success"
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false,
+      "einstieg": {
+        "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+        "resultate": [
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          }
+        ],
+        "bestanden": false,
+        "freigabe": false
+      }
+    },
+    {
+      "produkt": "8a865651a524e8ba8eb185ade011ebae116255c7",
+      "werkzeuge": "d4f23d0d6deddc35ab92375f5c9e5e294fe18765",
+      "architektur": "Intel",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52672164253",
+      "stand": {
+        "id": 52672164253,
+        "zeit": "2026-12-30T05:19:37.198Z",
+        "sha": "1b5599655380240fd5bc7a219600395ba96aa3f7",
+        "status": "in_progress",
+        "ergebnis": null,
+        "job": 163043113791,
+        "jobStatus": "in_progress",
+        "jobErgebnis": null,
+        "zugeteilt": true,
+        "schritt": "iPad-Simulator starten und Testprojekt bauen",
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Inventar, Xcode und iPad-Projekt prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "iPad-Simulator starten und Testprojekt bauen",
+            "in_progress",
+            null
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "pending",
+            null
+          ],
+          [
+            "Release-Einstellungen und Gegenproben für den Gerätebuild",
+            "pending",
+            null
+          ],
+          [
+            "Gerätebuild ohne Signatur für iPadOS prüfen",
+            "pending",
+            null
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "8454ea7da93c004d6a6812c7a712dc3f2cb1be8d",
+      "werkzeuge": "58b4e07102890ac56d0967fd8abc70c662221ee1",
+      "architektur": "Apple Silicon",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660",
+      "stand": {
+        "id": 52677180660,
+        "zeit": "2026-12-30T05:19:38.037Z",
+        "sha": "79e8fcf569f22534c40d28c95697920683b807a3",
+        "status": "completed",
+        "ergebnis": "failure",
+        "job": 163022243137,
+        "jobStatus": "completed",
+        "jobErgebnis": "failure",
+        "zugeteilt": true,
+        "schritt": null,
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Vollständiges Inventar binden und iPad vorbereiten",
+            "completed",
+            "success"
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "completed",
+            "failure"
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "skipped"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Complete job",
+            "completed",
+            "success"
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false,
+      "einstieg": {
+        "produkt": "8454ea7da93c004d6a6812c7a712dc3f2cb1be8d",
+        "resultate": [
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen",
+            "bestanden": false,
+            "schritt": "xcodebuild",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": [
+              "start",
+              "vordergrund",
+              "profil",
+              "station",
+              "treffer",
+              "bereit",
+              "tap",
+              "klasse",
+              "offen"
+            ]
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil",
+            "bestanden": true,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "spur": []
+          }
+        ],
+        "bestanden": false,
+        "freigabe": false
+      }
+    },
+    {
+      "produkt": "9e4e2c9e6958590b2e40f9ac9f19e5139db83521",
+      "werkzeuge": "347aab0efd2bdc3367e20d2ffbcc2efd70eaaa89",
+      "architektur": "Apple Silicon",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52680196858",
+      "stand": {
+        "id": 52680196858,
+        "zeit": "2026-12-30T05:19:38.841Z",
+        "sha": "5c73719d2a1e07036529f60bf3fa15a9fadf1b02",
+        "status": "in_progress",
+        "ergebnis": null,
+        "job": 163048541765,
+        "jobStatus": "in_progress",
+        "jobErgebnis": null,
+        "zugeteilt": true,
+        "schritt": "Vollständiges Inventar binden und iPad vorbereiten",
+        "schritte": [
+          [
+            "Set up job",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "completed",
+            "success"
+          ],
+          [
+            "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "completed",
+            "success"
+          ],
+          [
+            "Beide unveränderten Quellstände prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Grenzen, Marker, Unterbrüche und Quellbindung prüfen",
+            "completed",
+            "success"
+          ],
+          [
+            "Vollständiges Inventar binden und iPad vorbereiten",
+            "in_progress",
+            null
+          ],
+          [
+            "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+            "pending",
+            null
+          ],
+          [
+            "Beide Quellen nach der Prüfung abgleichen",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ],
+          [
+            "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "pending",
+            null
+          ]
+        ],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    },
+    {
+      "produkt": "4fe2e7495cb2513c1172bddd25753c5f31f1d424",
+      "werkzeuge": "8116fe4bf60efc9f914da59b397d093acb632b2b",
+      "architektur": "Intel",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52683928229",
+      "stand": {
+        "id": 52683928229,
+        "zeit": "2026-12-30T05:19:39.673Z",
+        "sha": "1daa38db28eb35fae79864162dec657bd8e511ab",
+        "status": "pending",
+        "ergebnis": null,
+        "job": null,
+        "jobStatus": null,
+        "jobErgebnis": null,
+        "zugeteilt": false,
+        "schritt": null,
+        "schritte": [],
+        "alsBestandenGezählt": false
+      },
+      "freigabe": false
+    }
+  ],
+  "hauptzweig": {
+    "zeit": "2026-12-30T05:19:25.884Z",
+    "main": "9bab69c078f2c7dbfbca3b548ce1c8ef24a9ab61",
+    "geschützt": true,
+    "prüfungen": [
+      "Integrationssperre (drei archivierte FAILs)",
+      "preflight",
+      "product-check (native Diagnose, keine Freigabe)",
+      "recovery-drill"
+    ],
+    "rollen": {
+      "zeit": "2026-12-30T01:32:42.097Z",
+      "gemeinsamerZugang": true,
+      "nurMetadaten": true,
+      "projekte": [
+        {
+          "rolle": "produkt",
+          "sichtbarkeit": "public",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        },
+        {
+          "rolle": "prüfung",
+          "sichtbarkeit": "private",
+          "lesen": true,
+          "schreiben": true,
+          "admin": true
+        }
+      ]
+    }
+  },
+  "gerätetest": {
+    "id": 52686147396,
+    "zeit": "2026-12-30T05:22:10.029Z",
+    "sha": "c75906780266341d8ef4bfbd32df0111bd49fd63",
+    "status": "pending",
+    "ergebnis": null,
+    "job": null,
+    "jobStatus": null,
+    "jobErgebnis": null,
+    "zugeteilt": false,
+    "schritt": null,
+    "schritte": [],
+    "alsBestandenGezählt": false,
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396",
+    "freigabe": false
+  },
+  "zeiten": [
+    {
+      "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+      "stand": "2026-12-30T05:08:02.766Z",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744/job/162993748716",
+      "tests": [
+        {
+          "fall": "ChnobelUITests/ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart",
+          "ms": 110350,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": null,
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt",
+          "ms": 601951,
+          "bestanden": false,
+          "schritt": "xcodebuild",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+          "ms": 600502,
+          "bestanden": false,
+          "schritt": "xcodebuild",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          "ms": 600872,
+          "bestanden": false,
+          "schritt": "xcodebuild",
+          "letzteMarke": "bereit",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen",
+          "ms": 601029,
+          "bestanden": false,
+          "schritt": "xcodebuild",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme",
+          "ms": 600555,
+          "bestanden": false,
+          "schritt": "xcodebuild",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+          "ms": 557174,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt",
+          "ms": 57786,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": null,
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil",
+          "ms": 60789,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": null,
+          "prüfmethodeIdentisch": true
+        }
+      ],
+      "bestanden": 4,
+      "gleicheApp": false,
+      "freigabe": false
+    },
+    {
+      "produkt": "8454ea7da93c004d6a6812c7a712dc3f2cb1be8d",
+      "stand": "2026-12-30T05:16:38.589Z",
+      "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660/job/163022243137",
+      "tests": [
+        {
+          "fall": "ChnobelUITests/ReiseheftUITests/testLuzernRouteBelongsToProfileAfterRestart",
+          "ms": 103755,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": null,
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testSelbstSchreibenBleibtVonDerKurzantwortGetrennt",
+          "ms": 446404,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+          "ms": 319006,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          "ms": 411639,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": "bereit",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeNachFehlversuchBerichtigen",
+          "ms": 601440,
+          "bestanden": false,
+          "schritt": "xcodebuild",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testSchreibprobeSchutzUndWechselOhneUebernahme",
+          "ms": 568732,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernmaterialUITests/testVomKurzterminZurAnderenAufgabeOhneVorweggenommeneAntwort",
+          "ms": 271447,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": "offen",
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernreiseUITests/testStartMitFehlenderStoreIDBleibtGesperrt",
+          "ms": 56141,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": null,
+          "prüfmethodeIdentisch": true
+        },
+        {
+          "fall": "ChnobelUITests/LernreiseUITests/testDoppelteTestkennungOeffnetKeinProfil",
+          "ms": 45121,
+          "bestanden": true,
+          "schritt": "abgleich",
+          "letzteMarke": null,
+          "prüfmethodeIdentisch": true
+        }
+      ],
+      "bestanden": 8,
+      "gleicheApp": false,
+      "freigabe": false
+    }
+  ],
+  "gerätevergleich": {
+    "status": "Vorlage geprüft, kein Lauf gestartet",
+    "alsBestandenGezählt": false
+  },
+  "vorlauf": {
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52685342875/job/163048992789",
+    "werkzeuge": "38e4e0a98cc57b061e755bd7ed6a153bfe2e9417",
+    "produkt": "ce2fbf6b8c062562d868cfa2231cf83ae62bb625",
+    "bestanden": false,
+    "grund": "Die erste Fassung der Nachbildung änderte beim Weitersuchen ihren Zustand nicht. Die strenge Swift-Prüfung wies die beiden lokalen Variablen mit dieser Nachbildung ab."
+  },
+  "frühereGeräteprobe": {
+    "produkt": "90e565d09d9455c428196183e837accbb98e46ee",
+    "job": 162993748716,
+    "lauf": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52668499744/job/162993748716",
+    "zeit": "2026-12-30T05:02:51.537Z",
+    "vorläufig": false,
+    "schritte": [
+      "Neun gezielte iPad-Proben zur Eingabe und zum Öffnen ohne Freigabe",
+      "Release-Einstellungen und Gegenproben für den Gerätebuild",
+      "Gerätebuild ohne Signatur für iPadOS prüfen"
+    ],
+    "befund": "Vier von neun Eingabeproben bestanden. Die Fälle 2 bis 6 endeten nach 600 bis 602 Sekunden beim Xcode-Aufruf ohne ausgewertetes Resultat. Vier erreichten die Marke «offen», die freie Skizze erreichte «bereit». Die Messung belegt keine konkrete fehlerhafte Taste. Der Git-Vergleich scheiterte vor dem ersten Test am fehlenden Stand `2f419ac`. Der unsignierte Gerätebuild wurde nach 24 Minuten abgebrochen.",
+    "zeiten": [
+      {
+        "position": 1,
+        "ms": 110350,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": null
+      },
+      {
+        "position": 2,
+        "ms": 601951,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 3,
+        "ms": 600502,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 4,
+        "ms": 600872,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "bereit"
+      },
+      {
+        "position": 5,
+        "ms": 601029,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 6,
+        "ms": 600555,
+        "bestanden": false,
+        "schritt": "xcodebuild",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 7,
+        "ms": 557174,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": "offen"
+      },
+      {
+        "position": 8,
+        "ms": 57786,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": null
+      },
+      {
+        "position": 9,
+        "ms": 60789,
+        "bestanden": true,
+        "schritt": "abgleich",
+        "letzteMarke": null
+      }
+    ],
+    "fehlendesObjekt": "2f419ac99bf06232ad1492ab36e2a8d35fc1845a",
+    "gerätelimitMinuten": 24,
+    "vorlaufBetrieb": {
+      "produkt": "5ce61a66245d4680a2e964c5b211b7d4fd41dc84",
+      "bericht": "https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52646110274/job/163017074447",
+      "betrieb": {
+        "fehlgeschlagen": [
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeStartBisLernreise",
+          "ChnobelUITests/BetriebUITests/testBetriebsprobeSpeicherBeimWegwechsel"
+        ],
+        "messung": null,
+        "arbeitsspeicher": null,
+        "fehler": [
+          {
+            "fall": 2,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen",
+            "stelle": {
+              "zeile": 682,
+              "prüfschritt": "Lernreise beim Start bedienen"
+            }
+          },
+          {
+            "fall": 3,
+            "schritt": "abgleich",
+            "grund": "Test fehlgeschlagen",
+            "stelle": {
+              "zeile": 705,
+              "prüfschritt": "Lernreise vor dem Wegwechsel bedienen"
+            }
+          }
+        ],
+        "startzeiten": null,
+        "wechselBegonnen": false,
+        "wechselBeendet": false,
+        "wechsel": false,
+        "diagnoseOK": false,
+        "freigabe": false
+      },
+      "bedienung": {
+        "produkt": "5ce61a66245d4680a2e964c5b211b7d4fd41dc84",
+        "resultate": [
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testBildhilfeStartOhneTonUndWiederkehr",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              540
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              540
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testAntwortformInHausaufgabeOhneAbgabeUeben",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              2035
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testWissensbeispielMitTippUndKorrekturFuehrtZurEigenenProbe",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              6111
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testRechenstartNimmtOffenesBildWiederAuf",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testRechenwaageImHausblattMitGegenprobe",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFragehilfeWaageUndNeuerVersuch",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibstartWaehltZahlUndWechseltZuTasten",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testSchreibstartVerwirftProbeUndSchuetztEntwurf",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testBildspracheWechseltZwischenLuzernUndBern",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testZaehlbilderVergleichenUndErneutProbieren",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testFreiePlaetzeBleibenNachDerWahlPruefbar",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testHausKurzaufgabeBleibtFluechtigUndUnbekannteWoerterOffen",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testTageszielEigeneAntwortUndFreiwilligeWiederholung",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testHausKurzaufgabeMitFachwechselUndFrischemBlatt",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          },
+          {
+            "fall": "ChnobelUITests/LernmaterialUITests/testTageszielLeereFachwahlUndZurueckZumThema",
+            "bestanden": false,
+            "schritt": "abgleich",
+            "zeilen": [],
+            "startzeilen": [
+              338
+            ],
+            "baumhinweis": "Unterknoten im Testfall"
+          }
+        ],
+        "bestanden": false,
+        "freigabe": false
+      },
+      "stellen": [
+        [
+          "ChnobelUITests/ReiseheftUITests/testBildhilfeStartOhneTonUndWiederkehr",
+          540,
+          "XCTAssertTrue(bereit.waitForExistence(timeout: 20))"
+        ],
+        [
+          "ChnobelUITests/ReiseheftUITests/testBildhilfeRechnenOhneHinweisOderEingabe",
+          540,
+          "XCTAssertTrue(bereit.waitForExistence(timeout: 20))"
+        ],
+        [
+          "ChnobelUITests/LernmaterialUITests/testFreieEntwuerfeUndSkizzenOhneHandschrifterkennung",
+          2035,
+          "tippe(\"station-schreiben\", app)"
+        ],
+        [
+          "ChnobelUITests/LernmaterialUITests/testRechenstartWechseltAufLeeresBlattUndHaeltProfil",
+          6111,
+          "tippe(\"weiterlernen\", app)"
+        ],
+        [
+          "ChnobelUITests/LernreiseUITests/testBeideWegeNachLuzernUndErsteFahrtNachNeustartImBuch",
+          338,
+          "return XCTFail(\"Startansicht ohne Profilknopf\")"
+        ]
+      ],
+      "keinBelegFürAktuellenStand": true,
+      "freigabe": false
+    }
+  }
+}

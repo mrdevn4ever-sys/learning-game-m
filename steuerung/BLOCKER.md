@@ -1,5 +1,13 @@
 # Blocker
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](../docs/lehrplan/startkarten-ce2fbf6.md)
+
+Beim [früheren Lauf auf Apple Silicon](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660/job/163022243137) bestanden acht von neun Fällen. Hausaufgabe und freie Skizze bestanden beide. Das Berichtigen einer falschen Eingabe endete nach rund 601 Sekunden beim Xcode-Aufruf. Die letzte sichtbare Markierung dieses Falls bestätigt den Einstieg, sie benennt keine konkrete fehlerhafte Taste. [Lauf der neun iPad-Fälle für ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396) · 05:22:10 UTC · pending.
+
+Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für ce2fbf6 fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen. Der Hauptzweig verlangt weiterhin vier Prüfungen einschliesslich der Sperre zu den archivierten Fehlversuchen.
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../docs/lehrplan/belegfragen-4fe2e74.md)

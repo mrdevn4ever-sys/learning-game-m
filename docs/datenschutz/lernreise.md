@@ -2,6 +2,14 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](../lehrplan/startkarten-ce2fbf6.md)
+
+Die Eingabehilfe vergleicht eine bereits geprüfte Kurzantwort im Arbeitsspeicher mit den hinterlegten Beispielen. Der Text wird weder korrigiert noch in die Rückmeldung kopiert. Das Öffnen der Hilfe bleibt ein Hilfeereignis. Die 92 zusätzlichen Korrektursätze sind statische App-Texte.
+
+Die Diagnose der iPad-Tests verarbeitet synthetische Eingaben. Die Zeitmessung gibt zu den letzten erkannten Bedienaktionen nur feste Aktionsarten, bekannte Kennungen und Zeiten aus. Freie Eingaben und das Xcode-Rohprotokoll gelangen darüber nicht in den Bericht.
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../lehrplan/belegfragen-4fe2e74.md)

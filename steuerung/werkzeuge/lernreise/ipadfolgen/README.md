@@ -1,5 +1,15 @@
 # Getrennte iPad-Diagnose für Chnobel
 
+## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
+
+[Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](../../../../docs/lehrplan/startkarten-ce2fbf6.md)
+
+[Prüfwerkzeuge 74ee341](https://github.com/mrdevn4ever-sys/learning-game-m/commit/74ee341cf9acf5b2c54add9f6d555df56aa6cedd) · [Aufteilung](../../../../docs/lehrplan/ipadfolgen-ce2fbf6.json)
+
+Die vier Vorlagen [iPad](vorlagen/ipad-ce2fbf6.yml), [Messung](vorlagen/mess-ce2fbf6.yml), [Einstieg](vorlagen/start-ce2fbf6.yml) und [Gerät](vorlagen/geraet-ce2fbf6.yml) gehören zu ce2fbf6. [Lauf der neun iPad-Fälle für ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52686147396) · 05:22:10 UTC · pending.
+
+[Tippweg](tippweg.py) übernimmt die beiden Tippfunktionen sowie Suche und Freilegen aus der gebundenen Produktquelle. Die Probe ersetzt die Elementzustände und Gesten durch ein kontrolliertes Modell. Für die Wiederholung im Werkzeugordner `python3 -I -B tippweg.py "$APP" > "$TEMP/Tippen.swift"` ausführen. APP bezeichnet die Produktkopie, TEMP ein leeres Arbeitsverzeichnis. Mit `swiftc -swift-version 6 -strict-concurrency=complete -warnings-as-errors -parse-as-library "$TEMP/Tippen.swift" -o "$TEMP/Tippen"` bauen. Die Ausführung von `"$TEMP/Tippen"` muss `TIPPWEG-V1 22 8 3` melden.
+
 ## Schwierige Textstellen als Fragen üben · 30. Dezember 2026
 
 [Produkt 4fe2e74](https://github.com/mrdevn4ever-sys/learning-game-m/commit/4fe2e7495cb2513c1172bddd25753c5f31f1d424) · [Prüfergebnisse](../../../../docs/lehrplan/belegfragen-4fe2e74.md)
