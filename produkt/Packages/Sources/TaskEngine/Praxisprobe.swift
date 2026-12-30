@@ -151,3 +151,183 @@ public struct Praxisheft {
         }
     }
 }
+
+/// Freiwillige Übung, ohne Zugriff auf den Berggruss, den Bericht oder die
+/// Notiz. Das Beispiel ist keine Musterlösung für den eigenen Gruss.
+public struct Bergmuster: Sendable, Equatable {
+    public enum Zeichen: String, CaseIterable, Sendable {
+        case sonne = "Sonne", mond = "Mond", stern = "Stern"
+    }
+    public enum Phase: Sendable { case ergänzen, selbst, fertig }
+    public enum Befund: Sendable { case offen, mitte, schluss, beides, passt }
+
+    public let vorbild: [Zeichen]
+    public private(set) var plan: [Zeichen]
+    public private(set) var phase = Phase.ergänzen
+    public private(set) var befund = Befund.offen
+    public private(set) var tipps = 0
+
+    public init() {
+        vorbild = [.sonne, .mond, .sonne]
+        plan = [.sonne]
+    }
+
+    public init?(anfang: Zeichen, mitte: Zeichen) {
+        guard anfang != mitte else { return nil }
+        vorbild = [anfang, mitte, anfang]
+        plan = [anfang]
+    }
+
+    public var darfZurück: Bool { phase != .fertig && plan.count > (phase == .ergänzen ? 1 : 0) }
+    public var darfWählen: Bool { phase != .fertig && plan.count < 3 }
+    public var darfPrüfen: Bool { phase != .fertig && plan.count == 3 && befund == .offen }
+    public var darfHelfen: Bool { phase != .fertig && befund != .passt && tipps < 2 }
+
+    public mutating func wählen(_ zeichen: Zeichen) {
+        guard darfWählen else { return }
+        plan.append(zeichen)
+        befund = .offen
+    }
+
+    public mutating func zurück() {
+        guard darfZurück else { return }
+        plan.removeLast()
+        befund = .offen
+    }
+
+    public mutating func prüfen() {
+        guard darfPrüfen else { return }
+        switch (plan[0] == plan[1], plan[0] != plan[2]) {
+        case (true, true): befund = .beides
+        case (true, false): befund = .mitte
+        case (false, true): befund = .schluss
+        case (false, false): befund = .passt
+        }
+    }
+
+    public mutating func helfen() {
+        if darfHelfen { tipps += 1 }
+    }
+
+    public mutating func weiter() {
+        guard befund == .passt, phase != .fertig else { return }
+        tipps = 0
+        if phase == .ergänzen {
+            phase = .selbst
+            plan.removeAll()
+            befund = .offen
+        } else {
+            phase = .fertig
+        }
+    }
+
+    public var titel: String {
+        switch phase {
+        case .ergänzen: "Ergänze die Reihe"
+        case .selbst: "Deine eigene Reihe"
+        case .fertig: "Vom Himmel zu den Händen"
+        }
+    }
+
+    public var auftrag: String {
+        switch phase {
+        case .ergänzen:
+            "Ich lege zuerst das Bild «\(vorbild[0].rawValue)». In die Mitte kommt «\(vorbild[1].rawValue)». Am Schluss liegt wieder «\(vorbild[0].rawValue)». Dein Anfang ist schon da. Auch eine andere Mitte kann passen."
+        case .selbst:
+            "Wähle jetzt alle drei Bilder selbst. Anfang und Ende sind gleich. Die Mitte ist anders."
+        case .fertig:
+            "Wie sieht das Muster mit Handzeichen aus? Denk dir einen Gruss aus. Du kannst die Zeichen einfach antippen."
+        }
+    }
+
+    public var hinweis: String? {
+        guard tipps >= 1 else { return nil }
+        return "Schau zuerst nur auf die beiden äusseren Plätze. Welche Bilder sollen dort stehen?"
+    }
+
+    public var bildhilfe: String? {
+        guard tipps >= 2 else { return nil }
+        return "Stell dir einen Zug vor. Vorne und hinten ist je eine rote Lok. Dazwischen ist ein Wagen. Welche zwei Bilder spielen die Loks?"
+    }
+
+    public var rückmeldung: String {
+        switch befund {
+        case .offen:
+            plan.count == 3 ? "Alle Plätze sind besetzt. Prüfe deine Reihe." : "Wähle Bild \(plan.count + 1)."
+        case .mitte:
+            "Aussen passt es. In der Mitte steht dasselbe Bild. Nimm zwei Bilder zurück und wähle eine andere Mitte."
+        case .schluss:
+            "Die Mitte ist anders als der Anfang. Vergleiche das letzte Bild mit dem ersten. Nimm das letzte Bild zurück."
+        case .beides:
+            "Die Mitte ist wie der Anfang. Der Schluss ist anders. Nimm zwei Bilder zurück. Tausche die Mitte und hol das erste Bild am Schluss zurück."
+        case .passt:
+            "Deine Reihe passt zum Muster. Die äusseren Bilder sind gleich und die Mitte ist anders."
+        }
+    }
+
+    public var hörtext: String {
+        var teile = [titel + "."]
+        if phase == .ergänzen {
+            teile.append("Mein Beispiel. " + vorbild.map(\.rawValue).joined(separator: ", ") + ".")
+        }
+        teile.append(auftrag)
+        if !plan.isEmpty {
+            teile.append("Deine Reihe. " + plan.map(\.rawValue).joined(separator: ", ") + ".")
+        }
+        teile.append(rückmeldung)
+        if let hinweis { teile.append(hinweis) }
+        if let bildhilfe { teile.append(bildhilfe) }
+        return teile.joined(separator: " ")
+    }
+}
+
+extension Praxisprobe {
+    public static let auftrag = "Grüsse von Gipfel zu Gipfel! Das erste und das letzte Zeichen sind gleich. In der Mitte kommt ein anderes."
+    public static let versuch = "Bleib bequem sitzen. Zeige die drei Zeichen langsam mit einer Hand. Oder stell dir die Folge vor."
+    public static let grenze = "Ich sehe nur deinen Plan. Deine Hände kann ich nicht sehen."
+
+    public var planhinweis: String {
+        switch pruefung {
+        case .offen:
+            switch plan.count {
+            case 0: "Wähle das erste Zeichen. Du kannst ein Zeichen mehrmals wählen."
+            case 1: "Wähle das zweite Zeichen."
+            case 2: "Wähle das dritte Zeichen."
+            default: "Drei Zeichen sind gewählt. Prüfe deinen Plan."
+            }
+        case .gleicheMitte:
+            "Drei gleiche Zeichen! Nimm zwei zurück und wähle für die Mitte ein anderes."
+        case .andererSchluss:
+            plan[0] == plan[1]
+                ? "Die Mitte ist wie der Anfang. Der Schluss ist anders. Nimm zwei Zeichen zurück. Ändere die Mitte und wiederhole am Schluss das erste Zeichen."
+                : "Vergleiche Anfang und Schluss. Nimm das letzte Zeichen zurück und wähle das erste noch einmal."
+        case .passend:
+            "Dein Plan passt. Anfang und Schluss sind gleich. Die Mitte ist anders."
+        }
+    }
+
+    public var planansage: String {
+        var teile = [Self.auftrag]
+        if !plan.isEmpty { teile.append("Dein Plan. " + plan.map(\.titel).joined(separator: ", ") + ".") }
+        teile.append(planhinweis)
+        switch schritt {
+        case .planen:
+            teile.append("Beim Stern kannst du das Muster mit Bildern üben.")
+        case .ausprobieren:
+            teile += [Self.versuch, Self.grenze, "Du kannst auch ohne Notiz beenden."]
+        case .fertig:
+            teile += [Self.grenze, "Runde beendet."]
+        }
+        return teile.joined(separator: " ")
+    }
+}
+
+extension Praxisprobe.Zeichen {
+    public var titel: String {
+        switch self {
+        case .hand: "Offene Hand"
+        case .faust: "Faust"
+        case .daumen: "Daumen hoch"
+        }
+    }
+}
