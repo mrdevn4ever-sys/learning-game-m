@@ -2,6 +2,18 @@
 
 Alle Einträge sind offen. Nur künstliche Profile und temporäre lokale Dateien auf einem dafür eingerichteten Testgerät verwenden. Für jeden Lauf Produkt-Commit, Build, iPad-Modell, iPadOS, Sprache, Bedienungshilfe und Ergebnis getrennt dokumentieren. Nie den Gerätecode oder persönliche Daten aufzeichnen.
 
+## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
+
+[Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](schreibfokus-31a313e.md)
+
+Mit synthetischen Daten in beiden Kantonen, in beiden Ausrichtungen und mit grosser Schrift prüfen. [iPad-Prüfung für 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52688120859) · 05:37:15 UTC · pending.
+
+1. Eine Wortkarte, eine Nachricht und einen Satz jeweils über die Wiederholung und den Fachzugang öffnen. Jede bestätigte Wahl genau einmal im richtigen Profil wiederfinden. Den Zugriff bei einem offenen Speichervorgang prüfen.
+2. Den Entwurf «3 cm» stehen lassen. Im anderen Beispiel «4» prüfen und beide Tipps einzeln öffnen. Auch mit VoiceOver darf keine späte Ansage der Antwort den zweiten Tipp verdrängen. Den neuen Versuch starten. Direkt «2» ins leere Feld schreiben. Die beiden Tipps müssen erhalten bleiben und die Nachfrage muss auf beide Wege eingehen.
+3. Die Erklärung vergleichen und direkt darunter neu beginnen. Hinweise und Eingabe müssen verschwinden. Den ursprünglichen Entwurf kontrollieren. Beim Wechsel in den Hintergrund darf die Tastatur den alten Versuch nicht wieder öffnen.
+4. Auf derselben Modulfrage zweimal die gleiche unpassende Antwort an unterschiedlichen Positionen bestätigen. Dann mit gleicher Position und anderer Antwort wiederholen. Nur im ersten Fall wird die wiederholte Fehlwahl benannt. Bei einem Kantonswechsel getrennt prüfen.
+5. Die Muster Kreis und Stern in beiden zulässigen Reihenfolgen planen. Den Versuch mit der Papierbrücke und die lautlose Taktübung öffnen. Die Begründung muss zur Auswahl passen. Eine Ausführung ausserhalb des Bildschirms darf die App nicht bestätigen.
+
 ## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
 
 [Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](startkarten-ce2fbf6.md)

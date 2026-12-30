@@ -1,5 +1,15 @@
 # Blocker
 
+## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
+
+[Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](../docs/lehrplan/schreibfokus-31a313e.md)
+
+Xcode brach beim [Bau von 9e4e2c9](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52680196858/job/163048541765) in LernreiseView.swift, Zeile 828 ab. Die Sprachwiederholung reichte eine ungebundene Funktion an das auf den Hauptakteur beschränkte Heft weiter. Das Xcode-Projekt erreichte die neun Bedienfälle nicht. In 31a313e tragen die Übergaben in Lernreise und Wortkarten dieselbe Bindung wie das Sprachheft. Die [Gegenprobe mit Swift 6](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52687467226/job/163055957727) weist die alte Deklaration zurück und führt sechs Aufrufe mit der aktuellen Bindung aus. Sie verwendet ein kleines Modell der beteiligten Typen. Die Prüfung des vollständigen Apple-Projekts bleibt offen.
+
+Auf [8454ea7](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52677180660/job/163022243137) bestanden acht der neun gezielten iPad-Fälle. Darunter waren die Hausaufgabe und die freie Skizze aus der [früheren Fehlermeldung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52267923239/job/161637406466). Beim Berichtigen einer Eingabe endete der Xcode-Aufruf nach rund 601 Sekunden. Aus den Messungen geht keine einzelne Taste als Ursache hervor. Gerade dieser Bedienfall wurde in 31a313e erweitert. Die älteren Resultate zählen für 31a313e nicht.
+
+[iPad-Prüfung für 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52688120859) · 05:37:15 UTC · pending. Die unabhängige Prüfung braucht getrennte Berechtigungen und einen erreichbaren Freigabedienst. Für 31a313e fehlen die vollständige iPad-Prüfung, ein bestätigter Signierzugang und der Nachweis, dass Apple den signierten internen TestFlight-Build verarbeitet hat. Die Integrationssperre bleibt bestehen. Für den Hauptzweig gelten weiterhin vier Prüfungen einschliesslich der Sperre zu den archivierten Fehlversuchen.
+
 ## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
 
 [Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](../docs/lehrplan/startkarten-ce2fbf6.md)

@@ -2,6 +2,12 @@
 
 Stand 30. Dezember 2026. Dieser Entwicklungsstand ist für synthetische Bildprofile vorgesehen. Die technische Bestandsaufnahme umfasst die Lernreise. Die Gesamtprüfung von App, Betriebssystem, TestFlight und Kinderbereich steht aus.
 
+## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
+
+[Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](../lehrplan/schreibfokus-31a313e.md)
+
+Die Leseanforderung enthält nur die zufällige Kennung des Feldes und das gewünschte Ziel. Sie enthält keinen Kindertext. Beim Wechsel aus der Ansicht oder aus der aktiven App werden Feld und Hilfen geleert. Die Modulplanung vergleicht für dieselbe Frage und denselben Kanton die bestätigten Wahlen aus dem vorhandenen Verlauf. Der vorübergehende Vergleich erzeugt keinen zusätzlichen Eintrag im Heft. Der praktische Selbstvergleich bleibt beim Kind.
+
 ## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
 
 [Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](../lehrplan/startkarten-ce2fbf6.md)

@@ -2,6 +2,12 @@
 
 Jedes Asset (Bild, Klang, Stimme, Schrift, Karte, Modell, Datensatz, Text) wird hier erfasst, bevor es in einen Build gelangt.
 
+## Schreiben nach einem Tipp, Rückblick und Werkstatt · 30. Dezember 2026
+
+[Produkt 31a313e](https://github.com/mrdevn4ever-sys/learning-game-m/commit/31a313ef8a5a8bcfd44ef5ceb776f7dab4c9825e) · [Prüfergebnisse](lehrplan/schreibfokus-31a313e.md)
+
+Die 61 Wegbegründungen, die Fragen zum praktischen Vergleich und die Impulse nach einer Schreibhilfe sind im Projekt erarbeitete Texte. Es kamen keine neuen Medien, Lehrmittel oder Stimmen hinzu.
+
 ## Startkarten beim Drehen und Korrekturen beim Schreiben und Lesen · 30. Dezember 2026
 
 [Produkt ce2fbf6](https://github.com/mrdevn4ever-sys/learning-game-m/commit/ce2fbf6b8c062562d868cfa2231cf83ae62bb625) · [Prüfergebnisse](lehrplan/startkarten-ce2fbf6.md)
