@@ -115,7 +115,17 @@ struct LesestreifenTests {
             try #require(s.index == i && s.anzahl == erste.anzahl)
             if kurz {
                 let ganz = fenster.stelle(position, kürzer: false)
-                #expect(ganz.text.contains(s.text))
+                if text.isEmpty {
+                    // Der leere Ausgangstext hat in beiden Ansichten genau
+                    // eine leere Stelle. Eine Teilstringsuche prüft das nicht.
+                    #expect(s.text.isEmpty && ganz.text.isEmpty)
+                    #expect(s == ganz)
+                    #expect(s.index == 0 && s.anzahl == 1)
+                    #expect(s.vorher == 0 && s.nachher == 0)
+                } else {
+                    #expect(!s.text.isEmpty)
+                    #expect(ganz.text.contains(s.text))
+                }
                 #expect(fenster.stelle(position, kürzer: true) == s)
             }
             stellen.append(s)
