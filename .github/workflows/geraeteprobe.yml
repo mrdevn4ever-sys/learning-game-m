@@ -1,0 +1,64 @@
+name: Chnobel · Vorgänger im Gerätevergleich ohne Freigabe
+on:
+  push:
+    branches: [ci/lernplan-geraetequellen-198b]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONUTF8: '1'
+  EXPECTED_SOURCE_SHA: '4fe2e7495cb2513c1172bddd25753c5f31f1d424'
+  STAND: '4fe2e7495cb2513c1172bddd25753c5f31f1d424'
+jobs:
+  verlauf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '4fe2e7495cb2513c1172bddd25753c5f31f1d424'
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14'
+      - name: Beide früheren Stände am vollständigen und am gekürzten Verlauf prüfen
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$STAND"
+          test -z "$(git status --porcelain)"
+          export APP_SOURCE_SHA="$STAND"
+          kurz="$RUNNER_TEMP/nur-ein-stand"
+          git init -q "$kurz"
+          git -C "$kurz" -c protocol.allow=never -c protocol.file.allow=always fetch -q --no-tags --depth=1 "file://$PWD" "$STAND"
+          test "$(git -C "$kurz" rev-parse FETCH_HEAD)" = "$STAND"
+          test "$(git -C "$kurz" rev-parse --is-shallow-repository)" = true
+          for alt in b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 4f8bc662dc79ff93f21bb9c3eac1fffd7599734c; do
+            if git -C "$kurz" --no-replace-objects -c protocol.allow=never cat-file -e "$alt^{tree}" 2>/dev/null; then exit 1; fi
+            if git -C "$kurz" --no-replace-objects -c protocol.allow=never merge-base --is-ancestor "$alt" "$STAND" 2>/dev/null; then exit 1; fi
+          done
+          echo "KURZ-QUELLEN-V1 2 $STAND"
+          python -m pip install -q -r produkt/werkzeuge/ci/phase0-requirements.txt
+          test "$(git rev-parse --is-shallow-repository)" = false
+          for alt in b8580c2ef33e2ca7a06c4d4c6a660e9856f7aed2 4f8bc662dc79ff93f21bb9c3eac1fffd7599734c; do
+            git --no-replace-objects -c protocol.allow=never cat-file -e "$alt^{tree}"
+            git --no-replace-objects -c protocol.allow=never merge-base --is-ancestor "$alt" "$APP_SOURCE_SHA"
+          done
+          echo 'VERLAUF-QUELLEN-V1 2'
+          python -I -B steuerung/werkzeuge/lernreise/quellen/test_release_pruefen.py
+          python -I -B steuerung/werkzeuge/lernreise/quellen/release_pruefen.py "$APP_SOURCE_SHA" > "$RUNNER_TEMP/quellen.json"
+          python - <<'PY'
+          import os,json,pathlib
+          ergebnis=json.loads((pathlib.Path(os.environ["RUNNER_TEMP"])/"quellen.json").read_bytes())
+          werte=ergebnis["statisch"]
+          if ergebnis["quelle"]!=os.environ["APP_SOURCE_SHA"] or werte["ausgeführt"]!=112 or werte["erfolgreich"]!=112 or werte["übersprungen"]!=0:
+              raise SystemExit("Fehlende statische Prüfungen")
+          print("Genau 112 statische Tests auf dem festgelegten Stand geprüft")
+          PY
+          python -B -m unittest discover -s steuerung/werkzeuge/lernreise -p 'test_geraet.py'
+          test -z "$(git status --porcelain)"
+          test "$(git rev-parse HEAD)" = "$STAND"
+          echo "GERAETEQUELLEN-V1 112 $STAND"
