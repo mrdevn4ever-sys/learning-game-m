@@ -5654,10 +5654,16 @@ final class LernmaterialUITests: XCTestCase {
         // Wartezeiten, Scrollgrenzen und Schlussprüfungen erhalten.
         if ziel.exists && ziel.isEnabled && ziel.isHittable {
             ziel.tap()
-            return
+        } else {
+            let gesucht = finde(id, app, file: file, line: line)
+            tippe(gesucht, id, app, file: file, line: line)
         }
-        let gesucht = finde(id, app, file: file, line: line)
-        tippe(gesucht, id, app, file: file, line: line)
+        if id == "schreib-neu" {
+            // Im Vergleich fehlt die Prüftaste. Erst ihr Wiedererscheinen
+            // bestätigt den Wechsel zurück zum Eingabeformular.
+            let prüfen = element("schreib-pruefen", app)
+            XCTAssertTrue(prüfen.waitForExistence(timeout: 8), id, file: file, line: line)
+        }
     }
 
     @MainActor private func tippe(_ ziel: XCUIElement, _ id: String, _ app: XCUIApplication,
@@ -5709,6 +5715,12 @@ final class LernmaterialUITests: XCTestCase {
 
     @MainActor private func warteAufText(_ id: String, _ text: String, _ app: XCUIApplication,
                                          file: StaticString = #filePath, line: UInt = #line) {
+        if id.hasPrefix("schreib-") {
+            // Bei bereits sichtbarem Text nur eine Abfrage an den Simulator.
+            // Die reguläre Suche mit Scrollen und Warten bleibt der Rückfall.
+            let passt = NSPredicate(format: "identifier == %@ AND label CONTAINS %@", id, text)
+            if app.staticTexts.matching(passt).firstMatch.exists { return }
+        }
         let ziel = finde(id, app, file: file, line: line)
         if ziel.label.contains(text) { return }
         let neu = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", text), object: ziel)

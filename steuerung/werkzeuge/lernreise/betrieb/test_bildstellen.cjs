@@ -64,7 +64,7 @@ if (option[0] === '--profilstart' || schreibblatt) {
             '21506636ee5b4eeb283d25a61dcd84bd87646969205826cc6b4e98c778ac4a42'],
         [fs.readFileSync(join(ordner, 'LernmaterialUITests.swift'), 'utf8'), weiter, 4,
             schreibblatt
-                ? 'be8d10ac93554eb94ca7772121c56b02a998146f22be8b46bd5d1be3a0c09ce8'
+                ? 'b2dbbade95d5b47eac4af37ff122fb2034dbded36941ba29d4d5b0b3faa88fe3'
                 : 'd9dfffa8917706dc51136c628962780f70897eb146826c404275e39f4e044a54']
     ];
     let gegenproben = 0;
