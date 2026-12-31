@@ -217,6 +217,7 @@ class IPad(unittest.TestCase):
         self.assertIn("062e3bd72f0e1ba3d820bf5f9bd7dc2149c6c0a0", paare)
         self.assertIn("254c649a70d28f296963037d9c9ab3a5fdc1f282", paare)
         self.assertIn("654fabcfe1433d42fabee1427918d070c854a54f", paare)
+        self.assertIn("3045a903104035fa0c537d4d9ea5c8ef73ada206", paare)
         namen = set()
         for stand, (start, gesamt) in paare.items():
             name, ausgabe = ipad.verbinden(start, gesamt, produkt=stand)
@@ -490,9 +491,9 @@ class IPad(unittest.TestCase):
         self.assertEqual(ipad.lesen(text)["env"]["WERKZEUG"], "729152813ee5a7414a6551e355c9b387d5bdec7d")
 
     def test_zwoelfte_folge_mit_eigener_kennung(self):
-        self.assertEqual(ipad.PRODUKT, "654fabcfe1433d42fabee1427918d070c854a54f")
+        self.assertEqual(ipad.PRODUKT, "3045a903104035fa0c537d4d9ea5c8ef73ada206")
         self.assertEqual(self.jobs["folge12"]["needs"], ["pakete", "einstieg", "folge9"])
-        self.assertEqual(self.daten["env"]["WERKZEUG"], "c7f9e8c31af357a8a452f3821bb06a5571a98f27")
+        self.assertEqual(self.daten["env"]["WERKZEUG"], "784546246af132a04c1155abb8fa30e6316c82ca")
         self.assertIn("Jede der 323 Identitäten", self.text)
         self.assertIn("test_registered_ui.py 266", self.text)
         self.assertIn("test_jahresangaben.py -v", self.text)

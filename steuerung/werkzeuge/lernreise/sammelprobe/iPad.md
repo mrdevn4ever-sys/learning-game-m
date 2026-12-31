@@ -1,10 +1,6 @@
 # iPad-Start und vollständige Testreihe gemeinsam prüfen
 
-Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 654fabc die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-654fabc.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-654fabc.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
-
-## Speicherbedarf der Suche · 30. Dezember 2026
-
-Für [654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/654fabcfe1433d42fabee1427918d070c854a54f) und die Prüfwerkzeuge c7f9e8c ergibt sich `ci/ipad-gemeinsam-54092c80f54074458b6a`. Die 2’545 Pakettests, 57 nativen Tests und 266 UI-Tests behalten sämtliche Kennungen und Definitionen. Die beiden zuvor abgebrochenen Suchtests bestanden unter Apple Swift. Die erneute iPad-Prüfung bindet die geänderte App an denselben Testumfang.
+Das lokale Programm [ipad.py](ipad.py) verbindet für den Produktstand 254c649 die [neun Start- und Eingabeproben](../ipadfolgen/vorlagen/start-254c649.yml) mit der [Gesamtprüfung](../ipadfolgen/vorlagen/ipad-254c649.yml). Die Gründe für die Reihenfolge stehen im [Befund](../../../../docs/lehrplan/startbefund-d8ce758.md). Der Aufruf löst keinen GitHub-Lauf aus.
 
 ## Gegenbeispiele und eigene Antworten · 30. Dezember 2026
 
