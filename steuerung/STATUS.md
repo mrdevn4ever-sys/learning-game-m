@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Neun iPad-Einstiege auf 3045a90 · 31. Dezember 2026
+
+Der [aktuelle Teststand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3045a903104035fa0c537d4d9ea5c8ef73ada206) enthält denselben App-Code wie 654fabc. Nach dem Neustart des Schreibfelds wartet die Bedienhilfe auf die wieder sichtbare Prüftaste. Vorhandene Texte lassen sich mit einer einzigen gezielten Anfrage prüfen. Alle ursprünglichen Testdefinitionen und Fristen blieben erhalten.
+
+Der [Apple-Paketlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52869675029/job/163671668482) bestätigte 2’545 Pakettests sowie die unsignierten Release-Builds für Gerät und Simulator. [Alle neun Einstiege](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52869675029/job/163692387593) bestanden. Die beiden Schreibfälle brauchten rund 208 und 306 Sekunden. Die zwölf Gruppen für 323 Fälle sind im selben Lauf angelaufen.
+
 ## Suchtests unter Apple Swift · 30. Dezember 2026
 
 Die [Änderung 654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/commit/654fabcfe1433d42fabee1427918d070c854a54f) speichert die umfangreichen Inhalte einer Suchauskunft unveränderlich und behält den Wertvergleich bei. Der [Paketabgleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52847922056) bestätigte auf Linux und unter Apple Swift je alle 2’545 ursprünglichen Tests. Auch die beiden Suchfälle liefen vollständig durch. Der isolierte Versuch mit aufgeteiltem Profiltest wurde nicht übernommen. Kein Test wurde verändert oder ausgeschlossen.

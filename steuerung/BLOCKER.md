@@ -1,5 +1,11 @@
 # Blocker
 
+## Neun iPad-Einstiege auf 3045a90 · 31. Dezember 2026
+
+Auf [654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52854295928/job/163638813575) blieben nach sieben bestandenen Einstiegen der unmittelbare Vergleich nach dem Zurücksetzen und ein Zeitabbruch offen. Beide bestanden auf 3045a90 innerhalb von 600 Sekunden. Die unterschiedliche Geschwindigkeit der Simulatoren lässt keine eindeutige Ursache für die Zeitüberschreitung erkennen.
+
+Den [Gesamtlauf](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52869675029) für 57 native und 266 UI-Fälle vor einem weiteren Start auswerten. Die neun Einstiege genügen nicht für die Freigabe. Unabhängige Abnahme, Betriebsnachweis, isolierte Signierung und interne TestFlight-Verarbeitung sind ausstehend.
+
 ## Suchtests unter Apple Swift · 30. Dezember 2026
 
 Auf 254c649 scheiterte [Apple Swift](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52835448362/job/163555516215) mit Signal 10. Alle zwölf Testgruppen wurden übersprungen. Im [Vergleich](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52842713937/job/163589015675) liess sich der Profiltest isoliert reproduzieren. Eine Aufteilung nur dieses Tests liess den nachfolgenden Fall zu den drei Lesarten offen. Unter [654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52847922056/job/163606213372) bestehen beide Originalfälle. Die genaue Ursache des Signals wurde nicht mit einem Absturzbericht bestätigt.
