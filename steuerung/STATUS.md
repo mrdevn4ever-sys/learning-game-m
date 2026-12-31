@@ -5,6 +5,12 @@ BETRIEB: IN_ARBEIT
 PHASE: 0 – Betriebsfähigkeit und Apple-Durchstich
 LETZTE_AKTUALISIERUNG: 2026-12-30
 
+## Zwischenstand der iPad-Gruppen · 31. Dezember 2026
+
+Im [Lauf für 3045a90](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52869675029) meldet Xcode für die zehn abgeschlossenen Gruppen 2 bis 10 und 12 insgesamt 226 bestandene und 39 fehlgeschlagene Fälle. Diese Zählung verwendet die Xcode-Zusammenfassungen und ist kein vollständiger Abgleich aller 323 Identitäten. Gruppe 1 erhielt keinen Mac. Gruppe 11 lief beim letzten Abruf noch. Von 323 geplanten Fällen sind damit 58 ohne abschliessenden Befund. Die neun separaten Einstiege werden nicht hinzugezählt.
+
+Für die weitere Eingrenzung zuerst die vorhandenen Fehlerstellen auswerten. Wiederholt betroffen sind Auf- und Zuklappen des Rückblicks, Bedienelemente nach Ansichtswechseln, Entwürfe und Audio. Der Lauf prüft Simulatoren. Ein Test auf einem physischen iPad ist nicht belegt.
+
 ## Neun iPad-Einstiege auf 3045a90 · 31. Dezember 2026
 
 Der [aktuelle Teststand](https://github.com/mrdevn4ever-sys/learning-game-m/commit/3045a903104035fa0c537d4d9ea5c8ef73ada206) enthält denselben App-Code wie 654fabc. Nach dem Neustart des Schreibfelds wartet die Bedienhilfe auf die wieder sichtbare Prüftaste. Vorhandene Texte lassen sich mit einer einzigen gezielten Anfrage prüfen. Alle ursprünglichen Testdefinitionen und Fristen blieben erhalten.

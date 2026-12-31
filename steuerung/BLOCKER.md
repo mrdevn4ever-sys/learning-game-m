@@ -1,5 +1,9 @@
 # Blocker
 
+## Zwischenstand der iPad-Gruppen · 31. Dezember 2026
+
+Die [vollständige iPad-Prüfung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52869675029) kann wegen der [ausgefallenen Zuteilung](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52869675029/job/163708088443) und der 39 bislang gemeldeten Testfehlschläge keine Freigabe begründen. Aus den protokollierten Zeilennummern allein lässt sich die jeweilige Ursache nicht sicher ableiten. Vor einem weiteren Lauf den Endstand von Gruppe 11 und die Fehler der vorliegenden Gruppen berücksichtigen. Keine Signierung und kein TestFlight-Upload erfolgt.
+
 ## Neun iPad-Einstiege auf 3045a90 · 31. Dezember 2026
 
 Auf [654fabc](https://github.com/mrdevn4ever-sys/learning-game-m/actions/runs/52854295928/job/163638813575) blieben nach sieben bestandenen Einstiegen der unmittelbare Vergleich nach dem Zurücksetzen und ein Zeitabbruch offen. Beide bestanden auf 3045a90 innerhalb von 600 Sekunden. Die unterschiedliche Geschwindigkeit der Simulatoren lässt keine eindeutige Ursache für die Zeitüberschreitung erkennen.
